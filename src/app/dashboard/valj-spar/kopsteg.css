@@ -7,7 +7,7 @@
    mörkt läge följer med. Roten har data-rum="tran": Premium står i indigo
    som publikt. Under en kampanj får väggen kampanjens tema (km-tema-*).
    ============================================================================= */
-.kop { --kop-botten: var(--vagg-3); --kop-form: var(--vagg-2); --kop-klack: var(--koppar-ink); --kop-mjuk: var(--vagg-mjuk); --kop-ink: var(--vagg-ink); font-family: Inter, system-ui, sans-serif; color: var(--ink-1); }
+.kop { --kop-botten: var(--vagg-3); --kop-form: var(--vagg-2); --kop-klack: #A8491A; --kop-mjuk: var(--vagg-mjuk); --kop-ink: var(--vagg-ink); font-family: Inter, system-ui, sans-serif; color: var(--ink-1); }
 .kop[class*="km-tema-"] { --kop-botten: var(--km-botten); --kop-form: var(--km-form); --kop-klack: var(--km-accent-klack); --kop-mjuk: var(--km-mjuk); --kop-ink: var(--km-ink); }
 
 /* ---------- väggen ---------- */
@@ -51,10 +51,6 @@
 .kop-villkor > div:first-child { padding-top: 0; }
 .kop-villkor dt { font-size: 12px; line-height: 1.3; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); }
 .kop-villkor dd { margin: 0; font-size: 15px; line-height: 1.4; font-weight: 600; color: var(--ink-1); }
-.kop-forsta-steg { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px; border-radius: 16px; background: var(--ton); color: var(--ink-1); }
-.kop-forsta-steg > svg, .kop-forsta-steg > .kop-scen { flex: none; width: 44px; height: 44px; }
-.kop-forsta-steg b { display: block; font-size: 14.5px; line-height: 1.3; font-weight: 700; }
-.kop-forsta-steg span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
 .kop-gratis { display: flex; justify-content: center; margin: 0; }
 .kop-gratis button, .kop-gratis a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; border: 0; background: none; font: inherit; font-size: 14.5px; font-weight: 600; color: var(--ink-1); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--kant-stark); text-decoration-thickness: 2px; cursor: pointer; }
 
@@ -64,10 +60,26 @@
 .kop-samtycke:has(input:checked) { border-color: var(--positiv); background: var(--positiv-mjuk); color: var(--ink-1); }
 .kop-samtycke input { width: 26px; height: 26px; margin: 0; accent-color: var(--ink-1); cursor: pointer; }
 .kop-betala { display: grid; gap: 8px; }
-.kop-knapp { display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 56px; padding: 0 28px; border: 0; border-radius: 16px; background: linear-gradient(180deg, #E8863B, var(--koppar) 60%, var(--koppar-djup)); color: var(--koppar-text); font: inherit; font-size: 17px; font-weight: 700; white-space: nowrap; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 5px 0 var(--koppar-ink); }
-.kop-knapp:active:not(:disabled) { transform: translateY(3px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 2px 0 var(--koppar-ink); }
+.kop-knapp { display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 56px; padding: 0 28px; border: 0; border-radius: 16px; background: linear-gradient(180deg, #E8863B, var(--koppar) 60%, var(--koppar-djup)); color: var(--koppar-text); font: inherit; font-size: 17px; font-weight: 700; white-space: nowrap; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 5px 0 #A8491A; }
+.kop-knapp:active:not(:disabled):not([aria-disabled="true"]) { transform: translateY(3px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 2px 0 #A8491A; }
 .kop-knapp:disabled { opacity: .5; cursor: not-allowed; }
 .kop-hjalp { margin: 0; min-height: 18px; font-size: 13px; line-height: 18px; text-align: center; color: var(--ink-3); }
+/* Släpp 1 (beslut-ordinarie-premium-v2, 2026-11-23). Knappen i full färg: den
+   är aldrig avstängd till utseendet. Ett tryck utan kryss kryssar aldrig rutan
+   och öppnar aldrig kassan, det flyttar fokus till rutan (kop-pamind) och
+   raden under knappen träder fram. Klacken har en fast färg i båda lägena:
+   --koppar-ink är ljus i mörkt läge och gjorde klacken ljusare än knappen. */
+.kop-knapp.kop-knapp-full[aria-disabled="true"] { opacity: 1; cursor: pointer; }
+.kop-fot.kop-pamind .kop-samtycke { border-color: var(--koppar-ink); box-shadow: 0 0 0 4px var(--koppar-mjuk); }
+.kop-fot.kop-pamind .kop-samtycke input { outline: 2px solid var(--koppar-ink); outline-offset: 2px; border-radius: 3px; }
+.kop-fot.kop-pamind .kop-hjalp { color: var(--ink-1); font-weight: 700; }
+/* Samtycket i 14 px i telefon. Bara storleken, lydelsen är orörd. */
+@media (max-width: 1023px) { .kop-samtycke { font-size: 14px; line-height: 20px; } }
+/* Mörkt läge: den tomma rutan får en synlig kant mot det mörka papperet. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .kop-samtycke input:not(:checked) { box-shadow: 0 0 0 2px var(--ink-2); border-radius: 4px; }
+}
+:root[data-theme="dark"] .kop-samtycke input:not(:checked) { box-shadow: 0 0 0 2px var(--ink-2); border-radius: 4px; }
 /* Gratisvägen i foten, för den som inte bett om köp: synlig utan att rulla. */
 .kop-gratis-fot { margin-top: -6px; }
 .kop-gratis-fot button { min-height: 40px; }

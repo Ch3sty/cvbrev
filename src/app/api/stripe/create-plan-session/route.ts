@@ -24,6 +24,7 @@ import { kopKallaMetadata } from '@/lib/stripe/kopKalla.server'
 import { isKampanjNyckel, kampanjNu, visning } from '@/lib/kampanj/kampanj'
 import { kampanjForKop } from '@/lib/kampanj/kampanj.server'
 import { arKopRetur } from '@/lib/stripe/kopRetur'
+import { arTackFran, kallaUrSource } from '@/lib/onboarding/tack'
 
 /** Köpreturen: CV-mallarna eller brevrummet, kort och utan konstiga tecken (kopRetur.ts). */
 const arMallRetur = arKopRetur
@@ -39,11 +40,13 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json().catch(() => ({}))
-    const { plan, source, consent, kampanj: visadKampanj, retur } = body as {
+    const { plan, source, consent, kampanj: visadKampanj, retur, fran } = body as {
       plan?: unknown
       source?: unknown
       /** Mallflödet: galleriet med CV och mall, dit köpet går tillbaka. */
       retur?: unknown
+      /** Sidan köparen stod på före köpsteget (tacksidan, spec 2.2). Valfri: en gammal klient skickar den inte. */
+      fran?: unknown
       consent?: unknown
       /** Kampanjen köpsteget visade, eller null för ordinarie pris. */
       kampanj?: unknown
@@ -186,6 +189,20 @@ export async function POST(request: NextRequest) {
       ...(await kopKallaMetadata(user.id)),
     }
 
+    // Tacksidan följer köpets källa (beslutet 2026-11-23, K1): platsen och
+    // sidan före köpet läggs till på den vanliga returadressen, bara
+    // additivt. Saknas de eller klarar de inte prövningen (arTackFran,
+    // kallaUrSource) byggs exakt samma adress som förut, och ett fel här
+    // får aldrig stoppa kassan.
+    let tackFraga = ''
+    try {
+      const kalla = kallaUrSource(source)
+      if (kalla) tackFraga += `&kalla=${encodeURIComponent(kalla)}`
+      if (arTackFran(fran)) tackFraga += `&fran=${encodeURIComponent(fran)}`
+    } catch {
+      tackFraga = ''
+    }
+
     const session = await stripe.checkout.sessions.create({
       // Ingen trial_period: reverse trial är borta (ägarens beslut 3).
       mode: selected.mode,
@@ -210,7 +227,7 @@ export async function POST(request: NextRequest) {
       // allt annat ger den vanliga returen.
       success_url: arMallRetur(retur)
         ? `${baseUrl}${retur}&ladda=1&premium_activated=true`
-        : `${baseUrl}${VECKA_START_PATH}?premium_activated=true&plan=${selected.key}`,
+        : `${baseUrl}${VECKA_START_PATH}?premium_activated=true&plan=${selected.key}${tackFraga}`,
       cancel_url: arMallRetur(retur) ? `${baseUrl}${retur}` : `${baseUrl}/priser`,
       metadata,
       ...(selected.mode === 'payment'

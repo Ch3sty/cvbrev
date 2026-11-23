@@ -414,7 +414,27 @@ export interface AnalyticsEvents {
   kampanj_rad_stangd: { kampanj: string }
   kampanj_pris_andrat: { till: string }
   /* Välkomstskärmen efter köpet, /dashboard/vecka/start. */
-  welcome_viewed: { paket: 'cv' | 'tester' | 'allt'; has_cv: boolean }
+  /* Tacksidan följer köpets källa (spec-tacksida-efter-kalla avsnitt 8).
+     De fyra nya fälten är valfria så att gamla rader står kvar. lage är
+     tacksidans läge, skal varför det valdes, kalla platsen köpet startade
+     på (eller null), tillbaka sant när huvudknappen leder till sidan
+     köparen stod på. */
+  welcome_viewed: {
+    paket: 'cv' | 'tester' | 'allt'
+    has_cv: boolean
+    lage?: 'tester' | 'cv' | 'brev' | 'jobb' | 'intervju'
+    skal?: 'paket' | 'kalla' | 'sida' | 'rum' | 'val' | 'standard'
+    kalla?: string | null
+    tillbaka?: boolean
+  }
+  /* Ett tryck på tacksidan, en gång per tryck. mal är 'tillbaka', förvalets
+     sökväg eller dörrens rum, aldrig en sökväg med id i. */
+  welcome_cta_clicked: {
+    lage: 'tester' | 'cv' | 'brev' | 'jobb' | 'intervju'
+    cta: 'primary' | 'secondary' | 'dorr' | 'kryss'
+    mal: string
+    tillbaka: boolean
+  }
   /* Kvitteringarna skjuts från servern (src/lib/analytics/server.ts) när
      brickan faktiskt provas; klienten skjuter bara spårvalet med index 0.
      paket är det köpta paketet, track finns kvar för spårvalet. */

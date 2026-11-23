@@ -23,6 +23,7 @@
 import type { ReactNode } from 'react'
 import type { BetalvaggPlats } from '@/lib/analytics/events'
 import type { TestTyp } from '@/components/illustrations/TestGlyfer'
+import { SPARR_KORT } from './sparr-kort'
 
 export interface SparrData {
   /** Dagens resultat på grundnivån (kvotspärren). */
@@ -126,7 +127,7 @@ export function sparrLoften(p: { testTyp?: TestTyp; data: SparrData; plats: Beta
     titel: niva != null ? `Träning från nivå ${nivaText(niva)} och uppåt` : 'Träning på din nivå',
     text: 'Uppgifterna följer dig mot provets nivå, så många omgångar du vill.',
     mobil: 'Uppgifterna följer dig mot provets nivå.',
-    kort: ['Träning på din nivå varje dag', ', så många omgångar du vill'],
+    kort: [...SPARR_KORT.trana],
   })
   if (!testTyp || RIKTAD.includes(testTyp)) {
     ut.push({
@@ -142,7 +143,7 @@ export function sparrLoften(p: { testTyp?: TestTyp; data: SparrData; plats: Beta
       titel: data.monster ? `${data.monster}, mönstret du missade` : 'Ett mönster i taget',
       text: data.monster ? 'Riktad träning på det som föll i dag, med regeln efter varje svar.' : 'Riktad träning på det du tappar, med regeln efter varje svar.',
       mobil: data.monster ? 'Riktad träning på det som föll i dag.' : 'Riktad träning på det du tappar.',
-      kort: ['Riktad träning', ' på mönstret du tappar'],
+      kort: [...SPARR_KORT.riktad],
     })
   }
   if (!testTyp || PROV.includes(testTyp)) {
@@ -158,7 +159,7 @@ export function sparrLoften(p: { testTyp?: TestTyp; data: SparrData; plats: Beta
       titel: f?.namn ? `Övningsprov i ${genitiv(f.namn)} format` : 'Övningsprov mot klockan',
       text: f ? `${f.text ?? `${f.antal} uppgifter på ${f.minuter} minuter`}, mot klockan.` : 'Ett om dagen, i provets tempo, med genomgången efteråt.',
       mobil: f ? `${f.text ?? `${f.antal} uppgifter på ${f.minuter} minuter`}, mot klockan.` : 'Ett om dagen, i provets tempo.',
-      kort: ['Övningsprov mot klockan', f?.namn ? `, ett om dagen, i samma format som ${f.namn}` : ', ett om dagen'],
+      kort: [SPARR_KORT.prov[0], f?.namn ? `${SPARR_KORT.prov[1]}, i samma format som ${f.namn}` : SPARR_KORT.prov[1]],
     })
   }
   ut.push({
@@ -172,7 +173,7 @@ export function sparrLoften(p: { testTyp?: TestTyp; data: SparrData; plats: Beta
     titel: 'Ny nivåkoll varje vecka',
     text: 'Och hela din kurva, med varje regel du tappar.',
     mobil: 'Och hela din kurva.',
-    kort: ['Ny nivåkoll varje vecka', ' och hela din kurva'],
+    kort: [...SPARR_KORT.nivakoll],
   })
   return ut
 }

@@ -42,7 +42,7 @@ import { RumKontextProvider } from '@/components/rum/RumKontext';
 import { tagRumYta } from '@/components/rum/rumMatning';
 import { rumForPath, VAGG_FARG, type Rum } from '@/lib/rum/rum';
 import { capture } from '@/lib/analytics/events';
-import { minnsRum } from '@/lib/flow/flodeshistorik';
+import { minnsRum, minnsSidaForeKop } from '@/lib/flow/flodeshistorik';
 
 /** Rutter som körs i FlowShell och därför äger hela skärmen själva. */
 const FLOW_ROUTES = [
@@ -263,6 +263,15 @@ export default function DashboardShell({
     if (!pathname || isFlowRoute || TESTFLODE.test(pathname) || FLODE_UTAN_NAV.test(pathname)) return;
     minnsRum(pathname);
   }, [pathname, isFlowRoute]);
+
+  // Sidan före köpet (spec-tacksida-efter-kalla 2.2), med frågesträngen,
+  // också i flödena: tacksidans huvudknapp leder tillbaka dit. Köpsteget,
+  // välkomsten och tacksidan själv räknas inte. Ett byte av bara
+  // frågesträngen på samma sökväg följs inte, och det godtas.
+  useEffect(() => {
+    if (!pathname || FLODE_UTAN_NAV.test(pathname) || /^\/dashboard\/vecka(?:\/|$)/.test(pathname)) return;
+    minnsSidaForeKop(pathname + window.location.search);
+  }, [pathname]);
 
   // Mätpunkterna (spec avsnitt 7): rum_oppnat när rummet byts eller vid
   // landningen, sokta_tjanster_oppnad varje gång listan öppnas.

@@ -108,3 +108,48 @@ describe('create-plan-session, köpet tillbaka till filen', () => {
     }
   })
 })
+
+/** Tacksidan följer köpets källa (beslutet 2026-11-23, K1). */
+describe('create-plan-session, kalla och fran på den vanliga returen', () => {
+  it('lägger till kalla och fran när de klarar prövningen', async () => {
+    const res = await anrop({
+      plan: 'all_month',
+      source: 'betalvagg:provlage',
+      consent: true,
+      fran: '/dashboard/tester/pass?typ=nivakoll&kind=deduktiv',
+    })
+    expect(res.status).toBe(200)
+    const arg = sessionsSkapa.mock.calls[0][0]
+    expect(arg.success_url.endsWith(
+      '/dashboard/vecka/start?premium_activated=true&plan=all_month&kalla=provlage&fran=%2Fdashboard%2Ftester%2Fpass%3Ftyp%3Dnivakoll%26kind%3Ddeduktiv',
+    )).toBe(true)
+    expect(arg.cancel_url.endsWith('/priser')).toBe(true)
+    expect(arg.metadata.source).toBe('betalvagg:provlage')
+    // Mallen följer inte med i kalla.
+    sessionsSkapa.mockClear()
+    await anrop({ plan: 'all_month', source: 'betalvagg:mall:kalksten', consent: true })
+    expect(sessionsSkapa.mock.calls[0][0].success_url).toMatch(/&kalla=mall$/)
+  })
+
+  it('utan fran, eller med en fran som inte klarar prövningen, blir adressen som förut', async () => {
+    for (const fran of [undefined, 'https://ond.example', '//ond.example', '/\\ond.example', '/dashboard//ond', '%2F%2Fond.example', '/dashboard/valj-spar', 42, { x: 1 }]) {
+      sessionsSkapa.mockClear()
+      const res = await anrop({ plan: 'all_month', source: 'onboarding_paket', consent: true, ...(fran === undefined ? {} : { fran }) })
+      expect(res.status, String(fran)).toBe(200)
+      const arg = sessionsSkapa.mock.calls[0][0]
+      expect(arg.success_url.endsWith('/dashboard/vecka/start?premium_activated=true&plan=all_month&kalla=onboarding_paket'), String(fran)).toBe(true)
+      expect(arg.success_url, String(fran)).not.toContain('ond')
+    }
+    // Utan source och utan fran (en gammal klient): exakt dagens adress.
+    sessionsSkapa.mockClear()
+    await anrop({ plan: 'all_month', consent: true })
+    expect(sessionsSkapa.mock.calls[0][0].success_url.endsWith('/dashboard/vecka/start?premium_activated=true&plan=all_month')).toBe(true)
+  })
+
+  it('retur-grenen rörs inte av fran', async () => {
+    const retur = '/dashboard/cv-mallar?cv=abc&mall=kalksten&format=pdf'
+    await anrop({ plan: 'all_month', source: 'betalvagg:mall:kalksten', consent: true, retur, fran: '/dashboard/cv-mallar' })
+    const arg = sessionsSkapa.mock.calls[0][0]
+    expect(arg.success_url.endsWith('/dashboard/cv-mallar?cv=abc&mall=kalksten&format=pdf&ladda=1&premium_activated=true')).toBe(true)
+  })
+})

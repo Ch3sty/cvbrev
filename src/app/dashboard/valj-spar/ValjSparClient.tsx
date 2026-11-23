@@ -30,8 +30,8 @@ import ChoiceCard from '@/components/shell/ChoiceCard'
 import FlowError from '@/components/shell/FlowError'
 import { Check } from '@/components/illustrations/RumIkoner'
 import { IkonCv, IkonAnalys, IkonHem } from '@/components/illustrations/Ikoner'
-import { IlluScenCv } from '@/components/illustrations/PriserScener'
 import { capture } from '@/lib/analytics/events'
+import { sidaForeKop } from '@/lib/flow/flodeshistorik'
 import { SPARVAL_GRATIS, type Track } from '@/lib/onboarding/program'
 import { PLAN_BY_KEY, SALD_PLAN, type PlanKey } from '@/lib/plans/plans'
 import { KAMPANJ_ORD, type KampanjVisning } from '@/lib/kampanj/kampanj'
@@ -57,6 +57,16 @@ export function kopSource(plats: string | null | undefined): string {
   if (!plats) return 'onboarding_paket'
   if (plats === 'priser' || plats === 'registrering' || plats === 'prenumeration') return plats
   return `betalvagg:${plats}`
+}
+
+/** Sidan före köpsteget som fält i kassans kropp, eller inget. Får aldrig stoppa köpet. */
+function franForeKop(): { fran?: string } {
+  try {
+    const fran = sidaForeKop()
+    return fran ? { fran } : {}
+  } catch {
+    return {}
+  }
 }
 
 export interface ValjSparClientProps {
@@ -93,6 +103,11 @@ export default function ValjSparClient({
   const [steg, setSteg] = useState<Steg>('kop')
   const [gratisVal, setGratisVal] = useState<'cv' | 'tester' | 'ingen' | null>(null)
   const [samtycke, setSamtycke] = useState(false)
+  // Ett tryck på köpknappen utan kryss: knappen är aldrig avstängd till
+  // utseendet (släpp 1, 2026-11-23). Trycket kryssar aldrig rutan och öppnar
+  // aldrig kassan, det flyttar fokus till rutan och sätter påminnelseläget.
+  const [pamind, setPamind] = useState(false)
+  const rutaRef = useRef<HTMLInputElement | null>(null)
   // Kampanjen kan bytas av kassan (409 prisAndrat) om den börjar eller slutar
   // medan steget är öppet. Då visas det nya priset och rutan kryssas ur.
   const [kampanj, setKampanj] = useState<KampanjVisning | null>(kampanjFranServern)
@@ -124,6 +139,7 @@ export default function ValjSparClient({
   const bockaSamtycke = useCallback(
     (checked: boolean) => {
       setSamtycke(checked)
+      if (checked) setPamind(false)
       if (checked && !samtyckeMatt.current) {
         samtyckeMatt.current = true
         capture('consent_checked', { plan })
@@ -182,6 +198,18 @@ export default function ValjSparClient({
 
   /* ------------------------------------------------------- till kassan */
 
+  // Knappens tryck. Utan kryss: fokus på rutan och påminnelsen, aldrig
+  // samtycket och aldrig kassan. Enter på knappen ger samma klick.
+  const tryckKop = useCallback(() => {
+    if (busy) return
+    if (!samtycke) {
+      setPamind(true)
+      rutaRef.current?.focus()
+      return
+    }
+    void tillKassan()
+  }, [busy, samtycke]) // eslint-disable-line react-hooks/exhaustive-deps
+
   const tillKassan = useCallback(async () => {
     if (!samtycke || busy) return
     setBusy(true)
@@ -216,6 +244,9 @@ export default function ValjSparClient({
           consent: samtycke,
           kampanj: kampanj?.nyckel ?? null,
           ...(retur ? { retur } : {}),
+          // Sidan köparen stod på, så att tacksidan kan leda tillbaka dit
+          // (spec-tacksida-efter-kalla avsnitt 2.2). Kassan prövar den igen.
+          ...(retur ? {} : franForeKop()),
         }),
       })
       const json = await res.json().catch(() => ({}))
@@ -335,9 +366,10 @@ export default function ValjSparClient({
         onExit={() => router.push('/dashboard')}
         banner={felBanner ? <div className="px-4 pt-4">{felBanner}</div> : undefined}
         footer={
-          <div className="kop-fot">
+          <div className={`kop-fot${pamind && !samtycke ? ' kop-pamind' : ''}`}>
             <label ref={villkorRef} className="kop-samtycke">
               <input
+                ref={rutaRef}
                 type="checkbox"
                 checked={samtycke}
                 onChange={(e) => bockaSamtycke(e.target.checked)}
@@ -346,7 +378,13 @@ export default function ValjSparClient({
               <span>{samtyckeVidKop(plan, new Date(), kampanj)}</span>
             </label>
             <div className="kop-betala">
-              <button type="button" className="kop-knapp" onClick={tillKassan} disabled={!samtycke || busy}>
+              <button
+                type="button"
+                className="kop-knapp kop-knapp-full"
+                onClick={tryckKop}
+                disabled={busy}
+                aria-disabled={!samtycke ? true : undefined}
+              >
                 {busy ? KOPSTEG.busy : KOPSTEG.primar(plan, kampanj)}
               </button>
               <p id="kop-hjalp" className="kop-hjalp" aria-live="polite">
@@ -449,13 +487,6 @@ export default function ValjSparClient({
                   <dd>{KOPSTEG.villkor.angerrattVarde}</dd>
                 </div>
               </dl>
-              <div className="kop-forsta-steg">
-                <IlluScenCv className="kop-scen" />
-                <div>
-                  <b>{KOPSTEG.forstaSteg.rubrik}</b>
-                  <span>{KOPSTEG.forstaSteg.text}</span>
-                </div>
-              </div>
             </section>
             {gratisIFot ? null : (
               <p className="kop-gratis">

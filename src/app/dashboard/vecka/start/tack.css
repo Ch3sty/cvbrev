@@ -1,0 +1,157 @@
+/* =============================================================================
+   TACKSIDAN (/dashboard/vecka/start) efter köpets källa
+   (docs/design/spec-tacksida-efter-kalla-2026-11-23.md avsnitt 6, skissen
+   docs/design/skiss-tacksida-efter-kalla-2026-11-23.html).
+
+   Köpstegets syskon (valj-spar/kopsteg.css): väggen med klack i koppar,
+   lyfta kort med 2 px kant och 6 px bottenkant, displayrubrik. Väggen är
+   rummets egen ton (--vagg), inte den mörkare --vagg-3. Roten har data-rum
+   efter läget, så rummens tokens och mörkt läge följer med. Klackarna har
+   en fast kopparfärg: --koppar-ink är ljus i mörkt läge.
+   ============================================================================= */
+.tack {
+  --tack-klack: #A8491A;
+  display: flex;
+  flex-direction: column;
+  background: var(--golv);
+  color: var(--ink-1);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.tack p, .tack h1, .tack h2, .tack ul { margin: 0; }
+.tack ul { padding: 0; list-style: none; }
+.tack a { color: inherit; text-decoration: none; }
+
+/* toppraden: krysset till lägets rum och paketets namn */
+.tack-topp { flex: none; display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 8px; background: var(--papper); border-bottom: 1px solid var(--kant); }
+.tack-x { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 10px; color: var(--ink-2); }
+.tack-x:hover { background: var(--papper-2); color: var(--ink-1); }
+.tack-topp h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--disp, var(--font-display)), Inter, system-ui, sans-serif; font-weight: 800; font-size: 17px; line-height: 1; letter-spacing: -0.02em; color: var(--ink-1); }
+.tack-main { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+
+/* väggen: rummets färg, klacken i koppar */
+.tack-vagg { position: relative; isolation: isolate; overflow: hidden; background: var(--vagg); color: var(--vagg-ink); border-radius: 0 0 28px 28px; box-shadow: 0 6px 0 var(--tack-klack); padding: 24px 16px 60px; }
+.tack-vagg::before { content: ''; position: absolute; z-index: -1; right: -110px; top: -150px; width: 400px; height: 400px; border-radius: 50%; background: var(--vagg-2); opacity: .75; }
+.tack-vagg::after { content: ''; position: absolute; z-index: -1; left: -140px; bottom: -250px; width: 380px; height: 380px; border-radius: 50%; background: var(--vagg-3); opacity: .7; }
+.tack-vagg-in { display: grid; gap: 28px; max-width: 1040px; margin: 0 auto; }
+.tack-ord { min-width: 0; }
+.tack-ey { display: flex; align-items: center; gap: 8px; font-size: 12.5px; line-height: 1.3; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--koppar-ljus); }
+.tack-ey i { display: grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--koppar); color: var(--koppar-text); }
+.tack-h1 { margin-top: 12px !important; font-family: var(--disp, var(--font-display)), Inter, system-ui, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.1; letter-spacing: -0.025em; color: #fff; }
+.tack-h1 span { display: block; text-wrap: balance; }
+.tack-rad { margin-top: 12px !important; max-width: 34em; font-size: 15.5px; line-height: 1.5; color: var(--vagg-mjuk); }
+.tack-pa-vagg { display: none; }
+
+/* scenerna: ritade i väggens bläck, en accent i koppar */
+.tack-scen { --illu-fill: var(--vagg-2); --illu-soft: rgba(224, 122, 47, .36); --papper-2: transparent; --ink-3: var(--vagg-mjuk); min-width: 0; color: var(--vagg-ink); }
+.tack-illu { display: block; width: 100%; height: auto; margin: 0 auto; }
+.tack-scen-bred .tack-illu { max-width: 380px; }
+.tack-scen-smal .tack-illu { max-width: 264px; }
+
+/* trappan ur testspärren, med låsen utbytta mot bockar */
+.tack-trappa-ram { padding-top: 34px; }
+.tack-trappa { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 6px; height: 156px; }
+.tack-steg { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; padding: 10px 12px 12px; border-radius: 16px 16px 0 0; }
+.tack-steg i { display: grid; place-items: center; width: 22px; height: 22px; margin-bottom: 7px; border-radius: 50%; background: #fff; }
+.tack-steg i svg { width: 13px; height: 13px; }
+.tack-steg b { font-family: var(--disp, var(--font-display)), Inter, system-ui, sans-serif; font-weight: 700; font-size: 15px; line-height: 20px; color: #fff; }
+.tack-steg > span:not(.tack-flagga) { font-size: 12px; line-height: 16px; }
+.tack-steg[data-steg="grund"] { height: 48%; background: #3B4790; }
+.tack-steg[data-steg="grund"] i { color: #3B4790; }
+.tack-steg[data-steg="avancerad"] { height: 73%; background: #4A3229; box-shadow: inset 0 0 0 2px var(--koppar); }
+.tack-steg[data-steg="avancerad"] i { background: var(--koppar); color: var(--koppar-text); }
+.tack-steg[data-steg="avancerad"] > span:not(.tack-flagga) { color: var(--koppar-ljus); }
+.tack-steg[data-steg="expert"] { height: 96%; background: #34408C; }
+.tack-steg[data-steg="expert"] i { color: #34408C; }
+.tack-flagga { position: absolute; left: 8px; top: -31px; display: flex; align-items: center; gap: 5px; white-space: nowrap; font-size: 13px; line-height: 16px; font-weight: 600; color: var(--vagg-ink); }
+.tack-trappa-golv { height: 3px; border-radius: 2px; background: var(--vagg-2); }
+
+/* det liggande CV:t: filen och poängen som ring */
+.tack-cv { display: grid; gap: 14px; padding: 16px; border-radius: 22px; background: var(--vagg-3); border: 2px solid rgba(255, 255, 255, .14); border-bottom: 6px solid rgba(0, 0, 0, .36); }
+.tack-cv-fil { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.tack-cv-ikon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--vagg-2); color: #fff; }
+.tack-cv-text { display: grid; min-width: 0; }
+.tack-cv-text b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 15.5px; line-height: 1.35; color: #fff; }
+.tack-cv-text span { font-size: 13px; line-height: 1.4; color: var(--vagg-mjuk); }
+.tack-cv-poang { display: flex; align-items: center; gap: 16px; padding-top: 14px; border-top: 2px dotted rgba(255, 255, 255, .2); }
+.tack-ring { flex: none; width: 96px; height: 96px; }
+.tack-ring-tal { font-family: var(--disp, var(--font-display)), Inter, sans-serif; font-weight: 800; font-size: 30px; fill: #fff; }
+.tack-ring-av { font-family: Inter, sans-serif; font-weight: 600; font-size: 9.5px; fill: var(--vagg-mjuk); }
+.tack-cv-kvar { min-width: 0; }
+.tack-cv-kvar b { display: block; font-family: var(--disp, var(--font-display)), Inter, system-ui, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.2; color: #fff; }
+.tack-cv-kvar span { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.4; color: var(--vagg-mjuk); }
+
+/* golvet: listan och dörrarna */
+.tack-golv { position: relative; z-index: 2; display: grid; gap: 20px; max-width: 1072px; margin: -34px auto 0; padding: 0 16px 24px; }
+.tack-kort { min-width: 0; padding: 20px 18px; background: var(--papper); border: 2px solid var(--kant); border-bottom-width: 6px; border-radius: 24px; }
+.tack-kort-ey { font-size: 12px; line-height: 1.3; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); }
+.tack-lista { display: grid; gap: 11px; margin-top: 14px !important; }
+.tack-lista li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 11px; align-items: start; font-size: 15px; line-height: 1.45; color: var(--ink-1); }
+.tack-lista b { font-weight: 600; }
+.tack-bock { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 8px; background: var(--ton); color: var(--ton-ink); }
+.tack-kort-andra { padding: 0 2px; background: none; border: 0; border-radius: 0; }
+.tack-dorrar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px !important; }
+.tack-dorrar li { display: flex; min-width: 0; }
+.tack-dorrar a { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 9px; min-height: 84px; padding: 10px 10px 12px; border-radius: 16px; background: var(--papper); border: 2px solid var(--kant); font-family: var(--disp, var(--font-display)), Inter, system-ui, sans-serif; font-weight: 700; font-size: 13.5px; line-height: 1.15; color: var(--ink-1); }
+.tack-dorrar a:hover { border-color: var(--kant-stark); }
+.tack-dorrar i { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 10px; background: var(--d); color: #fff; }
+.tack-dorrar [data-del="tran"] { --d: #2B3470; }
+.tack-dorrar [data-del="cv"] { --d: #1D4D51; }
+.tack-dorrar [data-del="brev"] { --d: #56284A; }
+.tack-dorrar [data-del="jobb"] { --d: #2A4C37; }
+.tack-kvitto { margin-top: 16px !important; font-size: 13px; line-height: 1.45; color: var(--ink-3); }
+/* Länken är 13 px text mitt i en mening: tryckytan är minst 44 px hög utan att raden växer. */
+.tack-kvitto a { display: inline-block; padding: 13px 4px; margin: -13px -4px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+
+/* knapparna: koppar och kontur */
+.tack-knapp { display: flex; align-items: center; justify-content: center; gap: 10px; height: 56px; margin-bottom: 5px; padding: 0 24px; border-radius: 16px; background: linear-gradient(180deg, #E8863B, var(--koppar) 60%, var(--koppar-djup)); color: var(--koppar-text) !important; font-size: 17px; font-weight: 700; white-space: nowrap; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 5px 0 var(--tack-klack); }
+.tack-knapp:active:not([aria-disabled="true"]) { transform: translateY(3px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 2px 0 var(--tack-klack); }
+.tack-sek { display: flex; align-items: center; justify-content: center; height: 48px; padding: 0 20px; border-radius: 14px; background: var(--papper); border: 2px solid var(--kant-stark); font-size: 15.5px; font-weight: 600; white-space: nowrap; color: var(--ink-1); }
+.tack-knapp[aria-disabled="true"], .tack-sek[aria-disabled="true"] { cursor: progress; }
+.tack a:focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; }
+.tack-vagg a:focus-visible { outline-color: var(--koppar-ljus); }
+
+/* foten på telefon: knapparna alltid synliga */
+.tack-fot { flex: none; display: grid; gap: 10px; padding: 12px 16px calc(14px + env(safe-area-inset-bottom, 0px)); background: var(--papper); border-top: 1px solid var(--kant); }
+
+/* rörelse: bockarna ritas in en gång, ringen fylls. Inget ändrar storlek. */
+.tack-bock-drag { stroke-dasharray: 1; stroke-dashoffset: 0; animation: tack-bock-in 320ms ease-out both; }
+.tack-steg[data-steg="grund"] .tack-bock-drag { animation-delay: 120ms; }
+.tack-steg[data-steg="avancerad"] .tack-bock-drag { animation-delay: 280ms; }
+.tack-steg[data-steg="expert"] .tack-bock-drag { animation-delay: 440ms; }
+.tack-ring-fyll { animation: tack-ring-in 600ms ease-out both; }
+@keyframes tack-bock-in { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes tack-ring-in { from { stroke-dasharray: 0 251.3; } }
+@media (prefers-reduced-motion: reduce) {
+  .tack-bock-drag, .tack-ring-fyll { animation: none; }
+}
+
+/* ---------- dator: väggen är en ö i två spalter, knapparna på väggen ---------- */
+@media (min-width: 1024px) {
+  .tack-topp { padding: 0 16px; }
+  .tack-vagg { margin: 20px 16px 0; padding: 60px 56px 104px; border-radius: 32px; }
+  .tack-vagg-in { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 64px; align-items: center; }
+  .tack-h1 { margin-top: 16px !important; font-size: 50px; line-height: 1.04; }
+  .tack-rad { margin-top: 18px !important; font-size: 18px; }
+  .tack-pa-vagg { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+  .tack-pa-vagg .tack-knapp { min-width: 260px; margin-bottom: 5px; }
+  .tack-pa-vagg .tack-sek { height: 56px; border-radius: 16px; background: transparent; border-color: rgba(255, 255, 255, .32); color: #fff; }
+  .tack-fot { display: none; }
+  .tack-trappa { height: 272px; }
+  .tack-steg[data-steg="grund"] { height: 40%; }
+  .tack-steg[data-steg="avancerad"] { height: 68%; }
+  .tack-steg { padding: 12px 14px 14px; }
+  .tack-steg b { font-size: 16px; }
+  .tack-steg > span:not(.tack-flagga) { font-size: 13px; }
+  .tack-flagga { font-size: 14px; top: -33px; }
+  .tack-scen-smal .tack-illu { max-width: 320px; }
+  .tack-scen-bred .tack-illu { max-width: 440px; }
+  .tack-cv { padding: 22px; gap: 18px; }
+  .tack-ring { width: 112px; height: 112px; }
+  .tack-cv-kvar b { font-size: 21px; }
+  .tack-golv { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; margin-top: -44px; padding: 0 32px 28px; }
+  .tack-kort { padding: 24px; }
+  .tack-kort-andra { background: var(--papper); border: 2px solid var(--kant); border-bottom-width: 6px; border-radius: 24px; }
+  .tack-dorrar a { min-height: 92px; padding: 12px 12px 14px; font-size: 14.5px; }
+}

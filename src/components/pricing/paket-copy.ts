@@ -387,11 +387,6 @@ export const KOPSTEG = {
         return `var tredje månad på samma datum, nästa ${datum}`
     }
   },
-  /** Första steget efter betalningen. */
-  forstaSteg: {
-    rubrik: 'Första steget: ladda upp CV:t',
-    text: 'Tar en kvart. Sedan är allt ovan öppet, i vilken ordning du vill.',
-  },
   /**
    * Ångerrättssamtycket, ordagrant det kunden kryssar i (lagkrav,
    * oförändrat). Beloppet är paketets pris och datumet nästa dragning räknad

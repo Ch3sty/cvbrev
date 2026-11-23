@@ -202,8 +202,29 @@ export function IlluScenBrev({ className, title }: ScenProps) {
   )
 }
 
-/** Tre jobbträffar med matchningsgrad. */
-export function IlluScenMatch({ className, title }: ScenProps) {
+/**
+ * Tre jobbträffar med matchningsgrad. Med utanTal ritas brickorna utan
+ * procenttal och den översta får en bock: tacksidan handlar om köparens
+ * eget konto, och påhittade matchningsgrader hör inte hemma där.
+ */
+export function IlluScenMatch({ className, title, utanTal = false }: ScenProps & { utanTal?: boolean }) {
+  if (utanTal) {
+    return (
+      <Scen w={240} h={200} className={className} title={title}>
+        <g stroke="currentColor" strokeWidth={4}>
+          <rect x="20" y="22" width="200" height="44" rx="10" fill={ILLU.fill} />
+          <rect x="20" y="78" width="200" height="44" rx="10" fill={ILLU.fill} />
+          <rect x="20" y="134" width="200" height="44" rx="10" fill={ILLU.fill} />
+          <path d="M40 44h70M40 100h86M40 156h60" />
+        </g>
+        <rect x="150" y="34" width="56" height="20" rx="10" fill="currentColor" />
+        <path d="M169 44l6 6 12-12" stroke={ILLU.fill} strokeWidth={3.4} />
+        <rect x="150" y="90" width="56" height="20" rx="10" fill={ILLU.soft} />
+        <rect x="150" y="146" width="56" height="20" rx="10" fill={INSUNKEN} />
+        <circle cx="120" cy="44" r="5" fill={ILLU.accent} />
+      </Scen>
+    )
+  }
   return (
     <Scen w={240} h={200} className={className} title={title}>
       <g stroke="currentColor" strokeWidth={4}>

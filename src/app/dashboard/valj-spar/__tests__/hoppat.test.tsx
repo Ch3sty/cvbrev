@@ -99,11 +99,97 @@ describe('köpsteget', () => {
   it('knappen är spärrad tills rutan är kryssad, och raden under säger varför', () => {
     render(<ValjSparClient initialTrack={null} />)
     const knapp = screen.getByRole('button', { name: KOPSTEG.primar() }) as HTMLButtonElement
-    expect(knapp.disabled).toBe(true)
+    // Släpp 1: full färg, spärrad med aria-disabled, aldrig med disabled.
+    expect(knapp.disabled).toBe(false)
+    expect(knapp.getAttribute('aria-disabled')).toBe('true')
     expect(screen.getByText('Kryssa i rutan för att fortsätta.')).toBeTruthy()
     fireEvent.click(screen.getByRole('checkbox'))
-    expect(knapp.disabled).toBe(false)
+    expect(knapp.getAttribute('aria-disabled')).toBeNull()
     expect(screen.getByText(KOPSTEG.fotnot)).toBeTruthy()
+  })
+
+  // Släpp 1 (beslut-ordinarie-premium-v2): ett tryck utan kryss kryssar
+  // aldrig rutan och öppnar aldrig kassan. Det flyttar fokus till rutan och
+  // sätter påminnelseläget på foten. Samma i ordinarie läge och kampanjläge.
+  for (const kampanjLage of [false, true]) {
+    const kampanj = kampanjLage
+      ? {
+          nyckel: 'black-week-2026' as const,
+          namn: 'Black Week',
+          etikett: 'BLACK WEEK',
+          pris: 99,
+          rabattKr: 50,
+          giltigTill: 'till och med söndag 29 november 23.59',
+          tema: 'svart' as const,
+          slutMs: Date.parse('2026-11-30T00:00:00+01:00'),
+          copy: { bannerText: '', bannerLank: '', kortRubrik: '', kortKnapp: '', kortStang: '', prisKnapp: '', prisFotnot: '' },
+        }
+      : null
+    const namn = kampanjLage ? 'Till betalning, 99 kr' : KOPSTEG.primar()
+
+    it(`${kampanjLage ? 'kampanjläge' : 'ordinarie läge'}: tryck och Enter utan kryss ger fokus på rutan, inget samtycke, ingen kassa`, async () => {
+      fetchMock.mockImplementation(async (url: string) =>
+        url.includes('onboarding') ? svar(200, { ok: true }) : svar(200, { url: 'https://checkout.stripe.com/x' })
+      )
+      const { container } = render(<ValjSparClient initialTrack="allt" plats="provlage" kampanj={kampanj} />)
+      const knapp = screen.getByRole('button', { name: namn })
+      const ruta = screen.getByRole('checkbox') as HTMLInputElement
+      fireEvent.click(knapp)
+      expect(ruta.checked).toBe(false)
+      expect(document.activeElement).toBe(ruta)
+      expect(container.querySelector('.kop-fot')?.classList.contains('kop-pamind')).toBe(true)
+      expect(screen.getByText(KOPSTEG.samtyckeSparr).getAttribute('aria-live')).toBe('polite')
+      // Enter på knappen: webbläsaren gör det till ett klick på en button.
+      knapp.focus()
+      fireEvent.keyDown(knapp, { key: 'Enter' })
+      fireEvent.click(knapp)
+      expect(ruta.checked).toBe(false)
+      expect(document.activeElement).toBe(ruta)
+      await new Promise((r) => setTimeout(r, 20))
+      expect(fetchMock).not.toHaveBeenCalled()
+    })
+
+    it(`${kampanjLage ? 'kampanjläge' : 'ordinarie läge'}: med kryss går köpet som förut`, async () => {
+      fetchMock.mockImplementation(async (url: string) =>
+        url.includes('onboarding') ? svar(200, { ok: true }) : svar(200, { url: 'https://checkout.stripe.com/x' })
+      )
+      const href = vi.spyOn(window, 'location', 'get')
+      href.mockReturnValue({ href: '' } as Location)
+      const { container } = render(<ValjSparClient initialTrack="allt" plats="provlage" kampanj={kampanj} />)
+      fireEvent.click(screen.getByRole('button', { name: namn }))
+      fireEvent.click(screen.getByRole('checkbox'))
+      expect(container.querySelector('.kop-fot')?.classList.contains('kop-pamind')).toBe(false)
+      fireEvent.click(screen.getByRole('button', { name: namn }))
+      await waitFor(() => expect(fetchMock.mock.calls.some(([u]) => String(u).includes('create-plan-session'))).toBe(true))
+      const anrop = fetchMock.mock.calls.find(([u]) => String(u).includes('create-plan-session'))!
+      const kropp = JSON.parse((anrop[1] as RequestInit).body as string)
+      expect(kropp).toEqual({ plan: 'all_month', source: 'betalvagg:provlage', consent: true, kampanj: kampanjLage ? 'black-week-2026' : null })
+      href.mockRestore()
+    })
+  }
+
+  it('sidan före köpet följer med till kassan när den klarar prövningen, aldrig annars', async () => {
+    fetchMock.mockImplementation(async (url: string) =>
+      url.includes('onboarding') ? svar(200, { ok: true }) : svar(200, { url: 'https://checkout.stripe.com/x' })
+    )
+    const href = vi.spyOn(window, 'location', 'get')
+    href.mockReturnValue({ href: '' } as Location)
+    for (const [sparad, vantad] of [
+      ['/dashboard/tester/ovningsprov/logik', '/dashboard/tester/ovningsprov/logik'],
+      ['https://ond.example/dashboard', undefined],
+    ] as const) {
+      fetchMock.mockClear()
+      window.sessionStorage.setItem('jc_sida_fore_kop', sparad)
+      const v = render(<ValjSparClient initialTrack="allt" plats="provlage" />)
+      fireEvent.click(screen.getByRole('checkbox'))
+      fireEvent.click(screen.getByRole('button', { name: KOPSTEG.primar() }))
+      await waitFor(() => expect(fetchMock.mock.calls.some(([u]) => String(u).includes('create-plan-session'))).toBe(true))
+      const anrop = fetchMock.mock.calls.find(([u]) => String(u).includes('create-plan-session'))!
+      expect(JSON.parse((anrop[1] as RequestInit).body as string).fran).toBe(vantad)
+      v.unmount()
+    }
+    window.sessionStorage.removeItem('jc_sida_fore_kop')
+    href.mockRestore()
   })
 
   it('under en kampanj: kampanjens pris, nedräkningen och samma kropp till kassan som förut', async () => {

@@ -20,10 +20,40 @@
  * själva rummets post, i stället för att lägga en kopia av rummet ovanpå.
  */
 
+import { arTackFran } from '@/lib/onboarding/tack-fran'
+
 export const DJUP_NYCKEL = 'flodesdjup'
 export const FRAN_NYCKEL = 'flodeFran'
 const URSPRUNG_NYCKEL = 'jc_flodets_ursprung'
 export const RESERV_URSPRUNG = '/dashboard'
+const FORE_KOP_NYCKEL = 'jc_sida_fore_kop'
+
+/**
+ * Sidan före köpet (spec-tacksida-efter-kalla avsnitt 2.2): den senaste
+ * sidan i inloggat läge före köpsteget, med frågesträngen. Till skillnad
+ * från minnsRum följer testflödena och övriga flöden med, det är dem
+ * tacksidan vill leda tillbaka till. DashboardShell anropar den för allt
+ * utom köpsteget, välkomsten och tacksidan. Prövas med arTackFran, så att
+ * bara en intern sökväg under /dashboard någonsin sparas.
+ */
+export function minnsSidaForeKop(sokvagMedFraga: string) {
+  if (!arTackFran(sokvagMedFraga)) return
+  try {
+    window.sessionStorage.setItem(FORE_KOP_NYCKEL, sokvagMedFraga)
+  } catch {
+    // Privat läge eller blockerad lagring: tacksidan får då rummets start.
+  }
+}
+
+/** Sidan före köpet, prövad igen när den läses. Null utan sparad sida. */
+export function sidaForeKop(): string | null {
+  try {
+    const v = window.sessionStorage.getItem(FORE_KOP_NYCKEL)
+    return arTackFran(v) ? v : null
+  } catch {
+    return null
+  }
+}
 
 /** Senaste vanliga dashboardsida i den här sidladdningen. */
 let senasteRum: string | null = null
