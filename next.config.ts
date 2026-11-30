@@ -25,6 +25,22 @@ const YOUTUBE_KORTLANKAR = [
     destination: `/verktyg/rekryteringstester/prova?typ=matris&${YT_UTM}&utm_campaign=matrigma&utm_content=kommentar`,
     permanent: false,
   },
+  // Film 2, Alva Labs logiktest. Kampanjnamnet alva-labs är saas-leads (samma som i filmens manus).
+  {
+    source: '/yt/alva',
+    destination: `/verktyg/rekryteringstester/prova?typ=matris&mitt_test=alva&${YT_UTM}&utm_campaign=alva-labs&utm_content=beskrivning`,
+    permanent: false,
+  },
+  {
+    source: '/yt/alva-guide',
+    destination: `/artiklar/alva-labs-logiktest?${YT_UTM}&utm_campaign=alva-labs&utm_content=beskrivning`,
+    permanent: false,
+  },
+  {
+    source: '/yt/alva-ova',
+    destination: `/verktyg/rekryteringstester/prova?typ=matris&mitt_test=alva&${YT_UTM}&utm_campaign=alva-labs&utm_content=kommentar`,
+    permanent: false,
+  },
 ]
 
 const nextConfig: NextConfig = {
