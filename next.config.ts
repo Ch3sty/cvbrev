@@ -1,5 +1,32 @@
 import type { NextConfig } from "next";
 
+// Korta adresser till länkarna i YouTube-filmernas beskrivningar och fästa
+// kommentarer: jobbcoach.ai/yt/<namn>. De långa adresserna med utm-märkning
+// såg ut som skräp i beskrivningen (ägaren 2026-11-30), och en extern
+// förkortningstjänst ger sämre förtroende och ett beroende vi inte vill ha.
+// Tillfälliga (307) så att ett mål kan bytas utan att webbläsare minns det
+// gamla. utm_campaign är filmens kampanjnamn, utm_content säger var länken
+// stod. En ny film får sina rader här och i filmens manus (video/).
+// Vaktas av src/lib/seo/__tests__/kortlankar.test.ts.
+const YT_UTM = 'utm_source=youtube&utm_medium=video'
+const YOUTUBE_KORTLANKAR = [
+  {
+    source: '/yt/matrigma',
+    destination: `/verktyg/rekryteringstester/prova?typ=matris&${YT_UTM}&utm_campaign=matrigma&utm_content=beskrivning`,
+    permanent: false,
+  },
+  {
+    source: '/yt/matrigma-guide',
+    destination: `/artiklar/matrigma-test?${YT_UTM}&utm_campaign=matrigma&utm_content=beskrivning`,
+    permanent: false,
+  },
+  {
+    source: '/yt/matrigma-ova',
+    destination: `/verktyg/rekryteringstester/prova?typ=matris&${YT_UTM}&utm_campaign=matrigma&utm_content=kommentar`,
+    permanent: false,
+  },
+]
+
 const nextConfig: NextConfig = {
   // Byggkatalogen går att flytta med NEXT_DIST_DIR. Utan den ligger bygget i
   // .next, precis som förut, och Vercel rör aldrig variabeln. Den finns för
@@ -158,6 +185,7 @@ const nextConfig: NextConfig = {
         destination: 'https://www.jobbcoach.ai/:path*',
         permanent: true,
       },
+      ...YOUTUBE_KORTLANKAR,
       // Gästinbjudningarna och den kortkrävande provperioden är borttagna
       // (ägarens beslut 2026-09-22). Adresserna levde i mejl och externa
       // länkar, så de pekas om till prissidan i stället för att ge 404.
