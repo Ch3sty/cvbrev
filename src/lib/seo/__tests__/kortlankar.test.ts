@@ -21,7 +21,7 @@ const malFinns = (sokvag: string) => {
 describe('korta adresser för YouTube', () => {
   it('finns för filmerna som är ute eller på väg ut', async () => {
     const lista = (await nextConfig.redirects!()) as Rad[]
-    for (const kalla of ['/yt/matrigma', '/yt/matrigma-guide', '/yt/matrigma-ova', '/yt/alva', '/yt/alva-guide', '/yt/alva-ova']) {
+    for (const kalla of ['/yt/matrigma', '/yt/matrigma-guide', '/yt/matrigma-ova', '/yt/alva', '/yt/alva-guide', '/yt/alva-ova', '/yt/logiktest', '/yt/logiktest-guide', '/yt/logiktest-ova']) {
       expect(lista.filter((r) => r.source === kalla), kalla).toHaveLength(1)
     }
   })

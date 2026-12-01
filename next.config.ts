@@ -12,7 +12,7 @@ const YT_UTM = 'utm_source=youtube&utm_medium=video'
 const YOUTUBE_KORTLANKAR = [
   {
     source: '/yt/matrigma',
-    destination: `/verktyg/rekryteringstester/prova?typ=matris&${YT_UTM}&utm_campaign=matrigma&utm_content=beskrivning`,
+    destination: `/verktyg/rekryteringstester/prova?typ=matris&mitt_test=matrigma&${YT_UTM}&utm_campaign=matrigma&utm_content=beskrivning`,
     permanent: false,
   },
   {
@@ -22,7 +22,7 @@ const YOUTUBE_KORTLANKAR = [
   },
   {
     source: '/yt/matrigma-ova',
-    destination: `/verktyg/rekryteringstester/prova?typ=matris&${YT_UTM}&utm_campaign=matrigma&utm_content=kommentar`,
+    destination: `/verktyg/rekryteringstester/prova?typ=matris&mitt_test=matrigma&${YT_UTM}&utm_campaign=matrigma&utm_content=kommentar`,
     permanent: false,
   },
   // Film 2, Alva Labs logiktest. Kampanjnamnet alva-labs är saas-leads (samma som i filmens manus).
@@ -39,6 +39,23 @@ const YOUTUBE_KORTLANKAR = [
   {
     source: '/yt/alva-ova',
     destination: `/verktyg/rekryteringstester/prova?typ=matris&mitt_test=alva&${YT_UTM}&utm_campaign=alva-labs&utm_content=kommentar`,
+    permanent: false,
+  },
+  // Film 3, Logiktest (navfilmen, gäller inget enskilt test). Därför utan
+  // mitt_test: provet ska inte anta Matrigma eller Alva åt besökaren.
+  {
+    source: '/yt/logiktest',
+    destination: `/verktyg/rekryteringstester/prova?typ=matris&${YT_UTM}&utm_campaign=logiktest&utm_content=beskrivning`,
+    permanent: false,
+  },
+  {
+    source: '/yt/logiktest-guide',
+    destination: `/artiklar/logiska-tester?${YT_UTM}&utm_campaign=logiktest&utm_content=beskrivning`,
+    permanent: false,
+  },
+  {
+    source: '/yt/logiktest-ova',
+    destination: `/verktyg/rekryteringstester/prova?typ=matris&${YT_UTM}&utm_campaign=logiktest&utm_content=kommentar`,
     permanent: false,
   },
 ]
