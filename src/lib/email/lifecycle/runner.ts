@@ -16,6 +16,7 @@ import { PLAN_BY_KEY, foregaendeDragning } from '@/lib/plans/plans';
 import { scheduleEmail, sendAfterStockholm, isoWeekKey } from './schedule';
 import { valjTraningsmejl } from './traningsmejl';
 import { giltigMejladress } from '../omgang';
+import { skapaTakt, skickaMedForsok, SANDNING_MELLANRUM_MS } from '../resendTakt';
 
 /** Avsändaren som redan är verifierad för domänen i Resend. */
 export const LIFECYCLE_FROM = 'Jobbcoach.ai <noreply@jobbcoach.ai>';
@@ -23,7 +24,12 @@ export const LIFECYCLE_FROM = 'Jobbcoach.ai <noreply@jobbcoach.ai>';
 const MAX_DUE = 150;
 const MAX_ATTEMPTS = 3;
 const CHUNK_SIZE = 10;
-const TIME_BUDGET_MS = 40_000;
+// Runnern startar några sekunder in i morgonkörningen och följs av win-back,
+// notiser och rensning, och en omgång kan dra över budgeten med de nya
+// försöken vid hastighetsgränsen (resendTakt.ts). 30 s lämnar marginal mot
+// funktionens 60 s. I takten fem i sekunden hinner den ungefär MAX_DUE rader;
+// det som blir kvar tas nästa morgon (dagsmejl avbryts då, se inaktuellDag).
+const TIME_BUDGET_MS = 30_000;
 
 /** Dagar utan inloggning då veckosammanfattningen slutar skickas av sig själv. */
 const DIGEST_INACTIVE_DAYS = 28;
@@ -77,6 +83,24 @@ export function schemalaggTill(skickaVid: string | undefined, now: Date = new Da
 }
 
 /**
+ * Är mejlets datumsuffix (komigang_2026-12-02, pass_dag2_2026-12-02 och
+ * övriga dagsmejl) en annan dag än i dag i svensk tid? Dagsmejlen
+ * schemaläggs till samma morgons körning och gäller bara den dagen. En rad
+ * som föll och står kvar till nästa morgon (attempts under MAX_ATTEMPTS)
+ * hade annars gått ut en dag för sent: komigang i dubbel upplaga bredvid
+ * dagens nya rad, eller paket_fornyas som säger "i morgon" samma dag som
+ * dragningen. Träningsmejlen hade redan egen spärr (traning.ts); komigang
+ * och paket_fornyas saknade den. Veckosuffix (2026w49) och eventsuffix rörs
+ * inte.
+ */
+export function inaktuellDag(emailType: string, now: Date = new Date()): boolean {
+  const m = emailType.match(/_(\d{4}-\d{2}-\d{2})$/);
+  if (!m) return false;
+  const idag = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockholm' }).format(now);
+  return m[1] !== idag;
+}
+
+/**
  * Skickar ett schemalagt mail. Returnerar vad som hände så räknarna i
  * RunnerResult kan hållas på ett ställe.
  */
@@ -84,11 +108,18 @@ async function processRow(
   admin: AnySupabase,
   resend: Resend,
   row: ScheduleRow,
-  profiles: Map<string, LifecycleProfile>
+  profiles: Map<string, LifecycleProfile>,
+  takt?: () => Promise<void>,
+  now: Date = new Date()
 ): Promise<'sent' | 'canceled' | 'failed'> {
   const template = resolveLifecycleEmail(row.email_type);
   if (!template) {
     await cancelRow(admin, row.id, 'unknown_email_type');
+    return 'canceled';
+  }
+
+  if (inaktuellDag(row.email_type, now)) {
+    await cancelRow(admin, row.id, 'inaktuell_dag');
     return 'canceled';
   }
 
@@ -139,14 +170,20 @@ async function processRow(
   }
 
   const scheduledAt = schemalaggTill(rendered.skickaVid);
-  const { data, error } = await resend.emails.send({
-    from: LIFECYCLE_FROM,
-    to: [profile.email],
-    subject: rendered.subject,
-    html: rendered.html,
-    tags: lifecycleTags(row.email_type),
-    ...(scheduledAt ? { scheduledAt } : {}),
-  });
+  // Takten delas av körningens parallella rader (resendTakt.ts), och ett svar
+  // med hastighetsgränsen prövas igen efter en kort väntan.
+  const { data, error } = await skickaMedForsok(
+    () =>
+      resend.emails.send({
+        from: LIFECYCLE_FROM,
+        to: [profile.email!],
+        subject: rendered.subject,
+        html: rendered.html,
+        tags: lifecycleTags(row.email_type),
+        ...(scheduledAt ? { scheduledAt } : {}),
+      }),
+    { takt }
+  );
 
   if (error) {
     // Ämnet står med i felet, så ett försök som stoppades går att läsa i
@@ -221,6 +258,9 @@ export async function runLifecycleEmails(
   const resend = new Resend(process.env.RESEND_API_KEY);
   const startedAt = Date.now();
   const result: RunnerResult = { due: 0, sent: 0, canceled: 0, failed: 0 };
+  // Raderna i en omgång förbereds parallellt men sändningarna går i takt,
+  // högst fem i sekunden (resendTakt.ts).
+  const takt = skapaTakt(SANDNING_MELLANRUM_MS);
 
   const { data: dueRows, error } = await (admin as any)
     .from('email_schedule')
@@ -261,7 +301,7 @@ export async function runLifecycleEmails(
     const chunk = rows.slice(i, i + CHUNK_SIZE);
     const outcomes = await Promise.all(
       chunk.map((row) =>
-        processRow(admin, resend, row, profiles).catch((error: any) => {
+        processRow(admin, resend, row, profiles, takt).catch((error: any) => {
           console.error(`[lifecycle] oväntat fel på ${row.id}:`, error?.message);
           return 'failed' as const;
         })

@@ -118,3 +118,22 @@ export function subscriptionPeriodEnd(subscription: unknown): number | null {
   }
   return null
 }
+
+/**
+ * Prenumerationen som den står efter att första fakturan betalats.
+ *
+ * invoice.payment_succeeded kan komma före customer.subscription.updated.
+ * Hämtar webhooken prenumerationen i den sekunden står den kvar som
+ * incomplete, fast fakturan är betald och Stripe strax sätter den till
+ * active. Så gick det för en av två Cyber Monday-köpare 2026-11-30:
+ * fakturagrenen såg incomplete, scopet blev null och paket_started_at
+ * skrevs aldrig; subscription.updated en sekund senare satte resten men
+ * inte datumet. En betald första faktura (subscription_create) gör
+ * prenumerationen aktiv, så den räknas som active här. Allt annat lämnas
+ * orört.
+ */
+export function medBetaldForstaFaktura<T extends { status: string }>(subscription: T, invoice: unknown): T {
+  if (subscription.status !== 'incomplete') return subscription
+  if (!isObj(invoice) || invoice.status !== 'paid' || invoice.billing_reason !== 'subscription_create') return subscription
+  return { ...subscription, status: 'active' } as T
+}

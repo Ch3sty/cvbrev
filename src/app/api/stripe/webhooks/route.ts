@@ -26,6 +26,7 @@ import {
 import {
   invoicePeriod,
   invoiceSubscriptionId,
+  medBetaldForstaFaktura,
   subscriptionPeriodEnd,
 } from '@/lib/stripe/invoiceFields';
 
@@ -351,7 +352,14 @@ export async function POST(request: Request) {
         case 'invoice.payment_succeeded':
              console.log(`Handling invoice event: ${event.type}`);
              if (customerId && relevantSubscriptionId) {
-                 const fullSubscription = await stripe.subscriptions.retrieve(relevantSubscriptionId);
+                 // Fakturan kan komma före subscription.updated, och då står
+                 // prenumerationen ännu som incomplete. En betald första
+                 // faktura räknas som active (invoiceFields.ts), annars blir
+                 // scopet null och paket_started_at skrivs aldrig.
+                 const fullSubscription = medBetaldForstaFaktura(
+                     await stripe.subscriptions.retrieve(relevantSubscriptionId),
+                     eventData
+                 );
                  // Anropa den uppdaterade funktionen som nu sätter subscription_tier
                  const updated = await updateUserSubscription(customerId, fullSubscription);
 

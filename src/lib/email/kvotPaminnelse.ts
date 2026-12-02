@@ -11,6 +11,7 @@
 import type { Resend } from 'resend';
 import { generateQuotaBackEmail, kvotensFeature } from '@/lib/email/quota-back';
 import { userHasAccess } from '@/lib/supabase/premiumAccess';
+import { skickaMedForsok } from '@/lib/email/resendTakt';
 
 export interface KvotPaminnelseResultat {
   success: true;
@@ -56,16 +57,20 @@ export async function skickaKvotPaminnelser(
       // Taggar följer med till Resends webhook-events så statistiken
       // kan grupperas per mailtyp/funktion (endast a-z0-9_- tillåts).
       const featureTag = reminder.feature.replace(/[^a-zA-Z0-9_-]/g, '_');
-      const { data: sendData, error: sendError } = await resend.emails.send({
-        from: 'Jobbcoach.ai <noreply@jobbcoach.ai>',
-        to: [profile.email],
-        subject,
-        html,
-        tags: [
-          { name: 'type', value: 'quota_back' },
-          { name: 'feature', value: featureTag },
-        ],
-      });
+      // Samma morgonminut som runnern och utskicken: ett svar med Resends
+      // hastighetsgräns prövas igen efter en kort väntan (resendTakt.ts).
+      const { data: sendData, error: sendError } = await skickaMedForsok(() =>
+        resend.emails.send({
+          from: 'Jobbcoach.ai <noreply@jobbcoach.ai>',
+          to: [profile.email],
+          subject,
+          html,
+          tags: [
+            { name: 'type', value: 'quota_back' },
+            { name: 'feature', value: featureTag },
+          ],
+        })
+      );
       if (sendError) {
         console.error('[Quota Reminders] Send failed for', reminder.id, sendError);
         continue; // lämna osänd, försöks igen imorgon
