@@ -17,8 +17,7 @@
 import Link from 'next/link'
 import { BREV_FAQ_ITEMS } from './components/brev-faq-data'
 import RedirectLoggedIn from '@/components/auth/RedirectLoggedIn'
-import { SALD_PLAN, paketKort, paketNamn, prisPeriod } from '@/lib/plans/plans'
-import { KampanjVarianter } from '@/components/kampanj/Kampanj'
+import { SALD_PLAN, paketKort, prisPeriod } from '@/lib/plans/plans'
 import { PREVIEW_PARAGRAPHS } from '@/lib/letters/public-draft-tal'
 import { FREE_LETTERS_PER_ACCOUNT } from '@/lib/quota/quotaService'
 import { storForst, talOrd } from '@/components/publikt/talord'
@@ -681,15 +680,11 @@ export default function PersonligtBrevSida() {
 
         {/* 8. Premium */}
         <Sektion botten="golv" luft="tat">
+          {/* Släpp 2: etiketten är bara paketets namn (standard i PremiumO).
+              Priset står i prislappen, gratisknappen och länken utanför den. */}
           <PremiumO
-            etikett={
-              // Priset följer kampanjen som biljetten under (kampanjmärket 2026-11-23).
-              <>
-                {/* Under en kampanj bär biljetten bredvid priset: etiketten säger då bara
-                    paketets namn, annars stod priset två gånger med märket mitt i versalraden. */}
-                <KampanjVarianter ord={`${paketNamn(SALD_PLAN)}, ${PRIS}`} kampanj={() => paketNamn(SALD_PLAN)} />
-              </>
-            }
+            lapp
+            gratis
             rubrik="Ditt nästa brev tar tre minuter, inte tre timmar."
             text={`Första brevet är gratis och kräver ingen kortuppgift, sedan ett var sjunde dag. Personliga brev utan tak, alla mallar och nedladdning som PDF och Word ingår i ${PREMIUM}.`}
             uppsagning

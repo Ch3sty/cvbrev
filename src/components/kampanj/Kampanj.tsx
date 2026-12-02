@@ -48,7 +48,9 @@ export function KampanjHuvud() {
 /**
  * Ordinarie innehåll och en variant per kampanj som är kvar. Utan kampanjer
  * kvar blir det bara det ordinarie, utan omslag. Utan `ord` ritas ingen
- * ordinarie variant alls. `som="div"` för block-innehåll.
+ * ordinarie variant alls. Utan `kampanj` ritas bara den ordinarie, som döljs
+ * medan en kampanj pågår (lappens topp och talong, 2026-11-23).
+ * `som="div"` för block-innehåll.
  */
 export function KampanjVarianter({
   ord,
@@ -56,7 +58,7 @@ export function KampanjVarianter({
   som = 'span',
 }: {
   ord?: ReactNode
-  kampanj: (k: Kampanj) => ReactNode
+  kampanj?: (k: Kampanj) => ReactNode
   som?: 'span' | 'div'
 }) {
   const kvar = kampanjerKvar(new Date())
@@ -65,11 +67,13 @@ export function KampanjVarianter({
   return (
     <>
       {ord !== undefined ? <Tagg data-kv="ord">{ord}</Tagg> : null}
-      {kvar.map((k) => (
-        <Tagg key={k.nyckel} data-kv={k.nyckel}>
-          {kampanj(k)}
-        </Tagg>
-      ))}
+      {kampanj
+        ? kvar.map((k) => (
+            <Tagg key={k.nyckel} data-kv={k.nyckel}>
+              {kampanj(k)}
+            </Tagg>
+          ))
+        : null}
     </>
   )
 }

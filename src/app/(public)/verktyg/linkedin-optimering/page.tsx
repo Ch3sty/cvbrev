@@ -28,7 +28,11 @@ import {
   Svav,
   Ikon,
   LankBricka,
+  knappKlass,
 } from '@/components/publikt/v3'
+import PriserKopKnapp from '@/app/(public)/priser/components/PriserKopKnapp'
+import { KampanjVarianter } from '@/components/kampanj/Kampanj'
+import { PAKET_KORT } from '@/components/pricing/paket-copy'
 import LinkedinOptimeringLiveDemo, { POANG_RUBRIK, Profil, RubrikEfter, SARA_RUBRIK_FORE } from './components/LinkedinOptimeringLiveDemo'
 import { LINKEDIN_OPTIMERING_FAQ_ITEMS } from './components/linkedin-optimering-faq-data'
 import RedirectLoggedIn from '@/components/auth/RedirectLoggedIn'
@@ -517,17 +521,32 @@ export default function LinkedinOptimeringSida() {
 
         {/* 7. Premium och länkbrickorna */}
         <Sektion id="premium">
+          {/* Släpp 2: verktyget kräver Premium, så lappen bär köpknappen.
+              Sidans två länkar står kvar till vänster med samma texter och
+              adresser, den första som glasknapp, och noten flyttar dit. */}
           <PremiumO
+            lapp
             rubrik="Sluta vara osynlig. Börja synas i dag."
             text={`LinkedIn-optimeringen ingår i ${paketNamn(SALD_PLAN)}, tillsammans med alla CV-mallar, CV-analysens alla förslag, personliga brev utan tak och rekryteringstesterna. Säg upp när du vill. Vi loggar aldrig in på din LinkedIn, du klistrar in texten själv.`}
-            uppsagning
-            knapp={
+            vagrad={
               <>
-                <Knapp href="/register">Optimera min profil</Knapp>
+                <Knapp href="/register" variant="glas">
+                  Optimera min profil
+                </Knapp>
                 <TextLank href="#sa-funkar-det">Se hur det fungerar</TextLank>
               </>
             }
-            not="Utan Premium ser du exemplet här på sidan och kan skapa ett konto, men inte köra optimeringen på din egen profil."
+            vagnot="Utan Premium ser du exemplet här på sidan och kan skapa ett konto, men inte köra optimeringen på din egen profil."
+            knapp={
+              <PriserKopKnapp
+                cta="secondary"
+                etikett={<KampanjVarianter ord={PAKET_KORT.allt.knapp} kampanj={(k) => k.copy.prisKnapp} />}
+                klass={knappKlass({})}
+                yta="public_linkedin"
+                plats="linkedin"
+              />
+            }
+            not={PAKET_KORT.allt.fotnot}
             punkter={[
               'LinkedIn-profilen omskriven, i båda lägena och så ofta du vill',
               `${TEMPLATE_COUNT} CV-mallar och CV-analysens alla förslag`,

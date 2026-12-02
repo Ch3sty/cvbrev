@@ -586,3 +586,149 @@ span.p3-nr.p3-nr-vagg { color: var(--vagg-ink); }
 .p3-premium p:is(.p3-h1, .p3-h2, .p3-h3) { color: #fff; }
 /* Rubrik satt som stycke (p.p3-h2) på papper: grundens regel för stycken gav den textgrått. Rubriker är bläck. */
 :is(.p3-kort, .p3-lyft, .p3-svav, .p3-traff, .p3-papper) p:is(.p3-h1, .p3-h2, .p3-h3) { color: var(--ink-1); }
+
+/* =============================================================================
+   ORDINARIE LÄGET AV SÄLJYTORNA (släpp 2, beslut-ordinarie-premium-v2 och
+   skiss-ordinarie-premium-2026-11-23, byggd 2026-12-02)
+
+   En biljett, två lägen. Kampanjen är natt med koppar (kampanj.css, orörd).
+   Vardagen är samma biljett i papper: lappen från prissidan, på de
+   Premium-öar som ber om den (PremiumO lapp, klassen ob-o).
+
+   Lappens ordning är densamma i alla bredder och densamma som på prissidan:
+   toppen med namnet, priset, knappen, och under perforeringen talongen med
+   de fyra delarna. Talongen är en remsa i delarnas färger, utan klack och
+   utan knappform, så att inget i den ser tryckbart ut.
+
+   Allt som ändrar öarna gäller bara utan kampanj: html:not([data-kampanj]).
+   Toppen och talongen ritas genom KampanjVarianter med bara den ordinarie
+   varianten. Utan kampanjer kvar har de inget omslag; medan en kampanj finns
+   kvar ligger de i ett omslag med data-kv="ord", som här blir display:
+   contents så att lappens rutnät ser samma barn i båda fallen.
+   ============================================================================= */
+
+/* ---------- den ordinarie prisraden (ob = ordinarie biljett) ---------- */
+.ob { display: grid; gap: 0; font-family: Inter, system-ui, sans-serif; font-weight: 400; letter-spacing: 0; line-height: 1.4; text-align: left; color: var(--ink-1); }
+.ob-prisrad { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 16px; }
+.ob-belopp { font-family: var(--disp); font-weight: 800; font-size: 68px; line-height: .86; letter-spacing: -0.04em; white-space: nowrap; color: var(--ink-1); }
+.ob-bredvid { display: grid; gap: 8px; justify-items: start; padding-bottom: 2px; }
+.ob-period { font-family: var(--disp); font-weight: 700; font-size: 22px; line-height: 1; letter-spacing: -0.01em; color: var(--ink-2); white-space: nowrap; }
+.ob-pill { display: inline-flex; align-items: center; min-height: 26px; padding: 2px 10px; border-radius: 999px; font-size: 13px; line-height: 1.2; font-weight: 700; white-space: nowrap; background: var(--ton); color: var(--ton-ink); }
+@media (max-width: 479px) { .ob-bredvid { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; flex-basis: 100%; } }
+@media (max-width: 359px) { .ob-belopp { font-size: 58px; } }
+@media (min-width: 900px) {
+  .ob-belopp { font-size: 88px; }
+  .ob-period { font-size: 26px; }
+}
+/* Direkt på en vägg (artikelns slutkort): samma rad i ljus text. */
+.ob.ob-vagg, .ob.ob-vagg .ob-belopp { color: #fff; }
+.ob-vagg .ob-period { color: var(--vagg-mjuk); }
+.ob-vagg .ob-pill { background: none; color: var(--vagg-ink); border: 2px solid var(--vagg-svag); }
+
+/* ---------- lappens topp: paketets namn och villkoret ---------- */
+.ob-topp { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin: 0 -18px; padding: 13px 18px; background: var(--vagg); color: var(--vagg-mjuk); font-size: 14px; line-height: 1.3; }
+.ob-topp b { font-family: var(--disp); font-weight: 800; font-size: 18px; letter-spacing: -0.01em; color: var(--vagg-ink); }
+@media (max-width: 479px) { .ob-topp { font-size: 13px; } .ob-topp b { font-size: 16.5px; } }
+
+/* ---------- talongen: de fyra delarna, under perforeringen ---------- */
+.ob-delar { display: grid; gap: 10px; align-content: start; }
+.ob-lage { font-size: 12.5px; line-height: 1.3; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--koppar-ink); }
+/* Remsan: en sammanhängande list i delarnas färger. Ingen klack, ingen kant,
+   inga mellanrum: fyra fält i en list läses som en märkning, inte som knappar. */
+.ob-remsa { display: flex; height: 40px; border-radius: 12px; overflow: hidden; }
+.ob-remsa > span { display: grid; place-items: center; flex: 1 1 0; min-width: 0; background: var(--d-2); color: #fff; }
+.ob-remsa > span + span { border-left: 2px solid var(--papper-2); }
+.ob-remsa svg { width: 21px; height: 21px; }
+.ob-remsa [data-del="tran"] { --d-2: #2B3470; }
+.ob-remsa [data-del="cv"] { --d-2: #1D4D51; }
+.ob-remsa [data-del="brev"] { --d-2: #56284A; }
+.ob-remsa [data-del="jobb"] { --d-2: #2A4C37; }
+.ob-namn { font-size: 14px; line-height: 1.45; font-weight: 500; color: var(--ink-2); }
+
+/* =============================================================================
+   PREMIUM-ÖN MED LAPP (ob-o): det du får till vänster, lappen till höger
+   ============================================================================= */
+/* Omslaget kring toppen och talongen medan en kampanj finns kvar (se ovan). */
+html:not([data-kampanj]) .p3-premium.ob-o .p3-premium-kop > div[data-kv="ord"] { display: contents; }
+html:not([data-kampanj]) .p3-premium.ob-o::after { content: ''; position: absolute; z-index: -1; left: -170px; bottom: -280px; width: 520px; height: 520px; border-radius: 50%; background: var(--vagg); }
+html:not([data-kampanj]) .p3-premium.ob-o .p3-premium-rad > * { min-width: 0; }
+html:not([data-kampanj]) .p3-premium.ob-o .p3-premium-kop { position: relative; overflow: hidden; margin-top: 26px; padding: 0 18px 20px; border-radius: 26px; background: var(--papper); color: var(--ink-1); border: 2px solid var(--kant); border-bottom: 7px solid var(--kant-stark); }
+html:not([data-kampanj]) .p3-premium.ob-o .p3-premium-kop > p.p3-pris { margin: 20px 0 0; font-size: inherit; line-height: inherit; letter-spacing: 0; color: var(--ink-1); }
+html:not([data-kampanj]) .p3-premium.ob-o .p3-premium-kop > .p3-knapprad { margin-top: 18px; gap: 4px 22px; }
+html:not([data-kampanj]) .p3-premium.ob-o .p3-premium-kop > .p3-knapprad > .p3-knapp { width: 100%; }
+html:not([data-kampanj]) .p3-premium.ob-o .p3-premium-kop > .p3-knapprad > .p3-lank { margin-top: 8px; }
+html:not([data-kampanj]) .p3-premium.ob-o .p3-premium-kop .p3-lank { color: var(--ink-1); }
+html:not([data-kampanj]) .p3-premium.ob-o .p3-premium-kop .p3-liten { margin-top: 12px; font-size: 13.5px; color: var(--ink-3); }
+html:not([data-kampanj]) .p3-premium.ob-o .p3-premium-kop .ob-delar { margin: 20px -18px -20px; padding: 16px 18px 20px; background: var(--papper-2); border-top: 3px dotted var(--kant-stark); }
+@media (max-width: 479px) { html:not([data-kampanj]) .p3-premium.ob-o .p3-premium-kop > .p3-knapprad > .p3-knapp { white-space: normal; padding: 8px 10px; font-size: 15.5px; } }
+@media (min-width: 900px) {
+  html:not([data-kampanj]) .p3-premium.ob-o .p3-premium-kop { padding: 0 30px 26px; border-radius: 30px; }
+  html:not([data-kampanj]) .p3-premium.ob-o .p3-premium-kop > p.p3-pris { margin-top: 26px; }
+  html:not([data-kampanj]) .p3-premium.ob-o .p3-premium-kop > .p3-knapprad { margin-top: 22px; }
+  html:not([data-kampanj]) .p3-premium.ob-o .p3-premium-kop .ob-delar { margin: 24px -30px -26px; padding: 20px 30px 26px; }
+  .ob-topp { margin: 0 -30px; padding: 15px 30px; }
+  .ob-remsa { height: 44px; }
+  .ob-remsa svg { width: 23px; height: 23px; }
+}
+/* Mellanbredden (700 till 999 px): ön är en spalt och lappen blir bred. Då
+   ligger den som en biljett på längden: köpdelen till vänster, talongen till
+   höger om en stående perforering. */
+@media (min-width: 700px) and (max-width: 999px) {
+  html:not([data-kampanj]) .p3-premium.ob-o:not(.ob-gratis) .p3-premium-kop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 42%); align-content: start; }
+  html:not([data-kampanj]) .p3-premium.ob-o:not(.ob-gratis) .p3-premium-kop > * { grid-column: 1; }
+  html:not([data-kampanj]) .p3-premium.ob-o:not(.ob-gratis) .p3-premium-kop .ob-topp { grid-column: 1 / -1; }
+  html:not([data-kampanj]) .p3-premium.ob-o:not(.ob-gratis) .p3-premium-kop .ob-delar { grid-column: 2; grid-row: 2 / span 8; margin: 0 -18px -20px 24px; padding: 20px 18px 22px 22px; border-top: 0; border-left: 3px dotted var(--kant-stark); align-content: center; }
+}
+@media (min-width: 900px) and (max-width: 999px) {
+  html:not([data-kampanj]) .p3-premium.ob-o:not(.ob-gratis) .p3-premium-kop .ob-delar { margin: 0 -30px -26px 30px; padding: 24px 30px 28px 26px; }
+}
+@media (min-width: 1000px) {
+  html:not([data-kampanj]) .p3-premium.ob-o:not(.ob-gratis) .p3-premium-rad { grid-template-columns: minmax(0, 1fr) minmax(0, 470px); column-gap: 64px; row-gap: 0; align-items: start; }
+  html:not([data-kampanj]) .p3-premium.ob-o:not(.ob-gratis) .p3-premium-text { display: contents; }
+  html:not([data-kampanj]) .p3-premium.ob-o:not(.ob-gratis) .p3-premium-text > * { grid-column: 1; }
+  html:not([data-kampanj]) .p3-premium.ob-o:not(.ob-gratis) .p3-premium-text > * + * { margin-top: 14px; }
+  html:not([data-kampanj]) .p3-premium.ob-o:not(.ob-gratis) .p3-premium-text > .p3-premium-kop { grid-column: 2; grid-row: 1 / span 12; align-self: center; margin-top: 0; }
+  html:not([data-kampanj]) .p3-premium.ob-o:not(.ob-gratis) .p3-premium-rad > .p3-bockar { grid-column: 1; margin-top: 28px; }
+}
+
+/* =============================================================================
+   VERKTYGSÖN MED GRATISKNAPP (ob-o ob-gratis)
+   Gratisknappen och sidans egen länk står till vänster under texten, med
+   exakt dagens texter och adresser. Till höger en liten prislapp utan knapp
+   och utan länk, och under den listan med vad Premium lägger till.
+   Regeln: knappen i lappen köper alltid. Är ytans huvudhandling gratis står
+   den utanför lappen. Kampanjläget för den här formen ritas före nästa
+   kampanj (beslutet, punkt 9).
+   ============================================================================= */
+html:not([data-kampanj]) .p3-premium.ob-gratis .p3-premium-text > .p3-knapprad { margin-top: 24px; }
+.ob-sida { display: grid; gap: 22px; min-width: 0; align-content: start; }
+html:not([data-kampanj]) .p3-premium.ob-gratis .p3-premium-kop { margin-top: 0; max-width: 400px; padding: 0 16px 16px; border-radius: 20px; border-bottom-width: 5px; }
+html:not([data-kampanj]) .p3-premium.ob-gratis .p3-premium-kop > p.p3-pris { margin-top: 14px; }
+html:not([data-kampanj]) .p3-premium.ob-gratis .p3-premium-kop .ob-delar { margin: 14px -16px -16px; padding: 12px 16px 14px; gap: 8px; border-top-width: 2px; }
+.ob-gratis .ob-topp { margin: 0 -16px; padding: 9px 16px; font-size: 13px; }
+.ob-gratis .ob-topp b { font-size: 15.5px; }
+.ob-gratis .ob-prisrad { align-items: center; gap: 6px 14px; }
+.ob-gratis .ob-belopp { font-size: 44px; line-height: .9; }
+.ob-gratis .ob-bredvid { display: grid; gap: 5px; flex-basis: auto; padding-bottom: 0; }
+.ob-gratis .ob-period { font-size: 17px; }
+.ob-gratis .ob-pill { min-height: 22px; padding: 1px 9px; font-size: 12px; }
+.ob-gratis .ob-lage { font-size: 12px; }
+.ob-gratis .ob-remsa { height: 30px; border-radius: 9px; }
+.ob-gratis .ob-remsa svg { width: 17px; height: 17px; }
+.ob-gratis .ob-namn { font-size: 13px; }
+@media (min-width: 700px) and (max-width: 999px) {
+  .ob-gratis .ob-sida { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 28px; align-items: center; }
+}
+@media (min-width: 1000px) {
+  html:not([data-kampanj]) .p3-premium.ob-gratis .p3-premium-rad { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 64px; align-items: center; }
+}
+
+/* =============================================================================
+   LINKEDIN-OPTIMERINGEN (ob-o med vägrad): verktyget kräver Premium, så
+   lappen bär köpknappen. Sidans två länkar står kvar till vänster med samma
+   texter och adresser, den första som glasknapp så att kopparn bara finns i
+   lappen.
+   ============================================================================= */
+.ob-vagrad { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+html:not([data-kampanj]) .p3-premium.ob-o .p3-premium-text > .ob-vagrad { margin-top: 22px; }
+html:not([data-kampanj]) .p3-premium.ob-o .p3-premium-text > .ob-vagnot { max-width: 46ch; font-size: 14px; line-height: 1.45; }

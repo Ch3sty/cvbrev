@@ -568,6 +568,8 @@ export default function Startsidan({ konton }: { konton: number | null }) {
           rubrik={`Allt i ${paketKort()}`}
           text="Alla verktyg, alla nivåer, alla mallar. Mindre än en lunch i månaden, säg upp när du vill."
           punkter={HELA_PAKETET_RADER}
+          // Lappen i ordinarie läge (släpp 2). Knappen står kvar som länk till /priser.
+          lapp
           knapp={{
             // Knappen följer kampanjen som priset ovanför gör (Black Week):
             // utan varianterna stod 99 kr över en knapp med 149 kr.

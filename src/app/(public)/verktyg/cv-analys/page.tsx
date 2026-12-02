@@ -374,7 +374,10 @@ export default function CVAnalysSida() {
 
         {/* 7. Premium */}
         <Sektion id="premium">
+          {/* Släpp 2: prislappen, gratisknappen och länken utanför den. */}
           <PremiumO
+            lapp
+            gratis
             rubrik="Alla förslag, och nya när du har ändrat."
             text={`Läsbarhetspoängen och genomgången i sju delar är gratis för varje CV. Alla förslag från Jobbcoachen, nya förslag efter varje ändring, alla mallar och personliga brev utan tak ingår i ${paketKort()}.`}
             uppsagning

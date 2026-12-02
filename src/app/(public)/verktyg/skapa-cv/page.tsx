@@ -538,7 +538,10 @@ export default function SkapaCvSida() {
 
         {/* 7. Premium */}
         <Sektion luft="utan-topp" id="premium">
+          {/* Släpp 2: prislappen, gratisknappen och länken utanför den. */}
           <PremiumO
+            lapp
+            gratis
             rubrik="Skapa ditt CV gratis på minuter."
             text={`Skriv direkt på arket, låt Jobbcoachen föreslå punkterna och ladda ner i en mall som systemen kan läsa. Du börjar gratis utan kortuppgift. Alla ${TEMPLATE_COUNT} mallar, Word i alla ${WORD_TEMPLATE_COUNT} Word-mallar, CV-analysens alla förslag och nedladdning utan tak ingår i ${paketKort()}.`}
             uppsagning

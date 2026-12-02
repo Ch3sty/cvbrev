@@ -35,7 +35,10 @@ describe('testsidans pris följer kampanjen', () => {
     expect(SIDA).not.toMatch(/[^=]\{PRIS\}/)
     const kort = SIDA.slice(SIDA.indexOf('tar bort taket'), SIDA.indexOf('tar bort taket') + 400)
     expect(kort).toContain('<MedKampanjPris text={PRIS} />')
-    expect(SIDA.match(/<MedKampanjPris text=\{PRIS\} \/>/g)?.length).toBe(3)
+    // Två i löptexten. Premium-öns etikett bar det tredje priset till och med
+    // släpp 2 (2026-12-02); nu är etiketten bara namnet och priset står i
+    // prislappen, som följer kampanjen genom PrisRad.
+    expect(SIDA.match(/<MedKampanjPris text=\{PRIS\} \/>/g)?.length).toBe(2)
   })
 
   it('Black Week: kampanjvarianten säger 99 kr och väljs av huvudskriptet', () => {

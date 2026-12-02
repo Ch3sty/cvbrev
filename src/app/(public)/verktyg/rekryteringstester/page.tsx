@@ -1410,27 +1410,27 @@ export default function RekryteringstesterSida() {
 
         {/* 10. Premium-avslutet */}
         <Sektion>
+          {/* Släpp 2: etiketten är bara paketets namn (standard i PremiumO).
+              Priset står i prislappen. Gratisknappen och länken står i en
+              knapprad utanför den, med samma texter och adresser som förut. */}
           <PremiumO
-            etikett={
-              <>
-                {paketNamn(SALD_PLAN)}, <MedKampanjPris text={PRIS} />
-              </>
-            }
+            lapp
+            gratis
             rubrik="Träna nu. Kom förberedd sen."
             text={`${PROV_RAD} Avancerad och expertnivå, övningsprov mot klockan och din utveckling över tid ingår i ${PREMIUM}.`}
-            uppsagning
-            knapp={{ text: 'Starta gratis test', href: PROVA }}
+            knapp={
+              <>
+                <Knapp href={PROVA}>Starta gratis test</Knapp>
+                <TextLank href="#sa-funkar-det">Se hur det fungerar</TextLank>
+              </>
+            }
             punkter={[
               'Avancerad nivå och expertnivå',
               'Övningsprov mot klockan, i provens format',
               `Det fördjupade personlighetstestet, ${T.personlighetFordjupad.fragor} påståenden`,
               'Din utveckling över tid och hela historiken',
             ]}
-          >
-            <p className="rt-premlank">
-              <TextLank href="#sa-funkar-det">Se hur det fungerar</TextLank>
-            </p>
-          </PremiumO>
+          />
         </Sektion>
 
         {/* 11. Frågorna */}

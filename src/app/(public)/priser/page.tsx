@@ -52,6 +52,7 @@ import { KampanjVarianter } from '@/components/kampanj/Kampanj'
 import { KAMPANJ_ORD } from '@/lib/kampanj/kampanj'
 import { TESTTAL, PROV_MINUTER } from '@/components/publikt/testtal'
 import PriserKopKnapp from './components/PriserKopKnapp'
+import PrisH1 from './components/PrisH1'
 import PriserMatning from './components/PriserMatning'
 import {
   COMPARISON,
@@ -76,7 +77,7 @@ import {
 import { RUM_NAMN } from '@/lib/rum/copy'
 import { BREV_MALL_ANTAL } from '@/components/publikt/brevmallar'
 import { GRATISNIVA } from '@/lib/traning/gratisniva'
-import { SALD_PLAN, paketMedPris, prisPeriod } from '@/lib/plans/plans'
+import { SALD_PLAN, prisPeriod } from '@/lib/plans/plans'
 import { FREE_CV_EXPORTS, FREE_TEMPLATE_COUNT } from '@/lib/cv/template-antal'
 import { FREE_TIER_JOB_LIMIT, JOB_MATCHES_PER_RUN } from '@/lib/jobmatching/freeLimit'
 import { FREE_LETTERS_PER_ACCOUNT } from '@/lib/quota/quotaService'
@@ -296,7 +297,9 @@ export default function PriserSida() {
               )}
             />
           }
-          h1={paketMedPris(SALD_PLAN)}
+          // Textinnehållet är exakt paketMedPris(SALD_PLAN) (SEO-villkor 2, testet i
+          // components/__tests__/PrisH1.test.tsx). Priset står i egna spann för radbrytningen.
+          h1={<PrisH1 />}
           varde={
             <>
               <b>Rekryteringstester, CV, personliga brev och Jobbsöket med jobbmatchning, sökta tjänster och Jobbcoachen</b>
@@ -306,11 +309,11 @@ export default function PriserSida() {
           bild={
             <div className="pr-lapp km-yta">
               <div className="pr-lapp-topp">
-                <b>{PAKET_KORT.allt.namn}</b>
+                <b>{PAKET_KORT.allt.namn}</b>{' '}
                 <span>{FORTROENDE[0].rubrik}</span>
               </div>
               <div className="pr-lapp-kropp">
-                <PrisRad paPapper utanUppsagningIKampanj className="pr-lapp-pris" />
+                <PrisRad paPapper utanUppsagningIKampanj form="ob" className="pr-lapp-pris" />
                 <PriserKopKnapp primar etikett={KNAPP} klass={KOPPAR_BRED} />
                 <p className="p3-liten pr-lapp-not">
                   <KampanjVarianter ord={PAKET_KORT.allt.fotnot} kampanj={(k) => k.copy.prisFotnot} />
@@ -321,6 +324,11 @@ export default function PriserSida() {
             </div>
           }
         >
+          {/* Släpp 2: köpknappen direkt under värdemeningen, bara under 1000 px,
+              där lappen ligger under första skärmen (priser.css, pr-kop-tel). */}
+          <div className="pr-kop-tel">
+            <PriserKopKnapp primar etikett={KNAPP} klass={KOPPAR_BRED} />
+          </div>
           <p className="p3-text">
             Allt är öppet från första minuten. Ingen bindningstid, du säger upp när du vill. Mindre än en lunch i månaden.
           </p>

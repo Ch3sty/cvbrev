@@ -18,6 +18,25 @@
 .pr-ankare { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .p3-hjalte-text > .pr-ankare { margin-top: 18px; }
 
+/* ---------- ordinarie läge, släpp 2 (skiss-ordinarie-premium-2026-11-23) ---------- */
+/* h1 bryts mellan namnet och priset: priset flyttar ned som en enhet. Under
+   360 px, där priset (cirka 315 px) inte ryms på en rad, bryts det inuti men
+   aldrig mitt i "149 kr", så inget kan klippas. Spannen är inline, inte
+   inline-block som i skissen: ett inline-block blir ett eget textblock och
+   rubriken slutar då vara sidans LCP-element (mätt 2026-12-02). */
+.pr-h1-pris { white-space: nowrap; }
+.pr-h1-belopp { white-space: nowrap; }
+@media (max-width: 359px) { .pr-h1-pris { white-space: normal; } }
+/* Köpknappen direkt under värdemeningen, bara där lappen ligger under
+   första skärmen (hjälten är en spalt upp till 1000 px). */
+.pr-kop-tel { display: none; }
+@media (max-width: 999px) { .p3-hjalte-text > .pr-kop-tel { display: block; margin-top: 20px; } }
+/* Under 360 px bröts knapptexten med "månaden" ensam på andra raden. */
+@media (max-width: 359px) { .pr-kop-tel .p3-knapp { font-size: 15px; } }
+/* Lappens prisrad i ny form (ob i v3.css). Beloppet har sin egen storlek. */
+html:not([data-kampanj]) .pr-lapp.km-yta .p3-pris.pr-lapp-pris { font-size: inherit; line-height: inherit; letter-spacing: 0; }
+html:not([data-kampanj]) .p3-vagg .pr-lapp.km-yta .pr-lapp-not { text-align: left; }
+
 /* ---------- prislappen: papper på väggen ---------- */
 .pr-lapp {
   position: relative; width: 100%; max-width: 520px; margin: 0 auto; overflow: hidden;

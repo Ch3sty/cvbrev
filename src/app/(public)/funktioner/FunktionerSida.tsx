@@ -702,6 +702,8 @@ export default function FunktionerSida() {
           rubrik="Alla verktyg, alla nivåer, alla mallar."
           rubrikNiva="p"
           uppsagning
+          // Lappen i ordinarie läge (släpp 2): köpknappen och länken står i lappen.
+          lapp
           knapp={
             /* K7 (saas-lead, SEO JA): köpknappen med prissidans beteende, och
                "Se vad som ingår" kvar som textlänk till /priser med samma ankartext. */

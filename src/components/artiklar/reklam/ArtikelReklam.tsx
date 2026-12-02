@@ -542,7 +542,8 @@ function PremiumKort({
               {text ? <p className="ar-slut-text-p">{text}</p> : null}
               {mellan ? <div>{mellan}</div> : null}
               <Bocklista punkter={punkter} />
-              {pris ? <PrisRad uppsagning /> : null}
+              {/* Släpp 2: prisraden i lappens form, direkt på väggen. Sidokortet är orört. */}
+              {pris ? <PrisRad uppsagning form="ob" vagg /> : null}
               <div className="p3-knapprad">
                 {knapp}
                 <TextLank href={lank.href} data-cta-klick={lank.href}>

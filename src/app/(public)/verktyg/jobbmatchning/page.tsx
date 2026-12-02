@@ -14,8 +14,7 @@
  */
 import { JOBBMATCHNING_FAQ_ITEMS } from './components/jobbmatchning-faq-data'
 import RedirectLoggedIn from '@/components/auth/RedirectLoggedIn'
-import { SALD_PLAN, paketKort, paketNamn, prisPeriod } from '@/lib/plans/plans'
-import { KampanjVarianter } from '@/components/kampanj/Kampanj'
+import { paketKort } from '@/lib/plans/plans'
 import { FREE_TIER_JOB_LIMIT, JOB_MATCHES_PER_RUN } from '@/lib/jobmatching/freeLimit'
 import { NO_RESPONSE_NUDGE_DAYS } from '@/lib/applications/status'
 import { BREV_MALL_ANTAL } from '@/components/publikt/brevmallar'
@@ -506,15 +505,11 @@ export default function JobbmatchningSida() {
 
         {/* 7. Premium-avslutet */}
         <Sektion>
+          {/* Släpp 2: etiketten är bara paketets namn (standard i PremiumO).
+              Priset står i prislappen, gratisknappen och länken utanför den. */}
           <PremiumO
-            etikett={
-              // Priset följer kampanjen som biljetten under (kampanjmärket 2026-11-23).
-              <>
-                {/* Under en kampanj bär biljetten bredvid priset: etiketten säger då bara
-                    paketets namn, annars stod priset två gånger med märket mitt i versalraden. */}
-                <KampanjVarianter ord={`${paketNamn(SALD_PLAN)}, ${prisPeriod(SALD_PLAN)}`} kampanj={() => paketNamn(SALD_PLAN)} />
-              </>
-            }
+            lapp
+            gratis
             rubrik="Hitta ditt nästa jobb automatiskt."
             text={`Ladda upp ditt CV och se dina ${FREE_TIER_JOB_LIMIT} bästa träffar med skälen utskrivna, utan kortuppgift. De ${JOB_MATCHES_PER_RUN} bästa träffarna ingår i ${PREMIUM}, utan bindningstid. Annonserna hämtas tre gånger per dygn, och du söker om med ett tryck när du vill se de senaste.`}
             knapp={
