@@ -69,6 +69,9 @@ export const KONTOTS_NYCKLAR: readonly string[] = [
   'flodesdjup',
   'flodeFran',
   'jc_flodets_ursprung',
+  // Sidan köparen stod på före köpsteget (tacksidan 2026-12-02): en sökväg i
+  // det inloggade kontot, alltså kontots.
+  'jc_sida_fore_kop',
   // Zustand-lagret med persist (src/store/cv-store.ts).
   'cv-store',
 ]

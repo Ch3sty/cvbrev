@@ -54,6 +54,11 @@ const TILLATET = [
   /^app\/dashboard\/\(oversikt\)\//,
   /^hooks\/useUnusedFeatures\.ts$/,
   /^components\/registrering\//,
+  // Tacksidan efter köp (saas-leads och UX:s beslut 2026-11-23): valet är
+  // fjärde signalen för vart köparen landar, efter betalväggen, sidan före
+  // köpet och senaste rummet. Det är en landning, inte en meny.
+  /^app\/dashboard\/vecka\/start\/page\.tsx$/,
+  /^lib\/onboarding\/tack\.ts$/,
   // Typfilerna: händelsernas typer och summeringens form.
   /^lib\/analytics\/events\.ts$/,
   /^contexts\/DashboardDataContext\.tsx$/,

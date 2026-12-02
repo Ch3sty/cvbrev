@@ -215,9 +215,15 @@ describe('admin-rutten', () => {
     ({ url, json: async () => body ?? {} }) as unknown as import('next/server').NextRequest
 
   it('POST send ger 409 när det inte är utskicksdagen och skickar inget', async () => {
-    const res = await POST(req('http://x/api/admin/email/jobbsoket', { mode: 'send', confirm: true }))
-    expect(res.status).toBe(409)
-    expect(h.batchSend).not.toHaveBeenCalled()
+    // Fast klocka: testet föll på själva utskicksdagen 2026-12-02.
+    vi.useFakeTimers({ now: new Date('2026-11-20T10:00:00+01:00'), toFake: ['Date'] })
+    try {
+      const res = await POST(req('http://x/api/admin/email/jobbsoket', { mode: 'send', confirm: true }))
+      expect(res.status).toBe(409)
+      expect(h.batchSend).not.toHaveBeenCalled()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('GET ?forhandsvisa=1 ger HTML för admin och skickar inget', async () => {
