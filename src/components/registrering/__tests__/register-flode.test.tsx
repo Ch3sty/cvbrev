@@ -76,7 +76,7 @@ describe('bar /register', () => {
     fireEvent.click(screen.getByRole('button', { name: STEG2.google }))
     const c = cookie()
     expect(c).toMatchObject({ intent: null, skipped: true, fragaVisad: false })
-    expect(landningsgren(c, '/dashboard/valj-spar')).toEqual({ via: 'sparval', destination: '/dashboard/valj-spar' })
+    expect(landningsgren(c, '/dashboard/valj-spar')).toEqual({ via: 'fraga', destination: '/dashboard/valj-spar?fraga=1' })
   })
 
   it('efter provet: panelen med resultatet och signup_flow_viewed en gång (skissen 2026-11-09)', () => {

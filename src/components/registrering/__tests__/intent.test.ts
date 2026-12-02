@@ -142,10 +142,10 @@ describe('Google-vägen, simulerad från knapp till landning', () => {
 
   const bas: SignupCookie = { intent: null, entry: 'header', skipped: false, smakprov: null, paket: null, redirect: null }
 
-  it('nytt konto med valet Skriva CV landar på förslaget med Premium', () => {
+  it('nytt konto med valet Skriva CV landar direkt i CV-verktyget, inget förslag med Premium (släpp 3)', () => {
     const { mal, gren } = genomGoogle({ ...bas, intent: 'cv' }, true)
     expect(mal).toBe(VALKOMMEN)
-    expect(gren).toEqual({ via: 'forslag', intent: 'cv' })
+    expect(gren).toEqual({ via: 'val', intent: 'cv', destination: INTENTS.cv.landning })
     expect(INTENTS.cv.plan).toBe('all_month')
   })
 
@@ -182,14 +182,14 @@ describe('Google-vägen, simulerad från knapp till landning', () => {
     expect(gren).toEqual({ via: 'redirect', destination: '/dashboard/cv-mallar' })
   })
 
-  it('Hoppa över landar på spårvalet, som vet att frågan redan hoppats över', () => {
+  it('Hoppa över landar på hemskärmen: frågan ställs inte igen och inget köpsteg visas', () => {
     const { gren } = genomGoogle({ ...bas, skipped: true }, true)
-    expect(gren).toEqual({ via: 'sparval', destination: `${SPARVAL}?hoppat=1` })
+    expect(gren).toEqual({ via: 'hem', destination: '/dashboard' })
   })
 
-  it('bar /register utan fråga 1 (2026-11-08): spårvalet ställer frågan, genom Google också', () => {
+  it('bar /register utan fråga 1: frågan utan priser, genom Google också (släpp 3)', () => {
     const { gren } = genomGoogle({ ...bas, skipped: true, fragaVisad: false }, true)
-    expect(gren).toEqual({ via: 'sparval', destination: SPARVAL })
+    expect(gren).toEqual({ via: 'fraga', destination: `${SPARVAL}?fraga=1` })
   })
 
   it('befintligt konto: hemskärmen, eller redirecten, eller valkommen om ett smakprov väntar', () => {

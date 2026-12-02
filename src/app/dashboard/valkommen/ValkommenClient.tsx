@@ -3,15 +3,17 @@
 /**
  * Valkommen-sidans klient (Del B). Hämtkedjan först: brevutkast, CV-start,
  * testprov, intervjuprov och personlighetsprov. En träff skickar till
- * resultatet. Annars redirect, sedan paket (köpsteget), sedan valet (steg 3,
- * ForslagSteg), annars spårvalet utan förval.
+ * resultatet. Annars redirect, sedan paket (köpsteget), sedan valets verktyg
+ * direkt, annars frågan "Vad vill du börja med?" utan priser
+ * (landningsgren i intent.ts). Registreringens steg 3 (förslaget med
+ * Premium) är borta sedan släpp 3, 2026-12-02.
  *
  * Kedjan kördes förut bara i lösenordsvägen (register-form). Här körs den
  * för båda, och token läses ur cookien jc_signup, så Google-vägen hämtar
  * också hem brevutkast, CV-start och testprov.
  */
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import {
   claimPendingCvStart,
@@ -28,8 +30,8 @@ import { TRACK_CHOICE_PATH } from '@/lib/onboarding/steps'
 import { rensaProvkalla, sparaKontokalla } from '@/lib/analytics/provkalla'
 import { TRANING_RUTT } from '@/lib/traning/rutter'
 import type { MittTest } from '@/lib/traning/mittTest'
-import ForslagSteg from './ForslagSteg'
 import {
+  INTENTS,
   landningsgren,
   rensaSignupCookie,
   type SignupCookie,
@@ -98,6 +100,26 @@ async function sparaHarlettVal(intent: SignupIntent): Promise<void> {
   }
 }
 
+/**
+ * Spåret och valet för den som valde område i registreringen, via
+ * /api/onboarding/track som förut. Högst två sekunder: valet får aldrig
+ * stoppa den som vill börja, och verktyget fungerar utan spår.
+ */
+export async function sparaSparOchVal(intent: SignupIntent): Promise<void> {
+  try {
+    await Promise.race([
+      fetch('/api/onboarding/track', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ track: INTENTS[intent].track, intent }),
+      }),
+      new Promise<void>((r) => setTimeout(r, 2000)),
+    ])
+  } catch {
+    // Spåret kunde inte sparas. Hon släpps ändå vidare till verktyget.
+  }
+}
+
 /** Källan och valet från artikeln (page.tsx, provkalla.ts). */
 export interface ValkommenKalla {
   kalla: string | null
@@ -116,15 +138,13 @@ export function provdatumHref(nasta: string): string {
 
 export interface ValkommenClientProps {
   signup: SignupCookie | null
-  fornamn: string | null
   kalla?: ValkommenKalla | null
 }
 
-export default function ValkommenClient({ signup, fornamn, kalla = null }: ValkommenClientProps) {
+export default function ValkommenClient({ signup, kalla = null }: ValkommenClientProps) {
   const router = useRouter()
   const { refresh } = useDashboardData()
   const kord = useRef(false)
-  const [forslag, setForslag] = useState<SignupIntent | null>(null)
 
   useEffect(() => {
     if (kord.current) return
@@ -152,7 +172,7 @@ export default function ValkommenClient({ signup, fornamn, kalla = null }: Valko
         // I-prov och lokförare: provdatumet först, sedan dit kontot var på väg.
         if (kalla.provdatumSkarm) {
           const gren = landningsgren(signup, TRACK_CHOICE_PATH)
-          const nasta = hamtat ?? (gren.via === 'forslag' ? TRANING_RUTT.hem : gren.destination)
+          const nasta = hamtat ?? (gren.via === 'val' ? TRANING_RUTT.hem : gren.destination)
           capture('signup_landed', { destination: nasta, intent, claimed: !!hamtat, via: hamtat ? 'smakprov' : gren.via })
           router.replace(provdatumHref(nasta))
           return
@@ -166,16 +186,11 @@ export default function ValkommenClient({ signup, fornamn, kalla = null }: Valko
         return
       }
       const gren = landningsgren(signup, TRACK_CHOICE_PATH)
-      if (gren.via === 'forslag') {
-        // Valet sparas direkt, så att Kom igång och hemskärmen följer det
-        // även om hon lämnar steg 3 utan att trycka något.
-        void fetch('/api/onboarding/track', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ intent: gren.intent }),
-        }).catch(() => {})
-        setForslag(gren.intent)
-        return
+      if (gren.via === 'val') {
+        // Spåret och valet sparas som förut (steg 3 gjorde det på sina
+        // knappar), innan hon landar i verktyget.
+        await sparaSparOchVal(gren.intent)
+        capture('track_selected', { track: INTENTS[gren.intent].track, surface: 'signup_val', intent: 'free', onboarding_intent: gren.intent })
       }
       capture('signup_landed', { destination: gren.destination, intent, claimed: false, via: gren.via })
       router.replace(gren.destination)
@@ -184,8 +199,6 @@ export default function ValkommenClient({ signup, fornamn, kalla = null }: Valko
     // refresh byter identitet med användaren; kedjan körs ändå en gång (kord).
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [signup, router, kalla])
-
-  if (forslag) return <ForslagSteg intent={forslag} fornamn={fornamn} entry={signup?.entry} />
 
   return (
     <div className="fixed inset-0 z-50 bg-golv lg:left-[248px]" aria-busy="true" aria-label="Laddar">

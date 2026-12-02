@@ -4,7 +4,7 @@
  *
  * Servern läser cookien jc_signup och profilen. Klienten kör hämtkedjan för
  * smakproven först, och skickar sedan vidare: redirect, paket (köpsteget),
- * valet (steg 3) eller spårvalet.
+ * valets verktyg eller frågan "Vad vill du börja med?" (landningsgren).
  *
  * Ett konto som inte är nytt och inte har något smakprov att hämta hem
  * skickas direkt vidare, så att sidan aldrig blir en återvändsgränd för den
@@ -51,21 +51,18 @@ export default async function ValkommenPage({
     if (smakprov) signup = { intent: null, entry: 'smakprov', skipped: false, smakprov, redirect: '/dashboard' }
   }
 
-  let fornamn: string | null = null
   let skapad: number | null = null
   let sparatVal: SignupIntent | null = null
   try {
     const admin = getSupabaseAdmin() as any
     const { data } = await admin
       .from('profiles')
-      .select('full_name, created_at, onboarding_intent, onboarding_track_asked_at')
+      .select('created_at, onboarding_intent, onboarding_track_asked_at')
       .eq('id', user.id)
       .maybeSingle()
-    const namn = typeof data?.full_name === 'string' ? data.full_name.trim() : ''
-    fornamn = namn ? namn.split(/\s+/)[0] : null
     skapad = data?.created_at ? new Date(data.created_at).getTime() : null
     // Valet finns redan sparat men cookien saknas (blockerade kakor, ny
-    // flik): förslaget visas ändå, så länge spåret inte är valt.
+    // flik): hon landar ändå i valets verktyg, så länge spåret inte är valt.
     if (!data?.onboarding_track_asked_at) sparatVal = lasIntent(data?.onboarding_intent)
   } catch {
     /* ett läsfel får aldrig stoppa landningen */
@@ -93,5 +90,5 @@ export default async function ValkommenPage({
       }
     : null
 
-  return <ValkommenClient signup={signup} fornamn={fornamn} kalla={kalla} />
+  return <ValkommenClient signup={signup} kalla={kalla} />
 }

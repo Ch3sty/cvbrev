@@ -24,12 +24,12 @@ export const INTENTS: Record<
   {
     track: 'cv' | 'tester' | 'allt'
     /**
-     * Paketet förslaget i steg 3 säljer. Bara Jobbcoach Premium säljs
-     * (spec-rummen 17.3), så det är all_month för alla val; valet styr
-     * spåret, landningen och förslagets text, aldrig priset.
+     * Paketet som säljs. Bara Jobbcoach Premium säljs (spec-rummen 17.3),
+     * så det är all_month för alla val; valet styr spåret och landningen,
+     * aldrig priset.
      */
     plan: PlanKey
-    /** Dit Börja gratis (och krysset) i steg 3 leder. */
+    /** Valets verktyg, dit ett nytt konto med valet landar direkt efter kontot. */
     landning: string
     ikon: IkonNamn
   }
@@ -242,16 +242,34 @@ export function harledEntry(
 /** Parametern som säger till spårvalet att frågan i steg 1 redan hoppats över. */
 export const HOPPAT_PARAM = 'hoppat'
 
+/**
+ * Parametern som öppnar spårvalet direkt på frågan "Vad vill du börja med?"
+ * (gratisval, utan priser), för ett nytt konto som inte bett om köp
+ * (beslut-ordinarie-premium-v2, släpp 3 punkt 13).
+ */
+export const FRAGA_PARAM = 'fraga'
+
+/** Hemskärmen, dit den som hoppat över frågan landar. */
+export const HEM_PATH = '/dashboard'
+
 export type Landningsgren =
   | { via: 'redirect'; destination: string }
   | { via: 'paket'; destination: string }
-  | { via: 'forslag'; intent: SignupIntent }
-  | { via: 'sparval'; destination: string }
+  | { via: 'val'; intent: SignupIntent; destination: string }
+  | { via: 'fraga'; destination: string }
+  | { via: 'hem'; destination: string }
 
 /**
- * Vart valkommen-sidan skickar ett nytt konto när hämtkedjan inte gav något:
- * redirect, sedan paket (köpsteget), sedan valet (steg 3), annars spårvalet
- * utan förval.
+ * Vart valkommen-sidan skickar ett nytt konto när hämtkedjan inte gav något
+ * (släpp 3, 2026-12-02: registreringens steg 3 är borta):
+ *
+ *   redirect  dit hon bad om att komma
+ *   paket     köpsteget, bara för den som bett om köp (?paket=)
+ *   val       valets verktyg direkt (INTENTS[intent].landning)
+ *   hem       hemskärmen, för den som hoppade över frågan i registreringen
+ *   fraga     frågan "Vad vill du börja med?" utan priser, för alla andra
+ *
+ * Köpsteget visas aldrig för ett nytt konto som inte bett om köp.
  */
 export function landningsgren(c: SignupCookie | null, sparvalPath: string): Landningsgren {
   if (c?.redirect) return { via: 'redirect', destination: c.redirect }
@@ -265,13 +283,13 @@ export function landningsgren(c: SignupCookie | null, sparvalPath: string): Land
       destination: `${sparvalPath}?paket=${saljbarPlan(c.paket)}&steg=kop&plats=${plats}`,
     }
   }
-  if (c?.intent) return { via: 'forslag', intent: c.intent }
+  if (c?.intent) return { via: 'val', intent: c.intent, destination: INTENTS[c.intent].landning }
   // Hoppade hon över "Vad vill du börja med?" i steg 1 ställs frågan inte
-  // igen: Börja gratis i spårvalet går då direkt till hemskärmen
-  // (QA 2026-09-24, iakttagelse 2). Fick hon aldrig se frågan (bar
-  // /register sedan 2026-11-08) ställs den i spårvalet.
-  if (c?.skipped && c.fragaVisad !== false) return { via: 'sparval', destination: `${sparvalPath}?${HOPPAT_PARAM}=1` }
-  return { via: 'sparval', destination: sparvalPath }
+  // igen (QA 2026-09-24, iakttagelse 2): hon landar på hemskärmen. Fick hon
+  // aldrig se frågan (bar /register sedan 2026-11-08) ställs den nu, utan
+  // priser.
+  if (c?.skipped && c.fragaVisad !== false) return { via: 'hem', destination: HEM_PATH }
+  return { via: 'fraga', destination: `${sparvalPath}?${FRAGA_PARAM}=1` }
 }
 
 /* ------------------------------------------------------------ Google-callbacken */

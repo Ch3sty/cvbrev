@@ -249,7 +249,11 @@ export interface AnalyticsEvents {
     intent: SignupIntent | null
     /** Ett smakprov hämtades hem till kontot. */
     claimed: boolean
-    via: 'forslag' | 'smakprov' | 'redirect' | 'paket' | 'sparval'
+    /**
+     * forslag och sparval före släpp 3 (2026-12-02); sedan dess val (valets
+     * verktyg direkt), fraga (frågan utan priser) och hem (hoppade över).
+     */
+    via: 'smakprov' | 'redirect' | 'paket' | 'val' | 'fraga' | 'hem'
   }
   /* ------------------------------------------ profilsidan
      docs/design/profil-registrering-spec-2026-09-24.md, Del A. Aldrig
@@ -395,7 +399,7 @@ export interface AnalyticsEvents {
     surface: string
     /** Skiljer den som valde spår för att köpa från den som valde gratis. */
     intent?: 'purchase' | 'free'
-    /** Registreringens val, när spåret sparas från steg 3. */
+    /** Registreringens val, när spåret sparas från registreringen (steg 3 till 2026-12-02, sedan valkommen-sidan). */
     onboarding_intent?: SignupIntent | null
   }
   track_changed: { from: string | null; to: string | null; surface: string }

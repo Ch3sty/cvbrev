@@ -16,7 +16,7 @@ import type { KopRad } from '@/lib/admin/kop';
 import { FEATURES, suggestPlan, type Feature } from '@/lib/access/features';
 import { KOM_IGANG_LISTA, brickaText, type BrickaKey } from '@/lib/onboarding/komigang';
 import type { AdminSerieRoll } from '@/components/admin/AdminChart';
-import { MATSTART, datumKort, kronor, tal, tidKort } from '@/lib/admin/tomt';
+import { AVSLUTAT, MATSTART, datumKort, kronor, tal, tidKort } from '@/lib/admin/tomt';
 
 const DYGN_MS = 86_400_000;
 
@@ -185,6 +185,32 @@ export function senaste(a: string, b: string): string {
  */
 export function matsFranIFonster(matstart: string, franIso: string): string | null {
   return Date.parse(matstart) > Date.parse(franIso) ? matstart : null;
+}
+
+/**
+ * Raden "Såg förslaget" i köpvägen. Registreringens steg 3 togs bort i
+ * släpp 3 (AVSLUTAT.forslag). Ligger hela fönstret efter det står raden som
+ * avslutad med datum och utan tal, aldrig som en nolla. Börjar fönstret
+ * före står talet kvar för dagarna steget fanns, med datumet det slutade.
+ */
+export function forslagRad(
+  antal: number,
+  franIso: string,
+  avslutat: string = AVSLUTAT.forslag,
+  matstart: string = MATSTART.forslag
+): { text: string; antal: number | null } {
+  // Ett rent datum är den svenska dagens början (vintertid, december).
+  const slut = Date.parse(avslutat.length === 10 ? `${avslutat}T00:00:00+01:00` : avslutat);
+  if (Date.parse(franIso) >= slut) {
+    return {
+      text: `Såg förslaget efter kontot (registreringens steg 3): avslutat ${tidKort(avslutat)}, steget finns inte längre`,
+      antal: null,
+    };
+  }
+  return {
+    text: `Såg förslaget efter kontot (registreringens steg 3), ur PostHog, mäts från ${tidKort(matstart)}, avslutat ${tidKort(avslutat)}`,
+    antal,
+  };
 }
 
 // ---------------------------------------------------------------------------

@@ -38,6 +38,7 @@ import { KAMPANJ_ORD, type KampanjVisning } from '@/lib/kampanj/kampanj'
 import { KampanjUr } from '@/components/kampanj/KampanjMarke'
 import { DORR_IKON } from '@/components/rum/Dorrnav'
 import { RUM_NAMN } from '@/lib/rum/copy'
+import { INTENTS } from '@/components/registrering/intent'
 import {
   KOPSTEG,
   LAPP,
@@ -58,6 +59,16 @@ export function kopSource(plats: string | null | undefined): string {
   if (!plats) return 'onboarding_paket'
   if (plats === 'priser' || plats === 'registrering' || plats === 'prenumeration') return plats
   return `betalvagg:${plats}`
+}
+
+/**
+ * Dit frågan leder ett nytt konto (startMedFraga): valets verktyg, samma
+ * landning som registreringens val, och hemskärmen för "Jag vet inte än".
+ */
+export function gratisvalMal(val: 'cv' | 'tester' | 'ingen'): string {
+  if (val === 'cv') return INTENTS.cv.landning
+  if (val === 'tester') return INTENTS.tester.landning
+  return '/dashboard'
 }
 
 /** Sidan före köpsteget som fält i kassans kropp, eller inget. Får aldrig stoppa köpet. */
@@ -87,6 +98,12 @@ export interface ValjSparClientProps {
    * gång (QA 2026-09-24, iakttagelse 2).
    */
   utanGratisfraga?: boolean
+  /**
+   * Ett nytt konto utan paket (?fraga=1, släpp 3 punkt 13): steget öppnar
+   * direkt på frågan "Vad vill du börja med?", utan priser och utan väg
+   * tillbaka till köpsteget. Valet leder till sitt verktyg.
+   */
+  startMedFraga?: boolean
   /** Kampanjpriset som gäller kontot just nu, eller null (lib/kampanj). */
   kampanj?: KampanjVisning | null
 }
@@ -98,10 +115,11 @@ export default function ValjSparClient({
   mall = null,
   retur = null,
   utanGratisfraga = false,
+  startMedFraga = false,
   kampanj: kampanjFranServern = null,
 }: ValjSparClientProps) {
   const router = useRouter()
-  const [steg, setSteg] = useState<Steg>('kop')
+  const [steg, setSteg] = useState<Steg>(startMedFraga ? 'gratisval' : 'kop')
   const [gratisVal, setGratisVal] = useState<'cv' | 'tester' | 'ingen' | null>(null)
   const [samtycke, setSamtycke] = useState(false)
   // Ett tryck på köpknappen utan kryss: knappen är aldrig avstängd till
@@ -120,15 +138,17 @@ export default function ValjSparClient({
   const engangs = PLAN_BY_KEY[plan].mode === 'payment'
 
   // pricing_viewed, paywall_shown och purchase_step_viewed en gång per
-  // montering. purchase_step_viewed är trattens fjärde steg.
+  // montering, och bara när köpsteget faktiskt syns: den som öppnar på
+  // frågan (startMedFraga) har inte sett något pris. purchase_step_viewed
+  // är trattens fjärde steg.
   const sagt = useRef(false)
   useEffect(() => {
-    if (sagt.current) return
+    if (sagt.current || steg !== 'kop') return
     sagt.current = true
     capture('pricing_viewed', { trigger: 'cta' })
     capture('paywall_shown', { variant: 'onboarding_paket', surface: '/dashboard/valj-spar' })
     capture('purchase_step_viewed', { plan, surface: '/dashboard/valj-spar' })
-  }, [plan])
+  }, [plan, steg])
 
   // consent_checked första gången rutan kryssas i. Skiljer "läste och
   // tvekade vid kryssrutan" från "tryckte Till betalning och kom inte fram".
@@ -194,8 +214,8 @@ export default function ValjSparClient({
     const valt: Track | null = gratisVal === 'ingen' ? null : gratisVal
     const ok = await sparaSpar(valt, 'free')
     setBusy(false)
-    if (ok) router.push('/dashboard')
-  }, [gratisVal, busy, sparaSpar, router])
+    if (ok) router.push(startMedFraga ? gratisvalMal(gratisVal) : '/dashboard')
+  }, [gratisVal, busy, sparaSpar, router, startMedFraga])
 
   /* ------------------------------------------------------- till kassan */
 
@@ -300,9 +320,11 @@ export default function ValjSparClient({
         title={KOPSTEG.topp}
         step={1}
         totalSteps={1}
-        onBack={() => setSteg('kop')}
+        // Från registreringen finns inget köpsteg bakom frågan att gå tillbaka till.
+        onBack={startMedFraga ? undefined : () => setSteg('kop')}
+        utanTillbaka={startMedFraga}
         onExit={() => router.push('/dashboard')}
-        primaryLabel={SPARVAL_GRATIS.primar}
+        primaryLabel={startMedFraga && gratisVal && gratisVal !== 'ingen' ? SPARVAL_GRATIS.primarVerktyg : SPARVAL_GRATIS.primar}
         onPrimary={avslutaGratis}
         primaryDisabled={!gratisVal}
         primaryBlockedReason={KOPSTEG.gratisSparr}

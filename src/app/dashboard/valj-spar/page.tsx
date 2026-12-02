@@ -18,7 +18,7 @@ import { createServerClient } from '@/lib/supabase/server'
 import { isTrack, type Track } from '@/lib/onboarding/program'
 import { SALD_PLAN, paketNamn, saljbarPlan } from '@/lib/plans/plans'
 import ValjSparClient from './ValjSparClient'
-import { HOPPAT_PARAM } from '@/components/registrering/intent'
+import { FRAGA_PARAM, HOPPAT_PARAM } from '@/components/registrering/intent'
 import { hamtaVerifieradAnvandare } from '@/lib/supabase/verifierad-anvandare'
 import { kampanjNu, visning } from '@/lib/kampanj/kampanj'
 import { kampanjForVisning } from '@/lib/kampanj/kampanj.server'
@@ -94,6 +94,9 @@ export default async function ValjSparPage({
       retur={lasRetur(params.retur)}
       // Frågan i steg 1 hoppades över: Börja gratis ställer den inte igen.
       utanGratisfraga={params[HOPPAT_PARAM] === '1'}
+      // Nytt konto utan paket (landningsgren, släpp 3): frågan först, inga
+      // priser. Med ?paket= eller ?plats= har hon bett om köp och får köpsteget.
+      startMedFraga={params[FRAGA_PARAM] === '1' && !params.paket && !params.plats}
     />
   )
 }

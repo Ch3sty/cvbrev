@@ -138,3 +138,33 @@ describe('byggFornyelser', () => {
     expect(ut.forstaVeckokop).toBeNull();
   });
 });
+
+// Släpp 3 punkt 14: registreringens steg 3 är borta. Raden "Såg förslaget"
+// märks som avslutad med datum i stället för att visa noll.
+describe('forslagRad', () => {
+  it('fönster helt efter släppet: avslutat med datum, inget tal', async () => {
+    const { forslagRad } = await import('../berakning');
+    const r = forslagRad(0, '2026-12-03T00:00:00Z', '2026-12-02');
+    expect(r.antal).toBeNull();
+    expect(r.text).toBe('Såg förslaget efter kontot (registreringens steg 3): avslutat 2 dec, steget finns inte längre');
+    expect(r.text).not.toMatch(/\b0\b/);
+  });
+
+  it('fönster som började före släppet: talet för dagarna steget fanns, med slutdatumet', async () => {
+    const { forslagRad } = await import('../berakning');
+    const r = forslagRad(4, '2026-11-02T00:00:00Z', '2026-12-02', '2026-09-24T12:00:00Z');
+    expect(r.antal).toBe(4);
+    expect(r.text).toBe('Såg förslaget efter kontot (registreringens steg 3), ur PostHog, mäts från 24 sep kl. 14.00, avslutat 2 dec');
+  });
+
+  it('släppdagen räknas från svensk midnatt', async () => {
+    const { forslagRad } = await import('../berakning');
+    expect(forslagRad(0, '2026-12-01T23:00:00Z', '2026-12-02').antal).toBeNull();
+    expect(forslagRad(1, '2026-12-01T22:59:00Z', '2026-12-02').antal).toBe(1);
+  });
+
+  it('standardvärdet är släpp 3:s datum', async () => {
+    const { AVSLUTAT } = await import('@/lib/admin/tomt');
+    expect(AVSLUTAT.forslag).toBe('2026-12-02');
+  });
+});

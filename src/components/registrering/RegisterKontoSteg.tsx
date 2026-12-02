@@ -514,7 +514,7 @@ export default function RegisterKontoSteg({
 
   return (
     <PubliktFlodesskal
-      steg={medPil ? { nu: 2, av: 3 } : undefined}
+      steg={medPil ? { nu: 2, av: 2 } : undefined}
       onBack={medPil ? onAndraVal : undefined}
       toppLank={{ href: loginHref, text: SKAL.loggaIn, forklaring: SKAL.harKonto }}
       bredd="full"

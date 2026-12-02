@@ -60,7 +60,7 @@ export default function ValSteg({ forval, onFortsatt, onHoppaOver, loginHref = '
 
   return (
     <PubliktFlodesskal
-      steg={{ nu: 1, av: 3 }}
+      steg={{ nu: 1, av: 2 }}
       toppLank={{ href: loginHref, text: SKAL.loggaIn, forklaring: SKAL.harKonto }}
       primar={{
         text: STEG1.fortsatt,

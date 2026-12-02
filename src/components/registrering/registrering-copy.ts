@@ -8,10 +8,9 @@
  */
 
 import { PROV_COPY, type NyProvTyp } from '@/lib/tests/prov-typer'
-import { SALD_PLAN, kopKnapp, paketKort, paketNamn, prisPeriod, type PlanKey } from '@/lib/plans/plans'
-import { FREE_TEMPLATE_COUNT, TEMPLATE_COUNT } from '@/lib/cv/template-antal'
-import { FREE_TIER_JOB_LIMIT, JOB_MATCHES_PER_RUN } from '@/lib/jobmatching/freeLimit'
-import { ANTAL_TESTTYPER, GRATIS_LISTA, GRATIS_PASTAENDEN, GRUNDNIVAN_ALLA, GRUNDNIVAN_RAD, Ord, TESTTYPER_ORD } from '@/lib/plans/gratis-copy'
+import { SALD_PLAN, paketKort, paketNamn, prisPeriod } from '@/lib/plans/plans'
+import { FREE_TIER_JOB_LIMIT } from '@/lib/jobmatching/freeLimit'
+import { ANTAL_TESTTYPER, GRUNDNIVAN_ALLA, Ord, TESTTYPER_ORD } from '@/lib/plans/gratis-copy'
 import type { SignupIntent, SmakprovTyp } from './intent'
 import { LOSENORD_FEL, LOSENORD_HJALP } from '@/lib/auth/losenord'
 
@@ -28,7 +27,7 @@ export const SKAL = {
 /* ------------------------------------------------------------ steg 1 */
 
 export const STEG1 = {
-  steg: 'Steg 1 av 3',
+  steg: 'Steg 1 av 2',
   fraga: 'Vad vill du börja med?',
   under:
     'Vi öppnar rätt verktyg när kontot är klart. Allt annat finns i menyn, och det mesta går att prova gratis.',
@@ -64,7 +63,7 @@ export const STEG1 = {
 
 export const STEG2 = {
   topp: 'Skapa konto',
-  steg: 'Steg 2 av 3',
+  steg: 'Steg 2 av 2',
   rubrik: 'Skapa ditt konto',
   /** Kontosteget efter provet när allt var rätt: inget att missa. */
   rubrikAllaRatt: 'Se regeln bakom varje mönster',
@@ -187,119 +186,6 @@ export const LOGIN = {
       { farg: 'jobb', namn: 'Jobbsöket', text: 'Dina sökta tjänster och matchade jobb' },
     ],
   },
-} as const
-
-/* ------------------------------------------------------------ steg 3 */
-
-export interface ForslagCopy {
-  rubrik: (fornamn: string | null) => string
-  under: string
-  kortRubrik: string
-  rader: readonly { fet: string; text: string }[]
-  prisText: string
-  gratis: readonly string[]
-}
-
-const klart = (fornamn: string | null, resten: string) =>
-  fornamn ? `Klart, ${fornamn}. ${resten}` : `Klart. ${resten}`
-
-const CV_RADER = [
-  { fet: 'CV-analysens alla förslag.', text: ' Jobbcoachen skriver om, så ofta du vill.' },
-  { fet: `${TEMPLATE_COUNT} CV-mallar`, text: ' som rekryteringssystem läser.' },
-  { fet: 'Personliga brev', text: ' på annonsen, som PDF eller Word.' },
-] as const
-
-/** Raden bredvid priset på förslagskortet. Priset står i kortets egen rad. */
-const FORNYAS = 'Säg upp när du vill'
-/** "Premium", kortformen; fulla namnet står på kortet (paketNamn). */
-const PREMIUM = paketKort()
-
-export const STEG3 = {
-  topp: 'Kom igång',
-  steg: 'Steg 3 av 3',
-  eyebrow: 'Förslag utifrån ditt val',
-  gratisEtikett: 'Gratis, utan kort',
-  jamfor: 'Se vad som ingår',
-  borjaGratis: 'Börja gratis',
-  busy: 'Sparar',
-  /** Köpknappen, samma som överallt (copy-premium avsnitt 8). */
-  kop: (_plan?: PlanKey) => kopKnapp(),
-  forslag: {
-    cv: {
-      rubrik: (f) => klart(f, 'Så får du CV:t genom urvalet'),
-      under: 'Börja gratis direkt, eller ta med Jobbcoachens förslag och alla mallar från start.',
-      kortRubrik: 'Få CV:t genom och skriv personliga brev',
-      rader: CV_RADER,
-      prisText: FORNYAS,
-      gratis: [GRATIS_LISTA[1], GRATIS_LISTA[2]],
-    },
-    brev: {
-      rubrik: (f) => klart(f, 'Så skriver du brev som svarar på annonsen'),
-      under: 'Brevet skrivs utifrån ditt CV, så första steget är att lägga in det.',
-      kortRubrik: 'Få CV:t genom och skriv personliga brev',
-      rader: CV_RADER,
-      prisText: FORNYAS,
-      gratis: [GRATIS_LISTA[3], GRATIS_LISTA[2]],
-    },
-    tester: {
-      rubrik: (f) => klart(f, 'Så går du in förberedd på testdagen'),
-      under: `Ett grundnivåtest om dagen är gratis med kontot, i vilken testtyp du vill. Att träna på din nivå så ofta du vill ingår i ${PREMIUM}.`,
-      kortRubrik: 'Var förberedd på testdagen',
-      rader: [
-        { fet: 'Alla nivåer', text: ` i alla ${TESTTYPER_ORD} testtyperna.` },
-        { fet: 'Övningsprov mot klockan', text: ' i samma format som ditt test.' },
-        { fet: 'Fördjupade personlighetstestet', text: ', 120 påståenden.' },
-      ],
-      prisText: FORNYAS,
-      gratis: [GRUNDNIVAN_RAD, 'Genomgång av varje fråga', `Personlighetstestet med ${GRATIS_PASTAENDEN} påståenden`],
-    },
-    intervju: {
-      rubrik: (f) => klart(f, 'Så övar du inför intervjun'),
-      under: `Ett intervjuprov om dagen ingår gratis, och har du en intervju bokad står den under Intervjuer på gång. Att öva utan tak ingår i ${PREMIUM}.`,
-      kortRubrik: 'Var förberedd på intervjun',
-      rader: [
-        { fet: 'Intervjuprov utan tak', text: ', med återkoppling på varje svar.' },
-        { fet: 'Fördjupade personlighetstestet', text: ', 120 påståenden.' },
-        { fet: 'Alla nivåer', text: ' i rekryteringstesterna.' },
-      ],
-      prisText: FORNYAS,
-      gratis: ['Ett intervjuprov om dagen med återkoppling', 'Intervjuer på gång, med tid och plats', `Personlighetstestet med ${GRATIS_PASTAENDEN} påståenden`],
-    },
-    jobb: {
-      rubrik: (f) => klart(f, 'Så hittar jobben dig'),
-      under: 'Matchningen läser ditt CV, så första steget är att lägga in det. Tre träffar ingår gratis, och Sökta tjänster håller koll på svaren.',
-      kortRubrik: 'Allt ingår, plus jobb som hittar dig',
-      rader: [
-        { fet: 'Jobbmatchning:', text: ` de ${JOB_MATCHES_PER_RUN} bästa träffarna, med skälen utskrivna.` },
-        { fet: 'Uppföljningsmejl', text: ' till dina sökta tjänster, och rapporten till Arbetsförmedlingen att skriva ut.' },
-        {
-          fet: 'Intervjuprovet och Jobbcoachen',
-          text: ' utan tak, alla CV-mallar, CV-analysens alla förslag, personliga brev och alla rekryteringstester.',
-        },
-      ],
-      prisText: FORNYAS,
-      gratis: ['Tre matchade jobb', 'Sökta tjänster med Ska sökas och veckans mål', 'Det första uppföljningsmejlet', 'Tio meddelanden till Jobbcoachen'],
-    },
-  } satisfies Record<SignupIntent, ForslagCopy>,
-  /** "149 kr i månaden" i kortets prisrad, ur PLANS. */
-  pris: (_plan?: PlanKey) => prisPeriod(SALD_PLAN),
-} as const
-
-/**
- * Steg 3 för valet tester (undersökningen 2026-10-12): den gratis vägen leder,
- * Premium står under som information. Samma ord som hemvyns lyfta kort
- * (hem-copy matning.knapp) så att knappen hon trycker på här är den hon
- * känner igen i rummet.
- */
-export const STEG3_TESTER = {
-  rubrik: (f: string | null) => klart(f, 'Först kollar vi var du står'),
-  under:
-    'Du väljer test och provdatum, sedan gör du Nivåkollen: ett kort test på cirka 8 minuter som visar din nivå, med genomgång av varje fråga.',
-  knapp: 'Kolla min nivå, 8 min',
-  gratisEtikett: 'Gratis, utan kort',
-  gratis: STEG3.forslag.tester.gratis,
-  premiumEyebrow: 'När du vill träna varje dag',
-  kop: () => kopKnapp(),
 } as const
 
 /* ------------------------------------------------------------ provet och panelen */

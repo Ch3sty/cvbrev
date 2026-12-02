@@ -28,7 +28,7 @@ import { TESTTAL } from '@/components/publikt/testtal'
 import { GRATIS_KORT } from '@/components/artiklar/reklam/reklam-copy'
 import { FREE_HIGHLIGHTS, GRATIS_RAD } from '@/app/(public)/priser/components/priser-data'
 import { GRATIS } from '@/components/pricing/paket-copy'
-import { KONTO_GRATIS, STEG3 } from '@/components/registrering/registrering-copy'
+import { KONTO_GRATIS } from '@/components/registrering/registrering-copy'
 
 const ALLA = [GRUNDNIVAN_ALLA_DAG, GRUNDNIVAN_RAD, GRATIS_FAQ, ...GRATIS_LISTA, GRATIS_MENING_KORT, GRATIS_MENING_LANG, GRATIS_TESTRAD_PROV]
 
@@ -79,9 +79,6 @@ describe('gratisnivån, en källa', () => {
     expect(GRATIS.delar).toBe(GRATIS_MENING_LANG_DELAR)
     expect(KONTO_GRATIS.rader[0].namn).toBe('Rekryteringstesterna')
     expect(KONTO_GRATIS.rader[0].text).toBe('Grundnivån i alla åtta testtyperna, ett test om dagen, med förklaring efter varje uppgift.')
-    expect(STEG3.forslag.tester.gratis).toEqual(['Grundnivån i alla åtta testtyperna, ett test om dagen', 'Genomgång av varje fråga', 'Personlighetstestet med 50 påståenden'])
-    expect(STEG3.forslag.cv.gratis).toEqual([GRATIS_LISTA[1], GRATIS_LISTA[2]])
-    expect(STEG3.forslag.brev.gratis).toEqual([GRATIS_LISTA[3], GRATIS_LISTA[2]])
   })
 
   it('husreglerna: inga talstreck, inga mittpunkter, aldrig obegränsat eller Nivåkollen', () => {

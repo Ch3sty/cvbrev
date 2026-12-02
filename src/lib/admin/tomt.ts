@@ -50,6 +50,19 @@ export const MATSTART = {
   avslut: '2026-11-22T15:45:00Z',
 } as const;
 
+/**
+ * Steg som inte finns längre. Raden står kvar i sin vy, märkt som avslutad
+ * med datum, så att en nolla efteråt inte läses som ett tappat steg.
+ */
+export const AVSLUTAT = {
+  /**
+   * Registreringens förslag (steg 3) togs bort i släpp 3
+   * (beslut-ordinarie-premium-v2 punkt 12 och 14), driftsatt 2 dec.
+   * Sätts om till deploytiden om släppet flyttas.
+   */
+  forslag: '2026-12-02',
+} as const;
+
 const MANAD = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
 
 function delar(iso: string): { ar: number; man: number; dag: number; tim: number; min: number } | null {
