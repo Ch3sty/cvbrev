@@ -474,8 +474,6 @@ export const KOPSTEG = {
   forsokIgen: 'Försök igen',
   sparar: 'Sparar',
   sparaFel: 'Valet kunde inte sparas. Försök igen.',
-  /** Gratisfrågans spärrade knapp. */
-  gratisSparr: 'Välj vad du vill börja med.',
 } as const
 
 /**

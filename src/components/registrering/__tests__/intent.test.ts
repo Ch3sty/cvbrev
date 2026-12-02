@@ -187,9 +187,9 @@ describe('Google-vägen, simulerad från knapp till landning', () => {
     expect(gren).toEqual({ via: 'hem', destination: '/dashboard' })
   })
 
-  it('bar /register utan fråga 1: frågan utan priser, genom Google också (släpp 3)', () => {
+  it('bar /register: hemskärmen utan fråga och utan prisskärm, genom Google också (beslut-landning-utan-fraga)', () => {
     const { gren } = genomGoogle({ ...bas, skipped: true, fragaVisad: false }, true)
-    expect(gren).toEqual({ via: 'fraga', destination: `${SPARVAL}?fraga=1` })
+    expect(gren).toEqual({ via: 'hem', destination: '/dashboard' })
   })
 
   it('befintligt konto: hemskärmen, eller redirecten, eller valkommen om ett smakprov väntar', () => {

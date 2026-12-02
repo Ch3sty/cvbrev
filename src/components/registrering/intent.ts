@@ -239,39 +239,48 @@ export function harledEntry(
 
 /* ------------------------------------------------------------ valkommen */
 
-/** Parametern som säger till spårvalet att frågan i steg 1 redan hoppats över. */
-export const HOPPAT_PARAM = 'hoppat'
-
 /**
- * Parametern som öppnar spårvalet direkt på frågan "Vad vill du börja med?"
- * (gratisval, utan priser), för ett nytt konto som inte bett om köp
- * (beslut-ordinarie-premium-v2, släpp 3 punkt 13).
+ * Parametern som öppnade frågan "Vad vill du börja med?" i spårvalet
+ * (släpp 3, 2026-12-02 11.45). Frågan är borttagen samma dag
+ * (beslut-landning-utan-fraga); valj-spar/page.tsx skickar adresser med
+ * ?fraga=1 utan paket och plats vidare till hemskärmen.
  */
 export const FRAGA_PARAM = 'fraga'
 
-/** Hemskärmen, dit den som hoppat över frågan landar. */
+/** Hemskärmen, dit ett nytt konto utan val och utan testsignal landar. */
 export const HEM_PATH = '/dashboard'
 
 export type Landningsgren =
   | { via: 'redirect'; destination: string }
   | { via: 'paket'; destination: string }
   | { via: 'val'; intent: SignupIntent; destination: string }
-  | { via: 'fraga'; destination: string }
+  | { via: 'kalla'; destination: string }
   | { via: 'hem'; destination: string }
+
+/** Det vi vet om besökaren före kontot utan att ha frågat (beslut-landning-utan-fraga avsnitt 1). */
+export interface LandningsKant {
+  /**
+   * Hon kom för testerna: ett valt test i jc_provkalla, attributionens
+   * landing_cluster test, eller en landing_path under /verktyg/rekryteringstester.
+   */
+  testKalla?: boolean
+}
 
 /**
  * Vart valkommen-sidan skickar ett nytt konto när hämtkedjan inte gav något
- * (släpp 3, 2026-12-02: registreringens steg 3 är borta):
+ * (beslut-landning-utan-fraga 2026-12-02; registreringens steg 3 och
+ * frågan "Vad vill du börja med?" är borta):
  *
  *   redirect  dit hon bad om att komma
  *   paket     köpsteget, bara för den som bett om köp (?paket=)
- *   val       valets verktyg direkt (INTENTS[intent].landning)
- *   hem       hemskärmen, för den som hoppade över frågan i registreringen
- *   fraga     frågan "Vad vill du börja med?" utan priser, för alla andra
+ *   val       valets verktyg direkt (?borja=, valt genom klicket)
+ *   kalla     testerna, när vi redan vet att hon kom för dem
+ *   hem       hemskärmen, för alla andra
  *
- * Köpsteget visas aldrig för ett nytt konto som inte bett om köp.
+ * Ingen fråga och ingen prisskärm för den som inte bett om köp. Grenarna
+ * kalla och hem sparar inget val: hon har inte valt.
  */
-export function landningsgren(c: SignupCookie | null, sparvalPath: string): Landningsgren {
+export function landningsgren(c: SignupCookie | null, sparvalPath: string, kant: LandningsKant = {}): Landningsgren {
   if (c?.redirect) return { via: 'redirect', destination: c.redirect }
   if (c?.paket) {
     // Ett osålt paket i en gammal länk leder till det som säljs. Platsen
@@ -284,12 +293,8 @@ export function landningsgren(c: SignupCookie | null, sparvalPath: string): Land
     }
   }
   if (c?.intent) return { via: 'val', intent: c.intent, destination: INTENTS[c.intent].landning }
-  // Hoppade hon över "Vad vill du börja med?" i steg 1 ställs frågan inte
-  // igen (QA 2026-09-24, iakttagelse 2): hon landar på hemskärmen. Fick hon
-  // aldrig se frågan (bar /register sedan 2026-11-08) ställs den nu, utan
-  // priser.
-  if (c?.skipped && c.fragaVisad !== false) return { via: 'hem', destination: HEM_PATH }
-  return { via: 'fraga', destination: `${sparvalPath}?${FRAGA_PARAM}=1` }
+  if (kant.testKalla) return { via: 'kalla', destination: INTENTS.tester.landning }
+  return { via: 'hem', destination: HEM_PATH }
 }
 
 /* ------------------------------------------------------------ Google-callbacken */

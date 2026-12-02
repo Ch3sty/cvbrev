@@ -250,10 +250,12 @@ export interface AnalyticsEvents {
     /** Ett smakprov hämtades hem till kontot. */
     claimed: boolean
     /**
-     * forslag och sparval före släpp 3 (2026-12-02); sedan dess val (valets
-     * verktyg direkt), fraga (frågan utan priser) och hem (hoppade över).
+     * forslag och sparval före släpp 3 (2026-12-02 11.45), fraga bara under
+     * släpp 3 samma dag (står kvar för gamla rader). Sedan
+     * beslut-landning-utan-fraga: val (valets verktyg, ?borja=), kalla
+     * (testerna, hon kom för dem) och hem (hemskärmen).
      */
-    via: 'smakprov' | 'redirect' | 'paket' | 'val' | 'fraga' | 'hem'
+    via: 'smakprov' | 'redirect' | 'paket' | 'val' | 'fraga' | 'kalla' | 'hem'
   }
   /* ------------------------------------------ profilsidan
      docs/design/profil-registrering-spec-2026-09-24.md, Del A. Aldrig

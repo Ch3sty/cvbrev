@@ -71,12 +71,12 @@ describe('bar /register', () => {
     expect(document.querySelectorAll('form input:not([type="hidden"]):not([type="checkbox"])').length).toBe(2)
   })
 
-  it('cookien bär skipped och att frågan inte visats, så spårvalet ställer den', () => {
+  it('cookien bär skipped och att frågan inte visats, och kontot landar på hemskärmen', () => {
     render(<RegisterFlode ingang={registerIngang(ur(''))} />)
     fireEvent.click(screen.getByRole('button', { name: STEG2.google }))
     const c = cookie()
     expect(c).toMatchObject({ intent: null, skipped: true, fragaVisad: false })
-    expect(landningsgren(c, '/dashboard/valj-spar')).toEqual({ via: 'fraga', destination: '/dashboard/valj-spar?fraga=1' })
+    expect(landningsgren(c, '/dashboard/valj-spar')).toEqual({ via: 'hem', destination: '/dashboard' })
   })
 
   it('efter provet: panelen med resultatet och signup_flow_viewed en gång (skissen 2026-11-09)', () => {

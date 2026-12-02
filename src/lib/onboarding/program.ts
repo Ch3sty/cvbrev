@@ -124,22 +124,6 @@ export const PAKET: Record<PlanKeyPaket, PaketInfo> = {
   }),
 }
 
-/* ------------------------------ gratisanvändarens spårfråga, Fas 2D skärm 1.1b */
-
-export const SPARVAL_GRATIS = {
-  steg: 'Sista steget',
-  fraga: 'Vad vill du börja med?', // D3
-  ingress: 'Vi lägger det du väljer överst på hemskärmen. Inget kostar något.', // D4
-  primar: 'Till hemskärmen', // D11
-  /** Nytt konto efter registreringen (släpp 3): CV eller testerna öppnar sitt verktyg. */
-  primarVerktyg: 'Fortsätt',
-  kort: {
-    cv: { titel: 'CV och personliga brev', text: 'Vi läser ditt CV och visar vad en rekryterare ser.' }, // D5, D6
-    tester: { titel: 'Urvalstester', text: 'Grundnivån i varje testtyp ligger öppen.' }, // D7, D8
-    ingen: { titel: 'Jag vet inte än', text: 'Då visar vi hemskärmen som den är.' }, // D9, D10
-  },
-} as const
-
 /* --------------------------------------------- paketskärmen, T14 till T26 */
 
 export const PAKETSKARM = {

@@ -4,9 +4,9 @@
  * Valkommen-sidans klient (Del B). Hämtkedjan först: brevutkast, CV-start,
  * testprov, intervjuprov och personlighetsprov. En träff skickar till
  * resultatet. Annars redirect, sedan paket (köpsteget), sedan valets verktyg
- * direkt, annars frågan "Vad vill du börja med?" utan priser
- * (landningsgren i intent.ts). Registreringens steg 3 (förslaget med
- * Premium) är borta sedan släpp 3, 2026-12-02.
+ * direkt (?borja=), sedan testerna för den som kom för dem, annars
+ * hemskärmen (landningsgren i intent.ts). Ingen fråga och ingen prisskärm
+ * för den som inte bett om köp (beslut-landning-utan-fraga 2026-12-02).
  *
  * Kedjan kördes förut bara i lösenordsvägen (register-form). Här körs den
  * för båda, och token läses ur cookien jc_signup, så Google-vägen hämtar
@@ -28,6 +28,7 @@ import { capture } from '@/lib/analytics/events'
 import { useDashboardData } from '@/contexts/DashboardDataContext'
 import { TRACK_CHOICE_PATH } from '@/lib/onboarding/steps'
 import { rensaProvkalla, sparaKontokalla } from '@/lib/analytics/provkalla'
+import { readAttribution, type Attribution } from '@/lib/analytics/attribution'
 import { TRANING_RUTT } from '@/lib/traning/rutter'
 import type { MittTest } from '@/lib/traning/mittTest'
 import {
@@ -120,6 +121,18 @@ export async function sparaSparOchVal(intent: SignupIntent): Promise<void> {
   }
 }
 
+/**
+ * Vet vi redan att hon kom för testerna (beslut-landning-utan-fraga avsnitt
+ * 1)? Ett valt test från artikeln (jc_provkalla), attributionens
+ * landing_cluster test, eller en första sida under /verktyg/rekryteringstester.
+ * Styr bara första landningen; inget sparas som val.
+ */
+export function komForTesterna(kalla: Pick<ValkommenKalla, 'mittTest'> | null, attribution: Attribution | null): boolean {
+  if (kalla?.mittTest) return true
+  if (attribution?.landing_cluster === 'test') return true
+  return typeof attribution?.landing_path === 'string' && attribution.landing_path.startsWith('/verktyg/rekryteringstester')
+}
+
 /** Källan och valet från artikeln (page.tsx, provkalla.ts). */
 export interface ValkommenKalla {
   kalla: string | null
@@ -134,6 +147,15 @@ export interface ValkommenKalla {
 /** Provdatumskärmen efter kontot, med landningen som nästa steg. */
 export function provdatumHref(nasta: string): string {
   return `${TRANING_RUTT.provdatum}?nasta=${encodeURIComponent(nasta)}`
+}
+
+/** Attributionskakan, tålig: ett läsfel ger ingen testsignal. */
+function lasAttribution(): Attribution | null {
+  try {
+    return readAttribution()
+  } catch {
+    return null
+  }
 }
 
 export interface ValkommenClientProps {
@@ -162,6 +184,7 @@ export default function ValkommenClient({ signup, kalla = null }: ValkommenClien
         if (harlett) await sparaHarlettVal(harlett)
         void refresh()
       }
+      const kant = { testKalla: komForTesterna(kalla, lasAttribution()) }
       if (kalla) {
         // Källan och valet följer kontot till betalväggens händelser.
         sparaKontokalla({ ...(kalla.kalla ? { kalla: kalla.kalla } : {}), ...(kalla.mittTest ? { mitt_test: kalla.mittTest } : {}) })
@@ -171,7 +194,7 @@ export default function ValkommenClient({ signup, kalla = null }: ValkommenClien
         }
         // I-prov och lokförare: provdatumet först, sedan dit kontot var på väg.
         if (kalla.provdatumSkarm) {
-          const gren = landningsgren(signup, TRACK_CHOICE_PATH)
+          const gren = landningsgren(signup, TRACK_CHOICE_PATH, kant)
           const nasta = hamtat ?? (gren.via === 'val' ? TRANING_RUTT.hem : gren.destination)
           capture('signup_landed', { destination: nasta, intent, claimed: !!hamtat, via: hamtat ? 'smakprov' : gren.via })
           router.replace(provdatumHref(nasta))
@@ -185,10 +208,10 @@ export default function ValkommenClient({ signup, kalla = null }: ValkommenClien
         if (kalla?.satt) router.refresh()
         return
       }
-      const gren = landningsgren(signup, TRACK_CHOICE_PATH)
+      const gren = landningsgren(signup, TRACK_CHOICE_PATH, kant)
+      // Bara den som valt genom klicket (?borja=) får spåret och valet
+      // sparade. Grenarna kalla och hem sparar ingenting: hon har inte valt.
       if (gren.via === 'val') {
-        // Spåret och valet sparas som förut (steg 3 gjorde det på sina
-        // knappar), innan hon landar i verktyget.
         await sparaSparOchVal(gren.intent)
         capture('track_selected', { track: INTENTS[gren.intent].track, surface: 'signup_val', intent: 'free', onboarding_intent: gren.intent })
       }

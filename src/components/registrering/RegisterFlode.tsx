@@ -6,8 +6,9 @@
  *
  *   tratt     bar /register: kontot direkt, som om frågan hoppats över.
  *             Fråga 1 ("Vad vill du börja med?") togs bort 2026-11-08 när
- *             kill-regeln slog till (61 till 65 procent tapp). Valet görs i
- *             spårvalet efter kontot (landningsgren med skipped).
+ *             kill-regeln slog till (61 till 65 procent tapp). Kontot landar
+ *             på hemskärmen, eller i testerna för den som kom för dem
+ *             (landningsgren, beslut-landning-utan-fraga 2026-12-02).
  *   konto     ?borja=: steg 2 direkt med valraden och Ändra, som leder till
  *             valet med det förvalda markerat
  *   smakprov  ett enda steg, kontot i smakprovsform

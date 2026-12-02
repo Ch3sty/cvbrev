@@ -10,10 +10,10 @@
  *              i kort form, vad som ingår, villkorsraderna, första steget,
  *              ångerrättssamtycket (lagkrav, oförändrat) och knappen "Till
  *              betalning, 149 kr". Foten har "Börja gratis i stället".
- *   gratisval  gratisanvändarens fråga "Vad vill du börja med?", utan
- *              priser. Nås bara via Börja gratis när inget spår är sparat,
- *              och aldrig för den som hoppade över samma fråga i
- *              registreringen (utanGratisfraga).
+ *
+ * "Börja gratis i stället" går rakt till hemskärmen. Frågan "Vad vill du
+ * börja med?" (steget gratisval) är borttagen sedan 2026-12-02
+ * (beslut-landning-utan-fraga): alla tre svaren ledde ändå till hemskärmen.
  *
  * Platsen (?plats=) följer med till create-plan-session som source, så att
  * köpet kan räknas per betalvägg (spec-rummen avsnitt 7). Ett 400 med
@@ -26,19 +26,16 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import FlowShell from '@/components/shell/FlowShell'
 import { useFriSikt } from '@/components/shared/useFriSikt'
-import ChoiceCard from '@/components/shell/ChoiceCard'
 import FlowError from '@/components/shell/FlowError'
 import { Check } from '@/components/illustrations/RumIkoner'
-import { IkonCv, IkonAnalys, IkonHem } from '@/components/illustrations/Ikoner'
 import { capture } from '@/lib/analytics/events'
 import { sidaForeKop } from '@/lib/flow/flodeshistorik'
-import { SPARVAL_GRATIS, type Track } from '@/lib/onboarding/program'
+import type { Track } from '@/lib/onboarding/program'
 import { PLAN_BY_KEY, SALD_PLAN, type PlanKey } from '@/lib/plans/plans'
 import { KAMPANJ_ORD, type KampanjVisning } from '@/lib/kampanj/kampanj'
 import { KampanjUr } from '@/components/kampanj/KampanjMarke'
 import { DORR_IKON } from '@/components/rum/Dorrnav'
 import { RUM_NAMN } from '@/lib/rum/copy'
-import { INTENTS } from '@/components/registrering/intent'
 import {
   KOPSTEG,
   LAPP,
@@ -47,8 +44,6 @@ import {
   nastaDragningText,
   samtyckeVidKop,
 } from '@/components/pricing/paket-copy'
-
-type Steg = 'kop' | 'gratisval'
 
 /**
  * Köpets ursprung som source i sessionens metadata. Prissidan,
@@ -59,16 +54,6 @@ export function kopSource(plats: string | null | undefined): string {
   if (!plats) return 'onboarding_paket'
   if (plats === 'priser' || plats === 'registrering' || plats === 'prenumeration') return plats
   return `betalvagg:${plats}`
-}
-
-/**
- * Dit frågan leder ett nytt konto (startMedFraga): valets verktyg, samma
- * landning som registreringens val, och hemskärmen för "Jag vet inte än".
- */
-export function gratisvalMal(val: 'cv' | 'tester' | 'ingen'): string {
-  if (val === 'cv') return INTENTS.cv.landning
-  if (val === 'tester') return INTENTS.tester.landning
-  return '/dashboard'
 }
 
 /** Sidan före köpsteget som fält i kassans kropp, eller inget. Får aldrig stoppa köpet. */
@@ -92,18 +77,6 @@ export interface ValjSparClientProps {
   mall?: string | null
   /** ?retur=, galleriet med CV och mall valda, dit kassan skickar tillbaka. */
   retur?: string | null
-  /**
-   * Hon hoppade över "Vad vill du börja med?" i registreringen. Börja gratis
-   * utan sparat spår går då direkt till hemskärmen: frågan ställs högst en
-   * gång (QA 2026-09-24, iakttagelse 2).
-   */
-  utanGratisfraga?: boolean
-  /**
-   * Ett nytt konto utan paket (?fraga=1, släpp 3 punkt 13): steget öppnar
-   * direkt på frågan "Vad vill du börja med?", utan priser och utan väg
-   * tillbaka till köpsteget. Valet leder till sitt verktyg.
-   */
-  startMedFraga?: boolean
   /** Kampanjpriset som gäller kontot just nu, eller null (lib/kampanj). */
   kampanj?: KampanjVisning | null
 }
@@ -114,13 +87,9 @@ export default function ValjSparClient({
   plats = null,
   mall = null,
   retur = null,
-  utanGratisfraga = false,
-  startMedFraga = false,
   kampanj: kampanjFranServern = null,
 }: ValjSparClientProps) {
   const router = useRouter()
-  const [steg, setSteg] = useState<Steg>(startMedFraga ? 'gratisval' : 'kop')
-  const [gratisVal, setGratisVal] = useState<'cv' | 'tester' | 'ingen' | null>(null)
   const [samtycke, setSamtycke] = useState(false)
   // Ett tryck på köpknappen utan kryss: knappen är aldrig avstängd till
   // utseendet (släpp 1, 2026-11-23). Trycket kryssar aldrig rutan och öppnar
@@ -138,17 +107,15 @@ export default function ValjSparClient({
   const engangs = PLAN_BY_KEY[plan].mode === 'payment'
 
   // pricing_viewed, paywall_shown och purchase_step_viewed en gång per
-  // montering, och bara när köpsteget faktiskt syns: den som öppnar på
-  // frågan (startMedFraga) har inte sett något pris. purchase_step_viewed
-  // är trattens fjärde steg.
+  // montering. purchase_step_viewed är trattens fjärde steg.
   const sagt = useRef(false)
   useEffect(() => {
-    if (sagt.current || steg !== 'kop') return
+    if (sagt.current) return
     sagt.current = true
     capture('pricing_viewed', { trigger: 'cta' })
     capture('paywall_shown', { variant: 'onboarding_paket', surface: '/dashboard/valj-spar' })
     capture('purchase_step_viewed', { plan, surface: '/dashboard/valj-spar' })
-  }, [plan, steg])
+  }, [plan])
 
   // consent_checked första gången rutan kryssas i. Skiljer "läste och
   // tvekade vid kryssrutan" från "tryckte Till betalning och kom inte fram".
@@ -156,7 +123,7 @@ export default function ValjSparClient({
   // Samtycket till kakor ligger aldrig över köpvillkoret (klicktestet
   // 2026-11-08: på Pixel 7 täckte det rutan som måste kryssas för kassan).
   const villkorRef = useRef<HTMLLabelElement | null>(null)
-  useFriSikt(villkorRef, steg === 'kop')
+  useFriSikt(villkorRef, true)
   const bockaSamtycke = useCallback(
     (checked: boolean) => {
       setSamtycke(checked)
@@ -194,28 +161,17 @@ export default function ValjSparClient({
 
   /* ------------------------------------------------------- Börja gratis */
 
+  // Rakt till hemskärmen, utan fråga (beslut-landning-utan-fraga avsnitt 3).
+  // Spåret sparas som förut: det som redan står i profilen, eller null med
+  // tidsstämpel när inget är valt.
   const borjaGratis = useCallback(async () => {
     if (busy) return
-    if (!initialTrack && !utanGratisfraga) {
-      setSteg('gratisval')
-      return
-    }
     setBusy(true)
     setFel(null)
     const ok = await sparaSpar(initialTrack, 'free')
     setBusy(false)
     if (ok) router.push('/dashboard')
-  }, [initialTrack, busy, utanGratisfraga, sparaSpar, router])
-
-  const avslutaGratis = useCallback(async () => {
-    if (!gratisVal || busy) return
-    setBusy(true)
-    setFel(null)
-    const valt: Track | null = gratisVal === 'ingen' ? null : gratisVal
-    const ok = await sparaSpar(valt, 'free')
-    setBusy(false)
-    if (ok) router.push(startMedFraga ? gratisvalMal(gratisVal) : '/dashboard')
-  }, [gratisVal, busy, sparaSpar, router, startMedFraga])
+  }, [initialTrack, busy, sparaSpar, router])
 
   /* ------------------------------------------------------- till kassan */
 
@@ -311,57 +267,6 @@ export default function ValjSparClient({
       <FlowError message={fel} onRetry={() => setFel(null)} retryLabel={KOPSTEG.forsokIgen} />
     )
   ) : undefined
-
-  /* ============================================================ gratisval */
-
-  if (steg === 'gratisval') {
-    return (
-      <FlowShell
-        title={KOPSTEG.topp}
-        step={1}
-        totalSteps={1}
-        // Från registreringen finns inget köpsteg bakom frågan att gå tillbaka till.
-        onBack={startMedFraga ? undefined : () => setSteg('kop')}
-        utanTillbaka={startMedFraga}
-        onExit={() => router.push('/dashboard')}
-        primaryLabel={startMedFraga && gratisVal && gratisVal !== 'ingen' ? SPARVAL_GRATIS.primarVerktyg : SPARVAL_GRATIS.primar}
-        onPrimary={avslutaGratis}
-        primaryDisabled={!gratisVal}
-        primaryBlockedReason={KOPSTEG.gratisSparr}
-        primaryBusy={busy}
-        busyLabel={KOPSTEG.sparar}
-        banner={felBanner}
-      >
-        <p className="text-steg uppercase text-ink-3">{SPARVAL_GRATIS.steg}</p>
-        <h2 className="mt-1 text-fraga text-ink-1">{SPARVAL_GRATIS.fraga}</h2>
-        <p className="mt-2 text-sm leading-[22px] text-ink-2">{SPARVAL_GRATIS.ingress}</p>
-
-        <div role="radiogroup" aria-label={SPARVAL_GRATIS.fraga} className="mt-5 space-y-3">
-          <ChoiceCard
-            selected={gratisVal === 'cv'}
-            onSelect={() => setGratisVal('cv')}
-            title={SPARVAL_GRATIS.kort.cv.titel}
-            description={SPARVAL_GRATIS.kort.cv.text}
-            leading={<IkonCv />}
-          />
-          <ChoiceCard
-            selected={gratisVal === 'tester'}
-            onSelect={() => setGratisVal('tester')}
-            title={SPARVAL_GRATIS.kort.tester.titel}
-            description={SPARVAL_GRATIS.kort.tester.text}
-            leading={<IkonAnalys />}
-          />
-          <ChoiceCard
-            selected={gratisVal === 'ingen'}
-            onSelect={() => setGratisVal('ingen')}
-            title={SPARVAL_GRATIS.kort.ingen.titel}
-            description={SPARVAL_GRATIS.kort.ingen.text}
-            leading={<IkonHem />}
-          />
-        </div>
-      </FlowShell>
-    )
-  }
 
   /* ============================================================ köpsteget */
 

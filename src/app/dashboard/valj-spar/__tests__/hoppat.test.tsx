@@ -1,24 +1,21 @@
 /**
- * Frågan "Vad vill du börja med?" ställs högst en gång
- * (docs/qa/qa-slutflode-2026-09-24.md, iakttagelse 2). Sedan släpp 3
- * (2026-12-02) landar ett nytt konto utan paket direkt på frågan, utan
- * priser, och den som hoppade över den i registreringen på hemskärmen.
- * ?hoppat=1 fungerar som förut för gamla länkar: Börja gratis går då
- * direkt till hemskärmen utan gratisfrågan.
+ * Landningen efter kontot och Börja gratis i köpsteget utan fråga
+ * (beslut-landning-utan-fraga 2026-12-02). Frågan "Vad vill du börja med?"
+ * är borttagen: ett nytt konto utan val landar på hemskärmen, eller i
+ * testerna när vi redan vet att hon kom för dem, och Börja gratis går rakt
+ * till hemskärmen.
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
-import { landningsgren, FRAGA_PARAM, INTENTS, type SignupCookie } from '@/components/registrering/intent'
+import { landningsgren, type SignupCookie } from '@/components/registrering/intent'
 import { KOPSTEG, SPARVAL } from '@/components/pricing/paket-copy'
-import { SPARVAL_GRATIS } from '@/lib/onboarding/program'
 
 const push = vi.fn()
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push, replace: vi.fn() }), usePathname: () => '/dashboard/valj-spar' }))
 vi.mock('@/lib/analytics/events', () => ({ capture: vi.fn(), identifyUser: vi.fn() }))
 
-import ValjSparClient, { gratisvalMal, kopSource } from '../ValjSparClient'
-import { capture } from '@/lib/analytics/events'
+import ValjSparClient, { kopSource } from '../ValjSparClient'
 
 // FlowShell mäter sin fot med ResizeObserver, som jsdom saknar.
 globalThis.ResizeObserver ??= class {
@@ -28,67 +25,29 @@ globalThis.ResizeObserver ??= class {
 } as unknown as typeof ResizeObserver
 
 const SPARVAL_PATH = '/dashboard/valj-spar'
+const FRAGAN = 'Vad vill du börja med?'
 const bas: SignupCookie = { intent: null, entry: 'header', skipped: false, smakprov: null, paket: null, redirect: null }
 
-describe('landningen efter kontot (släpp 3: inget köpsteg utan köp)', () => {
-  it('hoppade över: hemskärmen, varken frågan igen eller köpsteget', () => {
+describe('landningen efter kontot: ingen fråga, inget köpsteg utan köp', () => {
+  it('utan cookie, utan val och efter Hoppa över: hemskärmen', () => {
+    expect(landningsgren(null, SPARVAL_PATH)).toEqual({ via: 'hem', destination: '/dashboard' })
+    expect(landningsgren(bas, SPARVAL_PATH)).toEqual({ via: 'hem', destination: '/dashboard' })
     expect(landningsgren({ ...bas, skipped: true }, SPARVAL_PATH)).toEqual({ via: 'hem', destination: '/dashboard' })
+    expect(landningsgren({ ...bas, skipped: true, fragaVisad: false }, SPARVAL_PATH)).toEqual({ via: 'hem', destination: '/dashboard' })
   })
 
-  it('utan cookie eller utan att hoppa: frågan utan priser', () => {
-    expect(landningsgren(null, SPARVAL_PATH)).toEqual({ via: 'fraga', destination: `${SPARVAL_PATH}?${FRAGA_PARAM}=1` })
-    expect(landningsgren(bas, SPARVAL_PATH)).toEqual({ via: 'fraga', destination: `${SPARVAL_PATH}?${FRAGA_PARAM}=1` })
+  it('med testsignal: testerna (kalla)', () => {
+    expect(landningsgren(null, SPARVAL_PATH, { testKalla: true })).toEqual({ via: 'kalla', destination: '/dashboard/tester' })
+    expect(landningsgren(bas, SPARVAL_PATH, { testKalla: true })).toEqual({ via: 'kalla', destination: '/dashboard/tester' })
   })
 
-  it('bara den som bett om köp (?paket=) får köpsteget', () => {
+  it('ett val genom klicket (?borja=) går före testsignalen', () => {
+    expect(landningsgren({ ...bas, intent: 'cv' }, SPARVAL_PATH, { testKalla: true }).via).toBe('val')
+  })
+
+  it('bara den som bett om köp (?paket=) får köpsteget, också med testsignal', () => {
     expect(landningsgren({ ...bas, paket: 'all_month' }, SPARVAL_PATH).via).toBe('paket')
-    expect(landningsgren({ ...bas, paket: 'all_month', skipped: true }, SPARVAL_PATH).via).toBe('paket')
-  })
-})
-
-describe('frågan som första skärm för ett nytt konto (startMedFraga)', () => {
-  const fetchMock = vi.fn(async () => new Response(JSON.stringify({ ok: true }), { status: 200 }))
-  beforeEach(() => {
-    push.mockClear()
-    fetchMock.mockClear()
-    vi.stubGlobal('fetch', fetchMock)
-    vi.mocked(capture).mockClear()
-  })
-
-  it('visar frågan direkt: inga priser, inget köpsteg, ingen väg tillbaka till köpsteget', () => {
-    render(<ValjSparClient initialTrack={null} startMedFraga />)
-    expect(screen.getByText(SPARVAL_GRATIS.fraga)).toBeTruthy()
-    expect(document.body.textContent).not.toMatch(/\d+\s*kr\b/)
-    expect(screen.queryByRole('button', { name: KOPSTEG.primar() })).toBeNull()
-    expect(screen.queryByRole('button', { name: /Föregående|Tillbaka/ })).toBeNull()
-    // Inget pris har visats, så köpstegets händelser skjuts inte.
-    const namn = vi.mocked(capture).mock.calls.map((c) => c[0])
-    expect(namn).not.toContain('purchase_step_viewed')
-    expect(namn).not.toContain('pricing_viewed')
-  })
-
-  it('CV leder till CV-verktyget och testerna till testerna, spåret sparas som förut', async () => {
-    for (const [kort, mal, spar] of [
-      [SPARVAL_GRATIS.kort.cv.titel, INTENTS.cv.landning, 'cv'],
-      [SPARVAL_GRATIS.kort.tester.titel, INTENTS.tester.landning, 'tester'],
-      [SPARVAL_GRATIS.kort.ingen.titel, '/dashboard', null],
-    ] as const) {
-      push.mockClear()
-      fetchMock.mockClear()
-      const v = render(<ValjSparClient initialTrack={null} startMedFraga />)
-      fireEvent.click(screen.getByText(kort))
-      fireEvent.click(screen.getByRole('button', { name: spar ? SPARVAL_GRATIS.primarVerktyg : SPARVAL_GRATIS.primar }))
-      await waitFor(() => expect(push).toHaveBeenCalledWith(mal))
-      const kropp = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string)
-      expect(kropp).toEqual({ track: spar })
-      v.unmount()
-    }
-  })
-
-  it('gratisvalMal', () => {
-    expect(gratisvalMal('cv')).toBe('/dashboard/skapa-cv?fran=registrering')
-    expect(gratisvalMal('tester')).toBe('/dashboard/tester')
-    expect(gratisvalMal('ingen')).toBe('/dashboard')
+    expect(landningsgren({ ...bas, paket: 'all_month', skipped: true }, SPARVAL_PATH, { testKalla: true }).via).toBe('paket')
   })
 })
 
@@ -100,26 +59,29 @@ describe('Börja gratis i köpsteget', () => {
     vi.stubGlobal('fetch', fetchMock)
   })
 
-  it('efter Hoppa över: direkt till hemskärmen, ingen fråga till', async () => {
-    render(<ValjSparClient initialTrack={null} utanGratisfraga />)
+  it('utan sparat spår: rakt till hemskärmen, ingen fråga ritas', async () => {
+    render(<ValjSparClient initialTrack={null} />)
     fireEvent.click(screen.getByRole('button', { name: SPARVAL.sekundar }))
+    expect(screen.queryByText(FRAGAN)).toBeNull()
     await waitFor(() => expect(push).toHaveBeenCalledWith('/dashboard'))
-    expect(screen.queryByText(SPARVAL_GRATIS.fraga)).toBeNull()
+    expect(screen.queryByText(FRAGAN)).toBeNull()
     const kropp = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string)
     expect(kropp).toEqual({ track: null })
   })
 
-  it('utan Hoppa över ställs frågan en gång, som förut', () => {
-    render(<ValjSparClient initialTrack={null} />)
+  it('från en betalvägg (plats) också rakt till hemskärmen', async () => {
+    render(<ValjSparClient initialTrack={null} plats="matning" />)
     fireEvent.click(screen.getByRole('button', { name: SPARVAL.sekundar }))
-    expect(screen.getByText(SPARVAL_GRATIS.fraga)).toBeTruthy()
-    expect(push).not.toHaveBeenCalled()
+    await waitFor(() => expect(push).toHaveBeenCalledWith('/dashboard'))
+    expect(screen.queryByText(FRAGAN)).toBeNull()
   })
 
-  it('med ett sparat spår går Börja gratis direkt till hemskärmen', async () => {
+  it('med ett sparat spår går Börja gratis direkt till hemskärmen och spåret står kvar', async () => {
     render(<ValjSparClient initialTrack="cv" />)
     fireEvent.click(screen.getByRole('button', { name: SPARVAL.sekundar }))
     await waitFor(() => expect(push).toHaveBeenCalledWith('/dashboard'))
+    const kropp = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string)
+    expect(kropp).toEqual({ track: 'cv' })
   })
 })
 

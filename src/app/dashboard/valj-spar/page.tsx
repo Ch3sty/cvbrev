@@ -18,7 +18,7 @@ import { createServerClient } from '@/lib/supabase/server'
 import { isTrack, type Track } from '@/lib/onboarding/program'
 import { SALD_PLAN, paketNamn, saljbarPlan } from '@/lib/plans/plans'
 import ValjSparClient from './ValjSparClient'
-import { FRAGA_PARAM, HOPPAT_PARAM } from '@/components/registrering/intent'
+import { FRAGA_PARAM, HEM_PATH } from '@/components/registrering/intent'
 import { hamtaVerifieradAnvandare } from '@/lib/supabase/verifierad-anvandare'
 import { kampanjNu, visning } from '@/lib/kampanj/kampanj'
 import { kampanjForVisning } from '@/lib/kampanj/kampanj.server'
@@ -49,6 +49,11 @@ export default async function ValjSparPage({
   const user = await hamtaVerifieradAnvandare()
 
   if (!user) redirect('/login')
+
+  // Frågan "Vad vill du börja med?" är borttagen (beslut-landning-utan-fraga
+  // 2026-12-02). En adress med ?fraga=1 som hunnit sparas sedan 11.45 och
+  // inte bär paket eller plats leder till hemskärmen, aldrig till köpsteget.
+  if (params[FRAGA_PARAM] === '1' && !params.paket && !params.plats) redirect(HEM_PATH)
 
   let initialTrack: Track | null = null
   let redanKund = false
@@ -92,11 +97,6 @@ export default async function ValjSparPage({
       plats={lasPlats(params.plats)}
       mall={lasPlats(params.mall)}
       retur={lasRetur(params.retur)}
-      // Frågan i steg 1 hoppades över: Börja gratis ställer den inte igen.
-      utanGratisfraga={params[HOPPAT_PARAM] === '1'}
-      // Nytt konto utan paket (landningsgren, släpp 3): frågan först, inga
-      // priser. Med ?paket= eller ?plats= har hon bett om köp och får köpsteget.
-      startMedFraga={params[FRAGA_PARAM] === '1' && !params.paket && !params.plats}
     />
   )
 }
