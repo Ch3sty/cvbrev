@@ -44,6 +44,16 @@
   .p3-nav .p3-knapp-liten { padding: 0 12px; font-size: 14px; }
   .p3-nav-meny { margin-left: 2px; }
 }
+/* Under 360 px rymdes inte logga, Skapa konto och menyknapp: menyknappen stack
+   ut 32 px och hela sidan gick att rulla i sidled (mätt på live 2026-12-02).
+   Mindre luft och text, alla tre kvar, menyknappen fortfarande 44 px. */
+@media (max-width: 359px) {
+  .p3-nav-bredd { padding: 0 12px; }
+  .p3-nav-rad { gap: 6px; }
+  .p3-logga { font-size: 16px; gap: 6px; }
+  .p3-nav .p3-knapp-liten { padding: 0 10px; font-size: 13.5px; }
+  .p3-nav-meny { margin-left: 0; }
+}
 @media (prefers-reduced-motion: reduce) { .p3-nav-val svg { transition: none; } }
 
 /* menyns knapp Skapa konto (samma som .p3-knapp.p3-knapp-liten, här så att ramen står själv) */
