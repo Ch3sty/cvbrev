@@ -40,6 +40,7 @@ import { DORR_IKON } from '@/components/rum/Dorrnav'
 import { RUM_NAMN } from '@/lib/rum/copy'
 import {
   KOPSTEG,
+  LAPP,
   PAKET_KORT,
   SPARVAL,
   nastaDragningText,
@@ -401,7 +402,7 @@ export default function ValjSparClient({
           </div>
         }
       >
-        <div className={`kop${kampanj ? ` km-tema-${kampanj.tema}` : ''}`}>
+        <div className={`kop${kampanj ? ` km-tema-${kampanj.tema}` : ' kop-v2'}`}>
           <section className="kop-vagg" aria-label={KOPSTEG.rubrik(plan)}>
             <div className="kop-vagg-in">
               <div>
@@ -427,12 +428,15 @@ export default function ValjSparClient({
                     <p className="kop-prisrad">{KOPSTEG.prisradKampanjUtanBelopp()}</p>
                   </>
                 ) : (
-                  <>
-                    <p className="kop-pris">
-                      <b>{PLAN_BY_KEY[plan].amount} kr</b>
-                    </p>
-                    <p className="kop-prisrad">{KOPSTEG.prisradUtanBelopp(plan)}</p>
-                  </>
+                  // Ordinarie (släpp 2): prisraden som på lapparna, beloppet
+                  // med perioden och pillen bredvid.
+                  <p className="kop-pris">
+                    <b>{PLAN_BY_KEY[plan].amount} kr</b>{' '}
+                    <span className="kop-bredvid">
+                      <span className="kop-period">{KOPSTEG.period(plan)}</span>{' '}
+                      <span className="kop-pill">{KOPSTEG.pill}</span>
+                    </span>
+                  </p>
                 )}
                 <p className="kop-under">{KOPSTEG.under}</p>
               </div>
@@ -441,19 +445,38 @@ export default function ValjSparClient({
                   <KampanjUr k={kampanj} storlek="stor" />
                 </div>
               ) : (
-                <ul className="kop-delar" aria-label="Alla fyra delarna ingår">
-                  {(['tran', 'cv', 'brev', 'jobb'] as const).map((del) => {
-                    const Ikon = DORR_IKON[del]
-                    return (
-                      <li key={del} data-del={del}>
-                        <i aria-hidden="true">
-                          <Ikon size={18} />
-                        </i>
-                        {RUM_NAMN[del]}
-                      </li>
-                    )
-                  })}
-                </ul>
+                // De fyra delarna: plattorna i en ruta från 1024 px, och under
+                // 440 px lappens remsa med namnen på en rad under (plattorna
+                // ryms inte två i bredd i smala telefoner).
+                <div className="kop-delar-ruta">
+                  <p className="kop-delar-ey">{LAPP.delarEtikett}</p>
+                  <ul className="kop-delar" aria-label={LAPP.delarEtikett}>
+                    {(['tran', 'cv', 'brev', 'jobb'] as const).map((del) => {
+                      const Ikon = DORR_IKON[del]
+                      return (
+                        <li key={del} data-del={del}>
+                          <i aria-hidden="true">
+                            <Ikon size={18} />
+                          </i>
+                          {RUM_NAMN[del]}
+                        </li>
+                      )
+                    })}
+                  </ul>
+                  <div className="kop-remsa-tel">
+                    <span className="ob-remsa" aria-hidden="true">
+                      {(['tran', 'cv', 'brev', 'jobb'] as const).map((del) => {
+                        const Ikon = DORR_IKON[del]
+                        return (
+                          <span key={del} data-del={del}>
+                            <Ikon size={22} />
+                          </span>
+                        )
+                      })}
+                    </span>
+                    <p className="kop-delar-namn">{LAPP.delarNamn}</p>
+                  </div>
+                </div>
               )}
             </div>
           </section>

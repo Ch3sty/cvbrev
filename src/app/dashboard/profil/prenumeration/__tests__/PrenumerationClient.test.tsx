@@ -41,18 +41,23 @@ Element.prototype.scrollIntoView ??= function () {}
 beforeEach(() => vi.restoreAllMocks())
 
 describe('PrenumerationClient', () => {
-  it('rubriken heter Prenumeration, gratis ser Premium och köpknappen', () => {
+  it('rubriken heter Prenumeration, gratis ser lappen och köpknappen', () => {
     const { container } = render(<PrenumerationClient {...bas} />)
     expect(screen.getByRole('heading', { level: 1, name: 'Prenumeration' })).toBeTruthy()
     // Statusen är väggens rad, ingen statusrad på golvet och ingen ingress.
     expect(screen.getByTestId('vaggrad').textContent).toBe('Du är på gratisnivån')
     expect(screen.queryByText('Vad du har i dag, och vad som öppnar resten.')).toBeNull()
-    // Exakt en kopparknapp, och ingen kopparkant.
-    expect(container.querySelectorAll('.knapp-primar')).toHaveLength(1)
+    // Släpp 2: lappen ersätter PaketKort. Exakt en köpknapp (köpstegets), och ingen kopparkant.
+    expect(container.querySelectorAll('.pn-lapp')).toHaveLength(1)
+    expect(container.querySelectorAll('.kop-knapp')).toHaveLength(1)
     expect(container.innerHTML).not.toMatch(/border-koppar/)
-    expect(screen.getByRole('heading', { name: 'Jobbcoach Premium' })).toBeTruthy()
+    expect(container.querySelector('.pn-lapp-topp')?.textContent).toBe('Jobbcoach Premium Säg upp när du vill')
+    expect(container.querySelector('.pn-pris')?.textContent).toBe('149 kr i månaden Ingen bindningstid')
     expect(screen.getByRole('button', { name: 'Köp Premium, 149 kr i månaden' })).toBeTruthy()
-    expect(screen.getByText('149 kr i månaden, säg upp när du vill.')).toBeTruthy()
+    // Talongen: Allt i Premium, remsan och listan.
+    expect(screen.getByText('Allt i Premium')).toBeTruthy()
+    expect(container.querySelectorAll('.pn-talong .ob-remsa > span')).toHaveLength(4)
+    expect(screen.getByText('Jobbcoachen, fråga så mycket du vill')).toBeTruthy()
     // Inga spår, inga längder, inga tre kort.
     expect(screen.queryByText(/CV-paketet|Träningspaketet|Dagspasset|kr i veckan|kvartal/)).toBeNull()
     expect(screen.queryByRole('radiogroup')).toBeNull()
@@ -128,7 +133,14 @@ describe('PrenumerationClient', () => {
       />
     )
     expect(screen.getByTestId('vaggrad').textContent).toBe('Träningspaketet, 79 kr i veckan, förnyas 17 oktober')
-    expect(screen.getByText(/Det du redan har betalat för resten av veckan drar vi av/)).toBeTruthy()
+    // Spårläget: kundens rubrik och text mellan priset och knappen, avräkningen intill knappen.
+    const avrakning = screen.getByText(/Det du redan har betalat för resten av veckan drar vi av/)
+    const rubrik = screen.getByRole('heading', { level: 2, name: 'Jobbcoach Premium' })
+    const knapp = screen.getByRole('button', { name: 'Köp Premium, 149 kr i månaden' })
+    const pris = document.querySelector('.pn-pris') as Element
+    expect(pris.compareDocumentPosition(rubrik) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(rubrik.compareDocumentPosition(avrakning) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(avrakning.nextElementSibling).toBe(knapp)
     fireEvent.click(screen.getByRole('button', { name: 'Köp Premium, 149 kr i månaden' }))
     await waitFor(() => expect(f).toHaveBeenCalled())
     const [url, init] = f.mock.calls[0] as [string, RequestInit]

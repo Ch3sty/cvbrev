@@ -81,6 +81,8 @@ const ROUTES: RouteDef[] = [
   // Listor och hubbar.
   { path: '/dashboard/profil/cv', namn: 'profil/cv', budget: 'lista' },
   { path: '/dashboard/profil/prenumeration', namn: 'prenumeration', budget: 'lista' },
+  // Köpsteget från prenumerationssidans lapp (släpp 2): ett flöde, 2,0 s.
+  { path: '/dashboard/valj-spar?paket=all_month&plats=prenumeration', namn: 'valj-spar (köpsteget)', budget: 'flode' },
   { path: '/dashboard/sokta-tjanster', namn: 'sokta-tjanster', budget: 'lista' },
   { path: '/dashboard/sokta-tjanster/ID', namn: 'sokta-tjanster/[id]', budget: 'lista', dynamisk: 'application' },
   { path: '/dashboard/mina-brev', namn: 'mina-brev', budget: 'lista' },

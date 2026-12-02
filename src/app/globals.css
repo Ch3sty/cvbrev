@@ -336,8 +336,7 @@
    väggens färg, dit aliasen ink-1-mjuk, ink-1-kant och ink-1-accent redan
    pekar.
 
-   Våg 5 tog bort PaketKort och SparKort härifrån (rummens papper och
-   KNAPP_PRIMAR). Kvar under regeln, och enda skälet till att den står,
+   Kvar under regeln, och enda skälet till att den står,
    är tre knappar i bg-ink-1 med text-white som renderas i inloggat:
    Intervjuprov.tsx (intervjuprovets artikelkomponent), MatrixTestSession.tsx
    och MatrisProvSession.tsx. Regeln tas bort när de blivit KNAPP_PRIMAR. */

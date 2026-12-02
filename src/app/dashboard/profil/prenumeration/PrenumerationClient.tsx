@@ -10,12 +10,13 @@
  * 149 kr i månaden. Nästa dragning 11 november."). Golvregeln gäller som i
  * alla rum. Tre lägen:
  *
- *   gratis   köpet är sidans primära handling: Premium-kortet är LyftKort
- *            först på golvet, köpknappen bär köpet till köpsteget där
+ *   gratis   köpet är sidans primära handling: lappen (släpp 2, samma
+ *            biljett som på de publika sidorna och i köpsteget) står först
+ *            på golvet, köpknappen bär köpet till köpsteget där
  *            ångerrättssamtycket kryssas. Blockeringslistan och gratisnivån
- *            står under.
+ *            står under, i två spalter på dator.
  *   spår     en befintlig kund med CV-paketet eller Träningspaketet. Samma
- *            lyfta kort, men knappen byter pris på hennes prenumeration via
+ *            lapp, men knappen byter pris på hennes prenumeration via
  *            create-upgrade-session (all_month, proration, månaden från i
  *            dag). Hit skickar betalväggen en spårkund (spec-rummen 17.5).
  *   Premium  inget kort och ingen platta. Hantera-raderna först (Byt
@@ -31,20 +32,23 @@
 import { PAKETRADER } from '@/components/paywall/paywall-copy';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ChevronRight, Slash, X } from '@/components/illustrations/RumIkoner';
+import { Check, ChevronRight, Slash, X } from '@/components/illustrations/RumIkoner';
 
 import RumHuvud from '@/components/rum/RumHuvud';
 import { RUBRIK } from '@/lib/rum/copy';
 import Golv from '@/components/rum/Golv';
 import SektRubrik from '@/components/rum/SektRubrik';
 import Rader, { Rad } from '@/components/rum/Rader';
-import PaketKort, { type PaketKortProps } from '@/components/pricing/PaketKort';
 import { capture } from '@/lib/analytics/events';
+import { DORR_IKON } from '@/components/rum/Dorrnav';
+import '@/app/dashboard/valj-spar/kopsteg.css';
+import './prenumeration.css';
 import { PLAN_BY_KEY, SALD_PLAN, kopKnapp, type PlanKey } from '@/lib/plans/plans';
 import type { Scope } from '@/lib/access/features';
 import {
   FEATURE_ETIKETT,
   KONTO,
+  LAPP,
   PAKET_KORT,
   gangerText,
   statusRadText,
@@ -210,30 +214,81 @@ export default function PrenumerationClient({
           : statusRadText(paket, premiumUntil)
         : PAKETRADER.paketAktivt;
 
-  // Gratis och spår: köpet är sidans primära handling och står som lyft kort.
+  // Gratis och spår: köpet är sidans primära handling och står som lyft lapp.
   const kopLage = tillstand !== 'all';
 
-  /** Kortets props på gratisnivån och för en spårkund. */
-  function kort(): PaketKortProps {
-    if (tillstand === 'free') {
-      return { knapp: { text: kopKnapp(), onClick: kop, disabled: busy } };
-    }
-    // Spår (osålt paket): byte till Premium, eller köp om det inte finns
-    // någon prenumeration att byta pris på. Efter ett lyckat byte står
-    // svarsraden under kortet tills sidan hämtats om.
-    return {
-      titel: KONTO.bytRubrik,
-      text: paket ? KONTO.bytText(paket) : undefined,
-      prisrad: harStripePrenumeration ? KONTO.bytPrisrad : undefined,
-      knapp:
-        bytUtfall?.typ === 'bytt'
-          ? null
-          : {
-              text: kopKnapp(),
-              onClick: harStripePrenumeration ? () => void byt() : kop,
-              disabled: busy,
-            },
-    };
+  /**
+   * Lappen på gratisnivån och för en spårkund (släpp 2, ersätter PaketKort):
+   * toppen med namnet och villkoret, priset med perioden och pillen,
+   * knappen, och under perforeringen remsan och allt som ingår. En spårkund
+   * (osålt paket) får sin egen rubrik och textrad mellan priset och knappen,
+   * och avräkningen (KONTO.bytPrisrad) intill knappen: knappen byter pris på
+   * prenumerationen direkt, utan köpsteg. Efter ett lyckat byte står
+   * svarsraden under lappen tills sidan hämtats om.
+   */
+  function lapp() {
+    const spar = tillstand === 'track';
+    const knappen =
+      spar && bytUtfall?.typ === 'bytt'
+        ? null
+        : {
+            onClick: spar && harStripePrenumeration ? () => void byt() : kop,
+          };
+    return (
+      <div className="pn-lapp">
+        <div className="pn-lapp-topp">
+          <b>{PAKET_KORT.allt.namn}</b>{' '}
+          <span>{LAPP.villkor}</span>
+        </div>
+        <div className="pn-lapp-kop">
+          <p className="pn-pris">
+            <b>{LAPP.belopp}</b>{' '}
+            <span className="pn-bredvid">
+              <span className="pn-period">{LAPP.period}</span>{' '}
+              <span className="pn-pill">{LAPP.pill}</span>
+            </span>
+          </p>
+          {spar ? (
+            <>
+              <h2 className="pn-byt-rubrik">{KONTO.bytRubrik}</h2>
+              {paket ? <p className="pn-byt-text">{KONTO.bytText(paket)}</p> : null}
+            </>
+          ) : null}
+          {knappen ? (
+            <>
+              {spar && harStripePrenumeration ? <p className="pn-byt-prisrad">{KONTO.bytPrisrad}</p> : null}
+              <button type="button" className="kop-knapp" onClick={knappen.onClick} disabled={busy}>
+                {kopKnapp()}
+              </button>
+            </>
+          ) : null}
+          <p className="pn-not">{PAKET_KORT.allt.fotnot}</p>
+        </div>
+        <div className="pn-talong">
+          <p className="kop-ey">{PAKET_KORT.allt.listEtikett}</p>
+          <span className="ob-remsa" aria-hidden="true">
+            {(['tran', 'cv', 'brev', 'jobb'] as const).map((del) => {
+              const Ikon = DORR_IKON[del];
+              return (
+                <span key={del} data-del={del}>
+                  <Ikon size={22} />
+                </span>
+              );
+            })}
+          </span>
+          <ul className="kop-lista">
+            {PAKET_KORT.allt.ingar.map((rad) => (
+              <li key={rad}>
+                <span className="kop-bock" aria-hidden="true">
+                  <Check strokeWidth={3} />
+                </span>
+                <span>{rad}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    );
   }
 
   const felBanner = fel ? (
@@ -300,8 +355,8 @@ export default function PrenumerationClient({
       <Golv lyft={kopLage} className="pb-6">
         {kopLage ? (
           <>
-            <section aria-label={KONTO.paketRubrik} className="max-w-[640px]">
-              <PaketKort lyft {...kort()} />
+            <section aria-label={KONTO.paketRubrik} className="pn-lapp-ram">
+              {lapp()}
             </section>
 
             {felBanner}
@@ -310,6 +365,7 @@ export default function PrenumerationClient({
               <PaketBytesRad utfall={bytUtfall} />
             </div>
 
+            <div className="pn-kolumner">
             {rader.length > 0 ? (
               <section aria-label={KONTO.stoppRubrik} className="flex flex-col gap-4">
                 <SektRubrik>{KONTO.stoppRubrik}</SektRubrik>
@@ -341,6 +397,7 @@ export default function PrenumerationClient({
                 </ul>
               </section>
             ) : null}
+            </div>
           </>
         ) : harStripePrenumeration ? (
           <>

@@ -105,6 +105,25 @@ export const PAKET_KORT: Record<PaketId, PaketKortCopy> = {
 }
 
 /**
+ * Lappen i ordinarie läge (beslut-ordinarie-premium-v2, 2026-11-23): toppen
+ * med namnet och villkoret, priset med perioden och pillen, och talongen med
+ * de fyra delarna. Samma ord på de publika öarna, i köpsteget och på
+ * prenumerationssidan. Inga nya meningar, bara flyttade ord.
+ */
+export const LAPP = {
+  /** Toppens högra del. */
+  villkor: 'Säg upp när du vill',
+  /** Pillen bredvid perioden. */
+  pill: 'Ingen bindningstid',
+  /** Perioden bredvid beloppet: "i månaden". */
+  period: PLAN_BY_KEY[SALD_PLAN].suffix,
+  /** Beloppet: "149 kr". */
+  belopp: `${PLAN_BY_KEY[SALD_PLAN].amount} kr`,
+  delarEtikett: 'Alla fyra delarna ingår',
+  delarNamn: 'Rekryteringstester, CV, personliga brev och Jobbsöket',
+} as const
+
+/**
  * Längderna som går att välja: bara månaden. Dagen, veckan och kvartalet
  * säljs inte (spec-rummen 17.3). Exporten står kvar för läsare som loopar
  * över den.
@@ -365,6 +384,10 @@ export const KOPSTEG = {
   /** "149 kr i månaden, säg upp när du vill." */
   prisrad: (plan: PlanKey = SALD_PLAN) => `${prisPeriod(saljbarPlan(plan))}, säg upp när du vill.`,
   under: 'Allt öppnas direkt efter betalningen.',
+  /** Väggens period bredvid beloppet i ordinarie läge (släpp 2): "i månaden". */
+  period: (plan: PlanKey = SALD_PLAN) => PLAN_BY_KEY[saljbarPlan(plan)].suffix,
+  /** Pillen bredvid perioden: "Säg upp när du vill". */
+  pill: 'Säg upp när du vill',
   farEtikett: `Det här ingår i ${PREMIUM}`,
   villkor: {
     fornyas: 'Förnyas',

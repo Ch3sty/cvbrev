@@ -88,10 +88,17 @@ describe('köpsteget', () => {
   it('visar Premium direkt: fulla namnet i rubriken, prisraden i kort form', () => {
     render(<ValjSparClient initialTrack={null} />)
     expect(screen.getByRole('heading', { name: 'Jobbcoach Premium' })).toBeTruthy()
-    // Väggen: beloppet stort, perioden under (kampanjmärket 2026-11-23).
+    // Väggen i ordinarie läge (släpp 2): beloppet stort, perioden och
+    // pillen bredvid, som på lapparna, med mellanrum i textinnehållet.
     expect(screen.getByText('149 kr')).toBeTruthy()
-    expect(screen.getByText(KOPSTEG.prisradUtanBelopp())).toBeTruthy()
-    expect(KOPSTEG.prisradUtanBelopp()).toBe('i månaden, säg upp när du vill.')
+    expect(screen.getByText('i månaden')).toBeTruthy()
+    expect(screen.getByText('Säg upp när du vill')).toBeTruthy()
+    const pris = document.querySelector('.kop-v2 .kop-pris')
+    expect(pris?.textContent).toBe('149 kr i månaden Säg upp när du vill')
+    // De fyra delarna: plattorna och remsan med namnen (remsan visas under 440 px).
+    expect(document.querySelectorAll('.kop-delar li')).toHaveLength(4)
+    expect(document.querySelectorAll('.kop-remsa-tel .ob-remsa > span')).toHaveLength(4)
+    expect(screen.getByText('Rekryteringstester, CV, personliga brev och Jobbsöket')).toBeTruthy()
     expect(screen.queryByRole('radiogroup')).toBeNull()
     expect(screen.getByRole('button', { name: KOPSTEG.primar() })).toBeTruthy()
   })
