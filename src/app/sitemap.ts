@@ -4,6 +4,7 @@ import { getAllPostsMeta, getAllInsikterMeta } from '@/lib/blog'; // Din befintl
 import { KATEGORIER } from '@/app/(public)/exempel/components/exempel-data';
 import { YRKESMALL_PUBLIKA } from '@/app/(public)/cv-mallar/yrkesmall-data';
 import { getAllAuthorIds } from '@/lib/authors';
+import { senastAndrad } from '@/lib/sitemap-datum';
 
 // Sitemapen byggs av MDX-filer i repot och ändras bara vid deploy. Utan
 // revalidate räknade varje sökmotorträff som en ISR-läsning på 86 kB.
@@ -216,12 +217,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ninetyDaysAgo.setDate(ninetyDaysAgo.getDate() - 90);
 
   const articlePages: MetadataRoute.Sitemap = posts.map((post) => {
+    // Publiceringsdatumet avgör om artikeln räknas som ny; lastModified är
+    // senaste innehållsändringen (updated före date, se sitemap-datum.ts).
     const postDate = new Date(post.date);
     const isNewArticle = postDate >= ninetyDaysAgo;
 
     return {
       url: `${baseUrl}/artiklar/${post.slug}`,
-      lastModified: postDate,
+      lastModified: senastAndrad(post),
       changeFrequency: isNewArticle ? 'weekly' : 'monthly',
       priority: isNewArticle ? 0.8 : 0.7,
     };
@@ -463,7 +466,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 8. Insikter för rekryterare (/for-rekryterare/insikter/[slug])
   const insikterPages: MetadataRoute.Sitemap = getAllInsikterMeta().map((post) => ({
     url: `${baseUrl}/for-rekryterare/insikter/${post.slug}`,
-    lastModified: new Date(post.date),
+    lastModified: senastAndrad(post),
     changeFrequency: 'monthly',
     priority: 0.75,
   }));
