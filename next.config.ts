@@ -263,6 +263,11 @@ const nextConfig: NextConfig = {
       { source: '/artiklar/hur-skriver-man-ett-personligt-brev', destination: '/artiklar/skriva-personligt-brev-guide', permanent: true },
       { source: '/artiklar/tips-pa-personligt-brev', destination: '/artiklar/skriva-personligt-brev-guide', permanent: true },
       { source: '/artiklar/bra-personligt-brev', destination: '/artiklar/skriva-personligt-brev-guide', permanent: true },
+      // Del 2: kompetensklustret, tre källor in i två mål. mjuka-harda-kompetenser
+      // står kvar (egen sökavsikt). Ett hopp, inga kedjor.
+      { source: '/artiklar/olika-kompetenser-typer', destination: '/artiklar/vad-ar-kompetenser-guide', permanent: true },
+      { source: '/artiklar/kompetenser-cv-guide', destination: '/artiklar/fardigheter-kompetenser-cv', permanent: true },
+      { source: '/artiklar/fardigheter-cv-exempel', destination: '/artiklar/fardigheter-kompetenser-cv', permanent: true },
       // Rekryteringstester är produktnamnet och den adress folk skriver för hand.
       // Search Console 2026-11-19: okänd för Google, inga visningar eller länkar,
       // så det här är bekvämlighet mot 404, inte en SEO-flytt. Ett hopp.

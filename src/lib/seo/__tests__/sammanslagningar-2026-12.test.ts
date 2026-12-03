@@ -17,7 +17,14 @@ const DEL_1: [string, string][] = [
   ['bra-personligt-brev', 'skriva-personligt-brev-guide'],
 ]
 
-const ALLA = [...DEL_1]
+/** Del 2: kompetensklustret, tre källor in i två mål. */
+const DEL_2: [string, string][] = [
+  ['olika-kompetenser-typer', 'vad-ar-kompetenser-guide'],
+  ['kompetenser-cv-guide', 'fardigheter-kompetenser-cv'],
+  ['fardigheter-cv-exempel', 'fardigheter-kompetenser-cv'],
+]
+
+const ALLA = [...DEL_1, ...DEL_2]
 
 function filerUnder(dir: string, ut: string[] = []): string[] {
   for (const namn of fs.readdirSync(dir, { withFileTypes: true })) {
