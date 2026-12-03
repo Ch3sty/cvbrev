@@ -71,6 +71,7 @@ import { SALD_PLAN as PREMIUM_PLAN, prisPeriod as premiumPris } from '@/lib/plan
 import { MedKampanjPris } from '@/components/kampanj/Kampanj';
 import Signatur from '@/components/publikt/innehall/Signatur';
 import ArtikelFilm from '@/components/artiklar/ArtikelFilm';
+import ProvUtfall from '@/components/artiklar/ProvUtfall';
 // Matris- och serieuppgifterna i testartiklarna, testernas figurritare (2026-11-09).
 import { MatrisUppgift, MatrisFacit } from '@/components/artiklar/MatrisUppgift';
 // Talserier, spatial förmåga och ordförråd som lösta uppgifter (SEO-planen 2026-11-10).
@@ -523,6 +524,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         PremiumPris: () => <MedKampanjPris text={premiumPris(PREMIUM_PLAN)} />,
         // Produktfilmen i testartiklarna, klicka för att spela (ArtikelFilm.tsx).
         Traningsfilm: () => <ArtikelFilm slug={slug} />,
+        // Datablocket Så gick det på provet (innehållsplanen P3). Rubriken står som ## i MDX.
+        ProvUtfall: () => <ProvUtfall matning={{ yta: 'artikel', slug, cluster }} />,
         MatrisUppgift: MatrisUppgift,
         MatrisFacit: MatrisFacit,
         TalserieUppgift: TalserieUppgift,

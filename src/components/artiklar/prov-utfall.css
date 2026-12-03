@@ -1,0 +1,71 @@
+/* Datablocket "Så gick det på provet" (ProvUtfall.tsx). Kortet följer
+   statistikkortet på /verktyg/rekryteringstester (.rt-statkort: papper, kant
+   med tjockare underkant, display-siffra i koppar). Kortets tokens kommer från
+   .prov-rum (publikt.css), ljust och mörkt läge, som artikelns provruta, så
+   kortet ser likadant ut i artikeln och på hubben. Introraden står utanför
+   och följer sidans färger. Staplarnas yta har fast höjd: CLS 0. */
+
+.pu { margin: 28px 0 36px; }
+.pu-intro { margin: 0 0 14px; font-size: 16px; line-height: 1.55; color: var(--ink-2); max-width: 62ch; }
+
+.pu-kort {
+  max-width: 760px;
+  border-radius: 22px;
+  background: var(--papper);
+  border: 2px solid var(--kant-stark);
+  border-bottom-width: 6px;
+  padding: 20px 16px;
+}
+@media (min-width: 700px) { .pu-kort { padding: 26px 28px; } }
+
+.pu-huvud { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 18px; }
+.pu-huvud b {
+  font-family: var(--display, var(--disp));
+  font-weight: 800;
+  font-size: 48px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--koppar-ink);
+  font-variant-numeric: tabular-nums;
+}
+.pu-huvud span { font-size: 17px; font-weight: 600; color: var(--ink-1); }
+
+.pu-fig { margin: 0; }
+.pu-staplar {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  align-items: end;
+  height: 168px;
+  border-bottom: 1px solid var(--kant);
+  max-width: 460px;
+}
+.pu-kol { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+.pu-kol i { display: block; width: 100%; max-width: 56px; border-radius: 4px 4px 0 0; background: var(--kant-stark); }
+.pu-kol.pu-alla i { background: var(--koppar); }
+.pu-varde {
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink-1);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+/* Antalet rätt står under axeln, utanför stapelytan (staplarnas marginal). */
+.pu-staplar { margin-bottom: 30px; }
+.pu-kol { position: relative; }
+.pu-kol .pu-ratt {
+  position: absolute;
+  bottom: -26px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.pu-kol.pu-alla .pu-ratt { color: var(--ink-1); font-weight: 800; }
+.pu-axel { margin: 0; font-size: 13px; color: var(--ink-3); max-width: 460px; text-align: center; }
+
+.pu-tolkning { margin: 18px 0 0; font-size: 16px; line-height: 1.55; color: var(--ink-1); font-weight: 600; }
+.pu-handling { margin-top: 16px; }
+.pu-metod { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--kant); font-size: 13px; line-height: 1.55; color: var(--ink-3); max-width: 70ch; }

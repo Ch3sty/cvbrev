@@ -1,0 +1,35 @@
+{
+  "_om": "Datablocket Så gick det på provet (ProvUtfall). Skrivs av scripts/prov-utfall-uppdatera.ts, ändras inte för hand.",
+  "testtyp": "matris-prova",
+  "version": "v3",
+  "antalFragor": 5,
+  "fran": "2026-10-14",
+  "till": "2026-12-03",
+  "antal": 804,
+  "fordelning": [
+    {
+      "ratt": 0,
+      "prov": 39
+    },
+    {
+      "ratt": 1,
+      "prov": 36
+    },
+    {
+      "ratt": 2,
+      "prov": 123
+    },
+    {
+      "ratt": 3,
+      "prov": 155
+    },
+    {
+      "ratt": 4,
+      "prov": 245
+    },
+    {
+      "ratt": 5,
+      "prov": 206
+    }
+  ]
+}
