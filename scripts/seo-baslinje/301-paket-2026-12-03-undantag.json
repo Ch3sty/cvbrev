@@ -1,0 +1,585 @@
+{
+ "_om": "Undantag för sammanslagningarna december 2026 (docs/plan-301-paket-2026-12-03.md), del 1 och del 2. Sex källartiklar omdirigeras permanent (308) till tre målsidor som bär deras avsnitt; på målsidorna tillkommer rubriker och FAQ, inget befintligt tas bort. Avtryck: docs/qa/seo-diff/301-paket-fore-live.json och 301-paket-efter.json.",
+ "STATUS_BYTT": [
+  {
+   "path": "/artiklar/hur-skriver-man-ett-personligt-brev",
+   "fore": 200,
+   "efter": 308,
+   "mal": "/artiklar/skriva-personligt-brev-guide",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: artikeln slås ihop med /artiklar/skriva-personligt-brev-guide, som bär dess avsnitt. Permanent omdirigering i next.config.ts, ett hopp, MDX-filen borttagen."
+  },
+  {
+   "path": "/artiklar/tips-pa-personligt-brev",
+   "fore": 200,
+   "efter": 308,
+   "mal": "/artiklar/skriva-personligt-brev-guide",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: artikeln slås ihop med /artiklar/skriva-personligt-brev-guide, som bär dess avsnitt. Permanent omdirigering i next.config.ts, ett hopp, MDX-filen borttagen."
+  },
+  {
+   "path": "/artiklar/bra-personligt-brev",
+   "fore": 200,
+   "efter": 308,
+   "mal": "/artiklar/skriva-personligt-brev-guide",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: artikeln slås ihop med /artiklar/skriva-personligt-brev-guide, som bär dess avsnitt. Permanent omdirigering i next.config.ts, ett hopp, MDX-filen borttagen."
+  },
+  {
+   "path": "/artiklar/olika-kompetenser-typer",
+   "fore": 200,
+   "efter": 308,
+   "mal": "/artiklar/vad-ar-kompetenser-guide",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: artikeln slås ihop med /artiklar/vad-ar-kompetenser-guide, som bär dess avsnitt. Permanent omdirigering i next.config.ts, ett hopp, MDX-filen borttagen."
+  },
+  {
+   "path": "/artiklar/kompetenser-cv-guide",
+   "fore": 200,
+   "efter": 308,
+   "mal": "/artiklar/fardigheter-kompetenser-cv",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: artikeln slås ihop med /artiklar/fardigheter-kompetenser-cv, som bär dess avsnitt. Permanent omdirigering i next.config.ts, ett hopp, MDX-filen borttagen."
+  },
+  {
+   "path": "/artiklar/fardigheter-cv-exempel",
+   "fore": 200,
+   "efter": 308,
+   "mal": "/artiklar/fardigheter-kompetenser-cv",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: artikeln slås ihop med /artiklar/fardigheter-kompetenser-cv, som bär dess avsnitt. Permanent omdirigering i next.config.ts, ett hopp, MDX-filen borttagen."
+  }
+ ],
+ "RUBRIK_NY": [
+  {
+   "path": "/artiklar/skriva-personligt-brev-guide",
+   "rubrik": "h3#kontaktuppgifter Kontaktuppgifter",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/skriva-personligt-brev-guide",
+   "rubrik": "h3#halsningsfras Hälsningsfras",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/skriva-personligt-brev-guide",
+   "rubrik": "h2#exempel-ett-brev-vaxer-fram-steg-for-steg Exempel: ett brev växer fram, steg för steg",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/skriva-personligt-brev-guide",
+   "rubrik": "h3#en-kvart-research-innan-forsta-meningen En kvart research innan första meningen",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/skriva-personligt-brev-guide",
+   "rubrik": "h3#utkastet-del-for-del Utkastet, del för del",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/skriva-personligt-brev-guide",
+   "rubrik": "h3#det-fardiga-brevet Det färdiga brevet",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/skriva-personligt-brev-guide",
+   "rubrik": "h2#fore-och-efter-tva-brev-som-blev-bra Före och efter: två brev som blev bra",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/skriva-personligt-brev-guide",
+   "rubrik": "h3#marknadskommunikator Marknadskommunikatör",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/skriva-personligt-brev-guide",
+   "rubrik": "h3#produktutvecklare Produktutvecklare",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/skriva-personligt-brev-guide",
+   "rubrik": "h3#vilket-verktyg-ar-bast-for-att-skriva-ett-personligt-brev Vilket verktyg är bäst för att skriva ett personligt brev?",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/skriva-personligt-brev-guide",
+   "rubrik": "h2#tio-tips-for-ett-personligt-brev Tio tips för ett personligt brev",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/skriva-personligt-brev-guide",
+   "rubrik": "h2#fraser-att-stryka-direkt Fraser att stryka direkt",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/skriva-personligt-brev-guide",
+   "rubrik": "h2#format Format",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/skriva-personligt-brev-guide",
+   "rubrik": "h2#tio-kontroller-innan-du-skickar Tio kontroller innan du skickar",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/vad-ar-kompetenser-guide",
+   "rubrik": "h3#olika-kompetenser-med-exempel Olika kompetenser med exempel",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/vad-ar-kompetenser-guide",
+   "rubrik": "h3#digitala-kompetenser Digitala kompetenser",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/vad-ar-kompetenser-guide",
+   "rubrik": "h3#overforbara-kompetenser Överförbara kompetenser",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/vad-ar-kompetenser-guide",
+   "rubrik": "h3#formella-och-informella-kompetenser Formella och informella kompetenser",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/vad-ar-kompetenser-guide",
+   "rubrik": "h3#karnkompetenser-och-spetskompetenser Kärnkompetenser och spetskompetenser",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/vad-ar-kompetenser-guide",
+   "rubrik": "h3#typerna-arbetar-sallan-ensamma Typerna arbetar sällan ensamma",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/vad-ar-kompetenser-guide",
+   "rubrik": "h3#samma-kompetens-vager-olika-i-olika-roller Samma kompetens väger olika i olika roller",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/vad-ar-kompetenser-guide",
+   "rubrik": "h3#kompetenser-som-tappar-och-vaxer-i-varde Kompetenser som tappar och växer i värde",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/fardigheter-kompetenser-cv",
+   "rubrik": "h2#hur-du-beskriver-kompetensniva Hur du beskriver kompetensnivå",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/fardigheter-kompetenser-cv",
+   "rubrik": "h3#nivaskalan-for-system-och-metoder Nivåskalan för system och metoder",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/fardigheter-kompetenser-cv",
+   "rubrik": "h3#sprak-anvand-cefr Språk: använd CEFR",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/fardigheter-kompetenser-cv",
+   "rubrik": "h3#backa-nivan-med-bevis Backa nivån med bevis",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/fardigheter-kompetenser-cv",
+   "rubrik": "h2#exempel-pa-kompetensbeskrivningar Exempel på kompetensbeskrivningar",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/fardigheter-kompetenser-cv",
+   "rubrik": "h3#it-konsult IT-konsult",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/fardigheter-kompetenser-cv",
+   "rubrik": "h3#sjukskoterska Sjuksköterska",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/fardigheter-kompetenser-cv",
+   "rubrik": "h3#ekonomiassistent Ekonomiassistent",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/fardigheter-kompetenser-cv",
+   "rubrik": "h3#larare Lärare",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/fardigheter-kompetenser-cv",
+   "rubrik": "h2#anpassa-dina-kompetenser-till-jobbannonsen Anpassa dina kompetenser till jobbannonsen",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/fardigheter-kompetenser-cv",
+   "rubrik": "h2#fardigheter-for-studenter-utan-erfarenhet Färdigheter för studenter utan erfarenhet",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/fardigheter-kompetenser-cv",
+   "rubrik": "h2#fardigheter-per-yrkeskategori Färdigheter per yrkeskategori",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/fardigheter-kompetenser-cv",
+   "rubrik": "h2#50-exempel-pa-harda-fardigheter 50 exempel på hårda färdigheter",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  },
+  {
+   "path": "/artiklar/fardigheter-kompetenser-cv",
+   "rubrik": "h2#40-exempel-pa-mjuka-fardigheter 40 exempel på mjuka färdigheter",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: avsnitt överfört från en sammanslagen källartikel. Befintliga rubriker orörda och i samma ordning."
+  }
+ ],
+ "LANK_BORTA": [
+  {
+   "path": "/artiklar/skriva-personligt-brev-guide",
+   "lank": "/artiklar/bra-personligt-brev",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: källartikeln är sammanslagen med /artiklar/skriva-personligt-brev-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/skriva-personligt-brev-guide",
+   "lank": "/artiklar/hur-skriver-man-ett-personligt-brev",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: källartikeln är sammanslagen med /artiklar/skriva-personligt-brev-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/skriva-personligt-brev-guide",
+   "lank": "/artiklar/hur-skriver-man-ett-personligt-brev",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: källartikeln är sammanslagen med /artiklar/skriva-personligt-brev-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/vad-ar-kompetenser-guide",
+   "lank": "/artiklar/kompetenser-cv-guide",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: källartikeln är sammanslagen med /artiklar/fardigheter-kompetenser-cv (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/vad-ar-kompetenser-guide",
+   "lank": "/artiklar/olika-kompetenser-typer",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: källartikeln är sammanslagen med /artiklar/vad-ar-kompetenser-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/vad-ar-kompetenser-guide",
+   "lank": "/artiklar/olika-kompetenser-typer",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: källartikeln är sammanslagen med /artiklar/vad-ar-kompetenser-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/fardigheter-kompetenser-cv",
+   "lank": "/artiklar/fardigheter-cv-exempel",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: källartikeln är sammanslagen med /artiklar/fardigheter-kompetenser-cv (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/fardigheter-kompetenser-cv",
+   "lank": "/artiklar/kompetenser-cv-guide",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: källartikeln är sammanslagen med /artiklar/fardigheter-kompetenser-cv (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/bild-i-personligt-brev",
+   "lank": "/artiklar/hur-skriver-man-ett-personligt-brev",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: källartikeln är sammanslagen med /artiklar/skriva-personligt-brev-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/bild-i-personligt-brev",
+   "lank": "/artiklar/hur-skriver-man-ett-personligt-brev",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: källartikeln är sammanslagen med /artiklar/skriva-personligt-brev-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/jobbcoach-online",
+   "lank": "/artiklar/hur-skriver-man-ett-personligt-brev",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: källartikeln är sammanslagen med /artiklar/skriva-personligt-brev-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/motivationsbrev-exempel",
+   "lank": "/artiklar/hur-skriver-man-ett-personligt-brev",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: källartikeln är sammanslagen med /artiklar/skriva-personligt-brev-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/personligt-brev-innehall-checklista",
+   "lank": "/artiklar/hur-skriver-man-ett-personligt-brev",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: källartikeln är sammanslagen med /artiklar/skriva-personligt-brev-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/personligt-brev-jobbansokan",
+   "lank": "/artiklar/hur-skriver-man-ett-personligt-brev",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: källartikeln är sammanslagen med /artiklar/skriva-personligt-brev-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/personligt-brev-jobbansokan",
+   "lank": "/artiklar/hur-skriver-man-ett-personligt-brev",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: källartikeln är sammanslagen med /artiklar/skriva-personligt-brev-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/personligt-brev-layout",
+   "lank": "/artiklar/bra-personligt-brev",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: källartikeln är sammanslagen med /artiklar/skriva-personligt-brev-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/personligt-brev-layout",
+   "lank": "/artiklar/hur-skriver-man-ett-personligt-brev",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: källartikeln är sammanslagen med /artiklar/skriva-personligt-brev-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/personligt-brev-mall-gratis",
+   "lank": "/artiklar/hur-skriver-man-ett-personligt-brev",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: källartikeln är sammanslagen med /artiklar/skriva-personligt-brev-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/personligt-brev-pa-engelska",
+   "lank": "/artiklar/hur-skriver-man-ett-personligt-brev",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: källartikeln är sammanslagen med /artiklar/skriva-personligt-brev-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/personligt-brev-utan-erfarenhet",
+   "lank": "/artiklar/hur-skriver-man-ett-personligt-brev",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: källartikeln är sammanslagen med /artiklar/skriva-personligt-brev-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/personligt-brev-utbildning",
+   "lank": "/artiklar/hur-skriver-man-ett-personligt-brev",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: källartikeln är sammanslagen med /artiklar/skriva-personligt-brev-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/skriva-personligt-brev-med-ai",
+   "lank": "/artiklar/hur-skriver-man-ett-personligt-brev",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: källartikeln är sammanslagen med /artiklar/skriva-personligt-brev-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/vad-ar-en-jobbcoach",
+   "lank": "/artiklar/hur-skriver-man-ett-personligt-brev",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: källartikeln är sammanslagen med /artiklar/skriva-personligt-brev-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/vad-ar-ett-personligt-brev",
+   "lank": "/artiklar/hur-skriver-man-ett-personligt-brev",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: källartikeln är sammanslagen med /artiklar/skriva-personligt-brev-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/vad-ska-finnas-med-i-personligt-brev",
+   "lank": "/artiklar/hur-skriver-man-ett-personligt-brev",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: källartikeln är sammanslagen med /artiklar/skriva-personligt-brev-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/vad-ska-finnas-med-i-personligt-brev",
+   "lank": "/artiklar/tips-pa-personligt-brev",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: källartikeln är sammanslagen med /artiklar/skriva-personligt-brev-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/exempel-pa-kompetenser-lista",
+   "lank": "/artiklar/fardigheter-cv-exempel",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: källartikeln är sammanslagen med /artiklar/fardigheter-kompetenser-cv (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/exempel-pa-kompetenser-lista",
+   "lank": "/artiklar/kompetenser-cv-guide",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: källartikeln är sammanslagen med /artiklar/fardigheter-kompetenser-cv (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/exempel-pa-kompetenser-lista",
+   "lank": "/artiklar/kompetenser-cv-guide",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: källartikeln är sammanslagen med /artiklar/fardigheter-kompetenser-cv (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/exempel-pa-kompetenser-lista",
+   "lank": "/artiklar/olika-kompetenser-typer",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: källartikeln är sammanslagen med /artiklar/vad-ar-kompetenser-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/exempel-pa-kompetenser-lista",
+   "lank": "/artiklar/olika-kompetenser-typer",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: källartikeln är sammanslagen med /artiklar/vad-ar-kompetenser-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/exempel-pa-kompetenser-lista",
+   "lank": "/artiklar/olika-kompetenser-typer",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: källartikeln är sammanslagen med /artiklar/vad-ar-kompetenser-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/mjuka-harda-kompetenser",
+   "lank": "/artiklar/fardigheter-cv-exempel",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: källartikeln är sammanslagen med /artiklar/fardigheter-kompetenser-cv (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/mjuka-harda-kompetenser",
+   "lank": "/artiklar/kompetenser-cv-guide",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: källartikeln är sammanslagen med /artiklar/fardigheter-kompetenser-cv (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/mjuka-harda-kompetenser",
+   "lank": "/artiklar/olika-kompetenser-typer",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: källartikeln är sammanslagen med /artiklar/vad-ar-kompetenser-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/personliga-egenskaper-intervju",
+   "lank": "/artiklar/olika-kompetenser-typer",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: källartikeln är sammanslagen med /artiklar/vad-ar-kompetenser-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/vilka-kompetenser-har-jag",
+   "lank": "/artiklar/kompetenser-cv-guide",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: källartikeln är sammanslagen med /artiklar/fardigheter-kompetenser-cv (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/vilka-kompetenser-har-jag",
+   "lank": "/artiklar/olika-kompetenser-typer",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: källartikeln är sammanslagen med /artiklar/vad-ar-kompetenser-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/vilka-kompetenser-har-jag",
+   "lank": "/artiklar/olika-kompetenser-typer",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: källartikeln är sammanslagen med /artiklar/vad-ar-kompetenser-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/vilka-kompetenser-har-jag",
+   "lank": "/artiklar/olika-kompetenser-typer",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: källartikeln är sammanslagen med /artiklar/vad-ar-kompetenser-guide (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/nyckelord-i-cv",
+   "lank": "/artiklar/kompetenser-cv-guide",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: källartikeln är sammanslagen med /artiklar/fardigheter-kompetenser-cv (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/optimera-linkedin-profil",
+   "lank": "/artiklar/kompetenser-cv-guide",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: källartikeln är sammanslagen med /artiklar/fardigheter-kompetenser-cv (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  },
+  {
+   "path": "/artiklar/handlingsord-cv",
+   "lank": "/artiklar/fardigheter-cv-exempel",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: källartikeln är sammanslagen med /artiklar/fardigheter-kompetenser-cv (308). Länken pekas om till målet i samma mening, eller försvinner ur den automatiska Läs vidare-listan när källan tas bort."
+  }
+ ],
+ "LANK_BYTT": [
+  {
+   "path": "/verktyg/personligt-brev",
+   "fore": "/artiklar/hur-skriver-man-ett-personligt-brev",
+   "efter": "/artiklar/skriva-personligt-brev-guide",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: kortet \"Hur skriver man ett personligt brev?\" behåller rubriken och pekar på målsidan."
+  },
+  {
+   "path": "/verktyg/personligt-brev",
+   "fore": "/artiklar/bra-personligt-brev",
+   "efter": "/artiklar/vanliga-misstag-personligt-brev",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: kortet \"Bra personligt brev\" byts. Planen anvisar /personligt-brev-exempel om det inte redan finns i listan; det är listans första kort, så kortet går i stället till vanliga-misstag-personligt-brev för att inte ge två kort till samma sida."
+  }
+ ],
+ "RUBRIK_BYTT": [
+  {
+   "path": "/verktyg/personligt-brev",
+   "fore": "h3 Bra personligt brev",
+   "efter": "h3 Vanliga misstag i personligt brev",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: kortrubriken följer det bytta kortet (se LANK_BYTT)."
+  }
+ ],
+ "LD_UNDANTAG": [
+  {
+   "path": "/artiklar/skriva-personligt-brev-guide",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 1: FAQPage får nya frågor (och på vad-ar-kompetenser-guide ett utökat svar om kompetenstyperna), BlogPostings wordCount och dateModified följer de överförda avsnitten.",
+   "andrade": [
+    "BlogPosting",
+    "FAQPage"
+   ]
+  },
+  {
+   "path": "/artiklar/vad-ar-kompetenser-guide",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: FAQPage får nya frågor (och på vad-ar-kompetenser-guide ett utökat svar om kompetenstyperna), BlogPostings wordCount och dateModified följer de överförda avsnitten.",
+   "andrade": [
+    "BlogPosting",
+    "FAQPage"
+   ]
+  },
+  {
+   "path": "/artiklar/fardigheter-kompetenser-cv",
+   "datum": "2026-12-03",
+   "skal": "docs/plan-301-paket-2026-12-03.md, del 2: FAQPage får nya frågor (och på vad-ar-kompetenser-guide ett utökat svar om kompetenstyperna), BlogPostings wordCount och dateModified följer de överförda avsnitten.",
+   "andrade": [
+    "BlogPosting",
+    "FAQPage"
+   ]
+  }
+ ]
+}
