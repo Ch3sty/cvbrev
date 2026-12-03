@@ -2,7 +2,7 @@
 title: "Aon-testet (tidigare cut-e): modulerna, tiderna, sex lösta exempel och hur du övar"
 seoTitle: "Aon test (cut-e): moduler, tider och exempel att öva på"
 date: "2026-11-08"
-updated: "2026-11-15"
+updated: "2026-12-03"
 description: "Aon-testet, tidigare cut-e, består av korta moduler på 5 till 12 minuter med minuspoäng för fel svar. Här är modulerna, sex lösta exempel och gratis övning."
 author: "Teamet på jobbcoach.ai"
 image: "/images/artiklar/aon-cut-e-test-v2.webp"
@@ -291,6 +291,58 @@ Aon har flera moduler som ser mer ut som spel än som prov. De har namn som slut
 **GridChallenge** mäter arbetsminne. Aon beskriver nio uppgifter som blir svårare, där du ska hantera flera saker i huvudet samtidigt, och modulen tar nio minuter. **MotionChallenge** är ett pussel på sex minuter där du ska ta dig från ett läge till ett annat förbi hinder, och Aon säger att det mäter planering i flera steg. Det lönar sig att tänka igenom hela draget innan du börjar flytta. **ChatAssess** är ett situationsbaserat test på 20 minuter där du svarar på meddelanden som i en chatt, och där bedöms omdöme snarare än tempo.
 
 För gridChallenge, motionChallenge och chatAssess finns inga övningsuppgifter att ladda ned. Aon har korta filmer på sin sida för kandidater som visar hur testerna fungerar, och före varje modul får du instruktioner och en övningsuppgift. Läs instruktionen ordentligt och gör övningsuppgiften en gång extra. Det tar en minut och sparar betydligt mer än så i testet.
+
+## gapChallenge på 5x5: ett svårare exempel
+
+I exemplet ovan hade rutnätet fyra former. I de svårare uppgifterna är det 5x5, och då räcker det sällan att titta på raden och kolumnen där frågetecknet står. Här är en sådan uppgift, som vi har byggt själva.
+
+<div className="my-8 bg-slate-50 border border-slate-200 rounded-lg p-6">
+  <h3 className="font-bold text-lg mb-3 mt-0">Exempel 7: frågetecknet i ett rutnät med fem former</h3>
+  <p className="text-sm text-slate-700">Formerna är cirkel ●, kvadrat ■, triangel ▲, stjärna ★ och romb ◆. Ingen form får upprepas i en rad eller kolumn.</p>
+  <table className="border-collapse my-4 text-center">
+    <tbody>
+      <tr>
+        <td className="border border-slate-300 w-12 h-12"></td>
+        <td className="border border-slate-300 w-12 h-12"></td>
+        <td className="border border-slate-300 w-12 h-12">★</td>
+        <td className="border border-slate-300 w-12 h-12"></td>
+        <td className="border border-slate-300 w-12 h-12"></td>
+      </tr>
+      <tr>
+        <td className="border border-slate-300 w-12 h-12">★</td>
+        <td className="border border-slate-300 w-12 h-12"></td>
+        <td className="border border-slate-300 w-12 h-12"></td>
+        <td className="border border-slate-300 w-12 h-12"></td>
+        <td className="border border-slate-300 w-12 h-12">◆</td>
+      </tr>
+      <tr>
+        <td className="border border-slate-300 w-12 h-12"></td>
+        <td className="border border-slate-300 w-12 h-12"></td>
+        <td className="border border-slate-300 w-12 h-12"></td>
+        <td className="border border-slate-300 w-12 h-12"></td>
+        <td className="border border-slate-300 w-12 h-12 font-bold">?</td>
+      </tr>
+      <tr>
+        <td className="border border-slate-300 w-12 h-12"></td>
+        <td className="border border-slate-300 w-12 h-12">★</td>
+        <td className="border border-slate-300 w-12 h-12"></td>
+        <td className="border border-slate-300 w-12 h-12"></td>
+        <td className="border border-slate-300 w-12 h-12">■</td>
+      </tr>
+      <tr>
+        <td className="border border-slate-300 w-12 h-12"></td>
+        <td className="border border-slate-300 w-12 h-12"></td>
+        <td className="border border-slate-300 w-12 h-12">■</td>
+        <td className="border border-slate-300 w-12 h-12">★</td>
+        <td className="border border-slate-300 w-12 h-12">▲</td>
+      </tr>
+    </tbody>
+  </table>
+  <p className="text-sm text-slate-700"><strong>Lösning.</strong> Stjärna. Börja som vanligt med frågetecknets rad och kolumn. Rad 3 är helt tom, och kolumn 5 har redan romb, kvadrat och triangel. Kvar finns cirkel och stjärna, så raden och kolumnen räcker inte. Följ i stället en av de två formerna genom hela rutnätet. Stjärnan står redan i rad 1 (kolumn 3), rad 2 (kolumn 1), rad 4 (kolumn 2) och rad 5 (kolumn 4). Rad 3 behöver också en stjärna, men kolumn 1 till 4 har redan var sin. Den enda plats som återstår är kolumn 5, alltså frågetecknet.</p>
+  <p className="text-sm text-slate-700 mb-0"><strong>Kontroll.</strong> Gå samma väg via kolumnen. Kolumn 5 saknar stjärna och har två tomma rutor, i rad 1 och rad 3. Rad 1 har redan en stjärna, så stjärnan i kolumn 5 kan bara stå i rad 3. Båda vägarna ger stjärna. Resten av rutnätet behöver du inte lösa, och det går inte heller: flera av de tomma rutorna kan fyllas på mer än ett sätt.</p>
+</div>
+
+Det här greppet, att följa en form genom rutnätet i stället för att stirra på en ruta, är det som oftast låser upp de större rutnäten. Välj den form som redan står flest gånger. Den har minst antal platser kvar.
 
 ## Hur tolkas resultatet?
 
