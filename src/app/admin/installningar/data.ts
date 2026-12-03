@@ -130,7 +130,8 @@ export interface AdminAnvandare {
 }
 
 /**
- * Adminanvandarna ur admin_users, med e-post fran profiles.
+ * Adminanvandarna ur admin_users, med e-post fran profiles och senaste
+ * inloggning fran auth.
  *
  * Tabellen ar RLS-last och nas bara med service role, vilket ar poangen: det
  * ar den har listan som avgor vem som slipper in i hela adminen.
@@ -157,13 +158,30 @@ export async function hamtaAdminAnvandare(): Promise<AdminAnvandare[]> {
 
   if (!rader.length) return [];
 
-  const { data: profiler } = await admin
-    .from('profiles')
-    .select('id, email, full_name')
-    .in(
-      'id',
-      rader.map((r) => r.id)
-    );
+  // Inloggningstiden lases ur auth. Kolumnen last_login i admin_users skrivs
+  // inte av nagon kod, sa vyn visade "aldrig" for alla, ocksa for agaren.
+  // Raderna ar en handfull, sa ett uppslag per rad ar billigt.
+  const [{ data: profiler }, inloggningar] = await Promise.all([
+    admin
+      .from('profiles')
+      .select('id, email, full_name')
+      .in(
+        'id',
+        rader.map((r) => r.id)
+      ),
+    Promise.all(
+      rader.map(async (r): Promise<[string, string | null]> => {
+        try {
+          const { data: anv } = await admin.auth.admin.getUserById(r.id);
+          return [r.id, anv?.user?.last_sign_in_at ?? null];
+        } catch {
+          return [r.id, null];
+        }
+      })
+    ),
+  ]);
+
+  const senast = new Map(inloggningar);
 
   const per = new Map(
     ((profiler ?? []) as Array<{ id: string; email: string | null; full_name: string | null }>).map(
@@ -177,7 +195,7 @@ export async function hamtaAdminAnvandare(): Promise<AdminAnvandare[]> {
     epost: per.get(r.id)?.email ?? null,
     namn: per.get(r.id)?.full_name ?? null,
     skapad: r.created_at,
-    senastInloggad: r.last_login,
+    senastInloggad: senast.get(r.id) ?? r.last_login,
   }));
 }
 
