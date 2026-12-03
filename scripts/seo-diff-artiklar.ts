@@ -533,7 +533,8 @@ const DEL_B_ARTIKLAR_EXTRA = [
   'bra-cv-guide',
   'byta-karriar-jobbsokande-guide',
   'cv-bild-guide',
-  'hur-skriver-man-ett-personligt-brev',
+  // hur-skriver-man-ett-personligt-brev slogs ihop med målsidan 2026-12-03 (308), som har samma howto-del.
+  'skriva-personligt-brev-guide',
   'online-cv-byggare-gratis',
   'saga-upp-sig',
   'vad-ar-ett-cv',

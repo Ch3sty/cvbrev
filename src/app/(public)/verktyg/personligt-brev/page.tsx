@@ -95,8 +95,8 @@ const SKRIVTIPS = [
 
 const FORDJUPNING = [
   { href: '/personligt-brev-exempel', rubrik: 'Personligt brev-exempel', text: 'Brev att utgå från, yrke för yrke. Skriv ditt eget från ett av dem.' },
-  { href: '/artiklar/hur-skriver-man-ett-personligt-brev', rubrik: 'Hur skriver man ett personligt brev?', text: 'Steg för steg, från annonsen till sista raden.' },
-  { href: '/artiklar/bra-personligt-brev', rubrik: 'Bra personligt brev', text: 'Tio kännetecken, med exempel före och efter.' },
+  { href: '/artiklar/skriva-personligt-brev-guide', rubrik: 'Hur skriver man ett personligt brev?', text: 'Steg för steg, från annonsen till sista raden, med tio tips och exempel före och efter.' },
+  { href: '/artiklar/vanliga-misstag-personligt-brev', rubrik: 'Vanliga misstag i personligt brev', text: 'Tolv fel som sänker brevet, och hur du undviker dem.' },
   { href: '/artiklar/inleda-personligt-brev', rubrik: 'Inleda ett personligt brev', text: 'Fånga intresset i första meningen utan att låta som alla andra.' },
   { href: '/artiklar/hur-langt-ska-personligt-brev-vara', rubrik: 'Hur långt ska ett personligt brev vara?', text: 'Längden rekryterare faktiskt läser, och vad du stryker.' },
   { href: '/artiklar/personligt-brev-avslutning-exempel', rubrik: 'Avslutningen', text: 'Exempel på ett avslut som leder till ett samtal.' },

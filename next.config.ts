@@ -257,6 +257,12 @@ const nextConfig: NextConfig = {
       { source: '/cv-mallar/barnskotare', destination: '/cv-exempel/barnskotare', permanent: true },
       { source: '/cv-mallar/ingenjor', destination: '/cv-exempel/ingenjor', permanent: true },
       { source: '/cv-mallar/larare', destination: '/cv-exempel/larare', permanent: true },
+      // Sammanslagningarna december 2026, del 1 (docs/plan-301-paket-2026-12-03.md):
+      // tre brevguider slås ihop med skriva-personligt-brev-guide, som bär
+      // deras avsnitt. Ett hopp, inga kedjor.
+      { source: '/artiklar/hur-skriver-man-ett-personligt-brev', destination: '/artiklar/skriva-personligt-brev-guide', permanent: true },
+      { source: '/artiklar/tips-pa-personligt-brev', destination: '/artiklar/skriva-personligt-brev-guide', permanent: true },
+      { source: '/artiklar/bra-personligt-brev', destination: '/artiklar/skriva-personligt-brev-guide', permanent: true },
       // Rekryteringstester är produktnamnet och den adress folk skriver för hand.
       // Search Console 2026-11-19: okänd för Google, inga visningar eller länkar,
       // så det här är bekvämlighet mot 404, inte en SEO-flytt. Ett hopp.
