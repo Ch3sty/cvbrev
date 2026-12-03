@@ -49,6 +49,7 @@ import {
 } from '@/components/publikt/v3'
 import { MedKampanjPris } from '@/components/kampanj/Kampanj'
 import MattLank from '@/components/publikt/MattLank'
+import ProvUtfall from '@/components/artiklar/ProvUtfall'
 import { TESTTAL } from '@/components/publikt/testtal'
 import { ANTAL_TESTTYPER, GRATIS_TESTRAD_PROV, GRUNDNIVAN_ALLA_DAG, TESTTYPER_ORD } from '@/lib/plans/gratis-copy'
 import Bankbredd from '@/components/publikt/Bankbredd'
@@ -802,6 +803,12 @@ export default function RekryteringstesterSida() {
             </div>
           </div>
         </Lyft>
+
+        {/* 2b. Så gick det på provet: utfallet av matrisprovet (innehållsplanen P3). Tillägg, ingen sektion flyttad. */}
+        <Sektion id="sa-gick-det" botten="ton">
+          <SektionHuvud rubrik="Så gick det på provet" />
+          <ProvUtfall matning={{ yta: 'hubb' }} />
+        </Sektion>
 
         {/* 3. Så fungerar det: filmen och de fyra skärmarna */}
         <Sektion id="sa-funkar-det">
