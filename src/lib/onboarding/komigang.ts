@@ -25,6 +25,13 @@ function namnI(paket: Exclude<Paket, null>): string {
 }
 import type { SignupIntent } from '@/components/registrering/intent'
 
+/**
+ * Nivåkollens bricka utan paket (brief-nivakoll-saljkort-2026-12-04 avsnitt
+ * 5, ärliga lås): gratis är Nivåkollen och ett pass samma dag, sedan är
+ * träningen Premium. Förut lovade texten "sedan träning på din nivå".
+ */
+const MATRIS_GRUND_GRATIS = () => `Gratis, cirka åtta minuter och ett pass samma dag. Sedan ingår träningen i ${paketKort()}.`
+
 /** Brickornas nycklar. Speglar nycklarna i profiles.onboarding_steps. */
 export type BrickaKey =
   | 'profil'
@@ -346,7 +353,7 @@ export function brickaText(
         // Alla betalande får texten utan "Gratis" (beslutet 2026-11-23).
         text: paket
             ? 'Cirka åtta minuter, sedan träning på din nivå'
-            : 'Gratis, cirka åtta minuter, sedan träning på din nivå',
+            : MATRIS_GRUND_GRATIS(),
         klarText:
           typeof fakta.matrisRatt === 'number' && typeof fakta.matrisAv === 'number'
             ? `${fakta.matrisRatt} av ${fakta.matrisAv} rätt`
@@ -431,7 +438,7 @@ export function brickaText(
 
 /** Gratisvarianterna ur designfilens slutcopy ("Kom igång, gratis"). */
 const GRATIS_TEXT: Partial<Record<BrickaKey, Pick<BrickaText, 'titel' | 'text'>>> = {
-  matris_grund: { titel: 'Nivåkollen', text: 'Gratis, cirka åtta minuter, sedan träning på din nivå' },
+  matris_grund: { titel: 'Nivåkollen', text: MATRIS_GRUND_GRATIS() },
   personlighet: { titel: 'Personlighetstestet', text: '50 påståenden, se vad rekryteraren läser ut' },
   intervjuprov: { titel: 'Intervjuprovet', text: 'En fråga, återkoppling på svaret' },
   analys_gratis: { titel: 'Analysera ditt CV', text: 'Poängen och vad som saknas, del för del' },

@@ -143,6 +143,13 @@ export const NIVAKOLL_COPY = {
       sekunder: (s: number) => `${s} s`,
       snitt: (budget: number) => `per uppgift, provet ger ${budget}`,
     },
+    /**
+     * Raden när dagens Nivåkoll öppnas igen. Utan Premium är en ny nivåkoll
+     * låst (ommatningGratis false), så raden säger det i stället för att
+     * lova en i morgon (brief-nivakoll-saljkort-2026-12-04 avsnitt 5).
+     */
+    gjordIdag: (betalande: boolean) =>
+      betalande ? 'Du gjorde Nivåkollen i dag. Nästa kan du göra i morgon.' : `Du gjorde Nivåkollen i dag. En ny nivåkoll ingår i ${paketKort()}.`,
     foreRad: (fore: number, delta: number) =>
       delta > 0 ? `Förra nivåkollen: ${nivaKort(fore)}. Du har gått upp.` : delta < 0 ? `Förra nivåkollen: ${nivaKort(fore)}.` : `Förra nivåkollen: ${nivaKort(fore)}. Samma nivå.`,
     pass: {

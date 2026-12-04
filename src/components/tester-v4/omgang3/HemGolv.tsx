@@ -17,7 +17,7 @@ import Link from 'next/link'
 import type { TesterV4Data, TestTypId } from '@/lib/tester/v4/typer'
 import { nivakollHrefV4, PLAN_HREF, TESTER_HREF } from '@/lib/tester/v4/rutter'
 import { nivakollOmfang } from '@/lib/nivakoll/omfang'
-import { typNamnSmall } from '@/lib/tester/v4/copy'
+import { HEM_STEG_LAS, typNamnSmall } from '@/lib/tester/v4/copy'
 import TypSymbol from '@/components/tester-v4/tester/TypSymbol'
 import GratisRad from '@/components/tester-v4/hem/GratisRad'
 import { IngangarMedMatning } from '@/components/tester-v4/hem/HemMatning'
@@ -25,7 +25,7 @@ import TjanstFraga from '@/components/tester-v4/hem/TjanstFraga'
 import { tjanstfraga } from '@/lib/tester/v4/tjanstfraga'
 import TreMatt from './TreMatt'
 import Vagen from './Vagen'
-import { Ikon3, Pips } from './delar'
+import { Ikon3, Las3, Pips } from './delar'
 import { narText, nivaPunkter, tal1 } from './matt'
 
 const ORD = ['noll', 'en', 'två', 'tre', 'fyra', 'fem', 'sex', 'sju', 'åtta', 'nio', 'tio', 'elva', 'tolv']
@@ -34,7 +34,10 @@ const versal = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 function SaHarGarDetTill({ data }: { data: TesterV4Data }) {
   const typ = data.dagens.typ
   const o = nivakollOmfang(typ)
-  const steg = [
+  // Ärliga lås (brief-nivakoll-saljkort-2026-12-04 avsnitt 5): utan Premium
+  // är träningen på din nivå och en ny nivåkoll låsta, så stegen säger det.
+  const last = !data.gratis.premium
+  const steg: { nr: string; nar: string; ikon: 'kurva' | 'spela' | 'nivatest'; rubrik: string; text: string; kort: string; href: string | null; slag: string; las?: string | null }[] = [
     {
       nr: 'Steg 1',
       nar: 'nu',
@@ -45,8 +48,8 @@ function SaHarGarDetTill({ data }: { data: TesterV4Data }) {
       href: data.dagens.knapp.href,
       slag: 'nu',
     },
-    { nr: 'Steg 2', nar: 'sedan', ikon: 'spela' as const, rubrik: 'Träna på din nivå', text: 'Uppgifterna väljs efter din nivå, och varje svar får en förklaring.', kort: 'Uppgifter efter din nivå, förklaring efter varje svar.', href: null, slag: 'sedan' },
-    { nr: 'Steg 3', nar: 'efter en vecka', ikon: 'nivatest' as const, rubrik: 'Mät igen och se kurvan', text: 'En ny Nivåkoll visar om nivån har rört sig. Kurvan finns i Din utveckling.', kort: 'En ny Nivåkoll visar om nivån har rört sig.', href: null, slag: 'sedan' },
+    { nr: 'Steg 2', nar: 'sedan', ikon: 'spela' as const, rubrik: 'Träna på din nivå', text: 'Uppgifterna väljs efter din nivå, och varje svar får en förklaring.', kort: 'Uppgifter efter din nivå, förklaring efter varje svar.', href: null, slag: 'sedan', las: last ? HEM_STEG_LAS.steg2() : null },
+    { nr: 'Steg 3', nar: 'efter en vecka', ikon: 'nivatest' as const, rubrik: 'Mät igen och se kurvan', text: 'En ny Nivåkoll visar om nivån har rört sig. Kurvan finns i Din utveckling.', kort: 'En ny Nivåkoll visar om nivån har rört sig.', href: null, slag: 'sedan', las: last ? HEM_STEG_LAS.steg3() : null },
   ]
   return (
     <section className="t3-sektion" aria-labelledby="t3-sa-gar" data-sa-gar-det-till>
@@ -76,6 +79,12 @@ function SaHarGarDetTill({ data }: { data: TesterV4Data }) {
                   <span className="hidden xl:inline">{s.text}</span>
                   <span className="xl:hidden">{s.kort}</span>
                 </span>
+                {s.las ? (
+                  <span className="t3-dag-las" data-steg-las>
+                    <Las3 size={14} />
+                    {s.las}
+                  </span>
+                ) : null}
               </span>
             </>
           )

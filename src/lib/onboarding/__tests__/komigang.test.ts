@@ -160,8 +160,8 @@ describe('första dagen som Premiumkund (beslutet 2026-11-23)', () => {
     for (const paket of ['cv', 'tester', 'allt'] as const) {
       expect(brickaText('matris_grund', paket).text).toBe('Cirka åtta minuter, sedan träning på din nivå')
     }
-    expect(brickaText('matris_grund', null).text).toBe('Gratis, cirka åtta minuter, sedan träning på din nivå')
-    expect(brickaText('matris_grund', null, {}, true).text).toBe('Gratis, cirka åtta minuter, sedan träning på din nivå')
+    expect(brickaText('matris_grund', null).text).toBe('Gratis, cirka åtta minuter och ett pass samma dag. Sedan ingår träningen i Premium.')
+    expect(brickaText('matris_grund', null, {}, true).text).toBe('Gratis, cirka åtta minuter och ett pass samma dag. Sedan ingår träningen i Premium.')
   })
 })
 

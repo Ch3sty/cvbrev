@@ -5,6 +5,7 @@
 
 import { DELTYP_NAMN } from '@/lib/traning/mittTest';
 import { nivakollAntalTid, nivakollOmfang } from '@/lib/nivakoll/omfang';
+import { paketKort, prisPeriod, SALD_PLAN } from '@/lib/plans/plans';
 import type { TestTypId, Zon } from './typer';
 
 export const ZON_NAMN: Readonly<Record<Zon, string>> = {
@@ -123,6 +124,16 @@ export const LAS_CHIP = {
   premiumKort: 'Premium',
   kvot: 'I morgon',
   nivakollGjord: 'Igen med Premium',
+} as const;
+
+/**
+ * Låsraderna på Hems "Så här går det till" för den som inte har Premium
+ * (brief-nivakoll-saljkort-2026-12-04 avsnitt 5): steg 2 (träna på din nivå)
+ * med pris, steg 3 (en ny nivåkoll) utan.
+ */
+export const HEM_STEG_LAS = {
+  steg2: () => `Ingår i ${paketKort()}, ${prisPeriod(SALD_PLAN)}`,
+  steg3: () => `Ingår i ${paketKort()}`,
 } as const;
 
 export const META = {

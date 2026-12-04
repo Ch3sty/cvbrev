@@ -137,7 +137,7 @@ function NivakollResultat({
   const s = lasNivakoll(vy)
   const missar = s.uppgifter.map((u, i) => ({ u, i, f: s.facit?.[u.nyckel] })).filter((x) => !x.f?.correct)
   const snitt = Math.round(r.tid_s / Math.max(1, r.antal))
-  const raden = gjordIdag ? 'Du gjorde Nivåkollen i dag. Nästa kan du göra i morgon.' : r.fore != null ? R.foreRad(r.fore, r.delta) : null
+  const raden = gjordIdag ? R.gjordIdag(betalande) : r.fore != null ? R.foreRad(r.fore, r.delta) : null
   return (
     <Resultatskarm
       lage="nivakoll"

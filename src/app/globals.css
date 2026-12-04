@@ -3294,6 +3294,8 @@ a.t3-dag:focus-visible { outline: 3px solid var(--sess-indigo); outline-offset: 
 .t3-dag-text b { display: block; font-weight: 700; font-size: 15px; line-height: 20px; }
 .t3-dag-skal { display: block; font-size: 13px; line-height: 18px; color: var(--ink-2); }
 .t3-dag-las { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-3); }
+/* Hems "Så här går det till": låsraden på steg 2 och 3 i koppar (brief-nivakoll-saljkort-2026-12-04 avsnitt 5). */
+.t3-dag-las[data-steg-las] { font-size: 14px; line-height: 19px; font-weight: 700; color: var(--koppar-ink); }
 .t3-dag-valj, .t3-dag-ja { margin-left: auto; flex-shrink: 0; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 13px; border: 2px solid var(--sess-kant); background: var(--papper); box-shadow: 0 3px 0 var(--sess-kant); font-weight: 700; font-size: 14px; text-decoration: none; }
 .t3-dag[data-dag="idag"] { background: var(--vagg); border-color: var(--vagg); box-shadow: 0 4px 0 var(--sess-brade-kant); color: var(--vagg-ink); }
 .t3-dag[data-dag="idag"] .t3-dag-nar small, .t3-dag[data-dag="idag"] .t3-dag-skal, .t3-dag[data-dag="idag"] .t3-dag-las { color: var(--vagg-mjuk); }
