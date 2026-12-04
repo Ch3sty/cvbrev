@@ -35,6 +35,7 @@ import { IkonLas, IkonPenna } from '@/components/illustrations/MallIkoner'
 import { ChevronLeft, ChevronRight } from '@/components/illustrations/RumIkoner'
 import { premiumKnapp, premiumPrisrad } from '@/lib/kampanj/kampanj'
 import { useKampanjPris } from '@/components/kampanj/KampanjPrisKontext'
+import { useBetalvaggSynlig } from '@/hooks/useBetalvaggSynlig'
 import CvVagg from '../CvVagg'
 import { oppnaNyttCv } from '../CvRad'
 import { byggarenHref } from '../SkrivFranBorjan'
@@ -77,6 +78,40 @@ function Prisrad({ text }: { text: string }) {
       <b>{text.slice(0, i + 1)}</b>
       <br /> {text.slice(i + 2)}
     </>
+  )
+}
+
+/**
+ * Premiumkortet (gratis). Står två gånger i sidan: i datorns kolumn och
+ * under panelen på telefonen, med den andra dold med CSS. Mätning sedan
+ * 2026-12-04, inom platsen mall som köpknappen leder till, med kalla
+ * premiumkort: betalvagg_visad när kopian som syns är ritad, betalvagg_i_bild
+ * när den kommer i bild. Trycket mäts i CvMallarClient (onKop).
+ */
+function PremiumKortet({ n, kampanj, onKop }: { n: number; kampanj: ReturnType<typeof useKampanjPris>; onKop: () => void }) {
+  const kortRef = useRef<HTMLDivElement>(null)
+  useBetalvaggSynlig(kortRef, { plats: 'mall', dagar_kvar: null, kalla: 'premiumkort' })
+  return (
+    <div ref={kortRef} className="cv3m-prem" data-premiumkort>
+      <p className="t3-ogon-golv cv3m-prem-ogon">{MALLAR.premOgon}</p>
+      <h3 className="cv3m-prem-rubrik">{MALLAR.premRubrik(n)}</h3>
+      <ul className="cv3m-ing">
+        {MALLAR.premPunkter.map((t) => (
+          <li key={t}>
+            <i>
+              <Bock />
+            </i>
+            <span>{t}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="cv3m-prem-pris">
+        <Prisrad text={premiumPrisrad(kampanj)} />
+      </p>
+      <button type="button" className="cv3-kopknapp cv3m-kop" onClick={onKop}>
+        {premiumKnapp(kampanj)}
+      </button>
+    </div>
   )
 }
 
@@ -264,28 +299,7 @@ export default function MallarVy(p: MallarVyProps) {
     </button>
   ) : null
 
-  const premiumKort = p.premium ? null : (
-    <div className="cv3m-prem" data-premiumkort>
-      <p className="t3-ogon-golv cv3m-prem-ogon">{MALLAR.premOgon}</p>
-      <h3 className="cv3m-prem-rubrik">{MALLAR.premRubrik(n)}</h3>
-      <ul className="cv3m-ing">
-        {MALLAR.premPunkter.map((t) => (
-          <li key={t}>
-            <i>
-              <Bock />
-            </i>
-            <span>{t}</span>
-          </li>
-        ))}
-      </ul>
-      <p className="cv3m-prem-pris">
-        <Prisrad text={premiumPrisrad(kampanj)} />
-      </p>
-      <button type="button" className="cv3-kopknapp cv3m-kop" onClick={p.onKop}>
-        {premiumKnapp(kampanj)}
-      </button>
-    </div>
-  )
+  const premiumKort = p.premium ? null : <PremiumKortet n={n} kampanj={kampanj} onKop={p.onKop} />
 
   /* ------------------------------------------------------------- väggen */
 

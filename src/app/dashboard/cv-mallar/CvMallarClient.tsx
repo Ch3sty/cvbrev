@@ -432,6 +432,8 @@ export default function CvMallarClient(p: {
       kampanj: kampanjPris?.nyckel ?? null,
       template: mall.id,
       tier,
+      // Premiumkortet är den enda ytan som använder kop (MallarVy onKop), 2026-12-04.
+      kalla: 'premiumkort',
     })
     tillKopet(mall.id)
   }

@@ -42,6 +42,7 @@ import { arbetslageHref, flikHref } from '@/components/cv/rum3/flikar';
 import { getPaywallCopy } from '@/components/paywall/paywall-copy';
 import { PremiumKnappText, PremiumPrisradText, useKampanjPris } from '@/components/kampanj/KampanjPrisKontext';
 import { capture } from '@/lib/analytics/events';
+import { useBetalvaggSynlig } from '@/hooks/useBetalvaggSynlig';
 import { kopstegHref } from '@/lib/onboarding/steps';
 import { SALD_PLAN } from '@/lib/plans/plans';
 import { AlertCircle, ArrowRight, Check, ChevronDown, Lock, XCircle } from '@/components/illustrations/RumIkoner';
@@ -182,6 +183,11 @@ export default function AnalysVy({ data, cvRad, children }: { data: AnalysSidaDa
     });
   }, [visaPremRuta, data.lage, paywallVariant, kampanj?.nyckel]);
 
+  // Köprutan i väggarnas mätning (2026-12-04): betalvagg_visad och betalvagg_i_bild,
+  // plats analys som köpknappen leder till, kalla kopruta. paywall_shown ovan står kvar.
+  const premRutaRef = useRef<HTMLDivElement>(null);
+  useBetalvaggSynlig(premRutaRef, { plats: 'analys', dagar_kvar: null, kalla: 'kopruta' }, visaPremRuta && data.lage === 'resultat');
+
   const markeringar: ArkMarkering[] = useMemo(
     () =>
       delar.flatMap((d) => {
@@ -203,9 +209,22 @@ export default function AnalysVy({ data, cvRad, children }: { data: AnalysSidaDa
       plan: SALD_PLAN,
       plats: 'analys',
       kampanj: kampanj?.nyckel ?? null,
+      kalla: 'kopruta',
     });
     window.location.href = kopstegHref(SALD_PLAN, 'analys');
   };
+
+  /** "Se vad som ingår" i köprutan, som det sekundära i PaywallCard (2026-12-04). */
+  const kopSekundar = () =>
+    capture('paywall_cta_clicked', {
+      variant: paywallVariant,
+      surface: 'genomgang',
+      cta: 'secondary',
+      plan: SALD_PLAN,
+      plats: 'analys',
+      kampanj: kampanj?.nyckel ?? null,
+      kalla: 'kopruta',
+    });
 
   /**
    * Be om nya förslag (hämtade) eller Hämta Jobbcoachens förslag: dagens
@@ -499,7 +518,7 @@ export default function AnalysVy({ data, cvRad, children }: { data: AnalysSidaDa
 
   // Läge 3 (gratishämtningen använd): köprutan sist, för förslagen. Annars för de låsta förslagen.
   const premRuta = visaPremRuta ? (
-      <div className="cv4-prem" data-kopruta>
+      <div ref={premRutaRef} className="cv4-prem" data-kopruta>
         <p className="cv4-ogon">{glage === 'forbrukad' ? ANALYS.premOgonForslag : ANALYS.premOgon}</p>
         <h3>{glage === 'forbrukad' ? ANALYS.premRubrikForslag : paywall.title}</h3>
         <p>{paywall.body}</p>
@@ -509,7 +528,7 @@ export default function AnalysVy({ data, cvRad, children }: { data: AnalysSidaDa
               <PremiumPrisradText />
             </b>
             <br />
-            <Link href="/priser">{ANALYS.seVadSomIngar}</Link>
+            <Link href="/priser" onClick={kopSekundar}>{ANALYS.seVadSomIngar}</Link>
           </p>
           <button type="button" className="cv4-kop" onClick={kop}>
             <PremiumKnappText />
