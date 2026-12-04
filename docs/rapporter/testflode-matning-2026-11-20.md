@@ -75,3 +75,25 @@ Nytt:
 - **Platserna testniva, mall och analys** får från deployen också rader från prisytorna ovan, märkta med `kalla`. Den gamla serien per plats är raderna utan `kalla` (`kalla: 'provrad'` finns sedan förut, men bara på plats provlage). Dashboardens "klick per visning per plats" blandar dem om den inte filtreras.
 
 Mäts fortfarande inte (utanför uppdraget): köpraden i Ditt CV (tryck mäts, visning inte), Hems gratisrad (bara `kvot_slut_visad`, och trycket nu med `rum`) och de låsta brevkorten per kort (en visning per lista, som förut). Köpsteget (`/dashboard/valj-spar`) vet inte rummet för plats kvot, eftersom länken bara bär platsen.
+
+## Säljkortet ersätter köpraden (från deployen av `feat/betalvagg-svep-2026-12`)
+
+Säljkortet (`src/components/session/delat/Saljkort.tsx`, brief-nivakoll-saljkort-2026-12-04) ersätter tre prisytor i testrummet för den som inte har Premium: köpraden under Nivåkollens resultat (`NivakollKop`, borttagen), statusradens köpknapp på grundnivåtestets resultat (`StatusKop`, borttagen) och texten med pris efter gratispasset i matrisen. Kortet står direkt under nivån, före genomgången, också på telefon.
+
+**Bytet sker i samma deploy som grenen `feat/betalvagg-svep-2026-12`.** Mätningen från avsnittet ovan (deployad 2026-12-04, baslinjen) är "före" för de här platserna, kortet är "efter". Den första dagen med kortet är den första förekomsten av `betalvagg_visad` med `kalla: 'saljkort'` i PostHog. Från den dagen skjuter köpraden och statusradens köpknapp inga händelser längre, så serierna för platserna `matning`, `testresultat` och `efter_pass` byter yta vid den dagen. Raderna utan `kalla` på de tre platserna är raden, raderna med `kalla: 'saljkort'` är kortet. Släpps kortet före avläsningen 18 december har raden färre dagar att räkna på än planerat (beslutet om släppet är saas-leads).
+
+Samma platser och samma mekanik som raden, så att serierna går att läsa över bytet:
+
+| Händelse | När | Egenskaper |
+|---|---|---|
+| `betalvagg_visad` | När kortet är ritat, en gång per visning (som köpraden: vid laddningen) | `plats` (`matning` på Nivåkollen, `testresultat` på grundnivåtestet, `efter_pass` efter gratispasset), `dagar_kvar`, `kalla: 'saljkort'`, `test_kind`, `lage` (`nivakoll`, `nivatest`, `trana`), `yta: 'kort'`, `kort_variant` (`gratispass`, `nasta`), `bredd` (`mobil` under 1024 px, annars `dator`), `kampanj` (nyckel eller null), `niva_heltal`, `trappsteg` (1 Grund, 2 Provets nivå, 3 Expert; 1 på grundnivåtestet) |
+| `betalvagg_i_bild` | När minst halva kortet (eller halva fönstret) är i bild, en gång per visning | Samma som ovan |
+| `betalvagg_visad` och `betalvagg_i_bild` med `yta: 'fot'` | Första gången telefonens fot med samma erbjudande glider upp (läget `nasta`, när kortets köpknapp har rullat ur bild) | Samma som ovan, `yta: 'fot'`. Räkna visningar per konto med `yta: 'kort'`; fotens rader är en andra yta, inte en andra visning |
+| `paywall_cta_clicked` | Tryck på kortets eller fotens köpknapp | `variant: 'testniva'`, `cta` (`primary`, eller `secondary` i läget `gratispass` där Träna är kopparknappen), `plan`, `plats`, `kampanj`, `test_kind`, `lage`, `kalla: 'saljkort'`, `yta`, `kort_variant`, `trappsteg`, `bredd` |
+| `saljkort_trana` (ny) | Tryck på Träna under matrisens Nivåkoll när kortet står i läget `gratispass` | `test_kind`, `bredd`. Visar om kortet tränger undan gratispasset |
+| `kop_utan_samtycke` (ny) | Tryck på "Till betalning" i köpsteget utan ikryssat samtycke | `plan`, `plats` (köpstegets `?plats=`), `gang` (1, 2, 3 ... i samma visning), `kampanj` |
+| `consent_checked` | Rutan kryssas | Som förut; efter ett besked om rutan också `efter_besked: true` och `ms_efter_besked` |
+
+Platsen `efter_pass` hade förut bara visningar (texten saknade knapp). Kortet har en köpknapp, så platsen får tryck och köp (`betalvagg:efter_pass` som source) från bytet. Briefen föreslog en ny plats `trana_klar`; den behövs inte, eftersom mätningens plats för samma yta redan heter `efter_pass`.
+
+Kortets läge `gratispass` avgörs av `Traningsstatus.grundpassIdag`, som räknas med samma beslut som passets spärr (`tillgangFor` i `motor.server.ts`). En visning i läget `gratispass` betyder alltså att passet gick att starta när kortet ritades.
