@@ -24,6 +24,7 @@ import { useRouter } from 'next/navigation'
 import GraValSheet from '@/components/paywall/GraValSheet'
 import type { SparrData } from '@/components/paywall/TestSparr'
 import { capture, type BetalvaggPlats } from '@/lib/analytics/events'
+import { kvotRum } from '@/lib/analytics/kvotRum'
 import type { Scope } from '@/lib/access/features'
 import { SALD_PLAN, type PlanKey } from '@/lib/plans/plans'
 import { kopstegHref } from '@/lib/onboarding/steps'
@@ -102,14 +103,14 @@ export function KopKnapp({
   useEffect(() => {
     if (skickad.current) return
     skickad.current = true
-    capture('betalvagg_visad', { plats, dagar_kvar: dagarKvar })
+    capture('betalvagg_visad', { plats, dagar_kvar: dagarKvar, ...kvotRum(plats, 'tester') })
   }, [plats, dagarKvar])
   return (
     <Link
       href={kopstegHref(SALD_PLAN, plats)}
       className={KNAPP_PRIMAR}
       onClick={() =>
-        capture('paywall_cta_clicked', { variant: 'testniva', surface: '/dashboard/tester', cta: 'primary', plan: SALD_PLAN, plats })
+        capture('paywall_cta_clicked', { variant: 'testniva', surface: '/dashboard/tester', cta: 'primary', plan: SALD_PLAN, plats, ...kvotRum(plats, 'tester') })
       }
     >
       {text}

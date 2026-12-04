@@ -56,7 +56,7 @@ export function KvotKop({ href, planTest, className, style, children }: { href: 
       href={href}
       className={className}
       style={style}
-      onClick={() => capture('paywall_cta_clicked', { variant: 'testniva', surface: '/app', cta: 'primary', plan: SALD_PLAN, plats: 'kvot' })}
+      onClick={() => capture('paywall_cta_clicked', { variant: 'testniva', surface: '/app', cta: 'primary', plan: SALD_PLAN, plats: 'kvot', rum: 'tester' })}
     >
       {children}
     </Link>

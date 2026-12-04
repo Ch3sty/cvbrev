@@ -35,6 +35,7 @@ import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { capture, type BetalvaggPlats } from '@/lib/analytics/events'
+import { kvotRum } from '@/lib/analytics/kvotRum'
 import { getPaywallCopy, planForPaywall, PAKETRADER, VARIANT_FEATURE, type PaywallVariant } from '@/components/paywall/paywall-copy'
 import { scopeHasFeature, type Scope } from '@/lib/access/features'
 import { SALD_PLAN, saljbarPlan, type PlanKey } from '@/lib/plans/plans'
@@ -187,7 +188,7 @@ export default function BrevSparr({
   const nastaIso = nastaGratis ? (typeof nastaGratis === 'string' ? nastaGratis : nastaGratis.toISOString()) : null
 
   // Mätningen, en gång per öppning (spärren monteras när den öppnas).
-  useBetalvaggVisad(platsen, !isPremium)
+  useBetalvaggVisad(platsen, !isPremium, null, 'brev')
   const visadRef = useRef(false)
   useEffect(() => {
     if (isPremium || visadRef.current) return
@@ -215,6 +216,7 @@ export default function BrevSparr({
         plats: platsen,
         kampanj: kampanjNyckel,
         ...(mall ? { template: mall.id, tier: mall.tier } : {}),
+        ...kvotRum(platsen, 'brev'),
       }),
     [paywallVariant, surface, knappPlan, platsen, kampanjNyckel, mall],
   )

@@ -85,9 +85,9 @@ export function SkrivBrevKnapp({ jobb, cvId, skrivHref }: { jobb: JobbForSkriv; 
   )
 }
 
-/** De låsta brevkorten länkar till köpsteget: en exponering per lista, som förut. */
+/** De låsta brevkorten länkar till köpsteget: en exponering per lista, som förut, med rum brev (2026-12-04). */
 export function KvotMatning({ aktiv }: { aktiv: boolean }) {
-  useBetalvaggVisad('kvot', aktiv)
+  useBetalvaggVisad('kvot', aktiv, null, 'brev')
   return null
 }
 

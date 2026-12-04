@@ -277,10 +277,15 @@ export function DoldPassar({ procent }: { procent: number }) {
   )
 }
 
+/**
+ * Väggen monteras på tre ställen i MatchadeJobb: under listan (dold från
+ * xl), i annonspanelen (dold under xl) och i telefonens annonsvy. matNarRitad:
+ * visningen mäts bara för kopian som syns (2026-12-04).
+ */
 export function Betalvagg({ hiddenCount }: { hiddenCount: number }) {
   return (
     <SparrRam etikett="Ingår i Premium">
-      <PaywallCard variant="jobbtraffar" hiddenCount={hiddenCount} bare />
+      <PaywallCard variant="jobbtraffar" hiddenCount={hiddenCount} bare matNarRitad />
     </SparrRam>
   )
 }

@@ -47,7 +47,7 @@ export default function GratisRad({ gratis, planTest }: { gratis: Gratislage; pl
           href={kopstegHref(SALD_PLAN, 'kvot')}
           className={`${KNAPP_SEKUNDAR} mt-3 sm:w-auto`}
           onClick={() =>
-            capture('paywall_cta_clicked', { variant: 'testniva', surface: '/dashboard/tester', cta: 'primary', plan: SALD_PLAN, plats: 'kvot' })
+            capture('paywall_cta_clicked', { variant: 'testniva', surface: '/dashboard/tester', cta: 'primary', plan: SALD_PLAN, plats: 'kvot', rum: 'tester' })
           }
         >
           {gratis.pris.knapp}

@@ -28,6 +28,8 @@ import React, { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { capture, type BetalvaggPlats } from '@/lib/analytics/events'
+import { kvotRum, kvotRumFor } from '@/lib/analytics/kvotRum'
+import { vidRitad } from '@/hooks/useBetalvaggSynlig'
 import { getPaywallCopy, planForPaywall, PAKETRADER, VARIANT_FEATURE, type PaywallVariant } from './paywall-copy'
 import { scopeHasFeature, type Feature, type Scope } from '@/lib/access/features'
 import { SALD_PLAN, saljbarPlan, type PlanKey } from '@/lib/plans/plans'
@@ -184,6 +186,14 @@ export interface PaywallCardProps {
    * Analys, 2026-11-21). Utelämnad: sidans adress som förut.
    */
   matYta?: string
+  /**
+   * Mät visningen först när kortet är ritat (2026-12-04). För väggar som
+   * monteras i en behållare som kan vara dold med CSS, som jobbträffarnas
+   * vägg under listan (bara telefon) och i annonspanelen (bara dator):
+   * paywall_shown, betalvagg_visad och feature_blocked skjuts då bara för
+   * kopian som syns. Utelämnad: vid monteringen som förut.
+   */
+  matNarRitad?: boolean
 }
 
 /** Sant när väggen ritas i omgång 3:s utseende för testflödet. */
@@ -220,8 +230,12 @@ function PaywallCard({
   onStang = null,
   cvSparr = null,
   matYta,
+  matNarRitad = false,
 }: PaywallCardProps) {
   const [reminder, setReminder] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
+  // Kortets yttersta element, för matNarRitad. Påverkar inte ritningen.
+  const rotRef = useRef<HTMLDivElement>(null)
+  const [ritad, setRitad] = useState(!matNarRitad)
   const [copied, setCopied] = useState(false)
   const pathname = usePathname()
   const surface = matYta ?? pathname ?? ''
@@ -242,11 +256,26 @@ function PaywallCard({
     (scope === 'cv' || scope === 'tester') &&
     (sparradFeature === null || !scopeHasFeature(scope, sparradFeature))
 
+  // Platsen kvot delas av brev, tester och CV-byggaren: rum skiljer dem åt.
+  const rum = kvotRum(platsen, kvotRumFor(quota?.feature, sparradFeature))
+
+  // matNarRitad: vänta tills kortet har en layoutruta (inte display:none).
+  useEffect(() => {
+    if (!matNarRitad || ritad || isPremium) return
+    const el = rotRef.current
+    if (!el) return
+    try {
+      return vidRitad(el, () => setRitad(true))
+    } catch {
+      return
+    }
+  }, [matNarRitad, ritad, isPremium])
+
   // En gång per montering, aldrig per omritning. Refen överlever både
   // omritningar och StrictMode:s dubbelkörning i utvecklingsläge.
   const shownRef = useRef(false)
   useEffect(() => {
-    if (isPremium || shownRef.current || del === 'fot') return
+    if (isPremium || shownRef.current || del === 'fot' || !ritad) return
     shownRef.current = true
     capture('paywall_shown', {
       variant,
@@ -258,13 +287,13 @@ function PaywallCard({
       ...(mall ? { template: mall.id, tier: mall.tier } : {}),
       ...(matning ? { test_kind: matning.test_kind } : {}),
     })
-    capture('betalvagg_visad', { plats: platsen, dagar_kvar: dagarKvar, ...(matning ? { test_kind: matning.test_kind, lage: matning.lage } : {}) })
+    capture('betalvagg_visad', { plats: platsen, dagar_kvar: dagarKvar, ...(matning ? { test_kind: matning.test_kind, lage: matning.lage } : {}), ...rum })
     // Var fel spår tar i taket. Skjuts en gång per montering, samma som ovan.
     if (sparradFeature) {
       capture('feature_blocked', { feature: sparradFeature, scope, surface })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isPremium, variant, surface, sparradFeature, knappPlan, scope, platsen, dagarKvar, kampanjNyckel, del])
+  }, [isPremium, variant, surface, sparradFeature, knappPlan, scope, platsen, dagarKvar, kampanjNyckel, del, ritad])
 
   const ctaClicked = (cta: 'primary' | 'secondary') =>
     capture('paywall_cta_clicked', {
@@ -276,6 +305,7 @@ function PaywallCard({
       kampanj: kampanjNyckel,
       ...(mall ? { template: mall.id, tier: mall.tier } : {}),
       ...(matning ? { test_kind: matning.test_kind, lage: matning.lage } : {}),
+      ...rum,
     })
 
   // Kontot har redan funktionen. Ingen betalvägg.
@@ -439,7 +469,7 @@ function PaywallCard({
           }
         : null
     return (
-      <div className={className}>
+      <div ref={rotRef} className={className}>
         <CvSparr
           data={cvSparr}
           variant={variant}
@@ -513,8 +543,8 @@ function PaywallCard({
       sekundar,
       felrad,
     }
-    if (bare) return <div className={className}><SparrArk {...vy} onStang={onStang} fotrad={PASS_COPY.betalvagg.text} /></div>
-    return <div className={className}><SparrVagg {...vy} paminn={paminn(false)} del={del === 'kort' ? 'kort' : undefined} /></div>
+    if (bare) return <div ref={rotRef} className={className}><SparrArk {...vy} onStang={onStang} fotrad={PASS_COPY.betalvagg.text} /></div>
+    return <div ref={rotRef} className={className}><SparrVagg {...vy} paminn={paminn(false)} del={del === 'kort' ? 'kort' : undefined} /></div>
   }
 
   // Fotens knapp (startskärmen på mobil): samma knapp och handling, inget annat.
@@ -550,10 +580,11 @@ function PaywallCard({
 
   // Utan panel: vyn har redan en egen ram, och två ramar i varandra läser
   // som en bugg.
-  if (bare) return <div className={className}>{innehall}</div>
+  if (bare) return <div ref={rotRef} className={className}>{innehall}</div>
 
   return (
     <section
+      ref={rotRef}
       className={`rounded-2xl border border-kant bg-papper p-4 ${className ?? ''}`}
       aria-label={copy.title}
     >
