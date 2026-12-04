@@ -1,0 +1,1151 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nivåkollens säljkort</title>
+<!--
+  Skiss 2026-12-04: säljkortet under Nivåkollens resultat (åtgärd 1), ärliga
+  lås (åtgärd 2) och beskedet i köpsteget utan kryss. Underlag:
+  docs/rapporter/utredning-vagen-till-betalvaggen-2026-12-04.md.
+  Byggbrief: docs/design/brief-nivakoll-saljkort-2026-12-04.md.
+
+  Ramarna är ritade ur koden med Testrummets tokens (data-rum="tran") och
+  resultatskärmens klasser (res-vagg, res-ark, res-nasta, res-fot) ur
+  src/app/globals.css. Siffrorna i resultaten är exempeldata. Priser, namn och
+  kampanjtexter är kodens (src/lib/plans/plans.ts, src/lib/kampanj/kampanj.ts).
+
+  ?rendera visar ramarna i naturlig storlek, för skärmdumparna.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Schibsted+Grotesk:wght@400..900&display=swap">
+<style>
+/* ============================================================ sidan runt ramarna */
+:root {
+  color-scheme: light;
+  --sida-bg: #F4F3F0;
+  --sida-yta: #FFFFFF;
+  --sida-ink: #1A1A1F;
+  --sida-mjuk: #4A4A55;
+  --sida-svag: #65656E;
+  --sida-kant: #DDD9D0;
+  --sida-accent: #A8491A;
+  --sida-accent-mjuk: #FBE3D0;
+  --sida-ny: #2F7D5B;
+  --sida-ny-mjuk: #DCEFE5;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --sida-bg: #121318; --sida-yta: #1B1C23; --sida-ink: #F3F2F7; --sida-mjuk: #C7C6D0; --sida-svag: #9391A1;
+    --sida-kant: #33343F; --sida-accent: #F4B98A; --sida-accent-mjuk: #3A2618; --sida-ny: #6CC79A; --sida-ny-mjuk: #1C3A2D;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --sida-bg: #121318; --sida-yta: #1B1C23; --sida-ink: #F3F2F7; --sida-mjuk: #C7C6D0; --sida-svag: #9391A1;
+  --sida-kant: #33343F; --sida-accent: #F4B98A; --sida-accent-mjuk: #3A2618; --sida-ny: #6CC79A; --sida-ny-mjuk: #1C3A2D;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--sida-bg); color: var(--sida-ink); font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5; }
+.sida { max-width: 1240px; margin: 0 auto; padding: 32px 16px 80px; }
+.sida > h1 { font-family: 'Schibsted Grotesk', Inter, system-ui, sans-serif; font-weight: 800; font-size: clamp(30px, 5vw, 44px); line-height: 1.08; letter-spacing: -.025em; margin: 0; }
+.sida > .ingress { max-width: 760px; margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: var(--sida-mjuk); }
+.sida > .ingress + .ingress { margin-top: 10px; }
+.sida-ey { font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--sida-accent); margin: 0 0 10px; }
+.sida > h2 { font-family: 'Schibsted Grotesk', Inter, system-ui, sans-serif; font-weight: 800; font-size: 28px; line-height: 1.15; letter-spacing: -.02em; margin: 72px 0 8px; padding-top: 24px; border-top: 2px solid var(--sida-kant); }
+.sida > h2 + p { margin: 0 0 8px; max-width: 760px; color: var(--sida-mjuk); }
+.beslut { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; max-width: 820px; }
+.beslut li { padding: 12px 16px; border-radius: 14px; background: var(--sida-yta); border: 1px solid var(--sida-kant); font-size: 15px; line-height: 1.5; }
+.beslut b { color: var(--sida-ink); }
+.ramar { display: flex; flex-wrap: wrap; gap: 40px 32px; margin-top: 28px; align-items: flex-start; }
+.ram { flex: 0 1 412px; min-width: 0; max-width: 100%; }
+.ram.bred { flex: 1 1 100%; max-width: 1440px; }
+.ram h3 { font-family: 'Schibsted Grotesk', Inter, system-ui, sans-serif; font-size: 18px; line-height: 1.3; font-weight: 800; margin: 0; letter-spacing: -.01em; }
+.ram .nytt { margin: 6px 0 12px; font-size: 14.5px; line-height: 1.5; color: var(--sida-mjuk); max-width: 640px; }
+.ram .nytt b { color: var(--sida-ny); font-weight: 700; }
+.ram .nytt b.idag { color: var(--sida-svag); }
+.skal { position: relative; width: 100%; overflow: hidden; border-radius: 18px; box-shadow: 0 0 0 1px var(--sida-kant), 0 18px 40px -24px rgba(0,0,0,.35); }
+.skal > .skarm { transform-origin: 0 0; }
+.tabell-skal { overflow-x: auto; margin-top: 20px; border: 1px solid var(--sida-kant); border-radius: 14px; background: var(--sida-yta); }
+table.texter { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14px; line-height: 1.5; }
+table.texter th, table.texter td { text-align: left; vertical-align: top; padding: 12px 14px; border-top: 1px solid var(--sida-kant); }
+table.texter thead th { border-top: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--sida-svag); }
+table.texter td:first-child { font-weight: 600; width: 19%; }
+table.texter td.idag { color: var(--sida-svag); width: 26%; }
+table.texter td.ny { color: var(--sida-ink); }
+table.texter code { font-size: 12px; color: var(--sida-svag); word-break: break-all; }
+.fot-not { margin-top: 64px; font-size: 13px; color: var(--sida-svag); max-width: 760px; }
+
+/* ============================================================ produkten (Testrummet, ljust läge) */
+.skarm {
+  --golv: #EBEDF6; --vagg: #1B2246; --vagg-2: #2B3470; --vagg-3: #121737; --vagg-ink: #F5F6FC; --vagg-mjuk: #AEB4DA; --vagg-svag: #6F78B0; --ljus: #93A0EC; --ton: #DFE3F6; --ton-ink: #3B4790;
+  --koppar: #E07A2F; --koppar-ink: #A8491A; --koppar-djup: #C4621F; --koppar-ljus: #F4B98A; --koppar-text: #1A1206; --koppar-mjuk: #FBE3D0;
+  --ink-1: #1A1A1F; --ink-2: #4A4A55; --ink-3: #65656E; --papper: #FFFFFF; --papper-2: #F4F3F0; --kant: #E3E1DC; --kant-stark: #C9C6BF;
+  --positiv: #2F7D5B; --positiv-mjuk: #DCEFE5; --positiv-ink: #1F5C42;
+  --sess-kant: #C8CEEC; --sess-indigo: #3B4790; --sess-indigo-mjuk: #EEF0FB; --sess-res-panel: #232C5A; --sess-res-panel-kant: rgba(255,255,255,.10);
+  --sess-res-sub: #5A5F78; --sess-res-radlinje: #E1E4F2; --sess-lucka-ink: #F4B98A; --sess-res-prov: #5A3A2E; --sess-knapp-kant: #A8491A; --sess-brade-kant: #0E1330;
+  --sess-res-fel: #3A2238; --sess-res-fel-ljus: #F0A39A; --sess-rad3-ink: #8A3A12; --sess-rad3-yta: #FBE3D0; --sess-rad3-kant: #F0C29F;
+  --sess-fel: #B3382E; --sess-fel-ink: #8A2A22; --sess-fel-yta: #FBE6E3; --sess-ratt: #2F7D5B; --sess-tangent: #F4F5FB; --sess-tangent-ink: #4A4F6A; --sess-bit: #D5D9EC;
+  --disp: 'Schibsted Grotesk', Inter, system-ui, sans-serif;
+  position: relative; overflow: hidden; background: var(--golv); color: var(--ink-1);
+  font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.4; text-align: left;
+}
+.skarm.tel { width: 412px; height: 915px; }
+.skarm.tel.lang { height: auto; min-height: 915px; padding-bottom: 0; }
+.skarm.tel.kort { height: auto; }
+.skarm.dator { width: 1440px; height: 900px; }
+.skarm.dator.lag { height: auto; }
+:where(.skarm) :where(p, h1, h2, h3, ul, ol) { margin: 0; }
+.skarm svg { display: block; }
+.disp { font-family: var(--disp); }
+
+/* väggen */
+.vagg { position: relative; overflow: hidden; background: var(--vagg); color: var(--vagg-ink); padding: 0 16px 64px; }
+.vagg-cirkel { position: absolute; right: -150px; top: -190px; width: 360px; height: 360px; border-radius: 50%; background: var(--sess-res-panel); pointer-events: none; }
+.vagg-in { position: relative; }
+.topp { display: flex; align-items: center; gap: 14px; height: 56px; }
+.res-x { width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,.08); color: var(--vagg-ink); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.topp p { flex: 1; min-width: 0; font-size: 14px; line-height: 20px; color: var(--vagg-mjuk); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topp .datum { flex: none; }
+.res-ey { font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.res-h1 { font-family: var(--disp); font-weight: 800; font-size: 40px; line-height: 44px; letter-spacing: -.03em; text-wrap: balance; }
+.res-h1 small { margin-left: 8px; font-size: 20px; font-weight: 700; letter-spacing: 0; color: var(--vagg-mjuk); }
+.mening { margin-top: 12px; max-width: 480px; font-size: 15px; line-height: 22px; color: var(--vagg-mjuk); }
+.rad { margin-top: 12px; display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: var(--vagg-ink); }
+.rad::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--koppar-ljus); flex-shrink: 0; }
+.remsa { margin-top: 20px; display: grid; grid-template-columns: repeat(var(--kol, 10), minmax(0, 44px)); gap: 8px 6px; }
+.br { aspect-ratio: 1; border-radius: 10px; display: flex; align-items: center; justify-content: center; font: 700 12px/1 var(--disp); }
+.br.r { background: var(--koppar); color: #1A1206; box-shadow: inset 0 -4px 0 var(--sess-knapp-kant); }
+.br.f { background: var(--sess-res-fel); color: var(--sess-res-fel-ljus); box-shadow: inset 0 0 0 2.5px var(--sess-res-fel-ljus); }
+.br svg { width: 18px; height: 18px; }
+.remsa.med-nr .br { width: 44px; }
+.remsa.med-nr .br-c { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.remsa.med-nr small { font-size: 11px; line-height: 14px; color: var(--vagg-mjuk); font-weight: 500; }
+.remsa.med-nr .br-c.f small { color: var(--vagg-ink); font-weight: 700; }
+
+/* mätaren på väggen (dagens läge, och för betalande) */
+.matare-etikett { position: relative; height: 16px; font-size: 12px; line-height: 16px; font-weight: 600; }
+.matare { position: relative; height: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 12px; }
+.matare > i { background: var(--vagg-2); border-radius: 4px; }
+.matare > i:first-child { border-radius: 8px 4px 4px 8px; }
+.matare > i:nth-child(3) { border-radius: 4px 8px 8px 4px; }
+.matare > i.prov { background: var(--sess-res-prov); }
+.matare > b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; background: var(--koppar); }
+.matare > u { position: absolute; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: var(--koppar); border: 4px solid var(--vagg-ink); box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+.matare-axel { margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; font-size: 12px; line-height: 16px; color: var(--vagg-mjuk); }
+.matare-axel .prov { color: var(--sess-lucka-ink); font-weight: 600; }
+
+/* golvet */
+.golv { position: relative; padding: 0 16px 24px; }
+.lyft { position: relative; z-index: 2; margin-top: -44px; display: grid; gap: 16px; }
+
+/* papperet (res-ark) */
+.ark { background: var(--papper); color: var(--ink-1); border: 2px solid var(--sess-kant); border-radius: 24px; box-shadow: 0 6px 0 var(--sess-kant); overflow: hidden; }
+.ark-huvud { padding: 20px 16px 14px; }
+.ark-ey { font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sess-rad3-ink); }
+.ark-h { margin-top: 4px; font: 800 22px/28px var(--disp); letter-spacing: -.01em; }
+.filt { margin-top: 12px; display: inline-flex; padding: 4px; border-radius: 14px; background: var(--golv); gap: 4px; }
+.filt span { min-height: 40px; padding: 0 12px; border-radius: 10px; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; color: var(--sess-tangent-ink); }
+.filt span.pa { background: var(--papper); color: var(--ink-1); box-shadow: 0 2px 0 var(--sess-kant); }
+.filt em { font-style: normal; font-weight: 700; font-size: 12px; line-height: 20px; min-width: 22px; padding: 0 6px; border-radius: 7px; background: var(--sess-bit); text-align: center; }
+.filt span.pa em { background: var(--sess-fel-yta); color: var(--sess-fel-ink); }
+.rr { display: grid; grid-template-columns: 36px minmax(0, 1fr) 20px; align-items: center; column-gap: 12px; min-height: 64px; padding: 10px 14px 10px 16px; border-top: 1.5px solid var(--sess-res-radlinje); }
+.rr .nr { width: 36px; height: 36px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font: 700 15px/20px var(--disp); background: var(--sess-fel-yta); box-shadow: inset 0 0 0 2px var(--sess-fel); color: var(--sess-fel-ink); }
+.rr b { display: block; font-size: 14px; line-height: 19px; font-weight: 600; }
+.rr span.s { display: block; font-size: 13px; line-height: 18px; color: var(--sess-res-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rr svg { color: var(--sess-tangent-ink); }
+
+/* foten på telefon (res-fot) */
+.fot { position: absolute; left: 0; right: 0; bottom: 0; z-index: 9; background: var(--vagg); color: var(--vagg-ink); border-radius: 22px 22px 0 0; padding: 12px 16px 14px; box-shadow: 0 -10px 28px rgba(27,34,70,.18); display: grid; gap: 10px; }
+.fot p { display: flex; align-items: center; gap: 10px; font-size: 13px; line-height: 18px; color: var(--vagg-mjuk); }
+.fot p b { color: var(--vagg-ink); font-weight: 600; }
+.fot .knapp { height: 56px; }
+
+/* knapparna */
+.knapp { display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: 100%; height: 56px; padding: 0 22px; border-radius: 16px; border: 0; white-space: nowrap; font: 700 17px/1 Inter, system-ui, sans-serif; letter-spacing: -.005em; cursor: default;
+  background: linear-gradient(180deg, #E8863B, var(--koppar) 60%, var(--koppar-djup)); color: var(--koppar-text); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 5px 0 var(--sess-knapp-kant); }
+.knapp.stor { height: 60px; font-size: 18px; box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 5px 0 var(--sess-knapp-kant), 0 14px 28px rgba(0,0,0,.22); }
+.knapp-sek { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 48px; padding: 0 18px; border-radius: 14px; white-space: nowrap; font: 700 15px/1 Inter, system-ui, sans-serif;
+  background: var(--papper); color: var(--ink-1); border: 2px solid var(--sess-kant); box-shadow: 0 3px 0 var(--sess-kant); }
+.tyst { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; font-weight: 600; font-size: 15px; color: var(--ink-1); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--kant-stark); }
+
+/* ===================== SÄLJKORTET (nytt) ===================== */
+.sk { position: relative; background: var(--papper); color: var(--ink-1); border: 2px solid var(--sess-kant); border-radius: 24px; box-shadow: 0 6px 0 var(--sess-kant), 0 18px 32px -20px rgba(27,34,70,.35); padding: 18px 18px 20px; }
+.sk-ey { font-size: 11px; line-height: 16px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sess-rad3-ink); }
+.sk-bild { margin-top: 10px; }
+.sk-bild svg { width: 100%; height: auto; }
+.sk-bild text { font-family: Inter, system-ui, sans-serif; }
+.sk-h { margin-top: 10px; font: 800 22px/28px var(--disp); letter-spacing: -.015em; text-wrap: balance; }
+.sk-p { margin-top: 6px; font-size: 15px; line-height: 22px; color: var(--ink-2); }
+.sk-ingar { margin-top: 12px; font-size: 13.5px; line-height: 20px; color: var(--sess-res-sub); }
+.sk-ingar b { color: var(--ink-1); font-weight: 600; }
+.sk-plan { margin-top: 14px; display: grid; border-top: 1.5px solid var(--sess-res-radlinje); }
+.sk-plan > div { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; column-gap: 12px; padding: 10px 0; border-bottom: 1.5px solid var(--sess-res-radlinje); }
+.sk-plan i { width: 12px; height: 12px; border-radius: 50%; }
+.sk-plan i.gjord { background: var(--koppar); }
+.sk-plan i.sen { border: 2.5px solid var(--sess-kant); }
+.sk-plan b { display: block; font-size: 14.5px; line-height: 20px; font-weight: 600; }
+.sk-plan span.s { display: block; font-size: 13px; line-height: 18px; color: var(--sess-res-sub); }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 9px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.chip.gratis { background: var(--positiv-mjuk); color: var(--positiv-ink); }
+.chip.prem { background: var(--vagg); color: var(--vagg-ink); }
+.chip.prem svg { width: 13px; height: 13px; }
+.sk-pris { margin-top: 16px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 2px dotted var(--sess-kant); }
+.sk-pris .namn b { display: block; font-size: 15px; line-height: 20px; font-weight: 700; }
+.sk-pris .namn span { display: block; font-size: 13px; line-height: 18px; color: var(--sess-res-sub); }
+.sk-pris .belopp { text-align: right; white-space: nowrap; }
+.sk-pris .belopp b { font: 800 30px/1 var(--disp); letter-spacing: -.03em; }
+.sk-pris .belopp span { display: block; margin-top: 3px; font-size: 12.5px; line-height: 16px; color: var(--sess-res-sub); }
+.sk .knapp, .sk .knapp-sek { margin-top: 14px; }
+.sk { min-width: 0; }
+.sk .knapp { font-size: 16px; padding: 0 16px; gap: 8px; }
+.kort-text { display: none; }
+@media (max-width: 380px) { .sk .knapp svg { display: none; } .lang-text { display: none; } .kort-text { display: inline; } }
+.skarm.smal .sk .knapp svg { display: none; } .skarm.smal .lang-text { display: none; } .skarm.smal .kort-text { display: inline; }
+.sk-not { margin-top: 16px; text-align: center; font-size: 13px; line-height: 18px; color: var(--sess-res-sub); }
+.sk .tyst { display: flex; margin-top: 4px; }
+
+/* kampanjbiljetten i kortet (km-mellan, tema svart) */
+.biljett { margin-top: 16px; padding: 16px 16px 16px; border-radius: 20px; background: #0B0D1F; color: #FFF8F0; border-bottom: 6px solid #000; position: relative; overflow: hidden; }
+.biljett::after { content: ''; position: absolute; right: -90px; top: -110px; width: 240px; height: 240px; border-radius: 50%; background: #1A1E3E; }
+.biljett > * { position: relative; z-index: 1; }
+.km-huvud { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.km-platta { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 8px; background: linear-gradient(180deg, #EC8B41, #E07A2F); color: #1A1206; font: 800 12px/1 var(--disp); letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 3px 0 #A8491A; transform: rotate(-1.5deg); }
+.km-forsta { font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #BDBACD; }
+.km-namn { margin-top: 12px; font-size: 13.5px; line-height: 18px; font-weight: 600; color: #FFF8F0; }
+.km-prisrad { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 12px; margin-top: 6px; }
+.km-belopp { font: 800 44px/.9 var(--disp); letter-spacing: -.035em; color: #fff; }
+.km-bredvid { display: grid; gap: 6px; justify-items: start; }
+.km-bredvid s { font: 700 17px/1 var(--disp); color: #BDBACD; text-decoration-thickness: 2px; }
+.km-spar { display: inline-flex; align-items: center; min-height: 24px; padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #F4B98A; border: 2px solid #E07A2F; }
+.km-sedan { margin-top: 10px; font-size: 13.5px; line-height: 1.45; color: #BDBACD; }
+.km-ur { margin-top: 14px; display: flex; align-items: center; gap: 10px; }
+.km-ur > span { font-size: 12.5px; color: #BDBACD; white-space: nowrap; }
+.km-brickor { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; flex: 1; }
+.km-bricka { display: grid; justify-items: center; align-content: center; gap: 2px; height: 52px; border-radius: 13px; background: #fff; color: #14162B; box-shadow: 0 4px 0 #C9BFB4; }
+.km-bricka b { font: 800 22px/1 var(--disp); letter-spacing: -.03em; }
+.km-bricka i { font-style: normal; font-size: 11.5px; font-weight: 600; color: #5E5E68; }
+
+/* dator */
+.dator .vagg { padding: 0 40px 84px; }
+.dator .vagg-cirkel { right: -130px; top: -370px; width: 660px; height: 660px; }
+.dator .vagg-in, .dator .golv-in { max-width: 1120px; margin: 0 auto; }
+.dator .topp { height: 64px; }
+.dator .res-h1 { font-size: 64px; line-height: 66px; }
+.dator .res-h1 small { font-size: 28px; }
+.dator .mening { font-size: 18px; line-height: 28px; max-width: 480px; margin-top: 16px; }
+.dator .remsa { gap: 10px 8px; margin-top: 28px; }
+.dator .br { border-radius: 12px; font-size: 13px; }
+.vagg-grid { margin-top: 34px; display: grid; grid-template-columns: 520px minmax(0, 540px); column-gap: 60px; align-items: center; }
+.panel { background: var(--sess-res-panel); border: 1px solid var(--sess-res-panel-kant); border-radius: 24px; padding: 22px 24px 20px; color: var(--vagg-ink); }
+.panel-h { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.panel-h h2 { font: 700 20px/24px var(--disp); }
+.panel-h span { font-size: 13px; color: var(--vagg-mjuk); }
+.dator .golv { padding: 0 40px 40px; }
+.golv-grid { position: relative; z-index: 2; margin-top: -44px; display: grid; grid-template-columns: minmax(0, 720px) 360px; column-gap: 40px; align-items: start; }
+.kol { display: grid; gap: 20px; min-width: 0; }
+.nasta { position: relative; overflow: hidden; background: var(--vagg); color: var(--vagg-ink); border-radius: 24px; box-shadow: 0 6px 0 var(--sess-brade-kant), 0 24px 40px rgba(27,34,70,.22); padding: 22px; }
+.nasta::before { content: ''; position: absolute; right: -70px; top: -80px; width: 200px; height: 200px; border-radius: 50%; background: var(--sess-res-panel); }
+.nasta > * { position: relative; }
+.nasta h2 { margin-top: 6px; font: 800 26px/30px var(--disp); letter-spacing: -.01em; }
+.nasta p.t { margin-top: 12px; font-size: 15px; line-height: 22px; color: var(--vagg-mjuk); }
+.nasta .knapp { margin-top: 18px; }
+.grp { display: grid; grid-template-columns: 1fr auto; row-gap: 6px; padding: 12px 0; border-top: 1.5px solid var(--sess-res-radlinje); }
+.grp:first-of-type { border-top: 0; }
+.grp b { font-size: 15px; line-height: 20px; font-weight: 600; }
+.grp span { font-size: 13px; color: var(--sess-res-sub); }
+.bitar { grid-column: 1 / -1; display: flex; gap: 4px; }
+.bitar i { width: 18px; height: 18px; border-radius: 6px; }
+.bitar i.r { background: var(--sess-ratt); box-shadow: inset 0 -3px 0 rgba(0,0,0,.18); }
+.bitar i.f { background: var(--sess-fel-yta); box-shadow: inset 0 0 0 2px var(--sess-fel); }
+
+/* säljkortet liggande på dator */
+.sk.ligg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; padding: 22px 26px 24px; }
+.sk.ligg .sk-h { font-size: 26px; line-height: 32px; }
+.sk.ligg .hoger { padding-left: 32px; border-left: 2px dotted var(--sess-kant); }
+.sk.ligg .sk-plan { margin-top: 0; border-top: 0; }
+.sk.ligg .sk-plan > div:first-child { padding-top: 0; }
+.sk.ligg .sk-pris { margin-top: 12px; }
+
+/* Malgången (efter passet) */
+.malpanel { margin-top: 20px; background: var(--sess-res-panel); border: 1px solid var(--sess-res-panel-kant); border-radius: 24px; padding: 18px 16px 16px; }
+.malpanel h2 { font: 700 18px/24px var(--disp); }
+.malpanel-h { display: flex; justify-content: space-between; align-items: baseline; }
+.malpanel-h span { font-size: 13px; color: var(--vagg-mjuk); }
+
+/* köpsteget */
+.flow-topp { height: 56px; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 4px; background: var(--papper); border-bottom: 1px solid var(--kant); }
+.flow-topp span.x { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; color: var(--ink-2); }
+.flow-topp b { font-size: 15px; font-weight: 600; }
+.kop-vagg { position: relative; overflow: hidden; background: var(--vagg-3); color: var(--vagg-ink); border-radius: 0 0 28px 28px; box-shadow: 0 6px 0 #A8491A; padding: 24px 16px 54px; }
+.kop-vagg::before { content: ''; position: absolute; right: -110px; top: -150px; width: 400px; height: 400px; border-radius: 50%; background: var(--vagg-2); }
+.kop-vagg > * { position: relative; }
+.kop-rubrik { font: 800 30px/1.08 var(--disp); letter-spacing: -.025em; color: #fff; }
+.kop-pris { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 14px; margin-top: 16px; }
+.kop-pris b { font: 800 60px/.86 var(--disp); letter-spacing: -.04em; color: #fff; }
+.kop-pris span.per { font-size: 15px; color: var(--vagg-mjuk); padding-bottom: 3px; }
+.kop-pill { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.2); font-size: 12.5px; font-weight: 600; color: var(--vagg-ink); margin-bottom: 2px; }
+.kop-under { margin-top: 10px; font-size: 14px; color: var(--vagg-mjuk); }
+.kop-golv { position: relative; z-index: 2; margin-top: -30px; padding: 0 16px 20px; display: grid; gap: 14px; }
+.kop-kort { background: var(--papper); border: 2px solid var(--kant); border-bottom-width: 6px; border-radius: 24px; padding: 20px 18px; }
+.kop-ey { font-size: 12px; line-height: 1.3; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); }
+.kop-lista { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 11px; }
+.kop-lista li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 11px; font-size: 15px; line-height: 1.45; }
+.kop-bock { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 8px; background: var(--ton); color: var(--ton-ink); }
+.kop-fot { position: absolute; left: 0; right: 0; bottom: 0; z-index: 9; background: var(--papper); border-top: 1px solid var(--kant); box-shadow: 0 -10px 24px rgba(20,20,40,.08); display: grid; gap: 12px; padding: 12px 16px; }
+.kop-samtycke { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 14px; border-radius: 16px; background: var(--papper-2); border: 2px solid var(--kant-stark); font-size: 14px; line-height: 20px; color: var(--ink-2); }
+.kryss { width: 26px; height: 26px; border-radius: 4px; border: 2px solid #767676; background: #fff; }
+.kop-knapp { display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 56px; border-radius: 16px; background: linear-gradient(180deg, #E8863B, var(--koppar) 60%, var(--koppar-djup)); color: var(--koppar-text); font-size: 17px; font-weight: 700; box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 5px 0 #A8491A; }
+.kop-hjalp { min-height: 18px; font-size: 13px; line-height: 18px; text-align: center; color: var(--ink-3); }
+.kop-fot.pamind .kop-samtycke { border-color: var(--koppar-ink); box-shadow: 0 0 0 4px var(--koppar-mjuk); }
+.kop-fot.pamind .kryss { outline: 2px solid var(--koppar-ink); outline-offset: 2px; }
+.kop-fot.pamind .kop-hjalp { color: var(--ink-1); font-weight: 700; }
+/* nytt: beskedet */
+.besked { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; align-items: center; padding: 10px 14px 10px 10px; border-radius: 14px; background: var(--sess-rad3-yta); border: 2px solid var(--sess-rad3-kant); color: var(--ink-1); font-size: 15px; line-height: 20px; font-weight: 600; }
+.besked i { width: 32px; height: 32px; border-radius: 10px; background: var(--koppar-ink); color: #fff; display: grid; place-items: center; }
+.besked i svg { width: 18px; height: 18px; }
+.besked .dator-text { display: none; }
+.kop-fot.ny .kop-samtycke { border-color: var(--koppar-ink); box-shadow: 0 0 0 4px var(--koppar-mjuk); position: relative; }
+.kop-fot.ny .kryss { outline: 3px solid var(--koppar-ink); outline-offset: 2px; }
+.kop-fot.dator { position: static; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: center; padding: 16px 40px; max-width: 1440px; }
+.kop-fot.dator .hogerkol { display: grid; gap: 10px; }
+.kop-fot.dator .besked .tel-text { display: none; }
+.kop-fot.dator .besked .dator-text { display: inline; }
+
+/* ärliga lås: små utsnitt */
+.utsnitt { padding: 20px 16px 24px; }
+.ki-ark { background: var(--papper); border-radius: 24px 24px 0 0; padding: 18px 16px 20px; box-shadow: 0 -8px 24px rgba(20,20,40,.12); }
+.ki-ark h2 { font: 700 20px/26px var(--disp); letter-spacing: -.02em; }
+.ki-ark .under { margin-top: 2px; font-size: 14px; color: var(--ink-2); }
+.ki-grupp { margin: 14px 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.ki-rad { display: grid; grid-template-columns: 44px 1fr 24px; gap: 12px; align-items: center; min-height: 64px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--kant); margin-top: 8px; }
+.ki-rad.nasta-r { border-color: var(--koppar); background: #FFF9F4; }
+.ki-ik { width: 44px; height: 44px; display: grid; place-items: center; color: var(--ton-ink); }
+.ki-rad .et { display: block; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--koppar-ink); }
+.ki-rad b { display: block; font-size: 14px; line-height: 19px; font-weight: 600; }
+.ki-rad span.s { display: block; font-size: 12px; line-height: 17px; color: var(--ink-3); }
+.ki-ring { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--kant-stark); }
+.t3-h2 { font: 800 20px/26px var(--disp); letter-spacing: -.01em; }
+.t3-rad { margin-top: 2px; font-size: 13px; line-height: 19px; color: var(--ink-2); }
+.t3-vagen { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.t3-dag { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; min-height: 72px; background: var(--papper); border: 2px solid var(--sess-kant); box-shadow: 0 4px 0 var(--sess-kant); }
+.t3-dag.idag { background: var(--vagg); border-color: var(--vagg); box-shadow: 0 4px 0 var(--sess-brade-kant); color: var(--vagg-ink); }
+.t3-nar { width: 50px; flex-shrink: 0; font: 800 14px/18px var(--disp); }
+.t3-nar small { display: block; font: 500 11px/14px Inter, system-ui, sans-serif; color: var(--ink-3); }
+.t3-dag.idag .t3-nar small, .t3-dag.idag .t3-skal { color: var(--vagg-mjuk); }
+.t3-ik { width: 42px; height: 42px; border-radius: 13px; background: var(--sess-indigo-mjuk); color: #2B3470; display: grid; place-items: center; flex-shrink: 0; }
+.t3-dag.idag .t3-ik { background: var(--koppar); color: var(--koppar-text); }
+.t3-text { min-width: 0; flex: 1; }
+.t3-text b { display: block; font-size: 15px; line-height: 20px; font-weight: 700; }
+.t3-skal { display: block; font-size: 13px; line-height: 18px; color: var(--ink-2); }
+.t3-las { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 12px; line-height: 16px; font-weight: 700; color: var(--koppar-ink); }
+.t3-las svg { width: 14px; height: 14px; }
+.fot.statisk { position: relative; border-radius: 22px; }
+.vikt { position: absolute; left: 0; right: 0; height: 0; border-top: 2px dashed #E07A2F; z-index: 20; }
+.vikt span { position: absolute; right: 8px; top: -24px; background: #E07A2F; color: #1A1206; font: 700 11px/1 Inter, sans-serif; padding: 5px 8px; border-radius: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* rendera-läget: naturlig storlek, ingen skalning */
+html.rendera .skal { overflow: visible; height: auto !important; box-shadow: none; border-radius: 0; }
+html.rendera .skal > .skarm { transform: none !important; }
+html.rendera .ram, html.rendera .ram.bred { flex: none; max-width: none; }
+</style>
+</head>
+<body>
+<div class="sida">
+
+<p class="sida-ey">Slutlig skiss, 4 december 2026</p>
+<h1>Nivåkollens resultat blir säljögonblicket</h1>
+<p class="ingress">Priset syns redan för sju av tio nya konton, men som en liten rad under Nivåkollens resultat, och på telefonen först efter hela genomgången. Raden fick 2 tryck på 88 visningar, och de tre passiva prisraderna tillsammans 3 tryck på cirka 150. Vid en riktig vägg, där hon försöker göra något som kostar, trycker 14 av 35. Nivåkollen görs av 63 procent av de nya kontona, nästan alla första dagen, och köpen sker samma dag.</p>
+<p class="ingress"><b>Trappan är vald.</b> Ägaren valde 4 december nivåbilden där trappan är en enda form: en kopparnål där hon står, en flagga där provets nivå börjar och en prickad båge med hur långt det är dit. Den gäller i alla lägen nedan, också på grundnivåtestet.</p>
+<p class="ingress">Vi flyttar därför nivån från väggen in i ett kort direkt under nivån, ritad som en trappa. Kortet visar var hon ligger, var provets nivå börjar och hur långt det är dit, vad träningen ger och vad den kostar. Där gratispasset finns står Träna kvar som huvudknapp, och kortet tar bara platsen under nivån. Där träningen kräver Premium säger kortet det öppet och blir nästa steg. Samtidigt rättar vi fyra texter som lovar träning som är låst, och ger köpsteget ett tydligt besked när någon trycker utan kryss.</p>
+
+<ul class="beslut">
+  <li><b>Ett kort, fem vyer.</b> Samma komponent på Nivåkollens resultat (matrisen och de sju andra typerna), grundnivåtestets resultat och målgången efter gratispasset. Det ersätter NivakollKop, StatusKop och textraden i MatrisTrana.</li>
+  <li><b>Nivån flyttar in i kortet för den som inte har Premium,</b> som en trappa i tre steg: Grund, Provets nivå och Expert. Samma bild i alla lägen, också på grundnivåtestet. Två nivåbilder efter varandra vore brus, så väggens mätare ritas inte då. Betalande ser väggen som i dag.</li>
+  <li><b>Kortet säljer bara testernas del av Premium.</b> Inga brev, ingen coach, inga jobb. Paketet heter Jobbcoach Premium, 149 kr i månaden, och knappen "Köp Premium, 149 kr i månaden", ordagrant ur koden.</li>
+</ul>
+
+<!-- ======================================================================= -->
+<h2>1. Säljkortet under nivån</h2>
+<p>Pixel 7 (412 × 915) och dator (1440 × 900). Siffrorna i resultaten är exempel; allt som rör pris, paket och kampanj står som i koden.</p>
+
+<div class="ramar">
+
+<!-- ===== I dag, matrisen ===== -->
+<div class="ram">
+  <h3>I dag: Nivåkollen i figurer och mönster</h3>
+  <p class="nytt"><b class="idag">I dag.</b> Första skärmen visar nivån, mätaren och början på genomgången. Priset står som en rad efter genomgången och Var du tappade, långt ner på sidan.</p>
+  <div class="skal" data-w="412">
+  <div class="skarm tel" id="r0-idag-matris-tel">
+    <div class="vagg"><div class="vagg-cirkel"></div><div class="vagg-in">
+      <div class="topp"><span class="res-x"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><p>Figurer och mönster, nivåkollen</p></div>
+      <p class="res-ey" style="margin-top:12px;color:var(--sess-lucka-ink)">Nivåkollen klar</p>
+      <h1 class="res-h1" style="margin-top:8px">3<small>av 10</small></h1>
+      <p class="mening">Du klarar de flesta uppgifter där en sak ändras i taget. När två saker ändras samtidigt blir det oftast fel än så länge. Mest tappar du på två mönster. De står under Var du tappar.</p>
+      <p class="rad">Mål om en vecka: nivå 4</p>
+      <div class="remsa" style="--kol:10">
+        <span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br f">4</span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br f">7</span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br f">9</span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br f">12</span>
+      </div>
+      <div style="margin-top:24px">
+        <div class="matare-etikett"><span style="position:absolute;left:26.7%;transform:translateX(-50%);white-space:nowrap">din nivå 3,4</span></div>
+        <div class="matare"><i></i><i class="prov"></i><i></i><b style="width:26.7%"></b><u style="left:26.7%"></u></div>
+        <div class="matare-axel"><span>Grund</span><span class="prov">Provets nivå</span><span>Expert</span></div>
+      </div>
+    </div></div>
+    <div class="golv"><div class="lyft">
+      <section class="ark">
+        <div class="ark-huvud"><p class="ark-ey">Genomgången</p><h2 class="ark-h">Fyra uppgifter att titta på</h2><div class="filt"><span class="pa">Missarna<em>4</em></span><span>Alla<em>12</em></span></div></div>
+        <div class="rr"><span class="nr">4</span><span><b>Uppgift 4, fel</b><span class="s">Formen vrider sig och byter fyllning</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        <div class="rr"><span class="nr">7</span><span><b>Uppgift 7, fel</b><span class="s">Två saker ändras samtidigt</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+      </section>
+    </div></div>
+    <div class="fot">
+      <p><span><b>Nästa steg:</b> Träningen följer nivån</span></p>
+      <span class="knapp">Träna på grundnivå <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- ===== Nytt, matrisen ===== -->
+<div class="ram">
+  <h3>Nivåkollen i figurer och mönster, gratispasset kvar</h3>
+  <p class="nytt"><b>Nytt.</b> Kortet ligger direkt under nivån och före genomgången. Trappan visar var hon står (nålen och talet), var provets nivå börjar (flaggan) och hur långt det är dit (bågen och 0,6 kvar). Raderna säger rakt vad som är gratis i dag och vad som är Premium från i morgon, med priset synligt på första skärmen. Träna står kvar i foten som enda kopparknapp; kortets köpknapp är sekundär.</p>
+  <div class="skal" data-w="412">
+  <div class="skarm tel" id="r1-matris-tel">
+    <div class="vagg"><div class="vagg-cirkel"></div><div class="vagg-in">
+      <div class="topp"><span class="res-x"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><p>Figurer och mönster, nivåkollen</p></div>
+      <p class="res-ey" style="margin-top:12px;color:var(--sess-lucka-ink)">Nivåkollen klar</p>
+      <h1 class="res-h1" style="margin-top:8px">3<small>av 10</small></h1>
+      <p class="mening">Du klarar de flesta uppgifter där en sak ändras i taget. När två saker ändras samtidigt blir det oftast fel än så länge. Mest tappar du på två mönster. De står under Var du tappar.</p>
+      <p class="rad">Mål om en vecka: nivå 4</p>
+      <div class="remsa" style="--kol:10">
+        <span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br f">4</span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br f">7</span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br f">9</span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br f">12</span>
+      </div>
+    </div></div>
+    <div class="golv"><div class="lyft">
+      <section class="sk" aria-labelledby="h-r1">
+        <p class="sk-ey">Träningen på din nivå</p>
+        <div class="sk-bild">
+          <svg viewBox="0 40 340 158" role="img" aria-label="Trappa i tre steg. Du står på grundnivån, nivå 3,4 av 10. Provets nivå börjar vid 4, det är 0,6 kvar. Expert från 7.">
+    <defs><clipPath id="tr2-1"><path d="M18 196Q8 196 8 186V144Q8 132 20 132H118V112Q118 100 130 100H228V80Q228 68 240 68H320Q332 68 332 80V186Q332 196 322 196Z"/></clipPath></defs>
+    <g clip-path="url(#tr2-1)"><rect x="8" y="132" width="110" height="64" fill="#5864B4"/><rect x="8" y="132" width="110" height="10" fill="#8E99EE"/><rect x="118" y="100" width="110" height="96" fill="#3B4790"/><rect x="118" y="100" width="110" height="10" fill="#6F7BD6"/><rect x="228" y="68" width="104" height="128" fill="#2B3470"/><rect x="228" y="68" width="104" height="10" fill="#5561BE"/><rect x="0" y="189" width="340" height="7" fill="#1B2246"/></g>
+    <text x="63" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Grund</text>
+      <text x="63" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#EEF0FB">under 4</text><text x="173" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Provets nivå</text>
+      <text x="173" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#C9CFF3">från 4</text><text x="280" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Expert</text>
+      <text x="280" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#C9CFF3">från 7</text>
+    <path d="M128 100V58" stroke="#1A1A1F" stroke-width="3" stroke-linecap="round"/>
+    <path d="M129.5 58h24l-6 7 6 7h-24z" fill="#E07A2F" stroke="#A8491A" stroke-width="1.5" stroke-linejoin="round"/>
+    
+    <g>
+    <ellipse cx="86.4" cy="133" rx="10" ry="3" fill="#1B2246" opacity=".28"/>
+    <path d="M86.4 132C82.4 124 74.4 118 74.4 109A12 12 0 1 1 98.4 109C98.4 118 90.4 124 86.4 132Z" fill="#E07A2F" stroke="#A8491A" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="86.4" cy="109" r="4.6" fill="#fff"/>
+  </g>
+    <path d="M90.4 88Q103.7 36 121 70" fill="none" stroke="#E07A2F" stroke-width="3.5" stroke-dasharray="0.1 7.5" stroke-linecap="round"/>
+      <path d="M113 67l8 3 -1.5-8.5" fill="none" stroke="#E07A2F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="160" y="70" text-anchor="start" font-size="15" font-weight="800" fill="#A8491A" font-family="'Schibsted Grotesk',Inter,sans-serif" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">0,6 kvar</text>
+    <text x="66.4" y="122" text-anchor="end" font-size="32" font-weight="800" fill="#1B2246" letter-spacing="-1" font-family="'Schibsted Grotesk',Inter,sans-serif">3,4</text>
+    
+  </svg>
+        </div>
+        <h2 class="sk-h" id="h-r1">Träna mot provets nivå</h2>
+        <div class="sk-plan">
+          <div><i class="gjord"></i><span><b>I dag: träning på grundnivå</b><span class="s">Nio uppgifter, cirka tio minuter</span></span><span class="chip gratis">Gratis</span></div>
+          <div><i class="sen"></i><span><b>Från i morgon: på din nivå</b><span class="s">Så mycket du vill, på alla nivåer</span></span><span class="chip prem"><svg viewBox="0 0 24 24"><path d="M7.5 10.5V8a4.5 4.5 0 019 0v2.5" fill="none" stroke="#F4B98A" stroke-width="2.4" stroke-linecap="round"/><rect x="5" y="10.5" width="14" height="10" rx="3" fill="#F4B98A"/></svg>Premium</span></div>
+        </div>
+        <div class="sk-pris"><span class="namn"><b>Jobbcoach Premium</b><span>Säg upp när du vill.</span></span><span class="belopp"><b>149 kr</b><span>i månaden</span></span></div>
+        <span class="knapp-sek">Köp Premium, 149 kr i månaden</span>
+      </section>
+    </div></div>
+    <div class="fot">
+      <p><span><b>Nästa steg:</b> Träningen följer nivån</span></p>
+      <span class="knapp">Träna på grundnivå <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- ===== Nytt, talserier ===== -->
+<div class="ram">
+  <h3>Nivåkollen i talserier, utan gratispass</h3>
+  <p class="nytt"><b>Nytt.</b> I de sju typerna utan gratispass är kortet nästa steg och säger det öppet: träningen ingår i Premium. Köpknappen är vyns enda kopparknapp. Raden under lovar det som faktiskt är gratis: Nivåkollen och genomgången. Foten visas först när kortet har rullat ur bild.</p>
+  <div class="skal" data-w="412">
+  <div class="skarm tel" id="r2-talserier-tel">
+    <div class="vagg"><div class="vagg-cirkel"></div><div class="vagg-in">
+      <div class="topp"><span class="res-x"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><p>Talserier, nivåkollen</p></div>
+      <p class="res-ey" style="margin-top:12px;color:var(--sess-lucka-ink)">Nivåkollen klar</p>
+      <h1 class="res-h1" style="margin-top:8px">3<small>av 10</small></h1>
+      <p class="mening">Grundnivån sitter. På avancerad nivå, två luckor, blir det rätt ungefär varannan gång.</p>
+      <div class="remsa" style="--kol:9">
+        <span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br f">5</span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br f">7</span><span class="br f">8</span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span>
+      </div>
+    </div></div>
+    <div class="golv"><div class="lyft">
+      <section class="sk" aria-labelledby="h-r2">
+        <p class="sk-ey">Träningen på din nivå</p>
+        <div class="sk-bild">
+          <svg viewBox="0 40 340 158" role="img" aria-label="Trappa i tre steg. Du står på grundnivån, nivå 3,2 av 10. Provets nivå börjar vid 4, det är 0,8 kvar. Expert från 7.">
+    <defs><clipPath id="tr2-2"><path d="M18 196Q8 196 8 186V144Q8 132 20 132H118V112Q118 100 130 100H228V80Q228 68 240 68H320Q332 68 332 80V186Q332 196 322 196Z"/></clipPath></defs>
+    <g clip-path="url(#tr2-2)"><rect x="8" y="132" width="110" height="64" fill="#5864B4"/><rect x="8" y="132" width="110" height="10" fill="#8E99EE"/><rect x="118" y="100" width="110" height="96" fill="#3B4790"/><rect x="118" y="100" width="110" height="10" fill="#6F7BD6"/><rect x="228" y="68" width="104" height="128" fill="#2B3470"/><rect x="228" y="68" width="104" height="10" fill="#5561BE"/><rect x="0" y="189" width="340" height="7" fill="#1B2246"/></g>
+    <text x="63" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Grund</text>
+      <text x="63" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#EEF0FB">under 4</text><text x="173" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Provets nivå</text>
+      <text x="173" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#C9CFF3">från 4</text><text x="280" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Expert</text>
+      <text x="280" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#C9CFF3">från 7</text>
+    <path d="M128 100V58" stroke="#1A1A1F" stroke-width="3" stroke-linecap="round"/>
+    <path d="M129.5 58h24l-6 7 6 7h-24z" fill="#E07A2F" stroke="#A8491A" stroke-width="1.5" stroke-linejoin="round"/>
+    
+    <g>
+    <ellipse cx="81.9" cy="133" rx="10" ry="3" fill="#1B2246" opacity=".28"/>
+    <path d="M81.9 132C77.9 124 69.9 118 69.9 109A12 12 0 1 1 93.9 109C93.9 118 85.9 124 81.9 132Z" fill="#E07A2F" stroke="#A8491A" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="81.9" cy="109" r="4.6" fill="#fff"/>
+  </g>
+    <path d="M85.9 88Q101.45 36 121 70" fill="none" stroke="#E07A2F" stroke-width="3.5" stroke-dasharray="0.1 7.5" stroke-linecap="round"/>
+      <path d="M113 67l8 3 -1.5-8.5" fill="none" stroke="#E07A2F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="160" y="70" text-anchor="start" font-size="15" font-weight="800" fill="#A8491A" font-family="'Schibsted Grotesk',Inter,sans-serif" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">0,8 kvar</text>
+    <text x="61.900000000000006" y="122" text-anchor="end" font-size="32" font-weight="800" fill="#1B2246" letter-spacing="-1" font-family="'Schibsted Grotesk',Inter,sans-serif">3,2</text>
+    
+  </svg>
+        </div>
+        <h2 class="sk-h" id="h-r2">Träna mot provets nivå</h2>
+        <p class="sk-p">Uppgifterna väljs efter din nivå, och varje svar får en förklaring. En ny nivåkoll visar sedan om nivån har rört sig.</p>
+        <p class="sk-ingar"><b>Träningen ingår i Premium,</b> så mycket du vill och på alla nivåer i de åtta testtyperna, med nya nivåkoller och övningsprov mot klockan.</p>
+        <div class="sk-pris"><span class="namn"><b>Jobbcoach Premium</b><span>Säg upp när du vill.</span></span><span class="belopp"><b>149 kr</b><span>i månaden</span></span></div>
+        <span class="knapp">Köp Premium, 149 kr i månaden <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <p class="sk-not">Nivåkollen och genomgången är dina ändå.</p>
+      </section>
+      <section class="ark">
+        <div class="ark-huvud"><p class="ark-ey">Genomgången</p><h2 class="ark-h">Tre uppgifter att titta på</h2></div>
+      </section>
+    </div></div>
+  </div>
+  </div>
+</div>
+
+<!-- ===== Talserier, rullat ===== -->
+<div class="ram">
+  <h3>Samma vy, rullad förbi kortet</h3>
+  <p class="nytt"><b>Nytt.</b> När kortet har lämnat bilden glider foten upp med samma erbjudande, så att den som läser genomgången har nästa steg nära. Foten säger vad den säljer; i dag står "Träna på grundnivå" där och leder rakt in i väggen.</p>
+  <div class="skal" data-w="412">
+  <div class="skarm tel" id="r3-talserier-fot-tel">
+    <div class="golv" style="padding-top:16px"><div class="lyft" style="margin-top:0">
+      <section class="ark">
+        <div class="ark-huvud"><p class="ark-ey">Genomgången</p><h2 class="ark-h">Tre uppgifter att titta på</h2><div class="filt"><span class="pa">Missarna<em>3</em></span><span>Alla<em>9</em></span></div></div>
+        <div class="rr"><span class="nr">5</span><span><b>Uppgift 5, fel</b><span class="s">Två luckor, regeln växlar</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        <div style="padding:6px 16px 20px;border-top:1.5px solid var(--sess-res-radlinje)">
+          <p style="font-size:13px;color:var(--sess-res-sub);margin-top:10px">Serien</p>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <span style="flex:1;height:58px;border-radius:13px;background:#fff;box-shadow:inset 0 -6px 0 #D5D9EC, 0 0 0 1px #D5D9EC;display:grid;place-items:center;font:800 22px var(--disp)">4</span>
+            <span style="flex:1;height:58px;border-radius:13px;background:#fff;box-shadow:inset 0 -6px 0 #D5D9EC, 0 0 0 1px #D5D9EC;display:grid;place-items:center;font:800 22px var(--disp)">9</span>
+            <span style="flex:1;height:58px;border-radius:13px;background:#fff;box-shadow:inset 0 -6px 0 #D5D9EC, 0 0 0 1px #D5D9EC;display:grid;place-items:center;font:800 22px var(--disp)">7</span>
+            <span style="flex:1;height:58px;border-radius:13px;background:#fff;box-shadow:inset 0 -6px 0 #D5D9EC, 0 0 0 1px #D5D9EC;display:grid;place-items:center;font:800 22px var(--disp)">12</span>
+            <span style="flex:1;height:58px;border-radius:13px;border:3px dashed #E07A2F;display:grid;place-items:center;font:800 22px var(--disp);color:#A8491A">?</span>
+          </div>
+          <div style="margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--sess-fel-yta);font-size:14px;line-height:20px"><b>Fel.</b> Du svarade 14, rätt är 10. Serien går +5, −2 om vartannat.</div>
+        </div>
+        <div class="rr"><span class="nr">7</span><span><b>Uppgift 7, fel</b><span class="s">Talen växer med ett mer varje steg</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        <div class="rr"><span class="nr">8</span><span><b>Uppgift 8, fel</b><span class="s">Två luckor i samma serie</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+      </section>
+      <section class="ark" style="padding:20px 16px 12px">
+        <p class="ark-ey" style="color:var(--sess-res-sub)">Var du tappade</p>
+        <div class="grp" style="margin-top:6px"><b>Två luckor</b><span>1 av 3 rätt.</span><span class="bitar"><i class="r"></i><i class="f"></i><i class="f"></i></span></div>
+        <div class="grp"><b>Växande steg</b><span>2 av 3 rätt.</span><span class="bitar"><i class="r"></i><i class="r"></i><i class="f"></i></span></div>
+      </section>
+    </div></div>
+    <div class="fot">
+      <p><span><b>Nästa steg:</b> träning i talserier, ingår i Premium</span></p>
+      <span class="knapp">Köp Premium, 149 kr i månaden <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- ===== Grundnivåtest ===== -->
+<div class="ram">
+  <h3>Grundnivåtestet i figurserier, grundnivån sitter</h3>
+  <p class="nytt"><b>Nytt.</b> Kortet ersätter prisraden "Nästa nivå ingår i Premium." Grundtestet har ingen nivå 1 till 10, så trappans steg blir testets tre nivåer med vad varje nivå gör, talet blir 7 av 8 och bågen pekar mot nästa nivå. Gratisregeln står kvar längst ner, så att hon vet att i morgon är gratis igen.</p>
+  <div class="skal" data-w="412">
+  <div class="skarm tel" id="r4-grund-tel">
+    <div class="vagg"><div class="vagg-cirkel"></div><div class="vagg-in">
+      <div class="topp"><span class="res-x"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><p>Figurserier, nivåtest, grundnivå</p></div>
+      <p class="res-ey" style="margin-top:12px;color:var(--sess-lucka-ink)">Nivåtestet klart</p>
+      <h1 class="res-h1" style="margin-top:8px">7<small>av 8 rätt</small></h1>
+      <p class="mening">Ditt bästa på grundnivån hittills.</p>
+      <div class="remsa" style="--kol:8">
+        <span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br f">6</span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span>
+      </div>
+    </div></div>
+    <div class="golv"><div class="lyft">
+      <section class="sk" aria-labelledby="h-r4">
+        <p class="sk-ey">Nivåerna i figurserier</p>
+        <div class="sk-bild">
+          <svg viewBox="0 40 340 158" role="img" aria-label="Trappa i tre nivåer. Du klarade grundnivån, en regel, med 7 av 8 rätt. Nästa är avancerad nivå, två regler, provets nivå. Överst expertnivå, tre regler.">
+    <defs><clipPath id="tr2-3"><path d="M18 196Q8 196 8 186V144Q8 132 20 132H118V112Q118 100 130 100H228V80Q228 68 240 68H320Q332 68 332 80V186Q332 196 322 196Z"/></clipPath></defs>
+    <g clip-path="url(#tr2-3)"><rect x="8" y="132" width="110" height="64" fill="#5864B4"/><rect x="8" y="132" width="110" height="10" fill="#8E99EE"/><rect x="118" y="100" width="110" height="96" fill="#3B4790"/><rect x="118" y="100" width="110" height="10" fill="#6F7BD6"/><rect x="228" y="68" width="104" height="128" fill="#2B3470"/><rect x="228" y="68" width="104" height="10" fill="#5561BE"/><rect x="0" y="189" width="340" height="7" fill="#1B2246"/></g>
+    <text x="63" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Grund</text>
+      <text x="63" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#EEF0FB">en regel</text><text x="173" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Avancerad</text>
+      <text x="173" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#C9CFF3">två regler</text><text x="280" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Expert</text>
+      <text x="280" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#C9CFF3">tre regler</text>
+    <path d="M128 100V58" stroke="#1A1A1F" stroke-width="3" stroke-linecap="round"/>
+    <path d="M129.5 58h24l-6 7 6 7h-24z" fill="#E07A2F" stroke="#A8491A" stroke-width="1.5" stroke-linejoin="round"/>
+    
+    <g>
+    <ellipse cx="90.9" cy="133" rx="10" ry="3" fill="#1B2246" opacity=".28"/>
+    <path d="M90.9 132C86.9 124 78.9 118 78.9 109A12 12 0 1 1 102.9 109C102.9 118 94.9 124 90.9 132Z" fill="#E07A2F" stroke="#A8491A" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="90.9" cy="109" r="4.6" fill="#fff"/>
+  </g>
+    <path d="M94.9 88Q105.95 36 121 70" fill="none" stroke="#E07A2F" stroke-width="3.5" stroke-dasharray="0.1 7.5" stroke-linecap="round"/>
+      <path d="M113 67l8 3 -1.5-8.5" fill="none" stroke="#E07A2F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="160" y="70" text-anchor="start" font-size="15" font-weight="800" fill="#A8491A" font-family="'Schibsted Grotesk',Inter,sans-serif" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">nästa</text>
+    <text x="70.9" y="122" text-anchor="end" font-size="26" font-weight="800" fill="#1B2246" letter-spacing="-1" font-family="'Schibsted Grotesk',Inter,sans-serif">7 av 8</text>
+    
+  </svg>
+        </div>
+        <h2 class="sk-h" id="h-r4">Grundnivån sitter. Nästa steg är provets nivå.</h2>
+        <p class="sk-p">På avancerad nivå följer serien två regler samtidigt. Den nivån och expertnivån ingår i Premium, och där tränar du så mycket du vill.</p>
+        <div class="sk-pris"><span class="namn"><b>Jobbcoach Premium</b><span>Säg upp när du vill.</span></span><span class="belopp"><b>149 kr</b><span>i månaden</span></span></div>
+        <span class="knapp">Köp Premium, 149 kr i månaden <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <p class="sk-not">Ett gratis test om dagen, valfri typ. Nästa gratis test i morgon.</p>
+      </section>
+    </div></div>
+  </div>
+  </div>
+</div>
+
+<!-- ===== Efter gratispasset ===== -->
+<div class="ram">
+  <h3>Efter gratispasset i matrisen</h3>
+  <p class="nytt"><b>Nytt.</b> I dag står priset som text utan knapp, och kopparknappen "En omgång till" leder in i väggen. Nu kommer kortet direkt under den nya nivån, med samma trappa som överallt; förra nivån står som en blek nål bakom dagens och som "från 3,4" under talet. Raden med svarsrutorna är ny här: i dag syns utfallen bara som prickar i diagrammet. Kopparknappen köper nästa pass; "Klar för i dag" står kvar som tyst val. Diagrammet över uppgifterna flyttar ner under kortet.</p>
+  <div class="skal" data-w="412">
+  <div class="skarm tel" id="r5-efterpass-tel">
+    <div class="vagg" style="padding-bottom:28px"><div class="vagg-cirkel"></div><div class="vagg-in">
+      <div class="topp"><span class="res-x"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><p>Figurer och mönster, träna</p></div>
+      <p class="res-ey" style="margin-top:8px;color:var(--sess-lucka-ink)">Träningen klar</p>
+      <h1 class="res-h1" style="margin-top:8px">Du steg till 3,6</h1>
+      <p class="mening" style="margin-top:10px">Sju av nio rätt, och den sista låg på nivå 3,8. Det är 0,4 kvar till provets nivå.</p>
+      <div class="remsa" style="--kol:9"><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br f">4</span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br f">7</span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span></div>
+      <section class="sk" style="margin-top:20px" aria-labelledby="h-r5">
+        <p class="sk-ey">Träningen på din nivå</p>
+        <div class="sk-bild">
+          <svg viewBox="0 40 340 158" role="img" aria-label="Trappa i tre steg. Du steg från 3,4 till 3,6 av 10 på grundnivån. Provets nivå börjar vid 4, det är 0,4 kvar. Expert från 7.">
+    <defs><clipPath id="tr2-4"><path d="M18 196Q8 196 8 186V144Q8 132 20 132H118V112Q118 100 130 100H228V80Q228 68 240 68H320Q332 68 332 80V186Q332 196 322 196Z"/></clipPath></defs>
+    <g clip-path="url(#tr2-4)"><rect x="8" y="132" width="110" height="64" fill="#5864B4"/><rect x="8" y="132" width="110" height="10" fill="#8E99EE"/><rect x="118" y="100" width="110" height="96" fill="#3B4790"/><rect x="118" y="100" width="110" height="10" fill="#6F7BD6"/><rect x="228" y="68" width="104" height="128" fill="#2B3470"/><rect x="228" y="68" width="104" height="10" fill="#5561BE"/><rect x="0" y="189" width="340" height="7" fill="#1B2246"/></g>
+    <text x="63" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Grund</text>
+      <text x="63" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#EEF0FB">under 4</text><text x="173" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Provets nivå</text>
+      <text x="173" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#C9CFF3">från 4</text><text x="280" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Expert</text>
+      <text x="280" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#C9CFF3">från 7</text>
+    <path d="M128 100V58" stroke="#1A1A1F" stroke-width="3" stroke-linecap="round"/>
+    <path d="M129.5 58h24l-6 7 6 7h-24z" fill="#E07A2F" stroke="#A8491A" stroke-width="1.5" stroke-linejoin="round"/>
+    <g>
+    
+    <path d="M74.9 132C70.9 124 62.900000000000006 118 62.900000000000006 109A12 12 0 1 1 86.9 109C86.9 118 78.9 124 74.9 132Z" fill="#AEB4DA" stroke="#6F78B0" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="74.9" cy="109" r="4.6" fill="#fff"/>
+  </g>
+    <g>
+    <ellipse cx="90.9" cy="133" rx="10" ry="3" fill="#1B2246" opacity=".28"/>
+    <path d="M90.9 132C86.9 124 78.9 118 78.9 109A12 12 0 1 1 102.9 109C102.9 118 94.9 124 90.9 132Z" fill="#E07A2F" stroke="#A8491A" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="90.9" cy="109" r="4.6" fill="#fff"/>
+  </g>
+    <path d="M94.9 88Q105.95 36 121 70" fill="none" stroke="#E07A2F" stroke-width="3.5" stroke-dasharray="0.1 7.5" stroke-linecap="round"/>
+      <path d="M113 67l8 3 -1.5-8.5" fill="none" stroke="#E07A2F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="160" y="70" text-anchor="start" font-size="15" font-weight="800" fill="#A8491A" font-family="'Schibsted Grotesk',Inter,sans-serif" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">0,4 kvar</text>
+    <text x="54.900000000000006" y="102" text-anchor="end" font-size="32" font-weight="800" fill="#1B2246" letter-spacing="-1" font-family="'Schibsted Grotesk',Inter,sans-serif">3,6</text>
+    <text x="54.900000000000006" y="122" text-anchor="end" font-size="14.5" font-weight="600" fill="#5A5F78">från 3,4</text>
+  </svg>
+        </div>
+        <h2 class="sk-h" id="h-r5">Nästa pass ingår i Premium</h2>
+        <p class="sk-p">Det börjar nära 3,6, där du slutade i dag, och uppgifterna följer dina svar precis som nu.</p>
+        <p class="sk-ingar"><b>Träningen ingår i Premium,</b> så mycket du vill och på alla nivåer i de åtta testtyperna, med nya nivåkoller och övningsprov mot klockan.</p>
+        <div class="sk-pris"><span class="namn"><b>Jobbcoach Premium</b><span>Säg upp när du vill.</span></span><span class="belopp"><b>149 kr</b><span>i månaden</span></span></div>
+        <span class="knapp">Köp Premium, 149 kr i månaden <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="tyst">Klar för i dag</span>
+      </section>
+      <section class="malpanel">
+        <div class="malpanel-h"><h2>Uppgifterna följde dig</h2><span>uppgiftens nivå</span></div>
+        <svg viewBox="0 0 360 90" style="margin-top:10px;width:100%;height:auto"><path d="M10 60H350" stroke="#6F78B0" stroke-width="1.5" stroke-dasharray="4 5"/><path d="M28 62L64 56 100 50 136 54 172 46 208 40 244 44 280 36 316 30" fill="none" stroke="#93A0EC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><g fill="#E07A2F"><circle cx="28" cy="62" r="9"/><circle cx="64" cy="56" r="9"/><circle cx="100" cy="50" r="9"/><circle cx="172" cy="46" r="9"/><circle cx="208" cy="40" r="9"/><circle cx="280" cy="36" r="9"/><circle cx="316" cy="30" r="9"/></g><g fill="#1B2246" stroke="#F0A39A" stroke-width="2.5"><circle cx="136" cy="54" r="9"/><circle cx="244" cy="44" r="9"/></g></svg>
+      </section>
+    </div></div>
+  </div>
+  </div>
+</div>
+
+<!-- ===== Kampanj ===== -->
+<div class="ram">
+  <h3>Med kampanjpris (exempel: Black Week)</h3>
+  <p class="nytt"><b>Nytt.</b> När kontot kan få ett kampanjpris byts prisraden mot kampanjmärket i mellanstorlek: plattan med namnet, första månadens pris, det ordinarie överstruket, vad det kostar sedan och nedräkningen. Ingen kampanj pågår i dag; texterna är Black Weeks ur kampanj.ts, och nedräkningen är ritad som en torsdag i kampanjveckan. Den streckade linjen visar var Pixel 7:s första skärm slutar; knappen kommer efter en kort rullning.</p>
+  <div class="skal" data-w="412">
+  <div class="skarm tel lang" id="r6-kampanj-tel">
+    <div class="vagg"><div class="vagg-cirkel"></div><div class="vagg-in">
+      <div class="topp"><span class="res-x"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><p>Talserier, nivåkollen</p></div>
+      <p class="res-ey" style="margin-top:12px;color:var(--sess-lucka-ink)">Nivåkollen klar</p>
+      <h1 class="res-h1" style="margin-top:8px">3<small>av 10</small></h1>
+      <p class="mening">Grundnivån sitter. På avancerad nivå, två luckor, blir det rätt ungefär varannan gång.</p>
+      <div class="remsa" style="--kol:9">
+        <span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br f">5</span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span class="br f">7</span><span class="br f">8</span><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span>
+      </div>
+    </div></div>
+    <div class="golv"><div class="lyft">
+      <section class="sk" aria-labelledby="h-r6">
+        <p class="sk-ey">Träningen på din nivå</p>
+        <div class="sk-bild">
+          <svg viewBox="0 40 340 158" role="img" aria-label="Trappa i tre steg. Du står på grundnivån, nivå 3,2 av 10. Provets nivå börjar vid 4, det är 0,8 kvar. Expert från 7.">
+    <defs><clipPath id="tr2-5"><path d="M18 196Q8 196 8 186V144Q8 132 20 132H118V112Q118 100 130 100H228V80Q228 68 240 68H320Q332 68 332 80V186Q332 196 322 196Z"/></clipPath></defs>
+    <g clip-path="url(#tr2-5)"><rect x="8" y="132" width="110" height="64" fill="#5864B4"/><rect x="8" y="132" width="110" height="10" fill="#8E99EE"/><rect x="118" y="100" width="110" height="96" fill="#3B4790"/><rect x="118" y="100" width="110" height="10" fill="#6F7BD6"/><rect x="228" y="68" width="104" height="128" fill="#2B3470"/><rect x="228" y="68" width="104" height="10" fill="#5561BE"/><rect x="0" y="189" width="340" height="7" fill="#1B2246"/></g>
+    <text x="63" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Grund</text>
+      <text x="63" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#EEF0FB">under 4</text><text x="173" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Provets nivå</text>
+      <text x="173" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#C9CFF3">från 4</text><text x="280" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Expert</text>
+      <text x="280" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#C9CFF3">från 7</text>
+    <path d="M128 100V58" stroke="#1A1A1F" stroke-width="3" stroke-linecap="round"/>
+    <path d="M129.5 58h24l-6 7 6 7h-24z" fill="#E07A2F" stroke="#A8491A" stroke-width="1.5" stroke-linejoin="round"/>
+    
+    <g>
+    <ellipse cx="81.9" cy="133" rx="10" ry="3" fill="#1B2246" opacity=".28"/>
+    <path d="M81.9 132C77.9 124 69.9 118 69.9 109A12 12 0 1 1 93.9 109C93.9 118 85.9 124 81.9 132Z" fill="#E07A2F" stroke="#A8491A" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="81.9" cy="109" r="4.6" fill="#fff"/>
+  </g>
+    <path d="M85.9 88Q101.45 36 121 70" fill="none" stroke="#E07A2F" stroke-width="3.5" stroke-dasharray="0.1 7.5" stroke-linecap="round"/>
+      <path d="M113 67l8 3 -1.5-8.5" fill="none" stroke="#E07A2F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="160" y="70" text-anchor="start" font-size="15" font-weight="800" fill="#A8491A" font-family="'Schibsted Grotesk',Inter,sans-serif" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">0,8 kvar</text>
+    <text x="61.900000000000006" y="122" text-anchor="end" font-size="32" font-weight="800" fill="#1B2246" letter-spacing="-1" font-family="'Schibsted Grotesk',Inter,sans-serif">3,2</text>
+    
+  </svg>
+        </div>
+        <h2 class="sk-h" id="h-r6">Träna mot provets nivå</h2>
+        <p class="sk-p">Uppgifterna väljs efter din nivå, och varje svar får en förklaring. En ny nivåkoll visar sedan om nivån har rört sig.</p>
+        <p class="sk-ingar"><b>Träningen ingår i Premium,</b> så mycket du vill och på alla nivåer i de åtta testtyperna, med nya nivåkoller och övningsprov mot klockan.</p>
+        <div class="biljett">
+          <p class="km-huvud"><span class="km-platta">Black Week</span><span class="km-forsta">Första månaden</span></p>
+          <p class="km-namn">Jobbcoach Premium</p>
+          <p class="km-prisrad"><span class="km-belopp">99 kr</span><span class="km-bredvid"><s><span class="sr">Ordinarie pris </span>149 kr</s><span class="km-spar">Du sparar 50 kr</span></span></p>
+          <p class="km-sedan">Sedan 149 kr i månaden. Säg upp när du vill.</p>
+          <div class="km-ur"><span>Slutar om</span><span class="km-brickor"><span class="km-bricka"><b>3</b><i>dagar</i></span><span class="km-bricka"><b>09</b><i>timmar</i></span><span class="km-bricka"><b>41</b><i>minuter</i></span></span></div>
+        </div>
+        <span class="knapp"><span class="lang-text">Köp Premium, 99 kr första månaden</span><span class="kort-text">Köp Premium, 99 kr</span></span>
+        <p class="sk-not">Nivåkollen och genomgången är dina ändå.</p>
+      </section>
+    </div></div>
+    <div class="vikt" style="top:915px"></div>
+  </div>
+  </div>
+</div>
+
+<!-- LAGEN START -->
+<div class="ram">
+  <h3>Kortet på provets nivå (5,2)</h3>
+  <p class="nytt"><b>Nytt.</b> Trappan när hon redan står på eller över provets nivå. Ingen båge: målet är nått.</p>
+  <div class="skal" data-w="412"><div class="skarm tel kort" id="r9-provniva-kort" style="padding:20px 16px 24px">
+    <section class="sk"><p class="sk-ey">Träningen på din nivå</p><div class="sk-bild"><svg viewBox="0 10 340 188" role="img" aria-label="Trappa i tre steg. Du står på provets nivå, 5,2 av 10. Expert från 7.">
+    <defs><clipPath id="tr2-8"><path d="M18 196Q8 196 8 186V144Q8 132 20 132H118V112Q118 100 130 100H228V80Q228 68 240 68H320Q332 68 332 80V186Q332 196 322 196Z"/></clipPath></defs>
+    <g clip-path="url(#tr2-8)"><rect x="8" y="132" width="110" height="64" fill="#5864B4"/><rect x="8" y="132" width="110" height="10" fill="#8E99EE"/><rect x="118" y="100" width="110" height="96" fill="#3B4790"/><rect x="118" y="100" width="110" height="10" fill="#6F7BD6"/><rect x="228" y="68" width="104" height="128" fill="#2B3470"/><rect x="228" y="68" width="104" height="10" fill="#5561BE"/><rect x="0" y="189" width="340" height="7" fill="#1B2246"/></g>
+    <text x="63" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Grund</text>
+      <text x="63" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#EEF0FB">under 4</text><text x="173" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Provets nivå</text>
+      <text x="173" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#C9CFF3">från 4</text><text x="280" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Expert</text>
+      <text x="280" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#C9CFF3">från 7</text>
+    <path d="M128 100V58" stroke="#1A1A1F" stroke-width="3" stroke-linecap="round"/>
+    <path d="M129.5 58h24l-6 7 6 7h-24z" fill="#E07A2F" stroke="#A8491A" stroke-width="1.5" stroke-linejoin="round"/>
+    
+    <g>
+    <ellipse cx="181.2" cy="101" rx="10" ry="3" fill="#1B2246" opacity=".28"/>
+    <path d="M181.2 100C177.2 92 169.2 86 169.2 77A12 12 0 1 1 193.2 77C193.2 86 185.2 92 181.2 100Z" fill="#E07A2F" stroke="#A8491A" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="181.2" cy="77" r="4.6" fill="#fff"/>
+  </g>
+    
+    <text x="181.2" y="50" text-anchor="middle" font-size="32" font-weight="800" fill="#1B2246" letter-spacing="-1" font-family="'Schibsted Grotesk',Inter,sans-serif">5,2</text>
+    
+  </svg></div><h2 class="sk-h">Du är på provets nivå</h2><p class="sk-p">Uppgifterna väljs efter din nivå, och varje svar får en förklaring. En ny nivåkoll visar sedan om nivån har rört sig.</p>
+    <p class="sk-ingar"><b>Träningen ingår i Premium,</b> så mycket du vill och på alla nivåer i de åtta testtyperna, med nya nivåkoller och övningsprov mot klockan.</p></section>
+  </div></div>
+</div>
+<div class="ram">
+  <h3>Kortet över provets nivå (7,8)</h3>
+  <p class="nytt"><b>Nytt.</b> Trappan när hon redan står på eller över provets nivå. Ingen båge: målet är nått.</p>
+  <div class="skal" data-w="412"><div class="skarm tel kort" id="r10-over-kort" style="padding:20px 16px 24px">
+    <section class="sk"><p class="sk-ey">Träningen på din nivå</p><div class="sk-bild"><svg viewBox="0 -16 340 214" role="img" aria-label="Trappa i tre steg. Du står på expertnivån, 7,8 av 10, över provets nivå.">
+    <defs><clipPath id="tr2-9"><path d="M18 196Q8 196 8 186V144Q8 132 20 132H118V112Q118 100 130 100H228V80Q228 68 240 68H320Q332 68 332 80V186Q332 196 322 196Z"/></clipPath></defs>
+    <g clip-path="url(#tr2-9)"><rect x="8" y="132" width="110" height="64" fill="#5864B4"/><rect x="8" y="132" width="110" height="10" fill="#8E99EE"/><rect x="118" y="100" width="110" height="96" fill="#3B4790"/><rect x="118" y="100" width="110" height="10" fill="#6F7BD6"/><rect x="228" y="68" width="104" height="128" fill="#2B3470"/><rect x="228" y="68" width="104" height="10" fill="#5561BE"/><rect x="0" y="189" width="340" height="7" fill="#1B2246"/></g>
+    <text x="63" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Grund</text>
+      <text x="63" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#EEF0FB">under 4</text><text x="173" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Provets nivå</text>
+      <text x="173" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#C9CFF3">från 4</text><text x="280" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Expert</text>
+      <text x="280" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#C9CFF3">från 7</text>
+    <path d="M128 100V58" stroke="#1A1A1F" stroke-width="3" stroke-linecap="round"/>
+    <path d="M129.5 58h24l-6 7 6 7h-24z" fill="#E07A2F" stroke="#A8491A" stroke-width="1.5" stroke-linejoin="round"/>
+    
+    <g>
+    <ellipse cx="268.5" cy="69" rx="10" ry="3" fill="#1B2246" opacity=".28"/>
+    <path d="M268.5 68C264.5 60 256.5 54 256.5 45A12 12 0 1 1 280.5 45C280.5 54 272.5 60 268.5 68Z" fill="#E07A2F" stroke="#A8491A" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="268.5" cy="45" r="4.6" fill="#fff"/>
+  </g>
+    
+    <text x="268.5" y="18" text-anchor="middle" font-size="32" font-weight="800" fill="#1B2246" letter-spacing="-1" font-family="'Schibsted Grotesk',Inter,sans-serif">7,8</text>
+    
+  </svg></div><h2 class="sk-h">Du ligger över provets nivå</h2><p class="sk-p">Det som skiljer nu är tempot. Övningsproven går på provets tid, och en ny nivåkoll visar om nivån håller.</p>
+    <p class="sk-ingar"><b>Träningen ingår i Premium,</b> så mycket du vill och på alla nivåer i de åtta testtyperna, med nya nivåkoller och övningsprov mot klockan.</p></section>
+  </div></div>
+</div>
+<!-- LAGEN SLUT -->
+<!-- ===== Dator, matrisen ===== -->
+<div class="ram bred">
+  <h3>Dator: Nivåkollen i figurer och mönster, gratispasset kvar och provdatum satt</h3>
+  <p class="nytt"><b>Nytt.</b> Kortet ligger liggande i vänsterspalten direkt under nivån och före genomgången. Med provdatum satt blir rubriken antalet dagar kvar, den färdiga väggtexten som i dag byggs men aldrig visas. Nästa steg-kortet med Träna står kvar till höger som enda kopparknapp.</p>
+  <div class="skal" data-w="1440">
+  <div class="skarm dator" id="r7-matris-dator">
+    <div class="vagg"><div class="vagg-cirkel"></div><div class="vagg-in">
+      <div class="topp"><span class="res-x"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><p>Figurer och mönster, nivåkollen</p><p class="datum" style="flex:none">4 dec</p></div>
+      <div class="vagg-grid">
+        <div>
+          <p class="res-ey" style="color:var(--sess-lucka-ink)">Nivåkollen klar</p>
+          <h1 class="res-h1" style="margin-top:12px">3<small>av 10</small></h1>
+          <p class="mening">Du klarar de flesta uppgifter där en sak ändras i taget. När två saker ändras samtidigt blir det oftast fel än så länge.</p>
+          <p class="rad">Mål till provet: nivå 4</p>
+          <div class="remsa med-nr" style="--kol:12;grid-template-columns:repeat(12,minmax(0,36px))">
+            <span class="br-c"><span class="br r" style="width:36px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><small>1</small></span><span class="br-c"><span class="br r" style="width:36px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><small>2</small></span><span class="br-c"><span class="br r" style="width:36px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><small>3</small></span><span class="br-c f"><span class="br f" style="width:36px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><small>4</small></span><span class="br-c"><span class="br r" style="width:36px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><small>5</small></span><span class="br-c"><span class="br r" style="width:36px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><small>6</small></span><span class="br-c f"><span class="br f" style="width:36px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><small>7</small></span><span class="br-c"><span class="br r" style="width:36px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><small>8</small></span><span class="br-c f"><span class="br f" style="width:36px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><small>9</small></span><span class="br-c"><span class="br r" style="width:36px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><small>10</small></span><span class="br-c"><span class="br r" style="width:36px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><small>11</small></span><span class="br-c f"><span class="br f" style="width:36px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><small>12</small></span>
+          </div>
+        </div>
+        <section class="panel">
+          <div class="panel-h"><h2>Tiden per uppgift</h2><span>exempeldata</span></div>
+          <svg viewBox="0 0 490 200" style="margin-top:14px;width:100%;height:auto"><path d="M0 180H490" stroke="#2B3470" stroke-width="1.5"/><g fill="#E07A2F"><rect x="14" y="110" width="16" height="70" rx="4"/><rect x="55" y="96" width="16" height="84" rx="4"/><rect x="96" y="120" width="16" height="60" rx="4"/><rect x="178" y="88" width="16" height="92" rx="4"/><rect x="219" y="102" width="16" height="78" rx="4"/><rect x="301" y="70" width="16" height="110" rx="4"/><rect x="383" y="84" width="16" height="96" rx="4"/><rect x="424" y="96" width="16" height="84" rx="4"/></g><g fill="#3A2238" stroke="#F0A39A" stroke-width="2.5"><rect x="138" y="52" width="13" height="127" rx="3.5"/><rect x="261" y="40" width="13" height="139" rx="3.5"/><rect x="343" y="60" width="13" height="119" rx="3.5"/><rect x="466" y="30" width="13" height="149" rx="3.5"/></g></svg>
+          <div style="margin-top:12px;display:flex;gap:18px;font-size:12px;color:var(--vagg-mjuk)"><span>rätt</span><span>fel</span></div>
+        </section>
+      </div>
+    </div></div>
+    <div class="golv"><div class="golv-in"><div class="golv-grid">
+      <div class="kol">
+        <section class="sk ligg" aria-labelledby="h-r7">
+          <div>
+            <p class="sk-ey">Träningen på din nivå</p>
+            <div class="sk-bild">
+              <svg viewBox="0 40 340 158" role="img" aria-label="Trappa i tre steg. Du står på grundnivån, nivå 3,4 av 10. Provets nivå börjar vid 4, det är 0,6 kvar. Expert från 7.">
+    <defs><clipPath id="tr2-6"><path d="M18 196Q8 196 8 186V144Q8 132 20 132H118V112Q118 100 130 100H228V80Q228 68 240 68H320Q332 68 332 80V186Q332 196 322 196Z"/></clipPath></defs>
+    <g clip-path="url(#tr2-6)"><rect x="8" y="132" width="110" height="64" fill="#5864B4"/><rect x="8" y="132" width="110" height="10" fill="#8E99EE"/><rect x="118" y="100" width="110" height="96" fill="#3B4790"/><rect x="118" y="100" width="110" height="10" fill="#6F7BD6"/><rect x="228" y="68" width="104" height="128" fill="#2B3470"/><rect x="228" y="68" width="104" height="10" fill="#5561BE"/><rect x="0" y="189" width="340" height="7" fill="#1B2246"/></g>
+    <text x="63" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Grund</text>
+      <text x="63" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#EEF0FB">under 4</text><text x="173" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Provets nivå</text>
+      <text x="173" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#C9CFF3">från 4</text><text x="280" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Expert</text>
+      <text x="280" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#C9CFF3">från 7</text>
+    <path d="M128 100V58" stroke="#1A1A1F" stroke-width="3" stroke-linecap="round"/>
+    <path d="M129.5 58h24l-6 7 6 7h-24z" fill="#E07A2F" stroke="#A8491A" stroke-width="1.5" stroke-linejoin="round"/>
+    
+    <g>
+    <ellipse cx="86.4" cy="133" rx="10" ry="3" fill="#1B2246" opacity=".28"/>
+    <path d="M86.4 132C82.4 124 74.4 118 74.4 109A12 12 0 1 1 98.4 109C98.4 118 90.4 124 86.4 132Z" fill="#E07A2F" stroke="#A8491A" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="86.4" cy="109" r="4.6" fill="#fff"/>
+  </g>
+    <path d="M90.4 88Q103.7 36 121 70" fill="none" stroke="#E07A2F" stroke-width="3.5" stroke-dasharray="0.1 7.5" stroke-linecap="round"/>
+      <path d="M113 67l8 3 -1.5-8.5" fill="none" stroke="#E07A2F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="160" y="70" text-anchor="start" font-size="15" font-weight="800" fill="#A8491A" font-family="'Schibsted Grotesk',Inter,sans-serif" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">0,6 kvar</text>
+    <text x="66.4" y="122" text-anchor="end" font-size="32" font-weight="800" fill="#1B2246" letter-spacing="-1" font-family="'Schibsted Grotesk',Inter,sans-serif">3,4</text>
+    
+  </svg>
+            </div>
+            <h2 class="sk-h" id="h-r7">12 dagar kvar till provet</h2>
+            <p class="sk-p">Uppgifterna väljs efter din nivå, och varje svar får en förklaring. En ny nivåkoll visar sedan om nivån har rört sig.</p>
+          </div>
+          <div class="hoger">
+            <div class="sk-plan">
+              <div><i class="gjord"></i><span><b>I dag: träning på grundnivå</b><span class="s">Nio uppgifter, cirka tio minuter</span></span><span class="chip gratis">Gratis</span></div>
+              <div><i class="sen"></i><span><b>Från i morgon: på din nivå</b><span class="s">Så mycket du vill fram till provet</span></span><span class="chip prem"><svg viewBox="0 0 24 24"><path d="M7.5 10.5V8a4.5 4.5 0 019 0v2.5" fill="none" stroke="#F4B98A" stroke-width="2.4" stroke-linecap="round"/><rect x="5" y="10.5" width="14" height="10" rx="3" fill="#F4B98A"/></svg>Premium</span></div>
+            </div>
+            <div class="sk-pris"><span class="namn"><b>Jobbcoach Premium</b><span>Säg upp när du vill.</span></span><span class="belopp"><b>149 kr</b><span>i månaden</span></span></div>
+            <span class="knapp-sek">Köp Premium, 149 kr i månaden</span>
+          </div>
+        </section>
+        <section class="ark">
+          <div class="ark-huvud" style="padding:22px 24px 16px;display:flex;justify-content:space-between;align-items:flex-end"><div><p class="ark-ey">Genomgången</p><h2 class="ark-h" style="font-size:26px;line-height:32px">Fyra uppgifter att titta på</h2></div><div class="filt" style="margin:0"><span class="pa">Missarna<em>4</em></span><span>Alla<em>12</em></span></div></div>
+        </section>
+      </div>
+      <div class="kol">
+        <section class="nasta">
+          <p class="res-ey" style="color:var(--sess-lucka-ink)">Nästa steg</p>
+          <h2>Träningen följer nivån</h2>
+          <p class="t">Nivån syns i Min plan. Dagen före provet hör vi av oss.</p>
+          <span class="knapp stor">Träna på grundnivå <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </section>
+        <section class="ark" style="padding:20px 22px 12px">
+          <p class="ark-ey" style="color:var(--sess-res-sub)">Var du tappade</p>
+          <div class="grp" style="margin-top:6px"><b>Två saker ändras samtidigt</b><span>1 av 3 rätt.</span><span class="bitar"><i class="r"></i><i class="f"></i><i class="f"></i></span></div>
+        </section>
+      </div>
+    </div></div></div>
+  </div>
+  </div>
+</div>
+
+<!-- ===== Dator, talserier ===== -->
+<div class="ram bred">
+  <h3>Dator: Nivåkollen i talserier, utan gratispass</h3>
+  <p class="nytt"><b>Nytt.</b> Kortet är nästa steg och har sidans enda kopparknapp. Nästa steg-kortet till höger med "Träna på grundnivå" försvinner för den som inte har Premium, eftersom det sålde något som inte var gratis. Var du tappade flyttar upp.</p>
+  <div class="skal" data-w="1440">
+  <div class="skarm dator" id="r8-talserier-dator">
+    <div class="vagg"><div class="vagg-cirkel"></div><div class="vagg-in">
+      <div class="topp"><span class="res-x"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><p>Talserier, nivåkollen</p><p class="datum" style="flex:none">4 dec</p></div>
+      <div class="vagg-grid">
+        <div>
+          <p class="res-ey" style="color:var(--sess-lucka-ink)">Nivåkollen klar</p>
+          <h1 class="res-h1" style="margin-top:12px">3<small>av 10</small></h1>
+          <p class="mening">Grundnivån sitter. På avancerad nivå, två luckor, blir det rätt ungefär varannan gång.</p>
+          <div class="remsa med-nr" style="--kol:9">
+            <span class="br-c"><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><small>1</small></span><span class="br-c"><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><small>2</small></span><span class="br-c"><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><small>3</small></span><span class="br-c"><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><small>4</small></span><span class="br-c f"><span class="br f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><small>5</small></span><span class="br-c"><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><small>6</small></span><span class="br-c f"><span class="br f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><small>7</small></span><span class="br-c f"><span class="br f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><small>8</small></span><span class="br-c"><span class="br r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><small>9</small></span>
+          </div>
+        </div>
+        <section class="panel">
+          <div class="panel-h"><h2>Tiden per uppgift</h2><span>provet ger en minut per uppgift</span></div>
+          <svg viewBox="0 0 490 200" style="margin-top:14px;width:100%;height:auto"><path d="M0 180H490" stroke="#2B3470" stroke-width="1.5"/><path d="M0 92H490" stroke="#F5F6FC" stroke-width="1.5" stroke-dasharray="4 5" opacity=".8"/><g fill="#E07A2F"><rect x="20" y="120" width="16" height="60" rx="4"/><rect x="74" y="104" width="16" height="76" rx="4"/><rect x="128" y="112" width="16" height="68" rx="4"/><rect x="182" y="96" width="16" height="84" rx="4"/><rect x="290" y="100" width="16" height="80" rx="4"/><rect x="452" y="108" width="16" height="72" rx="4"/></g><g fill="#3A2238" stroke="#F0A39A" stroke-width="2.5"><rect x="237" y="60" width="13" height="119" rx="3.5"/><rect x="345" y="48" width="13" height="131" rx="3.5"/><rect x="399" y="72" width="13" height="107" rx="3.5"/></g></svg>
+          <div style="margin-top:12px;display:flex;gap:18px;font-size:12px;color:var(--vagg-mjuk)"><span>rätt</span><span>fel</span><span style="margin-left:auto;color:var(--vagg-ink)">provets tid</span></div>
+        </section>
+      </div>
+    </div></div>
+    <div class="golv"><div class="golv-in"><div class="golv-grid">
+      <div class="kol">
+        <section class="sk ligg" aria-labelledby="h-r8">
+          <div>
+            <p class="sk-ey">Träningen på din nivå</p>
+            <div class="sk-bild">
+              <svg viewBox="0 40 340 158" role="img" aria-label="Trappa i tre steg. Du står på grundnivån, nivå 3,2 av 10. Provets nivå börjar vid 4, det är 0,8 kvar. Expert från 7.">
+    <defs><clipPath id="tr2-7"><path d="M18 196Q8 196 8 186V144Q8 132 20 132H118V112Q118 100 130 100H228V80Q228 68 240 68H320Q332 68 332 80V186Q332 196 322 196Z"/></clipPath></defs>
+    <g clip-path="url(#tr2-7)"><rect x="8" y="132" width="110" height="64" fill="#5864B4"/><rect x="8" y="132" width="110" height="10" fill="#8E99EE"/><rect x="118" y="100" width="110" height="96" fill="#3B4790"/><rect x="118" y="100" width="110" height="10" fill="#6F7BD6"/><rect x="228" y="68" width="104" height="128" fill="#2B3470"/><rect x="228" y="68" width="104" height="10" fill="#5561BE"/><rect x="0" y="189" width="340" height="7" fill="#1B2246"/></g>
+    <text x="63" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Grund</text>
+      <text x="63" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#EEF0FB">under 4</text><text x="173" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Provets nivå</text>
+      <text x="173" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#C9CFF3">från 4</text><text x="280" y="165" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff" font-family="'Schibsted Grotesk',Inter,sans-serif">Expert</text>
+      <text x="280" y="181" text-anchor="middle" font-size="14.5" font-weight="500" fill="#C9CFF3">från 7</text>
+    <path d="M128 100V58" stroke="#1A1A1F" stroke-width="3" stroke-linecap="round"/>
+    <path d="M129.5 58h24l-6 7 6 7h-24z" fill="#E07A2F" stroke="#A8491A" stroke-width="1.5" stroke-linejoin="round"/>
+    
+    <g>
+    <ellipse cx="81.9" cy="133" rx="10" ry="3" fill="#1B2246" opacity=".28"/>
+    <path d="M81.9 132C77.9 124 69.9 118 69.9 109A12 12 0 1 1 93.9 109C93.9 118 85.9 124 81.9 132Z" fill="#E07A2F" stroke="#A8491A" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="81.9" cy="109" r="4.6" fill="#fff"/>
+  </g>
+    <path d="M85.9 88Q101.45 36 121 70" fill="none" stroke="#E07A2F" stroke-width="3.5" stroke-dasharray="0.1 7.5" stroke-linecap="round"/>
+      <path d="M113 67l8 3 -1.5-8.5" fill="none" stroke="#E07A2F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="160" y="70" text-anchor="start" font-size="15" font-weight="800" fill="#A8491A" font-family="'Schibsted Grotesk',Inter,sans-serif" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">0,8 kvar</text>
+    <text x="61.900000000000006" y="122" text-anchor="end" font-size="32" font-weight="800" fill="#1B2246" letter-spacing="-1" font-family="'Schibsted Grotesk',Inter,sans-serif">3,2</text>
+    
+  </svg>
+            </div>
+            <h2 class="sk-h" id="h-r8">Träna mot provets nivå</h2>
+            <p class="sk-p">Uppgifterna väljs efter din nivå, och varje svar får en förklaring. En ny nivåkoll visar sedan om nivån har rört sig.</p>
+          </div>
+          <div class="hoger">
+            <p class="sk-ingar" style="margin-top:0"><b>Träningen ingår i Premium,</b> så mycket du vill och på alla nivåer i de åtta testtyperna, med nya nivåkoller och övningsprov mot klockan.</p>
+            <div class="sk-pris"><span class="namn"><b>Jobbcoach Premium</b><span>Säg upp när du vill.</span></span><span class="belopp"><b>149 kr</b><span>i månaden</span></span></div>
+            <span class="knapp">Köp Premium, 149 kr i månaden <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <p class="sk-not">Nivåkollen och genomgången är dina ändå.</p>
+          </div>
+        </section>
+        <section class="ark">
+          <div class="ark-huvud" style="padding:22px 24px 16px;display:flex;justify-content:space-between;align-items:flex-end"><div><p class="ark-ey">Genomgången</p><h2 class="ark-h" style="font-size:26px;line-height:32px">Tre uppgifter att titta på</h2></div><div class="filt" style="margin:0"><span class="pa">Missarna<em>3</em></span><span>Alla<em>9</em></span></div></div>
+        </section>
+      </div>
+      <div class="kol">
+        <section class="ark" style="padding:20px 22px 12px">
+          <p class="ark-ey" style="color:var(--sess-res-sub)">Var du tappade</p>
+          <div class="grp" style="margin-top:6px"><b>Två luckor</b><span>1 av 3 rätt.</span><span class="bitar"><i class="r"></i><i class="f"></i><i class="f"></i></span></div>
+          <div class="grp"><b>Växande steg</b><span>2 av 3 rätt.</span><span class="bitar"><i class="r"></i><i class="r"></i><i class="f"></i></span></div>
+        </section>
+      </div>
+    </div></div></div>
+  </div>
+  </div>
+</div>
+
+</div><!-- ramar -->
+
+<!-- ======================================================================= -->
+<h2>2. Ärliga lås på vägen dit</h2>
+<p>Fyra texter lovar i dag träning som är låst. De säger nu som det är, och Premium syns som en del av vägen innan väggen kommer. Gratisnivån ändras inte.</p>
+
+<div class="ramar">
+
+<div class="ram">
+  <h3>Kom igång, brickan Nivåkollen</h3>
+  <p class="nytt"><b class="idag">I dag:</b> "Gratis, cirka åtta minuter, sedan träning på din nivå", under rubriken "Allt här ingår gratis". <b>Nytt:</b> brickan lovar bara det som är gratis och säger var gränsen går.</p>
+  <div class="skal" data-w="412">
+  <div class="skarm tel kort" id="l1-komigang">
+    <div class="utsnitt" style="background:var(--dimma, #59607a);padding:24px 0 0">
+      <div class="ki-ark">
+        <h2>Kom igång</h2>
+        <p class="under">Allt här ingår gratis.</p>
+        <p class="ki-grupp">Det du valde</p>
+        <div class="ki-rad" style="opacity:.75"><span class="ki-ik"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18l5-6 4 3 6-8 3 3"/></svg></span><span><span class="et" style="color:var(--ink-3)">Texten i dag</span><b>Nivåkollen</b><span class="s" style="text-decoration:line-through;text-decoration-color:#B3382E">Gratis, cirka åtta minuter, sedan träning på din nivå</span></span><span class="ki-ring"></span></div>
+        <div class="ki-rad nasta-r"><span class="ki-ik"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18l5-6 4 3 6-8 3 3"/></svg></span><span><span class="et">Föreslaget nästa · ny text</span><b>Nivåkollen</b><span class="s">Gratis, cirka åtta minuter och ett pass samma dag. Sedan ingår träningen i Premium.</span></span><span class="ki-ring"></span></div>
+        <div class="ki-rad"><span class="ki-ik"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span><b>Personlighetstestet</b><span class="s">50 påståenden, se vad rekryteraren läser ut</span></span><span class="ki-ring"></span></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<div class="ram">
+  <h3>Testernas Hem, Så här går det till</h3>
+  <p class="nytt"><b class="idag">I dag:</b> steg 2 "Träna på din nivå" och steg 3 "Mät igen" står utan lås. <b>Nytt:</b> en låsrad under båda, med pris där det första gången blir aktuellt. Steg 3 är också låst och tas med.</p>
+  <div class="skal" data-w="412">
+  <div class="skarm tel kort" id="l2-hem">
+    <div class="utsnitt">
+      <h2 class="t3-h2">Så här går det till</h2>
+      <p class="t3-rad">Tre steg. Alla andra tester är öppna också, under Tester.</p>
+      <ol class="t3-vagen">
+        <li class="t3-dag idag"><span class="t3-nar">Steg 1<small>nu</small></span><span class="t3-ik"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 18l5-6 4 3 6-8 3 3"/></svg></span><span class="t3-text"><b>Gör Nivåkollen</b><span class="t3-skal">Tolv uppgifter. Du får din nivå på skalan 1 till 10.</span></span></li>
+        <li class="t3-dag"><span class="t3-nar">Steg 2<small>sedan</small></span><span class="t3-ik"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="t3-text"><b>Träna på din nivå</b><span class="t3-skal">Uppgifter efter din nivå, förklaring efter varje svar.</span><span class="t3-las"><svg viewBox="0 0 24 24"><path d="M7.5 10.5V8a4.5 4.5 0 019 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="5" y="10.5" width="14" height="10" rx="3" fill="currentColor"/></svg>Ingår i Premium, 149 kr i månaden</span></span></li>
+        <li class="t3-dag"><span class="t3-nar">Steg 3<small>efter en vecka</small></span><span class="t3-ik"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 15l3-3 2 2 3-4"/></svg></span><span class="t3-text"><b>Mät igen och se kurvan</b><span class="t3-skal">En ny Nivåkoll visar om nivån har rört sig.</span><span class="t3-las"><svg viewBox="0 0 24 24"><path d="M7.5 10.5V8a4.5 4.5 0 019 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="5" y="10.5" width="14" height="10" rx="3" fill="currentColor"/></svg>Ingår i Premium</span></span></li>
+      </ol>
+    </div>
+  </div>
+  </div>
+</div>
+
+<div class="ram">
+  <h3>Nivåkollens resultat i sju typer, foten</h3>
+  <p class="nytt"><b class="idag">I dag (överst):</b> "Träna på grundnivå" ser gratis ut och leder rakt in i väggen. <b>Nytt (under):</b> foten säger att träningen ingår i Premium och knappen köper den. Samma byte i Nästa steg-kortet på dator, där kortet tar över.</p>
+  <div class="skal" data-w="412">
+  <div class="skarm tel kort" id="l3-fot">
+    <div class="utsnitt" style="display:grid;gap:18px">
+      <div class="fot statisk">
+        <p><span><b>Nästa steg:</b> Träning i talserier på grundnivå</span></p>
+        <span class="knapp">Träna på grundnivå <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+      <div class="fot statisk">
+        <p><span><b>Nästa steg:</b> träning i talserier, ingår i Premium</span></p>
+        <span class="knapp">Köp Premium, 149 kr i månaden <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<div class="ram">
+  <h3>Nivåkollens resultat, öppnat igen samma dag</h3>
+  <p class="nytt"><b class="idag">I dag (överst):</b> "Nästa kan du göra i morgon" visas också för den som inte har Premium, fast en ny nivåkoll kräver Premium. <b>Nytt (under):</b> raden säger det. Betalande ser dagens rad.</p>
+  <div class="skal" data-w="412">
+  <div class="skarm tel kort" id="l4-rad">
+    <div class="vagg" style="padding:18px 16px 22px">
+      <h1 class="res-h1" style="font-size:34px;line-height:38px">3<small>av 10</small></h1>
+      <p class="rad" style="opacity:.55;text-decoration:line-through">Du gjorde Nivåkollen i dag. Nästa kan du göra i morgon.</p>
+      <p class="rad">Du gjorde Nivåkollen i dag. En ny nivåkoll ingår i Premium.</p>
+    </div>
+  </div>
+  </div>
+</div>
+
+</div>
+
+<!-- ======================================================================= -->
+<h2>3. Köpsteget: besked när rutan saknar kryss</h2>
+<p>Knappen "Till betalning" ser aktiv ut sedan 23 november. Trycker man utan kryss markeras i dag bara rutan och hjälpraden blir fet. Två av de mest köpbenägna tryckte så, fyra gånger, och stängde inom några sekunder. Samtyckets lydelse och villkorsraderna rörs inte; bara beskedet ändras.</p>
+
+<div class="ramar">
+
+<div class="ram">
+  <h3>I dag: tryck utan kryss</h3>
+  <p class="nytt"><b class="idag">I dag.</b> Rutan får en kopparkant och raden under knappen blir fet. Samma rad stod där redan före trycket, så inget nytt händer i ögat, och beskedet hamnar under knappen, bort från rutan.</p>
+  <div class="skal" data-w="412">
+  <div class="skarm tel" id="k1-kop-idag-tel">
+    <div class="flow-topp"><span class="x"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><b>Kom igång</b></div>
+    <section class="kop-vagg"><h2 class="kop-rubrik">Jobbcoach Premium</h2><p class="kop-pris"><b>149 kr</b><span class="per">i månaden</span><span class="kop-pill">Säg upp när du vill</span></p><p class="kop-under">Allt öppnas direkt efter betalningen.</p></section>
+    <div class="kop-golv"><section class="kop-kort"><p class="kop-ey">Det här ingår i Premium</p><ul class="kop-lista"><li><span class="kop-bock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span>Alla nivåer i de åtta testtyperna, övningsprov mot klockan och det fördjupade personlighetstestet</span></li></ul></section></div>
+    <div class="kop-fot pamind">
+      <label class="kop-samtycke"><span class="kryss"></span><span>Jag vill att innehållet startar direkt och förstår att ångerrätten därmed inte gäller. 149 kr dras varje månad på samma datum, nästa gång 4 januari, tills jag säger upp prenumerationen.</span></label>
+      <div style="display:grid;gap:10px"><span class="kop-knapp">Till betalning, 149 kr</span><p class="kop-hjalp">Kryssa i rutan för att fortsätta.</p></div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<div class="ram">
+  <h3>Nytt: tryck utan kryss</h3>
+  <p class="nytt"><b>Nytt.</b> Ett besked dyker upp mellan rutan och knappen, med en pil upp mot rutan, och läses upp av skärmläsaren. Rutan får en tjockare kant och rycker till en gång (inte vid reducerad rörelse). Knappen och dess text står kvar. Beskedet försvinner när rutan kryssas.</p>
+  <div class="skal" data-w="412">
+  <div class="skarm tel" id="k2-kop-ny-tel">
+    <div class="flow-topp"><span class="x"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><b>Kom igång</b></div>
+    <section class="kop-vagg"><h2 class="kop-rubrik">Jobbcoach Premium</h2><p class="kop-pris"><b>149 kr</b><span class="per">i månaden</span><span class="kop-pill">Säg upp när du vill</span></p><p class="kop-under">Allt öppnas direkt efter betalningen.</p></section>
+    <div class="kop-golv"><section class="kop-kort"><p class="kop-ey">Det här ingår i Premium</p><ul class="kop-lista"><li><span class="kop-bock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg></span><span>Alla nivåer i de åtta testtyperna, övningsprov mot klockan och det fördjupade personlighetstestet</span></li></ul></section></div>
+    <div class="kop-fot ny">
+      <label class="kop-samtycke"><span class="kryss"></span><span>Jag vill att innehållet startar direkt och förstår att ångerrätten därmed inte gäller. 149 kr dras varje månad på samma datum, nästa gång 4 januari, tills jag säger upp prenumerationen.</span></label>
+      <p class="besked" role="alert"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></i><span class="tel-text">Kryssa i rutan ovanför först. Sedan öppnar vi kassan.</span></p>
+      <span class="kop-knapp">Till betalning, 149 kr</span>
+    </div>
+  </div>
+  </div>
+</div>
+
+<div class="ram bred">
+  <h3>Nytt på dator: foten efter ett tryck utan kryss</h3>
+  <p class="nytt"><b>Nytt.</b> På dator står rutan till vänster och knappen till höger. Beskedet hamnar ovanför knappen med pilen mot rutan och säger "till vänster".</p>
+  <div class="skal" data-w="1440">
+  <div class="skarm dator lag" id="k3-kop-ny-dator" style="background:var(--papper)">
+    <div class="kop-fot ny dator">
+      <label class="kop-samtycke" style="font-size:13px;line-height:19px"><span class="kryss"></span><span>Jag vill att innehållet startar direkt och förstår att ångerrätten därmed inte gäller. 149 kr dras varje månad på samma datum, nästa gång 4 januari, tills jag säger upp prenumerationen.</span></label>
+      <div class="hogerkol">
+        <p class="besked" role="alert"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11.5 5.5L5 12l6.5 6.5"/></svg></i><span class="tel-text">Kryssa i rutan ovanför först. Sedan öppnar vi kassan.</span><span class="dator-text">Kryssa i rutan till vänster först. Sedan öppnar vi kassan.</span></p>
+        <span class="kop-knapp">Till betalning, 149 kr</span>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+</div>
+
+<!-- ======================================================================= -->
+<h2>4. Alla nya texter</h2>
+<p>Texterna som byggs, ordagrant. Det som inte står här är oförändrat. Pris och knapptext hämtas ur plans.ts och kampanj.ts, aldrig som fasta strängar.</p>
+
+<div class="tabell-skal">
+<table class="texter">
+  <thead><tr><th>Plats</th><th>I dag</th><th>Nytt</th></tr></thead>
+  <tbody>
+    <tr><td>Säljkortet, etikett</td><td class="idag">Prisraden: "Träningen på din nivå ingår i Premium."</td><td class="ny">Träningen på din nivå</td></tr>
+    <tr><td>Säljkortet, rubrik under provets nivå</td><td class="idag">Finns inte</td><td class="ny">Träna mot provets nivå</td></tr>
+    <tr><td>Säljkortet, rubrik på provets nivå (4 till 6,9)</td><td class="idag">Finns inte</td><td class="ny">Du är på provets nivå</td></tr>
+    <tr><td>Säljkortet, rubrik över provets nivå (7 och uppåt)</td><td class="idag">Finns inte</td><td class="ny">Du ligger över provets nivå</td></tr>
+    <tr><td>Säljkortet, rubrik med provdatum (matrisen)</td><td class="idag">Byggs men visas aldrig: "12 dagar kvar. Premium täcker hela vägen."</td><td class="ny">12 dagar kvar till provet (en dag: "En dag kvar till provet")</td></tr>
+    <tr><td>Säljkortet, brödtext under 7</td><td class="idag">Finns inte</td><td class="ny">Uppgifterna väljs efter din nivå, och varje svar får en förklaring. En ny nivåkoll visar sedan om nivån har rört sig.</td></tr>
+    <tr><td>Säljkortet, brödtext från 7</td><td class="idag">Finns inte</td><td class="ny">Det som skiljer nu är tempot. Övningsproven går på provets tid, och en ny nivåkoll visar om nivån håller.</td></tr>
+    <tr><td>Säljkortet, vad som ingår</td><td class="idag">Finns inte</td><td class="ny">Träningen ingår i Premium, så mycket du vill och på alla nivåer i de åtta testtyperna, med nya nivåkoller och övningsprov mot klockan.</td></tr>
+    <tr><td>Säljkortet, trappans texter</td><td class="idag">Mätaren: "din nivå 3,4", Grund, Provets nivå, Expert</td><td class="ny">3,4 · 0,6 kvar · Grund under 4 · Provets nivå från 4 · Expert från 7 (efter passet också: från 3,4; grundnivåtestet: 7 av 8 · nästa · Grund en regel · Avancerad två regler · Expert tre regler)</td></tr>
+    <tr><td>Säljkortet, matrisens rader</td><td class="idag">Finns inte på resultatet</td><td class="ny">I dag: träning på grundnivå · Nio uppgifter, cirka tio minuter · Gratis<br>Från i morgon: på din nivå · Så mycket du vill, på alla nivåer · Premium<br>(dator med provdatum: Så mycket du vill fram till provet)</td></tr>
+    <tr><td>Säljkortet, pris</td><td class="idag">Jobbcoach Premium, 149 kr i månaden. Säg upp när du vill.</td><td class="ny">Jobbcoach Premium · Säg upp när du vill. · 149 kr · i månaden (samma mening som text för skärmläsare)</td></tr>
+    <tr><td>Säljkortet, knapp</td><td class="idag">Köp Premium, 149 kr i månaden</td><td class="ny">Oförändrad. Under kampanj: Köp Premium, 99 kr första månaden</td></tr>
+    <tr><td>Säljkortet, rad under knappen (utan gratispass)</td><td class="idag">Finns inte</td><td class="ny">Nivåkollen och genomgången är dina ändå.</td></tr>
+    <tr><td>Grundnivåtestet, etikett och rubrik</td><td class="idag">"Nästa nivå ingår i Premium." och knapp</td><td class="ny">Nivåerna i figurserier · Grundnivån sitter. Nästa steg är provets nivå.</td></tr>
+    <tr><td>Grundnivåtestet, brödtext</td><td class="idag">Finns inte</td><td class="ny">På avancerad nivå följer serien två regler samtidigt. Den nivån och expertnivån ingår i Premium, och där tränar du så mycket du vill. (Regelordet per typ ur NIVA_GOR.)</td></tr>
+    <tr><td>Grundnivåtestet, grunden sitter inte</td><td class="idag">Ett gratis test om dagen, valfri typ. Nästa gratis test i morgon.</td><td class="ny">Rubrik: Dagens gratis test är gjort · Brödtext: Med Premium tränar du vidare i dag, på alla tre nivåerna. · Raden under knappen: Ett gratis test om dagen, valfri typ. Nästa gratis test i morgon.</td></tr>
+    <tr><td>Efter gratispasset, rubrik och brödtext</td><td class="idag">Träningen på din nivå ingår i Premium. Jobbcoach Premium, 149 kr i månaden. Säg upp när du vill.</td><td class="ny">Nästa pass ingår i Premium · Det börjar nära 3,6, där du slutade i dag, och uppgifterna följer dina svar precis som nu. · Raden om vad som ingår som ovan. Svarsraden med rutorna är ny på skärmen.</td></tr>
+    <tr><td>Efter gratispasset, knappar</td><td class="idag">En omgång till (leder till väggen) · Klar för i dag</td><td class="ny">Köp Premium, 149 kr i månaden · Klar för i dag</td></tr>
+    <tr><td>Foten, sju typer utan gratispass</td><td class="idag">Nästa steg: Träning i talserier på grundnivå · Träna på grundnivå</td><td class="ny">Nästa steg: träning i talserier, ingår i Premium · Köp Premium, 149 kr i månaden</td></tr>
+    <tr><td>Kom igång, brickan Nivåkollen (gratis)</td><td class="idag">Gratis, cirka åtta minuter, sedan träning på din nivå</td><td class="ny">Gratis, cirka åtta minuter och ett pass samma dag. Sedan ingår träningen i Premium.<br><code>src/lib/onboarding/komigang.ts rad 349 och 434</code></td></tr>
+    <tr><td>Testernas Hem, steg 2</td><td class="idag">Träna på din nivå, utan lås</td><td class="ny">Låsrad: Ingår i Premium, 149 kr i månaden<br><code>src/components/tester-v4/omgang3/HemGolv.tsx rad 48</code></td></tr>
+    <tr><td>Testernas Hem, steg 3</td><td class="idag">Mät igen och se kurvan, utan lås</td><td class="ny">Låsrad: Ingår i Premium</td></tr>
+    <tr><td>Nivåkollen öppnad igen samma dag (gratis)</td><td class="idag">Du gjorde Nivåkollen i dag. Nästa kan du göra i morgon.</td><td class="ny">Du gjorde Nivåkollen i dag. En ny nivåkoll ingår i Premium.<br><code>Steg2Nivakoll, VnNivakoll, DeduktivNivakoll, FigurserieNivakoll</code></td></tr>
+    <tr><td>Köpsteget, besked utan kryss (telefon)</td><td class="idag">Kryssa i rutan för att fortsätta. (blir fet)</td><td class="ny">Kryssa i rutan ovanför först. Sedan öppnar vi kassan.</td></tr>
+    <tr><td>Köpsteget, besked utan kryss (dator)</td><td class="idag">Kryssa i rutan för att fortsätta. (blir fet)</td><td class="ny">Kryssa i rutan till vänster först. Sedan öppnar vi kassan.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p class="fot-not">Skissen hör till utredningen 2026-12-04 om vägen till betalväggen. Bygget följer briefen brief-nivakoll-saljkort-2026-12-04.md. Enligt utredningen släpps åtgärd 1 och 2 tillsammans efter avläsningen 18 december.</p>
+
+</div>
+<script>
+(function () {
+  var rendera = /[?&]rendera/.test(location.search);
+  if (rendera) { document.documentElement.classList.add('rendera'); return; }
+  function skala() {
+    var skal = document.querySelectorAll('.skal');
+    for (var i = 0; i < skal.length; i++) {
+      var s = skal[i], inner = s.firstElementChild, w = +s.getAttribute('data-w') || 412;
+      var f = Math.min(1, s.clientWidth / w);
+      inner.style.transform = f < 1 ? 'scale(' + f + ')' : '';
+      s.style.height = Math.ceil(inner.offsetHeight * f) + 'px';
+      s.style.maxWidth = w + 'px';
+    }
+  }
+  skala();
+  window.addEventListener('resize', skala);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(skala);
+})();
+</script>
+</body>
+</html>
