@@ -71,6 +71,8 @@ export type BetalvaggPlats =
   /**
    * Texten med pris efter gratispasset i matrisens Träna (2026-12-04). Bara
    * visning: raden har ingen knapp, så platsen har inga tryck och inga köp.
+   * Säljkortet ersätter raden och har en köpknapp: rader med kalla
+   * 'saljkort' på den här platsen har tryck och köp (betalvagg:efter_pass).
    */
   | 'efter_pass'
 
@@ -389,6 +391,11 @@ export interface AnalyticsEvents {
     kalla?: string
     /** Rummet när plats är kvot: brev, tester eller cv (2026-12-04). */
     rum?: KvotRum
+    /** Säljkortet (kalla 'saljkort'): ytan, kortets läge, trappsteget och skärmbredden, som i betalvagg_visad. */
+    yta?: 'kort' | 'fot'
+    kort_variant?: 'gratispass' | 'nasta'
+    trappsteg?: 1 | 2 | 3
+    bredd?: 'mobil' | 'dator'
   } & Partial<TesterV4Kontext>
   /* Prissidan finns på två ytor: den publika /priser och den inloggade
      prenumerationsvyn (docs/plan-paket-och-onboarding.md, Fas 2D). surface
@@ -690,6 +697,11 @@ export interface AnalyticsEvents {
    * när raden laddas, så att serien från före 2026-12-04 går att jämföra.
    */
   betalvagg_i_bild: BetalvaggExponering
+  /**
+   * Tryck på Träna när säljkortet står i läget gratispass (matrisens
+   * Nivåkoll, dagens gratispass kvar). Visar om kortet tränger undan passet.
+   */
+  saljkort_trana: { test_kind: string; bredd: 'mobil' | 'dator' }
   /* ---------------------------------------------- Rummen, våg 4
      rum_bytt vid varje byte mellan två rum (inte landningen), med varifrån
      bytet kom. korsreferens_klick när en rad i ett rum leder till ett annat.
@@ -805,7 +817,8 @@ export interface BetalvaggExponering {
    * inom platsen deras köpknapp leder till: 'gratisrad' (Alla tester, plats
    * testniva), 'premiumkort' (CV-mallarna, plats mall), 'kopruta'
    * (CV-analysens genomgång, plats analys). Rader utan kalla är väggarna som
-   * mättes före 2026-12-04.
+   * mättes före 2026-12-04. 'saljkort': säljkortet under testresultaten,
+   * som ersätter prisraderna på platserna matning, testresultat och efter_pass.
    */
   kalla?: string
   /** Testtypen väggen gäller (övningsprovet sedan förut, alla testväggar från etapp 7 i testflödet). */
@@ -817,6 +830,18 @@ export interface BetalvaggExponering {
   /** Kontots källa ('smakprov:<slug>', 'artikel:<slug>', 'hubb') och val, läggs på av capture(). */
   konto_kalla?: string
   mitt_test?: string
+  /*
+   * Säljkortet (kalla 'saljkort', brief-nivakoll-saljkort-2026-12-04 avsnitt
+   * 7): ytan (kortet eller foten på telefon), kortets läge, skärmbredden,
+   * kampanjen, nivån som heltal och trappsteget (1 Grund, 2 Provets nivå,
+   * 3 Expert). Bara på kortets rader.
+   */
+  yta?: 'kort' | 'fot'
+  kort_variant?: 'gratispass' | 'nasta'
+  bredd?: 'mobil' | 'dator'
+  kampanj?: KampanjNyckel | null
+  niva_heltal?: number | null
+  trappsteg?: 1 | 2 | 3
 }
 
 /** Det varje händelse från sessionsramen bär (avsnitt 8.2). */

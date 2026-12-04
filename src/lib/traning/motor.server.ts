@@ -571,6 +571,33 @@ async function grundnivaIdag(admin: Klient, userId: string, typer: readonly stri
   return count ?? 0;
 }
 
+/**
+ * Passets spärr, en gång: beslutaTillgang med kontots läge. Används av
+ * skapaTraningssession (spärren) och av hamtaTraningsstatus (grundpassIdag,
+ * som säljkortet läser), så att kortet aldrig lovar ett gratispass som
+ * spärren sedan nekar, eller tvärtom (brief-nivakoll-saljkort-2026-12-04).
+ * grundIdag är slutförda grundnivåtest i dag utan grundpasset självt
+ * (GRUND_TEST_TYPER); passen räknas för sig i passSlutfordaIdag.
+ */
+export function tillgangFor(
+  begard: Begard,
+  lage: Pick<Lage, 'slutforda'>,
+  beh: Pick<Behorighet, 'harOvanGrund' | 'harProvlage'>,
+  idag: Dag,
+  grundIdag: number | undefined
+): TillgangBeslut {
+  return beslutaTillgang({
+    begard,
+    harOvanGrund: beh.harOvanGrund,
+    harProvlage: beh.harProvlage,
+    matningarSlutforda: antalMatningar(lage.slutforda),
+    passSlutfordaIdag: passIdag(lage.slutforda, idag),
+    forstaTraningsdag: lage.slutforda[0]?.dag ?? null,
+    idag,
+    grundIdag,
+  });
+}
+
 export type SkapaResultat =
   | { ok: true; vy: Sessionsvy }
   | { ok: false; status: 402 | 429 | 422 | 409; beslut?: TillgangBeslut; fel: string };
@@ -590,16 +617,7 @@ export async function skapaTraningssession(args: {
   // Dag 0-grundpasset räknas in i dagens grundnivåkvot (ägarens beslut 2026-11-19).
   const grundIdag = args.begard === 'pass' && !beh.harOvanGrund ? await grundnivaIdag(args.admin, args.userId) : undefined;
 
-  const beslut = beslutaTillgang({
-    begard: args.begard,
-    harOvanGrund: beh.harOvanGrund,
-    harProvlage: beh.harProvlage,
-    matningarSlutforda: antalMatningar(lage.slutforda),
-    passSlutfordaIdag: passIdag(lage.slutforda, idag),
-    forstaTraningsdag: lage.slutforda[0]?.dag ?? null,
-    idag,
-    grundIdag,
-  });
+  const beslut = tillgangFor(args.begard, lage, beh, idag, grundIdag);
   if (!beslut.tillatet) {
     return { ok: false, status: beslut.skal === 'kvot' ? 429 : 402, beslut, fel: beslut.skal };
   }
@@ -1354,6 +1372,12 @@ export interface Traningsstatus {
    */
   grundKvarIdag?: number;
   /**
+   * Dagens gratis grundpass i matrisen får startas nu: samma beslut som
+   * passets spärr (tillgangFor). Säljkortet under Nivåkollen visar läget
+   * "I dag: gratis" bara när den är sann. Saknas för Premium och i äldre fixturer.
+   */
+  grundpassIdag?: boolean;
+  /**
    * Temat (familjens id) som dagens pass får om det startas nu: samma
    * valjTema som skapaTraningssession, så kortet på hemvyn säger det passet
    * sedan gör. Null utan familjer i banken.
@@ -1469,6 +1493,12 @@ export async function hamtaTraningsstatus(args: {
   const familjer = varDuTappar(familjeunderlag(lage));
   const smakprov = await smakprovLas;
   const grundKvarIdag = betalande ? undefined : Math.max(0, GRUNDNIVA_TEST_PER_DAG - grundIdag);
+  // Samma spärr som när passet startas (tillgangFor). Statusens kvot räknar
+  // grundpasset med (GRUND_KVOT_TEST_TYPER); spärren räknar det för sig, så
+  // dagens slutförda pass dras av här.
+  const grundpassIdag = betalande
+    ? undefined
+    : tillgangFor('pass', lage, beh, idag, Math.max(0, grundIdag - passIdag(lage.slutforda, idag))).tillatet;
 
   return {
     idag,
@@ -1496,6 +1526,7 @@ export async function hamtaTraningsstatus(args: {
     milstolpar: giltigaMilstolpar(milstolpar, prov, idag),
     ovisade: giltigaMilstolpar(milstolpar, prov, idag).filter((m) => !m.visad_at).map((m) => m.nyckel),
     ...(grundKvarIdag != null ? { grundKvarIdag } : {}),
+    ...(grundpassIdag != null ? { grundpassIdag } : {}),
     planStart: lage.plan ? lage.plan.plan_start ?? (lage.plan.uppdaterad_at ? dagSthlm(lage.plan.uppdaterad_at) : null) : null,
     dagensPassGjort: allaDagar.some((s) => s.dag === idag && (s.typ === 'pass' || s.typ === 'riktat' || s.typ === 'general')),
     vnPassIdag: {

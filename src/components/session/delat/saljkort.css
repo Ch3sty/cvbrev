@@ -1,0 +1,81 @@
+/* =============================================================================
+   SÄLJKORTET under resultaten i testrummet (brief-nivakoll-saljkort-2026-12-04,
+   skissen skiss-nivakoll-saljkort-2026-12-04.html). Papper med kant som de
+   andra korten på resultatet; trappan som inline-SVG med fast viewBox.
+   Stående under 1024 px. I TestResultat (vänsterspalten, 720 px) liggande
+   från 1024 px: trappan, rubriken och brödtexten till vänster, det som ingår,
+   priset och knappen till höger, med en prickad linje emellan.
+   Bara rummens tokens, så att mörkt läge följer med.
+   ============================================================================= */
+.sk { position: relative; min-width: 0; background: var(--papper); color: var(--ink-1); border: 2px solid var(--sess-kant); border-radius: 24px; box-shadow: 0 6px 0 var(--sess-kant), 0 18px 32px -20px rgba(27, 34, 70, .35); padding: 18px 18px 20px; font-family: Inter, system-ui, sans-serif; }
+.sk-ey { margin: 0; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sess-rad3-ink); }
+.sk-bild { margin-top: 10px; }
+.sk-trappa { display: block; width: 100%; height: auto; overflow: visible; }
+.sk-h { margin: 10px 0 0; font-family: var(--font-sess-display), Inter, system-ui, sans-serif; font-weight: 800; font-size: 22px; line-height: 28px; letter-spacing: -.015em; text-wrap: balance; color: var(--ink-1); }
+.sk-p { margin: 6px 0 0; font-size: 15px; line-height: 22px; color: var(--ink-2); }
+/* Läget gratispass: brödtexten bara på dator, telefonen går direkt till raderna (skissens r1). */
+.sk-p-dator { display: none; }
+.sk-ingar { margin: 12px 0 0; font-size: 14px; line-height: 20px; color: var(--sess-res-sub); }
+.sk-ingar b { color: var(--ink-1); font-weight: 600; }
+
+/* gratispass: dagens rad och morgondagens */
+.sk-plan { margin-top: 14px; display: grid; border-top: 1.5px solid var(--sess-res-radlinje); }
+.sk-plan > div { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; column-gap: 12px; padding: 10px 0; border-bottom: 1.5px solid var(--sess-res-radlinje); }
+.sk-plan i { width: 12px; height: 12px; border-radius: 50%; }
+.sk-plan i.gjord { background: var(--koppar); }
+.sk-plan i.sen { box-shadow: inset 0 0 0 2.5px var(--sess-kant); }
+.sk-plan b { display: block; font-size: 14.5px; line-height: 20px; font-weight: 600; }
+.sk-plan .s { display: block; font-size: 13px; line-height: 18px; color: var(--sess-res-sub); }
+.sk-chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 9px; font-style: normal; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.sk-chip-gratis { background: var(--sess-ratt-yta); color: var(--sess-ratt-ink); }
+.sk-chip-prem { background: var(--vagg); color: var(--vagg-ink); }
+
+/* priset, ordinarie */
+.sk-pris { margin-top: 16px; padding-top: 14px; border-top: 2px dotted var(--sess-kant); }
+.sk-pris-in { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.sk-pris-namn b { display: block; font-size: 15px; line-height: 20px; font-weight: 700; }
+.sk-pris-namn span { display: block; font-size: 13px; line-height: 18px; color: var(--sess-res-sub); }
+.sk-pris-belopp { text-align: right; white-space: nowrap; }
+.sk-pris-belopp b { display: block; font-family: var(--font-sess-display), Inter, system-ui, sans-serif; font-weight: 800; font-size: 30px; line-height: 1; letter-spacing: -.03em; }
+.sk-pris-belopp span { display: block; margin-top: 3px; font-size: 12.5px; line-height: 16px; color: var(--sess-res-sub); }
+
+/* priset under kampanj: kampanjmärket i en mörk biljett. Märkets delar
+   ordnas om så att fulla namnet står mellan plattan och beloppet. */
+.sk-biljett { position: relative; overflow: hidden; display: flex; flex-direction: column; margin-top: 16px; padding: 16px; border-radius: 20px; background: var(--km-botten); border: 2px solid var(--km-kant, transparent); border-bottom: 6px solid rgba(0, 0, 0, .42); color: var(--km-ink); }
+.sk-biljett::after { content: ''; position: absolute; right: -90px; top: -110px; width: 240px; height: 240px; border-radius: 50%; background: var(--km-form); }
+.sk-biljett > *, .sk-biljett .km > * { position: relative; z-index: 1; }
+.sk-biljett .km { display: contents; }
+.sk-biljett .km-huvud { order: 1; }
+.sk-biljett-namn { order: 2; margin: 12px 0 0; font-size: 13.5px; line-height: 18px; font-weight: 600; color: var(--km-ink); position: relative; z-index: 1; }
+.sk-biljett .km-prisrad, .sk-biljett .km-sedan, .sk-biljett .km-ur { order: 3; }
+.sk-biljett .km-prisrad { margin-top: 6px; }
+
+/* knapparna: koppar 56 px med 16 px text, sekundär 48 px med 15 px */
+.sk .sk-knapp, .sk-fot .sk-knapp { height: 56px; margin-top: 14px; padding: 0 16px; gap: 8px; font-size: 16px; font-weight: 700; }
+.sk-fot .sk-knapp { margin-top: 0; }
+.sk .sk-knapp-sek { height: 48px; margin-top: 14px; font-size: 15px; font-weight: 700; }
+.sk-kort-text { display: none; }
+.sk-pil { display: inline-flex; }
+@media (max-width: 379px) {
+  .sk-pil { display: none; }
+  .sk-lang { display: none; }
+  .sk-kort-text { display: inline; }
+}
+.sk-not { margin: 14px 0 0; text-align: center; font-size: 13px; line-height: 18px; color: var(--sess-res-sub); }
+.sk-tyst { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 6px; font-weight: 600; font-size: 15px; color: var(--ink-1); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--kant-stark); }
+
+/* Foten på telefon, variant nasta: glider upp när kortet rullat ur bild. */
+.sk-fot { transition: transform 220ms cubic-bezier(.2, .8, .2, 1); }
+.sk-fot:not([data-synlig]) { transform: translateY(calc(100% + 16px)); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .sk-fot { transition: none; } }
+
+@media (min-width: 1024px) {
+  .sk-p-dator { display: block; }
+  .sk-ram-ligg .sk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; padding: 22px 26px 24px; }
+  .sk-ram-ligg .sk-h { font-size: 26px; line-height: 32px; }
+  .sk-ram-ligg .sk-hoger { padding-left: 32px; border-left: 2px dotted var(--sess-kant); }
+  .sk-ram-ligg .sk-ingar { margin-top: 0; }
+  .sk-ram-ligg .sk-plan { margin-top: 0; border-top: 0; }
+  .sk-ram-ligg .sk-plan > div:first-child { padding-top: 0; }
+  .sk-ram-ligg .sk-pris { margin-top: 12px; }
+}

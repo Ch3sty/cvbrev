@@ -2413,6 +2413,31 @@ html {
   --sess-knapp-kant: #8A3A12; --sess-skugga: rgba(0, 0, 0, .45);
 }
 
+/* Säljkortets trappa (brief-nivakoll-saljkort-2026-12-04 avsnitt 4.2).
+   Stegens toner är desamma i mörkt läge: briefens ljusare förslag gav vit
+   text under 4,5:1 (4,0 på steg 1). I mörkt läge byts klacken, stången,
+   huvudtalet och kvar-talet, som står direkt på det mörka papperet. */
+:root {
+  --trappa-1: #5864B4; --trappa-1-steg: #8E99EE;
+  --trappa-2: #3B4790; --trappa-2-steg: #6F7BD6;
+  --trappa-3: #2B3470; --trappa-3-steg: #5561BE;
+  --trappa-klack: #1B2246;
+  --trappa-text-mjuk-1: #EEF0FB; --trappa-text-mjuk: #C9CFF3;
+  --trappa-fore: #AEB4DA; --trappa-fore-kant: #6F78B0;
+  --trappa-koppar-kant: #A8491A; --trappa-stang: #1A1A1F;
+  --trappa-tal: #1B2246; --trappa-kvar: #A8491A;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):has([data-rum]) {
+    --trappa-klack: #0E1330; --trappa-stang: #EDEEF5;
+    --trappa-tal: var(--ink-1); --trappa-kvar: #F2A368;
+  }
+}
+:root[data-theme="dark"]:has([data-rum]) {
+  --trappa-klack: #0E1330; --trappa-stang: #EDEEF5;
+  --trappa-tal: var(--ink-1); --trappa-kvar: #F2A368;
+}
+
 /* Huvudet: krysset och kapslarna som små klossar på golvet. */
 .sess-kryss {
   width: 44px; height: 44px; border-radius: 14px; background: var(--papper); color: var(--ink-1);

@@ -323,6 +323,8 @@ export const PASS_COPY = {
       idagMeta: 'Klar. Första punkten på kurvan.',
       klart: 'Klart',
       grundIdag: 'I dag: träning på grundnivå',
+      /** Grundpassets omfång, utan "Gratis i dag" (säljkortet har brickan Gratis bredvid). */
+      grundIdagTid: 'Nio uppgifter, cirka tio minuter',
       grundIdagMeta: 'Nio uppgifter, cirka tio minuter. Gratis i dag.',
       gratis: 'Gratis',
       passNiva: (fran: string) => `${fran} och varje dag: träning på din nivå`,
