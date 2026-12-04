@@ -172,9 +172,7 @@ export default function ProvUtfall({ matning }: { matning: ProvUtfallMatning }) 
         <p className="pu-metod">
           Underlaget är {antal} avslutade prov från {period}. Provet är vårt eget och inte Assessios eller Alvas test:
           fem matrisuppgifter som väljs ur en bank med drygt hundra, så alla har inte fått samma fem. Vi räknar prov och
-          inte personer, eftersom samma person kan ha gjort provet flera gånger. Siffrorna kommer ur en sammanställning
-          utan personuppgifter, där bara dag, antal rätt och provets version sparas, och våra egna testkonton är inte
-          med.
+          inte personer, eftersom samma person kan ha gjort provet flera gånger. Våra egna testkonton är inte med.
         </p>
       </div>
     </div>
