@@ -32,10 +32,10 @@ describe('de gamla namnen skjuts som förut', () => {
     const k = kallkod('components/session/figurserie/FigurserieNivakoll.tsx')
     expect(k).toContain(`plats="ommatning" matning={{ test_kind: 'figurserie', lage: 'nivakoll' }}`)
     expect(k).toContain('betalvagg: <PaywallCard')
-    expect(k).toContain('<NivakollKop testKind={vy.kind} />')
-    expect(kallkod('components/session/delat/NivakollKop.tsx')).toContain(
-      "capture('betalvagg_visad', { plats: 'matning', dagar_kvar: dagarKvar, test_kind: testKind, lage: 'nivakoll' })"
-    )
+    // Säljkortet ersätter köpraden (2026-12-04): plats matning, kalla saljkort.
+    expect(k).toContain('saljkort={nivakollSaljkort(vy.kind, r.niva, betalande)}')
+    expect(kallkod('components/session/delat/Saljkort.tsx')).toContain("plats: 'matning' } : null)")
+    expect(kallkod('components/session/delat/Saljkort.tsx')).toContain("kalla: 'saljkort'")
   })
   it('övningsprovets start och betalvägg som i Startark, plus lage (etapp 7)', () => {
     const k = kallkod('components/session/figurserie/FigurserieOvningsprov.tsx')
@@ -49,7 +49,9 @@ describe('de gamla namnen skjuts som förut', () => {
   it('test_completed och statusradens köp ligger kvar i TestResultsPage', () => {
     const k = kallkod('components/tests/shared/TestResultsPage.tsx')
     expect(k).toContain("logUserActivity(uid, 'test_completed'")
-    expect(k).toContain("capture('betalvagg_visad', { plats: 'testresultat', dagar_kvar: null, test_kind: testKind, lage: 'nivatest' })")
+    // Säljkortet ersätter statusradens köpknapp (2026-12-04), samma plats.
+    expect(k).toContain("plats: 'testresultat',")
+    expect(k).toContain('saljkortRam(kortProps)')
   })
   it('serverns namn är orörda', () => {
     for (const namn of ['pass_klart', 'nivamatning_klar', 'ommatning_klar', 'generalrepetition_klar', 'provpaket_klart']) {

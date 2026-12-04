@@ -23,7 +23,7 @@
  * mätare, inga tider inga staplar.
  */
 
-import { useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import Link from 'next/link'
 import Dagsring from '@/components/rum/Dagsring'
 import { Rad } from '@/components/rum/Rader'
@@ -143,6 +143,15 @@ export interface ResultatskarmProps {
   monsterRader?: (MonsterRad | null)[] | null
   /** Omgång 3: länken "Gör ett nytt övningsprov" bredvid tillbaka. */
   igen?: { text: string; href: string } | null
+  /**
+   * Säljkortet (brief-nivakoll-saljkort-2026-12-04) för den som inte har
+   * Premium. Kortet ersätter mätaren på väggen och står först i vänsterspalten,
+   * före genomgången. variant nasta: kortet är nästa steg, Nästa steg-kortet
+   * ritas inte på dator och foten på telefon (fot) visar kortets erbjudande
+   * först när kortet rullat ur bild. variant gratispass: Nästa steg och foten
+   * som förut, med Träna som kopparknapp.
+   */
+  saljkort?: { kort: ReactNode; variant: 'gratispass' | 'nasta'; fot?: ((synlig: boolean) => ReactNode) | null } | null
 }
 
 /* ------------------------------------------------------------------ hjälp */
@@ -202,6 +211,34 @@ function NastaKnapp({ knapp, className }: { knapp: ResultatskarmProps['nastaSteg
       {innehall}
     </button>
   )
+}
+
+/**
+ * Sant när säljkortets köpknapp har lämnat bilden uppåt. Foten med samma
+ * erbjudande syns då, aldrig samtidigt som kortets knapp (en kopparknapp i
+ * bild). Saknar webbläsaren IntersectionObserver står foten dold; kortet
+ * har ändå sin knapp.
+ */
+function useOvanforBild(ref: RefObject<HTMLElement | null>, aktiv: boolean): boolean {
+  const [ovanfor, setOvanfor] = useState(false)
+  useEffect(() => {
+    const ram = ref.current
+    const el = ram?.querySelector('[data-cta="saljkort-kop"]') ?? ram
+    if (!aktiv || !el || typeof IntersectionObserver === 'undefined') return
+    try {
+      const io = new IntersectionObserver((poster) => {
+        const e = poster[poster.length - 1]
+        if (!e) return
+        const topp = e.rootBounds?.top ?? 0
+        setOvanfor(!e.isIntersecting && e.boundingClientRect.top < topp)
+      })
+      io.observe(el)
+      return () => io.disconnect()
+    } catch {
+      return
+    }
+  }, [ref, aktiv])
+  return ovanfor
 }
 
 /* ------------------------------------------------------------- Var du tappade */
@@ -306,6 +343,10 @@ function TestResultat({ p, lista }: { p: ResultatskarmProps; lista: NonNullable<
   const missRitare = forstaMiss >= 0 ? ((poster[forstaMiss] as { ritare?: typeof lista.ritare }).ritare ?? lista.ritare) : null
   const Mini = missRitare ? missRitare.RadIkon ?? missRitare.Miniatyr : undefined
   const mini = p.nastaSteg.monster && Mini && forstaMiss >= 0 ? <Mini u={poster[forstaMiss].u} /> : null
+  const sk = p.saljkort ?? null
+  const kortArNasta = sk?.variant === 'nasta'
+  const vaktRef = useRef<HTMLDivElement | null>(null)
+  const fotSynlig = useOvanforBild(vaktRef, Boolean(kortArNasta && sk?.fot))
 
   const tidPanel = harTider ? (
     <Panel titel="Tiden per uppgift" hoger={`provet ger ${budgetOrd(budget!)} per uppgift`} className="steg s2" aria="Tiden per uppgift">
@@ -359,7 +400,7 @@ function TestResultat({ p, lista }: { p: ResultatskarmProps; lista: NonNullable<
               <div className="steg s2 mt-5 lg:mt-7">
                 <Brickremsa utfall={utfall} tat aria={brickAria(utfall)} />
               </div>
-              {niva != null ? (
+              {niva != null && !sk ? (
                 <div className="steg s2 mt-6 lg:mt-[30px]">
                   <NivaMatare nu={niva} etikett="nu" kort />
                 </div>
@@ -372,13 +413,24 @@ function TestResultat({ p, lista }: { p: ResultatskarmProps; lista: NonNullable<
 
       <div className="relative px-4 pb-40 lg:px-10 lg:pb-14">
         <div className="mx-auto -mt-11 grid w-full max-w-[1120px] grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,720px)_360px] lg:gap-x-10 lg:gap-y-5">
-          <div className="steg s3 min-w-0" data-resultat-genomgang data-resultat-lista>
-            <Genomgangen {...lista} monster={monsterNamnen(p)} />
+          <div className="flex min-w-0 flex-col gap-4 lg:gap-5">
+            {sk ? (
+              <>
+                <div ref={vaktRef} className="steg s3 sk-ram-ligg relative z-[2] min-w-0" data-saljkort-ram="">
+                  {sk.kort}
+                </div>
+              </>
+            ) : null}
+            <div className="steg s3 min-w-0" data-resultat-genomgang data-resultat-lista>
+              <Genomgangen {...lista} monster={monsterNamnen(p)} />
+            </div>
           </div>
           <div className="flex min-w-0 flex-col gap-4 lg:gap-5">
-            <div className="steg s4 hidden lg:block">
-              <NastaKort p={p} mini={mini} />
-            </div>
+            {kortArNasta ? null : (
+              <div className="steg s4 hidden lg:block">
+                <NastaKort p={p} mini={mini} />
+              </div>
+            )}
             {p.status ? <div className="steg s4">{p.status}</div> : null}
             {p.innehall ? <div className="steg s4 flex flex-col gap-4">{p.innehall}</div> : null}
             {p.tappadeKort ? <div className="steg s4">{p.tappadeKort}</div> : null}
@@ -412,7 +464,7 @@ function TestResultat({ p, lista }: { p: ResultatskarmProps; lista: NonNullable<
           </div>
         </div>
       </div>
-      <NastaFot p={p} mini={mini} />
+      {kortArNasta ? (sk?.fot ? sk.fot(fotSynlig) : null) : <NastaFot p={p} mini={mini} />}
     </>
   )
 }
@@ -521,6 +573,7 @@ function Malgang({ p, lista }: { p: ResultatskarmProps; lista: NonNullable<NonNu
   const missMonster = forstaMiss >= 0 ? monsterNamnen(p)?.[forstaMiss] ?? null : null
   const missRiktad = forstaMiss >= 0 ? p.monsterRader?.[forstaMiss] ?? null : null
   const tid = p.tal[0] ?? null
+  const sk = p.saljkort ?? null
 
   return (
     <>
@@ -539,7 +592,14 @@ function Malgang({ p, lista }: { p: ResultatskarmProps; lista: NonNullable<NonNu
                 </h1>
               </div>
               {mening ? <p className="steg s2 mt-2.5 max-w-[470px] text-[15px] leading-[22px] text-vagg-mjuk lg:mt-4 lg:text-[18px] lg:leading-7">{mening}</p> : null}
-              {efter != null ? (
+              {/* Svarsraden (2026-12-04): bockar och numrerade fel under meningen, för alla. Utan nivåerna står raden redan i panelen. */}
+              {kandaNivaer >= 2 ? (
+                <div className="steg s2 mt-5 lg:mt-7" data-resultat-svarsrad>
+                  <Brickremsa utfall={utfall} tat aria={brickAria(utfall)} />
+                </div>
+              ) : null}
+              {sk ? <div className="steg s3 relative z-[2] mt-6 lg:mt-9">{sk.kort}</div> : null}
+              {efter != null && !sk ? (
                 <div className="steg s2 mt-6 lg:mt-11">
                   <NivaMatare nu={efter} fore={fore} etikett={fore != null ? 'fore' : 'nu'} kort />
                 </div>
@@ -599,6 +659,7 @@ function Malgang({ p, lista }: { p: ResultatskarmProps; lista: NonNullable<NonNu
             </section>
           </div>
 
+          {sk ? null : (
           <div className="res-rem steg s4 mt-6 lg:mt-14" data-resultat-nasta>
             <p className="m-0 flex-1 text-[15px] leading-[22px] text-vagg-mjuk">
               <b className="font-semibold text-vagg-ink">{p.nastaSteg.titel}</b>
@@ -619,6 +680,7 @@ function Malgang({ p, lista }: { p: ResultatskarmProps; lista: NonNullable<NonNu
               <NastaKnapp knapp={p.nastaSteg.knapp} />
             </div>
           </div>
+          )}
         </div>
       </div>
 

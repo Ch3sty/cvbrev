@@ -12,7 +12,7 @@ import { useMemo, useState, type ReactNode } from 'react'
 import { useRouter } from 'next/navigation'
 import type { VnNivatestGenomgang } from '@/lib/tester/vn-nivatest'
 import { TRANING_RUTT } from '@/lib/traning/rutter'
-import Resultatskarm, { type ResultatTal } from '../Resultatskarm'
+import Resultatskarm, { type ResultatTal, type ResultatskarmProps } from '../Resultatskarm'
 import Genomgang, { type GenomgangKalla } from '../lagen/Genomgang'
 import { vnRitare } from '../typer/Vn'
 import { SESSION, type NivaNamn } from '../copy'
@@ -33,6 +33,8 @@ export interface VnNivatestResultatProps {
   tappadeKort: ReactNode
   tempoKort: ReactNode
   status: ReactNode
+  /** Säljkortet för den som inte har Premium (brief-nivakoll-saljkort-2026-12-04, vy 3). */
+  saljkort?: ResultatskarmProps['saljkort']
   nasta: { titel: string; text?: string | null; knapp: string; href: string }
   motion: boolean
 }
@@ -86,6 +88,7 @@ export default function VnNivatestResultat(p: VnNivatestResultatProps) {
       tempoKort={p.tempoKort}
       nastaSteg={{ titel: p.nasta.titel, text: p.nasta.text, knapp: { text: p.nasta.knapp, href: p.nasta.href, data: 'nasta-niva' } }}
       status={p.status}
+      saljkort={p.saljkort ?? null}
       tillbakaHref={TRANING_RUTT.alla}
       motion={p.motion}
     />

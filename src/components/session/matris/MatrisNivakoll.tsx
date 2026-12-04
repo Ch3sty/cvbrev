@@ -27,7 +27,9 @@ import Kurva from '@/components/traning/Kurva'
 import { imorgonFranStatus, MilstolpeKortVy } from '@/components/traning/resultatDelar'
 import Nivakoll, { type NivakollApi, type NivakollSession } from '../lagen/Nivakoll'
 import Resultatskarm from '../Resultatskarm'
-import NivakollKop from '../delat/NivakollKop'
+import { saljkortRam, type SaljkortProps } from '../delat/Saljkort'
+import { saljkortVariant } from '@/lib/tester/saljkort'
+import { typNamnSmall } from '@/lib/tester/v4/copy'
 import { MATRIS, type MatrisU } from '../typer/Matris'
 import { SESSION } from '../copy'
 import { MatrisMiniatyrer } from './delar'
@@ -220,6 +222,12 @@ function KollResultat({ m, betalande, datum, gaIgenom, lista, stang }: { m: Matr
   const familjer = (vmM ? vmM.familjer : vmO!.familjer).filter((f) => f.andel != null)
   const imorgon = imorgonFranStatus(status, { last: !betalande })
   const tal = vmM ? [vmM.tal[0], vmM.tal[2]] : [vmO!.tal[0], vmO!.tal[1]]
+  // Säljkortet (brief-nivakoll-saljkort-2026-12-04). Läget gratispass bara när
+  // dagens grundpass får startas enligt samma beslut som passets spärr.
+  const variant = saljkortVariant({ lage: 'nivakoll', testKind: 'matris', betalande, grundpassIdag: status?.grundpassIdag })
+  const kortProps: SaljkortProps | null = variant
+    ? { lage: 'nivakoll', testKind: 'matris', typNamn: typNamnSmall('matris'), variant, niva, dagarKvar: status?.dagarKvar ?? null, plats: 'matning' }
+    : null
   return (
     <Resultatskarm
       lage="nivakoll"
@@ -247,16 +255,16 @@ function KollResultat({ m, betalande, datum, gaIgenom, lista, stang }: { m: Matr
       nastaSteg={{
         titel: imorgon.tema ? `I morgon: ${imorgon.tema.toLowerCase()}` : 'Träningen följer nivån',
         text: imorgon.status,
-        knapp: { text: betalande ? 'Träna på din nivå' : 'Träna på grundnivå', href: passHref('pass'), data: 'trana' },
+        knapp: {
+          text: betalande ? 'Träna på din nivå' : 'Träna på grundnivå',
+          href: passHref('pass'),
+          data: 'trana',
+          onClick: variant === 'gratispass' ? () => capture('saljkort_trana', { test_kind: 'matris', bredd: typeof window !== 'undefined' && window.matchMedia?.('(min-width: 1024px)').matches ? 'dator' : 'mobil' }) : undefined,
+        },
       }}
-      // M1:s betalvägg: köpet i statusraden som före ramen (plats matning, etapp 7).
-      status={
-        vmO?.milstolpe ? (
-          <MilstolpeKortVy m={vmO.milstolpe} />
-        ) : vmM?.betalvagg ? (
-          <NivakollKop testKind="matris" dagarKvar={vmM.dagarKvar} rad="Träningen på din nivå ingår i Premium." />
-        ) : null
-      }
+      saljkort={saljkortRam(kortProps)}
+      // Ommätningens milstolpe står kvar i statusraden. Köpet står i säljkortet.
+      status={vmO?.milstolpe ? <MilstolpeKortVy m={vmO.milstolpe} /> : null}
       tillbakaHref={TRANING_RUTT.alla}
     />
   )

@@ -13,7 +13,7 @@ import { useRouter } from 'next/navigation'
 import { visatForSvar } from '@/lib/logicTestV7/blanda'
 import type { Steg2Kind } from '@/app/dashboard/tester/testConfig'
 import { TRANING_RUTT } from '@/lib/traning/rutter'
-import Resultatskarm, { type ResultatTal } from '../Resultatskarm'
+import Resultatskarm, { type ResultatTal, type ResultatskarmProps } from '../Resultatskarm'
 import Genomgang, { type GenomgangKalla, type GenomgangPost } from '../lagen/Genomgang'
 import { steg2Facit, steg2Ritare, Steg2Miniatyrer, tillSteg2U, type Steg2U } from '../typer/Steg2'
 import { SESSION, type NivaNamn } from '../copy'
@@ -44,6 +44,8 @@ export interface Steg2NivatestResultatProps {
   tappadeKort: ReactNode
   tempoKort: ReactNode
   status: ReactNode
+  /** Säljkortet för den som inte har Premium (brief-nivakoll-saljkort-2026-12-04, vy 3). */
+  saljkort?: ResultatskarmProps['saljkort']
   nasta: { titel: string; text?: string | null; knapp: string; href: string }
   motion: boolean
 }
@@ -111,6 +113,7 @@ export default function Steg2NivatestResultat(p: Steg2NivatestResultatProps) {
       tempoKort={p.tempoKort}
       nastaSteg={{ titel: p.nasta.titel, text: p.nasta.text, knapp: { text: p.nasta.knapp, href: p.nasta.href, data: 'nasta-niva' } }}
       status={p.status}
+      saljkort={p.saljkort ?? null}
       tillbakaHref={TRANING_RUTT.alla}
       motion={p.motion}
     />

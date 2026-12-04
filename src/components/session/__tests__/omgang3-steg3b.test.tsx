@@ -191,3 +191,47 @@ describe('putsningarna', () => {
     expect(genomgangRubrik(0, 0, 'nivakoll')).toBe('Alla rätt')
   })
 })
+
+/* ------------------------------------- säljkortet i resultatskärmen (2026-12-04) */
+
+describe('säljkortet i resultatskärmen', () => {
+  const kort = <section data-test-kort>kortet</section>
+  it('nasta: mätaren bort från väggen, kortet före genomgången, Nästa steg-kortet ritas inte, foten dold tills kortet är ur bild', () => {
+    const { container } = render(
+      <Resultatskarm
+        {...bas('nivakoll', { niva: 3.4 })}
+        saljkort={{ kort, variant: 'nasta', fot: (synlig) => <div data-test-fot={synlig ? 'synlig' : 'dold'} /> }}
+      />
+    )
+    const k = container.querySelector('[data-test-kort]')!
+    const g = container.querySelector('[data-resultat-genomgang]')!
+    expect(k.compareDocumentPosition(g) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(container.querySelector('[data-resultat-nasta]')).toBeNull()
+    expect(container.querySelector('[data-resultat-fot]')).toBeNull()
+    expect(container.querySelector('[data-test-fot]')!.getAttribute('data-test-fot')).toBe('dold')
+    expect(container.querySelector('[data-resultat-matare]')).toBeNull()
+  })
+
+  it('gratispass: Nästa steg och foten som förut, kortet står ändå först', () => {
+    const { container } = render(<Resultatskarm {...bas('nivakoll', { niva: 3.4 })} saljkort={{ kort, variant: 'gratispass', fot: null }} />)
+    expect(container.querySelector('[data-test-kort]')).toBeTruthy()
+    expect(container.querySelector('[data-resultat-nasta]')).toBeTruthy()
+    expect(container.querySelector('[data-resultat-fot]')).toBeTruthy()
+  })
+
+  it('målgången: svarsraden under meningen, kortet i stället för remsan med En omgång till', () => {
+    const { container } = render(
+      <Resultatskarm {...bas('trana', { mal: { fore: 3.4, efter: 3.6, nivaer: [3.4, 3.5, 3.5, 3.6] } })} saljkort={{ kort, variant: 'nasta' }} />
+    )
+    expect(container.querySelector('[data-resultat-svarsrad]')).toBeTruthy()
+    expect(container.querySelector('[data-test-kort]')).toBeTruthy()
+    expect(container.querySelector('.res-rem')).toBeNull()
+  })
+
+  it('utan kort (Premium): allt som förut', () => {
+    const { container } = render(<Resultatskarm {...bas('nivakoll', { niva: 3.4 })} />)
+    expect(container.querySelector('[data-resultat-nasta]')).toBeTruthy()
+    expect(container.querySelector('[data-saljkort-ram]')).toBeNull()
+    expect(container.querySelector('[data-resultat-matare]')).toBeTruthy()
+  })
+})

@@ -24,7 +24,7 @@ import { sessionHref, TRANING_RUTT, vnPassHref } from '@/lib/traning/rutter'
 import { testTypForKind } from '@/components/illustrations/TestGlyfer'
 import Nivakoll, { type NivakollApi, type NivakollSession } from '../lagen/Nivakoll'
 import Resultatskarm from '../Resultatskarm'
-import NivakollKop from '../delat/NivakollKop'
+import { nivakollSaljkort } from '../delat/Saljkort'
 import { vnRitare, type VnU } from '../typer/Vn'
 import { SESSION } from '../copy'
 import { VnMissar, vnFacit } from './delar'
@@ -207,7 +207,8 @@ function Resultat({
         knapp: { text: r.passNiva === 'grund' ? 'Träna på grundnivå' : 'Träna på avancerad nivå', href: vnPassHref(kind), data: 'trana' },
       }}
       // Köpet i statusraden, som före ramen (plats matning, etapp 7).
-      status={betalande ? null : <NivakollKop testKind={vy.kind} />}
+      // Säljkortet ersätter köpraden (brief-nivakoll-saljkort-2026-12-04): nästa steg för den som inte har Premium.
+      saljkort={nivakollSaljkort(vy.kind, r.niva, betalande)}
       tillbakaHref={TRANING_RUTT.alla}
     />
   )

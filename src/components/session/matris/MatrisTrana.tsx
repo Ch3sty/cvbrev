@@ -15,15 +15,13 @@
  * startskärmen knappen "Gör Nivåkollen" och länken "Träna utan Nivåkollen".
  */
 
-import { useMemo, useRef } from 'react'
+import { useMemo } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import PaywallCard from '@/components/paywall/PaywallCard'
-import { PremiumPrisradText } from '@/components/kampanj/KampanjPrisKontext'
 import { useDashboardData } from '@/contexts/DashboardDataContext'
 import type { Scope } from '@/lib/access/features'
 import { capture, type BetalvaggPlats } from '@/lib/analytics/events'
-import { useBetalvaggSynlig } from '@/hooks/useBetalvaggSynlig'
 import { fetchPassApi, type PassApi, type Sessionsvy } from '@/lib/traning/klient'
 import { familjNamn } from '@/lib/logicTestV7/familjer'
 import { NIVAKOLL_OMFANG, nivakollAntalTid } from '@/lib/nivakoll/omfang'
@@ -37,6 +35,8 @@ import { MilstolpeKortVy } from '@/components/traning/resultatDelar'
 import Trana, { lasRamNiva, type TranaApi, type TranaSession } from '../lagen/Trana'
 import Startskarm from '../Startskarm'
 import Resultatskarm from '../Resultatskarm'
+import { saljkortRam } from '../delat/Saljkort'
+import { typNamnSmall } from '@/lib/tester/v4/copy'
 import { monsterRad, monsterText } from '../resultat/monster'
 import { MATRIS, type MatrisU } from '../typer/Matris'
 import { antalOrd, SESSION } from '../copy'
@@ -269,9 +269,23 @@ function TranaResultat({ m, betalande, datum, gaIgenom, lista, stang, nivaer }: 
   const familjPerId = new Map((m.vy.genomgang ?? []).map((g) => [g.id, g.family] as const))
   const harNiva = avslut.niva_fore != null || avslut.niva_efter != null
   const riktat = avslut.typ === 'riktat'
-  // Texten med pris efter passet (2026-12-04): bara visning, raden har ingen knapp.
-  const prisRef = useRef<HTMLParagraphElement>(null)
-  useBetalvaggSynlig(prisRef, { plats: 'efter_pass', dagar_kvar: null, test_kind: 'matris', lage: 'trana' }, !betalande && (harNiva || riktat))
+  // Säljkortet efter gratispasset (brief-nivakoll-saljkort-2026-12-04, vy 5):
+  // ersätter prisraden och kopparknappen "En omgång till", som ledde in i
+  // väggen. Platsen är prisradens (efter_pass), märkt kalla saljkort.
+  const kortNiva = avslut.niva_efter ?? avslut.niva_fore ?? null
+  const saljkort =
+    !betalande && (harNiva || riktat) && kortNiva != null
+      ? saljkortRam({
+          lage: 'trana_klar',
+          testKind: 'matris',
+          typNamn: typNamnSmall('matris'),
+          variant: 'nasta',
+          niva: kortNiva,
+          fore: avslut.niva_efter != null ? avslut.niva_fore ?? null : null,
+          plats: 'efter_pass',
+          tystHref: TRANING_RUTT.alla,
+        })
+      : null
   return (
     <Resultatskarm
       lage="trana"
@@ -311,11 +325,6 @@ function TranaResultat({ m, betalande, datum, gaIgenom, lista, stang, nivaer }: 
         harNiva || riktat
           ? {
               titel: vm.status,
-              extra: betalande ? null : (
-                <p ref={prisRef} className="mt-2 text-sm font-medium leading-5 text-ink-1">
-                  Träningen på din nivå ingår i Premium. <PremiumPrisradText />
-                </p>
-              ),
               knapp: { text: 'En omgång till', href: riktat && m.vy.family ? passHref('riktat', { family: m.vy.family }) : passHref('pass'), data: 'en-omgang-till' },
             }
           : {
@@ -324,6 +333,7 @@ function TranaResultat({ m, betalande, datum, gaIgenom, lista, stang, nivaer }: 
               knapp: { text: 'Gör Nivåkollen', href: passHref('matning'), data: 'nivakoll' },
             }
       }
+      saljkort={saljkort}
       status={vm.milstolpe ? <MilstolpeKortVy m={vm.milstolpe} /> : null}
       tillbakaHref={TRANING_RUTT.alla}
     />

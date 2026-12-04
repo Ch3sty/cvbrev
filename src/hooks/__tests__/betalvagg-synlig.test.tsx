@@ -28,7 +28,7 @@ vi.mock('@/components/rum/Topprad', () => ({ default: () => <div data-topprad />
 import { postIBild, useBetalvaggIBild, useBetalvaggSynlig } from '../useBetalvaggSynlig'
 import { useBetalvaggVisad } from '../useBetalvaggVisad'
 import { kvotRum, kvotRumFor } from '@/lib/analytics/kvotRum'
-import NivakollKop from '@/components/session/delat/NivakollKop'
+import Saljkort from '@/components/session/delat/Saljkort'
 import PaywallCard from '@/components/paywall/PaywallCard'
 import TesterVy from '@/components/tester-v4/tester/TesterVy'
 import { fixturTester } from '@/lib/tester/v4/fixturer'
@@ -190,25 +190,29 @@ describe('useBetalvaggIBild', () => {
 
 /* ---------------------------------------------------- punkt 5, köpraden */
 
-describe('NivakollKop', () => {
-  it('betalvagg_visad som förut vid laddningen, betalvagg_i_bild bredvid när raden kommer i bild', () => {
-    render(<NivakollKop testKind="spatial" />)
-    expect(anrop('betalvagg_visad')).toEqual([{ plats: 'matning', dagar_kvar: null, test_kind: 'spatial', lage: 'nivakoll' }])
+// Säljkortet ersätter köpraden (NivakollKop) från 2026-12-04. Samma plats
+// och samma mekanik: visad när kortet är ritat, i bild när halva syns.
+describe('Säljkortet (ersätter köpraden)', () => {
+  const kort = { plats: 'matning', dagar_kvar: null, kalla: 'saljkort', test_kind: 'spatial', lage: 'nivakoll', yta: 'kort', kort_variant: 'nasta', bredd: 'mobil', kampanj: null, niva_heltal: 3, trappsteg: 1 }
+  it('betalvagg_visad vid laddningen, betalvagg_i_bild när kortet kommer i bild, märkta kalla saljkort', () => {
+    render(<Saljkort lage="nivakoll" testKind="spatial" typNamn="spatial förmåga" variant="nasta" niva={3.4} plats="matning" />)
+    expect(anrop('betalvagg_visad')).toEqual([kort])
     expect(anrop('betalvagg_i_bild')).toHaveLength(0)
     synlig(60)
-    expect(anrop('betalvagg_i_bild')).toEqual([{ plats: 'matning', dagar_kvar: null, test_kind: 'spatial', lage: 'nivakoll' }])
+    expect(anrop('betalvagg_i_bild')).toEqual([kort])
     expect(anrop('betalvagg_visad')).toHaveLength(1)
   })
 
-  it('raden som aldrig kommer i bild (sist på telefonen): visad men inte i bild', () => {
-    render(<NivakollKop testKind="matris" dagarKvar={5} />)
-    expect(anrop('betalvagg_visad')).toEqual([{ plats: 'matning', dagar_kvar: 5, test_kind: 'matris', lage: 'nivakoll' }])
+  it('kortet som aldrig kommer i bild: visad men inte i bild', () => {
+    render(<Saljkort lage="nivakoll" testKind="matris" typNamn="figurer och mönster" variant="gratispass" niva={5.2} dagarKvar={5} plats="matning" />)
+    expect(anrop('betalvagg_visad')).toEqual([{ ...kort, test_kind: 'matris', dagar_kvar: 5, kort_variant: 'gratispass', niva_heltal: 5, trappsteg: 2 }])
     expect(anrop('betalvagg_i_bild')).toHaveLength(0)
   })
 
-  it('källkoden: betalvagg_visad med samma rad som baslinjen', () => {
-    const k = readFileSync(join(process.cwd(), 'src/components/session/delat/NivakollKop.tsx'), 'utf8')
-    expect(k).toContain("capture('betalvagg_visad', { plats: 'matning', dagar_kvar: dagarKvar, test_kind: testKind, lage: 'nivakoll' })")
+  it('källkoden: köpraden är borta, kortet använder dagens hakar', () => {
+    const k = readFileSync(join(process.cwd(), 'src/components/session/delat/Saljkort.tsx'), 'utf8')
+    expect(k).toContain("useNarRitad(ref, true, () => capture('betalvagg_visad', egenskaper()))")
+    expect(k).toContain("useIBild(ref, true, () => capture('betalvagg_i_bild', egenskaper()))")
   })
 })
 
@@ -335,9 +339,10 @@ describe('ytorna som renderas i tunga vyer', () => {
     expect(vy).toContain("cta: 'secondary'")
   })
 
-  it('matrisens text efter gratispasset: bara visning, plats efter_pass, ingen knapp', () => {
+  it('matrisens målgång efter gratispasset: säljkortet ersätter texten, samma plats efter_pass', () => {
     const vy = kallkod('components/session/matris/MatrisTrana.tsx')
-    expect(vy).toContain("useBetalvaggSynlig(prisRef, { plats: 'efter_pass', dagar_kvar: null, test_kind: 'matris', lage: 'trana' }, !betalande && (harNiva || riktat))")
-    expect(vy).toContain('<p ref={prisRef} className="mt-2 text-sm font-medium leading-5 text-ink-1">')
+    expect(vy).toContain("plats: 'efter_pass',")
+    expect(vy).toContain("lage: 'trana_klar',")
+    expect(vy).not.toContain('prisRef')
   })
 })

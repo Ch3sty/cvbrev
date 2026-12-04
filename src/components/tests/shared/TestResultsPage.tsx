@@ -27,11 +27,10 @@
  * med det som finns: poängen, tiden och en rad om att genomgången saknas.
  */
 
-import { KNAPP_PRIMAR, KNAPP_SEKUNDAR } from '@/components/shell/knappar'
-import { capture } from '@/lib/analytics/events'
-import { SALD_PLAN } from '@/lib/plans/plans'
-import { PremiumKnappText, useKampanjPris } from '@/components/kampanj/KampanjPrisKontext'
-import { kopstegHref } from '@/lib/onboarding/steps'
+import { KNAPP_PRIMAR } from '@/components/shell/knappar'
+import Saljkort, { saljkortRam, type SaljkortProps } from '@/components/session/delat/Saljkort'
+import { typNamnSmall } from '@/lib/tester/v4/copy'
+import type { TestTypId } from '@/lib/tester/v4/typer'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
@@ -117,44 +116,6 @@ function rytmLast(config: TestConfig, pct: number, scope: Scope | null | undefin
   const nastaNiva = NASTA[config.level]
   const nasta = nastaNiva ? TEST_CONFIGS.find((c) => c.kind === config.kind && c.level === nastaNiva) : undefined
   return !!nasta?.requiresFeature && !scopeHasFeature(scope, nasta.requiresFeature)
-}
-
-/**
- * Köpknappen i statusraden. betalvagg_visad en gång per montering, plats
- * testresultat. Etapp 7 i testflödet: test_kind och lage nivatest i båda
- * händelserna, kampanjen i klicket, och knappen visar kampanjpriset när
- * kontot kan få det (samma text som köpsteget ett klick senare).
- */
-function StatusKop({ testKind }: { testKind: string }) {
-  const kampanj = useKampanjPris()
-  const visad = useRef(false)
-  useEffect(() => {
-    if (visad.current) return
-    visad.current = true
-    capture('betalvagg_visad', { plats: 'testresultat', dagar_kvar: null, test_kind: testKind, lage: 'nivatest' })
-  }, [testKind])
-  return (
-    <button
-      type="button"
-      data-cta="testresultat-kop"
-      onClick={() => {
-        capture('paywall_cta_clicked', {
-          variant: 'testniva',
-          surface: typeof window === 'undefined' ? '' : window.location.pathname,
-          cta: 'primary',
-          plan: SALD_PLAN,
-          plats: 'testresultat',
-          kampanj: kampanj?.nyckel ?? null,
-          test_kind: testKind,
-          lage: 'nivatest',
-        })
-        window.location.href = kopstegHref(SALD_PLAN, 'testresultat')
-      }}
-      className={`${KNAPP_SEKUNDAR} sm:w-auto`}
-    >
-      <PremiumKnappText />
-    </button>
-  )
 }
 
 /**
@@ -382,10 +343,25 @@ export default function TestResultsPage({
   const rytm = rytmrad(config, pct, scope)
   const last = rytmLast(config, pct, scope)
   const utanCv = resultsData?.hasCv === false
+  // Säljkortet (brief-nivakoll-saljkort-2026-12-04, vy 3 och 4) ersätter
+  // statusraden med köpknappen när nästa steg är låst. Plats testresultat
+  // som raden, märkt kalla saljkort. Premium ser aldrig kortet (last är falsk).
+  const kortProps: SaljkortProps | null =
+    last && config.kind !== 'personlighet'
+      ? {
+          lage: 'nivatest',
+          testKind: config.kind,
+          typNamn: typNamnSmall(config.kind as TestTypId),
+          variant: 'nasta',
+          nivatest: { sitter: pct >= SITTER_PROCENT, ratt: score, antal: total },
+          plats: 'testresultat',
+        }
+      : null
+  const saljkort = saljkortRam(kortProps)
   const status = (
     // Full bredd på dator: i en tredjedelskolumn bröts raden på sex till sju
     // rader (QA efter lyftet). Var du tappade spänner i stället över två rader.
-    <div className={`steg s4 flex items-center justify-between gap-3 self-start rounded-xl lg:col-span-3 border border-kant bg-papper px-4 py-3 text-sm leading-5 text-ink-1 ${last ? 'flex-wrap' : ''}`}>
+    <div className="steg s4 flex items-center justify-between gap-3 self-start rounded-xl lg:col-span-3 border border-kant bg-papper px-4 py-3 text-sm leading-5 text-ink-1">
       <span className="flex min-w-0 items-center gap-2.5">
         <span className="h-2 w-2 shrink-0 rounded-full bg-koppar" aria-hidden="true" />
         <span>
@@ -400,11 +376,6 @@ export default function TestResultsPage({
       >
         {utanCv ? RESULTAT.status.lankCv : RESULTAT.status.lank}
       </Link>
-      {last ? (
-        <span className="basis-full sm:basis-auto">
-          <StatusKop testKind={config.kind} />
-        </span>
-      ) : null}
     </div>
   )
 
@@ -441,15 +412,7 @@ export default function TestResultsPage({
         }
         tempoKort={tempo ? <TempoKort tempo={tempo} sak={tempoOrd} /> : null}
         status={
-          last ? (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-kant bg-papper px-4 py-3 text-sm leading-5 text-ink-1">
-              <span className="flex min-w-0 items-center gap-2.5">
-                <span className="h-2 w-2 shrink-0 rounded-full bg-koppar" aria-hidden="true" />
-                <span>{rytm}</span>
-              </span>
-              <StatusKop testKind={config.kind} />
-            </div>
-          ) : utanCv ? (
+          last ? null : utanCv ? (
             <div className="flex items-center justify-between gap-3 rounded-xl border border-kant bg-papper px-4 py-3 text-sm leading-5 text-ink-1">
               <span className="flex min-w-0 items-center gap-2.5">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-koppar" aria-hidden="true" />
@@ -466,6 +429,7 @@ export default function TestResultsPage({
             ? { titel: `Nästa nivå: ${nasta.title}`, text: RESULTAT.status.text, knapp: 'Till nästa nivå', href: testPaths.hub(nasta.slug) }
             : { titel: last ? RESULTAT.status.text : rytm ?? RESULTAT.status.text, text: last ? null : RESULTAT.status.text, knapp: 'Alla tester', href: '/dashboard/tester/alla' }
         }
+        saljkort={saljkort}
         motion={nyss}
       />
     )
@@ -506,15 +470,7 @@ export default function TestResultsPage({
         }
         tempoKort={tempo ? <TempoKort tempo={tempo} sak={tempoOrd} /> : null}
         status={
-          last ? (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-kant bg-papper px-4 py-3 text-sm leading-5 text-ink-1">
-              <span className="flex min-w-0 items-center gap-2.5">
-                <span className="h-2 w-2 shrink-0 rounded-full bg-koppar" aria-hidden="true" />
-                <span>{rytm}</span>
-              </span>
-              <StatusKop testKind={config.kind} />
-            </div>
-          ) : utanCv ? (
+          last ? null : utanCv ? (
             <div className="flex items-center justify-between gap-3 rounded-xl border border-kant bg-papper px-4 py-3 text-sm leading-5 text-ink-1">
               <span className="flex min-w-0 items-center gap-2.5">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-koppar" aria-hidden="true" />
@@ -531,6 +487,7 @@ export default function TestResultsPage({
             ? { titel: `Nästa nivå: ${nasta.title}`, text: RESULTAT.status.text, knapp: 'Till nästa nivå', href: testPaths.hub(nasta.slug) }
             : { titel: last ? RESULTAT.status.text : rytm ?? RESULTAT.status.text, text: last ? null : RESULTAT.status.text, knapp: 'Alla tester', href: '/dashboard/tester/alla' }
         }
+        saljkort={saljkort}
         motion={nyss}
       />
     )
@@ -568,15 +525,7 @@ export default function TestResultsPage({
         }
         tempoKort={tempo ? <TempoKort tempo={tempo} sak={tempoOrd} /> : null}
         status={
-          last ? (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-kant bg-papper px-4 py-3 text-sm leading-5 text-ink-1">
-              <span className="flex min-w-0 items-center gap-2.5">
-                <span className="h-2 w-2 shrink-0 rounded-full bg-koppar" aria-hidden="true" />
-                <span>{rytm}</span>
-              </span>
-              <StatusKop testKind={config.kind} />
-            </div>
-          ) : utanCv ? (
+          last ? null : utanCv ? (
             <div className="flex items-center justify-between gap-3 rounded-xl border border-kant bg-papper px-4 py-3 text-sm leading-5 text-ink-1">
               <span className="flex min-w-0 items-center gap-2.5">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-koppar" aria-hidden="true" />
@@ -593,6 +542,7 @@ export default function TestResultsPage({
             ? { titel: `Nästa nivå: ${nasta.title}`, text: RESULTAT.status.text, knapp: 'Till nästa nivå', href: testPaths.hub(nasta.slug) }
             : { titel: last ? RESULTAT.status.text : rytm ?? RESULTAT.status.text, text: last ? null : RESULTAT.status.text, knapp: 'Alla tester', href: '/dashboard/tester/alla' }
         }
+        saljkort={saljkort}
         motion={nyss}
       />
     )
@@ -624,15 +574,8 @@ export default function TestResultsPage({
       genomgangText: lage === 'missar' ? [regel, samma].filter(Boolean).join(' ') : null,
       tappadeKort: harTappade ? <TappadeKort grupper={analys.grupper} svagast={analys.svagast} matris={figur} term={term} flera={sak.flera} /> : null,
       tempoKort: tempo ? <TempoKort tempo={tempo} sak={tempoOrd} /> : null,
-      status: last ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-kant bg-papper px-4 py-3 text-sm leading-5 text-ink-1">
-          <span className="flex min-w-0 items-center gap-2.5">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-koppar" aria-hidden="true" />
-            <span>{rytm}</span>
-          </span>
-          <StatusKop testKind={config.kind} />
-        </div>
-      ) : utanCv ? (
+      saljkort,
+      status: last ? null : utanCv ? (
         <div className="flex items-center justify-between gap-3 rounded-xl border border-kant bg-papper px-4 py-3 text-sm leading-5 text-ink-1">
           <span className="flex min-w-0 items-center gap-2.5">
             <span className="h-2 w-2 shrink-0 rounded-full bg-koppar" aria-hidden="true" />
@@ -678,8 +621,15 @@ export default function TestResultsPage({
       />
       <Golv key="resultat" lyft>
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:items-start">
+          {kortProps ? (
+            <div className="steg s3 relative z-[2] -mt-[30px] lg:col-span-3">
+              <div className="max-w-[560px]">
+                <Saljkort {...kortProps} />
+              </div>
+            </div>
+          ) : null}
           <GenomgangKort
-            className={`steg s3 ${harTappade ? 'lg:col-span-2' : 'lg:col-span-3'}`}
+            className={`steg s3 ${harTappade ? 'lg:col-span-2' : 'lg:col-span-3'}${kortProps ? ' !mt-0' : ''}`}
             lage={lage}
             missar={missar}
             totalt={analys.fragor.length || total}
@@ -709,7 +659,7 @@ export default function TestResultsPage({
           {tempo ? (
             <TempoKort className={`steg s4 ${harTappade ? 'lg:col-span-2' : 'lg:col-span-3'}`} tempo={tempo} sak={tempoOrd} />
           ) : null}
-          {status}
+          {last ? null : status}
         </div>
 
         {genomgang !== null ? (

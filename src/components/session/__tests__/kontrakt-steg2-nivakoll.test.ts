@@ -55,7 +55,7 @@ describe('Nivåkollen i talserier, spatial och ordförråd', () => {
     const k = fs.readFileSync(path.resolve(__dirname, '../steg2/Steg2Nivakoll.tsx'), 'utf8')
     expect(k).toContain("capture('nivamatning_startad', { ommatning: v.typ === 'ommatning', smakprov: 0, test_kind: kind })")
     expect(k).toContain(`plats="ommatning" matning={{ test_kind: kind, lage: 'nivakoll' }}`)
-    expect(k).toContain('<NivakollKop testKind={vy.kind} />')
+    expect(k).toContain('saljkort={nivakollSaljkort(vy.kind, r.niva, betalande)}')
   })
 
   it('vyn till ramens form: uppgiften som nivåtestet och Träna, facit ur motorns genomgång', () => {

@@ -24,7 +24,7 @@ vi.mock('next/navigation', () => ({
 
 import PaywallCard from '@/components/paywall/PaywallCard'
 import Startskarm from '../Startskarm'
-import NivakollKop from '../delat/NivakollKop'
+import Saljkort from '../delat/Saljkort'
 import { OvningsprovBetalvagg } from '../delat/OvningsprovStart'
 import { KampanjPrisProvider } from '@/components/kampanj/KampanjPrisKontext'
 import { KAMPANJ_BY_NYCKEL, visning } from '@/lib/kampanj/kampanj'
@@ -157,17 +157,17 @@ describe('Övningsprovets vägg och köpet på Nivåkollens resultat', () => {
     expect(anrop('paywall_cta_clicked')[0]).toMatchObject({ plats: 'provlage', kampanj: 'black-week-2026', test_kind: 'verbal', lage: 'ovningsprov' })
   })
 
-  it('Nivåkollens resultat: köpet i statusraden med plats matning, som före ramen', () => {
+  it('Nivåkollens resultat: köpet i säljkortet med plats matning, kampanjens knapp och biljett', () => {
     render(
       <KampanjPrisProvider kampanj={BW}>
-        <NivakollKop testKind="spatial" />
+        <Saljkort lage="nivakoll" testKind="spatial" typNamn="spatial förmåga" variant="nasta" niva={3.4} plats="matning" />
       </KampanjPrisProvider>
     )
-    expect(anrop('betalvagg_visad')).toEqual([{ plats: 'matning', dagar_kvar: null, test_kind: 'spatial', lage: 'nivakoll' }])
-    const knapp = screen.getByRole('link', { name: BW_KNAPP })
+    // Visningen (när kortet är ritat) prövas i hooks/__tests__/betalvagg-synlig, där layouten finns.
+    const knapp = screen.getByRole('link', { name: new RegExp(BW_KNAPP) })
     expect(knapp.getAttribute('href')).toContain('matning')
     knapp.click()
-    expect(anrop('paywall_cta_clicked')[0]).toMatchObject({ plats: 'matning', cta: 'primary', test_kind: 'spatial', lage: 'nivakoll' })
+    expect(anrop('paywall_cta_clicked')[0]).toMatchObject({ plats: 'matning', cta: 'primary', test_kind: 'spatial', lage: 'nivakoll', kalla: 'saljkort', yta: 'kort' })
   })
 })
 
