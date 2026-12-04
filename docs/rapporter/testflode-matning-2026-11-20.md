@@ -48,3 +48,30 @@ Enligt planen avsnitt 8.3, aldrig tidigare:
 | Vaktpunkt, dagligen första veckan | 21 till 27 nov | Matrisens slutförandegrad grundnivå, inte under 90 % (etapp 3) |
 
 Black Week (23 till 29 nov) och Cyber Monday (30 nov) ligger i första fönstret och höjer sannolikt klicken per visning; jämför dag för dag och läs december för sig. Black Week-avläsningarna 1 och 20 dec påverkas inte.
+
+## Mätning tillagd 2026-12-04
+
+Utredningen av vägen till betalväggen (4 dec) visade att flera prisytor inte skickade någon händelse och att ett par mätte fel sak. Inget synligt ändrades; det här är bara mäthakar. Händelserna finns från deployen av grenen `feat/betalvagg-svep-2026-12` (tidigast 2026-12-04). Den exakta första dagen är den första förekomsten av `betalvagg_i_bild` i PostHog; räkna aldrig de nya serierna från ett tidigare datum.
+
+**Köpradens visningar är oförändrade.** `betalvagg_visad` med plats `matning` på Nivåkollens resultat (`NivakollKop`) skjuts fortfarande när raden laddas, med samma egenskaper som förut. Avläsningen 18 december läser tryck per visning på den serien precis som baslinjen räknades.
+
+Nytt:
+
+| Händelse | Egenskaper | Var |
+|---|---|---|
+| `betalvagg_i_bild` (ny) | Samma som `betalvagg_visad`: `plats`, `dagar_kvar`, och där de finns `test_kind`, `lage`, `kalla`, `rum`, `konto_kalla`, `mitt_test` | När minst halva ytan (eller halva fönstret för en högre yta) är i bild, en gång per visning. Aldrig när ytan inte syns. Skjuts på alla ytor nedan och på köpraden (plats `matning`, `lage` nivakoll) |
+| `betalvagg_visad` med `kalla: 'gratisrad'` | `plats: 'testniva'`, `dagar_kvar: null` | Gratisraden i Alla tester (sist på sidan, inte överst). Plats testniva, eftersom knappen leder till köpsteget med den platsen |
+| `paywall_cta_clicked` med `kalla: 'gratisrad'` | `variant: 'testniva'`, `plats: 'testniva'`, `cta: 'primary'`, `kampanj`, `surface` sidans adress | Tryck på gratisradens knapp (mättes inte alls förut) |
+| `betalvagg_visad` med `kalla: 'premiumkort'` | `plats: 'mall'`, `dagar_kvar: null` | Premiumkortet i CV-mallarna, bara kopian som syns (kortet står två gånger, en per skärmbredd) |
+| `paywall_cta_clicked` får `kalla: 'premiumkort'` | Som förut (`variant: 'mall'`, `plats: 'mall'`, mallen) | Trycket mättes redan, men gick inte att skilja från mallväggens knapp |
+| `betalvagg_visad` med `kalla: 'kopruta'` | `plats: 'analys'`, `dagar_kvar: null` | Köprutan i CV-analysens genomgång. `paywall_shown` (surface genomgang) fanns redan och står kvar |
+| `paywall_cta_clicked` får `kalla: 'kopruta'`, och länken "Se vad som ingår" skjuter `cta: 'secondary'` | `plats: 'analys'`, `surface: 'genomgang'` | Köprutans två knappar |
+| `betalvagg_visad` med ny plats `efter_pass` | `test_kind: 'matris'`, `lage: 'trana'`, `dagar_kvar: null` | Texten med pris efter gratispasset i matrisens Träna. Bara visning: texten har ingen knapp, så platsen har inga tryck och inga köp |
+| Egenskapen `rum` på plats `kvot` | `brev`, `tester` eller `cv` på `betalvagg_visad` och `paywall_cta_clicked` | Platsen kvot betyder brevens veckokvot, testernas dagskvot och CV-byggarens förslag. Värdet `kvot` är kvar; rader före deployen saknar `rum` |
+
+Ändrat i hur något räknas:
+
+- **Jobbträffarnas vägg** monteras på tre ställen, två av dem dolda med CSS beroende på skärmbredd. `paywall_shown`, `betalvagg_visad` (plats `jobbtraffar`) och `feature_blocked` (`job_matches_all`) skjuts nu bara för kopian som syns. Förut räknades också de dolda kopiorna: på dator alltid (väggen under listan), på telefon när en dold träff var vald eller en annons öppen. Serien sjunker alltså från deployen utan att något hänt hos användarna.
+- **Platserna testniva, mall och analys** får från deployen också rader från prisytorna ovan, märkta med `kalla`. Den gamla serien per plats är raderna utan `kalla` (`kalla: 'provrad'` finns sedan förut, men bara på plats provlage). Dashboardens "klick per visning per plats" blandar dem om den inte filtreras.
+
+Mäts fortfarande inte (utanför uppdraget): köpraden i Ditt CV (tryck mäts, visning inte), Hems gratisrad (bara `kvot_slut_visad`, och trycket nu med `rum`) och de låsta brevkorten per kort (en visning per lista, som förut). Köpsteget (`/dashboard/valj-spar`) vet inte rummet för plats kvot, eftersom länken bara bär platsen.
