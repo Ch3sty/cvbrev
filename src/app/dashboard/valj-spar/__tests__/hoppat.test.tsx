@@ -158,7 +158,9 @@ describe('köpsteget', () => {
       expect(ruta.checked).toBe(false)
       expect(document.activeElement).toBe(ruta)
       expect(container.querySelector('.kop-fot')?.classList.contains('kop-pamind')).toBe(true)
-      expect(screen.getByText(KOPSTEG.samtyckeSparr).getAttribute('aria-live')).toBe('polite')
+      // Beskedet vid knappen (2026-12-04) ersätter hjälpraden medan det syns.
+      expect(screen.getByText(KOPSTEG.samtyckeBeskedTel)).toBeTruthy()
+      expect(screen.queryByText(KOPSTEG.samtyckeSparr)).toBeNull()
       // Enter på knappen: webbläsaren gör det till ett klick på en button.
       knapp.focus()
       fireEvent.keyDown(knapp, { key: 'Enter' })

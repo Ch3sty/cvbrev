@@ -437,6 +437,12 @@ export const KOPSTEG = {
     return `${start} ${p.amount} kr dras ${takt}${nastaGang} tills jag säger upp prenumerationen.`
   },
   samtyckeSparr: 'Kryssa i rutan för att fortsätta.',
+  /**
+   * Beskedet vid knappen när någon tryckt utan kryss (brief-nivakoll-saljkort
+   * avsnitt 9). Telefonen har rutan ovanför knappen, datorn till vänster.
+   */
+  samtyckeBeskedTel: 'Kryssa i rutan ovanför först. Sedan öppnar vi kassan.',
+  samtyckeBeskedDator: 'Kryssa i rutan till vänster först. Sedan öppnar vi kassan.',
   primar: (plan: PlanKey = SALD_PLAN, kampanj?: KampanjPris | null) =>
     `Till betalning, ${kampanj ? kampanj.pris : PLAN_BY_KEY[saljbarPlan(plan)].amount} kr`,
   /** Prisraden under rubriken när en kampanj gäller kontot. */

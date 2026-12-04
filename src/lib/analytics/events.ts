@@ -427,7 +427,18 @@ export interface AnalyticsEvents {
      som uppdelning där den finns. consent_checked ligger mellan de två sista
      så att en bortfallen kryssruta går att skilja från en bortfallen kassa. */
   purchase_step_viewed: { plan: PlanKey; surface: string }
-  consent_checked: { plan: PlanKey }
+  /**
+   * efter_besked och ms_efter_besked (2026-12-04): rutan kryssades efter att
+   * beskedet om rutan visats, och tiden från första beskedet till krysset.
+   */
+  consent_checked: { plan: PlanKey; efter_besked?: boolean; ms_efter_besked?: number }
+  /**
+   * Tryck på "Till betalning" utan ikryssat samtycke (2026-12-04). Trycket
+   * öppnar aldrig kassan; beskedet om rutan visas. gang räknar trycken utan
+   * kryss i samma visning av köpsteget (1, 2, 3 ...). plats är köpstegets
+   * ?plats=, null utan.
+   */
+  kop_utan_samtycke: { plan: PlanKey; plats: string | null; gang: number; kampanj: string | null }
   checkout_started: { plan: PlanKey; length: PlanLength; kampanj?: string | null }
   /* Kampanjerna (lib/kampanj). Raden visad och klickad, publikt och
      inloggat, och kassans besked när priset bytts medan köpsteget var öppet. */

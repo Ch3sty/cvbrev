@@ -71,8 +71,29 @@
    --koppar-ink är ljus i mörkt läge och gjorde klacken ljusare än knappen. */
 .kop-knapp.kop-knapp-full[aria-disabled="true"] { opacity: 1; cursor: pointer; }
 .kop-fot.kop-pamind .kop-samtycke { border-color: var(--koppar-ink); box-shadow: 0 0 0 4px var(--koppar-mjuk); }
-.kop-fot.kop-pamind .kop-samtycke input { outline: 2px solid var(--koppar-ink); outline-offset: 2px; border-radius: 3px; }
+.kop-fot.kop-pamind .kop-samtycke input { outline: 3px solid var(--koppar-ink); outline-offset: 2px; border-radius: 3px; }
 .kop-fot.kop-pamind .kop-hjalp { color: var(--ink-1); font-weight: 700; }
+/* Beskedet vid knappen efter ett tryck utan kryss (brief-nivakoll-saljkort
+   avsnitt 9). Mellan rutan och knappen på telefon, ovanför knappen i högra
+   spalten på dator. Pilen pekar mot rutan: upp på telefon, vänster på dator. */
+.kop-besked-region:empty { display: none; }
+.kop-besked { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; align-items: center; margin: 0; padding: 10px 14px 10px 10px; border-radius: 14px; background: var(--koppar-mjuk); border: 2px solid #F0C29F; color: var(--ink-1); font-size: 15px; line-height: 20px; font-weight: 600; }
+.kop-besked-ikon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #A8491A; color: #fff; }
+.kop-besked-dator { display: none; }
+/* Ett kort ryck i sidled per tryck, två svängningar på 300 ms. Två likadana
+   animationer växlar med data-ryck, så att den spelas igen vid nästa tryck. */
+@keyframes kop-ryck-a { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+@keyframes kop-ryck-b { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+.kop-samtycke[data-ryck="0"] { animation: kop-ryck-a 300ms ease-in-out 1; }
+.kop-samtycke[data-ryck="1"] { animation: kop-ryck-b 300ms ease-in-out 1; }
+@media (prefers-reduced-motion: reduce) { .kop-samtycke[data-ryck] { animation: none; } }
+@media (min-width: 1024px) {
+  .kop-besked { font-size: 14px; line-height: 19px; }
+  .kop-besked-tel { display: none; }
+  .kop-besked-dator { display: inline; }
+  .kop-besked-ikon { width: 30px; height: 30px; }
+  .kop-besked-ikon svg { transform: rotate(-90deg); }
+}
 /* Samtycket i 14 px i telefon. Bara storleken, lydelsen är orörd. */
 @media (max-width: 1023px) { .kop-samtycke { font-size: 14px; line-height: 20px; } }
 /* Mörkt läge: den tomma rutan får en synlig kant mot det mörka papperet. */

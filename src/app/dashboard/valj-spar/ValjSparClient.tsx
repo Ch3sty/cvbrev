@@ -95,6 +95,12 @@ export default function ValjSparClient({
   // utseendet (släpp 1, 2026-11-23). Trycket kryssar aldrig rutan och öppnar
   // aldrig kassan, det flyttar fokus till rutan och sätter påminnelseläget.
   const [pamind, setPamind] = useState(false)
+  // Tryck utan kryss i den här visningen (beslutet 2026-12-04, brief avsnitt
+  // 9). Räknaren byter också nyckel på beskedet, så att skärmläsaren läser
+  // det igen vid varje tryck, och växlar rutans ryck mellan två likadana
+  // animationer så att det spelas en gång per tryck.
+  const [utanKryss, setUtanKryss] = useState(0)
+  const forstaBesked = useRef<number | null>(null)
   const rutaRef = useRef<HTMLInputElement | null>(null)
   // Kampanjen kan bytas av kassan (409 prisAndrat) om den börjar eller slutar
   // medan steget är öppet. Då visas det nya priset och rutan kryssas ur.
@@ -130,7 +136,11 @@ export default function ValjSparClient({
       if (checked) setPamind(false)
       if (checked && !samtyckeMatt.current) {
         samtyckeMatt.current = true
-        capture('consent_checked', { plan })
+        const vid = forstaBesked.current
+        capture(
+          'consent_checked',
+          vid != null ? { plan, efter_besked: true, ms_efter_besked: Math.max(0, Math.round(Date.now() - vid)) } : { plan }
+        )
       }
     },
     [plan]
@@ -180,12 +190,17 @@ export default function ValjSparClient({
   const tryckKop = useCallback(() => {
     if (busy) return
     if (!samtycke) {
+      const gang = utanKryss + 1
+      setUtanKryss(gang)
+      if (forstaBesked.current == null) forstaBesked.current = Date.now()
       setPamind(true)
       rutaRef.current?.focus()
+      // Mätningen väntar aldrig: capture() kastar inte och returnerar direkt.
+      capture('kop_utan_samtycke', { plan, plats: plats ?? null, gang, kampanj: kampanj?.nyckel ?? null })
       return
     }
     void tillKassan()
-  }, [busy, samtycke]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [busy, samtycke, utanKryss, plan, plats, kampanj]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const tillKassan = useCallback(async () => {
     if (!samtycke || busy) return
@@ -282,6 +297,8 @@ export default function ValjSparClient({
   // rulla: länken står då i den fasta foten. Den som kom från en betalvägg
   // eller ett mejl har länken kvar under korten.
   const gratisIFot = !plats
+  // Beskedet om rutan står efter ett tryck utan kryss, tills rutan kryssas.
+  const visaBesked = pamind && !samtycke
 
   return (
     <div data-rum="tran" className="contents">
@@ -294,8 +311,8 @@ export default function ValjSparClient({
         onExit={() => router.push('/dashboard')}
         banner={felBanner ? <div className="px-4 pt-4">{felBanner}</div> : undefined}
         footer={
-          <div className={`kop-fot${pamind && !samtycke ? ' kop-pamind' : ''}`}>
-            <label ref={villkorRef} className="kop-samtycke">
+          <div className={`kop-fot${visaBesked ? ' kop-pamind' : ''}`}>
+            <label ref={villkorRef} className="kop-samtycke" data-ryck={visaBesked ? utanKryss % 2 : undefined}>
               <input
                 ref={rutaRef}
                 type="checkbox"
@@ -306,6 +323,21 @@ export default function ValjSparClient({
               <span>{samtyckeVidKop(plan, new Date(), kampanj)}</span>
             </label>
             <div className="kop-betala">
+              {/* Regionen finns från början och fylls vid trycket, så att
+                  skärmläsaren läser beskedet. Nyckeln byts per tryck. */}
+              <div className="kop-besked-region" aria-live="assertive" aria-atomic="true">
+                {visaBesked ? (
+                  <p key={utanKryss} className="kop-besked" data-kop-besked="">
+                    <span className="kop-besked-ikon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" />
+                      </svg>
+                    </span>
+                    <span className="kop-besked-tel">{KOPSTEG.samtyckeBeskedTel}</span>
+                    <span className="kop-besked-dator">{KOPSTEG.samtyckeBeskedDator}</span>
+                  </p>
+                ) : null}
+              </div>
               <button
                 type="button"
                 className="kop-knapp kop-knapp-full"
@@ -316,7 +348,7 @@ export default function ValjSparClient({
                 {busy ? KOPSTEG.busy : KOPSTEG.primar(plan, kampanj)}
               </button>
               <p id="kop-hjalp" className="kop-hjalp" aria-live="polite">
-                {samtycke ? KOPSTEG.fotnot : KOPSTEG.samtyckeSparr}
+                {samtycke ? KOPSTEG.fotnot : visaBesked ? null : KOPSTEG.samtyckeSparr}
               </p>
             </div>
             {gratisIFot ? (
