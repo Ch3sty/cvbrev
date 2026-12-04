@@ -1,0 +1,83 @@
+{
+ "_om": "Innehållssvepet 2026-12-03 (docs/beslut-innehall-saas-lead-2026-12-03.md P1 och P3, ägarens beslut samma dag att allt går i ett svep). Bara tillägg: nya avsnitt med lösta uppgifter på sex testsidor och datablocket Så gick det på provet på fyra artiklar. Inga rubriker, länkar, FAQ-frågor eller metadata har tagits bort eller ändrats; befintliga rubriker ligger kvar i samma ordning. Läses av scripts/seo-diff-artiklar.ts.",
+ "RUBRIK_NY": [
+  {
+   "path": "/artiklar/deduktivt-induktivt-test",
+   "rubrik": "h2#tva-uppgifter-till-i-testformat-villkorskedja-och-syllogism Två uppgifter till i testformat: villkorskedja och syllogism",
+   "datum": "2026-12-03",
+   "skal": "P1: ny löst uppgift som tillagt avsnitt efter sidans befintliga exempel. Befintliga rubriker orörda."
+  },
+  {
+   "path": "/artiklar/deduktivt-induktivt-test",
+   "rubrik": "h3#villkorskedja-nar-slutet-inte-intraffar Villkorskedja: när slutet inte inträffar",
+   "datum": "2026-12-03",
+   "skal": "P1: ny löst uppgift som tillagt avsnitt efter sidans befintliga exempel. Befintliga rubriker orörda."
+  },
+  {
+   "path": "/artiklar/deduktivt-induktivt-test",
+   "rubrik": "h3#syllogism-inga-och-nagra-i-samma-uppgift Syllogism: inga och några i samma uppgift",
+   "datum": "2026-12-03",
+   "skal": "P1: ny löst uppgift som tillagt avsnitt efter sidans befintliga exempel. Befintliga rubriker orörda."
+  },
+  {
+   "path": "/artiklar/talserier",
+   "rubrik": "h2#en-talserie-till-i-i-provets-format-lost-steg-for-steg En talserie till i I-provets format, löst steg för steg",
+   "datum": "2026-12-03",
+   "skal": "P1: ny löst uppgift som tillagt avsnitt efter sidans befintliga exempel. Befintliga rubriker orörda."
+  },
+  {
+   "path": "/artiklar/ordforstaelse-test",
+   "rubrik": "h2#ett-ord-till-pa-expertniva-lost-steg-for-steg Ett ord till på expertnivå, löst steg för steg",
+   "datum": "2026-12-03",
+   "skal": "P1: ny löst uppgift som tillagt avsnitt efter sidans befintliga exempel. Befintliga rubriker orörda."
+  },
+  {
+   "path": "/artiklar/aon-cut-e-test",
+   "rubrik": "h2#gapchallenge-pa-5x5-ett-svarare-exempel gapChallenge på 5x5: ett svårare exempel",
+   "datum": "2026-12-03",
+   "skal": "P1: ny löst uppgift som tillagt avsnitt efter sidans befintliga exempel. Befintliga rubriker orörda."
+  },
+  {
+   "path": "/artiklar/aon-cut-e-test",
+   "rubrik": "h3# Exempel 7: frågetecknet i ett rutnät med fem former",
+   "datum": "2026-12-03",
+   "skal": "P1: ny löst uppgift som tillagt avsnitt efter sidans befintliga exempel. Befintliga rubriker orörda."
+  },
+  {
+   "path": "/artiklar/logiska-tester",
+   "rubrik": "h2#en-uppgift-till-verbal-logik-med-tre-pastaenden En uppgift till: verbal logik med tre påståenden",
+   "datum": "2026-12-03",
+   "skal": "P1: ny löst uppgift som tillagt avsnitt efter sidans befintliga exempel. Befintliga rubriker orörda."
+  },
+  {
+   "path": "/artiklar/logiska-tester",
+   "rubrik": "h2#sa-gick-det-pa-provet Så gick det på provet",
+   "datum": "2026-12-03",
+   "skal": "P3: datablocket Så gick det på provet, nytt avsnitt, tillägg. Befintliga rubriker orörda."
+  },
+  {
+   "path": "/artiklar/arbetspsykologiska-tester",
+   "rubrik": "h2#ett-svarare-exempel-numeriskt-test-med-tabell Ett svårare exempel: numeriskt test med tabell",
+   "datum": "2026-12-03",
+   "skal": "P1: ny löst uppgift som tillagt avsnitt efter sidans befintliga exempel. Befintliga rubriker orörda."
+  },
+  {
+   "path": "/artiklar/matrigma-test",
+   "rubrik": "h2#sa-gick-det-pa-provet Så gick det på provet",
+   "datum": "2026-12-03",
+   "skal": "P3: datablocket Så gick det på provet, nytt avsnitt, tillägg. Befintliga rubriker orörda."
+  },
+  {
+   "path": "/artiklar/matrislogik-test-guide",
+   "rubrik": "h2#sa-gick-det-pa-provet Så gick det på provet",
+   "datum": "2026-12-03",
+   "skal": "P3: datablocket Så gick det på provet, nytt avsnitt, tillägg. Befintliga rubriker orörda."
+  },
+  {
+   "path": "/artiklar/logiktest-exempel-med-losningar",
+   "rubrik": "h2#sa-gick-det-pa-provet Så gick det på provet",
+   "datum": "2026-12-03",
+   "skal": "P3: datablocket Så gick det på provet, nytt avsnitt, tillägg. Befintliga rubriker orörda."
+  }
+ ]
+}
