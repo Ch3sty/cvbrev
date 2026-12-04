@@ -19,7 +19,10 @@
  */
 
 import Link from 'next/link'
-import { useCallback, useEffect, useState, type MouseEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
+import { capture } from '@/lib/analytics/events'
+import { useBetalvaggSynlig } from '@/hooks/useBetalvaggSynlig'
+import { useKampanjPris } from '@/components/kampanj/KampanjPrisKontext'
 import { KNAPP_PRIMAR_SMAL } from '@/components/shell/knappar'
 import { SALD_PLAN } from '@/lib/plans/plans'
 import { kopstegHref } from '@/lib/onboarding/steps'
@@ -52,16 +55,39 @@ function satt(typ: TestTypId | null) {
   }
 }
 
+/**
+ * Gratisraden med pris, sist på sidan för gratiskonton. Mätning sedan
+ * 2026-12-04, inom platsen testniva som köpknappen leder till, med kalla
+ * gratisrad: betalvagg_visad när raden ritas, betalvagg_i_bild när den kommer
+ * i bild och paywall_cta_clicked vid tryck.
+ */
 function GratisRad({ gratis }: { gratis: TesterV4Data['gratis'] }) {
+  const radRef = useRef<HTMLElement>(null)
+  const kampanj = useKampanjPris()
+  useBetalvaggSynlig(radRef, { plats: 'testniva', dagar_kvar: null, kalla: 'gratisrad' }, !gratis.premium)
   if (gratis.premium) return null
   const kvar = gratis.grundKvarIdag > 0
   return (
-    <section aria-label={kvar ? TESTER.gratis.rubrikKvar : TESTER.gratis.rubrikSlut} data-gratisrad={kvar ? 'kvar' : 'slut'} className="t3-radk t3-gratis">
+    <section ref={radRef} aria-label={kvar ? TESTER.gratis.rubrikKvar : TESTER.gratis.rubrikSlut} data-gratisrad={kvar ? 'kvar' : 'slut'} className="t3-radk t3-gratis">
       <span className="t3-radk-text">
         <b>{kvar ? TESTER.gratis.rubrikKvar : TESTER.gratis.rubrikSlut}</b>
         <small>{TESTER.gratis.text(kvar, gratis.pris.prisrad, gratis.pris.namn)}</small>
       </span>
-      <Link href={kopstegHref(SALD_PLAN, 'testniva')} className={`${KNAPP_PRIMAR_SMAL} shrink-0`}>
+      <Link
+        href={kopstegHref(SALD_PLAN, 'testniva')}
+        className={`${KNAPP_PRIMAR_SMAL} shrink-0`}
+        onClick={() =>
+          capture('paywall_cta_clicked', {
+            variant: 'testniva',
+            surface: typeof window === 'undefined' ? '' : window.location.pathname,
+            cta: 'primary',
+            plan: SALD_PLAN,
+            plats: 'testniva',
+            kampanj: kampanj?.nyckel ?? null,
+            kalla: 'gratisrad',
+          })
+        }
+      >
         {gratis.pris.knapp || TESTER.gratis.knapp}
       </Link>
     </section>

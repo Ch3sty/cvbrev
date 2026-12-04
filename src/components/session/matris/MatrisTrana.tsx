@@ -15,7 +15,7 @@
  * startskärmen knappen "Gör Nivåkollen" och länken "Träna utan Nivåkollen".
  */
 
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import PaywallCard from '@/components/paywall/PaywallCard'
@@ -23,6 +23,7 @@ import { PremiumPrisradText } from '@/components/kampanj/KampanjPrisKontext'
 import { useDashboardData } from '@/contexts/DashboardDataContext'
 import type { Scope } from '@/lib/access/features'
 import { capture, type BetalvaggPlats } from '@/lib/analytics/events'
+import { useBetalvaggSynlig } from '@/hooks/useBetalvaggSynlig'
 import { fetchPassApi, type PassApi, type Sessionsvy } from '@/lib/traning/klient'
 import { familjNamn } from '@/lib/logicTestV7/familjer'
 import { NIVAKOLL_OMFANG, nivakollAntalTid } from '@/lib/nivakoll/omfang'
@@ -268,6 +269,9 @@ function TranaResultat({ m, betalande, datum, gaIgenom, lista, stang, nivaer }: 
   const familjPerId = new Map((m.vy.genomgang ?? []).map((g) => [g.id, g.family] as const))
   const harNiva = avslut.niva_fore != null || avslut.niva_efter != null
   const riktat = avslut.typ === 'riktat'
+  // Texten med pris efter passet (2026-12-04): bara visning, raden har ingen knapp.
+  const prisRef = useRef<HTMLParagraphElement>(null)
+  useBetalvaggSynlig(prisRef, { plats: 'efter_pass', dagar_kvar: null, test_kind: 'matris', lage: 'trana' }, !betalande && (harNiva || riktat))
   return (
     <Resultatskarm
       lage="trana"
@@ -308,7 +312,7 @@ function TranaResultat({ m, betalande, datum, gaIgenom, lista, stang, nivaer }: 
           ? {
               titel: vm.status,
               extra: betalande ? null : (
-                <p className="mt-2 text-sm font-medium leading-5 text-ink-1">
+                <p ref={prisRef} className="mt-2 text-sm font-medium leading-5 text-ink-1">
                   Träningen på din nivå ingår i Premium. <PremiumPrisradText />
                 </p>
               ),
