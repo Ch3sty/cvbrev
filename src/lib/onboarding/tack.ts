@@ -59,6 +59,8 @@ const BETALVAGG_KLASS: Record<BetalvaggPlats, TackLage | 'tvetydig' | 'utan'> = 
   testresultat: 'tester',
   test_tak: 'tester',
   historik: 'tester',
+  // Bara mätning sedan 2026-12-04 (texten efter gratispasset har ingen knapp än).
+  efter_pass: 'tester',
   analys: 'cv',
   cv_export: 'cv',
   cv_export_word: 'cv',

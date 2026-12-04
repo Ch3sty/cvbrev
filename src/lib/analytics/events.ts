@@ -68,6 +68,18 @@ export type BetalvaggPlats =
   | 'smart_ton'
   /** Intervjuprovet i artiklarna, när den inloggade kvoten är slut. */
   | 'intervjuprov'
+  /**
+   * Texten med pris efter gratispasset i matrisens Träna (2026-12-04). Bara
+   * visning: raden har ingen knapp, så platsen har inga tryck och inga köp.
+   */
+  | 'efter_pass'
+
+/**
+ * Rummet en vägg med plats kvot står i (2026-12-04). Platsen kvot används av
+ * brevens veckokvot, testernas dagskvot och CV-byggarens förslag; rum skiljer
+ * dem åt utan att värdet kvot byts, så att historiken går att läsa vidare.
+ */
+export type KvotRum = 'brev' | 'tester' | 'cv'
 
 /** Varför prissidan öppnades. */
 export type PricingTrigger = 'quota_lock' | 'nav' | 'cta' | 'paywall'
@@ -373,6 +385,10 @@ export interface AnalyticsEvents {
     lage?: string
     /** Testtypen väggen gäller, samma värde som i betalvagg_visad (etapp 7). */
     test_kind?: string
+    /** Prisytan knappen satt i, samma värde som kalla i betalvagg_visad (2026-12-04). */
+    kalla?: string
+    /** Rummet när plats är kvot: brev, tester eller cv (2026-12-04). */
+    rum?: KvotRum
   } & Partial<TesterV4Kontext>
   /* Prissidan finns på två ytor: den publika /priser och den inloggade
      prenumerationsvyn (docs/plan-paket-och-onboarding.md, Fas 2D). surface
@@ -653,19 +669,16 @@ export interface AnalyticsEvents {
   pass_startat: { typ: 'pass' | 'riktat' | 'general'; variant: 'grund' | 'niva' }
   vet_inte_tryckt: { fraga_index: number }
   milstolpe_kvitto_visat: { nyckel: string }
-  betalvagg_visad: {
-    plats: BetalvaggPlats
-    dagar_kvar: number | null
-    /** Varifrån (riktlinjer-tester-v2 1.8): 'provrad' när provraden i Alla tester öppnade den. */
-    kalla?: string
-    /** Testtypen väggen gäller (övningsprovet sedan förut, alla testväggar från etapp 7 i testflödet). */
-    test_kind?: string
-    /** Sessionsramens läge (plan-testflode-2026-11-20 avsnitt 8.2): nivakoll, nivatest, trana, ovningsprov, iprov, personlighet. */
-    lage?: string
-    /** Kontots källa ('smakprov:<slug>', 'artikel:<slug>', 'hubb') och val, läggs på av capture(). */
-    konto_kalla?: string
-    mitt_test?: string
-  }
+  betalvagg_visad: BetalvaggExponering
+  /**
+   * Prisytan kom i bild (2026-12-04): minst halva ytan, eller halva
+   * fönstret när ytan är högre än så, låg inom synfältet. En gång per
+   * montering, aldrig när ytan aldrig syns (dold med CSS, utanför
+   * skärmen). Samma egenskaper som betalvagg_visad, som står kvar med sin
+   * tidpunkt: köpradens betalvagg_visad (plats matning) skjuts fortfarande
+   * när raden laddas, så att serien från före 2026-12-04 går att jämföra.
+   */
+  betalvagg_i_bild: BetalvaggExponering
   /* ---------------------------------------------- Rummen, våg 4
      rum_bytt vid varje byte mellan två rum (inte landningen), med varifrån
      bytet kom. korsreferens_klick när en rad i ett rum leder till ett annat.
@@ -771,6 +784,30 @@ export interface AnalyticsEvents {
   cv_suggestions_fetched: { tier: 'free' | 'premium'; cv_id: string; forsta_gangen: boolean; kalla: 'genomgang' | 'ditt_cv' }
 }
 
+/** Det betalvagg_visad och betalvagg_i_bild bär. */
+export interface BetalvaggExponering {
+  plats: BetalvaggPlats
+  dagar_kvar: number | null
+  /**
+   * Varifrån (riktlinjer-tester-v2 1.8): 'provrad' när provraden i Alla
+   * tester öppnade den. Sedan 2026-12-04 också prisytorna utan egen vägg,
+   * inom platsen deras köpknapp leder till: 'gratisrad' (Alla tester, plats
+   * testniva), 'premiumkort' (CV-mallarna, plats mall), 'kopruta'
+   * (CV-analysens genomgång, plats analys). Rader utan kalla är väggarna som
+   * mättes före 2026-12-04.
+   */
+  kalla?: string
+  /** Testtypen väggen gäller (övningsprovet sedan förut, alla testväggar från etapp 7 i testflödet). */
+  test_kind?: string
+  /** Sessionsramens läge (plan-testflode-2026-11-20 avsnitt 8.2): nivakoll, nivatest, trana, ovningsprov, iprov, personlighet. */
+  lage?: string
+  /** Rummet när plats är kvot: brev, tester eller cv (2026-12-04). */
+  rum?: KvotRum
+  /** Kontots källa ('smakprov:<slug>', 'artikel:<slug>', 'hubb') och val, läggs på av capture(). */
+  konto_kalla?: string
+  mitt_test?: string
+}
+
 /** Det varje händelse från sessionsramen bär (avsnitt 8.2). */
 export interface SessionHandelseBas {
   test_kind: string
@@ -855,7 +892,7 @@ let tomningSchemalagd = false
  * och "Mitt test" ur jc_kontokalla läggs på betalväggens två händelser, utan
  * att varje vägg behöver läsa planen själv.
  */
-const MED_KONTOKALLA = new Set(['betalvagg_visad', 'paywall_cta_clicked'])
+const MED_KONTOKALLA = new Set(['betalvagg_visad', 'betalvagg_i_bild', 'paywall_cta_clicked'])
 
 function medKontokalla(event: string, properties?: Record<string, unknown>): Record<string, unknown> | undefined {
   if (!MED_KONTOKALLA.has(event)) return properties

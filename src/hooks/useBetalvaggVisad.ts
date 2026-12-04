@@ -8,16 +8,20 @@
  * Refen överlever omritningar och StrictMode:s dubbelkörning, så nämnaren i
  * vägg till köp blir rätt. aktiv=false skjuter ingenting (kontot har
  * funktionen, eller väggen ritas inte).
+ *
+ * rum (2026-12-04): rummet när platsen är kvot (brev, tester eller cv).
+ * Läggs bara på för plats kvot.
  */
 
 import { useEffect, useRef } from 'react'
-import { capture, type BetalvaggPlats } from '@/lib/analytics/events'
+import { capture, type BetalvaggPlats, type KvotRum } from '@/lib/analytics/events'
+import { kvotRum } from '@/lib/analytics/kvotRum'
 
-export function useBetalvaggVisad(plats: BetalvaggPlats, aktiv = true, dagarKvar: number | null = null): void {
+export function useBetalvaggVisad(plats: BetalvaggPlats, aktiv = true, dagarKvar: number | null = null, rum: KvotRum | null = null): void {
   const skickad = useRef(false)
   useEffect(() => {
     if (!aktiv || skickad.current) return
     skickad.current = true
-    capture('betalvagg_visad', { plats, dagar_kvar: dagarKvar })
-  }, [aktiv, plats, dagarKvar])
+    capture('betalvagg_visad', { plats, dagar_kvar: dagarKvar, ...kvotRum(plats, rum) })
+  }, [aktiv, plats, dagarKvar, rum])
 }
