@@ -809,9 +809,26 @@ export type AnalyticsEventName = keyof AnalyticsEvents
  */
 type PosthogKlient = {
   __loaded?: boolean
-  capture: (event: string, properties?: Record<string, unknown>) => void
+  capture: (
+    event: string,
+    properties?: Record<string, unknown>,
+    options?: { send_instantly?: boolean; transport?: 'XHR' | 'fetch' | 'sendBeacon' }
+  ) => void
   identify: (id: string, properties?: Record<string, unknown>) => void
 }
+
+/**
+ * Händelser som skickas precis innan sidan lämnas för en annan domän.
+ *
+ * posthog-js samlar annars händelser i en kö som töms var tredje sekund.
+ * checkout_started skjuts på raden före hoppet till Stripe, och då fanns
+ * ingen sida kvar som kunde tömma kön: adminens "Gick till kassan" visade 3
+ * på 28 dagar medan ungefär 5 köp gjordes (2026-12-04). De här händelserna
+ * går därför förbi kön och skickas med sendBeacon, som webbläsaren levererar
+ * även när sidan stängs. Anropet väntar inte på något svar, så köpet kan
+ * aldrig bli hängande på mätningen.
+ */
+export const SKICKAS_DIREKT: ReadonlySet<string> = new Set(['checkout_started'])
 
 function posthogKlient(): PosthogKlient | null {
   if (typeof window === 'undefined') return null
@@ -857,6 +874,10 @@ function medKontokalla(event: string, properties?: Record<string, unknown>): Rec
 
 function skicka(ph: PosthogKlient, event: string, properties?: Record<string, unknown>): void {
   try {
+    if (SKICKAS_DIREKT.has(event)) {
+      ph.capture(event, medKontokalla(event, properties), { send_instantly: true, transport: 'sendBeacon' })
+      return
+    }
     ph.capture(event, medKontokalla(event, properties))
   } catch {
     // Mätning får aldrig kasta vidare.
