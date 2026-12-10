@@ -39,3 +39,5 @@ export const PersonligtBrevExampleUtbildning = dynamic(() => import('@/component
 export const Intervjuprov = dynamic(() => import('@/components/artiklar/intervjuprov/Intervjuprov'))
 // Personlighetsprovet ritas i två personlighetsartiklar (docs/design/rod-trad-prov-spec-2026-09-24.md).
 export const Personlighetsprov = dynamic(() => import('@/components/artiklar/personlighetsprov/Personlighetsprov'))
+// Sök ditt yrke i artikeln om säkra yrken och AI (AiExponeringTabell.tsx skickar in de första raderna).
+export const AiExponeringTabellKlient = dynamic(() => import('@/components/artiklar/AiExponeringTabellKlient'))

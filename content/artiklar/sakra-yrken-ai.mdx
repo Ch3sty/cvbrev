@@ -1,0 +1,437 @@
+---
+title: "Säkra yrken och AI: se hur exponerat ditt yrke är, med data för 429 svenska yrken"
+seoTitle: "Säkra yrken och AI: så exponerade är 429 svenska yrken"
+date: "2027-01-12"
+updated: "2027-01-12"
+description: "Vilka yrken är säkra från AI? Sök fram ditt bland 429 svenska yrken och se exponering, antal anställda och jobbchans. Data från SCB, ILO och AF."
+author: "Teamet på jobbcoach.ai"
+image: "/images/artiklar/sakra-yrken-ai-v2.webp"
+imageAlt: "TODO-BILD: säkra yrken och AI, de fyra fälten med hög och låg AI-exponering och växande och krympande yrken"
+tags: ["säkra yrken AI", "AI och jobben", "yrken som försvinner", "yrken AI inte kan ersätta", "framtidssäkra yrken", "AI-exponering", "framtidsyrken", "arbetsmarknad", "karriärval"]
+faq:
+  - question: "Vilka yrken är säkra från AI?"
+    answer: "Inget yrke är helt säkert, men yrken med mycket fysiskt arbete, omsorg och kontakt med människor har lägst exponering för generativ AI enligt ILO:s index från 2025. Bland de 429 svenska yrkena räknar vi 318 som lågt exponerade, till exempel städare, undersköterskor, sjuksköterskor, kockar, elektriker och snickare. Låg exponering betyder att AI kan utföra en liten del av arbetsuppgifterna. Det säger inget om hur efterfrågan på yrket utvecklas av andra skäl."
+  - question: "Vilka yrken försvinner på grund av AI?"
+    answer: "Det vet ingen än. Det som går att mäta är vilka yrken som är högt exponerade och vilka som krymper. Av de 76 högt exponerade yrkena har 40 vuxit i antal anställda och 8 krympt, bland dem ekonomiassistenter, skattehandläggare och översättare. Om krympningen beror på AI går inte att utläsa ur siffrorna. ILO skriver att den troligaste följden är att jobben förändras, men också att effektivare arbete kan betyda att det behövs färre personer."
+  - question: "Vilka jobb kan AI inte ersätta?"
+    answer: "Jobb där en stor del av uppgifterna kräver att du är på plats, använder händerna eller tar hand om människor. I ILO:s index får till exempel städare, svetsare, fordonsmekaniker, poliser och vårdpersonal låga värden. Även Microsofts studie, där bolaget är egen part, ger lägst tillämpbarhet för yrken med fysiskt arbete, maskiner och direkt kontakt med människor."
+  - question: "Vad betyder det att ett yrke är exponerat för AI?"
+    answer: "Att generativ AI tekniskt skulle kunna utföra en del av yrkets arbetsuppgifter. ILO har gett varje uppgift ett värde mellan 0 och 1 och räknat ett medelvärde per yrke. Det är ett mått på teknisk möjlighet, inte på hur många som förlorar jobbet. ILO skriver själv att siffrorna visar exponering och inte den faktiska effekten på sysselsättningen."
+  - question: "Varför säger Arbetsförmedlingen och ILO olika saker om samma yrke?"
+    answer: "De mäter olika saker vid olika tidpunkter. Arbetsförmedlingens analys från juni 2020, före ChatGPT, bedömde all automatisering, även robotar och maskiner, och publicerades bara för 43 yrkesgrupper. ILO:s index från 2025 mäter bara generativ AI och görs per yrke. Därför ger AF högre grad till maskinoperatörer och montörer, medan ILO ger hög exponering till controller, revisorer och journalister. Vi har 75 yrken där källorna pekar åt motsatta håll."
+  - question: "Hur hittar jag mitt yrke i tabellen?"
+    answer: "Skriv yrkets namn eller den fyrsiffriga SSYK-koden i sökfältet. Hittar du inte titeln du har på jobbet, sök på ett kortare ord, till exempel ekonom, säljare eller ingenjör, eftersom SCB grupperar yrken under bredare namn. Varje rad länkar till yrket på Jobbkartan och, för 41 yrken, till ett CV-exempel."
+---
+
+*Uppdaterad januari 2027. Källor: SCB:s yrkesregister (anställda 2024), ILO Working Paper 140 (maj 2025), Arbetsförmedlingens analys 2020:5 och Arbetsförmedlingens yrkesbarometer december 2026 (omgång 2026-2).*
+
+Frågan om vilka yrken som är säkra från AI får ofta svar i form av listor. Tio jobb som klarar sig, tio som försvinner. Listorna bygger sällan på data och nästan aldrig på svenska yrken.
+
+Vi har gjort tvärtom. Vi har tagit alla 429 yrken i den svenska yrkesklassificeringen, lagt ihop antalet anställda från SCB med ILO:s index över hur stor del av arbetsuppgifterna generativ AI skulle kunna utföra, och lagt till Arbetsförmedlingens bedömningar. Resultatet är en tabell där du kan söka fram ditt eget yrke, och en bild av arbetsmarknaden som är mer nyanserad än listorna.
+
+Det viktigaste först: att ett yrke är exponerat för AI betyder inte att det försvinner. Drygt hälften av de högt exponerade yrkena har vuxit.
+
+<div className="my-8 bg-slate-50 border border-slate-200 rounded-lg p-6">
+<h2 className="font-bold text-lg mb-3 mt-0">Snabbsvar: vilka yrken är säkra från AI?</h2>
+<p className="text-sm text-slate-700 mb-0">Inget yrke är helt säkert, men exponeringen skiljer sig mycket. Av 429 svenska yrken har 318 låg exponering för generativ AI enligt ILO:s index från 2025, bland dem vård och omsorg, bygg, hantverk, städ och restaurang. 76 yrken har hög exponering, nästan alla kontors- och expertyrken som ekonomiassistenter, controller, marknadsanalytiker, översättare och utvecklare. Hög exponering är inte detsamma som att jobben försvinner: 40 av de 76 högt exponerade yrkena har ökat i antal anställda och bara 8 har minskat. Exponering mäter vad AI tekniskt skulle kunna göra i yrket, inte vad som kommer att hända. Sök fram ditt eget yrke i tabellen nedan.</p>
+</div>
+
+## Vad betyder det att ett yrke är exponerat för AI?
+
+Exponering är ett mått på arbetsuppgifter, inte på jobb. ILO, FN:s arbetsorganisation, har brutit ner varje yrke i den internationella yrkesklassificeringen i sina uppgifter och gett varje uppgift ett värde mellan 0 och 1 för hur stor del av den som generativ AI skulle kunna utföra. Bedömningarna bygger bland annat på en enkät med 1 640 yrkesverksamma i Polen och på expertrundor. Yrkets värde är medelvärdet av uppgifterna.
+
+Sedan delar ILO in yrkena i nivåer efter hur högt medelvärdet är och hur mycket uppgifterna skiljer sig åt. Lägst ligger "ej exponerat" och "minimal exponering". Därefter kommer fyra gradienter. Gradient 1 betyder att yrket som helhet har låg exponering men att enstaka uppgifter är utsatta. Gradient 2 är en blandning där vissa uppgifter är exponerade och andra inte. I gradient 4, den högsta, kan de flesta uppgifterna i yrket enligt ILO göras av AI, och här hamnar framför allt kontorsyrken som dataregistrerare och bokföringsassistenter.
+
+ILO är tydlig med vad siffrorna inte säger. Måtten visar exponering och "not the actual impact on employment", alltså inte den faktiska effekten på sysselsättningen. Eftersom de flesta yrken består av uppgifter som kräver människor bedömer ILO att den troligaste följden är att jobben förändras. Men ILO lägger till att effektiviseringen kan göra att det behövs färre personer i vissa yrken. Båda sakerna gäller samtidigt.
+
+Två AI-bolag har gjort egna mätningar, och båda är egen part eftersom de säljer tekniken de mäter. Microsofts forskare har räknat på hur tillämpbar AI är i olika yrken utifrån 200 000 samtal med Bing Copilot. De varnar uttryckligen för att läsa listan som en lista över jobb som försvinner: "This would be a mistake", eftersom följderna av ny teknik är svåra att förutse. Anthropic, som gör AI-assistenten Claude, mäter hur assistenten används i praktiken. I deras första mätning, från februari 2025, handlade 57 procent av användningen om att förstärka människors arbete och 43 procent om att automatisera hela uppgifter. Hela yrken som automatiserats syntes inte i deras data. I mätningen från november 2025 var fördelningen 52 och 45 procent. I trafiken via bolagets API, där företag bygger in assistenten i sina egna system, klassas däremot ungefär tre av fyra fall som automatisering.
+
+Kort sagt: exponering säger var förändringen kan komma. Hur stor den blir beror på hur arbetsgivarna använder tekniken.
+
+## Hur exponerat är ditt yrke? Sök i alla 429 yrken
+
+Tabellen visar varje yrke i SSYK 2012, den svenska yrkesklassificeringen. Sök på yrkets namn eller SSYK-kod, välj ett fält eller sortera. Varje rad länkar till yrket på Jobbkartan, där du ser var i landet jobben finns, och till ett CV-exempel när vi har ett för just det yrket.
+
+<AiExponeringTabell />
+
+Utvecklingen i tabellen är förändringen i antal anställda under 2020 till 2022 och 2023 till 2024, ihoplänkad. SCB ändrade statistiken 2023, så steget mellan 2022 och 2023 går inte att mäta. Hur vi har räknat står i metodrutan längre ner.
+
+## Vilka yrken är säkra och vilka försvinner? De fyra fälten
+
+För att få överblick har vi sorterat yrkena efter två frågor. Är yrket högt eller lågt exponerat enligt ILO? Och har antalet anställda vuxit eller krympt? Det ger fyra fält.
+
+<div className="overflow-x-auto my-6">
+<table className="w-full border-collapse my-6">
+  <thead>
+    <tr className="bg-slate-100">
+      <th className="border border-slate-300 px-3 py-3 text-left font-semibold">Fält</th>
+      <th className="border border-slate-300 px-3 py-3 text-right font-semibold">Yrken</th>
+      <th className="border border-slate-300 px-3 py-3 text-right font-semibold">Anställda 2024</th>
+      <th className="border border-slate-300 px-3 py-3 text-right font-semibold">Andel</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td className="border border-slate-300 px-3 py-3">Hög exponering, växande</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">40</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">537 833</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">10,9 %</td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-3">Hög exponering, krympande</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">8</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">70 184</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">1,4 %</td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-3">Låg exponering, växande</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">161</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">1 601 319</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">32,4 %</td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-3">Låg exponering, krympande</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">50</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">243 462</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">4,9 %</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+Andelen gäller alla 4 949 062 anställda 2024. Resten, drygt hälften av de anställda, hamnar utanför fälten, och det redovisar vi lika ärligt. 135 yrken är stabila: antalet anställda har ändrats mindre än fem procent åt något håll, och där finns stora yrken som undersköterskor och grundskollärare. 29 yrken är blandade, eftersom yrket motsvarar flera internationella yrkeskoder som hamnar på var sin sida om gränsen. Och 6 yrken saknar värde hos ILO, bland dem de tre militära.
+
+Ett yrke räknas som växande om antalet anställda har ökat med minst fem procent och som krympande om det har minskat med minst fem procent. Tänk på att 2020 var ett pandemiår, vilket påverkar jämförelsen i bland annat restaurang, resor och vård.
+
+### Hög exponering, växande: 40 yrken
+
+Det största fältet bland de högt exponerade är det som växer. Här finns de yrken som AI-debatten oftast handlar om, och antalet anställda har ökat i dem alla.
+
+<div className="overflow-x-auto my-6">
+<table className="w-full border-collapse my-6">
+  <thead>
+    <tr className="bg-slate-100">
+      <th className="border border-slate-300 px-3 py-3 text-left font-semibold">Yrke</th>
+      <th className="border border-slate-300 px-3 py-3 text-right font-semibold">Anställda 2024</th>
+      <th className="border border-slate-300 px-3 py-3 text-right font-semibold">Utveckling</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td className="border border-slate-300 px-3 py-3">Mjukvaru- och systemutvecklare m.fl.</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">110 299</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">+11,3 %</td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-3">Lednings- och organisationsutvecklare</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">50 274</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">+15,3 %</td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-3">Systemanalytiker och IT-arkitekter m.fl.</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">28 806</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">+22,5 %</td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-3">Marknadsanalytiker och marknadsförare m.fl.</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">28 113</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">+16,3 %</td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-3">Personal- och HR-specialister</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">27 320</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">+18,6 %</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+Mjukvaruutvecklare är ett bra exempel på varför yrken visas som spann. Det svenska yrket motsvarar flera internationella koder, och ILO:s värden för dem går från 0,49 till 0,60, alltså från gradient 2 till gradient 4. Arbetsförmedlingens yrkesbarometer bedömer möjligheterna till arbete som medelstora och räknar med att efterfrågan på fem års sikt är oförändrad. Hög exponering och fler anställda går alltså att förena, åtminstone hittills.
+
+### Hög exponering, krympande: 8 yrken
+
+Det minsta fältet. Här möts hög exponering och färre anställda.
+
+<div className="overflow-x-auto my-6">
+<table className="w-full border-collapse my-6">
+  <thead>
+    <tr className="bg-slate-100">
+      <th className="border border-slate-300 px-3 py-3 text-left font-semibold">Yrke</th>
+      <th className="border border-slate-300 px-3 py-3 text-right font-semibold">Anställda 2024</th>
+      <th className="border border-slate-300 px-3 py-3 text-right font-semibold">Utveckling</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td className="border border-slate-300 px-3 py-3">Ekonomiassistenter m.fl.</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">38 235</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">−7,6 %</td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-3">Brevbärare och postterminalarbetare</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">13 116</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">−7,9 %</td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-3">Gruppledare för kontorspersonal</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">7 129</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">−5,4 %</td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-3">Skattehandläggare</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">3 935</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">−19,3 %</td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-3">Översättare, tolkar och lingvister m.fl.</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">2 979</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">−8,7 %</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+Ekonomiassistenter är det tydligaste exemplet i hela datan. ILO ger yrket 0,64, gradient 4, och Arbetsförmedlingen placerade redan 2020 yrkesgruppen i högre grad av automatisering. Här är källorna överens. Brevbärare visar samtidigt varför fältet inte är en lista över AI-effekter: siffrorna säger att yrket är exponerat och krymper, inte varför det krymper.
+
+### Låg exponering, växande: 161 yrken
+
+Det största fältet, med nästan en tredjedel av alla anställda. Det är yrken som AI-listorna brukar kalla säkra, och här har antalet anställda också ökat.
+
+<div className="overflow-x-auto my-6">
+<table className="w-full border-collapse my-6">
+  <thead>
+    <tr className="bg-slate-100">
+      <th className="border border-slate-300 px-3 py-3 text-left font-semibold">Yrke</th>
+      <th className="border border-slate-300 px-3 py-3 text-right font-semibold">Anställda 2024</th>
+      <th className="border border-slate-300 px-3 py-3 text-right font-semibold">Utveckling</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td className="border border-slate-300 px-3 py-3">Butikssäljare, dagligvaror</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">102 089</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">+7,1 %</td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-3">Städare</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">92 925</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">+11,2 %</td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-3">Restaurang- och köksbiträden m.fl.</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">88 593</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">+11,1 %</td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-3">Vårdare, boendestödjare</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">84 495</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">+9,8 %</td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-3">Grundutbildade sjuksköterskor</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">55 767</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">+6,1 %</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+Längre ner i fältet finns kockar, elevassistenter, installations- och serviceelektriker och civilingenjörer. Övriga civilingenjörsyrken har vuxit med 21,9 procent och har ett ILO-värde på 0,30, ej exponerat. Att ett yrke kräver lång utbildning gör det alltså inte automatiskt exponerat.
+
+### Låg exponering, krympande: 50 yrken
+
+Här har antalet anställda minskat trots att AI kan göra en liten del av arbetsuppgifterna. Förklaringen får sökas någon annanstans.
+
+<div className="overflow-x-auto my-6">
+<table className="w-full border-collapse my-6">
+  <thead>
+    <tr className="bg-slate-100">
+      <th className="border border-slate-300 px-3 py-3 text-left font-semibold">Yrke</th>
+      <th className="border border-slate-300 px-3 py-3 text-right font-semibold">Anställda 2024</th>
+      <th className="border border-slate-300 px-3 py-3 text-right font-semibold">Utveckling</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td className="border border-slate-300 px-3 py-3">Fastighetsskötare</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">43 290</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">−8,8 %</td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-3">Ingenjörer och tekniker inom elektroteknik</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">26 522</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">−22,6 %</td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-3">Buss- och spårvagnsförare</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">24 632</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">−7,4 %</td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-3">Poliser</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">19 748</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">−6,1 %</td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-3">Behandlingsassistenter och socialpedagoger m.fl.</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">18 147</td>
+      <td className="border border-slate-300 px-3 py-3 text-right">−9,8 %</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+Fältet är en påminnelse om att yrken kan krympa av många skäl: konjunkturen, organisationsförändringar, nya sätt att klassa yrken och, för en del industriyrken, automatisering med maskiner. Fordonsmontörer och processoperatörer inom pappersindustrin finns här, och för dem bedömde Arbetsförmedlingen 2020 en högre grad av automatisering.
+
+## Varför ger Arbetsförmedlingen och ILO olika svar för samma yrke?
+
+Den svenska automatiseringsbedömning som oftast citeras är Arbetsförmedlingens analys 2020:5 från juni 2020. Den gjordes före ChatGPT och skattade hur stor del av arbetstiden i varje yrke som kan automatiseras till 2030. Rapportens huvudresultat var att 21 procent av de arbetade timmarna automatiseras på tio år. Metoden kom från McKinsey Global Institute och räknade med all automatisering, alltså även robotar och maskiner. Resultatet publicerades bara för 43 större yrkesgrupper, i tre steg: högre, måttlig och lägre grad. I tabellen gäller AF:s värde därför hela yrkesgruppen, inte det enskilda yrket.
+
+ILO:s index från 2025 mäter bara generativ AI och görs per yrke. Därför pekar källorna ibland åt olika håll. Vi markerar ett yrke som oense när AF sa högre grad och ILO ger låg exponering, eller tvärtom. Det gäller 75 yrken: 52 åt det ena hållet och 23 åt det andra. Här är de tydligaste exemplen.
+
+<div className="overflow-x-auto my-6">
+<table className="w-full border-collapse my-6">
+  <thead>
+    <tr className="bg-slate-100">
+      <th className="border border-slate-300 px-3 py-3 text-left font-semibold">Yrke</th>
+      <th className="border border-slate-300 px-3 py-3 text-left font-semibold">AF 2020</th>
+      <th className="border border-slate-300 px-3 py-3 text-left font-semibold">ILO 2025</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td className="border border-slate-300 px-3 py-3">Marknadsanalytiker och marknadsförare m.fl.</td>
+      <td className="border border-slate-300 px-3 py-3">Lägre grad</td>
+      <td className="border border-slate-300 px-3 py-3">0,50 till 0,55, gradient 3</td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-3">Controller</td>
+      <td className="border border-slate-300 px-3 py-3">Lägre grad</td>
+      <td className="border border-slate-300 px-3 py-3">0,51, gradient 3</td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-3">Revisorer m.fl.</td>
+      <td className="border border-slate-300 px-3 py-3">Lägre grad</td>
+      <td className="border border-slate-300 px-3 py-3">0,51, gradient 3</td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-3">Journalister m.fl.</td>
+      <td className="border border-slate-300 px-3 py-3">Lägre grad</td>
+      <td className="border border-slate-300 px-3 py-3">0,54, gradient 3</td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-3">Finansanalytiker och investeringsrådgivare m.fl.</td>
+      <td className="border border-slate-300 px-3 py-3">Lägre grad</td>
+      <td className="border border-slate-300 px-3 py-3">0,57 till 0,62, gradient 3 till 4</td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-3">Maskinställare och maskinoperatörer, metallarbete</td>
+      <td className="border border-slate-300 px-3 py-3">Högre grad</td>
+      <td className="border border-slate-300 px-3 py-3">0,18, ej exponerat</td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-3">Motorfordonsmekaniker och fordonsreparatörer</td>
+      <td className="border border-slate-300 px-3 py-3">Högre grad</td>
+      <td className="border border-slate-300 px-3 py-3">0,13 till 0,18, ej exponerat</td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-3">Underhållsmekaniker och maskinreparatörer</td>
+      <td className="border border-slate-300 px-3 py-3">Högre grad</td>
+      <td className="border border-slate-300 px-3 py-3">0,17, ej exponerat</td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-3">Svetsare och gasskärare</td>
+      <td className="border border-slate-300 px-3 py-3">Högre grad</td>
+      <td className="border border-slate-300 px-3 py-3">0,13, ej exponerat</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+Oenigheten är väntad och betyder inte att någon av källorna har fel. Arbetsförmedlingen räknade med maskiner och robotar, som slår mot industrijobb. ILO mäter generativ AI, som slår mot kontors- och expertjobb. Arbetsförmedlingen bedömde dessutom hela yrkesgrupper och gjorde det före genombrottet för generativ AI.
+
+Det som har hänt sedan dess syns delvis i Arbetsförmedlingens senaste yrkesbarometer från december 2026. Ordet AI förekommer inte i den, men för bland andra revisorer, controllrar och journalister står det, för hela landet eller något län, att efterfrågan väntas minska "delvis till följd av teknisk utveckling och automatisering". Journalister och marknadsanalytiker har enligt barometern små möjligheter till arbete i dag. Arbetsförmedlingens yrkesvägledning Hitta yrken visar möjligheterna till arbete och hur efterfrågan väntas utvecklas, men inget mått på AI-exponering. Det är därför vi har lagt ihop källorna här.
+
+## Hur läser du ditt eget yrke i tabellen?
+
+Börja med fältet, men stanna inte där. Fyra saker är värda att titta på.
+
+**ILO-värdet och nivån.** Värdet är medelvärdet av yrkets uppgifter, mellan 0 och 1. Från 0,4 och uppåt hamnar yrket i regel i gradient 2 eller högre, beroende på hur mycket uppgifterna skiljer sig åt, och då räknar vi det som högt exponerat. Står det ett spann, till exempel 0,14 till 0,25, motsvarar det svenska yrket flera internationella yrkeskoder. ILO säger inget om hur många svenskar som gör vilken sorts arbete inom yrket, så vi visar spannet i stället för att hitta på ett medelvärde.
+
+**Utvecklingen.** Ett yrke med hög exponering som ändå växer har ofta fått nya arbetsuppgifter eller mer efterfrågan. Ett yrke med låg exponering som krymper kan påverkas av helt andra saker än AI.
+
+**Yrkesbarometern.** Arbetsförmedlingen bedömer möjligheterna till arbete nu, i tre steg från små till stora, och om efterfrågan på arbetskraft väntas öka, vara oförändrad eller minska på fem års sikt. Det är en bedömning av efterfrågan, inte av hur lätt det är att få jobb om fem år. Barometern täcker 210 av de 429 yrkena, men de 210 har 3,85 av 4,95 miljoner anställda.
+
+**Om AF och ILO är oense.** Då vet du att yrket påverkas på olika sätt av maskiner och av generativ AI, och att det lönar sig att läsa båda kolumnerna.
+
+Läs sedan ditt eget jobb mot yrket. Två personer med samma yrkeskod kan ha väldigt olika arbetsdagar. En controller som mest sammanställer rapporter har en annan exponering än en som mest förhandlar budget med chefer. Skriv upp dina vanligaste uppgifter och fråga dig vilka av dem som består av text, siffror och kod som går att lämna över, och vilka som kräver att du är på plats, fattar beslut eller har ansvar för människor.
+
+## Vad betyder hög exponering i praktiken?
+
+Det här vet vi, och det här vet vi inte. Det är lätt att blanda ihop.
+
+**Det här är mätt.** Antalet anställda per yrke, från SCB. I 40 av de 76 högt exponerade yrkena har antalet anställda vuxit, i 8 har det minskat. Tillväxtanalys och forskare vid Uppsala universitet såg i en rapport hösten 2026 inga tecken på en bred och snabb strukturomvandling i den samlade svenska ekonomin, men en svagare start för nyutexaminerade från de mest exponerade utbildningarna. Forskare vid Örebro universitet har mätt att sysselsättningen för 22 till 25-åringar i de mest exponerade yrkena fram till första halvåret 2025 minskade med 5,5 procent jämfört med mindre exponerade yrken. Ingen av rapporterna slår fast att AI är orsaken.
+
+**Det här bedömer källan.** ILO bedömer att jobben framför allt förändras, men att effektivare arbete kan minska behovet av personal. Anthropic, egen part, intervjuade folk på 58 amerikanska företag som är kunder hos bolaget. På två tredjedelar av företagen berättade de om minskad rekrytering på grund av AI, men bara två företag hade sett en tjänst försvinna så att någon förlorade jobbet. En person sammanfattade det: "We may not be firing, but we're not hiring." Det är amerikanska företag och inget representativt urval, men det pekar på var förändringen brukar synas först: i nyanställningarna, inte i uppsägningarna.
+
+**Det här vet ingen än.** Hur många jobb som försvinner i Sverige på grund av generativ AI. Ingen av källorna i den här artikeln gör en sådan prognos, och vi gör den inte heller. Arbetsförmedlingen skrev redan 2020 att det inte går att veta exakt hur många jobb som försvinner, eftersom beräkningen gäller andelen arbetstimmar som går att automatisera.
+
+För dig som söker jobb betyder hög exponering framför allt två saker. Arbetsgivaren kommer att fråga hur du arbetar med verktygen. Och de enklaste uppgifterna, de som nybörjare ofta fick lära sig på, blir färre. Det är skäl att visa i CV:t vad du gör som inte går att lämna över: bedömningar, ansvar, kontakter och resultat.
+
+## Vilka yrken är framtidssäkra?
+
+Om du väljer yrke eller funderar på att byta är låg exponering en faktor bland flera, inte ett facit. Tre råd utifrån datan.
+
+**Titta på efterfrågan, inte bara exponeringen.** I vår data har 46 yrken både stora möjligheter till arbete nu och en efterfrågan som väntas öka på fem års sikt, enligt yrkesbarometern. Inget av dem är högt exponerat. Bland dem finns sjuksköterskor, specialistläkare, tandläkare, elektriker, betongarbetare, kockar och personliga assistenter. Filtrera på Låg, växande eller Stabila i tabellen och titta i kolumnen för yrkesbarometern.
+
+**Räkna med att alla yrken ändras.** Även lågt exponerade yrken kan ha enstaka uppgifter som AI klarar. Gradient 1 betyder just det: yrket i stort är lågt exponerat, men vissa uppgifter är det inte. Butikssäljare inom dagligvaror, det största yrket i fältet Låg, växande, ligger där.
+
+**Välj en riktning du kan bygga vidare på.** Ett yrke med hög exponering kan vara rätt val om du är intresserad av området och lär dig använda verktygen. Det är där arbetet förändras snabbast, och där de som kan både faget och verktygen behövs.
+
+Hur du hittar ett yrke som passar dina intressen och styrkor går vi igenom i guiden om att [hitta rätt karriärväg](/artiklar/hitta-ratt-karriarvag). Funderar du på att byta bana senare i livet finns råd för varje ålder i artikeln om [karriärbyte i olika åldrar](/artiklar/karriarbyte-olika-aldrar), och vilka vägar som finns till en ny utbildning står i artikeln om [utbildning och omskolning vid karriärbyte](/artiklar/utbildning-omskolning-karriarbyte).
+
+<div className="my-8 bg-orange-50 border border-orange-200 rounded-lg p-6">
+<h2 className="font-bold text-lg mb-3 mt-0">Se ditt yrke på Jobbkartan</h2>
+<p className="text-sm text-slate-700 mb-3">På <a href="/jobbkartan">Jobbkartan</a> ser du hur många som arbetar i ditt yrke i varje län, vad yrket ger i lön och hur många lediga jobb och arbetslösa det finns där du bor. Varje rad i tabellen ovan öppnar yrket direkt på kartan.</p>
+<p className="text-sm text-slate-700 mb-0">När du vet vart du vill: för 41 av yrkena har vi ett färdigt <a href="/cv-exempel">CV-exempel</a> som visar hur du beskriver uppgifterna och resultaten som en rekryterare letar efter. Länken finns på yrkets rad i tabellen.</p>
+</div>
+
+<div className="my-8 bg-slate-50 border border-slate-200 rounded-lg p-6">
+<h2 className="font-bold text-lg mb-3 mt-0">Så har vi räknat</h2>
+<p className="text-sm text-slate-700 mb-3"><strong>Yrkena</strong> är alla 429 yrken i SSYK 2012 på fyrsiffrig nivå, samma som i Jobbkartan. <strong>Antal anställda</strong> kommer från SCB:s yrkesregister (tabell TAB4428, anställda med arbetsplats i Sverige, 2020 till 2024). SCB höjde åldersgränsen från 64 till 69 år 2023 och gav anställda som saknade yrke ett beräknat yrke. Därför länkar vi ihop förändringen 2020 till 2022 och 2023 till 2024; steget mellan 2022 och 2023 ingår inte. Växande betyder minst plus fem procent, krympande minst minus fem procent.</p>
+<p className="text-sm text-slate-700 mb-3"><strong>AI-exponeringen</strong> kommer från ILO Working Paper 140 (maj 2025). Vi har översatt ILO:s yrkeskoder (ISCO-08) till svenska yrken med SCB:s översättningsnyckel mellan SSYK 2012 och ISCO-08 (version 2016-09-05). 129 yrken har en egen kod, 162 delar kod med andra svenska yrken och får samma värde, och 138 motsvarar flera koder och visas som spann. ILO saknar värde för 6 yrken, och för 11 yrken saknas värde för någon av koderna; de är markerade som ofullständiga. Hög exponering betyder att alla yrkets koder ligger i gradient 2 till 4, låg att alla ligger i gradient 1 eller lägre. Annars är yrket blandat.</p>
+<p className="text-sm text-slate-700 mb-3"><strong>AF 2020</strong> är Arbetsförmedlingens analys 2020:5, bilaga 1, som bara redovisar 43 yrkesgrupper (tvåsiffrig SSYK). Värdet gäller gruppen. <strong>Yrkesbarometern</strong> är Arbetsförmedlingens omgång 2026-2 från december 2026, nationell bedömning. När ett svenskt yrke är flera barometeryrken med olika bedömning visas båda.</p>
+<p className="text-sm text-slate-700 mb-0"><strong>Licens för ILO-datan:</strong> Gmyrek, P., Berg, J., Kamiński, K., Konopczyński, F., Ładna, A., Nafradi, B., Rosłaniec, K. och Troszyński, M. (2025), <a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">Generative AI and Jobs: A Refined Global Index of Occupational Exposure</a>, ILO Working Paper 140, Genève: ILO, DOI 10.54394/HETP0387. Licens <a href="https://creativecommons.org/licenses/by/4.0/deed.sv">CC BY 4.0</a>. Bearbetning: översatt från ISCO-08 till SSYK 2012 och indelad i fält av jobbcoach.ai. Bearbetningen är inte granskad eller godkänd av ILO. SCB:s och Arbetsförmedlingens öppna data används med angivande av källa.</p>
+</div>
+
+<FAQContainer>
+
+  <FAQItem question="Vilka yrken är säkra från AI?">
+    Inget yrke är helt säkert, men yrken med mycket fysiskt arbete, omsorg och kontakt med människor har lägst exponering för generativ AI enligt ILO:s index från 2025. Bland de 429 svenska yrkena räknar vi 318 som lågt exponerade, till exempel städare, undersköterskor, sjuksköterskor, kockar, elektriker och snickare. Låg exponering betyder att AI kan utföra en liten del av arbetsuppgifterna. Det säger inget om hur efterfrågan på yrket utvecklas av andra skäl.
+  </FAQItem>
+
+  <FAQItem question="Vilka yrken försvinner på grund av AI?">
+    Det vet ingen än. Det som går att mäta är vilka yrken som är högt exponerade och vilka som krymper. Av de 76 högt exponerade yrkena har 40 vuxit i antal anställda och 8 krympt, bland dem ekonomiassistenter, skattehandläggare och översättare. Om krympningen beror på AI går inte att utläsa ur siffrorna. ILO skriver att den troligaste följden är att jobben förändras, men också att effektivare arbete kan betyda att det behövs färre personer.
+  </FAQItem>
+
+  <FAQItem question="Vilka jobb kan AI inte ersätta?">
+    Jobb där en stor del av uppgifterna kräver att du är på plats, använder händerna eller tar hand om människor. I ILO:s index får till exempel städare, svetsare, fordonsmekaniker, poliser och vårdpersonal låga värden. Även Microsofts studie, där bolaget är egen part, ger lägst tillämpbarhet för yrken med fysiskt arbete, maskiner och direkt kontakt med människor.
+  </FAQItem>
+
+  <FAQItem question="Vad betyder det att ett yrke är exponerat för AI?">
+    Att generativ AI tekniskt skulle kunna utföra en del av yrkets arbetsuppgifter. ILO har gett varje uppgift ett värde mellan 0 och 1 och räknat ett medelvärde per yrke. Det är ett mått på teknisk möjlighet, inte på hur många som förlorar jobbet. ILO skriver själv att siffrorna visar exponering och inte den faktiska effekten på sysselsättningen.
+  </FAQItem>
+
+  <FAQItem question="Varför säger Arbetsförmedlingen och ILO olika saker om samma yrke?">
+    De mäter olika saker vid olika tidpunkter. Arbetsförmedlingens analys från juni 2020, före ChatGPT, bedömde all automatisering, även robotar och maskiner, och publicerades bara för 43 yrkesgrupper. ILO:s index från 2025 mäter bara generativ AI och görs per yrke. Därför ger AF högre grad till maskinoperatörer och montörer, medan ILO ger hög exponering till controller, revisorer och journalister. Vi har 75 yrken där källorna pekar åt motsatta håll.
+  </FAQItem>
+
+  <FAQItem question="Hur hittar jag mitt yrke i tabellen?">
+    Skriv yrkets namn eller den fyrsiffriga SSYK-koden i sökfältet. Hittar du inte titeln du har på jobbet, sök på ett kortare ord, till exempel ekonom, säljare eller ingenjör, eftersom SCB grupperar yrken under bredare namn. Varje rad länkar till yrket på Jobbkartan och, för 41 yrken, till ett CV-exempel.
+  </FAQItem>
+
+</FAQContainer>
+
+---
+
+*Källor: [SCB, yrkesregistret med yrkesstatistik, Statistikdatabasen](https://www.statistikdatabasen.scb.se), SCB:s nyckel mellan SSYK 2012 och ISCO-08 (version 2016-09-05), [ILO Working Paper 140: Generative AI and Jobs, A Refined Global Index of Occupational Exposure (2025)](https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure), [Arbetsförmedlingen: Automatiseringen på den svenska arbetsmarknaden, analys 2020:5](https://arbetsformedlingen.se/statistik/yrkes--och-kompetensanalyser/automatiseringen-pa-den-svenska-arbetsmarknaden), [Arbetsförmedlingens yrkesbarometer, december 2026](https://arbetsformedlingen.se/statistik/yrkes--och-kompetensanalyser/yrkesbarometer), [Arbetsförmedlingen: Hitta yrken](https://arbetsformedlingen.se/for-arbetssokande/vilket-yrke-passar-dig/hitta-yrken), [Tillväxtanalys: Strukturomvandlingen och AI, rapport 2026:17](https://www.tillvaxtanalys.se/publikationer/rapport/rapportserien/strukturomvandligenochai.129145.html), [Lodefalk m.fl.: Same Storm, Different Boats, Örebro universitet (2026)](https://www.oru.se/globalassets/oru-sv/institutioner/hh/workingpapers/workingpapers2026/wp-2-2026.pdf), [Microsoft Research: Working with AI, Measuring the Applicability of Generative AI to Occupations (egen part)](https://arxiv.org/abs/2507.07935), [Anthropic Economic Index, februari 2025 (egen part)](https://www.anthropic.com/research/the-anthropic-economic-index), [Anthropic Economic Index, januari 2026 (egen part)](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report) och [Anthropic: Working with AI, november 2026 (egen part)](https://www.anthropic.com/research/working-with-ai).*

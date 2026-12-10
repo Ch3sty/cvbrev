@@ -72,6 +72,8 @@ import { MedKampanjPris } from '@/components/kampanj/Kampanj';
 import Signatur from '@/components/publikt/innehall/Signatur';
 import ArtikelFilm from '@/components/artiklar/ArtikelFilm';
 import ProvUtfall from '@/components/artiklar/ProvUtfall';
+// Sök ditt yrke i artikeln om säkra yrken och AI (serien AI och jobben, 2027-01).
+import AiExponeringTabell from '@/components/artiklar/AiExponeringTabell';
 // Matris- och serieuppgifterna i testartiklarna, testernas figurritare (2026-11-09).
 import { MatrisUppgift, MatrisFacit } from '@/components/artiklar/MatrisUppgift';
 // Talserier, spatial förmåga och ordförråd som lösta uppgifter (SEO-planen 2026-11-10).
@@ -526,6 +528,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         Traningsfilm: () => <ArtikelFilm slug={slug} />,
         // Datablocket Så gick det på provet (innehållsplanen P3). Rubriken står som ## i MDX.
         ProvUtfall: () => <ProvUtfall matning={{ yta: 'artikel', slug, cluster }} />,
+        AiExponeringTabell: AiExponeringTabell,
         MatrisUppgift: MatrisUppgift,
         MatrisFacit: MatrisFacit,
         TalserieUppgift: TalserieUppgift,
