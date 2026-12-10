@@ -45,3 +45,26 @@ Fem artiklar, publicering 12 januari till 11 februari 2027. Källorna finns i do
 - **Canaries-siffran:** ange version (19 procent i revisionen 12 augusti 2026).
 - **Egen part** (Anthropic, OpenAI, Microsoft, Amodei) och intresseorganisationer (Saco, Almega, Akavia, LO) markeras i texten när de citeras.
 - **Stoppregel:** om artikel 1 (sakra-yrken-ai) och artikel 3 (ai-och-jobben-forskningen) efter 90 dagar inte har gett några länkar eller omnämnanden i AI-svar, görs inget mer i spåret. Avläsning cirka 12 april och 27 april 2027.
+
+## Publicering (ändrat beslut 2026-12-10)
+
+**Publicerat 2026-12-10, alla fem på en gång.** Ägaren ersatte publiceringsordningen ovan (12 jan till 9 feb 2027) med samtidig publicering. `date` och `updated` är 2026-12-10 i alla fem, och datumraden överst säger "Uppdaterad december 2026". Länkförbudet framåt i serien gäller inte längre: alla länkar ur SEO-granskningens publiceringslista (docs/research/granskning-seo-2026-12-10.md, avsnitt 6) och copywriterns länkförslag ligger inne från start.
+
+Länkar som lades in 2026-12-10, utöver dem som skribenterna redan hade:
+
+- sakra-yrken-ai: till forskningen (Anthropics siffror över tid, och sist i "Det här vet ingen än"), nyexad (unga i de mest exponerade yrkena), bristyrken (efter 46 mot 51) och kommer-ai (sist i "Hur läser du ditt eget yrke i tabellen?").
+- bristyrken: till forskningen (sist i "Det här vet ingen än"), kommer-ai (efter tabellänken till sakra) och nyexad (efter CV-exemplen).
+- ai-och-jobben-forskningen: till kommer-ai och nyexad i "Vad betyder forskningen för dig som söker jobb?".
+- nyexad-ai-forsta-jobbet: till forskningen (definitionen av exponering) och kommer-ai (sist i "Vad skiljer dig från en AI ...").
+- kommer-ai-ta-mitt-jobb: till forskningen (definitionen av exponering).
+- Befintliga artiklar, bara tillägg, `updated` orörd: utbildning-omskolning-karriarbyte ("bristyrke" länkat), hitta-ratt-karriarvag (mening om bristyrken under framtidsyrken, utöver meningen om sakra som redan låg på grenen), byta-karriar-jobbsokande-guide ("bristyrken" länkat), cv-exempel-student-nyexaminerad (mening om nyexad i inledningen), datorkunskaper-cv (mening om kommer-ai efter AI-raden).
+
+## Kontrollera vid kvartalsuppdateringen
+
+- **Hitta yrken-raden i bristyrken.** I december 2026 visade Hitta yrken på grund av ett tekniskt problem inte den nya bedömningen. Stryk stycket när Hitta yrken visar barometern från december 2026 eller senare.
+- **Rekryteringssidorna i nyexad.** EY, SEB, Trafikverket (pausat program), EPSO och CGI: att testerna och ordningen i processen står kvar som vi beskriver dem, och att Trafikverkets program fortfarande är pausat.
+- **SCB-tabellen i nyexad.** Värdena (förankrade 6 och 12 månader efter examen) lästes via WebFetch; stäm av dem mot SCB:s sida.
+- **OpenAI:s Sverigesiffror** (16, 10, 33 och 41 procent i forskningen): kontrollera visuellt i OpenAI:s karta, de kommer ur en interaktiv figur.
+- **IMF-PDF:en** (komplementaritet, oktober 2023, och januari 2024) som kommer-ai och forskningen bygger på: att länken fungerar och att siffrorna står kvar.
+- **Jobbkartans kvartalsindex i djuplänkarna** i sakra-yrken-ai: mönstret godtar bara en siffra för kvartalet. Kartan har 9 kvartal (index 8); vid index 10 faller alla djuplänkar, även yrkessidornas, tillbaka till /jobbkartan utan vy.
+- **Yrkesbarometern** kommer i juni och december. Vid juniutgåvan 2027: uppdatera tabellerna i bristyrken och sakra, och byt "2027" i bristyrkens seoTitle till 2028 i januari 2028.
