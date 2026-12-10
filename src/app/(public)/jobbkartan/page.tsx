@@ -24,6 +24,7 @@ import { HjalteTal, JkTillbehor, KartScen, Tidrad } from '@/components/jobbkarta
 import JobbkartanKlient from '@/components/jobbkartan/JobbkartanKlient'
 import { FJALL, GEO, OVERSIKT, extrem, hamtaAnnonser, kon, rubrik, type JobbkartanData } from '@/lib/jobbkartan/data'
 import { fmt, kortLan, kvartalKort, kvartalNamn, manadNamn } from '@/lib/jobbkartan/karta'
+import { SERIEBROTT_AR, SERIEBROTT_FORKLARING } from '@/lib/jobbkartan/forandring'
 import { FREE_TIER_JOB_LIMIT } from '@/lib/jobmatching/freeLimit'
 import { talOrd } from '@/components/publikt/talord'
 import '@/components/jobbkartan/jobbkartan.css'
@@ -90,6 +91,7 @@ export default async function JobbkartanSida() {
   const kort = (k: string) => kortLan(D.lanNamn[k])
   const fragor = faqFor(D)
   const sistManad = D.manader[D.manader.length - 1]
+  const brottInne = D.ar.indexOf(SERIEBROTT_AR) > 1
 
   const dataset = {
     '@context': 'https://schema.org',
@@ -297,6 +299,10 @@ export default async function JobbkartanSida() {
                     <ul id="jk-utv-ner" />
                   </div>
                 </div>
+                {/* Fylls också av app.ts; servern ritar samma text så att inget flyttar sig. */}
+                <p className="liten" id="jk-utv-not" style={{ marginTop: 8 }}>
+                  {brottInne ? SERIEBROTT_FORKLARING : ''}
+                </p>
               </div>
             </div>
             {/* Kroken: från kartan till annonserna. h3, inte h2, så att rubrikträdet står kvar. */}
@@ -491,8 +497,11 @@ export default async function JobbkartanSida() {
                     snittet.
                   </li>
                   <li>
-                    <b>Växer och krymper</b> jämför antal anställda i länet {D.ar[D.ar.length - 1]} med {D.ar[0]}. Län med färre
-                    än 100 anställda i yrket utelämnas.
+                    <b>Växer och krymper</b> jämför antal anställda i länet {D.ar[0]} och {D.ar[D.ar.length - 1]}.
+                    {brottInne
+                      ? ` SCB ändrade statistiken ${SERIEBROTT_AR}: fler åldrar räknas och fler anställda har fått ett beräknat yrke. Därför räknar vi förändringen fram till ${D.ar[D.ar.indexOf(SERIEBROTT_AR) - 1]} och från ${SERIEBROTT_AR} var för sig och länkar ihop dem, som i artikeln om AI och yrken.`
+                      : ''}{' '}
+                    Län med färre än 100 anställda i yrket utelämnas.
                   </li>
                   <li>
                     <b>Lön</b> är medellön per månad, alla sektorer, senaste år med uppgift. Saknas uppgift visar vi det.

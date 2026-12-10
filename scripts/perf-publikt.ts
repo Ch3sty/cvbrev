@@ -16,6 +16,10 @@
  * LCP-elementet skrivs ut per sida (taggen, id eller klass och textens
  * början), så att det syns om samtycket har blivit sidans största element.
  *
+ * --bas https://www.jobbcoach.ai mäter en annan värd än localhost (en körning, få sidor:
+ * Vercels säkerhetskontroll utmanar täta anrop). --bredd 1440 sätter desktopbredden.
+ * När CLS är över noll skrivs elementen som flyttade sig ut.
+ *
  * --sidor mäter en fast lista i stället för GSC-urvalet, --desktop mäter i
  * 1280 × 800 utan strypning. Utöver LCP skrivs JavaScript (över nätet och
  * antal filer) och HTML rå (okomprimerad) ut, budgeten för den visuella
@@ -63,6 +67,7 @@ interface Matning {
   bytes: number;
   textLangd: number;
   lcpEl: string;
+  skift?: string[];
   jsKb: number;
   jsFiler: number;
   htmlRaKb: number;
@@ -70,7 +75,8 @@ interface Matning {
 
 async function main() {
   const port = arg('port', '8300')!;
-  const bas = `http://localhost:${port}`;
+  const bas = (arg('bas') ?? `http://localhost:${port}`).replace(/\/$/, '');
+  const bredd = Number(arg('bredd', '1280'));
   const korningar = Number(arg('korningar', '3'));
   const filter = arg('filter');
   const jsonUt = arg('json');
@@ -118,7 +124,7 @@ async function main() {
     const page = await browser.newPage();
     try {
       if (desktop) {
-        await page.setViewport({ width: 1280, height: 800 });
+        await page.setViewport({ width: bredd, height: 900 });
       } else {
         await page.emulate({
           viewport: { width: 412, height: 915, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
@@ -167,6 +173,16 @@ async function main() {
             if (!s.hadRecentInput) {
               const w = window as unknown as Record<string, number>;
               w.__cls = (w.__cls ?? 0) + (s.value ?? 0);
+              const källor = (e as PerformanceEntry & { sources?: Array<{ node?: Node | null; previousRect: DOMRectReadOnly; currentRect: DOMRectReadOnly }> }).sources ?? [];
+              const lista = ((window as unknown as Record<string, unknown>).__skift ??= []) as string[];
+              for (const k of källor) {
+                const el = k.node instanceof Element ? k.node : k.node?.parentElement;
+                lista.push(
+                  (s.value ?? 0).toFixed(4) + ' ' +
+                    (el ? el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.classList.length ? '.' + [...el.classList].slice(0, 3).join('.') : '') : '?') +
+                    ` y ${Math.round(k.previousRect.y)} till ${Math.round(k.currentRect.y)}, h ${Math.round(k.previousRect.height)} till ${Math.round(k.currentRect.height)}`,
+                );
+              }
             }
           }
         }).observe({ type: 'layout-shift', buffered: true });
@@ -190,6 +206,7 @@ async function main() {
           bytes: Math.round(resurser.reduce((a, r) => a + (r.transferSize || 0), 0) / 1024),
           textLangd: document.body.innerText.length,
           lcpEl: String((w as unknown as Record<string, unknown>).__lcpEl ?? ''),
+          skift: ((w as unknown as Record<string, unknown>).__skift as string[] | undefined) ?? [],
           jsKb: Math.round(
             resurser
               .filter((r) => r.initiatorType === 'script' || /\.js(\?|$)/.test(r.name))
@@ -208,7 +225,7 @@ async function main() {
   console.log(`Server: ${bas}   Körningar: ${korningar}   Sidor: ${sidor.length}`);
   console.log(
     desktop
-      ? 'Emulering: desktop 1280, utan strypning, utan inloggning\n'
+      ? `Emulering: desktop ${bredd}, utan strypning, utan inloggning\n`
       : 'Emulering: Pixel 7, 3x CPU-strypning, LTE (70 ms latens), utan inloggning\n'
   );
   console.log(samtycke ? 'Samtycke: redan svarat (cookie satt)\n' : 'Samtycke: ny besökare, cookie-raden i bild\n');
@@ -237,6 +254,7 @@ async function main() {
       bytes: median(korda.map((k) => k.bytes)),
       textLangd: median(korda.map((k) => k.textLangd)),
       lcpEl: korda[korda.length - 1].lcpEl,
+      skift: korda[korda.length - 1].skift,
       jsKb: median(korda.map((k) => k.jsKb)),
       jsFiler: median(korda.map((k) => k.jsFiler)),
       htmlRaKb: median(korda.map((k) => k.htmlRaKb)),
@@ -249,6 +267,7 @@ async function main() {
         `JS ${m.jsKb} kB/${m.jsFiler}  HTML rå ${m.htmlRaKb} kB`
     );
     console.log(`     LCP-element: ${m.lcpEl || '(inget)'}`);
+    if (m.cls > 0) for (const x of m.skift ?? []) console.log(`     skift: ${x}`);
   }
 
   await browser.close();

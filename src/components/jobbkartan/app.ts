@@ -22,6 +22,8 @@ import {
   uppdatera,
   type Projektor,
 } from '@/lib/jobbkartan/karta'
+import { forandringOverBrott, SERIEBROTT_FORKLARING, type Forandring } from '@/lib/jobbkartan/forandring'
+import { matcharSok } from '@/lib/yrkesSok'
 
 const DATA = '/jobbkartan/data'
 const SVGNS = 'http://www.w3.org/2000/svg'
@@ -79,6 +81,8 @@ const esc = (s: string) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'
 const stor = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 const procent = (n: number | null | undefined, dec = 0) => fmt(n, dec) + ' %'
+/** Förändring med tecken, hela procent: "+11 %", "-8 %". */
+const pct = (n: number | null | undefined) => (n == null ? '–' : Math.round(n) === 0 ? '0 %' : (n > 0 ? '+' : '') + fmt(n, 0) + ' %')
 function snygg(x: number) {
   const e = Math.pow(10, Math.floor(Math.log10(x)))
   const f = x / e
@@ -702,14 +706,17 @@ export function starta(rot: HTMLElement, D: JobbkartanData): () => void {
     })
     const rAndel = tot / totL
     const lq: Record<string, number | null> = {}, andel: Record<string, number> = {}, antal: Record<string, number> = {}, utv: Record<string, number | null> = {}
+    // Länens förändring länkas över SCB:s seriebrott 2023, som artikeldatan (forandring.ts).
+    let utvPeriod = null as Forandring | null
     const arsum = D.ar.map(() => 0)
     LAN.forEach((k, i) => {
       const n = a[i * AR + A] || 0
       antal[k] = n
       andel[k] = n / D.totLan[i][A]
       lq[k] = n >= 20 ? andel[k] / rAndel : null
-      const n0 = a[i * AR] || 0
-      utv[k] = n0 >= 100 && n >= 100 ? ((n - n0) / n0) * 100 : null
+      const u = forandringOverBrott(D.ar.map((_, j) => a[i * AR + j] || 0), D.ar, 100)
+      utv[k] = u ? u.procent : null
+      if (u) utvPeriod = u
       for (let j = 0; j < AR; j++) arsum[j] += a[i * AR + j] || 0
     })
     const topp = LAN.filter((k) => lq[k] != null).sort((p1, p2) => lq[p2]! - lq[p1]!)
@@ -726,7 +733,8 @@ export function starta(rot: HTMLElement, D: JobbkartanData): () => void {
         })
       }
     }
-    return { namn: y.namn, tot, lq, andel, antal, utv, topp, upp, ner: [...upp].reverse(), ar: arsum, kon: y.kon, lon, lonAr }
+    const riket = forandringOverBrott(arsum, D.ar)
+    return { namn: y.namn, tot, lq, andel, antal, utv, utvPeriod, riket, topp, upp, ner: [...upp].reverse(), ar: arsum, kon: y.kon, lon, lonAr }
   }
   type Fakta = ReturnType<typeof yrkeFakta>
   const lqSteg = (v: number | null) => (v == null ? 0 : v < 0.5 ? 1 : v < 0.85 ? 2 : v < 1.2 ? 3 : v < 1.7 ? 4 : 5)
@@ -747,7 +755,10 @@ export function starta(rot: HTMLElement, D: JobbkartanData): () => void {
           `<div class="huvud"><strong>${f.lq[kod] == null ? '–' : fmt(f.lq[kod], 1) + ' ×'}</strong><span>${f.lq[kod] == null ? 'för få anställda<br>för att jämföra' : 'jämfört med<br>landet'}</span></div>` +
           `<div class="rad"><span>Anställda ${D.ar[AR - 1]}</span><span>${fmt(f.antal[kod])}</span></div>` +
           `<div class="rad"><span>Andel av länets anställda</span><span>${procent(f.andel[kod] * 100, 2)}</span></div>` +
-          (f.utv[kod] != null ? `<div class="rad"><span>Sedan ${D.ar[0]}</span><span>${f.utv[kod]! >= 0 ? '+' : ''}${fmt(f.utv[kod], 0)} %</span></div>` : ''),
+          (f.utv[kod] != null && f.utvPeriod
+            ? `<div class="rad"><span>${f.utvPeriod.fran} till ${f.utvPeriod.till}${f.utvPeriod.lankad ? '*' : ''}</span><span>${pct(f.utv[kod])}</span></div>` +
+              (f.utvPeriod.lankad ? `<div class="tips-fot">*Justerat för SCB:s ändring 2023.</div>` : '')
+            : ''),
         x,
         y,
       )
@@ -844,15 +855,16 @@ export function starta(rot: HTMLElement, D: JobbkartanData): () => void {
       )
     })
     // Trenden i hela landet
-    const d0 = f.ar[0], dN = f.ar[AR - 1]
-    const delta = d0 ? ((dN - d0) / d0) * 100 : null
+    const dN = f.ar[AR - 1]
+    const r = f.riket
     const trend = $<SVGSVGElement>('jk-yrketrend')
     if (trend) linjeDiagram(trend, { W: 520, H: 180, R: 80, etiketter: D.ar, dec: 0, serier: [{ namn: 'Anställda i landet', v: f.ar, klass: 'serie-1' }] })
     $('jk-yrke-trend-rubrik')!.textContent = `Anställda i hela landet, ${D.ar[0]} till ${D.ar[AR - 1]}`
     $('jk-yrke-trend-text')!.innerHTML =
       `<b>${fmt(dN)} anställda ${D.ar[AR - 1]}</b>, ` +
-      (delta == null ? `ingen uppgift för ${D.ar[0]}` : `${delta >= 0 ? '+' : ''}${fmt(delta, 0)} % sedan ${D.ar[0]}`) +
-      '. Anställda med arbetsplats i länet, alla län summerade.'
+      (r == null ? 'förändringen går inte att räkna' : `${pct(r.procent)} från ${r.fran} till ${r.till}`) +
+      '. Anställda med arbetsplats i länet, alla län summerade.' +
+      (r?.lankad ? ` ${SERIEBROTT_FORKLARING} Hoppet i linjen mellan 2022 och 2023 kommer av ändringen, inte av fler jobb.` : '')
     // Kön
     const [m, kv] = f.kon
     const pk = m + kv ? (kv / (m + kv)) * 100 : 0
@@ -864,13 +876,15 @@ export function starta(rot: HTMLElement, D: JobbkartanData): () => void {
     const upp = $('jk-utv-upp')!, ner = $('jk-utv-ner')!
     upp.replaceChildren()
     ner.replaceChildren()
-    const rad = (k: string) => ht('li', {}, `<span>${esc(kort(k))}</span><b>${f.utv[k]! >= 0 ? '+' : ''}${fmt(f.utv[k], 0)} %</b>`)
+    const rad = (k: string) => ht('li', {}, `<span>${esc(kort(k))}</span><b>${pct(f.utv[k])}</b>`)
     f.upp.slice(0, 3).forEach((k) => upp.appendChild(rad(k)))
     f.ner.slice(0, 3).forEach((k) => ner.appendChild(rad(k)))
     if (!f.upp.length) upp.appendChild(ht('li', {}, '<span>För få anställda per län</span>'))
     const allaVaxer = f.ner.length > 0 && f.utv[f.ner[0]]! >= 0
     const allaKrymper = f.upp.length > 0 && f.utv[f.upp[0]]! < 0
-    const period = `${D.ar[0]} till ${D.ar[AR - 1]}`
+    const period = f.utvPeriod ? `${f.utvPeriod.fran} till ${f.utvPeriod.till}` : `${D.ar[0]} till ${D.ar[AR - 1]}`
+    const not = $('jk-utv-not')
+    if (not) not.textContent = f.utvPeriod?.lankad ? SERIEBROTT_FORKLARING : ''
     $('jk-utv-upp-h')!.textContent = (allaKrymper ? 'Krymper minst, ' : 'Växer mest, ') + period
     $('jk-utv-ner-h')!.textContent = allaVaxer ? 'Växer minst' : 'Krymper mest'
     ritaLon(f)
@@ -894,7 +908,14 @@ export function starta(rot: HTMLElement, D: JobbkartanData): () => void {
     extra: string
     vikt: number
   }
-  function sokLista(input: HTMLInputElement, lista: HTMLUListElement, poster: () => Promise<Post[]>, onVal: (kod: string) => void, tomText: string) {
+  function sokLista(
+    input: HTMLInputElement,
+    lista: HTMLUListElement,
+    poster: () => Promise<Post[]>,
+    onVal: (kod: string) => void,
+    tomText: string,
+    matchar: (p: Post, q: string) => boolean = (p, q) => p.sok.includes(q),
+  ) {
     let aktiv = -1
     let synliga: Post[] = []
     const stang = () => {
@@ -910,7 +931,7 @@ export function starta(rot: HTMLElement, D: JobbkartanData): () => void {
       if (input.value.trim().toLowerCase() !== q) return
       lista.replaceChildren()
       synliga = alla
-        .filter((p1) => p1.sok.includes(q))
+        .filter((p1) => matchar(p1, q))
         .sort((a, b) => (a.sok.startsWith(q) ? 0 : 1) - (b.sok.startsWith(q) ? 0 : 1) || b.vikt - a.vikt)
         .slice(0, 8)
       if (!synliga.length) lista.appendChild(ht('li', { 'aria-disabled': 'true' }, esc(tomText)))
@@ -962,6 +983,8 @@ export function starta(rot: HTMLElement, D: JobbkartanData): () => void {
         (poster ??= (await hamtaYrkeIndex()).map((y) => ({ kod: y[0], namn: y[1], sok: y[1].toLowerCase(), extra: fmt(y[2]) + ' anställda', vikt: y[2] }))),
       (kod) => valjYrke(kod),
       'Inget yrke matchar. Prova ett kortare ord.',
+      // SCB:s namn står i plural; samma sök som artikeltabellen, så "sjuksköterska" och SSYK-kod träffar.
+      (p, q) => matcharSok({ k: p.kod, n: p.namn }, q),
     )
   }
 

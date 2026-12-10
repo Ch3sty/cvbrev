@@ -1,0 +1,11 @@
+{
+ "_om": "Jobbkartans förändring över SCB:s seriebrott 2023 och metodrutan i /artiklar/sakra-yrken-ai omskriven (ägarens uppdrag 2026-12-10). Metodrutan har samma fakta i ny form: fyra korta block och en stängd details med tekniska detaljer och ILO:s CC BY-attribution. BlogPostings wordCount följer texten. Avtryck: docs/qa/seo-diff/jobbkartan-seriebrott-2026-12-10-fore-live.json och -efter.json.",
+ "LD_UNDANTAG": [
+  {
+   "path": "/artiklar/sakra-yrken-ai",
+   "datum": "2026-12-10",
+   "skal": "Metodrutan Så har vi räknat omskriven till fyra block och en hopfällbar teknisk del (ägarens uppdrag 2026-12-10). Samma fakta, ny form; BlogPostings wordCount följer texten.",
+   "andrade": ["BlogPosting"]
+  }
+ ]
+}

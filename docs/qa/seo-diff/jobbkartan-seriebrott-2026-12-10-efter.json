@@ -1,0 +1,1005 @@
+[
+  {
+    "path": "/jobbkartan",
+    "status": 200,
+    "h1": [
+      "I Jämtland går det 0,4 arbetslösa på varje ledigt jobb. I Södermanland 3,5."
+    ],
+    "title": "Jobbkartan: konkurrensen om jobben, yrken och kommuner",
+    "description": "Hur många arbetslösa går det på varje ledigt jobb i ditt län? Se kön, var ditt yrke är vanligt och arbetslösheten i din kommun på en karta byggd på SCB:s data.",
+    "canonical": "https://www.jobbcoach.ai/jobbkartan",
+    "ogImage": "https://www.jobbcoach.ai/opengraph-image?608887ecfb427c40",
+    "robots": "",
+    "rubriker": [
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Så lång är kön till varje ledigt jobb"
+      },
+      {
+        "tag": "h3",
+        "id": "jk-pikto-rubrik",
+        "text": "Stockholms län"
+      },
+      {
+        "tag": "h3",
+        "id": "jk-staplar-rubrik",
+        "text": "Alla län, andra kvartalet 2026"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Två år av kö, kvartal för kvartal"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Var är ditt yrke vanligast?"
+      },
+      {
+        "tag": "h3",
+        "id": "jk-yrke-namn",
+        "text": "Grundutbildade sjuksköterskor"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Annonserna för ditt yrke, där kön är kortast"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Månadslön, område för område"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Hur ser det ut där du bor?"
+      },
+      {
+        "tag": "h3",
+        "id": "jk-kommun-namn",
+        "text": "Göteborg"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Allt här går att kontrollera, ladda ner och bädda in"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Källor"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Metod i klartext"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Osäkerhet"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Ta med dig det du ser"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Vanliga frågor om jobbkartan"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Sök där kön är kort, med ett CV som syns"
+      }
+    ],
+    "lankar": [
+      "/",
+      "/cv-exempel",
+      "/integritetspolicy#cookies",
+      "/verktyg/jobbmatchning"
+    ],
+    "ramLankar": [
+      "/",
+      "/anvandarvillkor",
+      "/artiklar",
+      "/cv-exempel",
+      "/cv-mallar",
+      "/cv-mallar#yrken",
+      "/exempel",
+      "/for-rekryterare",
+      "/for-rekryterare/insikter",
+      "/funktioner",
+      "/hjalpcenter",
+      "/integritetspolicy",
+      "/integritetspolicy#cookies",
+      "/jobbkartan",
+      "/kontakt",
+      "/om-oss",
+      "/personligt-brev-exempel",
+      "/priser",
+      "/rakna-ut",
+      "/verktyg/bli-upptackt",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/linkedin-optimering",
+      "/verktyg/personlighetstest",
+      "/verktyg/personligt-brev",
+      "/verktyg/rekryteringstester",
+      "/verktyg/skapa-cv",
+      "/verktyg/sokta-tjanster"
+    ],
+    "jsonLd": [
+      "{\"@context\":\"https://schema.org\",\"@type\":\"Dataset\",\"creator\":{\"@type\":\"Organization\",\"name\":\"Jobbcoach.ai\",\"url\":\"https://www.jobbcoach.ai\"},\"description\":\"Arbetslösa per ledigt jobb per län och kvartal, anställda per yrke och län, månadslön per riksområde och arbetslöshet per kommun och månad, sammanställt ur SCB:s statistikdatabas.\",\"distribution\":[{\"@type\":\"DataDownload\",\"contentUrl\":\"https://www.jobbcoach.ai/jobbkartan/data/kommuner.json\",\"encodingFormat\":\"application/json\"},{\"@type\":\"DataDownload\",\"contentUrl\":\"https://www.jobbcoach.ai/jobbkartan/data/yrken.json\",\"encodingFormat\":\"application/json\"}],\"inLanguage\":\"sv\",\"isAccessibleForFree\":true,\"isBasedOn\":{\"@type\":\"Organization\",\"name\":\"Statistiska centralbyrån (SCB)\",\"url\":\"https://www.scb.se\"},\"license\":\"https://creativecommons.org/publicdomain/zero/1.0/\",\"name\":\"Jobbkartan: konkurrensen om jobben, yrken och arbetslöshet per län och kommun\",\"spatialCoverage\":{\"@type\":\"Place\",\"name\":\"Sverige\"},\"temporalCoverage\":\"2020/2026-07\",\"url\":\"https://www.jobbcoach.ai/jobbkartan\",\"variableMeasured\":[\"Arbetslösa per ledigt jobb\",\"Anställda per yrke\",\"Månadslön\",\"Arbetslöshet\",\"Sysselsättningsgrad\"]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Det är antalet arbetslösa i länet delat med antalet lediga jobb hos arbetsgivarna i samma län och kvartal. 1,7 i hela landet andra kvartalet 2026 betyder att det gick ungefär 17 arbetslösa på tio lediga jobb. Ju lägre tal, desto kortare kö till varje jobb.\"},\"name\":\"Vad betyder arbetslösa per ledigt jobb?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Allt kommer från SCB:s statistikdatabas: arbetslösa ur Arbetskraftsundersökningarna, lediga jobb ur Konjunkturstatistik över lediga jobb, arbetslöshet per kommun ur Befolkningens arbetsmarknadsstatus, yrken per län ur yrkesregistret och lönerna ur lönestrukturstatistiken. Antalet platsannonser i dag kommer från Arbetsförmedlingen.\"},\"name\":\"Var kommer siffrorna ifrån?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Nyheterna citerar oftast Arbetskraftsundersökningarna, en urvalsundersökning bland 15 till 74 år. Kommunsiffrorna här är registerstatistik för 20 till 65 år och mäter inte exakt samma sak. Därför blandar vi dem aldrig i samma diagram.\"},\"name\":\"Varför skiljer sig arbetslösheten i min kommun från den i nyheterna?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sök på yrket under Ditt yrke på kartan. Vi räknar hur stor del av länets anställda som har yrket och jämför med hela landet. 2,0 betyder att yrket är dubbelt så vanligt som i snitt, 0,5 att det är hälften så vanligt. Där yrket är vanligt finns oftast fler arbetsgivare att söka sig till.\"},\"name\":\"Hur vet jag om mitt yrke är vanligt där jag bor?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Platsannonserna läses om varje dygn. SCB:s siffror uppdaterar vi när SCB publicerar nytt: arbetslösheten per kommun varje månad, konkurrensen om jobben varje kvartal och yrkena och lönerna en gång om året.\"},\"name\":\"Hur ofta uppdateras jobbkartan?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. SCB:s data är fri att använda (CC0) och du kan ladda ner det du ser som CSV eller bädda in kartan på din egen webbplats. Ange gärna SCB som källa och länka till jobbkartan.\"},\"name\":\"Får jag använda siffrorna och kartan?\"}]}"
+    ],
+    "forstaBild": null,
+    "bilder": [],
+    "faq": [
+      "Kartans siffror som tabell, alla län och kvartal",
+      "Vad betyder arbetslösa per ledigt jobb?",
+      "Var kommer siffrorna ifrån?",
+      "Varför skiljer sig arbetslösheten i min kommun från den i nyheterna?",
+      "Hur vet jag om mitt yrke är vanligt där jag bor?",
+      "Hur ofta uppdateras jobbkartan?",
+      "Får jag använda siffrorna och kartan?",
+      "ld: Vad betyder arbetslösa per ledigt jobb?",
+      "ld: Var kommer siffrorna ifrån?",
+      "ld: Varför skiljer sig arbetslösheten i min kommun från den i nyheterna?",
+      "ld: Hur vet jag om mitt yrke är vanligt där jag bor?",
+      "ld: Hur ofta uppdateras jobbkartan?",
+      "ld: Får jag använda siffrorna och kartan?"
+    ],
+    "ord": 1118
+  },
+  {
+    "path": "/cv-exempel/larare",
+    "status": 200,
+    "h1": [
+      "Lärare"
+    ],
+    "title": "CV för lärare: exempel och mall att fylla i",
+    "description": "Färdigt CV-exempel för lärare och mallar att fylla i. Se vad rekryterare letar efter, välj mall och ladda ner gratis som PDF eller Word.",
+    "canonical": "https://www.jobbcoach.ai/cv-exempel/larare",
+    "ogImage": "https://www.jobbcoach.ai/cv-exempel/larare/opengraph-image-15bi9z?142ca48552a5341e",
+    "robots": "",
+    "rubriker": [
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Komplett CV-exempel som inspirerar"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Det här gör CV:t starkt"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Branschspecifika nyckelord som rekryterare letar efter"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Konkreta siffror istället för \"ansvarig för undervisning\""
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Pedagogiska metoder och digitala verktyg med bevis"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Lärarlegitimation och fortbildning som trovärdighetsmarkör"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Profiltext som sammanfattar styrkor på 4 meningar"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Tydlig progression från grundskola till gymnasiet"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Tips för lärare"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Sätt legitimation och behörighet överst – det är första filtret"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Kvantifiera dina resultat med konkreta siffror"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Matcha annonsens nyckelord för att passera ATS-filtret"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Visa pedagogisk utveckling med specifika fortbildningar"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Beskriv klassrumsledning med metoder och mätbara resultat"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Anpassa CV:t efter skolform och årskurs"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Så bygger du ett CV som lärare"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "CV-mall för lärare: välj och fyll i"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Vad rekryterare letar efter hos lärare"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Det här ska synas i CV:t för lärare"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Så läser rekryteringssystemen ditt CV"
+      },
+      {
+        "tag": "h2",
+        "id": "yk-rubrik",
+        "text": "Var jobben finns för grundskollärare"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "CV för lärare"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Skapa hela ansökan"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "CV-exempel"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Personligt brev"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Fler CV-exempel"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Förskollärare"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Specialpedagog"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Fritidspedagog"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Imponerad? Skapa ditt nu"
+      }
+    ],
+    "lankar": [
+      "#exemplet",
+      "/",
+      "/cv-exempel",
+      "/cv-exempel",
+      "/cv-exempel/forskollarare",
+      "/cv-exempel/fritidspedagog",
+      "/cv-exempel/specialpedagog",
+      "/cv-mallar",
+      "/cv-mallar#ladda-upp",
+      "/cv-mallar/prova?mall=bjork&yrke=larare",
+      "/cv-mallar/prova?mall=kalksten&yrke=larare",
+      "/cv-mallar/prova?mall=linne&yrke=larare",
+      "/cv-mallar/prova?yrke=larare",
+      "/cv-mallar/prova?yrke=larare",
+      "/cv-mallar/prova?yrke=larare",
+      "/dashboard/skapa-brev",
+      "/dashboard/skapa-cv",
+      "/exempel",
+      "/integritetspolicy#cookies",
+      "/jobbkartan#vy-04-2341-1480-8",
+      "/personligt-brev-exempel/larare"
+    ],
+    "ramLankar": [
+      "/",
+      "/anvandarvillkor",
+      "/artiklar",
+      "/cv-exempel",
+      "/cv-mallar",
+      "/cv-mallar#yrken",
+      "/exempel",
+      "/for-rekryterare",
+      "/for-rekryterare/insikter",
+      "/funktioner",
+      "/hjalpcenter",
+      "/integritetspolicy",
+      "/integritetspolicy#cookies",
+      "/jobbkartan",
+      "/kontakt",
+      "/om-oss",
+      "/personligt-brev-exempel",
+      "/priser",
+      "/rakna-ut",
+      "/verktyg/bli-upptackt",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/linkedin-optimering",
+      "/verktyg/personlighetstest",
+      "/verktyg/personligt-brev",
+      "/verktyg/rekryteringstester",
+      "/verktyg/skapa-cv",
+      "/verktyg/sokta-tjanster"
+    ],
+    "jsonLd": [
+      "{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"about\":{\"@type\":\"Occupation\",\"description\":\"CV-guide och exempel för Lärare\",\"name\":\"Lärare\"},\"articleBody\":\"Legitimerad grundskollärare med 9 års erfarenhet av undervisning i svenska och SO för årskurs F-6. Behörig i ämnena svenska och samhällsorienterande ämnen med dokumenterad förmåga att höja elevresultat, senast 18% förbättring i nationella prov i svenska. Brinner för att skapa en trygg och stimulerande lärmiljö där varje elev får möjlighet att utvecklas.. Grundskollärare F-6. Kvarnsvedens skola, Uppsala kommun. Undervisar ca 75 elever årligen i svenska och SO för årskurs 4-6 med fokus på differentierad undervisning och formativ bedömning. Ökade andelen elever som nådde kunskapskraven i svenska med 18% genom strukturerad läsundervisning och individuella utvecklingsplaner. Mentorsansvar för 25 elever inklusive utvecklingssamtal, åtgärdsprogram och samverkan med elevhälsoteam. Leder arbetslagets digitala utveckling, implementerade Google Classroom och Skolverkets bedömningsstöd för hela mellanstadiet. Handleder VFU-studenter och introducerar nyexaminerade lärare i skolans rutiner och pedagogiska modeller. Grundskollärare F-3. Dalaskolans grundskola, Borlänge kommun. Ansvarade för undervisning i svenska, SO och bild för årskurs 1-3 med betoning på tidiga läs- och skrivinsatser. Utvecklade 100+ digitala lektionsresurser i Skolplus och Bingel som ökade elevengagemanget med uppskattningsvis 40%. Deltog aktivt i skolans systematiska kvalitetsarbete och bidrog till förbättrad dokumentation av elevernas kunskapsutveckling. Genomförde kollegial handledning för 15 kollegor inom formativ bedömning och Läslyftet. Sommarlägerledare. Uppsala kommun, Kultur- och fritidsförvaltningen. Planerade och ledde aktiviteter för 45 barn (6-12 år) under 8 veckors sommarprogram. Utvecklade pedagogiska temaaktiviteter kring natur, idrott och skapande som ökade återkommande deltagare med 30%\",\"author\":{\"@type\":\"Organization\",\"name\":\"Jobbcoach.ai\",\"url\":\"https://www.jobbcoach.ai\"},\"datePublished\":\"2025-11-26\",\"description\":\"Ett professionellt CV-exempel för lärare som visar din pedagogiska kompetens, ämnesbehörighet och passion för undervisning. Detta exempel är optimerat för svenska skolor och ATS-system.\",\"headline\":\"CV-exempel för Lärare\",\"keywords\":\"cv, lärare, jobbansökan, ATS-optimering\",\"publisher\":{\"@type\":\"Organization\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://www.jobbcoach.ai/logo.png\"},\"name\":\"Jobbcoach.ai\"}}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai\",\"name\":\"Hem\",\"position\":1},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/exempel\",\"name\":\"Exempel\",\"position\":2},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/cv-exempel\",\"name\":\"CV-exempel\",\"position\":3},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/cv-exempel/larare\",\"name\":\"Lärare\",\"position\":4}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"För lärare med 5+ års erfarenhet är två A4-sidor standard, en sida känns för tunt när du har mycket relevant erfarenhet att visa. Nyexaminerade klarar sig med en sida. Det viktigaste är att varje punkt tillför värde: ta bort generiska beskrivningar och fokusera på konkreta resultat, behörigheter och kompetenser som matchar tjänsten du söker.\"},\"name\":\"Hur långt ska ett lärar-CV vara?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Endast om du nyligen tagit examen och har höga betyg. För lärare med 2+ års erfarenhet väger praktisk kompetens tyngre, rektorer bryr sig mer om att du förbättrat elevernas provresultat med 18% än att du hade VG i didaktik. Byt ut betygsinformationen mot konkreta resultat från klassrummet.\"},\"name\":\"Ska jag inkludera mitt betyg från lärarutbildningen?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Inled med legitimation, ämnesbehörighet och antal års erfarenhet. Lägg sedan till ett konkret resultat (\\\"18% förbättring i nationella prov\\\") och avsluta med din pedagogiska drivkraft. Håll det till 3-4 meningar och undvik generiska fraser som \\\"brinner för undervisning\\\", visa istället vad du faktiskt åstadkommit.\"},\"name\":\"Vad ska jag skriva i sammanfattningen/profiltexten?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Beskriv konkreta metoder och resultat. Istället för \\\"har bra ordning\\\" skriv \\\"implementerade lågaffektivt bemötande som minskade konfliktsituationer med 40% enligt trivselenkäter\\\". Nämn samarbete med elevhälsoteam, föräldrakontakt och dokumenterade anpassningar. Undvik negativa formuleringar om eleverna.\"},\"name\":\"Hur visar jag att jag kan hantera utmanande klasser?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja, om de visar överförbara färdigheter. Sommarjobb med barn visar att du trivs med målgruppen. Ledarskap i föreningar visar organisationsförmåga. Kundtjänst visar kommunikation under press. Beskriv vad du utvecklade, \\\"ansvarade för 30 barn under sommarläger\\\" är bättre än \\\"jobbade som lägerledare\\\".\"},\"name\":\"Ska extrajobb som inte är lärarrelaterade vara med?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Var ärlig men lösningsfokuserad. Föräldraledighet är helt normalt. Studier eller resor kan presenteras positivt. Om du var sjukskriven, säg kort \\\"karriärpaus\\\" utan detaljer. Fokusera på vad du gjorde under tiden som utvecklat dig: \\\"Vikarierande läxhjälp under studieuppehåll\\\" visar initiativ även under pauser.\"},\"name\":\"Hur hanterar jag luckor i min anställning?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Prioritera verktyg som används i svenska skolor: Google Classroom/Workspace, Microsoft Teams, Unikum, Infomentor, Skolplus, Bingel. Nämn även Skolverkets digitala bedömningsstöd. Certifieringar som Google Certified Educator eller Microsoft Certified Educator väger extra tungt eftersom de visar verifierad kompetens.\"},\"name\":\"Vilka digitala verktyg ska jag lyfta fram i CV:t?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja, särskilt om du är nyexaminerad. Ange skola, årskurs, ämnen och ett konkret exempel på vad du utvecklade: \\\"VFU på Tiundaskolan, årskurs 4, utvecklade digitalt läsmaterial som användes av arbetslaget\\\". Erfarna lärare kan korta ner till en rad under utbildningen.\"},\"name\":\"Ska jag nämna VFU-perioden i mitt CV?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Nämn specifika kurser (Specialpedagogik 7,5hp, SPSM-utbildningar, NPF-kurser) och praktisk erfarenhet. Kvantifiera: \\\"Utarbetade och följde upp åtgärdsprogram för 12 elever med neuropsykiatriska funktionsnedsättningar\\\". Beskriv också samarbete med elevhälsoteam och specialpedagog för att visa teamkompetens.\"},\"name\":\"Hur lyfter jag fram specialpedagogisk kompetens?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja, nästan alltid inom skolvärlden. Personligt brev låter dig förklara varför just den här skolan intresserar dig och ge kontext som inte ryms i CV:t. Anpassa alltid brevet efter skolans profil och värdegrund. Generiska brev sorteras bort, rektorer märker direkt om du kopierat från en mall.\"},\"name\":\"Ska jag skicka med personligt brev till varje ansökan?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Lärarexamen med lärosäte, lärarlegitimation från Skolverket med exakta behörigheter (åldersgrupp + ämnen), klinisk erfarenhet uppdelad per skola och årskurs, klassrumsledning med konkreta resultat, pedagogiska metoder du behärskar, IKT-verktyg, eventuella specialiseringar (NPF, läs- och skrivutveckling), och kollegiala uppdrag. Lägg till språkkunskaper och handledarmeritering om du söker senior-roller.\"},\"name\":\"Vad ska finnas med i ett lärar-CV?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Lyft VFU-perioder med skola, antal veckor och vad du fick göra. Inkludera examensarbete med titel och eventuell publicering. Praktiska kurser, programmering eller specialpedagogik från utbildningen, tidigare erfarenhet av barn (ledarskap, fritids, idrott), och språkkunskaper väger tungt. Skriv ut din vilja att lära och vara öppen för olika skolformer. Många kommuner har strukturerade introduktionsprogram för nyexade.\"},\"name\":\"Hur skriver jag CV som nyutexaminerad lärare?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Behörigheter är centrala och måste vara absolut korrekta. Ange åldersgrupp och ämne exakt enligt din legitimation. Klasstorlek, elevprofil och måluppfyllelse är CV-stoff som inte finns i andra yrken. Pedagogiska metoder du behärskar väger tyngre än generiska \\\"kommunikationsförmåga\\\". Och kollegial samverkan är meriterande för senior-roller.\"},\"name\":\"Hur skiljer sig CV för lärare från andra yrken?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Skriv konkret om typ av stöd (NPF, dyslexi, språkstöd, AKK) och hur du arbetat. \\\"Anpassade undervisning för 4 elever med autism, 100% nådde kunskapskraven i åk 6\\\" säger mer än \\\"har erfarenhet av elever med särskilt stöd\\\". Inkludera samverkan med specialpedagog, kurator och elevhälsoteam. Konkreta åtgärder och resultat differentierar dig från andra kandidater.\"},\"name\":\"Hur lyfter jag erfarenhet av elever med särskilt stöd?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Bornholmsmodellen för läsinlärning, Singapore-matematik för matematikförståelse, NTA för NO, formativ bedömning enligt Hattie, lågaffektivt bemötande för konflikthantering. Programmering och digital pedagogik blir allt viktigare. Var konkret om vilka metoder du faktiskt använt och vilka resultat du sett, inte bara vilka kurser du gått.\"},\"name\":\"Vilka pedagogiska metoder är värda att lyfta på CV:t?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"En sida räcker för nyutexaminerade. Med 5-10 års erfarenhet är 1,5-2 sidor lagom. Förstelärare och specialpedagoger kan ha upp till 2,5 sidor. Det viktiga är att lärarlegitimation, behörigheter och senaste tjänsten syns på första sidan utan att man behöver scrolla.\"},\"name\":\"Hur lång ska ett lärar-CV vara?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Specifika behörigheter (åk 4-6, åk 7-9, gymnasielärare i svenska, matematik), läroplanen (Lgr22, Gy22, Lpfö 18), pedagogiska metoder (Bornholm, formativ bedömning), system (Schoolsoft, Vklass, Unikum) och eventuella specialiseringar (NPF, dyslexi, programmering). Heroma och Visma Recruit söker exakt på dessa termer i jobbannonsens språk.\"},\"name\":\"Vilka nyckelord ska CV:t ha för att passera ATS?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja, för de flesta tjänster i Sverige förväntas ett personligt brev. Använd brevet för att förklara varför just den skola och beskriv en specifik situation där du visat din pedagogiska förmåga. Beskriv en elev du hjälpt, ett utvecklingsprojekt du drivit, eller hur du jobbat med en svår grupp. Håll till en sida på 300-400 ord. Ett välskrivet brev kan vara avgörande när två kandidater har liknande CV.\"},\"name\":\"Behöver jag personligt brev till lärartjänster?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Nej, aldrig. Använd istället tidigare rektor, biträdande rektor, ämneslagsledare eller VFU-handledare som referenser. Skriv \\\"Referenser lämnas på begäran\\\" på CV:t och förbered en lista med 2-3 personer du frågat om tillstånd. Vårdnadshavare som referenser fungerar inte heller, det är professionella referenser som väger.\"},\"name\":\"Ska jag inkludera elever som referenser?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Personnummer (bara födelseår), foto i offentlig sektor (riskerar diskriminering), löneförväntningar, irrelevanta arbetslivserfarenheter äldre än 10-15 år, generiska påståenden (\\\"god kommunikationsförmåga\\\") utan stöd, namn på enskilda elever, sekretessbelagda detaljer från åtgärdsprogram, och hobbies som inte är pedagogiskt relevanta. Stavfel diskvalificerar direkt eftersom skriftlig kommunikation är central i lärarrollen.\"},\"name\":\"Vad ska jag inte ha med på mitt lärar-CV?\"}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"HowTo\",\"description\":\"Steg-för-steg guide för att skriva ett ATS-optimerat CV för Lärare\",\"name\":\"Hur du skriver ett CV som Lärare\",\"step\":[{\"@type\":\"HowToStep\",\"name\":\"Sätt legitimation och behörighet överst – det är första filtret\",\"position\":1,\"text\":\"Rektorer och skolchefer filtrerar efter behörighet innan de läser resten av ditt CV. Placera din lärarlegitimation och ämnesbehörighet i titeln eller direkt under ditt namn, inte gömt längst ner.\\n\\n**Exempel på före/efter**:\\n\\n❌ \\\"Erfaren lärare med bred kompetens och stort engagemang för elevers utveckling\\\"\\n\\n✅ \\\"Legitimerad grundskollärare F-6 med behörighet i svenska och SO\\\"\\n\\nGenom att inkludera legitimation och behörighet i titeln slipper rekryteraren leta efter informationen och du visar att du förstår att formella behörigheter är avgörande.\"},{\"@type\":\"HowToStep\",\"name\":\"Kvantifiera dina resultat med konkreta siffror\",\"position\":2,\"text\":\"De flesta lärar-CV:n beskriver vad läraren gjorde, inte vad de åstadkom. Konkreta siffror gör ditt CV minnesvärt och visar att du mäter din egen pedagogiska påverkan.\\n\\n**Exempel på före/efter**:\\n\\n❌ \\\"Undervisade elever i svenska med goda resultat\\\"\\n\\n✅ \\\"Ökade andelen elever som nådde kunskapskraven i svenska från 72% till 89% genom strukturerad läsundervisning enligt Läslyftet\\\"\\n\\nKvantifierbara resultat: antal elever per klass, procent som nådde kunskapskrav, antal utvecklade lektionsplaneringar, antal handledda VFU-studenter.\"},{\"@type\":\"HowToStep\",\"name\":\"Matcha annonsens nyckelord för att passera ATS-filtret\",\"position\":3,\"text\":\"De flesta kommuner och skolkoncerner använder ATS-system som automatiskt filtrerar CV:n efter nyckelord. Om du inte inkluderar rätt termer sorteras du bort innan en människa ser din ansökan.\\n\\n**Exempel på före/efter**:\\n\\n❌ \\\"Arbetar med att anpassa undervisningen efter elevernas behov och gör uppföljningar\\\"\\n\\n✅ \\\"Implementerar extra anpassningar enligt skollagen, genomför formativ bedömning och deltar aktivt i systematiskt kvalitetsarbete\\\"\\n\\nLäs annonsen noggrant, markera nyckelord och använd exakt samma terminologi i ditt CV.\"},{\"@type\":\"HowToStep\",\"name\":\"Visa pedagogisk utveckling med specifika fortbildningar\",\"position\":4,\"text\":\"Rektorer vill se att du utvecklas som lärare. Generella påståenden om \\\"kontinuerlig kompetensutveckling\\\" är värdelösa, ge istället specifika exempel med årtal.\\n\\n**Exempel på före/efter**:\\n\\n❌ \\\"Deltar regelbundet i fortbildning och vidareutvecklar min pedagogik\\\"\\n\\n✅ \\\"Genomförde Läslyftet modul 1-4 (2019), Specialpedagogik 7,5 hp vid Högskolan Dalarna (2020), certifierad Google Educator Level 1 (2021)\\\"\\n\\nFortbildningar som väger tungt: Läslyftet, Mattelyftet, specialpedagogik, NPF-kurser, handledarutbildning och digitala certifieringar.\"},{\"@type\":\"HowToStep\",\"name\":\"Beskriv klassrumsledning med metoder och mätbara resultat\",\"position\":5,\"text\":\"Klassrumsledning är en av de viktigaste färdigheterna rektorer söker. Abstrakta beskrivningar som \\\"skapar trygg lärmiljö\\\" säger ingenting, beskriv konkreta metoder och resultat.\\n\\n**Exempel på före/efter**:\\n\\n❌ \\\"Har god ordning i klassrummet och skapar en positiv stämning\\\"\\n\\n✅ \\\"Implementerade lågaffektivt bemötande och tydliga lektionsstrukturer som minskade konflikter med 60% enligt trivselenkäter\\\"\\n\\nNämn specifika metoder: lågaffektivt bemötande, tydlig lektionsstruktur, samarbete med elevhälsa, strukturerad föräldrakontakt.\"},{\"@type\":\"HowToStep\",\"name\":\"Anpassa CV:t efter skolform och årskurs\",\"position\":6,\"text\":\"Ett CV för förskoleklass ska betona helt andra saker än ett för gymnasiet. Anpassa innehållet efter den specifika tjänsten du söker.\\n\\n**Exempel på före/efter**:\\n\\n❌ Ett generiskt CV som skickas till alla skolor oavsett årskurs\\n\\n✅ Lågstadiet: Betona läs- och skrivinlärning, Bornholmsmodellen, motorik. Mellanstadiet: Fokusera på ämnesdidaktik, digitala verktyg, nationella prov. Högstadiet: Lyft ämnesdjup, bedömning och betygsättning.\\n\\nLäs om skolan innan du söker och anpassa profiltexten efter deras profil och värdegrund.\"}]}"
+    ],
+    "forstaBild": {
+      "src": "/mallar/v2/linne-stor.webp",
+      "alt": "CV-mallen Linne"
+    },
+    "bilder": [
+      {
+        "src": "/mallar/v2/linne-stor.webp",
+        "alt": "CV-mallen Linne"
+      },
+      {
+        "src": "/mallar/v2/kalksten-stor.webp",
+        "alt": "CV-mallen Kalksten"
+      },
+      {
+        "src": "/mallar/v2/bjork-stor.webp",
+        "alt": "CV-mallen Björk"
+      },
+      {
+        "src": "/mallar/v2/linne-liten.webp",
+        "alt": "CV-mallen Linne"
+      },
+      {
+        "src": "/mallar/brev/linne.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/v2/linne-liten.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/v2/linne-liten.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/v2/linne-liten.webp",
+        "alt": ""
+      }
+    ],
+    "faq": [
+      "Hur långt ska ett lärar-CV vara?",
+      "Ska jag inkludera mitt betyg från lärarutbildningen?",
+      "Vad ska jag skriva i sammanfattningen/profiltexten?",
+      "Hur visar jag att jag kan hantera utmanande klasser?",
+      "Ska extrajobb som inte är lärarrelaterade vara med?",
+      "Hur hanterar jag luckor i min anställning?",
+      "Vilka digitala verktyg ska jag lyfta fram i CV:t?",
+      "Ska jag nämna VFU-perioden i mitt CV?",
+      "Hur lyfter jag fram specialpedagogisk kompetens?",
+      "Ska jag skicka med personligt brev till varje ansökan?",
+      "Vad ska finnas med i ett lärar-CV?",
+      "Hur skriver jag CV som nyutexaminerad lärare?",
+      "Hur skiljer sig CV för lärare från andra yrken?",
+      "Hur lyfter jag erfarenhet av elever med särskilt stöd?",
+      "Vilka pedagogiska metoder är värda att lyfta på CV:t?",
+      "Hur lång ska ett lärar-CV vara?",
+      "Vilka nyckelord ska CV:t ha för att passera ATS?",
+      "Behöver jag personligt brev till lärartjänster?",
+      "Ska jag inkludera elever som referenser?",
+      "Vad ska jag inte ha med på mitt lärar-CV?",
+      "ld: Hur långt ska ett lärar-CV vara?",
+      "ld: Ska jag inkludera mitt betyg från lärarutbildningen?",
+      "ld: Vad ska jag skriva i sammanfattningen/profiltexten?",
+      "ld: Hur visar jag att jag kan hantera utmanande klasser?",
+      "ld: Ska extrajobb som inte är lärarrelaterade vara med?",
+      "ld: Hur hanterar jag luckor i min anställning?",
+      "ld: Vilka digitala verktyg ska jag lyfta fram i CV:t?",
+      "ld: Ska jag nämna VFU-perioden i mitt CV?",
+      "ld: Hur lyfter jag fram specialpedagogisk kompetens?",
+      "ld: Ska jag skicka med personligt brev till varje ansökan?",
+      "ld: Vad ska finnas med i ett lärar-CV?",
+      "ld: Hur skriver jag CV som nyutexaminerad lärare?",
+      "ld: Hur skiljer sig CV för lärare från andra yrken?",
+      "ld: Hur lyfter jag erfarenhet av elever med särskilt stöd?",
+      "ld: Vilka pedagogiska metoder är värda att lyfta på CV:t?",
+      "ld: Hur lång ska ett lärar-CV vara?",
+      "ld: Vilka nyckelord ska CV:t ha för att passera ATS?",
+      "ld: Behöver jag personligt brev till lärartjänster?",
+      "ld: Ska jag inkludera elever som referenser?",
+      "ld: Vad ska jag inte ha med på mitt lärar-CV?"
+    ],
+    "ord": 3360
+  },
+  {
+    "path": "/personligt-brev-exempel/barnmorska",
+    "status": 200,
+    "h1": [
+      "Barnmorska"
+    ],
+    "title": "Personligt brev Barnmorska – Exempel & mall 2026",
+    "description": "Skriv ett övertygande personligt brev som barnmorska. Se exempel med förlossningsvård, CTG-tolkning, amningsstöd och mätbara resultat från BB-vård.",
+    "canonical": "https://www.jobbcoach.ai/personligt-brev-exempel/barnmorska",
+    "ogImage": "https://www.jobbcoach.ai/personligt-brev-exempel/barnmorska/opengraph-image-6011lh?8c45a025add739b1",
+    "robots": "",
+    "rubriker": [
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Komplett exempel på 60 sek"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Det här gör brevet starkt"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Kvantifierar klinisk erfarenhet med konkreta siffror"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Visar mätbara resultat från förbättringsarbete"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Kombinerar teknisk kompetens med empati"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Nämner specifika journalsystem och arbetsmetoder"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Beskriver arbete i teamet och med olika yrkesgrupper"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Tips för barnmorska"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Kvantifiera din förlossningserfarenhet konkret"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Visa resultat från ditt förbättringsarbete"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Beskriv både tekniska färdigheter och relationell förmåga"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Nämn journalsystem och dokumentationsrutiner"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Anpassa till specifik verksamhet och avdelning"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Så skriver du ett personligt brev som barnmorska"
+      },
+      {
+        "tag": "h2",
+        "id": "yk-rubrik",
+        "text": "Var jobben finns för barnmorskor"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "personligt brev för barnmorska"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Skapa hela ansökan"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Personligt brev"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "CV-exempel"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Fler personliga brev-exempel"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Sjuksköterska"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Undersköterska"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Läkare"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Kurator"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Imponerad? Skapa ditt nu"
+      }
+    ],
+    "lankar": [
+      "#exemplet",
+      "/",
+      "/cv-exempel/barnmorska",
+      "/dashboard/skapa-brev",
+      "/dashboard/skapa-cv",
+      "/exempel",
+      "/integritetspolicy#cookies",
+      "/jobbkartan#vy-13-2222-1480-8",
+      "/personligt-brev-exempel",
+      "/personligt-brev-exempel",
+      "/personligt-brev-exempel/kurator",
+      "/personligt-brev-exempel/lakare",
+      "/personligt-brev-exempel/sjukskoterska",
+      "/personligt-brev-exempel/underskoterska",
+      "/skapa-brev/start?yrke=barnmorska",
+      "/skapa-brev/start?yrke=barnmorska",
+      "/skapa-brev/start?yrke=barnmorska",
+      "/verktyg/personligt-brev"
+    ],
+    "ramLankar": [
+      "/",
+      "/anvandarvillkor",
+      "/artiklar",
+      "/cv-exempel",
+      "/cv-mallar",
+      "/cv-mallar#yrken",
+      "/exempel",
+      "/for-rekryterare",
+      "/for-rekryterare/insikter",
+      "/funktioner",
+      "/hjalpcenter",
+      "/integritetspolicy",
+      "/integritetspolicy#cookies",
+      "/jobbkartan",
+      "/kontakt",
+      "/om-oss",
+      "/personligt-brev-exempel",
+      "/priser",
+      "/rakna-ut",
+      "/verktyg/bli-upptackt",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/linkedin-optimering",
+      "/verktyg/personlighetstest",
+      "/verktyg/personligt-brev",
+      "/verktyg/rekryteringstester",
+      "/verktyg/skapa-cv",
+      "/verktyg/sokta-tjanster"
+    ],
+    "jsonLd": [
+      "{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"about\":{\"@type\":\"Occupation\",\"description\":\"Karriärguide och personligt brev-exempel för Barnmorska\",\"name\":\"Barnmorska\"},\"articleBody\":\"Jag söker tjänsten som barnmorska på BB-avdelningen med stort engagemang för kvinnors hälsa under graviditet, förlossning och eftervård. Med fem års erfarenhet från förlossningsvård och ett genuint intresse för evidensbaserad vård ser jag fram emot att bidra till er avdelnings höga vårdkvalitet och patientcentrerade arbetssätt.\\n\\nUnder mina år på Danderyds sjukhus har jag handlett över 350 normala förlossningar och assisterat vid 80 komplicerade förlossningar, vilket gett mig bred erfarenhet av både fysiologiska och högrisksituationer. Jag utvecklade ett strukturerat amningsstöd som ökade fullammningsfrekvensen vid utskrivning från 67% till 82% under en sexmånadersperiod. Genom att implementera tidig hud-mot-hud-kontakt och individuellt anpassad rådgivning kunde jag stärka föräldrars självförtroende redan på BB-avdelningen. Mitt arbete inom mödrahälsovården har omfattat både normala graviditeter och riskgraviditeter, där noggrann CTG-tolkning och proaktiv kommunikation med obstetriker varit centralt för patientsäkerheten.\\n\\nJag behärskar Obstetrix journalsystem och har dokumenterat över 1200 vårdtillfällen med hög kvalitet och patientsäkerhetsfokus. Min kompetens inkluderar avancerad CTG-tolkning, perinealsuturering, akut omhändertagande vid förlossningskomplikationer samt psykosocialt stöd vid traumatiska förlossningsupplevelser. Jag arbetar evidensbaserat och följer Socialstyrelsens riktlinjer samt WHO:s rekommendationer för normal förlossning. Kollegialt samarbete med obstetriker, neonatalavdelningen och kuratorsteamet är en naturlig del av min vardag.\\n\\nEra satsningar på familjecentrerad vård och kontinuitet genom hela vårdkedjan tilltalar mig starkt. Jag uppskattar er implementering av Centering Pregnancy-modellen inom mödrahälsovården och era låga interventionsfrekvenser som speglar respekt för fysiologiska processer. Min värdegrund om kvinnans autonomi och rätt till informerat samtycke stämmer väl överens med er vårdfilosofi.\\n\\nJag är övertygad om att min erfarenhet från både BB-vård och mödrahälsovård, kombinerat med mitt engagemang för kontinuerlig kompetensutveckling, skulle tillföra värde till ert team. Jag ser fram emot en personlig intervju där jag kan berätta mer om hur jag kan bidra till er verksamhet.\",\"author\":{\"@type\":\"Organization\",\"name\":\"Jobbcoach.ai\",\"url\":\"https://www.jobbcoach.ai\"},\"datePublished\":\"2025-12-05\",\"description\":\"Det här personliga brevet visar hur Sofia Andersson söker en barnmorsketjänst på Danderyds sjukhus. Hon har 5 års erfarenhet från förlossningsvård och presenterar konkreta resultat från sitt arbete: antal förlossningar hon assisterat vid, förbättringsarbete inom amningsstöd och specifika medicinska färdigheter. Brevet fungerar eftersom det kombinerar kvantifierade resultat med beskrivningar av hur hon arbetar med både akuta situationer och relationsskapande vård.\",\"headline\":\"Personligt brev exempel för Barnmorska\",\"keywords\":\"personligt brev, barnmorska, jobbansökan, CV, ATS-optimering\",\"publisher\":{\"@type\":\"Organization\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://www.jobbcoach.ai/logo.png\"},\"name\":\"Jobbcoach.ai\"}}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai\",\"name\":\"Hem\",\"position\":1},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/exempel\",\"name\":\"Exempel\",\"position\":2},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/personligt-brev-exempel\",\"name\":\"Personligt brev-exempel\",\"position\":3},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/personligt-brev-exempel/barnmorska\",\"name\":\"Barnmorska\",\"position\":4}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Dela upp din erfarenhet i tydliga sektioner. För förlossningsvård: antal förlossningar, typer av interventioner, arbete med akuta situationer. För mödravård: antal gravida du följt, specifika kontroller du utfört. Skriv procent eller andel av din tjänst om du kombinerat rollerna.\"},\"name\":\"Hur beskriver jag erfarenhet från både förlossning och mödravård?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Inkludera antal förlossningar (totalt och fördelning normal/komplicerad), specifika interventioner du utfört, resultat från förbättringsarbete (amningsfrekvens, patientnöjdhet). Om du arbetat på mödravårdscentral: antal gravida du följt per år. Undvik opålitliga siffror du inte kan backa upp.\"},\"name\":\"Vilka siffror och resultat ska jag inkludera som barnmorska?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Beskriv konkreta rutiner du följer: strukturerad CTG-tolkning enligt STAN, tydlig dokumentation av riskfaktorer, användning av checklistor vid akuta kejsarsnitt. \\\"Jag arbetar alltid patientsäkert\\\" säger ingenting. \\\"Jag använder strukturerad CTG-bedömning och dokumenterar avvikelser omedelbart\\\" visar hur du faktiskt arbetar.\"},\"name\":\"Hur visar jag att jag arbetar patientsäkert utan att låta generisk?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja, definitivt. Lista konkreta färdigheter: perinealsuturering (grad 1-2 eller även högre grader?), anlägga venös infart, bäckenundersökning, fosterövervakning. Specificera gärna nivå eller volym om relevant. Tekniska färdigheter är avgörande för rekryterare att bedöma din kliniska kompetens.\"},\"name\":\"Ska jag nämna specifika medicinska interventioner jag behärskar?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Var specifik om vilka komplikationer du hanterat: postpartumblödning, skulderdystoci, förlossningsstopp, preeklampsi. Beskriv hur du identifierar risker tidigt, kommunicerar med team och agerar enligt nationella riktlinjer. Nämn gärna samarbete med obstetriker vid komplicerade fall.\"},\"name\":\"Hur beskriver jag arbete med komplicerade förlossningar?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Beskriv konkreta situationer där relationell kompetens varit avgörande: stöd till personer med tidigare förlossningstrauma, kulturkompetent vård, kommunikation vid svåra besked. Undvik fluffiga ord som \\\"empatisk\\\". Skriv istället hur du faktiskt arbetar med att skapa trygghet.\"},\"name\":\"Hur visar jag empati och relationell kompetens i brevet?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Nämn specialistkompetenser som är relevanta för tjänsten: akut omhändertagande (NLS, ALSO, MOET), ultraljudsutbildning, handledarkompetens, laktationskonsult (IBCLC). Skriv årtal och nivå om relevant. Fokusera på vidareutbildningar som stärker din kompetens för den specifika tjänsten.\"},\"name\":\"Vilka vidareutbildningar är viktiga att nämna för barnmorskor?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Håll brevet till en A4-sida, cirka 300-400 ord. Inkludera både klinisk erfarenhet och förbättringsarbete. Se till att patientsäkerhetsfokus och evidensbaserat arbetssätt framgår tydligt. Kvalitet går före kvantitet, men ha med tillräckligt för att visa din kompetensbredd.\"},\"name\":\"Hur långt ska ett personligt brev som barnmorska vara?\"}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"HowTo\",\"description\":\"Steg-för-steg guide för att skriva ett ATS-optimerat personligt brev för Barnmorska\",\"name\":\"Hur du skriver ett personligt brev som Barnmorska\",\"step\":[{\"@type\":\"HowToStep\",\"name\":\"Kvantifiera din förlossningserfarenhet konkret\",\"position\":1,\"text\":\"Skriv hur många förlossningar du assisterat vid, både normala och komplicerade. Specificera gärna typer av interventioner: sugklocka, akuta kejsarsnitt, handledning av bristningar. Om du arbetat på mödravårdscentral, ange antal gravida du följt genom hela graviditeten. Siffror ger rekryteraren omedelbar bild av din erfarenhetsnivå. \\\"Omfattande erfarenhet\\\" säger ingenting. \\\"250 förlossningar varav 60 med medicinsk intervention\\\" ger konkret information som går att bedöma.\"},{\"@type\":\"HowToStep\",\"name\":\"Visa resultat från ditt förbättringsarbete\",\"position\":2,\"text\":\"Har du arbetat med amningsstöd? Skriv vilken effekt det hade på fullammningsfrekvens eller mammors upplevelse av stödet. Deltagit i implementering av nya rutiner? Beskriv vad som förändrades. Barnmorskor förväntas bidra till verksamhetsutveckling, inte bara utföra kliniskt arbete. Konkreta förbättringssiffror visar att du tänker systematiskt och arbetar evidensbaserat.\"},{\"@type\":\"HowToStep\",\"name\":\"Beskriv både tekniska färdigheter och relationell förmåga\",\"position\":3,\"text\":\"Lista medicinska kompetenser som CTG-tolkning, perinealsuturering, blodtappning, bäckenundersökning. Men glöm inte relationella färdigheter: hur skapar du trygghet för den födande? Hur kommunicerar du i akuta lägen? Rekryterare söker barnmorskor som behärskar både den medicinska och den mänskliga delen av yrket. Visa att du förstår att båda är lika viktiga.\"},{\"@type\":\"HowToStep\",\"name\":\"Nämn journalsystem och dokumentationsrutiner\",\"position\":4,\"text\":\"Skriv vilka journalsystem du arbetat i (Obstetrix, Cosmic, Melior) och vilken typ av dokumentation du är van vid (partogram, CTG-bedömningar, riskbedömningar). God journalföring är avgörande för kontinuitet och säkerhet i vården. Att du behärskar detta redan från start sparar tid vid introduktion och visar professionalism.\"},{\"@type\":\"HowToStep\",\"name\":\"Anpassa till specifik verksamhet och avdelning\",\"position\":5,\"text\":\"Söker du till förlossning? Betona akut omhändertagande och arbete under press. Till mödravårdscentral? Fokusera på graviditetskontroller, hälsofrämjande samtal och riskbedömning. BB-vård? Lyft amningsstöd, postpartumuppföljning och omvårdnad av nyfödda. Olika barnmorskeroller kräver olika kompetenser. Läs jobbannonsen noga och matcha dina erfarenheter mot vad de faktiskt söker.\"}]}"
+    ],
+    "forstaBild": {
+      "src": "/mallar/brev/koppar.webp",
+      "alt": ""
+    },
+    "bilder": [
+      {
+        "src": "/mallar/brev/koppar.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/brev/ritning.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/brev/linne.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/brev/bjork.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/brev/koppar.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/brev/ritning.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/brev/terrakotta.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/brev/linne.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/v2/linne-liten.webp",
+        "alt": "CV-mallen Linne"
+      },
+      {
+        "src": "/mallar/brev/linne.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/brev/linne.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/brev/linne.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/brev/linne.webp",
+        "alt": ""
+      }
+    ],
+    "faq": [
+      "Hur beskriver jag erfarenhet från både förlossning och mödravård?",
+      "Vilka siffror och resultat ska jag inkludera som barnmorska?",
+      "Hur visar jag att jag arbetar patientsäkert utan att låta generisk?",
+      "Ska jag nämna specifika medicinska interventioner jag behärskar?",
+      "Hur beskriver jag arbete med komplicerade förlossningar?",
+      "Hur visar jag empati och relationell kompetens i brevet?",
+      "Vilka vidareutbildningar är viktiga att nämna för barnmorskor?",
+      "Hur långt ska ett personligt brev som barnmorska vara?",
+      "ld: Hur beskriver jag erfarenhet från både förlossning och mödravård?",
+      "ld: Vilka siffror och resultat ska jag inkludera som barnmorska?",
+      "ld: Hur visar jag att jag arbetar patientsäkert utan att låta generisk?",
+      "ld: Ska jag nämna specifika medicinska interventioner jag behärskar?",
+      "ld: Hur beskriver jag arbete med komplicerade förlossningar?",
+      "ld: Hur visar jag empati och relationell kompetens i brevet?",
+      "ld: Vilka vidareutbildningar är viktiga att nämna för barnmorskor?",
+      "ld: Hur långt ska ett personligt brev som barnmorska vara?"
+    ],
+    "ord": 1654
+  },
+  {
+    "path": "/artiklar/sakra-yrken-ai",
+    "status": 200,
+    "h1": [
+      "Säkra yrken och AI: se hur exponerat ditt yrke är, med data för 429 svenska yrken"
+    ],
+    "title": "Säkra yrken och AI: så exponerade är 429 svenska yrken",
+    "description": "Vilka yrken är säkra från AI? Sök fram ditt bland 429 svenska yrken och se exponering, antal anställda och jobbmöjligheter. Data från SCB, ILO och AF.",
+    "canonical": "https://www.jobbcoach.ai/artiklar/sakra-yrken-ai",
+    "ogImage": "https://www.jobbcoach.ai/images/artiklar/sakra-yrken-ai-v2-og.jpg",
+    "robots": "index, follow, max-image-preview:large",
+    "rubriker": [
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Johan Lindberg"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Snabbsvar: vilka yrken är säkra från AI?"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-betyder-det-att-ett-yrke-ar-exponerat-for-ai",
+        "text": "Vad betyder det att ett yrke är exponerat för AI?"
+      },
+      {
+        "tag": "h2",
+        "id": "hur-exponerat-ar-ditt-yrke-sok-i-alla-429-yrken",
+        "text": "Hur exponerat är ditt yrke? Sök i alla 429 yrken"
+      },
+      {
+        "tag": "h2",
+        "id": "vilka-yrken-ar-sakra-och-vilka-krymper-de-fyra-falten",
+        "text": "Vilka yrken är säkra och vilka krymper? De fyra fälten"
+      },
+      {
+        "tag": "h3",
+        "id": "hog-exponering-vaxande-40-yrken",
+        "text": "Hög exponering, växande: 40 yrken"
+      },
+      {
+        "tag": "h3",
+        "id": "hog-exponering-krympande-8-yrken",
+        "text": "Hög exponering, krympande: 8 yrken"
+      },
+      {
+        "tag": "h3",
+        "id": "lag-exponering-vaxande-161-yrken",
+        "text": "Låg exponering, växande: 161 yrken"
+      },
+      {
+        "tag": "h3",
+        "id": "lag-exponering-krympande-50-yrken",
+        "text": "Låg exponering, krympande: 50 yrken"
+      },
+      {
+        "tag": "h2",
+        "id": "varfor-ger-arbetsformedlingen-och-ilo-olika-svar-for-samma-yrke",
+        "text": "Varför ger Arbetsförmedlingen och ILO olika svar för samma yrke?"
+      },
+      {
+        "tag": "h2",
+        "id": "hur-laser-du-ditt-eget-yrke-i-tabellen",
+        "text": "Hur läser du ditt eget yrke i tabellen?"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-betyder-hog-exponering-i-praktiken",
+        "text": "Vad betyder hög exponering i praktiken?"
+      },
+      {
+        "tag": "h2",
+        "id": "vilka-yrken-ar-framtidssakra",
+        "text": "Vilka yrken är framtidssäkra?"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Se ditt yrke på Jobbkartan"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Så har vi räknat"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Vanliga Frågor (FAQ)"
+      }
+    ],
+    "lankar": [
+      "#hur-exponerat-ar-ditt-yrke-sok-i-alla-429-yrken",
+      "#hur-exponerat-ar-ditt-yrke-sok-i-alla-429-yrken",
+      "#hur-laser-du-ditt-eget-yrke-i-tabellen",
+      "#hur-laser-du-ditt-eget-yrke-i-tabellen",
+      "#vad-betyder-det-att-ett-yrke-ar-exponerat-for-ai",
+      "#vad-betyder-det-att-ett-yrke-ar-exponerat-for-ai",
+      "#vad-betyder-det-att-ett-yrke-ar-exponerat-for-ai",
+      "#vad-betyder-hog-exponering-i-praktiken",
+      "#vad-betyder-hog-exponering-i-praktiken",
+      "#varfor-ger-arbetsformedlingen-och-ilo-olika-svar-for-samma-yrke",
+      "#varfor-ger-arbetsformedlingen-och-ilo-olika-svar-for-samma-yrke",
+      "#vilka-yrken-ar-framtidssakra",
+      "#vilka-yrken-ar-framtidssakra",
+      "#vilka-yrken-ar-sakra-och-vilka-krymper-de-fyra-falten",
+      "#vilka-yrken-ar-sakra-och-vilka-krymper-de-fyra-falten",
+      "/",
+      "/artiklar",
+      "/artiklar",
+      "/artiklar/ai-och-jobben-forskningen",
+      "/artiklar/ai-och-jobben-forskningen",
+      "/artiklar/ai-och-jobben-forskningen",
+      "/artiklar/bild-i-cv-ja-eller-nej",
+      "/artiklar/bristyrken",
+      "/artiklar/bristyrken",
+      "/artiklar/hitta-ratt-karriarvag",
+      "/artiklar/hur-ska-ett-cv-se-ut",
+      "/artiklar/karriarbyte-olika-aldrar",
+      "/artiklar/kommer-ai-ta-mitt-jobb",
+      "/artiklar/kompetensbaserad-intervju-star-metoden",
+      "/artiklar/nyexad-ai-forsta-jobbet",
+      "/artiklar/personligt-brev-pa-engelska",
+      "/artiklar/skriva-personligt-brev-guide",
+      "/artiklar/styrkor-svagheter-intervju",
+      "/artiklar/uppsagningsbrev-mall",
+      "/artiklar/utbildning-omskolning-karriarbyte",
+      "/artiklar?tag=AI och jobben",
+      "/artiklar?tag=AI-exponering",
+      "/artiklar?tag=arbetsmarknad",
+      "/artiklar?tag=framtidssäkra yrken",
+      "/artiklar?tag=karriärval",
+      "/artiklar?tag=säkra yrken AI",
+      "/artiklar?tag=yrken AI inte kan ersätta",
+      "/artiklar?tag=yrken som försvinner",
+      "/cv-exempel",
+      "/cv-exempel/barnskotare",
+      "/cv-exempel/boendestod",
+      "/cv-exempel/butikssaljare",
+      "/cv-exempel/butikssaljare",
+      "/cv-exempel/forskollarare",
+      "/cv-exempel/grundskollarare",
+      "/cv-exempel/koksbitrade",
+      "/cv-exempel/kontorsassistent",
+      "/cv-exempel/lagerarbetare",
+      "/cv-exempel/personlig-assistent",
+      "/cv-exempel/saljare",
+      "/cv-exempel/sjukskoterska",
+      "/cv-exempel/snickare",
+      "/cv-exempel/stadare",
+      "/cv-exempel/systemutvecklare",
+      "/cv-exempel/vardbitrade",
+      "/cv-mallar",
+      "/integritetspolicy#cookies",
+      "/jobbkartan",
+      "/jobbkartan#vy-01-2221-1480-8",
+      "/jobbkartan#vy-01-2341-1480-8",
+      "/jobbkartan#vy-01-2343-1480-8",
+      "/jobbkartan#vy-01-2422-1480-8",
+      "/jobbkartan#vy-01-2512-1480-8",
+      "/jobbkartan#vy-01-3322-1480-8",
+      "/jobbkartan#vy-01-4119-1480-8",
+      "/jobbkartan#vy-01-4322-1480-8",
+      "/jobbkartan#vy-01-5222-1480-8",
+      "/jobbkartan#vy-01-5223-1480-8",
+      "/jobbkartan#vy-01-5311-1480-8",
+      "/jobbkartan#vy-01-5321-1480-8",
+      "/jobbkartan#vy-01-5330-1480-8",
+      "/jobbkartan#vy-01-5342-1480-8",
+      "/jobbkartan#vy-01-5343-1480-8",
+      "/jobbkartan#vy-01-7111-1480-8",
+      "/jobbkartan#vy-01-7223-1480-8",
+      "/jobbkartan#vy-01-8332-1480-8",
+      "/jobbkartan#vy-01-9111-1480-8",
+      "/jobbkartan#vy-01-9412-1480-8",
+      "/skapa-brev/start",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/rekryteringstester"
+    ],
+    "ramLankar": [
+      "/",
+      "/anvandarvillkor",
+      "/artiklar",
+      "/cv-exempel",
+      "/cv-mallar",
+      "/cv-mallar#yrken",
+      "/exempel",
+      "/for-rekryterare",
+      "/for-rekryterare/insikter",
+      "/funktioner",
+      "/hjalpcenter",
+      "/integritetspolicy",
+      "/integritetspolicy#cookies",
+      "/jobbkartan",
+      "/kontakt",
+      "/om-oss",
+      "/personligt-brev-exempel",
+      "/priser",
+      "/rakna-ut",
+      "/verktyg/bli-upptackt",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/linkedin-optimering",
+      "/verktyg/personlighetstest",
+      "/verktyg/personligt-brev",
+      "/verktyg/rekryteringstester",
+      "/verktyg/skapa-cv",
+      "/verktyg/sokta-tjanster"
+    ],
+    "jsonLd": [
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"articleSection\":\"Career Advice\",\"author\":{\"@id\":\"https://www.jobbcoach.ai/authors/johan\",\"@type\":\"Person\",\"description\":\"Teknologiexpert inom HR-automation med djup förståelse för ATS-system och digitala rekryteringsprocesser. Utvecklar strategier för hur kandidater navigerar dagens teknikdrivna rekryteringslandskap.\",\"image\":{\"@type\":\"ImageObject\",\"height\":200,\"url\":\"https://www.jobbcoach.ai/images/jobbcoach/Johan.webp\",\"width\":200},\"jobTitle\":\"AI & HR-teknikspecialist\",\"knowsAbout\":[\"HR-teknologi\",\"Digitala ansökningsprocesser\",\"ATS-optimering\",\"LinkedIn-strategier\"],\"name\":\"Johan Lindberg\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai\",\"worksFor\":{\"@type\":\"Organization\",\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"],\"url\":\"https://www.jobbcoach.ai\"}},\"datePublished\":\"2026-12-10T00:00:00.000Z\",\"description\":\"Vilka yrken är säkra från AI? Sök fram ditt bland 429 svenska yrken och se exponering, antal anställda och jobbmöjligheter. Data från SCB, ILO och AF.\",\"hasPart\":[{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai\"},\"name\":\"Vad betyder det att ett yrke är exponerat för AI?\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai#vad-betyder-det-att-ett-yrke-ar-exponerat-for-ai\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai\"},\"name\":\"Hur exponerat är ditt yrke? Sök i alla 429 yrken\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai#hur-exponerat-ar-ditt-yrke-sok-i-alla-429-yrken\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai\"},\"name\":\"Vilka yrken är säkra och vilka krymper? De fyra fälten\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai#vilka-yrken-ar-sakra-och-vilka-krymper-de-fyra-falten\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai\"},\"name\":\"Varför ger Arbetsförmedlingen och ILO olika svar för samma yrke?\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai#varfor-ger-arbetsformedlingen-och-ilo-olika-svar-for-samma-yrke\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai\"},\"name\":\"Hur läser du ditt eget yrke i tabellen?\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai#hur-laser-du-ditt-eget-yrke-i-tabellen\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai\"},\"name\":\"Vad betyder hög exponering i praktiken?\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai#vad-betyder-hog-exponering-i-praktiken\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai\"},\"name\":\"Vilka yrken är framtidssäkra?\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai#vilka-yrken-ar-framtidssakra\"}],\"headline\":\"Säkra yrken och AI: se hur exponerat ditt yrke är, med data för 429 svenska yrken\",\"image\":{\"@type\":\"ImageObject\",\"height\":1024,\"url\":\"https://www.jobbcoach.ai/images/artiklar/sakra-yrken-ai-v2.webp\",\"width\":1536},\"inLanguage\":\"sv-SE\",\"keywords\":\"säkra yrken AI, AI och jobben, yrken som försvinner, yrken AI inte kan ersätta, framtidssäkra yrken, AI-exponering, arbetsmarknad, karriärval\",\"mainEntityOfPage\":{\"@id\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai\",\"@type\":\"WebPage\"},\"publisher\":{\"@type\":\"Organization\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://www.jobbcoach.ai/images/logo-cvbrev-600x60.png\"},\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"]},\"speakable\":{\"@type\":\"SpeakableSpecification\",\"cssSelector\":[\"h1\",\"h2\",\".article-content\"]},\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai\",\"wordCount\":4594}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai\",\"name\":\"Hem\",\"position\":1},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar\",\"name\":\"Artiklar\",\"position\":2},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai\",\"name\":\"Säkra yrken och AI: se hur exponerat ditt yrke är, med data för 429 svenska yrken\",\"position\":3}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Inget yrke är helt säkert, men yrken med mycket fysiskt arbete, omsorg och kontakt med människor har lägst exponering för generativ AI enligt ILO:s index från 2025. Bland de 429 svenska yrkena räknar vi 318 som lågt exponerade, till exempel städare, undersköterskor, sjuksköterskor, kockar, elektriker och snickare. Låg exponering betyder att AI kan utföra en liten del av arbetsuppgifterna. Det säger inget om hur efterfrågan på yrket utvecklas av andra skäl.\"},\"name\":\"Vilka yrken är säkra från AI?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Det vet ingen än. Det som går att mäta är vilka yrken som är högt exponerade och vilka som krymper. Av de 76 högt exponerade yrkena har 40 vuxit i antal anställda och 8 krympt, bland dem ekonomiassistenter, skattehandläggare och översättare. Om krympningen beror på AI går inte att utläsa ur siffrorna. ILO skriver att den troligaste följden är att jobben förändras, men också att effektivare arbete kan betyda att det behövs färre personer.\"},\"name\":\"Vilka yrken försvinner på grund av AI?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Jobb där en stor del av uppgifterna kräver att du är på plats, använder händerna eller tar hand om människor. I ILO:s index får till exempel städare, svetsare, fordonsmekaniker, poliser och vårdpersonal låga värden. Även Microsofts studie, där bolaget är egen part, ger lägst tillämpbarhet för yrken med fysiskt arbete, maskiner och direkt kontakt med människor.\"},\"name\":\"Vilka jobb kan AI inte ersätta?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Att generativ AI tekniskt skulle kunna utföra en del av yrkets arbetsuppgifter. ILO har gett varje uppgift ett värde mellan 0 och 1 och räknat ett medelvärde per yrke. Det är ett mått på teknisk möjlighet, inte på hur många som förlorar jobbet. ILO skriver själv att siffrorna visar exponering och inte den faktiska effekten på sysselsättningen.\"},\"name\":\"Vad betyder det att ett yrke är exponerat för AI?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"De mäter olika saker vid olika tidpunkter. Arbetsförmedlingens analys från juni 2020, före ChatGPT, bedömde all automatisering, även robotar och maskiner, och publicerades bara för 43 yrkesgrupper. ILO:s index från 2025 mäter bara generativ AI och görs per yrke. Därför ger AF högre grad till maskinoperatörer och montörer, medan ILO ger hög exponering till controller, revisorer och journalister. Vi har 75 yrken där källorna pekar åt motsatta håll.\"},\"name\":\"Varför säger Arbetsförmedlingen och ILO olika saker om samma yrke?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Skriv yrkets namn eller den fyrsiffriga SSYK-koden i sökfältet. Hittar du inte titeln du har på jobbet, sök på ett kortare ord, till exempel ekonom, säljare eller ingenjör, eftersom SCB grupperar yrken under bredare namn. Varje rad länkar till yrket på Jobbkartan och, för 41 yrken, till ett CV-exempel.\"},\"name\":\"Hur hittar jag mitt yrke i tabellen?\"}]}"
+    ],
+    "forstaBild": {
+      "src": "/images/jobbcoach/Johan.webp",
+      "alt": "Johan Lindberg - AI & HR-teknikspecialist"
+    },
+    "bilder": [
+      {
+        "src": "/images/jobbcoach/Johan.webp",
+        "alt": "Johan Lindberg - AI & HR-teknikspecialist"
+      },
+      {
+        "src": "/images/artiklar/sakra-yrken-ai-v2.webp",
+        "alt": "Säkra yrken och AI: rader ur tabellen med exponering och utveckling för svenska yrken"
+      },
+      {
+        "src": "/images/jobbcoach/Johan.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/bristyrken-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/ai-och-jobben-forskningen-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/uppsagningsbrev-mall-v2.webp",
+        "alt": ""
+      }
+    ],
+    "faq": [
+      "Innehåll i guiden",
+      "Tekniska detaljer och licens",
+      "Vilka yrken är säkra från AI?",
+      "Vilka yrken försvinner på grund av AI?",
+      "Vilka jobb kan AI inte ersätta?",
+      "Vad betyder det att ett yrke är exponerat för AI?",
+      "Varför säger Arbetsförmedlingen och ILO olika saker om samma yrke?",
+      "Hur hittar jag mitt yrke i tabellen?",
+      "ld: Vilka yrken är säkra från AI?",
+      "ld: Vilka yrken försvinner på grund av AI?",
+      "ld: Vilka jobb kan AI inte ersätta?",
+      "ld: Vad betyder det att ett yrke är exponerat för AI?",
+      "ld: Varför säger Arbetsförmedlingen och ILO olika saker om samma yrke?",
+      "ld: Hur hittar jag mitt yrke i tabellen?"
+    ],
+    "ord": 4256
+  }
+]

@@ -418,11 +418,38 @@ Hur du hittar ett yrke som passar dina intressen och styrkor går vi igenom i gu
 </div>
 
 <div className="my-8 bg-slate-50 border border-slate-200 rounded-lg p-6">
-<h2 className="font-bold text-lg mb-3 mt-0">Så har vi räknat</h2>
-<p className="text-sm text-slate-700 mb-3"><strong>Yrkena</strong> är alla 429 yrken i SSYK 2012 på fyrsiffrig nivå, samma som i Jobbkartan. <strong>Antal anställda</strong> kommer från SCB:s yrkesregister (tabell TAB4428, anställda med arbetsplats i Sverige, 2020 till 2024). SCB höjde åldersgränsen från 64 till 69 år 2023 och gav anställda som saknade yrke ett beräknat yrke. Därför länkar vi ihop förändringen 2020 till 2022 och 2023 till 2024; steget mellan 2022 och 2023 ingår inte. Växande betyder minst plus fem procent, krympande minst minus fem procent.</p>
-<p className="text-sm text-slate-700 mb-3"><strong>AI-exponeringen</strong> kommer från ILO Working Paper 140 (maj 2025). Vi har översatt ILO:s yrkeskoder (ISCO-08) till svenska yrken med SCB:s översättningsnyckel mellan SSYK 2012 och ISCO-08 (version 2016-09-05). 129 yrken har en egen kod, 162 delar kod med andra svenska yrken och får samma värde, och 138 motsvarar flera koder och visas som spann. ILO saknar värde för 6 yrken, och för 11 yrken saknas värde för någon av koderna; de är markerade som ofullständiga. Hög exponering betyder att alla yrkets koder ligger i gradient 2 till 4, låg att alla ligger i gradient 1 eller lägre. Annars är yrket blandat.</p>
-<p className="text-sm text-slate-700 mb-3"><strong>AF 2020</strong> är Arbetsförmedlingens analys 2020:5, bilaga 1, som bara redovisar 43 yrkesgrupper (tvåsiffrig SSYK). Värdet gäller gruppen. <strong>Yrkesbarometern</strong> är Arbetsförmedlingens omgång 2026-2 från december 2026, nationell bedömning. När ett svenskt yrke är flera barometeryrken med olika bedömning visas båda.</p>
-<p className="text-sm text-slate-700 mb-0"><strong>Licens för ILO-datan:</strong> Gmyrek, P., Berg, J., Kamiński, K., Konopczyński, F., Ładna, A., Nafradi, B., Rosłaniec, K. och Troszyński, M. (2025), <a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">Generative AI and Jobs: A Refined Global Index of Occupational Exposure</a>, ILO Working Paper 140, Genève: ILO, DOI 10.54394/HETP0387. Licens <a href="https://creativecommons.org/licenses/by/4.0/deed.sv">CC BY 4.0</a>. Bearbetning: översatt från ISCO-08 till SSYK 2012 och indelad i fält av jobbcoach.ai. Bearbetningen är inte granskad eller godkänd av ILO. SCB:s och Arbetsförmedlingens öppna data används med angivande av källa.</p>
+<h2 className="font-bold text-lg mb-2 mt-0">Så har vi räknat</h2>
+<p className="text-sm text-slate-700 mb-5">Tabellen bygger på fyra öppna källor. Så här använder vi dem.</p>
+<dl className="text-sm text-slate-700 m-0 space-y-4">
+<div>
+<dt className="font-semibold text-slate-900">Antal anställda (SCB, 2020 till 2024)</dt>
+<dd className="m-0 mt-1 pl-0">SCB ändrade statistiken 2023, så vi räknar förändringen i två delar, 2020 till 2022 och 2023 till 2024, och hoppar över steget däremellan. Växande betyder minst plus fem procent, krympande minst minus fem procent.</dd>
+</div>
+<div>
+<dt className="font-semibold text-slate-900">AI-exponering (ILO, 2025)</dt>
+<dd className="m-0 mt-1 pl-0">ILO bedömer hur stor del av ett yrkes arbetsuppgifter som generativ AI skulle kunna utföra. Vi har översatt ILO:s internationella yrkeskoder till svenska yrken med SCB:s nyckel. Motsvarar ett svenskt yrke flera internationella visar vi ett spann.</dd>
+<dd className="m-0 mt-2 pl-0">Hög exponering: alla yrkets koder ligger i gradient 2 till 4. Låg: alla ligger i gradient 1 eller lägre. Annars är yrket blandat.</dd>
+</div>
+<div>
+<dt className="font-semibold text-slate-900">Automatisering (Arbetsförmedlingen, 2020)</dt>
+<dd className="m-0 mt-1 pl-0">Bedömningen finns bara för 43 yrkesgrupper, så varje yrke får sin grupps värde.</dd>
+</div>
+<div>
+<dt className="font-semibold text-slate-900">Jobbmöjligheter (Arbetsförmedlingens yrkesbarometer, december 2026)</dt>
+<dd className="m-0 mt-1 pl-0">Bedömningen för hela landet. När barometern delar upp ett yrke och bedömer delarna olika visar vi båda.</dd>
+</div>
+</dl>
+<details className="mt-6 border-t border-slate-200 pt-4">
+<summary className="cursor-pointer text-sm font-semibold text-slate-700">Tekniska detaljer och licens</summary>
+<div className="mt-3 space-y-3 text-xs leading-relaxed text-slate-600">
+<p className="m-0"><strong>Yrkena</strong> är alla 429 yrken i SSYK 2012 på fyrsiffrig nivå, samma som i Jobbkartan.</p>
+<p className="m-0"><strong>Antal anställda:</strong> SCB:s yrkesregister, tabell TAB4428, anställda med arbetsplats i Sverige. År 2023 höjde SCB åldersgränsen från 64 till 69 år och gav anställda som saknade yrke ett beräknat yrke.</p>
+<p className="m-0"><strong>ILO:</strong> Working Paper 140 (maj 2025), ISCO-08 översatt till SSYK 2012 med SCB:s översättningsnyckel, version 2016-09-05. 129 yrken har en egen kod, 162 delar kod med andra svenska yrken och får samma värde, och 138 motsvarar flera koder och visas som spann. ILO saknar värde för 6 yrken. För 11 yrken saknas värde för någon av koderna, och de är markerade som ofullständiga.</p>
+<p className="m-0"><strong>Arbetsförmedlingen 2020:</strong> analys 2020:5, bilaga 1, 43 yrkesgrupper på tvåsiffrig SSYK. Värdet gäller gruppen.</p>
+<p className="m-0"><strong>Yrkesbarometern:</strong> omgång 2026-2 från december 2026, nationell bedömning.</p>
+<p className="m-0"><strong>Licens för ILO-datan:</strong> Gmyrek, P., Berg, J., Kamiński, K., Konopczyński, F., Ładna, A., Nafradi, B., Rosłaniec, K. och Troszyński, M. (2025), <a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">Generative AI and Jobs: A Refined Global Index of Occupational Exposure</a>, ILO Working Paper 140, Genève: ILO, DOI 10.54394/HETP0387. Licens <a href="https://creativecommons.org/licenses/by/4.0/deed.sv">CC BY 4.0</a>. Bearbetning: översatt från ISCO-08 till SSYK 2012 och indelad i fält av jobbcoach.ai. Bearbetningen är inte granskad eller godkänd av ILO. SCB:s och Arbetsförmedlingens öppna data används med angivande av källa.</p>
+</div>
+</details>
 </div>
 
 <FAQContainer>
