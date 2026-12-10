@@ -29,6 +29,7 @@ import {
   iloSortering,
   iloVarde,
   jobbkartanHref,
+  matcharSok,
   type AiData,
   type AiYrke,
   type Falt,
@@ -70,8 +71,6 @@ const jamfor: Record<Sortering, (a: AiYrke, b: AiYrke) => number> = {
   },
   namn: (a, b) => a.n.localeCompare(b.n, 'sv'),
 }
-
-const normalisera = (s: string) => s.toLocaleLowerCase('sv-SE').trim()
 
 export default function AiExponeringTabellKlient(props: AiExponeringTabellKlientProps) {
   const { forsta, antal, falt, oense, kvartal, ar, barometer } = props
@@ -119,11 +118,10 @@ export default function AiExponeringTabellKlient(props: AiExponeringTabellKlient
 
   const kalla = alla ?? forsta
   const filtrerade = useMemo(() => {
-    const q = normalisera(sok)
     return kalla
       .filter((y) => valtFalt === 'alla' || y.t === valtFalt)
       .filter((y) => !baraOense || !!y.o)
-      .filter((y) => !q || normalisera(y.n).includes(q) || y.k.startsWith(q))
+      .filter((y) => matcharSok(y, sok))
       .sort(jamfor[sortering])
   }, [kalla, sok, valtFalt, baraOense, sortering])
 

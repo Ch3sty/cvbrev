@@ -1,0 +1,1639 @@
+[
+  {
+    "path": "/artiklar/byta-karriar-jobbsokande-guide",
+    "status": 200,
+    "h1": [
+      "Byta karriär & jobbsökande: din kompletta guide steg för steg"
+    ],
+    "title": "Byta karriär 2026: guide steg för steg | jobbcoach.ai",
+    "description": "Vill du byta karriär? Vår guide tar dig steg för steg från självinsikt och omskolning till CSN-stöd, nätverk och en ansökan som övertygar utan branschvana.",
+    "canonical": "https://www.jobbcoach.ai/artiklar/byta-karriar-jobbsokande-guide",
+    "ogImage": "https://www.jobbcoach.ai/images/artiklar/byta-karriar-jobbsokande-guide-v2-og.jpg",
+    "robots": "index, follow, max-image-preview:large",
+    "rubriker": [
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Helena Andersson"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Snabbsvar: hur byter man karriär?"
+      },
+      {
+        "tag": "h2",
+        "id": "varfor-byter-folk-karriar-tecken-pa-att-det-ar-dags",
+        "text": "Varför byter folk karriär? Tecken på att det är dags"
+      },
+      {
+        "tag": "h2",
+        "id": "hur-vet-jag-vad-jag-vill-gora-istallet",
+        "text": "Hur vet jag vad jag vill göra istället?"
+      },
+      {
+        "tag": "h2",
+        "id": "behover-jag-utbilda-mig-omskolning-fortbildning-och-studier",
+        "text": "Behöver jag utbilda mig? Omskolning, fortbildning och studier"
+      },
+      {
+        "tag": "h2",
+        "id": "hur-byter-jag-jobb-eller-bransch-rent-praktiskt",
+        "text": "Hur byter jag jobb eller bransch rent praktiskt?"
+      },
+      {
+        "tag": "h2",
+        "id": "spelar-alder-nagon-roll-vid-karriarbyte",
+        "text": "Spelar ålder någon roll vid karriärbyte?"
+      },
+      {
+        "tag": "h2",
+        "id": "hur-skriver-jag-en-jobbansokan-som-karriarbytare",
+        "text": "Hur skriver jag en jobbansökan som karriärbytare?"
+      },
+      {
+        "tag": "h2",
+        "id": "sa-forbereder-du-intervjun-som-karriarbytare",
+        "text": "Så förbereder du intervjun som karriärbytare"
+      },
+      {
+        "tag": "h2",
+        "id": "vanliga-misstag-att-undvika",
+        "text": "Vanliga misstag att undvika"
+      },
+      {
+        "tag": "h2",
+        "id": "verktyg-som-stottar-din-vag-mot-ett-nytt-jobb",
+        "text": "Verktyg som stöttar din väg mot ett nytt jobb"
+      },
+      {
+        "tag": "h2",
+        "id": "ta-kontroll-over-din-karriarvag",
+        "text": "Ta kontroll över din karriärväg"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Vanliga Frågor (FAQ)"
+      }
+    ],
+    "lankar": [
+      "#behover-jag-utbilda-mig-omskolning-fortbildning-och-studier",
+      "#behover-jag-utbilda-mig-omskolning-fortbildning-och-studier",
+      "#hur-byter-jag-jobb-eller-bransch-rent-praktiskt",
+      "#hur-byter-jag-jobb-eller-bransch-rent-praktiskt",
+      "#hur-skriver-jag-en-jobbansokan-som-karriarbytare",
+      "#hur-skriver-jag-en-jobbansokan-som-karriarbytare",
+      "#hur-vet-jag-vad-jag-vill-gora-istallet",
+      "#hur-vet-jag-vad-jag-vill-gora-istallet",
+      "#sa-forbereder-du-intervjun-som-karriarbytare",
+      "#sa-forbereder-du-intervjun-som-karriarbytare",
+      "#spelar-alder-nagon-roll-vid-karriarbyte",
+      "#spelar-alder-nagon-roll-vid-karriarbyte",
+      "#ta-kontroll-over-din-karriarvag",
+      "#ta-kontroll-over-din-karriarvag",
+      "#vanliga-misstag-att-undvika",
+      "#vanliga-misstag-att-undvika",
+      "#varfor-byter-folk-karriar-tecken-pa-att-det-ar-dags",
+      "#varfor-byter-folk-karriar-tecken-pa-att-det-ar-dags",
+      "#varfor-byter-folk-karriar-tecken-pa-att-det-ar-dags",
+      "#verktyg-som-stottar-din-vag-mot-ett-nytt-jobb",
+      "#verktyg-som-stottar-din-vag-mot-ett-nytt-jobb",
+      "/",
+      "/artiklar",
+      "/artiklar",
+      "/artiklar/angest-jobbet-dags-att-byta",
+      "/artiklar/arbetsintervju-guide",
+      "/artiklar/arbetsintervju-guide",
+      "/artiklar/bild-i-cv-ja-eller-nej",
+      "/artiklar/byta-jobb-praktiska-tips",
+      "/artiklar/byta-jobb-praktiska-tips",
+      "/artiklar/hitta-ratt-karriarvag",
+      "/artiklar/hitta-ratt-karriarvag",
+      "/artiklar/hur-ska-ett-cv-se-ut",
+      "/artiklar/karriarbyte-olika-aldrar",
+      "/artiklar/kompetensbaserad-intervju-star-metoden",
+      "/artiklar/personligt-brev-pa-engelska",
+      "/artiklar/personligt-brev-spontanansokan",
+      "/artiklar/skriva-cv-guide",
+      "/artiklar/skriva-cv-guide",
+      "/artiklar/skriva-personligt-brev-guide",
+      "/artiklar/skriva-personligt-brev-guide",
+      "/artiklar/skriva-personligt-brev-guide",
+      "/artiklar/styrkor-svagheter-intervju",
+      "/artiklar/utbildning-omskolning-karriarbyte",
+      "/artiklar/utbildning-omskolning-karriarbyte",
+      "/artiklar/vilka-kompetenser-har-jag",
+      "/artiklar?tag=byta jobb",
+      "/artiklar?tag=byta karriär",
+      "/artiklar?tag=hur byter man karriär",
+      "/artiklar?tag=jobbsökande",
+      "/artiklar?tag=karriärbyte",
+      "/artiklar?tag=karriärutveckling",
+      "/artiklar?tag=karriärvägledning",
+      "/artiklar?tag=nytt jobb",
+      "/artiklar?tag=omskolning",
+      "/artiklar?tag=söka jobb",
+      "/artiklar?tag=tips för att söka jobb",
+      "/cv-mallar",
+      "/funktioner",
+      "/integritetspolicy#cookies",
+      "/priser",
+      "/priser",
+      "/rakna-ut/lon-efter-skatt",
+      "/rakna-ut/uppsagningstid",
+      "/skapa-brev/start",
+      "/verktyg/cv-analys",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/jobbmatchning",
+      "/verktyg/personligt-brev",
+      "/verktyg/rekryteringstester"
+    ],
+    "ramLankar": [
+      "/",
+      "/anvandarvillkor",
+      "/artiklar",
+      "/cv-exempel",
+      "/cv-mallar",
+      "/cv-mallar#yrken",
+      "/exempel",
+      "/for-rekryterare",
+      "/for-rekryterare/insikter",
+      "/funktioner",
+      "/hjalpcenter",
+      "/integritetspolicy",
+      "/integritetspolicy#cookies",
+      "/jobbkartan",
+      "/kontakt",
+      "/om-oss",
+      "/personligt-brev-exempel",
+      "/priser",
+      "/rakna-ut",
+      "/verktyg/bli-upptackt",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/linkedin-optimering",
+      "/verktyg/personlighetstest",
+      "/verktyg/personligt-brev",
+      "/verktyg/rekryteringstester",
+      "/verktyg/skapa-cv",
+      "/verktyg/sokta-tjanster"
+    ],
+    "jsonLd": [
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"articleSection\":\"Career Advice\",\"author\":{\"@id\":\"https://www.jobbcoach.ai/authors/helena\",\"@type\":\"Person\",\"description\":\"Certifierad karriärcoach med mångårig erfarenhet från ledande rekryteringsföretag. Specialiserar sig på att vägleda kandidater genom komplexa karriärövergångar och strategisk positionering på arbetsmarknaden.\",\"image\":{\"@type\":\"ImageObject\",\"height\":200,\"url\":\"https://www.jobbcoach.ai/images/jobbcoach/Helena.webp\",\"width\":200},\"jobTitle\":\"Senior Karriärcoach\",\"knowsAbout\":[\"Karriärstrategi\",\"Meritdokumentation\",\"Intervjumetodik\",\"Professionell utveckling\"],\"name\":\"Helena Andersson\",\"url\":\"https://www.jobbcoach.ai/artiklar/byta-karriar-jobbsokande-guide\",\"worksFor\":{\"@type\":\"Organization\",\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"],\"url\":\"https://www.jobbcoach.ai\"}},\"datePublished\":\"2025-04-23T00:00:00.000Z\",\"description\":\"Vill du byta karriär? Vår guide tar dig steg för steg från självinsikt och omskolning till CSN-stöd, nätverk och en ansökan som övertygar utan branschvana.\",\"hasPart\":[{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/byta-karriar-jobbsokande-guide\"},\"name\":\"Varför byter folk karriär? Tecken på att det är dags\",\"url\":\"https://www.jobbcoach.ai/artiklar/byta-karriar-jobbsokande-guide#varfor-byter-folk-karriar-tecken-pa-att-det-ar-dags\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/byta-karriar-jobbsokande-guide\"},\"name\":\"Hur vet jag vad jag vill göra istället?\",\"url\":\"https://www.jobbcoach.ai/artiklar/byta-karriar-jobbsokande-guide#hur-vet-jag-vad-jag-vill-gora-istallet\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/byta-karriar-jobbsokande-guide\"},\"name\":\"Behöver jag utbilda mig? Omskolning, fortbildning och studier\",\"url\":\"https://www.jobbcoach.ai/artiklar/byta-karriar-jobbsokande-guide#behover-jag-utbilda-mig-omskolning-fortbildning-och-studier\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/byta-karriar-jobbsokande-guide\"},\"name\":\"Hur byter jag jobb eller bransch rent praktiskt?\",\"url\":\"https://www.jobbcoach.ai/artiklar/byta-karriar-jobbsokande-guide#hur-byter-jag-jobb-eller-bransch-rent-praktiskt\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/byta-karriar-jobbsokande-guide\"},\"name\":\"Spelar ålder någon roll vid karriärbyte?\",\"url\":\"https://www.jobbcoach.ai/artiklar/byta-karriar-jobbsokande-guide#spelar-alder-nagon-roll-vid-karriarbyte\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/byta-karriar-jobbsokande-guide\"},\"name\":\"Hur skriver jag en jobbansökan som karriärbytare?\",\"url\":\"https://www.jobbcoach.ai/artiklar/byta-karriar-jobbsokande-guide#hur-skriver-jag-en-jobbansokan-som-karriarbytare\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/byta-karriar-jobbsokande-guide\"},\"name\":\"Så förbereder du intervjun som karriärbytare\",\"url\":\"https://www.jobbcoach.ai/artiklar/byta-karriar-jobbsokande-guide#sa-forbereder-du-intervjun-som-karriarbytare\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/byta-karriar-jobbsokande-guide\"},\"name\":\"Vanliga misstag att undvika\",\"url\":\"https://www.jobbcoach.ai/artiklar/byta-karriar-jobbsokande-guide#vanliga-misstag-att-undvika\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/byta-karriar-jobbsokande-guide\"},\"name\":\"Verktyg som stöttar din väg mot ett nytt jobb\",\"url\":\"https://www.jobbcoach.ai/artiklar/byta-karriar-jobbsokande-guide#verktyg-som-stottar-din-vag-mot-ett-nytt-jobb\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/byta-karriar-jobbsokande-guide\"},\"name\":\"Ta kontroll över din karriärväg\",\"url\":\"https://www.jobbcoach.ai/artiklar/byta-karriar-jobbsokande-guide#ta-kontroll-over-din-karriarvag\"}],\"headline\":\"Byta karriär & jobbsökande: din kompletta guide steg för steg\",\"image\":{\"@type\":\"ImageObject\",\"height\":1024,\"url\":\"https://www.jobbcoach.ai/images/artiklar/byta-karriar-jobbsokande-guide-v2.webp\",\"width\":1536},\"inLanguage\":\"sv-SE\",\"keywords\":\"byta karriär, byta jobb, söka jobb, karriärbyte, nytt jobb, jobbsökande, karriärvägledning, hur byter man karriär, tips för att söka jobb, omskolning, karriärutveckling\",\"mainEntityOfPage\":{\"@id\":\"https://www.jobbcoach.ai/artiklar/byta-karriar-jobbsokande-guide\",\"@type\":\"WebPage\"},\"publisher\":{\"@type\":\"Organization\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://www.jobbcoach.ai/images/logo-cvbrev-600x60.png\"},\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"]},\"speakable\":{\"@type\":\"SpeakableSpecification\",\"cssSelector\":[\"h1\",\"h2\",\".article-content\"]},\"url\":\"https://www.jobbcoach.ai/artiklar/byta-karriar-jobbsokande-guide\",\"wordCount\":2615}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai\",\"name\":\"Hem\",\"position\":1},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar\",\"name\":\"Artiklar\",\"position\":2},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar/byta-karriar-jobbsokande-guide\",\"name\":\"Byta karriär & jobbsökande: din kompletta guide steg för steg\",\"position\":3}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Första steget är självinsikt. Innan du söker något nytt, ta reda på varför du vill byta, vad du inte trivs med idag och vad du faktiskt värdesätter i ett arbete. Dina drivkrafter, intressen och värderingar är grunden för ett lyckat karriärbyte. Hoppar du över det här steget riskerar du att byta till fel sak och stå med samma missnöje om två år.\"},\"name\":\"Vad är första steget när man vill byta karriär?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Det varierar kraftigt. Ett karriärbyte tar allt från några månader till flera år. Avgörande faktorer är hur stort steget är (närliggande bransch eller helt ny), om du behöver omskolning, hur arbetsmarknaden ser ut i det nya fältet och hur mycket tid du kan lägga. En tumregel: ju mer dina nuvarande färdigheter överlappar målyrket, desto snabbare går det.\"},\"name\":\"Hur lång tid tar det att byta karriär?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja, ofta. Det beror på vilken bransch du siktar på och vilka överförbara färdigheter du redan har. Många byten löser sig med kortare kurser, certifieringar eller bara skarp marknadsföring av kompetens du redan besitter. Titta på fem till tio jobbannonser för din målroll och jämför kraven med din profil. Saknar du ett formellt krav (legitimation, examen) behövs utbildning. Saknar du bara erfarenhet kan du ofta kompensera.\"},\"name\":\"Är det möjligt att byta karriär utan ny utbildning?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Förutom vanliga studiemedel finns omställningsstudiestödet via CSN, riktat just till dig mitt i arbetslivet. Du kan få bidrag som motsvarar upp till 80 procent av din lön upp till ett tak, i som mest 44 veckor på heltid. Stödet gäller från och med året du fyller 27 till och med året du fyller 63, och grundvillkoren är bland annat att du har arbetat minst 8 av de senaste 14 åren och minst 12 av de senaste 24 månaderna (källa: CSN). Kolla också om din omställningsorganisation, till exempel TRR eller TRS, kan komplettera.\"},\"name\":\"Kan jag få ekonomiskt stöd när jag pluggar för att byta karriär?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"De vanligaste hindren när man ska byta jobb eller karriär är: osäkerhet inför det okända, att eventuellt börja om på lägre nivå och lön, att övertyga arbetsgivare trots att du saknar direkt erfarenhet, behovet av ny kunskap och den tid och energi som krävs. Det mesta går att hantera med en plan, en ekonomisk buffert och en ansökan som översätter din gamla erfarenhet till det nya språket.\"},\"name\":\"Vilka är de största utmaningarna med att byta jobb?\"}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"HowTo\",\"mainEntityOfPage\":{\"@id\":\"https://www.jobbcoach.ai/artiklar/byta-karriar-jobbsokande-guide\",\"@type\":\"WebPage\"},\"name\":\"Så byter du karriär steg för steg\",\"step\":[{\"@type\":\"HowToStep\",\"name\":\"Reflektera och skapa självinsikt\",\"position\":1,\"text\":\"Ta reda på varför du vill byta, vad du inte trivs med och vad du värdesätter i ett arbete. Klargör dina styrkor, värderingar och vilken miljö du trivs i.\"},{\"@type\":\"HowToStep\",\"name\":\"Researcha målyrket och arbetsmarknaden\",\"position\":2,\"text\":\"Läs på om de yrken som lockar. Vad innebär jobbet i praktiken, vilken utbildning krävs, hur ser efterfrågan och lönen ut?\"},{\"@type\":\"HowToStep\",\"name\":\"Identifiera kompetensgapet\",\"position\":3,\"text\":\"Jämför din profil med fem till tio jobbannonser för din målroll. Skilj på formella krav du måste uppfylla och erfarenhet du kan kompensera för.\"},{\"@type\":\"HowToStep\",\"name\":\"Fyll luckorna med utbildning eller omskolning\",\"position\":4,\"text\":\"Behövs ny kunskap, välj rätt väg: kortkurs, YH, komvux eller högskola. Undersök finansiering som studiemedel och omställningsstudiestöd via CSN.\"},{\"@type\":\"HowToStep\",\"name\":\"Bygg nätverk i den nya branschen\",\"position\":5,\"text\":\"Berätta om dina planer, gå på branschevent, var aktiv på LinkedIn och boka informella samtal. Många jobb tillsätts via kontakter.\"},{\"@type\":\"HowToStep\",\"name\":\"Vinkla ansökan och sök jobben\",\"position\":6,\"text\":\"Anpassa CV och personligt brev mot rollen, lyft överförbara färdigheter, sök brett men riktat och förbered dig på intervjufrågor om varför du byter.\"}]}"
+    ],
+    "forstaBild": {
+      "src": "/images/jobbcoach/Helena.webp",
+      "alt": "Helena Andersson - Senior Karriärcoach"
+    },
+    "bilder": [
+      {
+        "src": "/images/jobbcoach/Helena.webp",
+        "alt": "Helena Andersson - Senior Karriärcoach"
+      },
+      {
+        "src": "/images/artiklar/byta-karriar-jobbsokande-guide-v2.webp",
+        "alt": "Samtal med Jobbcoachen om första steget när du vill byta karriär, med tre råd"
+      },
+      {
+        "src": "/images/artiklar/byta-karriar-jobbsokande-guide-v2.webp",
+        "alt": "Samtal med Jobbcoachen om första steget när du vill byta karriär, med tre råd"
+      },
+      {
+        "src": "/images/jobbcoach/Helena.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/utbildning-omskolning-karriarbyte-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/byta-jobb-praktiska-tips-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/hitta-ratt-karriarvag-v2.webp",
+        "alt": ""
+      }
+    ],
+    "faq": [
+      "Innehåll i guiden",
+      "Vad är första steget när man vill byta karriär?",
+      "Hur lång tid tar det att byta karriär?",
+      "Är det möjligt att byta karriär utan ny utbildning?",
+      "Kan jag få ekonomiskt stöd när jag pluggar för att byta karriär?",
+      "Vilka är de största utmaningarna med att byta jobb?",
+      "ld: Vad är första steget när man vill byta karriär?",
+      "ld: Hur lång tid tar det att byta karriär?",
+      "ld: Är det möjligt att byta karriär utan ny utbildning?",
+      "ld: Kan jag få ekonomiskt stöd när jag pluggar för att byta karriär?",
+      "ld: Vilka är de största utmaningarna med att byta jobb?"
+    ],
+    "ord": 2793
+  },
+  {
+    "path": "/artiklar/cv-exempel-student-nyexaminerad",
+    "status": 200,
+    "h1": [
+      "CV-exempel student och nyexaminerad utan erfarenhet (2026)"
+    ],
+    "title": "CV-exempel student & nyexaminerad | jobbcoach.ai",
+    "description": "Hur skriver man CV som student eller nyexad utan erfarenhet? Få en färdig mall, ett före-och-efter-exempel och strategin för att lyfta potential över meriter.",
+    "canonical": "https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad",
+    "ogImage": "https://www.jobbcoach.ai/images/artiklar/cv-exempel-student-nyexaminerad-v2-og.jpg",
+    "robots": "index, follow, max-image-preview:large",
+    "rubriker": [
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Helena Andersson"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Snabbsvar: hur skriver man CV utan erfarenhet?"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-rekryteraren-faktiskt-letar-efter-hos-en-junior",
+        "text": "Vad rekryteraren faktiskt letar efter hos en junior"
+      },
+      {
+        "tag": "h2",
+        "id": "anpassa-sektionerna-nar-erfarenheten-ar-tunn",
+        "text": "Anpassa sektionerna när erfarenheten är tunn"
+      },
+      {
+        "tag": "h2",
+        "id": "fore-och-efter-samma-extrajobb-tva-versioner",
+        "text": "Före och efter: samma extrajobb, två versioner"
+      },
+      {
+        "tag": "h2",
+        "id": "lyft-fram-dina-overforbara-fardigheter",
+        "text": "Lyft fram dina överförbara färdigheter"
+      },
+      {
+        "tag": "h2",
+        "id": "fardig-cv-mall-for-student-och-nyexaminerad",
+        "text": "Färdig CV-mall för student och nyexaminerad"
+      },
+      {
+        "tag": "h2",
+        "id": "profil-exempel-for-olika-situationer",
+        "text": "Profil-exempel för olika situationer"
+      },
+      {
+        "tag": "h2",
+        "id": "vanliga-misstag-i-student-cvt",
+        "text": "Vanliga misstag i student-CV:t"
+      },
+      {
+        "tag": "h2",
+        "id": "nyckelord-och-ats-for-juniorer",
+        "text": "Nyckelord och ATS för juniorer"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-du-gor-om-du-saknar-all-arbetslivserfarenhet",
+        "text": "Vad du gör om du saknar all arbetslivserfarenhet"
+      },
+      {
+        "tag": "h2",
+        "id": "glom-inte-det-personliga-brevet",
+        "text": "Glöm inte det personliga brevet"
+      },
+      {
+        "tag": "h2",
+        "id": "ditt-cv-ar-en-potentialforteckning",
+        "text": "Ditt CV är en potentialförteckning"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Vanliga Frågor (FAQ)"
+      }
+    ],
+    "lankar": [
+      "#anpassa-sektionerna-nar-erfarenheten-ar-tunn",
+      "#anpassa-sektionerna-nar-erfarenheten-ar-tunn",
+      "#ditt-cv-ar-en-potentialforteckning",
+      "#ditt-cv-ar-en-potentialforteckning",
+      "#fardig-cv-mall-for-student-och-nyexaminerad",
+      "#fardig-cv-mall-for-student-och-nyexaminerad",
+      "#fore-och-efter-samma-extrajobb-tva-versioner",
+      "#fore-och-efter-samma-extrajobb-tva-versioner",
+      "#glom-inte-det-personliga-brevet",
+      "#glom-inte-det-personliga-brevet",
+      "#lyft-fram-dina-overforbara-fardigheter",
+      "#lyft-fram-dina-overforbara-fardigheter",
+      "#nyckelord-och-ats-for-juniorer",
+      "#nyckelord-och-ats-for-juniorer",
+      "#profil-exempel-for-olika-situationer",
+      "#profil-exempel-for-olika-situationer",
+      "#vad-du-gor-om-du-saknar-all-arbetslivserfarenhet",
+      "#vad-du-gor-om-du-saknar-all-arbetslivserfarenhet",
+      "#vad-rekryteraren-faktiskt-letar-efter-hos-en-junior",
+      "#vad-rekryteraren-faktiskt-letar-efter-hos-en-junior",
+      "#vad-rekryteraren-faktiskt-letar-efter-hos-en-junior",
+      "#vanliga-misstag-i-student-cvt",
+      "#vanliga-misstag-i-student-cvt",
+      "/",
+      "/artiklar",
+      "/artiklar",
+      "/artiklar/bild-i-cv-ja-eller-nej",
+      "/artiklar/cv-exempel-yrken",
+      "/artiklar/cv-pa-engelska-resume",
+      "/artiklar/cv-utan-erfarenhet",
+      "/artiklar/cv-utan-erfarenhet",
+      "/artiklar/fardigheter-kompetenser-cv",
+      "/artiklar/fardigheter-kompetenser-cv",
+      "/artiklar/hur-ska-ett-cv-se-ut",
+      "/artiklar/kompetensbaserad-intervju-star-metoden",
+      "/artiklar/personligt-brev-pa-engelska",
+      "/artiklar/personligt-brev-utan-erfarenhet",
+      "/artiklar/skriva-cv-guide",
+      "/artiklar/skriva-personligt-brev-guide",
+      "/artiklar/soka-sommarjobb",
+      "/artiklar/styrkor-svagheter-intervju",
+      "/artiklar?tag=cv exempel nyexaminerad",
+      "/artiklar?tag=cv exempel sommarjobb",
+      "/artiklar?tag=cv exempel student",
+      "/artiklar?tag=cv första jobbet",
+      "/artiklar?tag=cv mall student",
+      "/artiklar?tag=cv utan erfarenhet",
+      "/artiklar?tag=nyexad cv",
+      "/artiklar?tag=student cv",
+      "/cv-exempel/sommarjobb",
+      "/cv-mallar",
+      "/cv-mallar",
+      "/cv-mallar",
+      "/cv-mallar",
+      "/cv-mallar#ladda-upp",
+      "/cv-mallar/enkla",
+      "/cv-mallar/prova?mall=linne",
+      "/integritetspolicy#cookies",
+      "/priser",
+      "/priser",
+      "/skapa-brev/start",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbmatchning",
+      "/verktyg/rekryteringstester",
+      "/verktyg/skapa-cv"
+    ],
+    "ramLankar": [
+      "/",
+      "/anvandarvillkor",
+      "/artiklar",
+      "/cv-exempel",
+      "/cv-mallar",
+      "/cv-mallar#yrken",
+      "/exempel",
+      "/for-rekryterare",
+      "/for-rekryterare/insikter",
+      "/funktioner",
+      "/hjalpcenter",
+      "/integritetspolicy",
+      "/integritetspolicy#cookies",
+      "/jobbkartan",
+      "/kontakt",
+      "/om-oss",
+      "/personligt-brev-exempel",
+      "/priser",
+      "/rakna-ut",
+      "/verktyg/bli-upptackt",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/linkedin-optimering",
+      "/verktyg/personlighetstest",
+      "/verktyg/personligt-brev",
+      "/verktyg/rekryteringstester",
+      "/verktyg/skapa-cv",
+      "/verktyg/sokta-tjanster"
+    ],
+    "jsonLd": [
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"articleSection\":\"Career Advice\",\"author\":{\"@id\":\"https://www.jobbcoach.ai/authors/helena\",\"@type\":\"Person\",\"description\":\"Certifierad karriärcoach med mångårig erfarenhet från ledande rekryteringsföretag. Specialiserar sig på att vägleda kandidater genom komplexa karriärövergångar och strategisk positionering på arbetsmarknaden.\",\"image\":{\"@type\":\"ImageObject\",\"height\":200,\"url\":\"https://www.jobbcoach.ai/images/jobbcoach/Helena.webp\",\"width\":200},\"jobTitle\":\"Senior Karriärcoach\",\"knowsAbout\":[\"Karriärstrategi\",\"Meritdokumentation\",\"Intervjumetodik\",\"Professionell utveckling\"],\"name\":\"Helena Andersson\",\"url\":\"https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad\",\"worksFor\":{\"@type\":\"Organization\",\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"],\"url\":\"https://www.jobbcoach.ai\"}},\"datePublished\":\"2025-04-20T00:00:00.000Z\",\"description\":\"Hur skriver man CV som student eller nyexad utan erfarenhet? Få en färdig mall, ett före-och-efter-exempel och strategin för att lyfta potential över meriter.\",\"hasPart\":[{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad\"},\"name\":\"Vad rekryteraren faktiskt letar efter hos en junior\",\"url\":\"https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad#vad-rekryteraren-faktiskt-letar-efter-hos-en-junior\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad\"},\"name\":\"Anpassa sektionerna när erfarenheten är tunn\",\"url\":\"https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad#anpassa-sektionerna-nar-erfarenheten-ar-tunn\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad\"},\"name\":\"Före och efter: samma extrajobb, två versioner\",\"url\":\"https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad#fore-och-efter-samma-extrajobb-tva-versioner\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad\"},\"name\":\"Lyft fram dina överförbara färdigheter\",\"url\":\"https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad#lyft-fram-dina-overforbara-fardigheter\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad\"},\"name\":\"Färdig CV-mall för student och nyexaminerad\",\"url\":\"https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad#fardig-cv-mall-for-student-och-nyexaminerad\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad\"},\"name\":\"Profil-exempel för olika situationer\",\"url\":\"https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad#profil-exempel-for-olika-situationer\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad\"},\"name\":\"Vanliga misstag i student-CV:t\",\"url\":\"https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad#vanliga-misstag-i-student-cvt\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad\"},\"name\":\"Nyckelord och ATS för juniorer\",\"url\":\"https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad#nyckelord-och-ats-for-juniorer\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad\"},\"name\":\"Vad du gör om du saknar all arbetslivserfarenhet\",\"url\":\"https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad#vad-du-gor-om-du-saknar-all-arbetslivserfarenhet\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad\"},\"name\":\"Glöm inte det personliga brevet\",\"url\":\"https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad#glom-inte-det-personliga-brevet\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad\"},\"name\":\"Ditt CV är en potentialförteckning\",\"url\":\"https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad#ditt-cv-ar-en-potentialforteckning\"}],\"headline\":\"CV-exempel student och nyexaminerad utan erfarenhet (2026)\",\"image\":{\"@type\":\"ImageObject\",\"height\":1024,\"url\":\"https://www.jobbcoach.ai/images/artiklar/cv-exempel-student-nyexaminerad-v2.webp\",\"width\":1536},\"inLanguage\":\"sv-SE\",\"keywords\":\"cv exempel student, cv exempel nyexaminerad, cv utan erfarenhet, cv första jobbet, cv exempel sommarjobb, student cv, nyexad cv, cv mall student\",\"mainEntityOfPage\":{\"@id\":\"https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad\",\"@type\":\"WebPage\"},\"publisher\":{\"@type\":\"Organization\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://www.jobbcoach.ai/images/logo-cvbrev-600x60.png\"},\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"]},\"speakable\":{\"@type\":\"SpeakableSpecification\",\"cssSelector\":[\"h1\",\"h2\",\".article-content\"]},\"url\":\"https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad\",\"wordCount\":2376}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai\",\"name\":\"Hem\",\"position\":1},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar\",\"name\":\"Artiklar\",\"position\":2},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar/cv-exempel-student-nyexaminerad\",\"name\":\"CV-exempel student och nyexaminerad utan erfarenhet (2026)\",\"position\":3}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Att lyfta fram det du faktiskt har: utbildning (relevanta kurser, projekt, examensarbete), färdigheter, praktik, ideellt engagemang och en stark profil som visar din motivation. Rekryterare som anställer juniorer letar mer efter drivkraft, vilja att lära och potential än efter lång erfarenhet, så bygg CV:t kring det.\"},\"name\":\"Vad är viktigast i ett CV om man saknar arbetslivserfarenhet?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ta absolut med dem, men beskriv de överförbara färdigheterna snarare än uppgifterna. 'Hanterade kassan och dagliga avstämningar' visar ansvar och noggrannhet. 'Löste kundärenden i högt tempo' visar service och problemlösning. Även ett enklare jobb visar egenskaper en arbetsgivare värderar.\"},\"name\":\"Hur skriver jag om erfarenhet om jag bara haft sommarjobb eller extrajobb?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Det är valfritt. Är dina betyg mycket bra och relevanta för jobbet kan de stärka ansökan, lägg dem då i utbildningssektionen. Är de medelmåttiga är det oftast bättre att utelämna dem och låta dina andra meriter tala. Tvinga aldrig in svaga betyg.\"},\"name\":\"Ska jag ta med betyg i mitt student-CV?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Max en A4-sida. Som student eller nyexad har du sällan tillräckligt med erfarenhet för att motivera mer, och en sida tvingar dig att välja det mest relevanta. Längd imponerar inte på en rekryterare, relevans gör det.\"},\"name\":\"Hur långt ska ett CV för en student eller nyexad vara?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tre till fem rader som ramar in din potential: din examen och inriktning, dina två eller tre starkaste färdigheter från studier eller projekt, och varför just den här rollen lockar. Be inte om ursäkt för det du saknar, peka på vad du tar med dig och din vilja att lära.\"},\"name\":\"Vad ska jag skriva i profilen när jag är nyexad?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja, särskilt under en projektsektion eller när du beskriver färdigheter. Beskriv din specifika roll och vad ni uppnådde. Ett grupparbete kan visa samarbete, problemlösning, ledarskap eller en teknisk färdighet, allt sådant en arbetsgivare letar efter hos en junior.\"},\"name\":\"Kan jag använda exempel från grupparbeten i skolan?\"}]}"
+    ],
+    "forstaBild": {
+      "src": "/images/jobbcoach/Helena.webp",
+      "alt": "Helena Andersson - Senior Karriärcoach"
+    },
+    "bilder": [
+      {
+        "src": "/images/jobbcoach/Helena.webp",
+        "alt": "Helena Andersson - Senior Karriärcoach"
+      },
+      {
+        "src": "/images/artiklar/cv-exempel-student-nyexaminerad-v2.webp",
+        "alt": "Profiltext för en ekonomistudent inringad i CV:t, med tre råd för student och nyexaminerad"
+      },
+      {
+        "src": "/mallar/v2/linne-liten.webp",
+        "alt": "CV-mallen Linne"
+      },
+      {
+        "src": "/mallar/v2/bjork-liten.webp",
+        "alt": "CV-mallen Björk"
+      },
+      {
+        "src": "/images/artiklar/cv-exempel-student-nyexaminerad-v2.webp",
+        "alt": "Profiltext för en ekonomistudent inringad i CV:t, med tre råd för student och nyexaminerad"
+      },
+      {
+        "src": "/mallar/v2/linne-liten.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/v2/bjork-liten.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/v2/koppar-liten.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/v2/kalksten-liten.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/v2/granit-liten.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/jobbcoach/Helena.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/cv-utan-erfarenhet-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/cv-pa-engelska-resume-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/fardigheter-kompetenser-cv-v2.webp",
+        "alt": ""
+      }
+    ],
+    "faq": [
+      "Innehåll i guiden",
+      "Vad är viktigast i ett CV om man saknar arbetslivserfarenhet?",
+      "Hur skriver jag om erfarenhet om jag bara haft sommarjobb eller extrajobb?",
+      "Ska jag ta med betyg i mitt student-CV?",
+      "Hur långt ska ett CV för en student eller nyexad vara?",
+      "Vad ska jag skriva i profilen när jag är nyexad?",
+      "Kan jag använda exempel från grupparbeten i skolan?",
+      "ld: Vad är viktigast i ett CV om man saknar arbetslivserfarenhet?",
+      "ld: Hur skriver jag om erfarenhet om jag bara haft sommarjobb eller extrajobb?",
+      "ld: Ska jag ta med betyg i mitt student-CV?",
+      "ld: Hur långt ska ett CV för en student eller nyexad vara?",
+      "ld: Vad ska jag skriva i profilen när jag är nyexad?",
+      "ld: Kan jag använda exempel från grupparbeten i skolan?"
+    ],
+    "ord": 2673
+  },
+  {
+    "path": "/artiklar/datorkunskaper-cv",
+    "status": 200,
+    "h1": [
+      "Datorkunskaper i CV:t: så listar du dem så de betyder något"
+    ],
+    "title": "Datorkunskaper i CV:t: exempel per yrke och nivå",
+    "description": "Skriv system, inte goda datorkunskaper. Exempel på datorkunskaper i CV:t per yrke, hur du anger nivå och var raderna gör störst nytta hos rekryteraren.",
+    "canonical": "https://www.jobbcoach.ai/artiklar/datorkunskaper-cv",
+    "ogImage": "https://www.jobbcoach.ai/images/artiklar/datorkunskaper-cv-v2-og.jpg",
+    "robots": "index, follow, max-image-preview:large",
+    "rubriker": [
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Helena Andersson"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Snabbsvar: hur listar jag datorkunskaper i CV:t?"
+      },
+      {
+        "tag": "h2",
+        "id": "darfor-ar-vaga-datorkunskaper-varre-an-inga",
+        "text": "Därför är vaga datorkunskaper värre än inga"
+      },
+      {
+        "tag": "h2",
+        "id": "formeln-system-innehall-omfattning",
+        "text": "Formeln: system, innehåll, omfattning"
+      },
+      {
+        "tag": "h2",
+        "id": "systemen-som-vager-tyngst-yrke-for-yrke",
+        "text": "Systemen som väger tyngst, yrke för yrke"
+      },
+      {
+        "tag": "h2",
+        "id": "var-raderna-ska-sta",
+        "text": "Var raderna ska stå"
+      },
+      {
+        "tag": "h2",
+        "id": "om-din-datorvana-ar-svag-eller-kanns-det-bara-sa",
+        "text": "Om din datorvana är svag, eller känns det bara så?"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Vanliga Frågor (FAQ)"
+      }
+    ],
+    "lankar": [
+      "#darfor-ar-vaga-datorkunskaper-varre-an-inga",
+      "#darfor-ar-vaga-datorkunskaper-varre-an-inga",
+      "#darfor-ar-vaga-datorkunskaper-varre-an-inga",
+      "#formeln-system-innehall-omfattning",
+      "#formeln-system-innehall-omfattning",
+      "#om-din-datorvana-ar-svag-eller-kanns-det-bara-sa",
+      "#om-din-datorvana-ar-svag-eller-kanns-det-bara-sa",
+      "#systemen-som-vager-tyngst-yrke-for-yrke",
+      "#systemen-som-vager-tyngst-yrke-for-yrke",
+      "#var-raderna-ska-sta",
+      "#var-raderna-ska-sta",
+      "/",
+      "/artiklar",
+      "/artiklar",
+      "/artiklar/ats-vanligt-cv",
+      "/artiklar/bild-i-cv-ja-eller-nej",
+      "/artiklar/handlingsord-cv",
+      "/artiklar/hobbyer-intressen-cv",
+      "/artiklar/hur-langt-ska-ett-cv-vara",
+      "/artiklar/hur-ska-ett-cv-se-ut",
+      "/artiklar/kompetensbaserad-intervju-star-metoden",
+      "/artiklar/ljuga-i-cv",
+      "/artiklar/nyckelord-i-cv",
+      "/artiklar/personligt-brev-pa-engelska",
+      "/artiklar/skriva-personligt-brev-guide",
+      "/artiklar/sprak-i-cv",
+      "/artiklar/styrkor-svagheter-intervju",
+      "/artiklar?tag=datorkunskaper cv",
+      "/artiklar?tag=datorvana cv",
+      "/artiklar?tag=digitala kompetenser cv",
+      "/artiklar?tag=it-kunskaper cv",
+      "/artiklar?tag=office cv",
+      "/artiklar?tag=system cv",
+      "/cv-mallar",
+      "/cv-mallar",
+      "/cv-mallar",
+      "/cv-mallar",
+      "/cv-mallar#ladda-upp",
+      "/cv-mallar/prova?mall=linne",
+      "/integritetspolicy#cookies",
+      "/priser",
+      "/priser",
+      "/skapa-brev/start",
+      "/verktyg/cv-analys",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbmatchning",
+      "/verktyg/rekryteringstester",
+      "/verktyg/skapa-cv"
+    ],
+    "ramLankar": [
+      "/",
+      "/anvandarvillkor",
+      "/artiklar",
+      "/cv-exempel",
+      "/cv-mallar",
+      "/cv-mallar#yrken",
+      "/exempel",
+      "/for-rekryterare",
+      "/for-rekryterare/insikter",
+      "/funktioner",
+      "/hjalpcenter",
+      "/integritetspolicy",
+      "/integritetspolicy#cookies",
+      "/jobbkartan",
+      "/kontakt",
+      "/om-oss",
+      "/personligt-brev-exempel",
+      "/priser",
+      "/rakna-ut",
+      "/verktyg/bli-upptackt",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/linkedin-optimering",
+      "/verktyg/personlighetstest",
+      "/verktyg/personligt-brev",
+      "/verktyg/rekryteringstester",
+      "/verktyg/skapa-cv",
+      "/verktyg/sokta-tjanster"
+    ],
+    "jsonLd": [
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"articleSection\":\"Career Advice\",\"author\":{\"@id\":\"https://www.jobbcoach.ai/authors/helena\",\"@type\":\"Person\",\"description\":\"Certifierad karriärcoach med mångårig erfarenhet från ledande rekryteringsföretag. Specialiserar sig på att vägleda kandidater genom komplexa karriärövergångar och strategisk positionering på arbetsmarknaden.\",\"image\":{\"@type\":\"ImageObject\",\"height\":200,\"url\":\"https://www.jobbcoach.ai/images/jobbcoach/Helena.webp\",\"width\":200},\"jobTitle\":\"Senior Karriärcoach\",\"knowsAbout\":[\"Karriärstrategi\",\"Meritdokumentation\",\"Intervjumetodik\",\"Professionell utveckling\"],\"name\":\"Helena Andersson\",\"url\":\"https://www.jobbcoach.ai/artiklar/datorkunskaper-cv\",\"worksFor\":{\"@type\":\"Organization\",\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"],\"url\":\"https://www.jobbcoach.ai\"}},\"datePublished\":\"2026-07-22T00:00:00.000Z\",\"description\":\"Skriv system, inte goda datorkunskaper. Exempel på datorkunskaper i CV:t per yrke, hur du anger nivå och var raderna gör störst nytta hos rekryteraren.\",\"hasPart\":[{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/datorkunskaper-cv\"},\"name\":\"Därför är vaga datorkunskaper värre än inga\",\"url\":\"https://www.jobbcoach.ai/artiklar/datorkunskaper-cv#darfor-ar-vaga-datorkunskaper-varre-an-inga\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/datorkunskaper-cv\"},\"name\":\"Formeln: system, innehåll, omfattning\",\"url\":\"https://www.jobbcoach.ai/artiklar/datorkunskaper-cv#formeln-system-innehall-omfattning\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/datorkunskaper-cv\"},\"name\":\"Systemen som väger tyngst, yrke för yrke\",\"url\":\"https://www.jobbcoach.ai/artiklar/datorkunskaper-cv#systemen-som-vager-tyngst-yrke-for-yrke\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/datorkunskaper-cv\"},\"name\":\"Var raderna ska stå\",\"url\":\"https://www.jobbcoach.ai/artiklar/datorkunskaper-cv#var-raderna-ska-sta\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/datorkunskaper-cv\"},\"name\":\"Om din datorvana är svag, eller känns det bara så?\",\"url\":\"https://www.jobbcoach.ai/artiklar/datorkunskaper-cv#om-din-datorvana-ar-svag-eller-kanns-det-bara-sa\"}],\"headline\":\"Datorkunskaper i CV:t: så listar du dem så de betyder något\",\"image\":{\"@type\":\"ImageObject\",\"height\":1024,\"url\":\"https://www.jobbcoach.ai/images/artiklar/datorkunskaper-cv-v2.webp\",\"width\":1536},\"inLanguage\":\"sv-SE\",\"keywords\":\"datorkunskaper cv, datorvana cv, it-kunskaper cv, system cv, digitala kompetenser cv, office cv\",\"mainEntityOfPage\":{\"@id\":\"https://www.jobbcoach.ai/artiklar/datorkunskaper-cv\",\"@type\":\"WebPage\"},\"publisher\":{\"@type\":\"Organization\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://www.jobbcoach.ai/images/logo-cvbrev-600x60.png\"},\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"]},\"speakable\":{\"@type\":\"SpeakableSpecification\",\"cssSelector\":[\"h1\",\"h2\",\".article-content\"]},\"url\":\"https://www.jobbcoach.ai/artiklar/datorkunskaper-cv\",\"wordCount\":1410}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai\",\"name\":\"Hem\",\"position\":1},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar\",\"name\":\"Artiklar\",\"position\":2},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar/datorkunskaper-cv\",\"name\":\"Datorkunskaper i CV:t: så listar du dem så de betyder något\",\"position\":3}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Med exakta namn och ärlig nivå: Excel (avancerad: pivottabeller, LETRAD), Fortnox (daglig användning i tre år), i stället för goda datorkunskaper. Samla dem i kompetenssektionen, grupperade efter typ: kontorsprogram, yrkessystem, och lyft de viktigaste även i erfarenhetspunkterna där du visar vad du gjort i systemen.\"},\"name\":\"Hur skriver jag datorkunskaper i CV:t?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Allt digitalt du kan använda i arbete: kontorsprogram som Excel och Word, yrkessystem som Fortnox, Cosmic eller SAP, kassasystem, ärendehanteringssystem, design- och utvecklingsverktyg, och numera även AI-verktyg du använder professionellt. Även grundläggande digital vana räknas i yrken där den inte kan tas för given.\"},\"name\":\"Vad räknas som datorkunskaper?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Bara om du preciserar. Office-paketet eller Word och Excel utan nivå är CV:ts mest innehållslösa rader, i de flesta tjänstemannayrken förutsätts de. Skriv i stället vad du faktiskt gör: Excel (pivottabeller, diagram och enklare makron). Kan du inget utöver grunderna är det oftast bättre att lägga raden på något annat.\"},\"name\":\"Ska jag skriva att jag kan Office-paketet?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Med innehåll i stället för adjektiv. Grundläggande, goda och avancerade kunskaper tolkas olika av varje läsare, men Fortnox: fakturering, bokslut och rapporter, dagligen sedan 2022 kan inte misstolkas. Formeln är system, vad du gör i det och hur ofta eller länge. Undvik stapel- och stjärngrafik, den säger inget och läses inte av rekryteringssystem.\"},\"name\":\"Hur anger jag nivå på datorkunskaper?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja, om du använder dem professionellt och arbetsgivaren har nytta av det. Skriv konkret vad du gör: använder AI-verktyg för utkast, sammanfattningar och analys i det dagliga arbetet. Allt fler annonser efterfrågar digital nyfikenhet, och beskriven AI-vana är ett av de tydligaste sätten att visa den, så länge du kan demonstrera det du påstår.\"},\"name\":\"Ska jag ta med AI-verktyg i CV:t?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"På två ställen. I kompetenssektionen som en grupperad lista med exakta namn, det är den rekryteringssystemet matchar mot annonsens krav. Och de viktigaste systemen dessutom i erfarenhetspunkterna, där de bevisas i arbete: Fakturerade 400 kundfakturor i månaden i Fortnox. Listan gör dig sökbar, punkterna gör dig trovärdig.\"},\"name\":\"Var i CV:t ska datorkunskaperna stå?\"}]}"
+    ],
+    "forstaBild": {
+      "src": "/images/jobbcoach/Helena.webp",
+      "alt": "Helena Andersson - Senior Karriärcoach"
+    },
+    "bilder": [
+      {
+        "src": "/images/jobbcoach/Helena.webp",
+        "alt": "Helena Andersson - Senior Karriärcoach"
+      },
+      {
+        "src": "/images/artiklar/datorkunskaper-cv-v2.webp",
+        "alt": "Datorkunskaper i CV:t visade i en erfarenhetsrad för en administratör, med formeln för systemrader"
+      },
+      {
+        "src": "/mallar/v2/linne-liten.webp",
+        "alt": "CV-mallen Linne"
+      },
+      {
+        "src": "/mallar/v2/bjork-liten.webp",
+        "alt": "CV-mallen Björk"
+      },
+      {
+        "src": "/mallar/v2/linne-liten.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/v2/bjork-liten.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/v2/koppar-liten.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/v2/kalksten-liten.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/v2/granit-liten.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/jobbcoach/Helena.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/ljuga-i-cv-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/hobbyer-intressen-cv-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/hur-langt-ska-ett-cv-vara-v2.webp",
+        "alt": ""
+      }
+    ],
+    "faq": [
+      "Innehåll i guiden",
+      "Hur skriver jag datorkunskaper i CV:t?",
+      "Vad räknas som datorkunskaper?",
+      "Ska jag skriva att jag kan Office-paketet?",
+      "Hur anger jag nivå på datorkunskaper?",
+      "Ska jag ta med AI-verktyg i CV:t?",
+      "Var i CV:t ska datorkunskaperna stå?",
+      "ld: Hur skriver jag datorkunskaper i CV:t?",
+      "ld: Vad räknas som datorkunskaper?",
+      "ld: Ska jag skriva att jag kan Office-paketet?",
+      "ld: Hur anger jag nivå på datorkunskaper?",
+      "ld: Ska jag ta med AI-verktyg i CV:t?",
+      "ld: Var i CV:t ska datorkunskaperna stå?"
+    ],
+    "ord": 1706
+  },
+  {
+    "path": "/artiklar/hitta-ratt-karriarvag",
+    "status": 200,
+    "h1": [
+      "Vad ska jag jobba med? Hitta din rätta karriärväg"
+    ],
+    "title": "Vad Ska Jag Jobba Med? Hitta Rätt Karriärväg",
+    "description": "Vet du inte vad du vill jobba med? Så använder du självinsikt, RIASEC-modellen och karriärtester för att hitta ett yrke som passar dig på riktigt.",
+    "canonical": "https://www.jobbcoach.ai/artiklar/hitta-ratt-karriarvag",
+    "ogImage": "https://www.jobbcoach.ai/images/artiklar/hitta-ratt-karriarvag-v2-og.jpg",
+    "robots": "index, follow, max-image-preview:large",
+    "rubriker": [
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Helena Andersson"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Snabbsvar: Hur hittar jag rätt karriärväg?"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-ska-jag-jobba-med-borja-med-sjalvinsikt",
+        "text": "Vad ska jag jobba med? Börja med självinsikt"
+      },
+      {
+        "tag": "h2",
+        "id": "riasec-modellen-som-kopplar-din-personlighet-till-yrken",
+        "text": "RIASEC: modellen som kopplar din personlighet till yrken"
+      },
+      {
+        "tag": "h2",
+        "id": "anvanda-karriartester-och-jobb-quiz-pa-ratt-satt",
+        "text": "Använda karriärtester och jobb quiz på rätt sätt"
+      },
+      {
+        "tag": "h2",
+        "id": "hur-utforskar-jag-olika-yrken-och-branscher",
+        "text": "Hur utforskar jag olika yrken och branscher?"
+      },
+      {
+        "tag": "h2",
+        "id": "kompetensutveckling-identifiera-och-fyll-dina-luckor",
+        "text": "Kompetensutveckling: identifiera och fyll dina luckor"
+      },
+      {
+        "tag": "h2",
+        "id": "nar-hjalper-en-karriarcoach-eller-vagledare",
+        "text": "När hjälper en karriärcoach eller vägledare?"
+      },
+      {
+        "tag": "h2",
+        "id": "hitta-ett-jobb-som-kanns-meningsfullt-bortom-lonen",
+        "text": "Hitta ett jobb som känns meningsfullt, bortom lönen"
+      },
+      {
+        "tag": "h2",
+        "id": "framtidsyrken-och-branscher-med-goda-utsikter",
+        "text": "Framtidsyrken och branscher med goda utsikter"
+      },
+      {
+        "tag": "h2",
+        "id": "vagen-framat",
+        "text": "Vägen framåt"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Vanliga Frågor (FAQ)"
+      }
+    ],
+    "lankar": [
+      "#anvanda-karriartester-och-jobb-quiz-pa-ratt-satt",
+      "#anvanda-karriartester-och-jobb-quiz-pa-ratt-satt",
+      "#framtidsyrken-och-branscher-med-goda-utsikter",
+      "#framtidsyrken-och-branscher-med-goda-utsikter",
+      "#hitta-ett-jobb-som-kanns-meningsfullt-bortom-lonen",
+      "#hitta-ett-jobb-som-kanns-meningsfullt-bortom-lonen",
+      "#hur-utforskar-jag-olika-yrken-och-branscher",
+      "#hur-utforskar-jag-olika-yrken-och-branscher",
+      "#kompetensutveckling-identifiera-och-fyll-dina-luckor",
+      "#kompetensutveckling-identifiera-och-fyll-dina-luckor",
+      "#nar-hjalper-en-karriarcoach-eller-vagledare",
+      "#nar-hjalper-en-karriarcoach-eller-vagledare",
+      "#riasec-modellen-som-kopplar-din-personlighet-till-yrken",
+      "#riasec-modellen-som-kopplar-din-personlighet-till-yrken",
+      "#vad-ska-jag-jobba-med-borja-med-sjalvinsikt",
+      "#vad-ska-jag-jobba-med-borja-med-sjalvinsikt",
+      "#vad-ska-jag-jobba-med-borja-med-sjalvinsikt",
+      "#vagen-framat",
+      "#vagen-framat",
+      "/",
+      "/artiklar",
+      "/artiklar",
+      "/artiklar/angest-jobbet-dags-att-byta",
+      "/artiklar/bild-i-cv-ja-eller-nej",
+      "/artiklar/byta-karriar-jobbsokande-guide",
+      "/artiklar/byta-karriar-jobbsokande-guide",
+      "/artiklar/byta-karriar-jobbsokande-guide",
+      "/artiklar/fardigheter-kompetenser-cv",
+      "/artiklar/hur-ska-ett-cv-se-ut",
+      "/artiklar/karriarbyte-olika-aldrar",
+      "/artiklar/kompetensbaserad-intervju-star-metoden",
+      "/artiklar/personligt-brev-pa-engelska",
+      "/artiklar/skriva-personligt-brev-guide",
+      "/artiklar/styrkor-svagheter-intervju",
+      "/artiklar/utbildning-omskolning-karriarbyte",
+      "/artiklar/utbildning-omskolning-karriarbyte",
+      "/artiklar?tag=RIASEC",
+      "/artiklar?tag=byta karriär",
+      "/artiklar?tag=framtidsyrken",
+      "/artiklar?tag=hitta rätt jobb",
+      "/artiklar?tag=jobb quiz",
+      "/artiklar?tag=karriärcoach",
+      "/artiklar?tag=karriärtest",
+      "/artiklar?tag=karriärvägledning",
+      "/artiklar?tag=vad ska jag jobba med",
+      "/artiklar?tag=vilket jobb passar mig",
+      "/artiklar?tag=yrkestest",
+      "/artiklar?tag=yrkesval",
+      "/cv-mallar",
+      "/integritetspolicy#cookies",
+      "/priser",
+      "/priser",
+      "/skapa-brev/start",
+      "/verktyg/cv-analys",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/jobbmatchning",
+      "/verktyg/jobbmatchning",
+      "/verktyg/rekryteringstester",
+      "/verktyg/rekryteringstester",
+      "/verktyg/rekryteringstester/prova",
+      "/verktyg/rekryteringstester/prova"
+    ],
+    "ramLankar": [
+      "/",
+      "/anvandarvillkor",
+      "/artiklar",
+      "/cv-exempel",
+      "/cv-mallar",
+      "/cv-mallar#yrken",
+      "/exempel",
+      "/for-rekryterare",
+      "/for-rekryterare/insikter",
+      "/funktioner",
+      "/hjalpcenter",
+      "/integritetspolicy",
+      "/integritetspolicy#cookies",
+      "/jobbkartan",
+      "/kontakt",
+      "/om-oss",
+      "/personligt-brev-exempel",
+      "/priser",
+      "/rakna-ut",
+      "/verktyg/bli-upptackt",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/linkedin-optimering",
+      "/verktyg/personlighetstest",
+      "/verktyg/personligt-brev",
+      "/verktyg/rekryteringstester",
+      "/verktyg/skapa-cv",
+      "/verktyg/sokta-tjanster"
+    ],
+    "jsonLd": [
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"articleSection\":\"Career Advice\",\"author\":{\"@id\":\"https://www.jobbcoach.ai/authors/helena\",\"@type\":\"Person\",\"description\":\"Certifierad karriärcoach med mångårig erfarenhet från ledande rekryteringsföretag. Specialiserar sig på att vägleda kandidater genom komplexa karriärövergångar och strategisk positionering på arbetsmarknaden.\",\"image\":{\"@type\":\"ImageObject\",\"height\":200,\"url\":\"https://www.jobbcoach.ai/images/jobbcoach/Helena.webp\",\"width\":200},\"jobTitle\":\"Senior Karriärcoach\",\"knowsAbout\":[\"Karriärstrategi\",\"Meritdokumentation\",\"Intervjumetodik\",\"Professionell utveckling\"],\"name\":\"Helena Andersson\",\"url\":\"https://www.jobbcoach.ai/artiklar/hitta-ratt-karriarvag\",\"worksFor\":{\"@type\":\"Organization\",\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"],\"url\":\"https://www.jobbcoach.ai\"}},\"datePublished\":\"2025-04-23T00:00:00.000Z\",\"description\":\"Vet du inte vad du vill jobba med? Så använder du självinsikt, RIASEC-modellen och karriärtester för att hitta ett yrke som passar dig på riktigt.\",\"hasPart\":[{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/hitta-ratt-karriarvag\"},\"name\":\"Vad ska jag jobba med? Börja med självinsikt\",\"url\":\"https://www.jobbcoach.ai/artiklar/hitta-ratt-karriarvag#vad-ska-jag-jobba-med-borja-med-sjalvinsikt\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/hitta-ratt-karriarvag\"},\"name\":\"RIASEC: modellen som kopplar din personlighet till yrken\",\"url\":\"https://www.jobbcoach.ai/artiklar/hitta-ratt-karriarvag#riasec-modellen-som-kopplar-din-personlighet-till-yrken\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/hitta-ratt-karriarvag\"},\"name\":\"Använda karriärtester och jobb quiz på rätt sätt\",\"url\":\"https://www.jobbcoach.ai/artiklar/hitta-ratt-karriarvag#anvanda-karriartester-och-jobb-quiz-pa-ratt-satt\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/hitta-ratt-karriarvag\"},\"name\":\"Hur utforskar jag olika yrken och branscher?\",\"url\":\"https://www.jobbcoach.ai/artiklar/hitta-ratt-karriarvag#hur-utforskar-jag-olika-yrken-och-branscher\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/hitta-ratt-karriarvag\"},\"name\":\"Kompetensutveckling: identifiera och fyll dina luckor\",\"url\":\"https://www.jobbcoach.ai/artiklar/hitta-ratt-karriarvag#kompetensutveckling-identifiera-och-fyll-dina-luckor\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/hitta-ratt-karriarvag\"},\"name\":\"När hjälper en karriärcoach eller vägledare?\",\"url\":\"https://www.jobbcoach.ai/artiklar/hitta-ratt-karriarvag#nar-hjalper-en-karriarcoach-eller-vagledare\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/hitta-ratt-karriarvag\"},\"name\":\"Hitta ett jobb som känns meningsfullt, bortom lönen\",\"url\":\"https://www.jobbcoach.ai/artiklar/hitta-ratt-karriarvag#hitta-ett-jobb-som-kanns-meningsfullt-bortom-lonen\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/hitta-ratt-karriarvag\"},\"name\":\"Framtidsyrken och branscher med goda utsikter\",\"url\":\"https://www.jobbcoach.ai/artiklar/hitta-ratt-karriarvag#framtidsyrken-och-branscher-med-goda-utsikter\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/hitta-ratt-karriarvag\"},\"name\":\"Vägen framåt\",\"url\":\"https://www.jobbcoach.ai/artiklar/hitta-ratt-karriarvag#vagen-framat\"}],\"headline\":\"Vad ska jag jobba med? Hitta din rätta karriärväg\",\"image\":{\"@type\":\"ImageObject\",\"height\":1024,\"url\":\"https://www.jobbcoach.ai/images/artiklar/hitta-ratt-karriarvag-v2.webp\",\"width\":1536},\"inLanguage\":\"sv-SE\",\"keywords\":\"vad ska jag jobba med, vilket jobb passar mig, karriärtest, yrkestest, jobb quiz, hitta rätt jobb, karriärcoach, framtidsyrken, karriärvägledning, byta karriär, RIASEC, yrkesval\",\"mainEntityOfPage\":{\"@id\":\"https://www.jobbcoach.ai/artiklar/hitta-ratt-karriarvag\",\"@type\":\"WebPage\"},\"publisher\":{\"@type\":\"Organization\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://www.jobbcoach.ai/images/logo-cvbrev-600x60.png\"},\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"]},\"speakable\":{\"@type\":\"SpeakableSpecification\",\"cssSelector\":[\"h1\",\"h2\",\".article-content\"]},\"url\":\"https://www.jobbcoach.ai/artiklar/hitta-ratt-karriarvag\",\"wordCount\":2622}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai\",\"name\":\"Hem\",\"position\":1},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar\",\"name\":\"Artiklar\",\"position\":2},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar/hitta-ratt-karriarvag\",\"name\":\"Vad ska jag jobba med? Hitta din rätta karriärväg\",\"position\":3}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Börja inifrån. Kartlägg dina intressen, värderingar och styrkor, och para ihop dem med konkreta yrken via en modell som RIASEC. Komplettera med research om arbetsmarknaden, prata med folk som redan har jobben du är nyfiken på, och prova i liten skala innan du satsar stort. Inget test ger ett facit, men kombinationen av självinsikt och verklig kontakt med yrket pekar ut riktningen.\"},\"name\":\"Hur vet jag vad jag ska jobba med?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Karriärtester och jobb quiz är bra för inspiration och självinsikt, men de ger sällan ett definitivt svar. Arbetsförmedlingens Intresseguide är gratis och ger yrkesförslag utifrån dina intressen, vilket gör den till en bra startpunkt. Studentum, Framtid.se och Jobbland har också svenska yrkestester. Se resultatet som en pusselbit, inte hela lösningen, och diskutera det gärna med någon.\"},\"name\":\"Fungerar karriärtester och vilket ska jag välja?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"RIASEC är en modell av psykologen John Holland som delar in yrkesintressen i sex typer: Realistisk, Undersökande, Konstnärlig, Social, Företagsam och Konventionell. Tanken är att du trivs bäst i ett yrke vars profil liknar din egen. Du landar oftast i två eller tre bokstäver, och kombinationen pekar mot yrkesfamiljer som passar. Samma grundtanke, att matcha intressen mot yrken, finns i Arbetsförmedlingens gratis Intresseguide.\"},\"name\":\"Vad är RIASEC och hur hjälper det mig välja yrke?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Fokusera på överförbara färdigheter, alltså kompetenser som fungerar i många roller: kommunikation, problemlösning, ledarskap, projektledning, samarbete och analytisk förmåga. Läs jobbannonser i din målbransch och se vilka som efterfrågas. Reflektera sedan över när du använt dem tidigare, även om sammanhanget var ett annat. Vår CV-analys hjälper dig sätta ord på dem.\"},\"name\":\"Vilka av mina färdigheter är värdefulla i en ny bransch?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Priset varierar kraftigt med coachens erfarenhet och upplägg, från några hundralappar till flera tusen kronor per session eller paket. Du får hjälp med självinsikt, målsättning, att identifiera hinder och bygga en handlingsplan. En studie- och yrkesvägledare på Komvux eller högskola är ofta gratis. Coachen ger vägledning, men du gör jobbet.\"},\"name\":\"Vad kostar en karriärcoach och vad får jag?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Använd SCB för lönestatistik, Arbetsförmedlingens yrkesprognoser för framtidsutsikter, fackförbundens lönestatistik och branschorganisationer. Jämför flera källor för en rättvis bild. Lita inte på enstaka lönesiffror du ser på sociala medier, de speglar sällan medianen.\"},\"name\":\"Hur hittar jag pålitlig info om lön och framtidsutsikter?\"}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"HowTo\",\"description\":\"En process i fem steg för dig som undrar vad du ska jobba med, från självinsikt till att prova yrket i praktiken.\",\"mainEntityOfPage\":{\"@id\":\"https://www.jobbcoach.ai/artiklar/hitta-ratt-karriarvag\",\"@type\":\"WebPage\"},\"name\":\"Så hittar du rätt karriärväg steg för steg\",\"step\":[{\"@type\":\"HowToStep\",\"name\":\"Kartlägg dig själv\",\"position\":1,\"text\":\"Skriv ner dina intressen, värderingar och styrkor. När är du i flow? Vad får du beröm för? Vad är ett absolut måste i ett jobb? Be gärna om feedback från personer som känner dig väl.\"},{\"@type\":\"HowToStep\",\"name\":\"Para ihop dig med yrken via RIASEC\",\"position\":2,\"text\":\"Gör ett intressetest, till exempel Arbetsförmedlingens gratis Intresseguide, och jämför med RIASEC-modellens sex typer. Dina två eller tre starkaste bokstäver pekar mot yrkesfamiljer. Använd resultaten som idébank, inte facit.\"},{\"@type\":\"HowToStep\",\"name\":\"Researcha arbetsmarknaden\",\"position\":3,\"text\":\"Läs yrkesbeskrivningar, lönestatistik från SCB och Arbetsförmedlingens yrkesprognoser. Sålla bort yrken som krockar med dina måsten kring lön, arbetstid eller plats.\"},{\"@type\":\"HowToStep\",\"name\":\"Prata med folk som har jobbet\",\"position\":4,\"text\":\"Boka informationsintervjuer på 15 till 20 minuter med personer i yrken du är nyfiken på. Fråga om deras vardag, fördelar och nackdelar. Det här är också nätverkande.\"},{\"@type\":\"HowToStep\",\"name\":\"Prova i liten skala\",\"position\":5,\"text\":\"Gå en kortare kurs, volontärarbeta, jobbskugga eller ta ett projekt. Verklig kontakt med yrket avslöjar snabbt om intresset håller, innan du satsar på en längre utbildning.\"}]}"
+    ],
+    "forstaBild": {
+      "src": "/images/jobbcoach/Helena.webp",
+      "alt": "Helena Andersson - Senior Karriärcoach"
+    },
+    "bilder": [
+      {
+        "src": "/images/jobbcoach/Helena.webp",
+        "alt": "Helena Andersson - Senior Karriärcoach"
+      },
+      {
+        "src": "/images/artiklar/hitta-ratt-karriarvag-v2.webp",
+        "alt": "Påstående i ett karriärtest med skala 1 till 5 för att hitta rätt karriärväg"
+      },
+      {
+        "src": "/images/artiklar/hitta-ratt-karriarvag-v2.webp",
+        "alt": "Påstående i ett karriärtest med skala 1 till 5 för att hitta rätt karriärväg"
+      },
+      {
+        "src": "/images/jobbcoach/Helena.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/byta-karriar-jobbsokande-guide-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/karriarbyte-olika-aldrar-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/utbildning-omskolning-karriarbyte-v2.webp",
+        "alt": ""
+      }
+    ],
+    "faq": [
+      "Innehåll i guiden",
+      "Hur vet jag vad jag ska jobba med?",
+      "Fungerar karriärtester och vilket ska jag välja?",
+      "Vad är RIASEC och hur hjälper det mig välja yrke?",
+      "Vilka av mina färdigheter är värdefulla i en ny bransch?",
+      "Vad kostar en karriärcoach och vad får jag?",
+      "Hur hittar jag pålitlig info om lön och framtidsutsikter?",
+      "ld: Hur vet jag vad jag ska jobba med?",
+      "ld: Fungerar karriärtester och vilket ska jag välja?",
+      "ld: Vad är RIASEC och hur hjälper det mig välja yrke?",
+      "ld: Vilka av mina färdigheter är värdefulla i en ny bransch?",
+      "ld: Vad kostar en karriärcoach och vad får jag?",
+      "ld: Hur hittar jag pålitlig info om lön och framtidsutsikter?"
+    ],
+    "ord": 2858
+  },
+  {
+    "path": "/artiklar/utbildning-omskolning-karriarbyte",
+    "status": 200,
+    "h1": [
+      "Utbildning & omskolning mitt i livet: Hitta rätt väg"
+    ],
+    "title": "Utbildning & omskolning mitt i livet | jobbcoach.ai",
+    "description": "Vill du byta karriär genom studier? Så funkar omställningsstudiestöd, YH och Komvux, och så väljer du en utbildning som faktiskt leder till jobb.",
+    "canonical": "https://www.jobbcoach.ai/artiklar/utbildning-omskolning-karriarbyte",
+    "ogImage": "https://www.jobbcoach.ai/images/artiklar/utbildning-omskolning-karriarbyte-v2-og.jpg",
+    "robots": "index, follow, max-image-preview:large",
+    "rubriker": [
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Helena Andersson"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Snabbsvar: Hur byter jag karriär genom att studera mitt i livet?"
+      },
+      {
+        "tag": "h2",
+        "id": "varfor-ar-utbildning-ofta-nyckeln-vid-karriarbyte",
+        "text": "Varför är utbildning ofta nyckeln vid karriärbyte?"
+      },
+      {
+        "tag": "h2",
+        "id": "vilka-utbildningsformer-finns-for-vuxna",
+        "text": "Vilka utbildningsformer finns för vuxna?"
+      },
+      {
+        "tag": "h2",
+        "id": "hur-finansierar-jag-studier-mitt-i-livet",
+        "text": "Hur finansierar jag studier mitt i livet?"
+      },
+      {
+        "tag": "h3",
+        "id": "omstallningsstudiestod-betald-omskolning-for-yrkesverksamma",
+        "text": "Omställningsstudiestöd: betald omskolning för yrkesverksamma"
+      },
+      {
+        "tag": "h3",
+        "id": "ovriga-finansieringsvagar",
+        "text": "Övriga finansieringsvägar"
+      },
+      {
+        "tag": "h2",
+        "id": "hur-valjer-jag-ratt-utbildning-for-mitt-karriarmal",
+        "text": "Hur väljer jag rätt utbildning för mitt karriärmål?"
+      },
+      {
+        "tag": "h2",
+        "id": "att-studera-senare-i-livet-fordelar-och-utmaningar",
+        "text": "Att studera senare i livet: fördelar och utmaningar"
+      },
+      {
+        "tag": "h2",
+        "id": "vilka-utbildningar-leder-faktiskt-till-jobb",
+        "text": "Vilka utbildningar leder faktiskt till jobb?"
+      },
+      {
+        "tag": "h2",
+        "id": "tre-vanliga-misstag-vid-omskolning",
+        "text": "Tre vanliga misstag vid omskolning"
+      },
+      {
+        "tag": "h2",
+        "id": "omskolning-eller-vidareutbildning-vad-behover-du",
+        "text": "Omskolning eller vidareutbildning, vad behöver du?"
+      },
+      {
+        "tag": "h2",
+        "id": "hur-lang-tid-tar-en-omskolning",
+        "text": "Hur lång tid tar en omskolning?"
+      },
+      {
+        "tag": "h2",
+        "id": "lyft-dina-nya-meriter-efter-examen",
+        "text": "Lyft dina nya meriter efter examen"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Vanliga Frågor (FAQ)"
+      }
+    ],
+    "lankar": [
+      "#att-studera-senare-i-livet-fordelar-och-utmaningar",
+      "#att-studera-senare-i-livet-fordelar-och-utmaningar",
+      "#hur-finansierar-jag-studier-mitt-i-livet",
+      "#hur-finansierar-jag-studier-mitt-i-livet",
+      "#hur-lang-tid-tar-en-omskolning",
+      "#hur-lang-tid-tar-en-omskolning",
+      "#hur-valjer-jag-ratt-utbildning-for-mitt-karriarmal",
+      "#hur-valjer-jag-ratt-utbildning-for-mitt-karriarmal",
+      "#lyft-dina-nya-meriter-efter-examen",
+      "#lyft-dina-nya-meriter-efter-examen",
+      "#omskolning-eller-vidareutbildning-vad-behover-du",
+      "#omskolning-eller-vidareutbildning-vad-behover-du",
+      "#tre-vanliga-misstag-vid-omskolning",
+      "#tre-vanliga-misstag-vid-omskolning",
+      "#varfor-ar-utbildning-ofta-nyckeln-vid-karriarbyte",
+      "#varfor-ar-utbildning-ofta-nyckeln-vid-karriarbyte",
+      "#varfor-ar-utbildning-ofta-nyckeln-vid-karriarbyte",
+      "#vilka-utbildningar-leder-faktiskt-till-jobb",
+      "#vilka-utbildningar-leder-faktiskt-till-jobb",
+      "#vilka-utbildningsformer-finns-for-vuxna",
+      "#vilka-utbildningsformer-finns-for-vuxna",
+      "/",
+      "/artiklar",
+      "/artiklar",
+      "/artiklar/angest-jobbet-dags-att-byta",
+      "/artiklar/bild-i-cv-ja-eller-nej",
+      "/artiklar/byta-karriar-jobbsokande-guide",
+      "/artiklar/byta-karriar-jobbsokande-guide",
+      "/artiklar/byta-karriar-jobbsokande-guide",
+      "/artiklar/hitta-ratt-karriarvag",
+      "/artiklar/hur-ska-ett-cv-se-ut",
+      "/artiklar/karriarbyte-olika-aldrar",
+      "/artiklar/karriarbyte-olika-aldrar",
+      "/artiklar/kompetensbaserad-intervju-star-metoden",
+      "/artiklar/personligt-brev-pa-engelska",
+      "/artiklar/skriva-personligt-brev-guide",
+      "/artiklar/styrkor-svagheter-intervju",
+      "/artiklar?tag=betald utbildning",
+      "/artiklar?tag=högskola ålder",
+      "/artiklar?tag=karriärbyte",
+      "/artiklar?tag=karriärvägledning",
+      "/artiklar?tag=omskolning",
+      "/artiklar?tag=omställningsstudiestöd",
+      "/artiklar?tag=skola om sig vid 50",
+      "/artiklar?tag=studera med csn",
+      "/artiklar?tag=studera mitt i livet",
+      "/artiklar?tag=vuxenutbildning",
+      "/artiklar?tag=yrkeshögskola",
+      "/cv-mallar",
+      "/cv-mallar#ladda-upp",
+      "/cv-mallar/prova?mall=linne",
+      "/integritetspolicy#cookies",
+      "/skapa-brev/start",
+      "/verktyg/cv-analys",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/jobbmatchning",
+      "/verktyg/jobbmatchning",
+      "/verktyg/rekryteringstester"
+    ],
+    "ramLankar": [
+      "/",
+      "/anvandarvillkor",
+      "/artiklar",
+      "/cv-exempel",
+      "/cv-mallar",
+      "/cv-mallar#yrken",
+      "/exempel",
+      "/for-rekryterare",
+      "/for-rekryterare/insikter",
+      "/funktioner",
+      "/hjalpcenter",
+      "/integritetspolicy",
+      "/integritetspolicy#cookies",
+      "/jobbkartan",
+      "/kontakt",
+      "/om-oss",
+      "/personligt-brev-exempel",
+      "/priser",
+      "/rakna-ut",
+      "/verktyg/bli-upptackt",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/linkedin-optimering",
+      "/verktyg/personlighetstest",
+      "/verktyg/personligt-brev",
+      "/verktyg/rekryteringstester",
+      "/verktyg/skapa-cv",
+      "/verktyg/sokta-tjanster"
+    ],
+    "jsonLd": [
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"articleSection\":\"Career Advice\",\"author\":{\"@id\":\"https://www.jobbcoach.ai/authors/helena\",\"@type\":\"Person\",\"description\":\"Certifierad karriärcoach med mångårig erfarenhet från ledande rekryteringsföretag. Specialiserar sig på att vägleda kandidater genom komplexa karriärövergångar och strategisk positionering på arbetsmarknaden.\",\"image\":{\"@type\":\"ImageObject\",\"height\":200,\"url\":\"https://www.jobbcoach.ai/images/jobbcoach/Helena.webp\",\"width\":200},\"jobTitle\":\"Senior Karriärcoach\",\"knowsAbout\":[\"Karriärstrategi\",\"Meritdokumentation\",\"Intervjumetodik\",\"Professionell utveckling\"],\"name\":\"Helena Andersson\",\"url\":\"https://www.jobbcoach.ai/artiklar/utbildning-omskolning-karriarbyte\",\"worksFor\":{\"@type\":\"Organization\",\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"],\"url\":\"https://www.jobbcoach.ai\"}},\"datePublished\":\"2025-04-23T00:00:00.000Z\",\"description\":\"Vill du byta karriär genom studier? Så funkar omställningsstudiestöd, YH och Komvux, och så väljer du en utbildning som faktiskt leder till jobb.\",\"hasPart\":[{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/utbildning-omskolning-karriarbyte\"},\"name\":\"Varför är utbildning ofta nyckeln vid karriärbyte?\",\"url\":\"https://www.jobbcoach.ai/artiklar/utbildning-omskolning-karriarbyte#varfor-ar-utbildning-ofta-nyckeln-vid-karriarbyte\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/utbildning-omskolning-karriarbyte\"},\"name\":\"Vilka utbildningsformer finns för vuxna?\",\"url\":\"https://www.jobbcoach.ai/artiklar/utbildning-omskolning-karriarbyte#vilka-utbildningsformer-finns-for-vuxna\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/utbildning-omskolning-karriarbyte\"},\"name\":\"Hur finansierar jag studier mitt i livet?\",\"url\":\"https://www.jobbcoach.ai/artiklar/utbildning-omskolning-karriarbyte#hur-finansierar-jag-studier-mitt-i-livet\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/utbildning-omskolning-karriarbyte\"},\"name\":\"Hur väljer jag rätt utbildning för mitt karriärmål?\",\"url\":\"https://www.jobbcoach.ai/artiklar/utbildning-omskolning-karriarbyte#hur-valjer-jag-ratt-utbildning-for-mitt-karriarmal\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/utbildning-omskolning-karriarbyte\"},\"name\":\"Att studera senare i livet: fördelar och utmaningar\",\"url\":\"https://www.jobbcoach.ai/artiklar/utbildning-omskolning-karriarbyte#att-studera-senare-i-livet-fordelar-och-utmaningar\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/utbildning-omskolning-karriarbyte\"},\"name\":\"Vilka utbildningar leder faktiskt till jobb?\",\"url\":\"https://www.jobbcoach.ai/artiklar/utbildning-omskolning-karriarbyte#vilka-utbildningar-leder-faktiskt-till-jobb\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/utbildning-omskolning-karriarbyte\"},\"name\":\"Tre vanliga misstag vid omskolning\",\"url\":\"https://www.jobbcoach.ai/artiklar/utbildning-omskolning-karriarbyte#tre-vanliga-misstag-vid-omskolning\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/utbildning-omskolning-karriarbyte\"},\"name\":\"Omskolning eller vidareutbildning, vad behöver du?\",\"url\":\"https://www.jobbcoach.ai/artiklar/utbildning-omskolning-karriarbyte#omskolning-eller-vidareutbildning-vad-behover-du\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/utbildning-omskolning-karriarbyte\"},\"name\":\"Hur lång tid tar en omskolning?\",\"url\":\"https://www.jobbcoach.ai/artiklar/utbildning-omskolning-karriarbyte#hur-lang-tid-tar-en-omskolning\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/utbildning-omskolning-karriarbyte\"},\"name\":\"Lyft dina nya meriter efter examen\",\"url\":\"https://www.jobbcoach.ai/artiklar/utbildning-omskolning-karriarbyte#lyft-dina-nya-meriter-efter-examen\"}],\"headline\":\"Utbildning & omskolning mitt i livet: Hitta rätt väg\",\"image\":{\"@type\":\"ImageObject\",\"height\":1024,\"url\":\"https://www.jobbcoach.ai/images/artiklar/utbildning-omskolning-karriarbyte-v2.webp\",\"width\":1536},\"inLanguage\":\"sv-SE\",\"keywords\":\"betald utbildning, studera mitt i livet, omskolning, skola om sig vid 50, högskola ålder, vuxenutbildning, yrkeshögskola, studera med csn, omställningsstudiestöd, karriärbyte, karriärvägledning\",\"mainEntityOfPage\":{\"@id\":\"https://www.jobbcoach.ai/artiklar/utbildning-omskolning-karriarbyte\",\"@type\":\"WebPage\"},\"publisher\":{\"@type\":\"Organization\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://www.jobbcoach.ai/images/logo-cvbrev-600x60.png\"},\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"]},\"speakable\":{\"@type\":\"SpeakableSpecification\",\"cssSelector\":[\"h1\",\"h2\",\".article-content\"]},\"url\":\"https://www.jobbcoach.ai/artiklar/utbildning-omskolning-karriarbyte\",\"wordCount\":2502}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai\",\"name\":\"Hem\",\"position\":1},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar\",\"name\":\"Artiklar\",\"position\":2},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar/utbildning-omskolning-karriarbyte\",\"name\":\"Utbildning & omskolning mitt i livet: Hitta rätt väg\",\"position\":3}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Bidraget motsvarar 80 procent av din inkomst upp till ett tak på 5 773 kronor per vecka under 2026, enligt CSN. Du kan få det i upp till 44 veckor på heltid eller 88 veckor på halvtid, och kan dessutom toppa upp med ett omställningsstudielån. Du måste vara mellan 27 och 63 år och ha arbetat i minst åtta år.\"},\"name\":\"Hur mycket kan jag få i omställningsstudiestöd 2026?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yrkeshögskola (YH) är oftast den snabbaste vägen. Utbildningarna är 1-2 år, byggs i samarbete med arbetsgivare och innehåller praktik (LIA) som ofta leder rakt in i en anställning. För enklare yrkesbyten kan en kortare YH-kurs eller en branschcertifiering inom ett bristyrke gå ännu fortare.\"},\"name\":\"Vilken utbildning omskolar mig snabbast till ett nytt jobb?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Nej. Det finns ingen övre åldersgräns för att läsa på högskola, YH eller Komvux i Sverige, och omställningsstudiestödet gäller ända upp till 63 år. Din arbetslivserfarenhet är en merit, inte en belastning. Det enda du behöver hålla koll på är att rätten till studiemedel från CSN har en övre åldersgräns.\"},\"name\":\"Är det för sent att börja plugga vid 50?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Läs på deltid eller distans, vilket de flesta vuxenutbildningar erbjuder. Omställningsstudiestödet räcker längre på halvtid (88 veckor i stället för 44), så du kan gå ner i arbetstid utan att tappa hela inkomsten. Lägg upp en realistisk veckoplan och stäm av tidigt med chef och familj.\"},\"name\":\"Hur kombinerar jag studier med jobb och familj?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"I praktiken ja. Stödet gäller utbildningar som ger rätt till studiemedel, vilket täcker högskola, YH och Komvux, och dessutom utbildningar som finansieras av en omställningsorganisation. CSN prövar också att utbildningen stärker din ställning på arbetsmarknaden. Kolla alltid det aktuella beslutet hos CSN innan du tackar ja till en plats.\"},\"name\":\"Måste utbildningen vara godkänd för att ge omställningsstudiestöd?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Börja på antagning.se för högskola, yrkeshogskolan.se för YH, din kommuns webbplats för Komvux samt studera.nu. Vill du veta om dina förkunskaper räcker, kontakta en studie- och yrkesvägledare hos lärosätet eller i din hemkommun innan du söker.\"},\"name\":\"Var hittar jag rätt utbildning och behörighetskraven?\"}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"HowTo\",\"description\":\"Fem steg från idé till finansierad omskolning som leder till ett nytt jobb.\",\"mainEntityOfPage\":{\"@id\":\"https://www.jobbcoach.ai/artiklar/utbildning-omskolning-karriarbyte\",\"@type\":\"WebPage\"},\"name\":\"Så planerar du ett karriärbyte med utbildning\",\"step\":[{\"@type\":\"HowToStep\",\"name\":\"Sätt ett konkret yrkesmål\",\"position\":1,\"text\":\"Bestäm vilket yrke eller vilken roll du siktar på, inte bara att du vill byta. Researcha jobbutsikterna via Arbetsförmedlingen och SCB så att du satsar på efterfrågad kompetens.\"},{\"@type\":\"HowToStep\",\"name\":\"Kartlägg ditt kompetensgap\",\"position\":2,\"text\":\"Jämför din nuvarande kompetens med kraven i målyrket. Då vet du om du behöver en hel utbildning eller bara komplettera med några kurser eller en certifiering.\"},{\"@type\":\"HowToStep\",\"name\":\"Välj rätt utbildningsform\",\"position\":3,\"text\":\"Matcha gapet mot rätt form. YH för praktisk omskolning till ett bristyrke, högskola för akademiska yrken och Komvux för att fylla behörighetsluckor.\"},{\"@type\":\"HowToStep\",\"name\":\"Säkra finansieringen\",\"position\":4,\"text\":\"Undersök om du kvalificerar för omställningsstudiestöd via CSN, som ger upp till 80 procent av lönen. Komplettera med studielån, stipendier eller stöd från din omställningsorganisation.\"},{\"@type\":\"HowToStep\",\"name\":\"Uppdatera ditt CV efter examen\",\"position\":5,\"text\":\"Lyft fram dina nya meriter tillsammans med din tidigare erfarenhet och låt vår tjänst analysera ditt CV inför ansökningarna till det nya yrket.\"}]}"
+    ],
+    "forstaBild": {
+      "src": "/images/jobbcoach/Helena.webp",
+      "alt": "Helena Andersson - Senior Karriärcoach"
+    },
+    "bilder": [
+      {
+        "src": "/images/jobbcoach/Helena.webp",
+        "alt": "Helena Andersson - Senior Karriärcoach"
+      },
+      {
+        "src": "/images/artiklar/utbildning-omskolning-karriarbyte-v2.webp",
+        "alt": "Samtal med Jobbcoachen om omskolning mitt i livet och den snabbaste vägen till nytt jobb"
+      },
+      {
+        "src": "/images/artiklar/utbildning-omskolning-karriarbyte-v2.webp",
+        "alt": "Samtal med Jobbcoachen om omskolning mitt i livet och den snabbaste vägen till nytt jobb"
+      },
+      {
+        "src": "/mallar/v2/linne-liten.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/v2/bjork-liten.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/v2/koppar-liten.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/v2/kalksten-liten.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/v2/granit-liten.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/jobbcoach/Helena.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/karriarbyte-olika-aldrar-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/byta-karriar-jobbsokande-guide-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/angest-jobbet-dags-att-byta-v2.webp",
+        "alt": ""
+      }
+    ],
+    "faq": [
+      "Innehåll i guiden",
+      "Hur mycket kan jag få i omställningsstudiestöd 2026?",
+      "Vilken utbildning omskolar mig snabbast till ett nytt jobb?",
+      "Är det för sent att börja plugga vid 50?",
+      "Hur kombinerar jag studier med jobb och familj?",
+      "Måste utbildningen vara godkänd för att ge omställningsstudiestöd?",
+      "Var hittar jag rätt utbildning och behörighetskraven?",
+      "ld: Hur mycket kan jag få i omställningsstudiestöd 2026?",
+      "ld: Vilken utbildning omskolar mig snabbast till ett nytt jobb?",
+      "ld: Är det för sent att börja plugga vid 50?",
+      "ld: Hur kombinerar jag studier med jobb och familj?",
+      "ld: Måste utbildningen vara godkänd för att ge omställningsstudiestöd?",
+      "ld: Var hittar jag rätt utbildning och behörighetskraven?"
+    ],
+    "ord": 2563
+  },
+  {
+    "path": "/artiklar/uppsagningsbrev-mall",
+    "status": 200,
+    "h1": [
+      "Uppsägningsbrev mall: fyra exempel att kopiera vid egen uppsägning"
+    ],
+    "title": "Uppsägningsbrev mall: 4 exempel att kopiera (2026)",
+    "description": "Uppsägningsbrev mall att kopiera: fyra exempel vid egen uppsägning, hur du räknar fram sista anställningsdag och vad brevet ska innehålla.",
+    "canonical": "https://www.jobbcoach.ai/artiklar/uppsagningsbrev-mall",
+    "ogImage": "https://www.jobbcoach.ai/images/artiklar/uppsagningsbrev-mall-v2-og.jpg",
+    "robots": "index, follow, max-image-preview:large",
+    "rubriker": [
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Helena Andersson"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Snabbsvar: vad ska stå i ett uppsägningsbrev?"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-ska-ett-uppsagningsbrev-innehalla",
+        "text": "Vad ska ett uppsägningsbrev innehålla?"
+      },
+      {
+        "tag": "h2",
+        "id": "fyra-mallar-att-kopiera",
+        "text": "Fyra mallar att kopiera"
+      },
+      {
+        "tag": "h3",
+        "id": "mall-1-kort-uppsagning-via-mejl",
+        "text": "Mall 1: kort uppsägning via mejl"
+      },
+      {
+        "tag": "h3",
+        "id": "mall-2-formellt-brev-med-tack",
+        "text": "Mall 2: formellt brev med tack"
+      },
+      {
+        "tag": "h3",
+        "id": "mall-3-med-sista-anstallningsdag-enligt-uppsagningstiden",
+        "text": "Mall 3: med sista anställningsdag enligt uppsägningstiden"
+      },
+      {
+        "tag": "h3",
+        "id": "mall-4-avbryta-en-provanstallning",
+        "text": "Mall 4: avbryta en provanställning"
+      },
+      {
+        "tag": "h2",
+        "id": "vilken-uppsagningstid-ska-sta-i-brevet",
+        "text": "Vilken uppsägningstid ska stå i brevet?"
+      },
+      {
+        "tag": "h2",
+        "id": "sa-raknar-du-fram-sista-anstallningsdagen",
+        "text": "Så räknar du fram sista anställningsdagen"
+      },
+      {
+        "tag": "h2",
+        "id": "mejl-eller-papper-och-nar-du-lamnar-det",
+        "text": "Mejl eller papper, och när du lämnar det"
+      },
+      {
+        "tag": "h2",
+        "id": "efter-brevet-bekraftelse-intyg-och-sista-lon",
+        "text": "Efter brevet: bekräftelse, intyg och sista lön"
+      },
+      {
+        "tag": "h2",
+        "id": "vanliga-misstag-i-uppsagningsbrevet",
+        "text": "Vanliga misstag i uppsägningsbrevet"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Vanliga Frågor (FAQ)"
+      }
+    ],
+    "lankar": [
+      "#efter-brevet-bekraftelse-intyg-och-sista-lon",
+      "#efter-brevet-bekraftelse-intyg-och-sista-lon",
+      "#fyra-mallar-att-kopiera",
+      "#fyra-mallar-att-kopiera",
+      "#mejl-eller-papper-och-nar-du-lamnar-det",
+      "#mejl-eller-papper-och-nar-du-lamnar-det",
+      "#sa-raknar-du-fram-sista-anstallningsdagen",
+      "#sa-raknar-du-fram-sista-anstallningsdagen",
+      "#vad-ska-ett-uppsagningsbrev-innehalla",
+      "#vad-ska-ett-uppsagningsbrev-innehalla",
+      "#vad-ska-ett-uppsagningsbrev-innehalla",
+      "#vanliga-misstag-i-uppsagningsbrevet",
+      "#vanliga-misstag-i-uppsagningsbrevet",
+      "#vilken-uppsagningstid-ska-sta-i-brevet",
+      "#vilken-uppsagningstid-ska-sta-i-brevet",
+      "/",
+      "/artiklar",
+      "/artiklar",
+      "/artiklar/aktivitetsrapport-arbetsformedlingen",
+      "/artiklar/arbetsgivarintyg-tjanstgoringsbetyg",
+      "/artiklar/bild-i-cv-ja-eller-nej",
+      "/artiklar/byta-jobb-praktiska-tips",
+      "/artiklar/hur-ska-ett-cv-se-ut",
+      "/artiklar/kompetensbaserad-intervju-star-metoden",
+      "/artiklar/personligt-brev-pa-engelska",
+      "/artiklar/provanstallning",
+      "/artiklar/provanstallning",
+      "/artiklar/saga-upp-sig",
+      "/artiklar/saga-upp-sig",
+      "/artiklar/saga-upp-sig",
+      "/artiklar/saga-upp-sig",
+      "/artiklar/skriva-personligt-brev-guide",
+      "/artiklar/styrkor-svagheter-intervju",
+      "/artiklar?tag=egen uppsägning mall",
+      "/artiklar?tag=hur skriver man ett uppsägningsbrev",
+      "/artiklar?tag=skriftlig uppsägning",
+      "/artiklar?tag=säga upp sig mall",
+      "/artiklar?tag=uppsägningsbrev exempel",
+      "/artiklar?tag=uppsägningsbrev mall",
+      "/artiklar?tag=uppsägningstid",
+      "/cv-mallar",
+      "/integritetspolicy#cookies",
+      "/priser",
+      "/priser",
+      "/rakna-ut/lon-efter-skatt",
+      "/rakna-ut/semesterersattning",
+      "/rakna-ut/uppsagningstid",
+      "/rakna-ut/uppsagningstid",
+      "/skapa-brev/start",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/personligt-brev",
+      "/verktyg/rekryteringstester",
+      "/verktyg/skapa-cv"
+    ],
+    "ramLankar": [
+      "/",
+      "/anvandarvillkor",
+      "/artiklar",
+      "/cv-exempel",
+      "/cv-mallar",
+      "/cv-mallar#yrken",
+      "/exempel",
+      "/for-rekryterare",
+      "/for-rekryterare/insikter",
+      "/funktioner",
+      "/hjalpcenter",
+      "/integritetspolicy",
+      "/integritetspolicy#cookies",
+      "/jobbkartan",
+      "/kontakt",
+      "/om-oss",
+      "/personligt-brev-exempel",
+      "/priser",
+      "/rakna-ut",
+      "/verktyg/bli-upptackt",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/linkedin-optimering",
+      "/verktyg/personlighetstest",
+      "/verktyg/personligt-brev",
+      "/verktyg/rekryteringstester",
+      "/verktyg/skapa-cv",
+      "/verktyg/sokta-tjanster"
+    ],
+    "jsonLd": [
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"articleSection\":\"Career Advice\",\"author\":{\"@id\":\"https://www.jobbcoach.ai/authors/helena\",\"@type\":\"Person\",\"description\":\"Certifierad karriärcoach med mångårig erfarenhet från ledande rekryteringsföretag. Specialiserar sig på att vägleda kandidater genom komplexa karriärövergångar och strategisk positionering på arbetsmarknaden.\",\"image\":{\"@type\":\"ImageObject\",\"height\":200,\"url\":\"https://www.jobbcoach.ai/images/jobbcoach/Helena.webp\",\"width\":200},\"jobTitle\":\"Senior Karriärcoach\",\"knowsAbout\":[\"Karriärstrategi\",\"Meritdokumentation\",\"Intervjumetodik\",\"Professionell utveckling\"],\"name\":\"Helena Andersson\",\"url\":\"https://www.jobbcoach.ai/artiklar/uppsagningsbrev-mall\",\"worksFor\":{\"@type\":\"Organization\",\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"],\"url\":\"https://www.jobbcoach.ai\"}},\"datePublished\":\"2026-11-14T00:00:00.000Z\",\"description\":\"Uppsägningsbrev mall att kopiera: fyra exempel vid egen uppsägning, hur du räknar fram sista anställningsdag och vad brevet ska innehålla.\",\"hasPart\":[{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/uppsagningsbrev-mall\"},\"name\":\"Vad ska ett uppsägningsbrev innehålla?\",\"url\":\"https://www.jobbcoach.ai/artiklar/uppsagningsbrev-mall#vad-ska-ett-uppsagningsbrev-innehalla\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/uppsagningsbrev-mall\"},\"name\":\"Fyra mallar att kopiera\",\"url\":\"https://www.jobbcoach.ai/artiklar/uppsagningsbrev-mall#fyra-mallar-att-kopiera\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/uppsagningsbrev-mall\"},\"name\":\"Vilken uppsägningstid ska stå i brevet?\",\"url\":\"https://www.jobbcoach.ai/artiklar/uppsagningsbrev-mall#vilken-uppsagningstid-ska-sta-i-brevet\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/uppsagningsbrev-mall\"},\"name\":\"Så räknar du fram sista anställningsdagen\",\"url\":\"https://www.jobbcoach.ai/artiklar/uppsagningsbrev-mall#sa-raknar-du-fram-sista-anstallningsdagen\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/uppsagningsbrev-mall\"},\"name\":\"Mejl eller papper, och när du lämnar det\",\"url\":\"https://www.jobbcoach.ai/artiklar/uppsagningsbrev-mall#mejl-eller-papper-och-nar-du-lamnar-det\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/uppsagningsbrev-mall\"},\"name\":\"Efter brevet: bekräftelse, intyg och sista lön\",\"url\":\"https://www.jobbcoach.ai/artiklar/uppsagningsbrev-mall#efter-brevet-bekraftelse-intyg-och-sista-lon\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/uppsagningsbrev-mall\"},\"name\":\"Vanliga misstag i uppsägningsbrevet\",\"url\":\"https://www.jobbcoach.ai/artiklar/uppsagningsbrev-mall#vanliga-misstag-i-uppsagningsbrevet\"}],\"headline\":\"Uppsägningsbrev mall: fyra exempel att kopiera vid egen uppsägning\",\"image\":{\"@type\":\"ImageObject\",\"height\":1024,\"url\":\"https://www.jobbcoach.ai/images/artiklar/uppsagningsbrev-mall-v2.webp\",\"width\":1536},\"inLanguage\":\"sv-SE\",\"keywords\":\"uppsägningsbrev mall, uppsägningsbrev exempel, egen uppsägning mall, säga upp sig mall, hur skriver man ett uppsägningsbrev, skriftlig uppsägning, uppsägningstid\",\"mainEntityOfPage\":{\"@id\":\"https://www.jobbcoach.ai/artiklar/uppsagningsbrev-mall\",\"@type\":\"WebPage\"},\"publisher\":{\"@type\":\"Organization\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://www.jobbcoach.ai/images/logo-cvbrev-600x60.png\"},\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"]},\"speakable\":{\"@type\":\"SpeakableSpecification\",\"cssSelector\":[\"h1\",\"h2\",\".article-content\"]},\"url\":\"https://www.jobbcoach.ai/artiklar/uppsagningsbrev-mall\",\"wordCount\":2702}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai\",\"name\":\"Hem\",\"position\":1},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar\",\"name\":\"Artiklar\",\"position\":2},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar/uppsagningsbrev-mall\",\"name\":\"Uppsägningsbrev mall: fyra exempel att kopiera vid egen uppsägning\",\"position\":3}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Skriv en rubrik som Uppsägning av anställning, en mening om att du säger upp dig med din befattning och arbetsgivarens namn, din sista anställningsdag, en rad där du ber om skriftlig bekräftelse, och avsluta med ort, datum och ditt namn. Mer än så behövs inte. Ett kort tack går bra, men skäl, kritik och långa förklaringar hör inte hemma i brevet.\"},\"name\":\"Hur skriver man ett uppsägningsbrev?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Enligt LAS är det bara arbetsgivarens uppsägning som måste vara skriftlig, så en muntlig egen uppsägning är giltig i privat sektor. Gör den ändå skriftlig, eftersom det är du som måste kunna bevisa att och när du sagt upp dig. Undantag: för statligt anställda säger lagen om offentlig anställning att begäran om att anställningen ska upphöra måste vara skriftlig för att vara giltig, och kollektivavtalet för kommuner och regioner kräver också skriftlig uppsägning.\"},\"name\":\"Måste en egen uppsägning vara skriftlig?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Nej. Unionen skriver att du som tillsvidareanställd kan säga upp dig när som helst och inte behöver berätta varför. Vill du förklara dig gör du det hellre i samtalet med chefen än i brevet, som är ett dokument som sparas.\"},\"name\":\"Måste jag ange skäl i uppsägningsbrevet?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Unionen nämner uttryckligen mejl som ett sätt att säga upp sig skriftligt. Skicka mejlet direkt efter samtalet med chefen, ha uppsägningen i ämnesraden och be om en bekräftelse på att mejlet tagits emot. Det är bekräftelsen som är ditt bevis.\"},\"name\":\"Kan jag säga upp mig via mejl?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Utgå från dagen arbetsgivaren tar emot uppsägningen och räkna fram samma datum efter uppsägningstiden. Med en månads uppsägningstid och uppsägning den 15 mars blir sista dagen den 15 april. Finns inte datumet i slutmånaden löper tiden ut den sista dagen i den månaden, så 31 januari plus en månad ger 28 februari, eller 29 under skottår.\"},\"name\":\"Hur räknar jag ut min sista anställningsdag?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Att sluta utan att arbeta uppsägningstiden kan vara avtalsbrott. I kollektivavtalet för kommuner och regioner (AB 25) står att den som inte iakttar uppsägningstiden mister innestående lön, högst motsvarande 14 kalenderdagars lön. Vill du sluta tidigare: fråga arbetsgivaren om en kortare uppsägningstid och få överenskommelsen skriftligt.\"},\"name\":\"Vad händer om jag slutar innan uppsägningstiden är slut?\"}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"HowTo\",\"description\":\"Från att ta reda på uppsägningstiden till att få en skriftlig bekräftelse på att arbetsgivaren tagit emot uppsägningen.\",\"mainEntityOfPage\":{\"@id\":\"https://www.jobbcoach.ai/artiklar/uppsagningsbrev-mall\",\"@type\":\"WebPage\"},\"name\":\"Så skriver du ett uppsägningsbrev\",\"step\":[{\"@type\":\"HowToStep\",\"name\":\"Ta reda på din uppsägningstid\",\"position\":1,\"text\":\"Läs anställningsavtalet och kollektivavtalet. Utan kollektivavtal gäller en månad enligt LAS 11 §.\"},{\"@type\":\"HowToStep\",\"name\":\"Räkna fram sista anställningsdagen\",\"position\":2,\"text\":\"Utgå från dagen arbetsgivaren tar emot uppsägningen och räkna fram samma datum så många månader senare. Saknas datumet i månaden blir det månadens sista dag.\"},{\"@type\":\"HowToStep\",\"name\":\"Välj mall och fyll i\",\"position\":3,\"text\":\"Skriv rubrik, att du säger upp dig, din befattning, arbetsgivarens namn, sista anställningsdag, ort, datum och namn.\"},{\"@type\":\"HowToStep\",\"name\":\"Berätta för chefen och lämna brevet\",\"position\":4,\"text\":\"Ta beskedet muntligt först och lämna brevet direkt efter, i handen eller som mejl.\"},{\"@type\":\"HowToStep\",\"name\":\"Be om skriftlig bekräftelse\",\"position\":5,\"text\":\"Be arbetsgivaren bekräfta skriftligt att uppsägningen tagits emot och vilken sista anställningsdag som gäller. Spara bekräftelsen.\"}]}"
+    ],
+    "forstaBild": {
+      "src": "/images/jobbcoach/Helena.webp",
+      "alt": "Helena Andersson - Senior Karriärcoach"
+    },
+    "bilder": [
+      {
+        "src": "/images/jobbcoach/Helena.webp",
+        "alt": "Helena Andersson - Senior Karriärcoach"
+      },
+      {
+        "src": "/images/artiklar/uppsagningsbrev-mall-v2.webp",
+        "alt": "Jobbcoachen om vad ett uppsägningsbrev ska innehålla, med tre punkter ur mallen"
+      },
+      {
+        "src": "/images/jobbcoach/Helena.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/saga-upp-sig-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/byta-jobb-praktiska-tips-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/provanstallning-v2.webp",
+        "alt": ""
+      }
+    ],
+    "faq": [
+      "Innehåll i guiden",
+      "Hur skriver man ett uppsägningsbrev?",
+      "Måste en egen uppsägning vara skriftlig?",
+      "Måste jag ange skäl i uppsägningsbrevet?",
+      "Kan jag säga upp mig via mejl?",
+      "Hur räknar jag ut min sista anställningsdag?",
+      "Vad händer om jag slutar innan uppsägningstiden är slut?",
+      "ld: Hur skriver man ett uppsägningsbrev?",
+      "ld: Måste en egen uppsägning vara skriftlig?",
+      "ld: Måste jag ange skäl i uppsägningsbrevet?",
+      "ld: Kan jag säga upp mig via mejl?",
+      "ld: Hur räknar jag ut min sista anställningsdag?",
+      "ld: Vad händer om jag slutar innan uppsägningstiden är slut?"
+    ],
+    "ord": 2701
+  },
+  {
+    "path": "/artiklar",
+    "status": 200,
+    "h1": [
+      "Artiklar som förbättrar din jobbsökning"
+    ],
+    "title": "Artiklar och karriärtips | jobbcoach.ai",
+    "description": "Lär dig skriva bättre CV, personliga brev och ansökningar. Vi guidar dig genom moderna jobbsökningsprocesser.",
+    "canonical": "https://www.jobbcoach.ai/artiklar",
+    "ogImage": "https://www.jobbcoach.ai/artiklar/opengraph-image-1fnlzm?3ff34676ee60f6a1",
+    "robots": "index, follow",
+    "rubriker": [
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Aktivitetsrapport till Arbetsförmedlingen: vad som ska med och hur du för listan över sökta jobb"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "CV och personligt brev i samma mall: så får ansökan en röd tråd"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Cubiks Logiks test: Talogys numeriska, verbala och abstrakta delar, tiderna och så övar du"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Intervjufrågor för sjuksköterska: 15 frågor med exempelsvar enligt STAR"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Intervjufrågor för undersköterska: 15 frågor med exempelsvar enligt STAR"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Tips inför logiktest: vad forskningen säger om övning, veckan före och testdagen"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Söka sommarjobb 2027: när ansökningarna öppnar, reglerna för unga, lön och CV"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Stanine och testresultat: så läser du stanineskalan, percentilen och C-skalan"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Arbetspsykologiska tester hos myndigheter: vad myndigheterna själva skriver om testerna"
+      }
+    ],
+    "lankar": [
+      "/",
+      "/artiklar",
+      "/artiklar",
+      "/artiklar/aktivitetsrapport-arbetsformedlingen",
+      "/artiklar/aktivitetsrapport-arbetsformedlingen",
+      "/artiklar/cubiks-logiks-test",
+      "/artiklar/cubiks-logiks-test",
+      "/artiklar/cv-och-personligt-brev-samma-mall",
+      "/artiklar/cv-och-personligt-brev-samma-mall",
+      "/artiklar/intervjufragor-sjukskoterska",
+      "/artiklar/intervjufragor-sjukskoterska",
+      "/artiklar/intervjufragor-underskoterska",
+      "/artiklar/intervjufragor-underskoterska",
+      "/artiklar/logiktest-tips",
+      "/artiklar/logiktest-tips",
+      "/artiklar/soka-sommarjobb",
+      "/artiklar/soka-sommarjobb",
+      "/artiklar/stanine-testresultat",
+      "/artiklar/stanine-testresultat",
+      "/artiklar/tester-hos-myndigheter",
+      "/artiklar/tester-hos-myndigheter",
+      "/artiklar?page=17",
+      "/artiklar?page=2",
+      "/artiklar?page=2",
+      "/artiklar?tag=aktivitetsrapport",
+      "/artiklar?tag=aktivitetsrapport%20arbetsf%C3%B6rmedlingen",
+      "/artiklar?tag=aktivitetsrapportera",
+      "/artiklar?tag=arbetsintervju%20fr%C3%A5gor",
+      "/artiklar?tag=arbetspsykologiska%20tester%20myndighet",
+      "/artiklar?tag=cubiks%20logiks",
+      "/artiklar?tag=cubiks%20test",
+      "/artiklar?tag=cv%20mall%20personligt%20brev",
+      "/artiklar?tag=cv%20och%20personligt%20brev%20mall",
+      "/artiklar?tag=cv%20tips",
+      "/artiklar?tag=intervju%20sjuksk%C3%B6terska",
+      "/artiklar?tag=intervju%20undersk%C3%B6terska",
+      "/artiklar?tag=intervjufr%C3%A5gor%20sjuksk%C3%B6terska",
+      "/artiklar?tag=intervjufr%C3%A5gor%20undersk%C3%B6terska",
+      "/artiklar?tag=jobbans%C3%B6kan",
+      "/artiklar?tag=jobbintervju",
+      "/artiklar?tag=jobbs%C3%B6kning",
+      "/artiklar?tag=karri%C3%A4rtips",
+      "/artiklar?tag=kompetensbaserad%20intervju",
+      "/artiklar?tag=logiktest%20tips",
+      "/artiklar?tag=personligt%20brev",
+      "/artiklar?tag=personligt%20brev%20tips",
+      "/artiklar?tag=s%C3%B6ka%20sommarjobb",
+      "/artiklar?tag=skriva%20personligt%20brev",
+      "/artiklar?tag=sommarjobb%202027",
+      "/artiklar?tag=stanine",
+      "/artiklar?tag=stanineskala",
+      "/artiklar?tag=tester%20statliga%20jobb",
+      "/artiklar?tag=tips%20inf%C3%B6r%20logiktest",
+      "/cv-mallar",
+      "/cv-mallar",
+      "/integritetspolicy#cookies",
+      "/priser",
+      "/priser"
+    ],
+    "ramLankar": [
+      "/",
+      "/anvandarvillkor",
+      "/artiklar",
+      "/cv-exempel",
+      "/cv-mallar",
+      "/cv-mallar#yrken",
+      "/exempel",
+      "/for-rekryterare",
+      "/for-rekryterare/insikter",
+      "/funktioner",
+      "/hjalpcenter",
+      "/integritetspolicy",
+      "/integritetspolicy#cookies",
+      "/jobbkartan",
+      "/kontakt",
+      "/om-oss",
+      "/personligt-brev-exempel",
+      "/priser",
+      "/rakna-ut",
+      "/verktyg/bli-upptackt",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/linkedin-optimering",
+      "/verktyg/personlighetstest",
+      "/verktyg/personligt-brev",
+      "/verktyg/rekryteringstester",
+      "/verktyg/skapa-cv",
+      "/verktyg/sokta-tjanster"
+    ],
+    "jsonLd": [
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai\",\"name\":\"Hem\",\"position\":1},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar\",\"name\":\"Artiklar\",\"position\":2}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"description\":\"Vår samling av karriärguider, CV-tips och artiklar för att lyckas med jobbsökningen.\",\"inLanguage\":\"sv-SE\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"jobbcoach.ai\",\"url\":\"https://www.jobbcoach.ai\"},\"mainEntity\":{\"@type\":\"ItemList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"name\":\"Aktivitetsrapport till Arbetsförmedlingen: vad som ska med och hur du för listan över sökta jobb\",\"position\":1,\"url\":\"https://www.jobbcoach.ai/artiklar/aktivitetsrapport-arbetsformedlingen\"},{\"@type\":\"ListItem\",\"name\":\"CV och personligt brev i samma mall: så får ansökan en röd tråd\",\"position\":2,\"url\":\"https://www.jobbcoach.ai/artiklar/cv-och-personligt-brev-samma-mall\"},{\"@type\":\"ListItem\",\"name\":\"Cubiks Logiks test: Talogys numeriska, verbala och abstrakta delar, tiderna och så övar du\",\"position\":3,\"url\":\"https://www.jobbcoach.ai/artiklar/cubiks-logiks-test\"},{\"@type\":\"ListItem\",\"name\":\"Intervjufrågor för sjuksköterska: 15 frågor med exempelsvar enligt STAR\",\"position\":4,\"url\":\"https://www.jobbcoach.ai/artiklar/intervjufragor-sjukskoterska\"},{\"@type\":\"ListItem\",\"name\":\"Intervjufrågor för undersköterska: 15 frågor med exempelsvar enligt STAR\",\"position\":5,\"url\":\"https://www.jobbcoach.ai/artiklar/intervjufragor-underskoterska\"},{\"@type\":\"ListItem\",\"name\":\"Tips inför logiktest: vad forskningen säger om övning, veckan före och testdagen\",\"position\":6,\"url\":\"https://www.jobbcoach.ai/artiklar/logiktest-tips\"},{\"@type\":\"ListItem\",\"name\":\"Söka sommarjobb 2027: när ansökningarna öppnar, reglerna för unga, lön och CV\",\"position\":7,\"url\":\"https://www.jobbcoach.ai/artiklar/soka-sommarjobb\"},{\"@type\":\"ListItem\",\"name\":\"Stanine och testresultat: så läser du stanineskalan, percentilen och C-skalan\",\"position\":8,\"url\":\"https://www.jobbcoach.ai/artiklar/stanine-testresultat\"},{\"@type\":\"ListItem\",\"name\":\"Arbetspsykologiska tester hos myndigheter: vad myndigheterna själva skriver om testerna\",\"position\":9,\"url\":\"https://www.jobbcoach.ai/artiklar/tester-hos-myndigheter\"}]},\"name\":\"Karriärbiblioteket — alla artiklar\",\"url\":\"https://www.jobbcoach.ai/artiklar\"}"
+    ],
+    "forstaBild": {
+      "src": "/images/artiklar/aktivitetsrapport-arbetsformedlingen-v2.webp",
+      "alt": ""
+    },
+    "bilder": [
+      {
+        "src": "/images/artiklar/aktivitetsrapport-arbetsformedlingen-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/cv-och-personligt-brev-samma-mall-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/cubiks-logiks-test-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/aktivitetsrapport-arbetsformedlingen-v2.webp",
+        "alt": "Aktivitetsrapport till Arbetsförmedlingen: vad som ska med och hur du för listan över sökta jobb"
+      },
+      {
+        "src": "/images/artiklar/cv-och-personligt-brev-samma-mall-v2.webp",
+        "alt": "CV och personligt brev i samma mall: så får ansökan en röd tråd"
+      },
+      {
+        "src": "/images/artiklar/cubiks-logiks-test-v2.webp",
+        "alt": "Cubiks Logiks test: Talogys numeriska, verbala och abstrakta delar, tiderna och så övar du"
+      },
+      {
+        "src": "/images/artiklar/intervjufragor-sjukskoterska-v2.webp",
+        "alt": "Intervjufrågor för sjuksköterska: 15 frågor med exempelsvar enligt STAR"
+      },
+      {
+        "src": "/images/artiklar/intervjufragor-underskoterska-v2.webp",
+        "alt": "Intervjufrågor för undersköterska: 15 frågor med exempelsvar enligt STAR"
+      },
+      {
+        "src": "/images/artiklar/logiktest-tips-v2.webp",
+        "alt": "Tips inför logiktest: vad forskningen säger om övning, veckan före och testdagen"
+      },
+      {
+        "src": "/images/artiklar/soka-sommarjobb-v2.webp",
+        "alt": "Söka sommarjobb 2027: när ansökningarna öppnar, reglerna för unga, lön och CV"
+      },
+      {
+        "src": "/images/artiklar/stanine-testresultat-v2.webp",
+        "alt": "Stanine och testresultat: så läser du stanineskalan, percentilen och C-skalan"
+      },
+      {
+        "src": "/images/artiklar/tester-hos-myndigheter-v2.webp",
+        "alt": "Arbetspsykologiska tester hos myndigheter: vad myndigheterna själva skriver om testerna"
+      }
+    ],
+    "faq": [],
+    "ord": 557
+  }
+]

@@ -1,0 +1,1474 @@
+[
+  {
+    "path": "/artiklar/sakra-yrken-ai",
+    "status": 200,
+    "h1": [
+      "Säkra yrken och AI: se hur exponerat ditt yrke är, med data för 429 svenska yrken"
+    ],
+    "title": "Säkra yrken och AI: så exponerade är 429 svenska yrken",
+    "description": "Vilka yrken är säkra från AI? Sök fram ditt bland 429 svenska yrken och se exponering, antal anställda och jobbmöjligheter. Data från SCB, ILO och AF.",
+    "canonical": "https://www.jobbcoach.ai/artiklar/sakra-yrken-ai",
+    "ogImage": "https://www.jobbcoach.ai/images/artiklar/sakra-yrken-ai-v2-og.jpg",
+    "robots": "index, follow, max-image-preview:large",
+    "rubriker": [
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Johan Lindberg"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Snabbsvar: vilka yrken är säkra från AI?"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-betyder-det-att-ett-yrke-ar-exponerat-for-ai",
+        "text": "Vad betyder det att ett yrke är exponerat för AI?"
+      },
+      {
+        "tag": "h2",
+        "id": "hur-exponerat-ar-ditt-yrke-sok-i-alla-429-yrken",
+        "text": "Hur exponerat är ditt yrke? Sök i alla 429 yrken"
+      },
+      {
+        "tag": "h2",
+        "id": "vilka-yrken-ar-sakra-och-vilka-krymper-de-fyra-falten",
+        "text": "Vilka yrken är säkra och vilka krymper? De fyra fälten"
+      },
+      {
+        "tag": "h3",
+        "id": "hog-exponering-vaxande-40-yrken",
+        "text": "Hög exponering, växande: 40 yrken"
+      },
+      {
+        "tag": "h3",
+        "id": "hog-exponering-krympande-8-yrken",
+        "text": "Hög exponering, krympande: 8 yrken"
+      },
+      {
+        "tag": "h3",
+        "id": "lag-exponering-vaxande-161-yrken",
+        "text": "Låg exponering, växande: 161 yrken"
+      },
+      {
+        "tag": "h3",
+        "id": "lag-exponering-krympande-50-yrken",
+        "text": "Låg exponering, krympande: 50 yrken"
+      },
+      {
+        "tag": "h2",
+        "id": "varfor-ger-arbetsformedlingen-och-ilo-olika-svar-for-samma-yrke",
+        "text": "Varför ger Arbetsförmedlingen och ILO olika svar för samma yrke?"
+      },
+      {
+        "tag": "h2",
+        "id": "hur-laser-du-ditt-eget-yrke-i-tabellen",
+        "text": "Hur läser du ditt eget yrke i tabellen?"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-betyder-hog-exponering-i-praktiken",
+        "text": "Vad betyder hög exponering i praktiken?"
+      },
+      {
+        "tag": "h2",
+        "id": "vilka-yrken-ar-framtidssakra",
+        "text": "Vilka yrken är framtidssäkra?"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Se ditt yrke på Jobbkartan"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Så har vi räknat"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Vanliga Frågor (FAQ)"
+      }
+    ],
+    "lankar": [
+      "#hur-exponerat-ar-ditt-yrke-sok-i-alla-429-yrken",
+      "#hur-exponerat-ar-ditt-yrke-sok-i-alla-429-yrken",
+      "#hur-laser-du-ditt-eget-yrke-i-tabellen",
+      "#hur-laser-du-ditt-eget-yrke-i-tabellen",
+      "#vad-betyder-det-att-ett-yrke-ar-exponerat-for-ai",
+      "#vad-betyder-det-att-ett-yrke-ar-exponerat-for-ai",
+      "#vad-betyder-det-att-ett-yrke-ar-exponerat-for-ai",
+      "#vad-betyder-hog-exponering-i-praktiken",
+      "#vad-betyder-hog-exponering-i-praktiken",
+      "#varfor-ger-arbetsformedlingen-och-ilo-olika-svar-for-samma-yrke",
+      "#varfor-ger-arbetsformedlingen-och-ilo-olika-svar-for-samma-yrke",
+      "#vilka-yrken-ar-framtidssakra",
+      "#vilka-yrken-ar-framtidssakra",
+      "#vilka-yrken-ar-sakra-och-vilka-krymper-de-fyra-falten",
+      "#vilka-yrken-ar-sakra-och-vilka-krymper-de-fyra-falten",
+      "/",
+      "/artiklar",
+      "/artiklar",
+      "/artiklar/ai-och-jobben-forskningen",
+      "/artiklar/ai-och-jobben-forskningen",
+      "/artiklar/ai-och-jobben-forskningen",
+      "/artiklar/bild-i-cv-ja-eller-nej",
+      "/artiklar/bristyrken",
+      "/artiklar/bristyrken",
+      "/artiklar/hitta-ratt-karriarvag",
+      "/artiklar/hur-ska-ett-cv-se-ut",
+      "/artiklar/karriarbyte-olika-aldrar",
+      "/artiklar/kommer-ai-ta-mitt-jobb",
+      "/artiklar/kompetensbaserad-intervju-star-metoden",
+      "/artiklar/nyexad-ai-forsta-jobbet",
+      "/artiklar/personligt-brev-pa-engelska",
+      "/artiklar/skriva-personligt-brev-guide",
+      "/artiklar/styrkor-svagheter-intervju",
+      "/artiklar/uppsagningsbrev-mall",
+      "/artiklar/utbildning-omskolning-karriarbyte",
+      "/artiklar?tag=AI och jobben",
+      "/artiklar?tag=AI-exponering",
+      "/artiklar?tag=arbetsmarknad",
+      "/artiklar?tag=framtidssäkra yrken",
+      "/artiklar?tag=karriärval",
+      "/artiklar?tag=säkra yrken AI",
+      "/artiklar?tag=yrken AI inte kan ersätta",
+      "/artiklar?tag=yrken som försvinner",
+      "/cv-exempel",
+      "/cv-exempel/barnskotare",
+      "/cv-exempel/boendestod",
+      "/cv-exempel/butikssaljare",
+      "/cv-exempel/butikssaljare",
+      "/cv-exempel/forskollarare",
+      "/cv-exempel/grundskollarare",
+      "/cv-exempel/koksbitrade",
+      "/cv-exempel/kontorsassistent",
+      "/cv-exempel/lagerarbetare",
+      "/cv-exempel/personlig-assistent",
+      "/cv-exempel/saljare",
+      "/cv-exempel/sjukskoterska",
+      "/cv-exempel/snickare",
+      "/cv-exempel/stadare",
+      "/cv-exempel/systemutvecklare",
+      "/cv-exempel/vardbitrade",
+      "/cv-mallar",
+      "/integritetspolicy#cookies",
+      "/jobbkartan",
+      "/jobbkartan#vy-01-2221-1480-8",
+      "/jobbkartan#vy-01-2341-1480-8",
+      "/jobbkartan#vy-01-2343-1480-8",
+      "/jobbkartan#vy-01-2422-1480-8",
+      "/jobbkartan#vy-01-2512-1480-8",
+      "/jobbkartan#vy-01-3322-1480-8",
+      "/jobbkartan#vy-01-4119-1480-8",
+      "/jobbkartan#vy-01-4322-1480-8",
+      "/jobbkartan#vy-01-5222-1480-8",
+      "/jobbkartan#vy-01-5223-1480-8",
+      "/jobbkartan#vy-01-5311-1480-8",
+      "/jobbkartan#vy-01-5321-1480-8",
+      "/jobbkartan#vy-01-5330-1480-8",
+      "/jobbkartan#vy-01-5342-1480-8",
+      "/jobbkartan#vy-01-5343-1480-8",
+      "/jobbkartan#vy-01-7111-1480-8",
+      "/jobbkartan#vy-01-7223-1480-8",
+      "/jobbkartan#vy-01-8332-1480-8",
+      "/jobbkartan#vy-01-9111-1480-8",
+      "/jobbkartan#vy-01-9412-1480-8",
+      "/skapa-brev/start",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/rekryteringstester"
+    ],
+    "ramLankar": [
+      "/",
+      "/anvandarvillkor",
+      "/artiklar",
+      "/cv-exempel",
+      "/cv-mallar",
+      "/cv-mallar#yrken",
+      "/exempel",
+      "/for-rekryterare",
+      "/for-rekryterare/insikter",
+      "/funktioner",
+      "/hjalpcenter",
+      "/integritetspolicy",
+      "/integritetspolicy#cookies",
+      "/jobbkartan",
+      "/kontakt",
+      "/om-oss",
+      "/personligt-brev-exempel",
+      "/priser",
+      "/rakna-ut",
+      "/verktyg/bli-upptackt",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/linkedin-optimering",
+      "/verktyg/personlighetstest",
+      "/verktyg/personligt-brev",
+      "/verktyg/rekryteringstester",
+      "/verktyg/skapa-cv",
+      "/verktyg/sokta-tjanster"
+    ],
+    "jsonLd": [
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"articleSection\":\"Career Advice\",\"author\":{\"@id\":\"https://www.jobbcoach.ai/authors/johan\",\"@type\":\"Person\",\"description\":\"Teknologiexpert inom HR-automation med djup förståelse för ATS-system och digitala rekryteringsprocesser. Utvecklar strategier för hur kandidater navigerar dagens teknikdrivna rekryteringslandskap.\",\"image\":{\"@type\":\"ImageObject\",\"height\":200,\"url\":\"https://www.jobbcoach.ai/images/jobbcoach/Johan.webp\",\"width\":200},\"jobTitle\":\"AI & HR-teknikspecialist\",\"knowsAbout\":[\"HR-teknologi\",\"Digitala ansökningsprocesser\",\"ATS-optimering\",\"LinkedIn-strategier\"],\"name\":\"Johan Lindberg\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai\",\"worksFor\":{\"@type\":\"Organization\",\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"],\"url\":\"https://www.jobbcoach.ai\"}},\"datePublished\":\"2026-12-10T00:00:00.000Z\",\"description\":\"Vilka yrken är säkra från AI? Sök fram ditt bland 429 svenska yrken och se exponering, antal anställda och jobbmöjligheter. Data från SCB, ILO och AF.\",\"hasPart\":[{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai\"},\"name\":\"Vad betyder det att ett yrke är exponerat för AI?\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai#vad-betyder-det-att-ett-yrke-ar-exponerat-for-ai\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai\"},\"name\":\"Hur exponerat är ditt yrke? Sök i alla 429 yrken\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai#hur-exponerat-ar-ditt-yrke-sok-i-alla-429-yrken\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai\"},\"name\":\"Vilka yrken är säkra och vilka krymper? De fyra fälten\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai#vilka-yrken-ar-sakra-och-vilka-krymper-de-fyra-falten\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai\"},\"name\":\"Varför ger Arbetsförmedlingen och ILO olika svar för samma yrke?\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai#varfor-ger-arbetsformedlingen-och-ilo-olika-svar-for-samma-yrke\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai\"},\"name\":\"Hur läser du ditt eget yrke i tabellen?\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai#hur-laser-du-ditt-eget-yrke-i-tabellen\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai\"},\"name\":\"Vad betyder hög exponering i praktiken?\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai#vad-betyder-hog-exponering-i-praktiken\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai\"},\"name\":\"Vilka yrken är framtidssäkra?\",\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai#vilka-yrken-ar-framtidssakra\"}],\"headline\":\"Säkra yrken och AI: se hur exponerat ditt yrke är, med data för 429 svenska yrken\",\"image\":{\"@type\":\"ImageObject\",\"height\":1024,\"url\":\"https://www.jobbcoach.ai/images/artiklar/sakra-yrken-ai-v2.webp\",\"width\":1536},\"inLanguage\":\"sv-SE\",\"keywords\":\"säkra yrken AI, AI och jobben, yrken som försvinner, yrken AI inte kan ersätta, framtidssäkra yrken, AI-exponering, arbetsmarknad, karriärval\",\"mainEntityOfPage\":{\"@id\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai\",\"@type\":\"WebPage\"},\"publisher\":{\"@type\":\"Organization\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://www.jobbcoach.ai/images/logo-cvbrev-600x60.png\"},\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"]},\"speakable\":{\"@type\":\"SpeakableSpecification\",\"cssSelector\":[\"h1\",\"h2\",\".article-content\"]},\"url\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai\",\"wordCount\":4477}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai\",\"name\":\"Hem\",\"position\":1},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar\",\"name\":\"Artiklar\",\"position\":2},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar/sakra-yrken-ai\",\"name\":\"Säkra yrken och AI: se hur exponerat ditt yrke är, med data för 429 svenska yrken\",\"position\":3}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Inget yrke är helt säkert, men yrken med mycket fysiskt arbete, omsorg och kontakt med människor har lägst exponering för generativ AI enligt ILO:s index från 2025. Bland de 429 svenska yrkena räknar vi 318 som lågt exponerade, till exempel städare, undersköterskor, sjuksköterskor, kockar, elektriker och snickare. Låg exponering betyder att AI kan utföra en liten del av arbetsuppgifterna. Det säger inget om hur efterfrågan på yrket utvecklas av andra skäl.\"},\"name\":\"Vilka yrken är säkra från AI?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Det vet ingen än. Det som går att mäta är vilka yrken som är högt exponerade och vilka som krymper. Av de 76 högt exponerade yrkena har 40 vuxit i antal anställda och 8 krympt, bland dem ekonomiassistenter, skattehandläggare och översättare. Om krympningen beror på AI går inte att utläsa ur siffrorna. ILO skriver att den troligaste följden är att jobben förändras, men också att effektivare arbete kan betyda att det behövs färre personer.\"},\"name\":\"Vilka yrken försvinner på grund av AI?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Jobb där en stor del av uppgifterna kräver att du är på plats, använder händerna eller tar hand om människor. I ILO:s index får till exempel städare, svetsare, fordonsmekaniker, poliser och vårdpersonal låga värden. Även Microsofts studie, där bolaget är egen part, ger lägst tillämpbarhet för yrken med fysiskt arbete, maskiner och direkt kontakt med människor.\"},\"name\":\"Vilka jobb kan AI inte ersätta?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Att generativ AI tekniskt skulle kunna utföra en del av yrkets arbetsuppgifter. ILO har gett varje uppgift ett värde mellan 0 och 1 och räknat ett medelvärde per yrke. Det är ett mått på teknisk möjlighet, inte på hur många som förlorar jobbet. ILO skriver själv att siffrorna visar exponering och inte den faktiska effekten på sysselsättningen.\"},\"name\":\"Vad betyder det att ett yrke är exponerat för AI?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"De mäter olika saker vid olika tidpunkter. Arbetsförmedlingens analys från juni 2020, före ChatGPT, bedömde all automatisering, även robotar och maskiner, och publicerades bara för 43 yrkesgrupper. ILO:s index från 2025 mäter bara generativ AI och görs per yrke. Därför ger AF högre grad till maskinoperatörer och montörer, medan ILO ger hög exponering till controller, revisorer och journalister. Vi har 75 yrken där källorna pekar åt motsatta håll.\"},\"name\":\"Varför säger Arbetsförmedlingen och ILO olika saker om samma yrke?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Skriv yrkets namn eller den fyrsiffriga SSYK-koden i sökfältet. Hittar du inte titeln du har på jobbet, sök på ett kortare ord, till exempel ekonom, säljare eller ingenjör, eftersom SCB grupperar yrken under bredare namn. Varje rad länkar till yrket på Jobbkartan och, för 41 yrken, till ett CV-exempel.\"},\"name\":\"Hur hittar jag mitt yrke i tabellen?\"}]}"
+    ],
+    "forstaBild": {
+      "src": "/images/jobbcoach/Johan.webp",
+      "alt": "Johan Lindberg - AI & HR-teknikspecialist"
+    },
+    "bilder": [
+      {
+        "src": "/images/jobbcoach/Johan.webp",
+        "alt": "Johan Lindberg - AI & HR-teknikspecialist"
+      },
+      {
+        "src": "/images/artiklar/sakra-yrken-ai-v2.webp",
+        "alt": "Säkra yrken och AI: rader ur tabellen med exponering och utveckling för svenska yrken"
+      },
+      {
+        "src": "/images/jobbcoach/Johan.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/bristyrken-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/ai-och-jobben-forskningen-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/uppsagningsbrev-mall-v2.webp",
+        "alt": ""
+      }
+    ],
+    "faq": [
+      "Innehåll i guiden",
+      "Vilka yrken är säkra från AI?",
+      "Vilka yrken försvinner på grund av AI?",
+      "Vilka jobb kan AI inte ersätta?",
+      "Vad betyder det att ett yrke är exponerat för AI?",
+      "Varför säger Arbetsförmedlingen och ILO olika saker om samma yrke?",
+      "Hur hittar jag mitt yrke i tabellen?",
+      "ld: Vilka yrken är säkra från AI?",
+      "ld: Vilka yrken försvinner på grund av AI?",
+      "ld: Vilka jobb kan AI inte ersätta?",
+      "ld: Vad betyder det att ett yrke är exponerat för AI?",
+      "ld: Varför säger Arbetsförmedlingen och ILO olika saker om samma yrke?",
+      "ld: Hur hittar jag mitt yrke i tabellen?"
+    ],
+    "ord": 4203
+  },
+  {
+    "path": "/artiklar/bristyrken",
+    "status": 200,
+    "h1": [
+      "Bristyrken: yrkena med stora jobbmöjligheter nu och där efterfrågan väntas öka, med lön, utbildningstid och AI-exponering"
+    ],
+    "title": "Bristyrken 2027: 95 yrken med stora jobbmöjligheter nu",
+    "description": "Bristyrken i Sverige: 95 yrken där Arbetsförmedlingen ser stora jobbmöjligheter nu och var efterfrågan väntas öka om fem år. Med lön och AI-exponering.",
+    "canonical": "https://www.jobbcoach.ai/artiklar/bristyrken",
+    "ogImage": "https://www.jobbcoach.ai/images/artiklar/bristyrken-v2-og.jpg",
+    "robots": "index, follow, max-image-preview:large",
+    "rubriker": [
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Johan Lindberg"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Snabbsvar: vilka är bristyrkena?"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-ar-ett-bristyrke",
+        "text": "Vad är ett bristyrke?"
+      },
+      {
+        "tag": "h3",
+        "id": "vad-betyder-om-fem-ar",
+        "text": "Vad betyder \"om fem år\"?"
+      },
+      {
+        "tag": "h2",
+        "id": "vilka-yrken-har-stora-jobbmojligheter-2027",
+        "text": "Vilka yrken har stora jobbmöjligheter 2027?"
+      },
+      {
+        "tag": "h3",
+        "id": "vard-och-halsa",
+        "text": "Vård och hälsa"
+      },
+      {
+        "tag": "h3",
+        "id": "omsorg-och-socialt-arbete",
+        "text": "Omsorg och socialt arbete"
+      },
+      {
+        "tag": "h3",
+        "id": "utbildning",
+        "text": "Utbildning"
+      },
+      {
+        "tag": "h3",
+        "id": "teknik-och-it",
+        "text": "Teknik och IT"
+      },
+      {
+        "tag": "h3",
+        "id": "bygg-och-anlaggning",
+        "text": "Bygg och anläggning"
+      },
+      {
+        "tag": "h3",
+        "id": "el-installation-och-fordon",
+        "text": "El, installation och fordon"
+      },
+      {
+        "tag": "h3",
+        "id": "industri-och-gruva",
+        "text": "Industri och gruva"
+      },
+      {
+        "tag": "h3",
+        "id": "restaurang-och-livsmedel",
+        "text": "Restaurang och livsmedel"
+      },
+      {
+        "tag": "h3",
+        "id": "transport",
+        "text": "Transport"
+      },
+      {
+        "tag": "h3",
+        "id": "ovriga-yrken",
+        "text": "Övriga yrken"
+      },
+      {
+        "tag": "h2",
+        "id": "var-vantas-efterfragan-oka-om-fem-ar",
+        "text": "Var väntas efterfrågan öka om fem år?"
+      },
+      {
+        "tag": "h2",
+        "id": "hur-ai-exponerade-ar-bristyrkena",
+        "text": "Hur AI-exponerade är bristyrkena?"
+      },
+      {
+        "tag": "h2",
+        "id": "hur-valjer-jag-yrke-utifran-tabellerna",
+        "text": "Hur väljer jag yrke utifrån tabellerna?"
+      },
+      {
+        "tag": "h2",
+        "id": "finns-det-yrken-med-jobbgaranti",
+        "text": "Finns det yrken med jobbgaranti?"
+      },
+      {
+        "tag": "h2",
+        "id": "har-bristyrkena-rekryteringstester",
+        "text": "Har bristyrkena rekryteringstester?"
+      },
+      {
+        "tag": "h2",
+        "id": "cv-och-personligt-brev-for-bristyrkena",
+        "text": "CV och personligt brev för bristyrkena"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Vanliga Frågor (FAQ)"
+      }
+    ],
+    "lankar": [
+      "#cv-och-personligt-brev-for-bristyrkena",
+      "#cv-och-personligt-brev-for-bristyrkena",
+      "#finns-det-yrken-med-jobbgaranti",
+      "#finns-det-yrken-med-jobbgaranti",
+      "#har-bristyrkena-rekryteringstester",
+      "#har-bristyrkena-rekryteringstester",
+      "#hur-ai-exponerade-ar-bristyrkena",
+      "#hur-ai-exponerade-ar-bristyrkena",
+      "#hur-valjer-jag-yrke-utifran-tabellerna",
+      "#hur-valjer-jag-yrke-utifran-tabellerna",
+      "#vad-ar-ett-bristyrke",
+      "#vad-ar-ett-bristyrke",
+      "#vad-ar-ett-bristyrke",
+      "#var-vantas-efterfragan-oka-om-fem-ar",
+      "#var-vantas-efterfragan-oka-om-fem-ar",
+      "#vilka-yrken-har-stora-jobbmojligheter-2027",
+      "#vilka-yrken-har-stora-jobbmojligheter-2027",
+      "/",
+      "/artiklar",
+      "/artiklar",
+      "/artiklar/ai-och-jobben-forskningen",
+      "/artiklar/ai-och-jobben-forskningen",
+      "/artiklar/aon-cut-e-test",
+      "/artiklar/bild-i-cv-ja-eller-nej",
+      "/artiklar/hitta-ratt-karriarvag",
+      "/artiklar/hur-ska-ett-cv-se-ut",
+      "/artiklar/i-prov",
+      "/artiklar/kommer-ai-ta-mitt-jobb",
+      "/artiklar/kompetensbaserad-intervju-star-metoden",
+      "/artiklar/nyexad-ai-forsta-jobbet",
+      "/artiklar/personligt-brev-pa-engelska",
+      "/artiklar/sakra-yrken-ai",
+      "/artiklar/sakra-yrken-ai",
+      "/artiklar/skriva-personligt-brev-guide",
+      "/artiklar/styrkor-svagheter-intervju",
+      "/artiklar/tester-hos-myndigheter",
+      "/artiklar/tester-hos-myndigheter",
+      "/artiklar/utbildning-omskolning-karriarbyte",
+      "/artiklar?tag=AI och jobben",
+      "/artiklar?tag=bristyrken",
+      "/artiklar?tag=bristyrken 2027",
+      "/artiklar?tag=bristyrken i Sverige",
+      "/artiklar?tag=framtidsyrken",
+      "/artiklar?tag=karriärval",
+      "/artiklar?tag=yrken med bäst jobbchanser",
+      "/artiklar?tag=yrkesbarometern",
+      "/cv-exempel",
+      "/cv-exempel/barnmorska",
+      "/cv-exempel/boendestod",
+      "/cv-exempel/chauffor",
+      "/cv-exempel/civilingenjor",
+      "/cv-exempel/elektriker",
+      "/cv-exempel/fritidspedagog",
+      "/cv-exempel/fysioterapeut",
+      "/cv-exempel/grundskollarare",
+      "/cv-exempel/ingenjor",
+      "/cv-exempel/kock",
+      "/cv-exempel/koksbitrade",
+      "/cv-exempel/konditor",
+      "/cv-exempel/kurator",
+      "/cv-exempel/lakare",
+      "/cv-exempel/personlig-assistent",
+      "/cv-exempel/saljare",
+      "/cv-exempel/servitris-restaurangbitrade",
+      "/cv-exempel/sjukskoterska",
+      "/cv-exempel/snickare",
+      "/cv-exempel/specialistsjukskoterska",
+      "/cv-exempel/underskoterska",
+      "/cv-exempel/vaktare",
+      "/cv-mallar",
+      "/integritetspolicy#cookies",
+      "/jobbkartan",
+      "/jobbkartan",
+      "/personligt-brev-exempel",
+      "/personligt-brev-exempel/barnmorska",
+      "/personligt-brev-exempel/boendestod",
+      "/personligt-brev-exempel/chauffor",
+      "/personligt-brev-exempel/civilingenjor",
+      "/personligt-brev-exempel/elektriker",
+      "/personligt-brev-exempel/fritidspedagog",
+      "/personligt-brev-exempel/fysioterapeut",
+      "/personligt-brev-exempel/grundskollarare",
+      "/personligt-brev-exempel/ingenjor",
+      "/personligt-brev-exempel/kock",
+      "/personligt-brev-exempel/koksbitrade",
+      "/personligt-brev-exempel/konditor",
+      "/personligt-brev-exempel/kurator",
+      "/personligt-brev-exempel/lakare",
+      "/personligt-brev-exempel/personlig-assistent",
+      "/personligt-brev-exempel/saljare",
+      "/personligt-brev-exempel/servitris-restaurangbitrade",
+      "/personligt-brev-exempel/sjukskoterska",
+      "/personligt-brev-exempel/snickare",
+      "/personligt-brev-exempel/specialistsjukskoterska",
+      "/personligt-brev-exempel/underskoterska",
+      "/personligt-brev-exempel/vaktare",
+      "/skapa-brev/start",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/rekryteringstester",
+      "/verktyg/rekryteringstester/prova?typ=iprov&mitt_test=iprov&fran=bristyrken"
+    ],
+    "ramLankar": [
+      "/",
+      "/anvandarvillkor",
+      "/artiklar",
+      "/cv-exempel",
+      "/cv-mallar",
+      "/cv-mallar#yrken",
+      "/exempel",
+      "/for-rekryterare",
+      "/for-rekryterare/insikter",
+      "/funktioner",
+      "/hjalpcenter",
+      "/integritetspolicy",
+      "/integritetspolicy#cookies",
+      "/jobbkartan",
+      "/kontakt",
+      "/om-oss",
+      "/personligt-brev-exempel",
+      "/priser",
+      "/rakna-ut",
+      "/verktyg/bli-upptackt",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/linkedin-optimering",
+      "/verktyg/personlighetstest",
+      "/verktyg/personligt-brev",
+      "/verktyg/rekryteringstester",
+      "/verktyg/skapa-cv",
+      "/verktyg/sokta-tjanster"
+    ],
+    "jsonLd": [
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"articleSection\":\"Career Advice\",\"author\":{\"@id\":\"https://www.jobbcoach.ai/authors/johan\",\"@type\":\"Person\",\"description\":\"Teknologiexpert inom HR-automation med djup förståelse för ATS-system och digitala rekryteringsprocesser. Utvecklar strategier för hur kandidater navigerar dagens teknikdrivna rekryteringslandskap.\",\"image\":{\"@type\":\"ImageObject\",\"height\":200,\"url\":\"https://www.jobbcoach.ai/images/jobbcoach/Johan.webp\",\"width\":200},\"jobTitle\":\"AI & HR-teknikspecialist\",\"knowsAbout\":[\"HR-teknologi\",\"Digitala ansökningsprocesser\",\"ATS-optimering\",\"LinkedIn-strategier\"],\"name\":\"Johan Lindberg\",\"url\":\"https://www.jobbcoach.ai/artiklar/bristyrken\",\"worksFor\":{\"@type\":\"Organization\",\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"],\"url\":\"https://www.jobbcoach.ai\"}},\"datePublished\":\"2026-12-10T00:00:00.000Z\",\"description\":\"Bristyrken i Sverige: 95 yrken där Arbetsförmedlingen ser stora jobbmöjligheter nu och var efterfrågan väntas öka om fem år. Med lön och AI-exponering.\",\"hasPart\":[{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/bristyrken\"},\"name\":\"Vad är ett bristyrke?\",\"url\":\"https://www.jobbcoach.ai/artiklar/bristyrken#vad-ar-ett-bristyrke\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/bristyrken\"},\"name\":\"Vilka yrken har stora jobbmöjligheter 2027?\",\"url\":\"https://www.jobbcoach.ai/artiklar/bristyrken#vilka-yrken-har-stora-jobbmojligheter-2027\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/bristyrken\"},\"name\":\"Var väntas efterfrågan öka om fem år?\",\"url\":\"https://www.jobbcoach.ai/artiklar/bristyrken#var-vantas-efterfragan-oka-om-fem-ar\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/bristyrken\"},\"name\":\"Hur AI-exponerade är bristyrkena?\",\"url\":\"https://www.jobbcoach.ai/artiklar/bristyrken#hur-ai-exponerade-ar-bristyrkena\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/bristyrken\"},\"name\":\"Hur väljer jag yrke utifrån tabellerna?\",\"url\":\"https://www.jobbcoach.ai/artiklar/bristyrken#hur-valjer-jag-yrke-utifran-tabellerna\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/bristyrken\"},\"name\":\"Finns det yrken med jobbgaranti?\",\"url\":\"https://www.jobbcoach.ai/artiklar/bristyrken#finns-det-yrken-med-jobbgaranti\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/bristyrken\"},\"name\":\"Har bristyrkena rekryteringstester?\",\"url\":\"https://www.jobbcoach.ai/artiklar/bristyrken#har-bristyrkena-rekryteringstester\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/bristyrken\"},\"name\":\"CV och personligt brev för bristyrkena\",\"url\":\"https://www.jobbcoach.ai/artiklar/bristyrken#cv-och-personligt-brev-for-bristyrkena\"}],\"headline\":\"Bristyrken: yrkena med stora jobbmöjligheter nu och där efterfrågan väntas öka, med lön, utbildningstid och AI-exponering\",\"image\":{\"@type\":\"ImageObject\",\"height\":1024,\"url\":\"https://www.jobbcoach.ai/images/artiklar/bristyrken-v2.webp\",\"width\":1536},\"inLanguage\":\"sv-SE\",\"keywords\":\"bristyrken, bristyrken i Sverige, bristyrken 2027, yrkesbarometern, yrken med bäst jobbchanser, AI och jobben, framtidsyrken, karriärval\",\"mainEntityOfPage\":{\"@id\":\"https://www.jobbcoach.ai/artiklar/bristyrken\",\"@type\":\"WebPage\"},\"publisher\":{\"@type\":\"Organization\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://www.jobbcoach.ai/images/logo-cvbrev-600x60.png\"},\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"]},\"speakable\":{\"@type\":\"SpeakableSpecification\",\"cssSelector\":[\"h1\",\"h2\",\".article-content\"]},\"url\":\"https://www.jobbcoach.ai/artiklar/bristyrken\",\"wordCount\":7644}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai\",\"name\":\"Hem\",\"position\":1},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar\",\"name\":\"Artiklar\",\"position\":2},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar/bristyrken\",\"name\":\"Bristyrken: yrkena med stora jobbmöjligheter nu och där efterfrågan väntas öka, med lön, utbildningstid och AI-exponering\",\"position\":3}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"I Arbetsförmedlingens yrkesbarometer från december 2026 har 95 yrken stora möjligheter till arbete, och 69 av dem bedöms ha brist på arbetskraft. De flesta finns inom vård, bygg, el och installation, restaurang, transport och utbildning. Grundutbildade sjuksköterskor, specialistläkare, installationselektriker, betongarbetare, VVS-montörer, kockar och lastbilsförare är några exempel.\"},\"name\":\"Vilka är bristyrkena i Sverige 2027?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Båda betyder att minst 15 procent av arbetsgivarnas rekryteringsförsök i yrket har misslyckats, och att möjligheterna till arbete därför bedöms som stora. Paradox betyder att det samtidigt finns många arbetslösa i yrket, många som jobbar deltid eller många som nyligen har lämnat yrket. Rekryteringen är svår trots att det finns folk med rätt yrke.\"},\"name\":\"Vad betyder brist och paradox i yrkesbarometern?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Nej. Ingen myndighet lovar jobb efter en utbildning. Yrkesbarometern beskriver hur svårt arbetsgivare har att rekrytera i dag och om efterfrågan väntas öka, vara oförändrad eller minska på fem års sikt. Läget skiljer sig mellan län, och bedömningen gäller dem som är färdigutbildade, till exempel byggarbetare med yrkesbevis.\"},\"name\":\"Finns det yrken med jobbgaranti?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Många av yrkena med stora möjligheter saknar en yrkesexamen i högskolan, till exempel inom bygg, el, restaurang, transport och omsorg. Hur lång vägen dit är beror på om du går ett gymnasieprogram, vuxenutbildning, yrkeshögskola eller lärlingstid. Kolla den utbildning du funderar på, och vad som krävs för yrkesbevis eller behörighet i yrket.\"},\"name\":\"Vilka bristyrken har kort utbildning?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Nästan alla har låg exponering. Av de 95 yrkena med stora möjligheter har 89 låg exponering enligt ILO:s index från 2025, fyra hög och två ligger mitt emellan. Exponering betyder att AI kan påverka arbetsuppgifterna, inte att jobbet försvinner. Hur AI påverkar antalet jobb i Sverige framöver vet ingen än.\"},\"name\":\"Är bristyrkena säkra från AI?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Två gånger per år, i juni och december. Den här artikeln bygger på utgåvan från december 2026. Nästa utgåva väntas i juni 2027, och då uppdaterar vi tabellerna.\"},\"name\":\"Hur ofta uppdateras yrkesbarometern?\"}]}"
+    ],
+    "forstaBild": {
+      "src": "/images/jobbcoach/Johan.webp",
+      "alt": "Johan Lindberg - AI & HR-teknikspecialist"
+    },
+    "bilder": [
+      {
+        "src": "/images/jobbcoach/Johan.webp",
+        "alt": "Johan Lindberg - AI & HR-teknikspecialist"
+      },
+      {
+        "src": "/images/artiklar/bristyrken-v2.webp",
+        "alt": "Bristyrken med läget nu, lön per månad och AI-exponering, sjuksköterskor markerade"
+      },
+      {
+        "src": "/images/jobbcoach/Johan.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/sakra-yrken-ai-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/hitta-ratt-karriarvag-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/ai-och-jobben-forskningen-v2.webp",
+        "alt": ""
+      }
+    ],
+    "faq": [
+      "Innehåll i guiden",
+      "Vilka är bristyrkena i Sverige 2027?",
+      "Vad betyder brist och paradox i yrkesbarometern?",
+      "Finns det yrken med jobbgaranti?",
+      "Vilka bristyrken har kort utbildning?",
+      "Är bristyrkena säkra från AI?",
+      "Hur ofta uppdateras yrkesbarometern?",
+      "ld: Vilka är bristyrkena i Sverige 2027?",
+      "ld: Vad betyder brist och paradox i yrkesbarometern?",
+      "ld: Finns det yrken med jobbgaranti?",
+      "ld: Vilka bristyrken har kort utbildning?",
+      "ld: Är bristyrkena säkra från AI?",
+      "ld: Hur ofta uppdateras yrkesbarometern?"
+    ],
+    "ord": 3699
+  },
+  {
+    "path": "/artiklar/ai-och-jobben-forskningen",
+    "status": 200,
+    "h1": [
+      "AI och jobben: vad forskningen har mätt hittills och vad som bara är prognoser"
+    ],
+    "title": "AI och arbetsmarknaden: vad forskningen visar hittills",
+    "description": "Hur påverkar AI arbetsmarknaden? Vi har gått igenom 36 källor, från Anthropic och OpenAI till Saco och AF: vad som är mätt och vad som är prognoser.",
+    "canonical": "https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen",
+    "ogImage": "https://www.jobbcoach.ai/images/artiklar/ai-och-jobben-forskningen-v2-og.jpg",
+    "robots": "index, follow, max-image-preview:large",
+    "rubriker": [
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Johan Lindberg"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Snabbsvar: hur påverkar AI arbetsmarknaden?"
+      },
+      {
+        "tag": "h2",
+        "id": "hur-ska-man-lasa-forskningen-om-ai-och-arbetsmarknaden",
+        "text": "Hur ska man läsa forskningen om AI och arbetsmarknaden?"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-visar-ai-bolagens-egna-matningar-av-hur-ai-anvands",
+        "text": "Vad visar AI-bolagens egna mätningar av hur AI används?"
+      },
+      {
+        "tag": "h3",
+        "id": "anthropic-economic-index-forstarkning-eller-automatisering",
+        "text": "Anthropic Economic Index: förstärkning eller automatisering?"
+      },
+      {
+        "tag": "h3",
+        "id": "microsoft-vilka-yrken-ai-gar-att-tillampa-pa",
+        "text": "Microsoft: vilka yrken AI går att tillämpa på"
+      },
+      {
+        "tag": "h3",
+        "id": "openai-gpts-are-gpts-och-gdpval",
+        "text": "OpenAI: GPTs are GPTs och GDPval"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-har-forskningen-matt-om-jobben-hittills",
+        "text": "Vad har forskningen mätt om jobben hittills?"
+      },
+      {
+        "tag": "h3",
+        "id": "usa-stanford-och-yale",
+        "text": "USA: Stanford och Yale"
+      },
+      {
+        "tag": "h3",
+        "id": "danmark-humlum-och-vestergaard",
+        "text": "Danmark: Humlum och Vestergaard"
+      },
+      {
+        "tag": "h3",
+        "id": "sverige-orebro-uppsala-af-och-lo",
+        "text": "Sverige: Örebro, Uppsala, AF och LO"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-sager-prognoserna-och-vem-star-bakom-dem",
+        "text": "Vad säger prognoserna, och vem står bakom dem?"
+      },
+      {
+        "tag": "h3",
+        "id": "wef-future-of-jobs-report-2027",
+        "text": "WEF Future of Jobs Report 2027"
+      },
+      {
+        "tag": "h3",
+        "id": "imf-mckinsey-och-goldman-sachs",
+        "text": "IMF, McKinsey och Goldman Sachs"
+      },
+      {
+        "tag": "h3",
+        "id": "openais-karta-over-eu",
+        "text": "OpenAI:s karta över EU"
+      },
+      {
+        "tag": "h3",
+        "id": "de-svenska-bedomningarna",
+        "text": "De svenska bedömningarna"
+      },
+      {
+        "tag": "h2",
+        "id": "hur-snabbt-blir-ai-battre",
+        "text": "Hur snabbt blir AI bättre?"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-sager-ai-bolagens-chefer",
+        "text": "Vad säger AI-bolagens chefer?"
+      },
+      {
+        "tag": "h2",
+        "id": "var-sager-kallorna-olika-saker-och-varfor",
+        "text": "Var säger källorna olika saker, och varför?"
+      },
+      {
+        "tag": "h3",
+        "id": "1-tillverkning-eller-kontor",
+        "text": "1. Tillverkning eller kontor?"
+      },
+      {
+        "tag": "h3",
+        "id": "2-syns-ai-i-arbetsformedlingens-femarsprognos",
+        "text": "2. Syns AI i Arbetsförmedlingens femårsprognos?"
+      },
+      {
+        "tag": "h3",
+        "id": "3-hur-hart-drabbas-unga",
+        "text": "3. Hur hårt drabbas unga?"
+      },
+      {
+        "tag": "h3",
+        "id": "4-rantan-eller-ai",
+        "text": "4. Räntan eller AI?"
+      },
+      {
+        "tag": "h3",
+        "id": "5-ar-10-eller-58-procent-av-sverige-exponerat",
+        "text": "5. Är 10 eller 58 procent av Sverige exponerat?"
+      },
+      {
+        "tag": "h3",
+        "id": "6-syns-ai-i-helheten",
+        "text": "6. Syns AI i helheten?"
+      },
+      {
+        "tag": "h3",
+        "id": "7-forsvinner-kontorsjobben",
+        "text": "7. Försvinner kontorsjobben?"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-vet-ingen-an-om-ai-och-jobben",
+        "text": "Vad vet ingen än om AI och jobben?"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-betyder-forskningen-for-dig-som-soker-jobb",
+        "text": "Vad betyder forskningen för dig som söker jobb?"
+      },
+      {
+        "tag": "h2",
+        "id": "alla-kallor-i-artikeln",
+        "text": "Alla källor i artikeln"
+      },
+      {
+        "tag": "h2",
+        "id": "vanliga-fragor-om-ai-och-arbetsmarknaden",
+        "text": "Vanliga frågor om AI och arbetsmarknaden"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Vanliga Frågor (FAQ)"
+      }
+    ],
+    "lankar": [
+      "#alla-kallor-i-artikeln",
+      "#alla-kallor-i-artikeln",
+      "#hur-ska-man-lasa-forskningen-om-ai-och-arbetsmarknaden",
+      "#hur-ska-man-lasa-forskningen-om-ai-och-arbetsmarknaden",
+      "#hur-ska-man-lasa-forskningen-om-ai-och-arbetsmarknaden",
+      "#hur-snabbt-blir-ai-battre",
+      "#hur-snabbt-blir-ai-battre",
+      "#vad-betyder-forskningen-for-dig-som-soker-jobb",
+      "#vad-betyder-forskningen-for-dig-som-soker-jobb",
+      "#vad-har-forskningen-matt-om-jobben-hittills",
+      "#vad-har-forskningen-matt-om-jobben-hittills",
+      "#vad-sager-ai-bolagens-chefer",
+      "#vad-sager-ai-bolagens-chefer",
+      "#vad-sager-prognoserna-och-vem-star-bakom-dem",
+      "#vad-sager-prognoserna-och-vem-star-bakom-dem",
+      "#vad-vet-ingen-an-om-ai-och-jobben",
+      "#vad-vet-ingen-an-om-ai-och-jobben",
+      "#vad-visar-ai-bolagens-egna-matningar-av-hur-ai-anvands",
+      "#vad-visar-ai-bolagens-egna-matningar-av-hur-ai-anvands",
+      "#vanliga-fragor-om-ai-och-arbetsmarknaden",
+      "#vanliga-fragor-om-ai-och-arbetsmarknaden",
+      "#var-sager-kallorna-olika-saker-och-varfor",
+      "#var-sager-kallorna-olika-saker-och-varfor",
+      "/",
+      "/artiklar",
+      "/artiklar",
+      "/artiklar/ai-rekrytering-sverige",
+      "/artiklar/bild-i-cv-ja-eller-nej",
+      "/artiklar/bristyrken",
+      "/artiklar/bristyrken",
+      "/artiklar/hur-ska-ett-cv-se-ut",
+      "/artiklar/kommer-ai-ta-mitt-jobb",
+      "/artiklar/kommer-ai-ta-mitt-jobb",
+      "/artiklar/kompetensbaserad-intervju-star-metoden",
+      "/artiklar/nyexad-ai-forsta-jobbet",
+      "/artiklar/nyexad-ai-forsta-jobbet",
+      "/artiklar/personligt-brev-pa-engelska",
+      "/artiklar/sakra-yrken-ai",
+      "/artiklar/skriva-personligt-brev-guide",
+      "/artiklar/styrkor-svagheter-intervju",
+      "/artiklar?tag=ai jobb forskning",
+      "/artiklar?tag=ai och arbetsmarknaden",
+      "/artiklar?tag=ai och jobben",
+      "/artiklar?tag=ai och sysselsättning",
+      "/artiklar?tag=anthropic economic index",
+      "/artiklar?tag=future of jobs report",
+      "/artiklar?tag=karriär och ai",
+      "/cv-mallar",
+      "/integritetspolicy#cookies",
+      "/skapa-brev/start",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/rekryteringstester"
+    ],
+    "ramLankar": [
+      "/",
+      "/anvandarvillkor",
+      "/artiklar",
+      "/cv-exempel",
+      "/cv-mallar",
+      "/cv-mallar#yrken",
+      "/exempel",
+      "/for-rekryterare",
+      "/for-rekryterare/insikter",
+      "/funktioner",
+      "/hjalpcenter",
+      "/integritetspolicy",
+      "/integritetspolicy#cookies",
+      "/jobbkartan",
+      "/kontakt",
+      "/om-oss",
+      "/personligt-brev-exempel",
+      "/priser",
+      "/rakna-ut",
+      "/verktyg/bli-upptackt",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/linkedin-optimering",
+      "/verktyg/personlighetstest",
+      "/verktyg/personligt-brev",
+      "/verktyg/rekryteringstester",
+      "/verktyg/skapa-cv",
+      "/verktyg/sokta-tjanster"
+    ],
+    "jsonLd": [
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"articleSection\":\"Career Advice\",\"author\":{\"@id\":\"https://www.jobbcoach.ai/authors/johan\",\"@type\":\"Person\",\"description\":\"Teknologiexpert inom HR-automation med djup förståelse för ATS-system och digitala rekryteringsprocesser. Utvecklar strategier för hur kandidater navigerar dagens teknikdrivna rekryteringslandskap.\",\"image\":{\"@type\":\"ImageObject\",\"height\":200,\"url\":\"https://www.jobbcoach.ai/images/jobbcoach/Johan.webp\",\"width\":200},\"jobTitle\":\"AI & HR-teknikspecialist\",\"knowsAbout\":[\"HR-teknologi\",\"Digitala ansökningsprocesser\",\"ATS-optimering\",\"LinkedIn-strategier\"],\"name\":\"Johan Lindberg\",\"url\":\"https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen\",\"worksFor\":{\"@type\":\"Organization\",\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"],\"url\":\"https://www.jobbcoach.ai\"}},\"datePublished\":\"2026-12-10T00:00:00.000Z\",\"description\":\"Hur påverkar AI arbetsmarknaden? Vi har gått igenom 36 källor, från Anthropic och OpenAI till Saco och AF: vad som är mätt och vad som är prognoser.\",\"hasPart\":[{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen\"},\"name\":\"Hur ska man läsa forskningen om AI och arbetsmarknaden?\",\"url\":\"https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen#hur-ska-man-lasa-forskningen-om-ai-och-arbetsmarknaden\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen\"},\"name\":\"Vad visar AI-bolagens egna mätningar av hur AI används?\",\"url\":\"https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen#vad-visar-ai-bolagens-egna-matningar-av-hur-ai-anvands\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen\"},\"name\":\"Vad har forskningen mätt om jobben hittills?\",\"url\":\"https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen#vad-har-forskningen-matt-om-jobben-hittills\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen\"},\"name\":\"Vad säger prognoserna, och vem står bakom dem?\",\"url\":\"https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen#vad-sager-prognoserna-och-vem-star-bakom-dem\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen\"},\"name\":\"Hur snabbt blir AI bättre?\",\"url\":\"https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen#hur-snabbt-blir-ai-battre\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen\"},\"name\":\"Vad säger AI-bolagens chefer?\",\"url\":\"https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen#vad-sager-ai-bolagens-chefer\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen\"},\"name\":\"Var säger källorna olika saker, och varför?\",\"url\":\"https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen#var-sager-kallorna-olika-saker-och-varfor\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen\"},\"name\":\"Vad vet ingen än om AI och jobben?\",\"url\":\"https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen#vad-vet-ingen-an-om-ai-och-jobben\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen\"},\"name\":\"Vad betyder forskningen för dig som söker jobb?\",\"url\":\"https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen#vad-betyder-forskningen-for-dig-som-soker-jobb\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen\"},\"name\":\"Alla källor i artikeln\",\"url\":\"https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen#alla-kallor-i-artikeln\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen\"},\"name\":\"Vanliga frågor om AI och arbetsmarknaden\",\"url\":\"https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen#vanliga-fragor-om-ai-och-arbetsmarknaden\"}],\"headline\":\"AI och jobben: vad forskningen har mätt hittills och vad som bara är prognoser\",\"image\":{\"@type\":\"ImageObject\",\"height\":1024,\"url\":\"https://www.jobbcoach.ai/images/artiklar/ai-och-jobben-forskningen-v2.webp\",\"width\":1536},\"inLanguage\":\"sv-SE\",\"keywords\":\"ai och arbetsmarknaden, ai jobb forskning, anthropic economic index, future of jobs report, ai och sysselsättning, ai och jobben, karriär och ai\",\"mainEntityOfPage\":{\"@id\":\"https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen\",\"@type\":\"WebPage\"},\"publisher\":{\"@type\":\"Organization\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://www.jobbcoach.ai/images/logo-cvbrev-600x60.png\"},\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"]},\"speakable\":{\"@type\":\"SpeakableSpecification\",\"cssSelector\":[\"h1\",\"h2\",\".article-content\"]},\"url\":\"https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen\",\"wordCount\":7899}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai\",\"name\":\"Hem\",\"position\":1},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar\",\"name\":\"Artiklar\",\"position\":2},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar/ai-och-jobben-forskningen\",\"name\":\"AI och jobben: vad forskningen har mätt hittills och vad som bara är prognoser\",\"position\":3}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Hittills syns ingen bred effekt på sysselsättningen. Tillväxtanalys och forskare vid Uppsala universitet ser i en rapport från september 2026 ingen bred och snabb strukturomvandling, och sysselsättningen i den AI-exponerade delen av ekonomin växer. Det som har mätts gäller ingången: unga 22 till 25 år i de mest AI-exponerade yrkena har fått 5,5 procent svagare sysselsättning än i mindre exponerade yrken (Örebro universitet, 2026), och nyexaminerade från de mest exponerade utbildningarna har tappat ungefär 20 procent i inkomst relativt de minst exponerade. Ingen av studierna kan fastställa att AI är orsaken.\"},\"name\":\"Hur påverkar AI arbetsmarknaden i Sverige just nu?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Flera studier ser en svagare utveckling för unga i AI-exponerade yrken. I USA ligger sysselsättningen för 22 till 25-åringar i exponerade yrken 19 procent under den nivå den hade haft om den följt mindre exponerade jämnåriga (Stanford, revision augusti 2026). I Sverige är motsvarande skillnad 5,5 procent (Lodefalk med flera, Örebro universitet, mars 2026). Båda studierna är beskrivande och fastställer inget orsakssamband, och den svenska studien visar att det breda raset i platsannonser snarare följer Riksbankens räntehöjningar än AI.\"},\"name\":\"Har AI gjort det svårare för unga att få jobb?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Det vet ingen, och ingen seriös källa påstår sig veta det. WEF:s Future of Jobs Report 2027 bygger på arbetsgivarnas förväntningar och räknar med att AI både skapar och tar bort flest jobb av alla trender, med en liten nettoökning på 0,4 miljoner jobb globalt fram till 2032. Goldman Sachs ofta citerade 300 miljoner avser motsvarande heltidsjobb som är exponerade för automatisering, inte personer som förlorar jobbet. Arbetsförmedlingen skrev redan 2020 att antalet jobb som försvinner inte går att räkna ut ur en sådan modell.\"},\"name\":\"Hur många jobb försvinner på grund av AI?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Att AI tekniskt skulle kunna utföra eller påverka en del av yrkets arbetsuppgifter. Det betyder inte att jobbet försvinner. ILO skriver att exponering inte är den faktiska effekten på sysselsättningen utan en övre gräns för vad som skulle kunna påverkas om tekniken infördes fullt ut, och Microsofts forskare kallar det ett misstag att läsa deras yrkeslista som en lista över jobb som automatiseras. Hur exponeringen slår ut beror på om AI ersätter uppgifterna eller hjälper den som gör dem.\"},\"name\":\"Vad betyder det att ett yrke är exponerat för AI?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"En mätserie från AI-bolaget Anthropic som sedan februari 2025 klassar anonymiserade samtal med chattroboten Claude efter vilka arbetsuppgifter de gäller och om AI gör uppgiften själv (automatisering) eller hjälper användaren (förstärkning). I första rapporten var fördelningen 57 procent förstärkning och 43 procent automatisering, i september 2025 var automatiseringen för första gången störst med 49 procent, och i januari 2026 var förstärkningen tillbaka på 52 procent. Det är mätt användning av en enda tjänst, gjord av ett bolag som säljer tekniken, och säger inget direkt om sysselsättningen.\"},\"name\":\"Vad är Anthropic Economic Index?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Den senaste utgåvan, Future of Jobs Report 2027 från december 2026, bygger på en enkät till över 1 500 arbetsgivare med över 24 miljoner anställda. De räknar med 217 miljoner nya och 128 miljoner försvunna jobb till 2032, netto 89 miljoner. AI är den enskilt största drivkraften åt båda hållen, med en liten nettoeffekt på plus 0,4 miljoner. 40 procent av kärnkompetenserna väntas förändras. Bland de svenska arbetsgivarna rankar 58 procent generativ och agentisk AI som den trend som påverkar dem mest. Det är förväntningar hos stora arbetsgivare, inte mätta förändringar.\"},\"name\":\"Vad säger Future of Jobs Report om AI?\"}]}"
+    ],
+    "forstaBild": {
+      "src": "/images/jobbcoach/Johan.webp",
+      "alt": "Johan Lindberg - AI & HR-teknikspecialist"
+    },
+    "bilder": [
+      {
+        "src": "/images/jobbcoach/Johan.webp",
+        "alt": "Johan Lindberg - AI & HR-teknikspecialist"
+      },
+      {
+        "src": "/images/artiklar/ai-och-jobben-forskningen-v2.webp",
+        "alt": "Forskningen om AI och arbetsmarknaden: vad som är mätt, vad som är bedömt och okänt"
+      },
+      {
+        "src": "/images/jobbcoach/Johan.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/kommer-ai-ta-mitt-jobb-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/nyexad-ai-forsta-jobbet-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/bristyrken-v2.webp",
+        "alt": ""
+      }
+    ],
+    "faq": [
+      "Innehåll i guiden",
+      "Hur påverkar AI arbetsmarknaden i Sverige just nu?",
+      "Har AI gjort det svårare för unga att få jobb?",
+      "Hur många jobb försvinner på grund av AI?",
+      "Vad betyder det att ett yrke är exponerat för AI?",
+      "Vad är Anthropic Economic Index?",
+      "Vad säger Future of Jobs Report om AI?",
+      "ld: Hur påverkar AI arbetsmarknaden i Sverige just nu?",
+      "ld: Har AI gjort det svårare för unga att få jobb?",
+      "ld: Hur många jobb försvinner på grund av AI?",
+      "ld: Vad betyder det att ett yrke är exponerat för AI?",
+      "ld: Vad är Anthropic Economic Index?",
+      "ld: Vad säger Future of Jobs Report om AI?"
+    ],
+    "ord": 6466
+  },
+  {
+    "path": "/artiklar/nyexad-ai-forsta-jobbet",
+    "status": 200,
+    "h1": [
+      "Svårt att få jobb som nyexad? Så påverkar AI första jobbet, och vad du kan göra"
+    ],
+    "title": "Svårt att få jobb som nyexad? Så påverkar AI starten",
+    "description": "Har du svårt att få jobb som nyexad? Studier från Stanford och Örebro visar svagare sysselsättning för unga i AI-exponerade yrken. Så sticker du ut.",
+    "canonical": "https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet",
+    "ogImage": "https://www.jobbcoach.ai/images/artiklar/nyexad-ai-forsta-jobbet-v2-og.jpg",
+    "robots": "index, follow, max-image-preview:large",
+    "rubriker": [
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Johan Lindberg"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Snabbsvar: är det svårare att få jobb som nyexad på grund av AI?"
+      },
+      {
+        "tag": "h2",
+        "id": "varfor-ar-det-svart-att-fa-jobb-som-nyexad-just-nu",
+        "text": "Varför är det svårt att få jobb som nyexad just nu?"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-betyder-det-att-ett-yrke-ar-ai-exponerat",
+        "text": "Vad betyder det att ett yrke är AI-exponerat?"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-visar-stanfordstudien-om-unga-i-ai-exponerade-yrken",
+        "text": "Vad visar Stanfordstudien om unga i AI-exponerade yrken?"
+      },
+      {
+        "tag": "h2",
+        "id": "hur-ser-det-ut-i-sverige",
+        "text": "Hur ser det ut i Sverige?"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-sager-tillvaxtanalys-om-nyexaminerade",
+        "text": "Vad säger Tillväxtanalys om nyexaminerade?"
+      },
+      {
+        "tag": "h2",
+        "id": "kommer-halften-av-nyborjarjobben-att-forsvinna",
+        "text": "Kommer hälften av nybörjarjobben att försvinna?"
+      },
+      {
+        "tag": "h2",
+        "id": "varfor-drabbar-ai-just-nyexade",
+        "text": "Varför drabbar AI just nyexade?"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-skiljer-dig-fran-en-ai-nar-de-enklaste-uppgifterna-automatiseras",
+        "text": "Vad skiljer dig från en AI när de enklaste uppgifterna automatiseras?"
+      },
+      {
+        "tag": "h2",
+        "id": "hur-visar-du-ai-vana-i-cvt-som-nyexad",
+        "text": "Hur visar du AI-vana i CV:t som nyexad?"
+      },
+      {
+        "tag": "h2",
+        "id": "vilka-vagar-in-finns-nar-ingangsjobben-blir-farre",
+        "text": "Vilka vägar in finns när ingångsjobben blir färre?"
+      },
+      {
+        "tag": "h3",
+        "id": "traineeprogram",
+        "text": "Traineeprogram"
+      },
+      {
+        "tag": "h3",
+        "id": "praktik-och-examensarbete-hos-en-arbetsgivare",
+        "text": "Praktik och examensarbete hos en arbetsgivare"
+      },
+      {
+        "tag": "h3",
+        "id": "yrken-dar-efterfragan-vaxer",
+        "text": "Yrken där efterfrågan växer"
+      },
+      {
+        "tag": "h2",
+        "id": "anvands-rekryteringstester-for-nyexaminerade",
+        "text": "Används rekryteringstester för nyexaminerade?"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-kan-du-gora-redan-nu",
+        "text": "Vad kan du göra redan nu?"
+      },
+      {
+        "tag": "h2",
+        "id": "kallor-i-artikeln",
+        "text": "Källor i artikeln"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Vanliga Frågor (FAQ)"
+      }
+    ],
+    "lankar": [
+      "#anvands-rekryteringstester-for-nyexaminerade",
+      "#anvands-rekryteringstester-for-nyexaminerade",
+      "#hur-ser-det-ut-i-sverige",
+      "#hur-ser-det-ut-i-sverige",
+      "#hur-visar-du-ai-vana-i-cvt-som-nyexad",
+      "#hur-visar-du-ai-vana-i-cvt-som-nyexad",
+      "#kallor-i-artikeln",
+      "#kallor-i-artikeln",
+      "#kommer-halften-av-nyborjarjobben-att-forsvinna",
+      "#kommer-halften-av-nyborjarjobben-att-forsvinna",
+      "#vad-betyder-det-att-ett-yrke-ar-ai-exponerat",
+      "#vad-betyder-det-att-ett-yrke-ar-ai-exponerat",
+      "#vad-kan-du-gora-redan-nu",
+      "#vad-kan-du-gora-redan-nu",
+      "#vad-kan-du-gora-redan-nu",
+      "#vad-sager-tillvaxtanalys-om-nyexaminerade",
+      "#vad-sager-tillvaxtanalys-om-nyexaminerade",
+      "#vad-skiljer-dig-fran-en-ai-nar-de-enklaste-uppgifterna-automatiseras",
+      "#vad-skiljer-dig-fran-en-ai-nar-de-enklaste-uppgifterna-automatiseras",
+      "#vad-visar-stanfordstudien-om-unga-i-ai-exponerade-yrken",
+      "#vad-visar-stanfordstudien-om-unga-i-ai-exponerade-yrken",
+      "#varfor-ar-det-svart-att-fa-jobb-som-nyexad-just-nu",
+      "#varfor-ar-det-svart-att-fa-jobb-som-nyexad-just-nu",
+      "#varfor-ar-det-svart-att-fa-jobb-som-nyexad-just-nu",
+      "#varfor-drabbar-ai-just-nyexade",
+      "#varfor-drabbar-ai-just-nyexade",
+      "#vilka-vagar-in-finns-nar-ingangsjobben-blir-farre",
+      "#vilka-vagar-in-finns-nar-ingangsjobben-blir-farre",
+      "/",
+      "/artiklar",
+      "/artiklar",
+      "/artiklar/ai-och-jobben-forskningen",
+      "/artiklar/ai-och-jobben-forskningen",
+      "/artiklar/ai-och-jobben-forskningen",
+      "/artiklar/bild-i-cv-ja-eller-nej",
+      "/artiklar/bristyrken",
+      "/artiklar/bristyrken",
+      "/artiklar/cv-exempel-student-nyexaminerad",
+      "/artiklar/cv-exempel-student-nyexaminerad",
+      "/artiklar/cv-utan-erfarenhet",
+      "/artiklar/hur-ska-ett-cv-se-ut",
+      "/artiklar/kommer-ai-ta-mitt-jobb",
+      "/artiklar/kommer-ai-ta-mitt-jobb",
+      "/artiklar/kompetensbaserad-intervju-star-metoden",
+      "/artiklar/logiska-tester",
+      "/artiklar/matrigma-test",
+      "/artiklar/personligt-brev-pa-engelska",
+      "/artiklar/personligt-brev-utan-erfarenhet",
+      "/artiklar/sakra-yrken-ai",
+      "/artiklar/sakra-yrken-ai",
+      "/artiklar/skriva-personligt-brev-guide",
+      "/artiklar/stanine-testresultat",
+      "/artiklar/styrkor-svagheter-intervju",
+      "/artiklar?tag=ai nyexaminerade",
+      "/artiklar?tag=ai och jobben",
+      "/artiklar?tag=ai unga arbetsmarknad",
+      "/artiklar?tag=första jobbet efter examen",
+      "/artiklar?tag=rekryteringstester nyexaminerad",
+      "/artiklar?tag=svårt att få jobb nyexad",
+      "/artiklar?tag=traineeprogram",
+      "/cv-mallar",
+      "/integritetspolicy#cookies",
+      "/priser",
+      "/priser",
+      "/skapa-brev/start",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbmatchning",
+      "/verktyg/rekryteringstester",
+      "/verktyg/rekryteringstester",
+      "/verktyg/rekryteringstester",
+      "/verktyg/rekryteringstester/prova",
+      "/verktyg/rekryteringstester/prova",
+      "/verktyg/rekryteringstester/prova?fran=nyexad-ai-forsta-jobbet",
+      "/verktyg/rekryteringstester/prova?fran=nyexad-ai-forsta-jobbet",
+      "/verktyg/skapa-cv"
+    ],
+    "ramLankar": [
+      "/",
+      "/anvandarvillkor",
+      "/artiklar",
+      "/cv-exempel",
+      "/cv-mallar",
+      "/cv-mallar#yrken",
+      "/exempel",
+      "/for-rekryterare",
+      "/for-rekryterare/insikter",
+      "/funktioner",
+      "/hjalpcenter",
+      "/integritetspolicy",
+      "/integritetspolicy#cookies",
+      "/jobbkartan",
+      "/kontakt",
+      "/om-oss",
+      "/personligt-brev-exempel",
+      "/priser",
+      "/rakna-ut",
+      "/verktyg/bli-upptackt",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/linkedin-optimering",
+      "/verktyg/personlighetstest",
+      "/verktyg/personligt-brev",
+      "/verktyg/rekryteringstester",
+      "/verktyg/skapa-cv",
+      "/verktyg/sokta-tjanster"
+    ],
+    "jsonLd": [
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"articleSection\":\"Career Advice\",\"author\":{\"@id\":\"https://www.jobbcoach.ai/authors/johan\",\"@type\":\"Person\",\"description\":\"Teknologiexpert inom HR-automation med djup förståelse för ATS-system och digitala rekryteringsprocesser. Utvecklar strategier för hur kandidater navigerar dagens teknikdrivna rekryteringslandskap.\",\"image\":{\"@type\":\"ImageObject\",\"height\":200,\"url\":\"https://www.jobbcoach.ai/images/jobbcoach/Johan.webp\",\"width\":200},\"jobTitle\":\"AI & HR-teknikspecialist\",\"knowsAbout\":[\"HR-teknologi\",\"Digitala ansökningsprocesser\",\"ATS-optimering\",\"LinkedIn-strategier\"],\"name\":\"Johan Lindberg\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet\",\"worksFor\":{\"@type\":\"Organization\",\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"],\"url\":\"https://www.jobbcoach.ai\"}},\"datePublished\":\"2026-12-10T00:00:00.000Z\",\"description\":\"Har du svårt att få jobb som nyexad? Studier från Stanford och Örebro visar svagare sysselsättning för unga i AI-exponerade yrken. Så sticker du ut.\",\"hasPart\":[{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet\"},\"name\":\"Varför är det svårt att få jobb som nyexad just nu?\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet#varfor-ar-det-svart-att-fa-jobb-som-nyexad-just-nu\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet\"},\"name\":\"Vad betyder det att ett yrke är AI-exponerat?\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet#vad-betyder-det-att-ett-yrke-ar-ai-exponerat\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet\"},\"name\":\"Vad visar Stanfordstudien om unga i AI-exponerade yrken?\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet#vad-visar-stanfordstudien-om-unga-i-ai-exponerade-yrken\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet\"},\"name\":\"Hur ser det ut i Sverige?\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet#hur-ser-det-ut-i-sverige\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet\"},\"name\":\"Vad säger Tillväxtanalys om nyexaminerade?\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet#vad-sager-tillvaxtanalys-om-nyexaminerade\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet\"},\"name\":\"Kommer hälften av nybörjarjobben att försvinna?\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet#kommer-halften-av-nyborjarjobben-att-forsvinna\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet\"},\"name\":\"Varför drabbar AI just nyexade?\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet#varfor-drabbar-ai-just-nyexade\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet\"},\"name\":\"Vad skiljer dig från en AI när de enklaste uppgifterna automatiseras?\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet#vad-skiljer-dig-fran-en-ai-nar-de-enklaste-uppgifterna-automatiseras\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet\"},\"name\":\"Hur visar du AI-vana i CV:t som nyexad?\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet#hur-visar-du-ai-vana-i-cvt-som-nyexad\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet\"},\"name\":\"Vilka vägar in finns när ingångsjobben blir färre?\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet#vilka-vagar-in-finns-nar-ingangsjobben-blir-farre\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet\"},\"name\":\"Används rekryteringstester för nyexaminerade?\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet#anvands-rekryteringstester-for-nyexaminerade\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet\"},\"name\":\"Vad kan du göra redan nu?\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet#vad-kan-du-gora-redan-nu\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet\"},\"name\":\"Källor i artikeln\",\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet#kallor-i-artikeln\"}],\"headline\":\"Svårt att få jobb som nyexad? Så påverkar AI första jobbet, och vad du kan göra\",\"image\":{\"@type\":\"ImageObject\",\"height\":1024,\"url\":\"https://www.jobbcoach.ai/images/artiklar/nyexad-ai-forsta-jobbet-v2.webp\",\"width\":1536},\"inLanguage\":\"sv-SE\",\"keywords\":\"svårt att få jobb nyexad, första jobbet efter examen, ai nyexaminerade, ai unga arbetsmarknad, traineeprogram, rekryteringstester nyexaminerad, ai och jobben\",\"mainEntityOfPage\":{\"@id\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet\",\"@type\":\"WebPage\"},\"publisher\":{\"@type\":\"Organization\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://www.jobbcoach.ai/images/logo-cvbrev-600x60.png\"},\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"]},\"speakable\":{\"@type\":\"SpeakableSpecification\",\"cssSelector\":[\"h1\",\"h2\",\".article-content\"]},\"url\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet\",\"wordCount\":5593}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai\",\"name\":\"Hem\",\"position\":1},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar\",\"name\":\"Artiklar\",\"position\":2},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar/nyexad-ai-forsta-jobbet\",\"name\":\"Svårt att få jobb som nyexad? Så påverkar AI första jobbet, och vad du kan göra\",\"position\":3}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Den största förklaringen i svenska källor är konjunkturen. SCB skriver i september 2026 att den rådande lågkonjunkturen har gjort det svårare att få jobb, och andelen högskoleutbildade som var förankrade på arbetsmarknaden sex månader efter examen sjönk från 86 procent 2022 till 80 procent 2024. Arbetsförmedlingen nämner också AI, med hänvisning till en studie från Örebro universitet, men lågkonjunkturen och räntan kommer först. Hur stor del som beror på AI går inte att säga i dag.\"},\"name\":\"Varför är det så svårt att få jobb som nyexad just nu?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Det finns mätningar som pekar på att unga anställs mer sällan i de yrken där AI kan göra mest av arbetet, men ingen studie fastställer att AI är orsaken. I USA ligger sysselsättningen för 22 till 25-åringar i AI-exponerade yrken 19 procent under den nivå den hade haft om den följt mindre exponerade jämnåriga (Stanford, revision 12 augusti 2026). I Sverige är motsvarande skillnad 5,5 procent (Lodefalk med flera, Örebro universitet, mars 2026). Båda visar att anpassningen sker genom att färre unga anställs, inte genom att fler sägs upp.\"},\"name\":\"Tar AI jobben från nyexaminerade?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Effekten syns där AI ersätter uppgifter snarare än hjälper den som gör dem. Stanfordforskarna ser nedgången i yrken där AI främst används för att automatisera, medan sysselsättningen står still eller växer där AI används som stöd. Saco pekar ut enklare tjänstemannayrken som ekonomiassistenter och kundtjänstpersonal som både högt exponerade och med låg komplementaritet. Arbetsförmedlingens yrkesbarometer från december 2026 bedömer att möjligheterna till arbete i dag är små för bland andra administratörer, ekonomiassistenter, kundtjänstpersonal och grafiska formgivare.\"},\"name\":\"Vilka yrken påverkas mest för nyexaminerade?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja, hos flera stora arbetsgivare. Vi har läst hur fem av dem rekryterar nyexade och traineer, och hos fyra kommer ett test tidigt i processen. EY skriver att deras rekryteringstest för nyutexaminerade mäter logisk förmåga, kritiskt tänkande och problemlösning. SEB:s internationella traineeprogram inleds med psykometriska tester. EU-institutionernas uttagningsprov för nyexaminerade handläggare börjar med test i verbalt, numeriskt och abstrakt resonerande, där du måste nå 10 av 20 för att gå vidare. Undantaget är CGI, där urvalet bygger på case och intervjuer. Testerna går att öva på, eftersom formatet är känt i förväg.\"},\"name\":\"Används rekryteringstester när man söker traineeprogram?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Beskriv vad du gjorde och vad det gav, inte vilket verktyg du använde. Skriv till exempel att du byggde ett arbetsflöde för att sammanfatta intervjuer i ditt examensarbete och sedan kontrollerade varje sammanfattning mot inspelningen, eller att du använde AI för att skriva testkod som du granskade och rättade. Forskningen om hur arbetsgivare tar in AI pekar på nya uppgifter i att granska och styra det AI gör. Det är den förmågan arbetsgivaren vill se, och den syns bara i konkreta exempel.\"},\"name\":\"Hur visar jag att jag kan använda AI i mitt CV?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Inte på grund av en enskild studie. Exponering betyder att AI kan påverka en del av uppgifterna, inte att yrket försvinner, och de mätta effekterna gäller ingången, inte hela yrken. Titta hellre på två saker: om AI i ditt yrke främst ersätter eller hjälper den som gör jobbet, och vad Arbetsförmedlingens yrkesbarometer säger om möjligheterna till arbete nu och efterfrågan på fem års sikt. Inom hälso- och sjukvård på högskolan har andelen nyexade som är förankrade på arbetsmarknaden ett år efter examen legat kring 90 procent enligt SCB.\"},\"name\":\"Ska jag byta utbildning eller yrkesinriktning på grund av AI?\"}]}"
+    ],
+    "forstaBild": {
+      "src": "/images/jobbcoach/Johan.webp",
+      "alt": "Johan Lindberg - AI & HR-teknikspecialist"
+    },
+    "bilder": [
+      {
+        "src": "/images/jobbcoach/Johan.webp",
+        "alt": "Johan Lindberg - AI & HR-teknikspecialist"
+      },
+      {
+        "src": "/images/artiklar/nyexad-ai-forsta-jobbet-v2.webp",
+        "alt": "Svårt att få jobb som nyexad: fem råd om första jobbet och AI"
+      },
+      {
+        "src": "/images/jobbcoach/Johan.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/ai-och-jobben-forskningen-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/kommer-ai-ta-mitt-jobb-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/stanine-testresultat-v2.webp",
+        "alt": ""
+      }
+    ],
+    "faq": [
+      "Innehåll i guiden",
+      "Varför är det så svårt att få jobb som nyexad just nu?",
+      "Tar AI jobben från nyexaminerade?",
+      "Vilka yrken påverkas mest för nyexaminerade?",
+      "Används rekryteringstester när man söker traineeprogram?",
+      "Hur visar jag att jag kan använda AI i mitt CV?",
+      "Ska jag byta utbildning eller yrkesinriktning på grund av AI?",
+      "ld: Varför är det så svårt att få jobb som nyexad just nu?",
+      "ld: Tar AI jobben från nyexaminerade?",
+      "ld: Vilka yrken påverkas mest för nyexaminerade?",
+      "ld: Används rekryteringstester när man söker traineeprogram?",
+      "ld: Hur visar jag att jag kan använda AI i mitt CV?",
+      "ld: Ska jag byta utbildning eller yrkesinriktning på grund av AI?"
+    ],
+    "ord": 5047
+  },
+  {
+    "path": "/artiklar/kommer-ai-ta-mitt-jobb",
+    "status": 200,
+    "h1": [
+      "Kommer AI ta mitt jobb? Så bedömer du ditt eget yrke, uppgift för uppgift"
+    ],
+    "title": "Kommer AI ta mitt jobb? Så bedömer du ditt eget yrke",
+    "description": "Kommer AI ta ditt jobb? Dela upp yrket i uppgifter och pröva var och en med tre frågor från forskningen. Då ser du vad som ändras och vad som består.",
+    "canonical": "https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb",
+    "ogImage": "https://www.jobbcoach.ai/images/artiklar/kommer-ai-ta-mitt-jobb-v2-og.jpg",
+    "robots": "index, follow, max-image-preview:large",
+    "rubriker": [
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Johan Lindberg"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Snabbsvar: kommer AI ta mitt jobb?"
+      },
+      {
+        "tag": "h2",
+        "id": "varfor-racker-det-inte-att-sla-upp-sitt-yrke-i-en-lista",
+        "text": "Varför räcker det inte att slå upp sitt yrke i en lista?"
+      },
+      {
+        "tag": "h2",
+        "id": "steg-1-hur-delar-du-upp-ditt-yrke-i-uppgifter",
+        "text": "Steg 1: Hur delar du upp ditt yrke i uppgifter?"
+      },
+      {
+        "tag": "h2",
+        "id": "steg-2-vilka-tre-fragor-ska-du-stalla-till-varje-uppgift",
+        "text": "Steg 2: Vilka tre frågor ska du ställa till varje uppgift?"
+      },
+      {
+        "tag": "h3",
+        "id": "fraga-1-hur-lang-och-avgransad-ar-uppgiften",
+        "text": "Fråga 1: Hur lång och avgränsad är uppgiften?"
+      },
+      {
+        "tag": "h3",
+        "id": "fraga-2-kraver-uppgiften-kroppen-en-viss-plats-eller-att-du-moter-manniskor",
+        "text": "Fråga 2: Kräver uppgiften kroppen, en viss plats eller att du möter människor?"
+      },
+      {
+        "tag": "h3",
+        "id": "fraga-3-vem-bar-ansvaret-och-fattar-beslutet",
+        "text": "Fråga 3: Vem bär ansvaret och fattar beslutet?"
+      },
+      {
+        "tag": "h3",
+        "id": "fragorna-i-en-tabell",
+        "text": "Frågorna i en tabell"
+      },
+      {
+        "tag": "h2",
+        "id": "steg-3-ersatter-ai-uppgiften-eller-hjalper-den-dig",
+        "text": "Steg 3: Ersätter AI uppgiften eller hjälper den dig?"
+      },
+      {
+        "tag": "h2",
+        "id": "hur-ser-det-ut-for-ekonomiassistenter-underskoterskor-och-systemutvecklare",
+        "text": "Hur ser det ut för ekonomiassistenter, undersköterskor och systemutvecklare?"
+      },
+      {
+        "tag": "h3",
+        "id": "ekonomiassistent",
+        "text": "Ekonomiassistent"
+      },
+      {
+        "tag": "h3",
+        "id": "underskoterska-i-hemtjanst",
+        "text": "Undersköterska i hemtjänst"
+      },
+      {
+        "tag": "h3",
+        "id": "systemutvecklare",
+        "text": "Systemutvecklare"
+      },
+      {
+        "tag": "h2",
+        "id": "hur-laser-du-av-resultatet-for-ditt-eget-jobb",
+        "text": "Hur läser du av resultatet för ditt eget jobb?"
+      },
+      {
+        "tag": "h2",
+        "id": "vilka-vagar-finns-framat",
+        "text": "Vilka vägar finns framåt?"
+      },
+      {
+        "tag": "h3",
+        "id": "bredda-dig-i-samma-yrke",
+        "text": "Bredda dig i samma yrke"
+      },
+      {
+        "tag": "h3",
+        "id": "byta-till-ett-narliggande-yrke",
+        "text": "Byta till ett närliggande yrke"
+      },
+      {
+        "tag": "h3",
+        "id": "skola-om-dig",
+        "text": "Skola om dig"
+      },
+      {
+        "tag": "h2",
+        "id": "hur-skriver-du-in-din-ai-vana-i-cvt",
+        "text": "Hur skriver du in din AI-vana i CV:t?"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Lägg in punkterna direkt i ditt CV"
+      },
+      {
+        "tag": "h2",
+        "id": "checklista-ditt-yrke-pa-en-sida",
+        "text": "Checklista: ditt yrke på en sida"
+      },
+      {
+        "tag": "h2",
+        "id": "kallor-i-artikeln",
+        "text": "Källor i artikeln"
+      },
+      {
+        "tag": "h2",
+        "id": "vanliga-fragor-om-ai-och-ditt-jobb",
+        "text": "Vanliga frågor om AI och ditt jobb"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Vanliga Frågor (FAQ)"
+      }
+    ],
+    "lankar": [
+      "#checklista-ditt-yrke-pa-en-sida",
+      "#checklista-ditt-yrke-pa-en-sida",
+      "#hur-laser-du-av-resultatet-for-ditt-eget-jobb",
+      "#hur-laser-du-av-resultatet-for-ditt-eget-jobb",
+      "#hur-ser-det-ut-for-ekonomiassistenter-underskoterskor-och-systemutvecklare",
+      "#hur-ser-det-ut-for-ekonomiassistenter-underskoterskor-och-systemutvecklare",
+      "#hur-skriver-du-in-din-ai-vana-i-cvt",
+      "#hur-skriver-du-in-din-ai-vana-i-cvt",
+      "#kallor-i-artikeln",
+      "#kallor-i-artikeln",
+      "#steg-1-hur-delar-du-upp-ditt-yrke-i-uppgifter",
+      "#steg-1-hur-delar-du-upp-ditt-yrke-i-uppgifter",
+      "#steg-2-vilka-tre-fragor-ska-du-stalla-till-varje-uppgift",
+      "#steg-2-vilka-tre-fragor-ska-du-stalla-till-varje-uppgift",
+      "#steg-3-ersatter-ai-uppgiften-eller-hjalper-den-dig",
+      "#steg-3-ersatter-ai-uppgiften-eller-hjalper-den-dig",
+      "#vanliga-fragor-om-ai-och-ditt-jobb",
+      "#vanliga-fragor-om-ai-och-ditt-jobb",
+      "#varfor-racker-det-inte-att-sla-upp-sitt-yrke-i-en-lista",
+      "#varfor-racker-det-inte-att-sla-upp-sitt-yrke-i-en-lista",
+      "#varfor-racker-det-inte-att-sla-upp-sitt-yrke-i-en-lista",
+      "#vilka-vagar-finns-framat",
+      "#vilka-vagar-finns-framat",
+      "/",
+      "/artiklar",
+      "/artiklar",
+      "/artiklar/ai-och-jobben-forskningen",
+      "/artiklar/ai-och-jobben-forskningen",
+      "/artiklar/ai-och-jobben-forskningen",
+      "/artiklar/bild-i-cv-ja-eller-nej",
+      "/artiklar/bristyrken",
+      "/artiklar/datorkunskaper-cv",
+      "/artiklar/hur-ska-ett-cv-se-ut",
+      "/artiklar/karriarbyte-olika-aldrar",
+      "/artiklar/kompetensbaserad-intervju-star-metoden",
+      "/artiklar/nyckelord-i-cv",
+      "/artiklar/nyexad-ai-forsta-jobbet",
+      "/artiklar/nyexad-ai-forsta-jobbet",
+      "/artiklar/nyexad-ai-forsta-jobbet",
+      "/artiklar/personligt-brev-pa-engelska",
+      "/artiklar/sakra-yrken-ai",
+      "/artiklar/sakra-yrken-ai",
+      "/artiklar/sakra-yrken-ai",
+      "/artiklar/skriva-personligt-brev-guide",
+      "/artiklar/styrkor-svagheter-intervju",
+      "/artiklar/utbildning-omskolning-karriarbyte",
+      "/artiklar?tag=ai och jobben",
+      "/artiklar?tag=ai och mitt yrke",
+      "/artiklar?tag=ai-kompetens i cv",
+      "/artiklar?tag=ersätter ai mitt jobb",
+      "/artiklar?tag=framtidssäkra karriären",
+      "/artiklar?tag=kommer ai ta mitt jobb",
+      "/cv-exempel/ekonomiassistent",
+      "/cv-exempel/systemutvecklare",
+      "/cv-exempel/underskoterska",
+      "/cv-mallar",
+      "/cv-mallar",
+      "/cv-mallar",
+      "/cv-mallar#ladda-upp",
+      "/cv-mallar/prova?mall=linne",
+      "/integritetspolicy#cookies",
+      "/jobbkartan",
+      "/priser",
+      "/priser",
+      "/skapa-brev/start",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbmatchning",
+      "/verktyg/rekryteringstester",
+      "/verktyg/skapa-cv"
+    ],
+    "ramLankar": [
+      "/",
+      "/anvandarvillkor",
+      "/artiklar",
+      "/cv-exempel",
+      "/cv-mallar",
+      "/cv-mallar#yrken",
+      "/exempel",
+      "/for-rekryterare",
+      "/for-rekryterare/insikter",
+      "/funktioner",
+      "/hjalpcenter",
+      "/integritetspolicy",
+      "/integritetspolicy#cookies",
+      "/jobbkartan",
+      "/kontakt",
+      "/om-oss",
+      "/personligt-brev-exempel",
+      "/priser",
+      "/rakna-ut",
+      "/verktyg/bli-upptackt",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/linkedin-optimering",
+      "/verktyg/personlighetstest",
+      "/verktyg/personligt-brev",
+      "/verktyg/rekryteringstester",
+      "/verktyg/skapa-cv",
+      "/verktyg/sokta-tjanster"
+    ],
+    "jsonLd": [
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"articleSection\":\"Career Advice\",\"author\":{\"@id\":\"https://www.jobbcoach.ai/authors/johan\",\"@type\":\"Person\",\"description\":\"Teknologiexpert inom HR-automation med djup förståelse för ATS-system och digitala rekryteringsprocesser. Utvecklar strategier för hur kandidater navigerar dagens teknikdrivna rekryteringslandskap.\",\"image\":{\"@type\":\"ImageObject\",\"height\":200,\"url\":\"https://www.jobbcoach.ai/images/jobbcoach/Johan.webp\",\"width\":200},\"jobTitle\":\"AI & HR-teknikspecialist\",\"knowsAbout\":[\"HR-teknologi\",\"Digitala ansökningsprocesser\",\"ATS-optimering\",\"LinkedIn-strategier\"],\"name\":\"Johan Lindberg\",\"url\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb\",\"worksFor\":{\"@type\":\"Organization\",\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"],\"url\":\"https://www.jobbcoach.ai\"}},\"datePublished\":\"2026-12-10T00:00:00.000Z\",\"description\":\"Kommer AI ta ditt jobb? Dela upp yrket i uppgifter och pröva var och en med tre frågor från forskningen. Då ser du vad som ändras och vad som består.\",\"hasPart\":[{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb\"},\"name\":\"Varför räcker det inte att slå upp sitt yrke i en lista?\",\"url\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb#varfor-racker-det-inte-att-sla-upp-sitt-yrke-i-en-lista\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb\"},\"name\":\"Steg 1: Hur delar du upp ditt yrke i uppgifter?\",\"url\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb#steg-1-hur-delar-du-upp-ditt-yrke-i-uppgifter\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb\"},\"name\":\"Steg 2: Vilka tre frågor ska du ställa till varje uppgift?\",\"url\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb#steg-2-vilka-tre-fragor-ska-du-stalla-till-varje-uppgift\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb\"},\"name\":\"Steg 3: Ersätter AI uppgiften eller hjälper den dig?\",\"url\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb#steg-3-ersatter-ai-uppgiften-eller-hjalper-den-dig\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb\"},\"name\":\"Hur ser det ut för ekonomiassistenter, undersköterskor och systemutvecklare?\",\"url\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb#hur-ser-det-ut-for-ekonomiassistenter-underskoterskor-och-systemutvecklare\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb\"},\"name\":\"Hur läser du av resultatet för ditt eget jobb?\",\"url\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb#hur-laser-du-av-resultatet-for-ditt-eget-jobb\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb\"},\"name\":\"Vilka vägar finns framåt?\",\"url\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb#vilka-vagar-finns-framat\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb\"},\"name\":\"Hur skriver du in din AI-vana i CV:t?\",\"url\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb#hur-skriver-du-in-din-ai-vana-i-cvt\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb\"},\"name\":\"Checklista: ditt yrke på en sida\",\"url\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb#checklista-ditt-yrke-pa-en-sida\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb\"},\"name\":\"Källor i artikeln\",\"url\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb#kallor-i-artikeln\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb\"},\"name\":\"Vanliga frågor om AI och ditt jobb\",\"url\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb#vanliga-fragor-om-ai-och-ditt-jobb\"}],\"headline\":\"Kommer AI ta mitt jobb? Så bedömer du ditt eget yrke, uppgift för uppgift\",\"image\":{\"@type\":\"ImageObject\",\"height\":1024,\"url\":\"https://www.jobbcoach.ai/images/artiklar/kommer-ai-ta-mitt-jobb-v2.webp\",\"width\":1536},\"inLanguage\":\"sv-SE\",\"keywords\":\"kommer ai ta mitt jobb, ersätter ai mitt jobb, ai och mitt yrke, framtidssäkra karriären, ai-kompetens i cv, ai och jobben\",\"mainEntityOfPage\":{\"@id\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb\",\"@type\":\"WebPage\"},\"publisher\":{\"@type\":\"Organization\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://www.jobbcoach.ai/images/logo-cvbrev-600x60.png\"},\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"]},\"speakable\":{\"@type\":\"SpeakableSpecification\",\"cssSelector\":[\"h1\",\"h2\",\".article-content\"]},\"url\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb\",\"wordCount\":6250}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai\",\"name\":\"Hem\",\"position\":1},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar\",\"name\":\"Artiklar\",\"position\":2},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb\",\"name\":\"Kommer AI ta mitt jobb? Så bedömer du ditt eget yrke, uppgift för uppgift\",\"position\":3}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Det beror mindre på yrkets namn än på vad du gör om dagarna. Forskningen mäter AI:s påverkan uppgift för uppgift, och de flesta yrken består av en blandning: några uppgifter som AI redan klarar, några där den hjälper dig och några där den inte kommer åt alls. ILO, FN:s arbetsorganisation, bedömer att det troligaste är att jobben förändras snarare än försvinner, men skriver också att effektivare arbete kan betyda att färre behövs. Hittills har ingen bred effekt på sysselsättningen mätts, varken i USA eller i Sverige. Det som har mätts är att unga anställs mer sällan i de mest exponerade yrkena.\"},\"name\":\"Kommer AI ta mitt jobb?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Räkna på din egen tid, inte på yrkets namn. Lista åtta till tolv uppgifter du gör under en vanlig månad, pröva varje uppgift med de tre frågorna och sätt omdömet automatiseras, förstärks eller består. Ligger det mesta av tiden i uppgifter som automatiseras är det en signal om att börja flytta dig mot de uppgifter som består, medan du har jobbet kvar och kan välja.\"},\"name\":\"Hur vet jag om just mitt jobb ligger illa till?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Det vet ingen för svenska yrken, och ingen av källorna gör den prognosen. METR mäter att längden på de uppgifter AI-agenter klarar har fördubblats ungefär var 110:e dag, men det gäller programmering med 50 procents säkerhet, och METR varnar för att testen kan överskatta förmågan i verkligt arbete. Hittills har ingen bred effekt på sysselsättningen mätts. Det som syns är att unga anställs mer sällan i de mest exponerade yrkena.\"},\"name\":\"Hur snabbt kan AI påverka mitt jobb?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Automatisering betyder att AI gör uppgiften och att människan lämnar över den. Förstärkning betyder att AI hjälper människan att göra uppgiften, till exempel genom att ge förslag, förklara eller granska. Skillnaden spelar roll: Stanfordstudien Canaries in the Coal Mine fann att nedgången för unga är koncentrerad till yrken där AI-användningen ersätter mänskliga uppgifter, medan sysselsättningen är oförändrad eller ökar där användningen kompletterar de anställda.\"},\"name\":\"Vad är skillnaden mellan att AI automatiserar och förstärker ett jobb?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Skriv inte bara namnet på ett verktyg under kompetenser. Beskriv vad du lät verktyget göra, hur du kontrollerade resultatet och vad det gav, i punkterna under den roll där du gjorde det. Ett exempel: Tar fram utkast till kundsvar med AI och granskar varje svar mot avtalet innan det skickas. Det visar både att du kan använda tekniken och att du tar ansvar för resultatet, vilket är den del av arbetet som består.\"},\"name\":\"Hur skriver jag AI-kompetens i CV:t?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Gör först bedömningen av ditt eget yrke, uppgift för uppgift. Ligger det mesta av din tid i uppgifter som AI kan ta över finns tre vägar: bredda dig mot de uppgifter i samma yrke som består, byta till ett närliggande yrke där du har nytta av det du redan kan, eller skola om dig. Oavsett väg lönar det sig att lära sig använda verktygen i det arbete du har nu, och att kunna visa det i CV:t.\"},\"name\":\"Hur framtidssäkrar jag min karriär mot AI?\"}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"HowTo\",\"description\":\"Dela upp ditt yrke i uppgifter, pröva varje uppgift med tre frågor från forskningen och räkna ihop var din tid hamnar.\",\"mainEntityOfPage\":{\"@id\":\"https://www.jobbcoach.ai/artiklar/kommer-ai-ta-mitt-jobb\",\"@type\":\"WebPage\"},\"name\":\"Så bedömer du om AI kan ta ditt jobb, uppgift för uppgift\",\"step\":[{\"@type\":\"HowToStep\",\"name\":\"Lista dina uppgifter\",\"position\":1,\"text\":\"Skriv åtta till tolv uppgifter som du faktiskt gör under en vanlig månad, med verb.\"},{\"@type\":\"HowToStep\",\"name\":\"Väg uppgifterna efter tid\",\"position\":2,\"text\":\"Markera hur mycket tid varje uppgift tar: mycket, en del eller lite.\"},{\"@type\":\"HowToStep\",\"name\":\"Fråga 1: är uppgiften avgränsad?\",\"position\":3,\"text\":\"Har uppgiften ett tydligt slut och ett resultat som går att kontrollera?\"},{\"@type\":\"HowToStep\",\"name\":\"Fråga 2: kräver den kropp, plats eller möte?\",\"position\":4,\"text\":\"Måste du vara på plats, använda händerna eller möta en människa för att uppgiften ska bli gjord?\"},{\"@type\":\"HowToStep\",\"name\":\"Fråga 3: vem bär ansvaret?\",\"position\":5,\"text\":\"Vem står för resultatet om det blir fel, och vem bestämmer vad som ska göras?\"},{\"@type\":\"HowToStep\",\"name\":\"Sätt ett omdöme\",\"position\":6,\"text\":\"Sätt automatiseras, förstärks eller består på varje uppgift.\"},{\"@type\":\"HowToStep\",\"name\":\"Räkna ihop\",\"position\":7,\"text\":\"Se var det mesta av din tid hamnar. Det visar om ditt jobb främst ändras, förstärks eller består.\"}]}"
+    ],
+    "forstaBild": {
+      "src": "/images/jobbcoach/Johan.webp",
+      "alt": "Johan Lindberg - AI & HR-teknikspecialist"
+    },
+    "bilder": [
+      {
+        "src": "/images/jobbcoach/Johan.webp",
+        "alt": "Johan Lindberg - AI & HR-teknikspecialist"
+      },
+      {
+        "src": "/images/artiklar/kommer-ai-ta-mitt-jobb-v2.webp",
+        "alt": "Kommer AI ta mitt jobb: ekonomiassistentens uppgifter som automatiseras och förstärks, med tre frågor"
+      },
+      {
+        "src": "/mallar/v2/linne-liten.webp",
+        "alt": "CV-mallen Linne"
+      },
+      {
+        "src": "/mallar/v2/bjork-liten.webp",
+        "alt": "CV-mallen Björk"
+      },
+      {
+        "src": "/mallar/v2/linne-liten.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/v2/bjork-liten.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/v2/koppar-liten.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/v2/kalksten-liten.webp",
+        "alt": ""
+      },
+      {
+        "src": "/mallar/v2/granit-liten.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/jobbcoach/Johan.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/ai-och-jobben-forskningen-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/nyexad-ai-forsta-jobbet-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/nyckelord-i-cv-v2.webp",
+        "alt": ""
+      }
+    ],
+    "faq": [
+      "Innehåll i guiden",
+      "Kommer AI ta mitt jobb?",
+      "Hur vet jag om just mitt jobb ligger illa till?",
+      "Hur snabbt kan AI påverka mitt jobb?",
+      "Vad är skillnaden mellan att AI automatiserar och förstärker ett jobb?",
+      "Hur skriver jag AI-kompetens i CV:t?",
+      "Hur framtidssäkrar jag min karriär mot AI?",
+      "ld: Kommer AI ta mitt jobb?",
+      "ld: Hur vet jag om just mitt jobb ligger illa till?",
+      "ld: Hur snabbt kan AI påverka mitt jobb?",
+      "ld: Vad är skillnaden mellan att AI automatiserar och förstärker ett jobb?",
+      "ld: Hur skriver jag AI-kompetens i CV:t?",
+      "ld: Hur framtidssäkrar jag min karriär mot AI?"
+    ],
+    "ord": 5105
+  }
+]

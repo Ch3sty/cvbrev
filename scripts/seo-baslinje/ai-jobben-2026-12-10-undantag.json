@@ -1,0 +1,133 @@
+{
+ "_om": "Serien AI och jobben, fem nya artiklar publicerade 2026-12-10 (docs/plan-ai-jobben-2026-12.md). Bara artikellistans första sida: de nya korten tränger fem äldre till sida 2, samma mekanism som analys-2026-11-08. De fem befintliga artiklarna med en tillagd mening och länk passerar grinden utan undantag. Avtryck: docs/qa/seo-diff/ai-jobben-2026-12-10-fore-live.json och -efter.json.",
+ "RUBRIK_BORTA": [
+  {
+   "path": "/artiklar",
+   "rubrik": "h2 Intervjufrågor för undersköterska: 15 frågor med exempelsvar enligt STAR",
+   "datum": "2026-12-10",
+   "skal": "Artikellistan visar de nyaste först; fem nya artiklar i serien AI och jobben (2026-12-10) flyttar fem äldre kort till nästa sida. Korten, deras rubriker och taggar finns kvar på /artiklar?page=2."
+  },
+  {
+   "path": "/artiklar",
+   "rubrik": "h2 Tips inför logiktest: vad forskningen säger om övning, veckan före och testdagen",
+   "datum": "2026-12-10",
+   "skal": "Artikellistan visar de nyaste först; fem nya artiklar i serien AI och jobben (2026-12-10) flyttar fem äldre kort till nästa sida. Korten, deras rubriker och taggar finns kvar på /artiklar?page=2."
+  },
+  {
+   "path": "/artiklar",
+   "rubrik": "h2 Söka sommarjobb 2027: när ansökningarna öppnar, reglerna för unga, lön och CV",
+   "datum": "2026-12-10",
+   "skal": "Artikellistan visar de nyaste först; fem nya artiklar i serien AI och jobben (2026-12-10) flyttar fem äldre kort till nästa sida. Korten, deras rubriker och taggar finns kvar på /artiklar?page=2."
+  },
+  {
+   "path": "/artiklar",
+   "rubrik": "h2 Stanine och testresultat: så läser du stanineskalan, percentilen och C-skalan",
+   "datum": "2026-12-10",
+   "skal": "Artikellistan visar de nyaste först; fem nya artiklar i serien AI och jobben (2026-12-10) flyttar fem äldre kort till nästa sida. Korten, deras rubriker och taggar finns kvar på /artiklar?page=2."
+  },
+  {
+   "path": "/artiklar",
+   "rubrik": "h2 Arbetspsykologiska tester hos myndigheter: vad myndigheterna själva skriver om testerna",
+   "datum": "2026-12-10",
+   "skal": "Artikellistan visar de nyaste först; fem nya artiklar i serien AI och jobben (2026-12-10) flyttar fem äldre kort till nästa sida. Korten, deras rubriker och taggar finns kvar på /artiklar?page=2."
+  }
+ ],
+ "LANK_BORTA": [
+  {
+   "path": "/artiklar",
+   "lank": "/artiklar/intervjufragor-underskoterska",
+   "datum": "2026-12-10",
+   "skal": "Artikellistan visar de nyaste först; fem nya artiklar i serien AI och jobben (2026-12-10) flyttar fem äldre kort till nästa sida. Korten, deras rubriker och taggar finns kvar på /artiklar?page=2."
+  },
+  {
+   "path": "/artiklar",
+   "lank": "/artiklar/logiktest-tips",
+   "datum": "2026-12-10",
+   "skal": "Artikellistan visar de nyaste först; fem nya artiklar i serien AI och jobben (2026-12-10) flyttar fem äldre kort till nästa sida. Korten, deras rubriker och taggar finns kvar på /artiklar?page=2."
+  },
+  {
+   "path": "/artiklar",
+   "lank": "/artiklar/soka-sommarjobb",
+   "datum": "2026-12-10",
+   "skal": "Artikellistan visar de nyaste först; fem nya artiklar i serien AI och jobben (2026-12-10) flyttar fem äldre kort till nästa sida. Korten, deras rubriker och taggar finns kvar på /artiklar?page=2."
+  },
+  {
+   "path": "/artiklar",
+   "lank": "/artiklar/stanine-testresultat",
+   "datum": "2026-12-10",
+   "skal": "Artikellistan visar de nyaste först; fem nya artiklar i serien AI och jobben (2026-12-10) flyttar fem äldre kort till nästa sida. Korten, deras rubriker och taggar finns kvar på /artiklar?page=2."
+  },
+  {
+   "path": "/artiklar",
+   "lank": "/artiklar/tester-hos-myndigheter",
+   "datum": "2026-12-10",
+   "skal": "Artikellistan visar de nyaste först; fem nya artiklar i serien AI och jobben (2026-12-10) flyttar fem äldre kort till nästa sida. Korten, deras rubriker och taggar finns kvar på /artiklar?page=2."
+  },
+  {
+   "path": "/artiklar",
+   "lank": "/artiklar?tag=aktivitetsrapportera",
+   "datum": "2026-12-10",
+   "skal": "Artikellistan visar de nyaste först; fem nya artiklar i serien AI och jobben (2026-12-10) flyttar fem äldre kort till nästa sida. Korten, deras rubriker och taggar finns kvar på /artiklar?page=2."
+  },
+  {
+   "path": "/artiklar",
+   "lank": "/artiklar?tag=arbetspsykologiska%20tester%20myndighet",
+   "datum": "2026-12-10",
+   "skal": "Artikellistan visar de nyaste först; fem nya artiklar i serien AI och jobben (2026-12-10) flyttar fem äldre kort till nästa sida. Korten, deras rubriker och taggar finns kvar på /artiklar?page=2."
+  },
+  {
+   "path": "/artiklar",
+   "lank": "/artiklar?tag=intervju%20undersk%C3%B6terska",
+   "datum": "2026-12-10",
+   "skal": "Artikellistan visar de nyaste först; fem nya artiklar i serien AI och jobben (2026-12-10) flyttar fem äldre kort till nästa sida. Korten, deras rubriker och taggar finns kvar på /artiklar?page=2."
+  },
+  {
+   "path": "/artiklar",
+   "lank": "/artiklar?tag=intervjufr%C3%A5gor%20undersk%C3%B6terska",
+   "datum": "2026-12-10",
+   "skal": "Artikellistan visar de nyaste först; fem nya artiklar i serien AI och jobben (2026-12-10) flyttar fem äldre kort till nästa sida. Korten, deras rubriker och taggar finns kvar på /artiklar?page=2."
+  },
+  {
+   "path": "/artiklar",
+   "lank": "/artiklar?tag=logiktest%20tips",
+   "datum": "2026-12-10",
+   "skal": "Artikellistan visar de nyaste först; fem nya artiklar i serien AI och jobben (2026-12-10) flyttar fem äldre kort till nästa sida. Korten, deras rubriker och taggar finns kvar på /artiklar?page=2."
+  },
+  {
+   "path": "/artiklar",
+   "lank": "/artiklar?tag=s%C3%B6ka%20sommarjobb",
+   "datum": "2026-12-10",
+   "skal": "Artikellistan visar de nyaste först; fem nya artiklar i serien AI och jobben (2026-12-10) flyttar fem äldre kort till nästa sida. Korten, deras rubriker och taggar finns kvar på /artiklar?page=2."
+  },
+  {
+   "path": "/artiklar",
+   "lank": "/artiklar?tag=sommarjobb%202027",
+   "datum": "2026-12-10",
+   "skal": "Artikellistan visar de nyaste först; fem nya artiklar i serien AI och jobben (2026-12-10) flyttar fem äldre kort till nästa sida. Korten, deras rubriker och taggar finns kvar på /artiklar?page=2."
+  },
+  {
+   "path": "/artiklar",
+   "lank": "/artiklar?tag=stanine",
+   "datum": "2026-12-10",
+   "skal": "Artikellistan visar de nyaste först; fem nya artiklar i serien AI och jobben (2026-12-10) flyttar fem äldre kort till nästa sida. Korten, deras rubriker och taggar finns kvar på /artiklar?page=2."
+  },
+  {
+   "path": "/artiklar",
+   "lank": "/artiklar?tag=stanineskala",
+   "datum": "2026-12-10",
+   "skal": "Artikellistan visar de nyaste först; fem nya artiklar i serien AI och jobben (2026-12-10) flyttar fem äldre kort till nästa sida. Korten, deras rubriker och taggar finns kvar på /artiklar?page=2."
+  },
+  {
+   "path": "/artiklar",
+   "lank": "/artiklar?tag=tester%20statliga%20jobb",
+   "datum": "2026-12-10",
+   "skal": "Artikellistan visar de nyaste först; fem nya artiklar i serien AI och jobben (2026-12-10) flyttar fem äldre kort till nästa sida. Korten, deras rubriker och taggar finns kvar på /artiklar?page=2."
+  },
+  {
+   "path": "/artiklar",
+   "lank": "/artiklar?tag=tips%20inf%C3%B6r%20logiktest",
+   "datum": "2026-12-10",
+   "skal": "Artikellistan visar de nyaste först; fem nya artiklar i serien AI och jobben (2026-12-10) flyttar fem äldre kort till nästa sida. Korten, deras rubriker och taggar finns kvar på /artiklar?page=2."
+  }
+ ]
+}
