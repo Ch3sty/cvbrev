@@ -1,0 +1,15 @@
+{
+ "alt": "Kommer AI ta mitt jobb: ekonomiassistentens uppgifter som automatiseras och förstärks, med tre frågor",
+ "fyll": {
+  "etikett": "Uppgift för uppgift",
+  "huvud": {
+   "variant": "listor",
+   "chip": "Ekonomiassistent",
+   "listor": [
+    { "rubrik": "Automatiseras", "punkter": ["Registrera och kontera leverantörsfakturor", "Skicka påminnelser och följa upp kundreskontran"] },
+    { "rubrik": "Förstärks", "orange": true, "punkter": ["Stämma av konton mot huvudboken", "Utreda avvikelser och felaktiga betalningar"] }
+   ]
+  },
+  "grepp": ["Hur lång och avgränsad är uppgiften?", "Kräver den kroppen, platsen eller mötet?", "Vem bär ansvaret och fattar beslutet?"]
+ }
+}
