@@ -1,0 +1,642 @@
+---
+title: "AI och jobben: vad forskningen har mätt hittills och vad som bara är prognoser"
+seoTitle: "AI och arbetsmarknaden: vad forskningen visar hittills"
+date: "2027-01-26"
+updated: "2027-01-26"
+description: "Hur påverkar AI arbetsmarknaden? Vi har gått igenom över 30 källor, från Anthropic och OpenAI till Saco och AF: vad som är mätt och vad som är prognoser."
+author: "Teamet på jobbcoach.ai"
+image: "/images/artiklar/ai-och-jobben-forskningen-v2.webp"
+imageAlt: "TODO-BILD: forskningsläget om AI och arbetsmarknaden i tre lager, mätt användning, mätta effekter och prognoser"
+tags: ["ai och arbetsmarknaden", "ai jobb forskning", "anthropic economic index", "future of jobs report", "ai arbetslöshet unga", "ai och jobben", "karriär och ai"]
+faq:
+  - question: "Hur påverkar AI arbetsmarknaden i Sverige just nu?"
+    answer: "Hittills syns ingen bred effekt på sysselsättningen. Tillväxtanalys och forskare vid Uppsala universitet ser i en rapport från september 2026 ingen bred och snabb strukturomvandling, och sysselsättningen i den AI-exponerade delen av ekonomin växer. Det som har mätts gäller ingången: unga 22 till 25 år i de mest AI-exponerade yrkena har fått 5,5 procent svagare sysselsättning än i mindre exponerade yrken (Örebro universitet, 2026), och nyexaminerade från de mest exponerade utbildningarna har tappat ungefär 20 procent i inkomst relativt de minst exponerade. Ingen av studierna kan fastställa att AI är orsaken."
+  - question: "Har AI gjort det svårare för unga att få jobb?"
+    answer: "Flera studier ser en svagare utveckling för unga i AI-exponerade yrken. I USA ligger sysselsättningen för 22 till 25-åringar i exponerade yrken 19 procent under den nivå den hade haft om den följt mindre exponerade jämnåriga (Stanford, revision augusti 2026). I Sverige är motsvarande skillnad 5,5 procent (Lodefalk med flera, Örebro universitet, mars 2026). Båda studierna är beskrivande och fastställer inget orsakssamband, och den svenska studien visar att det breda raset i platsannonser snarare följer Riksbankens räntehöjningar än AI."
+  - question: "Hur många jobb försvinner på grund av AI?"
+    answer: "Det vet ingen, och ingen seriös källa påstår sig veta det. WEF:s Future of Jobs Report 2027 bygger på arbetsgivarnas förväntningar och räknar med att AI både skapar och tar bort flest jobb av alla trender, med en liten nettoökning på 0,4 miljoner jobb globalt fram till 2032. Goldman Sachs ofta citerade 300 miljoner avser motsvarande heltidsjobb som är exponerade för automatisering, inte personer som förlorar jobbet. Arbetsförmedlingen skrev redan 2020 att antalet jobb som försvinner inte går att räkna ut ur en sådan modell."
+  - question: "Vad betyder det att ett yrke är exponerat för AI?"
+    answer: "Att AI tekniskt skulle kunna utföra eller påverka en del av yrkets arbetsuppgifter. Det betyder inte att jobbet försvinner. ILO skriver att exponering inte är den faktiska effekten på sysselsättningen utan en övre gräns för vad som skulle kunna påverkas om tekniken infördes fullt ut, och Microsofts forskare kallar det ett misstag att läsa deras yrkeslista som en lista över jobb som automatiseras. Hur exponeringen slår ut beror på om AI ersätter uppgifterna eller hjälper den som gör dem."
+  - question: "Vad är Anthropic Economic Index?"
+    answer: "En mätserie från AI-bolaget Anthropic som sedan februari 2025 klassar anonymiserade samtal med chattroboten Claude efter vilka arbetsuppgifter de gäller och om AI gör uppgiften själv (automatisering) eller hjälper användaren (förstärkning). I första rapporten var fördelningen 57 procent förstärkning och 43 procent automatisering, i september 2025 var automatiseringen för första gången störst med 49 procent, och i januari 2026 var förstärkningen tillbaka på 52 procent. Det är mätt användning av en enda tjänst, gjord av ett bolag som säljer tekniken, och säger inget direkt om sysselsättningen."
+  - question: "Vad säger Future of Jobs Report om AI?"
+    answer: "Den senaste utgåvan, Future of Jobs Report 2027 från december 2026, bygger på en enkät till över 1 500 arbetsgivare med över 24 miljoner anställda. De räknar med 217 miljoner nya och 128 miljoner försvunna jobb till 2032, netto 89 miljoner. AI är den enskilt största drivkraften åt båda hållen, med en liten nettoeffekt på plus 0,4 miljoner. 40 procent av kärnkompetenserna väntas förändras. Bland de svenska arbetsgivarna rankar 58 procent generativ och agentisk AI som den trend som påverkar dem mest. Det är förväntningar hos stora arbetsgivare, inte mätta förändringar."
+---
+
+Tre år efter ChatGPT finns det två sorters texter om AI och jobben. Den ena varnar för att hälften av nybörjarjobben på kontor kan försvinna. Den andra konstaterar att arbetslösheten i de mest exponerade yrkena knappt har rört sig. Båda hänvisar till forskning. Båda kan ha rätt om just sin fråga.
+
+Vi har läst över 30 rapporter och studier i original, från AI-bolagens egna mätningar till Arbetsförmedlingen, Tillväxtanalys och fackförbunden, och sorterat dem efter vad de faktiskt gör. Vissa mäter hur AI används. Andra mäter vad som har hänt med jobben. Resten är prognoser och bedömningar, ibland från aktörer som har ett intresse i svaret. Den skillnaden avgör hur mycket en siffra är värd.
+
+<div className="my-6 border-l-4 border-orange-400 bg-orange-50 px-5 py-4 text-sm text-slate-700">
+<p className="mb-1"><strong>Uppdaterad januari 2027.</strong> Källäget gäller 10 december 2026. Nästa uppdatering: april 2027.</p>
+<p className="mb-0">Källor: 36 rapporter, studier och uttalanden, de senaste från december 2026 (WEF Future of Jobs Report 2027, Arbetsförmedlingens yrkesbarometer december 2026 och Yale Budget Labs tracker 1 december 2026). Alla står i tabellen längst ner, med länk och typ.</p>
+</div>
+
+<div className="my-8 bg-slate-50 border border-slate-200 rounded-lg p-6">
+<h2 className="font-bold text-lg mb-3 mt-0">Snabbsvar: hur påverkar AI arbetsmarknaden?</h2>
+<p className="text-sm text-slate-700 mb-0">Hittills syns ingen bred effekt på sysselsättningen. Yale Budget Lab hittar i december 2026 inget tydligt AI-avtryck på den amerikanska arbetsmarknaden, och Tillväxtanalys ser ingen bred strukturomvandling i Sverige fram till juni 2026. Den effekt som faktiskt har mätts sitter vid ingången: unga i AI-exponerade yrken anställs mer sällan. I USA ligger sysselsättningen för 22 till 25-åringar i exponerade yrken 19 procent under jämförelsegruppens utveckling (Stanford, augusti 2026). I Sverige har samma åldersgrupp fått 5,5 procent svagare sysselsättning än i mindre exponerade yrken (Örebro universitet, mars 2026). Ingen av studierna fastställer att AI är orsaken. De stora talen, som 300 miljoner jobb eller 60 procent exponerade, är bedömningar av vad tekniken skulle kunna göra, inte mätningar av vad som har hänt.</p>
+</div>
+
+## Hur ska man läsa forskningen om AI och arbetsmarknaden?
+
+Börja med ett ord som förekommer i nästan varje rapport: exponerad. Att ett yrke är exponerat för AI betyder att tekniken skulle kunna utföra eller påverka en del av arbetsuppgifterna. Det betyder inte att jobbet försvinner. ILO, FN:s arbetsorganisation, skriver i sitt index från maj 2025 att siffrorna gäller exponering och inte den faktiska effekten på sysselsättningen, och att de ska läsas som en övre gräns för vad som skulle kunna påverkas om tekniken infördes fullt ut. Microsofts forskare säger samma sak om sin egen yrkeslista: att läsa den som en lista över jobb som kommer att automatiseras vore ett misstag.
+
+Sedan sorterar vi källorna i tre lager.
+
+**Mätt användning.** Hur människor och företag faktiskt använder AI, i samtal, i program och i enkäter. Här dominerar AI-bolagen, eftersom det är de som har datan.
+
+**Mätta effekter.** Vad som har hänt med sysselsättning, anställningar och inkomster sedan ChatGPT släpptes i november 2022, mätt i register och lönedata.
+
+**Prognoser och bedömningar.** Vad som skulle kunna hända, enligt modeller, arbetsgivarenkäter och experter. Hit hör de flesta siffror som hamnar i rubrikerna.
+
+Två markeringar återkommer. **Egen part** betyder att källan är ett AI-bolag som skriver om AI, eller en chef på ett sådant bolag: Anthropic, OpenAI, Microsoft, Dario Amodei och Jensen Huang. Deras mätningar kan vara gedigna, men de säljer tekniken de mäter. **Intresseorganisation** betyder fackförbund eller arbetsgivarorganisation: Saco, Akavia, LO och Almega. WEF, McKinsey och Goldman Sachs har också kommersiella intressen, och det säger vi där de förekommer.
+
+För varje lager avslutar vi med samma tre rader: det här är mätt, det här bedömer källan, det här vet ingen än.
+
+## Var säger källorna olika saker, och varför?
+
+Den som läser både svenska myndigheter och AI-bolagens rapporter märker snart att de inte pratar om samma sak. Det beror sällan på att någon har fel. Oftast är metoden en annan, året ett annat eller frågan en annan. Här är de sju tydligaste skillnaderna.
+
+<div className="overflow-x-auto my-6">
+<table className="w-full border-collapse my-6">
+  <thead>
+    <tr className="bg-slate-100">
+      <th className="border border-slate-300 px-4 py-3 text-left font-semibold">Frågan</th>
+      <th className="border border-slate-300 px-4 py-3 text-left font-semibold">Svenska källor</th>
+      <th className="border border-slate-300 px-4 py-3 text-left font-semibold">AI-nära och internationella källor</th>
+      <th className="border border-slate-300 px-4 py-3 text-left font-semibold">Varför de skiljer sig</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td className="border border-slate-300 px-4 py-3">Vilka yrken berörs mest?</td>
+      <td className="border border-slate-300 px-4 py-3">AF 2020: maskin- och processoperatörer och montörer</td>
+      <td className="border border-slate-300 px-4 py-3">ILO 2025: kontorsyrken. Anthropic: programmering störst</td>
+      <td className="border border-slate-300 px-4 py-3">Olika år och olika teknik. AF mätte automatisering i bred mening före ChatGPT</td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-4 py-3">Syns AI i femårsprognosen?</td>
+      <td className="border border-slate-300 px-4 py-3">Yrkesbarometern december 2026 nämner inte AI</td>
+      <td className="border border-slate-300 px-4 py-3">Stanford AI Index: unga mjukvaruutvecklare i USA nära 20 procent färre</td>
+      <td className="border border-slate-300 px-4 py-3">Olika fråga. Barometern jämför efterfrågan med tillgången på arbetskraft</td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-4 py-3">Hur hårt drabbas unga?</td>
+      <td className="border border-slate-300 px-4 py-3">Örebro: 5,5 procent svagare</td>
+      <td className="border border-slate-300 px-4 py-3">Stanford: 19 procent under jämförelsegruppen</td>
+      <td className="border border-slate-300 px-4 py-3">Olika land, olika mått och olika jämförelse</td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-4 py-3">Räntan eller AI?</td>
+      <td className="border border-slate-300 px-4 py-3">Örebro och AF: konjunkturen och räntan först</td>
+      <td className="border border-slate-300 px-4 py-3">Amodei: hälften av nybörjarjobben på kontor kan försvinna</td>
+      <td className="border border-slate-300 px-4 py-3">Mätning mot prognos. Den ena testar tidpunkter, den andra är ett uttalande</td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-4 py-3">Hur stor del av Sverige är exponerad?</td>
+      <td className="border border-slate-300 px-4 py-3">Saco: knappt 58 procent</td>
+      <td className="border border-slate-300 px-4 py-3">OpenAI: 10 procent med högre automatiseringspotential</td>
+      <td className="border border-slate-300 px-4 py-3">Olika mått. Exponering är inte automatiseringspotential</td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-4 py-3">Syns AI i helheten?</td>
+      <td className="border border-slate-300 px-4 py-3">Tillväxtanalys: nej, men nyexaminerade tappar</td>
+      <td className="border border-slate-300 px-4 py-3">Yale: inget tydligt avtryck</td>
+      <td className="border border-slate-300 px-4 py-3">Ingen motsägelse. Ett genomsnitt kan dölja ingången</td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-4 py-3">Försvinner kontorsjobben?</td>
+      <td className="border border-slate-300 px-4 py-3">Yrkesbarometern: administratörer oförändrat på fem år</td>
+      <td className="border border-slate-300 px-4 py-3">WEF 2025: kontorsyrken minskar mest i antal</td>
+      <td className="border border-slate-300 px-4 py-3">Global arbetsgivarenkät mot svensk tillgång och efterfrågan</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+### 1. Tillverkning eller kontor?
+
+Arbetsförmedlingens rapport Automatiseringen på den svenska arbetsmarknaden (Analys 2020:5) kom i juni 2020. Den bedömde att maskin- och processoperatörer samt montörer skulle automatiseras i högre grad, medan omsorgsyrken och yrken med fördjupad högskolekompetens låg lägre. ILO:s index från maj 2025 pekar åt ett annat håll. Där är kontorsyrkena mest exponerade, och av de 13 yrkena i den högsta exponeringsgraden är de flesta kontorsroller, som dataregistrerare, bokföringsassistenter och kontorister. Anthropic mätte i februari 2025 att 37,2 procent av förfrågningarna till Claude gällde data- och matematikuppgifter som programmering och felsökning av kod.
+
+Varför: AF:s rapport skrevs före ChatGPT och mätte automatisering i bred mening, alltså robotar och mjukvara, med McKinsey Global Institutes amerikanska modell översatt till svenska yrken. ILO mäter generativ AI, uppgift för uppgift. Det är två olika frågor ställda med fem års mellanrum. På en punkt är de överens: kontorsassistenter och sekreterare låg redan 2020 i AF:s grupp med högre grad. AF:s yrkesvägledning Hitta yrken använder inte 2020 års prognos i dag. Den visar jobbmöjligheter nu och på fem års sikt, men inget mått på AI-exponering.
+
+### 2. Syns AI i Arbetsförmedlingens femårsprognos?
+
+Yrkesbarometern från december 2026 nämner inte ordet AI i någon yrkesbeskrivning. 78 yrken har på någon nivå en förklaring om teknisk utveckling och automatisering, till exempel kundtjänstpersonal, redovisningsekonomer och grafiska formgivare, där efterfrågan väntas minska. För mjukvaru- och systemutvecklare bedöms möjligheterna till arbete som medelstora i dag och efterfrågan oförändrad om fem år. Samtidigt mäter Anthropic att uppgifter inom data och matematik, med programmering i spetsen, är den största användningen av Claude, 35 procent av samtalen i mars 2026, och Stanford AI Index 2026 återger att sysselsättningen för amerikanska mjukvaruutvecklare mellan 22 och 25 år föll nära 20 procent från toppen 2022.
+
+Varför: yrkesbarometern är ingen AI-prognos. Den jämför hur efterfrågan på arbetskraft väntas utvecklas med befolkningen i arbetsför ålder, och den bygger på arbetsgivarenkäter, branschprognoser och SCB:s register. Stanfords siffra gäller USA och en åldersgrupp. Att AF inte nämner AI är belagt. Det säger inget om att bedömningen är fel.
+
+### 3. Hur hårt drabbas unga?
+
+Stanford-studien Canaries in the Coal Mine finner att sysselsättningen för 22 till 25-åringar i AI-exponerade yrken i USA ligger 19 procent under den nivå den hade haft om den följt mindre exponerade jämnåriga. Den svenska studien Same Storm, Different Boats från Örebro universitet hittar 5,5 procent för samma åldersgrupp, i de mest exponerade yrkena jämfört med mindre exponerade, hos samma arbetsgivare.
+
+Varför: siffrorna mäter inte samma sak. Stanford jämför utvecklingen mellan grupper i amerikanska lönedata från ADP. Örebro jämför yrken inom samma arbetsgivare i svenska registerdata, och författarna pekar själva på att LAS och turordningsreglerna kan förklara en del av skillnaden mellan unga och äldre. Stanfords siffra har dessutom vuxit mellan versionerna, från 13 procent i augusti 2025 till 19 procent i revisionen den 12 augusti 2026, delvis för att forskarna bytt mått. Båda studierna är beskrivande.
+
+### 4. Räntan eller AI?
+
+Anthropics vd Dario Amodei sade till Axios i maj 2025 att AI kan utplåna hälften av alla nybörjarjobb inom kontorsyrken och driva upp arbetslösheten till 10 till 20 procent inom ett till fem år. Det är Axios återgivning, inte ett direktcitat, och Amodei är egen part. Örebrostudien använder ett svenskt tidsfönster för att pröva saken: Riksbankens första räntehöjning kom i april 2022, sju månader före ChatGPT. Det breda raset i platsannonser följer räntehöjningen, inte AI. ChatGPT-effekten på annonserna är inte statistiskt säkerställd. Arbetsförmedlingen nämner i Arbetsmarknadsutsikterna våren 2026 den utdragna lågkonjunkturen först, och AI därefter.
+
+Varför: det ena är ett uttalande om framtiden, det andra en mätning av vad som redan har hänt. De kan båda stämma, men bara det ena går att pröva i dag.
+
+### 5. Är 10 eller 58 procent av Sverige exponerat?
+
+OpenAI:s karta över EU från juni 2026 lägger 10 procent av svensk sysselsättning i yrken med högre automatiseringspotential och 16 procent i yrken som kan växa med AI. Saco räknar med att knappt 58 procent av de anställda i Sverige arbetar i yrken med relativt hög AI-exponering. Forskare vid IFN kom 2024 fram till att nästan 25 procent är mycket högt exponerade och cirka 65 procent åtminstone medelhögt.
+
+Varför: det är olika mått. OpenAI frågar var automatiseringen kan bli störst. Saco och IFN mäter exponering med ett index som rangordnar yrken, och IFN-forskarna skriver själva att måttet inte ska läsas som hur stor andel av uppgifterna som kan automatiseras. Siffrorna säger inte emot varandra. De svarar på olika frågor.
+
+### 6. Syns AI i helheten?
+
+Yale Budget Lab skrev i oktober 2025 att den amerikanska arbetsmarknaden inte har sett någon märkbar störning sedan ChatGPT, och trackern säger detsamma den 1 december 2026. Tillväxtanalys och Uppsalaforskarna Oskar Nordström Skans och Leo Sokolow Romin ser inte heller någon bred omvandling i Sverige. Men de ser något vid ingången: inkomsten två år efter examen har sjunkit med ungefär 20 procent för de mest AI-exponerade utbildningarna, relativt de minst exponerade.
+
+Varför: här finns ingen motsägelse. Ett genomsnitt över hela arbetsmarknaden kan vara stabilt samtidigt som en liten grupp får det sämre. Yale varnar själva för att deras urval är för litet för att följa nyexaminerade.
+
+### 7. Försvinner kontorsjobben?
+
+WEF:s Future of Jobs Report 2025 räknar med att kontors- och sekreterarroller minskar mest i antal fram till 2030. Yrkesbarometern från december 2026 ger administratörer små möjligheter till arbete i dag, men räknar med oförändrad efterfrågan om fem år. För chefssekreterare, kundtjänstpersonal och receptionister väntas däremot minskad efterfrågan, i hela landet eller i delar av det, delvis till följd av teknisk utveckling och automatisering.
+
+Varför: WEF frågar stora arbetsgivare i hela världen vad de förväntar sig. AF bedömer svensk efterfrågan mot svensk tillgång på arbetskraft. Riktningen är densamma för flera kontorsyrken, takten är inte det.
+
+## Vad visar AI-bolagens egna mätningar av hur AI används?
+
+AI-bolagen har data som ingen annan har: miljontals samtal med deras egna tjänster. Det gör mätningarna värdefulla. Det gör dem också till egen part. Ingen av dem är representativ för hur AI används i stort, och bolagen skriver det själva.
+
+### Anthropic Economic Index: förstärkning eller automatisering?
+
+Anthropic, som gör chattroboten Claude, klassar sedan februari 2025 anonymiserade samtal efter vilken arbetsuppgift de gäller och om AI gör uppgiften själv eller hjälper användaren. I första rapporten, byggd på ungefär en miljon samtal, var 57 procent förstärkning och 43 procent automatisering. Ungefär 36 procent av yrkena hade AI-användning i minst en fjärdedel av sina uppgifter, och Anthropic hittade inga yrken som var helt automatiserade.
+
+Sedan har siffrorna rört sig. I september 2025 var automatiseringen för första gången större än förstärkningen, 49 procent med den nya klassningsmodellen och 45 procent med den gamla. I företagens trafik via API, alltså när Claude är inbyggt i deras egna system, visade 77 procent automatiseringsmönster och 12 procent förstärkning. I januari 2026 var förstärkningen tillbaka som störst, 52 mot 45 procent, och 49 procent av yrkena hade sett AI användas i minst en fjärdedel av uppgifterna. Samma rapport halverade sin egen produktivitetsskattning, från 1,8 till cirka 1,0 procentenheter per år, när den räknade in hur ofta AI faktiskt lyckas.
+
+I mars 2026 kopplade Anthropic sitt mått till amerikansk arbetsmarknadsstatistik. Bolaget fann ingen systematisk ökning av arbetslösheten i de mest exponerade yrkena sedan slutet av 2022, men en 14 procent lägre andel unga 22 till 25 år som fick jobb i exponerade yrken. Den skillnaden är, med rapportens egna ord, precis på gränsen till statistiskt säkerställd. För dem över 25 syntes ingen nedgång.
+
+Den senaste studien, Working with AI från 23 november 2026, bygger på 66 intervjuer vid 58 amerikanska företag, samtliga Anthropics kunder. På två tredjedelar av företagen uppgav de intervjuade att de anställde färre på grund av AI. En av dem uttryckte det så här: *"We may not be firing, but we're not hiring."* Bara två företag hade sett AI ta bort en tjänst så att någon förlorade jobbet.
+
+### Microsoft: vilka yrken AI går att tillämpa på
+
+Microsoft Research klassade 200 000 anonymiserade samtal med Bing Copilot från 2024 efter vilka arbetsaktiviteter de gällde, och räknade fram ett tillämpbarhetsmått per yrke. Högst ligger tolkar och översättare (0,492), historiker (0,462) och författare (0,454). Lägst ligger fysiska yrken: muddringsoperatörer får 0,000, städare 0,008 och takläggare 0,009. Sambandet med lön är svagt. Studien heter Working with AI: Measuring the Applicability of Generative AI to Occupations och accepterades till konferensen NeurIPS 2026. Den amerikanska statistikmyndigheten BLS har börjat använda poängen i sina kategorier.
+
+Forskarna varnar själva för den läsning som ligger närmast till hands: att yrken med hög poäng kommer att automatiseras. *"This would be a mistake, as downstream consequences of new technologies are very hard to predict and can be counterintuitive."* Datan är dessutom från 2024, och modellerna har förbättrats mycket sedan dess, vilket pappret också skriver.
+
+### OpenAI: GPTs are GPTs och GDPval
+
+OpenAI:s forskare publicerade 2023 en studie som senare kom i Science, GPTs are GPTs. Den fann att ungefär 80 procent av amerikanska arbetstagare har minst 10 procent av sina uppgifter exponerade för språkmodeller, och att ungefär 19 procent har minst hälften exponerad. Studien skiljer uttryckligen inte på om AI ersätter eller förstärker arbetet.
+
+GDPval från september 2025 testar något annat: hur bra AI-modeller gör verkliga arbetsuppgifter. Yrkesverksamma med i snitt 14 års erfarenhet skrev 1 320 uppgifter från 44 kunskapsyrken, och experter jämförde blint AI:ns leverans med människans. Bäst var Claude Opus 4.1, som bedömdes lika bra eller bättre i 47,6 procent av uppgifterna. GPT-5 nådde 39,0 procent och GPT-4o 12,5 procent. När tiden för att granska och göra om räknades in krympte tidsvinsten för GPT-5 till 1,1 till 1,4 gånger. Fysiska uppgifter ingick inte. OpenAI skriver själva att de flesta jobb är mer än en samling uppgifter som går att skriva ner.
+
+<div className="my-8 border border-slate-200 rounded-lg p-6">
+<p className="text-sm text-slate-700"><strong>Det här är mätt.</strong> AI används mest i programmering, text och kontorsuppgifter. Andelen automatisering i Claude-samtal har pendlat mellan 43 och 49 procent, och i företagens programmeringsanrop är den mycket högre. De bästa modellerna klarade knappt hälften av expertuppgifterna i GDPval lika bra som en yrkesperson.</p>
+<p className="text-sm text-slate-700"><strong>Det här bedömer källan.</strong> Anthropic ser en trend mot mer automatisering över tid. Microsoft och OpenAI bedömer att hög tillämpbarhet inte betyder att jobbet försvinner. Alla tre är egen part.</p>
+<p className="text-sm text-slate-700 mb-0"><strong>Det här vet ingen än.</strong> Hur användningen i en enskild tjänst motsvarar användningen i hela ekonomin, och hur mycket av testresultaten som håller när arbetet ska granskas, rättas och passas in i en verklig organisation.</p>
+</div>
+
+## Vad har forskningen mätt om jobben hittills?
+
+Här finns de studier som räknar på vad som faktiskt har hänt med sysselsättning, anställningar och inkomster. De är färre än prognoserna, och de är försiktigare.
+
+### USA: Stanford och Yale
+
+Canaries in the Coal Mine från Stanford Digital Economy Lab, av Erik Brynjolfsson, Bharat Chandar och Ruyu Chen, är den mest citerade studien om AI och unga. Den bygger på lönedata från ADP för miljontals amerikanska anställda fram till juni 2026. I revisionen från den 12 augusti 2026 ligger sysselsättningen för 22 till 25-åringar i AI-exponerade yrken 19 procent under den nivå den hade haft om den följt mindre exponerade jämnåriga. I nivåer föll sysselsättningen för gruppen ungefär 11 procent i de två mest exponerade femtedelarna av yrkena och steg ungefär 10 procent i de tre minst exponerade. Erfarna arbetstagare visar ingen motsvarande skillnad.
+
+Tre detaljer är lätta att missa. Studien finner inga belägg för bred undanträngning i ekonomin som helhet. Nedgången sker genom färre anställningar, inte fler uppsägningar. Och den är koncentrerad till yrken där AI ersätter mänskliga uppgifter, medan yrken där AI kompletterar har oförändrad eller växande sysselsättning. Författarna skriver att det är beskrivande fakta och inte en skattning av AI:s orsakseffekt. Siffran har ändrats mellan versionerna: 13 procent i augusti 2025, 16 procent med data från september 2025 och 19 procent nu. Den som citerar Canaries behöver ange vilken version.
+
+Yale Budget Lab har följt amerikansk arbetsmarknad månad för månad sedan oktober 2025. Grundrapporten mätte hur snabbt yrkessammansättningen förändras och fann att takten bara ligger ungefär en procentenhet över internetets genombrott kring år 2000. Trackern från den 1 december 2026 säger fortfarande att mått på AI-användning inte har något samband med förändringar i sysselsättning eller arbetslöshet. En analys från maj 2026 visade en arbetslöshetsökning på ungefär en halv procentenhet i exponerade yrken, mer för 16 till 34-åringar, men inget av det var statistiskt säkerställt. Yale skriver själva att det kan ändras snabbt.
+
+### Danmark: Humlum och Vestergaard
+
+Anders Humlum och Emilie Vestergaard kopplade två danska enkäter med cirka 25 000 anställda på 7 000 arbetsplatser i elva AI-exponerade yrken till registerdata om lön och arbetade timmar. Studien hette först Large Language Models, Small Labor Market Effects och heter i versionen från 13 mars 2026 Still Waters, Rapid Currents: Early Labor Market Transformation under Generative AI. Resultatet: precisa nolleffekter på lön och registrerade timmar, där effekter större än 2 procent två år efter ChatGPT kan uteslutas. Användarna uppger att de sparar ungefär 3 procent av arbetstiden, och 85 procent lägger den sparade tiden på andra arbetsuppgifter. Det som rör sig är arbetets innehåll: nya uppgifter, och användare som byter till bättre betalda yrken. Datan går till december 2024.
+
+### Sverige: Örebro, Uppsala, AF och LO
+
+Same Storm, Different Boats av Magnus Lodefalk, Lydia Löthman, Michael Koch och Erik Engberg (Örebro universitet, mars 2026) bygger på 4,6 miljoner platsannonser och SCB:s månatliga registerdata för hela befolkningen. Till första halvåret 2025 hade sysselsättningen för 22 till 25-åringar i de mest AI-exponerade yrkena fallit 5,5 procent jämfört med mindre exponerade yrken. För 26 till 30-åringar var nedgången 4,9 procent, och för dem över 50 steg sysselsättningen med 1,3 procent. Effekten är ungefär dubbelt så stor för unga kvinnor. Författarnas tolkning är att AI ändrar vem som anställs, inte hur många. De redovisar också en viktig reservation: förtrendstesterna förkastas för alla åldersgrupper. Det betyder att skillnaderna delvis fanns redan före ChatGPT. Studien är ett arbetspapper och inte referentgranskad.
+
+Tillväxtanalys Rapport 2026:17, Strukturomvandlingen och AI, är skriven av Oskar Nordström Skans och Leo Sokolow Romin vid Uppsala universitet och släpptes 30 september 2026. Den följer månatliga skatteregister fram till juni 2026. Rapporten ser ingen bred och snabb strukturomvandling, och sysselsättningstillväxten i den AI-exponerade delen av ekonomin är fortsatt god. Produktiviteten har vuxit snabbare i de mest exponerade företagen sedan 2023. För nyexaminerade är bilden mer bekymmersam: inkomsten två år efter examen har sjunkit med ungefär 20 procent för de mest exponerade utbildningarna relativt de minst exponerade, och andelen nyexaminerade som börjar i AI-exponerade företag har fallit med 8 procentenheter från ungefär 60 procent. Jurister är ett undantag och har ännu inte fått något påtagligt inkomstfall. Två saker är viktiga att veta. Rapporten mäter AI-exponerade utbildningar och företag, inte yrken, eftersom svenska yrkesdata inte rapporteras löpande. Och den skriver uttryckligen att den inte kan fastställa att AI har orsakat utvecklingen.
+
+Arbetsförmedlingen skrev i Arbetsmarknadsutsikterna våren 2026 för första gången uttryckligen om AI och nyexaminerade: vissa studier tyder på att AI kan påverka jobbmöjligheterna för nyexaminerade inom vissa yrken negativt. Fotnoten hänvisar till Örebrostudien. AF lyfter samtidigt fram lågkonjunkturen, som har slagit mot de tjänstebranscher där ingångsjobben ofta finns, och osäkerheten kring AI i sig, som kan göra arbetsgivare mer avvaktande.
+
+LO, en intresseorganisation, har kopplat AF:s statistik för 369 yrken till ett exponeringsindex. Mellan november 2022 och juli 2026 ökade antalet inskrivna arbetslösa tjänstemän med 45 procent, medan antalet arbetare minskade med 6 procent. I den mest exponerade fjärdedelen av yrkena var ökningen bland tjänstemän 47 procent. LO:s egen slutsats är försiktig: det går inte att avgöra vilken roll AI har spelat, eftersom genombrottet för generativ AI sammanfaller med en svagare konjunktur.
+
+<div className="my-8 border border-slate-200 rounded-lg p-6">
+<p className="text-sm text-slate-700"><strong>Det här är mätt.</strong> Ingen bred effekt på sysselsättning, lön eller arbetstid i USA, Danmark eller Sverige. En svagare utveckling för de yngsta i AI-exponerade yrken och utbildningar, 19 procent i USA och 5,5 procent i Sverige, främst genom färre anställningar.</p>
+<p className="text-sm text-slate-700"><strong>Det här bedömer källan.</strong> Örebroforskarna tolkar mönstret som att AI ändrar vem som anställs. Arbetsförmedlingen ser en risk att unga får svårare att få sitt första jobb, med följder på längre sikt.</p>
+<p className="text-sm text-slate-700 mb-0"><strong>Det här vet ingen än.</strong> Om AI är orsaken. Varje studie ovan säger det själv: räntan, konjunkturen, fler examinerade och skillnader som fanns före ChatGPT kan förklara delar av mönstret.</p>
+</div>
+
+## Vad säger prognoserna, och vem står bakom dem?
+
+Det är här de stora talen finns. De är inte fel, men de svarar på en annan fråga än mätningarna: inte vad som har hänt, utan vad som skulle kunna hända.
+
+### WEF Future of Jobs Report 2027
+
+World Economic Forum släppte sin sjätte utgåva i december 2026. Den bygger på en enkät till över 1 500 arbetsgivare med över 24 miljoner anställda i 55 ekonomier. Arbetsgivarna räknar med 217 miljoner nya jobb och 128 miljoner som försvinner till 2032, netto 89 miljoner, eller 6 procent av dagens sysselsättning. AI är den enskilt största drivkraften åt båda hållen, och nettoeffekten av just AI är liten: plus 0,4 miljoner jobb. Bara ungefär var femte arbetsgivare planerar att krympa personalstyrkan, oftast genom att anställa färre (22 procent) snarare än genom uppsägningar (17 procent). 40 procent av kärnkompetenserna väntas förändras inom fem år, nästan samma andel som i 2025 års utgåva. Bland de svenska arbetsgivarna rankar 58 procent generativ och agentisk AI som den trend som påverkar dem mest.
+
+Det är förväntningar hos stora företag, inte observerade förändringar. WEF är en medlemsorganisation för storföretag, och bland datapartnerna finns NVIDIA och Coursera, som har egna intressen i AI och kompetensutveckling.
+
+### IMF, McKinsey och Goldman Sachs
+
+Internationella valutafonden bedömde i januari 2024 att nästan 40 procent av sysselsättningen i världen är exponerad för AI, och omkring 60 procent i avancerade ekonomier. Ungefär hälften av de exponerade jobben där kan påverkas negativt, medan resten kan gynnas av högre produktivitet.
+
+McKinsey Global Institute skattade i november 2025 att dagens teknik i teorin kan automatisera ungefär 57 procent av de arbetade timmarna i USA, 44 procent genom AI-agenter och 13 procent genom robotar. Rapporten skriver själv att det är teknisk potential och inte en prognos om jobbförluster, och att införandet kan ta decennier. McKinsey säljer rådgivning om AI och omställning.
+
+Goldman Sachs är källan till den kanske mest spridda siffran av alla: 300 miljoner jobb. Det som står i rapporten från mars 2023 är att generativ AI globalt kan exponera motsvarande 300 miljoner heltidsjobb för automatisering. Det är alltså ett räknetal i heltidsekvivalenter, framskrivet från amerikanska och europeiska uppgiftsdata, inte 300 miljoner människor som förlorar jobbet. I bankens basfall ersätts 7 procent av den amerikanska sysselsättningen av AI, 63 procent kompletteras och 30 procent påverkas inte. Författarna tog inte in resultaten i sina egna ekonomiska prognoser, eftersom osäkerheten var för stor.
+
+### OpenAI:s karta över EU
+
+OpenAI delade i juni 2026 in 2 609 europeiska yrken i fyra grupper. För EU som helhet hamnar 12 procent av sysselsättningen i jobb som kan växa med AI, 14 procent i jobb med högre automatiseringspotential, 27 procent i jobb som omorganiseras och 47 procent i jobb med mindre omedelbar förändring. För Sverige är andelarna 16, 10, 33 och 41 procent, och Sverige hör till de länder där störst andel finns i yrken som kan växa med AI. OpenAI skriver att kartan visar omställningstryck och inte ska läsas som prognoser om minskad sysselsättning, och att skillnaderna mellan länder speglar yrkesstruktur, inte beredskap. Egen part.
+
+### De svenska bedömningarna
+
+Arbetsförmedlingens Analys 2020:5 skattade att 21 procent av de arbetade timmarna i Sverige automatiseras på tio år, vilket motsvarar drygt en miljon jobb, samtidigt som automatisering och andra trender väntades ge 1,3 miljoner nya jobb till 2030. AF skrev själv att det inte går att veta exakt hur många jobb som försvinner, eftersom beräkningen gäller andelen arbetstimmar. Rapporten gjordes före ChatGPT, bygger på McKinseys amerikanska modell, och AF kallar själv antagandet att yrken utförs likadant i Sverige som i USA för en svaghet.
+
+Yrkesbarometern från december 2026 har en nationell bedömning för 220 av 455 yrken. 95 av dem har stora möjligheter till arbete i dag, och för 81 väntas efterfrågan öka på fem års sikt. Barometern bedömer jobbmöjligheter nu och om efterfrågan väntas öka eller minska om fem år. Den bedömer inte AI.
+
+Saco, akademikernas centralorganisation, delar i rapporten Mitt i skiftet in de anställda i tre grupper. Knappt 58 procent arbetar i yrken med relativt hög AI-exponering. Av dem har ungefär 26 procent låg komplementaritet, alltså yrken där AI troligare ersätter än hjälper, och nästan 32 procent hög. Kvinnor arbetar oftare än män i exponerade yrken, 65 mot knappt 53 procent. Sacos slutsats är att AI främst förändrar arbetsuppgifter och kompetenskrav snarare än leder till omfattande negativa sysselsättningseffekter. Intresseorganisation.
+
+Almega, arbetsgivarorganisationen för tjänsteföretag, konstaterar i Tre år med AI från maj 2026 att 35 procent av svenska företag använde AI 2025, och 72 procent av företagen med minst 250 anställda. I finans och försäkring, där 84 procent av yrkena räknas som högt exponerade, har antalet sysselsatta ökat med drygt 6 procent sedan 2022. Almegas slutsats är att effekterna av AI på jobben i Norden har varit små. Rapporten avslutas med förslag om sänkta arbetsgivaravgifter. Intresseorganisation.
+
+Akavia, fackförbundet för bland andra ekonomer, jurister och it-akademiker, frågade i maj 2025 sina medlemmar. Ungefär varannan använder AI regelbundet i arbetet, mot 13 procent 2023. 84 procent tror att AI påverkar de egna arbetsuppgifterna inom tre år, men bara 8 procent tror att de får mindre att göra. Ungefär en tredjedel av cheferna tror att antalet medarbetare minskar. Bara 2 procent säger att AI genomsyrar hela organisationen. Intresseorganisation, och enkäten gäller bara Akavias medlemmar.
+
+<div className="my-8 border border-slate-200 rounded-lg p-6">
+<p className="text-sm text-slate-700"><strong>Det här är mätt.</strong> Nästan inget i det här lagret. Enkäterna mäter förväntningar och användning, modellerna mäter teknisk potential.</p>
+<p className="text-sm text-slate-700"><strong>Det här bedömer källan.</strong> WEF:s arbetsgivare väntar sig att AI tar bort och skapar ungefär lika många jobb. IMF bedömer att 60 procent av jobben i rika länder är exponerade. McKinsey att 57 procent av de amerikanska arbetstimmarna i teorin går att automatisera. Saco och Almega att AI hittills främst ändrar uppgifter.</p>
+<p className="text-sm text-slate-700 mb-0"><strong>Det här vet ingen än.</strong> Nettoeffekten på antalet jobb, och hur fort företagen faktiskt gör om sitt arbete. AF skrev det redan 2020: antalet jobb som försvinner går inte att räkna ut ur en sådan modell.</p>
+</div>
+
+## Hur snabbt blir AI bättre?
+
+Prognoserna vilar på ett antagande om tekniken. Därför följer vi också tre källor som mäter förmågan.
+
+METR, en organisation som utvärderar AI-modeller och samarbetar med flera AI-bolag, mäter hur långa uppgifter AI-agenter klarar med 50 procents sannolikhet, räknat i den tid en yrkesperson behöver. När måttet släpptes i mars 2025 låg bästa modellen på ungefär en timme. I rapporten från 20 november 2026 fördubblas tidshorisonten ungefär var 3,6:e månad, cirka 110 dagar. De bästa publika modellerna ligger kring 40 timmar, men osäkerheten är enorm: för en av dem spänner intervallet från 12 till över 1 200 timmar. En naiv framskrivning når 200 timmar i juli 2027. METR skriver själva att de är allt mer oroliga för att deras test överskattar förmågan i verkligheten, eftersom liknande miljöer används när modellerna tränas. Uppgifterna gäller programmering och AI-forskning, och 50 procents säkerhet är långt från vad de flesta jobb kräver. Med 80 procents säkerhet är horisonten ungefär fem gånger kortare.
+
+Epoch AI, som följer AI-utvecklingen i data, räknar med att beräkningskraften för att träna de största språkmodellerna har vuxit femfaldigt per år sedan 2020, och att deras samlade förmågeindex har stigit med 14 poäng per år sedan de resonerande modellerna kom.
+
+Stanford AI Index 2026 sammanställer data om ekonomin. Företagens samlade AI-investeringar nådde 581,69 miljarder dollar 2025, en ökning med 129,9 procent. 88 procent av tillfrågade organisationer använder AI. En tredjedel väntar sig att AI minskar personalstyrkan det kommande året, samtidigt som nästan hälften väntar sig liten eller ingen förändring, och storskaliga jobbförluster syns inte i den samlade sysselsättningen. Studier som Stanford återger visar produktivitetsvinster på 14 till 15 procent i kundtjänst och 26 procent i mjukvaruutveckling.
+
+<div className="my-8 border border-slate-200 rounded-lg p-6">
+<p className="text-sm text-slate-700"><strong>Det här är mätt.</strong> Förmågan i METR:s test har fördubblats ungefär var fjärde månad, och investeringarna har mer än fördubblats på ett år.</p>
+<p className="text-sm text-slate-700"><strong>Det här bedömer källan.</strong> METR bedömer att testen kan överskatta förmågan i verkligt arbete.</p>
+<p className="text-sm text-slate-700 mb-0"><strong>Det här vet ingen än.</strong> Om trenden håller, och hur mycket av förmågan i ett programmeringstest som går att överföra till vård, försäljning eller ledarskap.</p>
+</div>
+
+## Vad säger AI-bolagens chefer?
+
+Den mest citerade rösten är Dario Amodei, vd för Anthropic. Han sade till Axios i maj 2025 att AI kan utplåna hälften av nybörjarjobben inom kontorsyrken och driva arbetslösheten till 10 till 20 procent inom ett till fem år. Meningen är Axios sammanfattning av intervjun och inte ett citat inom citattecken. Själv sade han: *"We, as the producers of this technology, have a duty and an obligation to be honest about what is coming."* Ingen metod eller datakälla redovisas.
+
+Motrösterna kommer från flera håll. Yale Budget Lab skrev i oktober 2025 att oron för AI:s effekter på dagens arbetsmarknad är utbredd, men att deras data tyder på att den till stor del är spekulativ. Humlum och Vestergaard ställer sin danska nollstudie uttryckligen mot Amodeis prognos. Jensen Huang, vd för Nvidia, sade enligt Fortune att han inte håller med om nästan något av det Amodei säger, och att allas jobb kommer att förändras, vissa försvinna och många nya skapas. Huang är också egen part: Nvidia säljer chippen som AI-bolagen kör på.
+
+Det kanske mest talande underlaget kommer från Anthropic självt. I bolagets intervjustudie från november 2026 hade två tredjedelar av företagen dragit ner på rekryteringen på grund av AI, men bara två hade sett AI ta bort en tjänst så att någon blev av med jobbet. Det stämmer med det forskningen mäter: färre dörrar in, inte fler ut.
+
+## Det här vet ingen än
+
+**Om AI är orsaken.** Stanford, Örebro, Tillväxtanalys och LO skriver alla att deras data inte kan fastställa det. Räntan, lågkonjunkturen, fler examinerade och distansarbete konkurrerar som förklaringar.
+
+**Om förmåga i test blir förmåga i arbetet.** METR varnar för överskattning, och GDPval visar att vinsten krymper när någon måste granska resultatet.
+
+**Hur snabbt företagen gör om arbetet.** McKinsey skriver att införandet kan ta decennier. Bland Akavias medlemmar säger 2 procent att AI genomsyrar hela organisationen.
+
+**Nettoeffekten.** WEF:s arbetsgivare räknar med plus 0,4 miljoner jobb av AI till 2032. Det är en förväntan, och AF skrev redan 2020 att antalet jobb som försvinner inte går att räkna ut ur den sortens modeller.
+
+**Vad som har hänt efter juni 2026 i Sverige.** De svenska registerstudierna har data till och med juni 2026. Nästa gång vi uppdaterar den här sidan, i april 2027, går vi igenom nya revisioner och utgåvor av studierna i tabellen.
+
+## Vad betyder forskningen för dig som söker jobb?
+
+Tre saker går att säga utan att spekulera. Exponering är inte ersättning, så ett högt mått på ditt yrke betyder att uppgifterna ändras, inte att yrket försvinner. Det som har mätts gäller ingången, så den som söker sitt första jobb i ett kontors- eller kunskapsyrke möter i dag färre öppna dörrar, oavsett om orsaken är AI eller räntan. Och där AI hjälper den som gör jobbet, snarare än gör jobbet själv, växer sysselsättningen eller står still.
+
+Vill du se hur ditt eget yrke ligger till kan du [se ditt eget yrke bland 429 svenska yrken](/artiklar/sakra-yrken-ai), med exponering, antal anställda och jobbchans. Söker du yrken där arbetsgivarna har svårt att hitta folk finns de i vår genomgång av [bristyrken nu och om fem år](/artiklar/bristyrken). Och hur AI redan används när arbetsgivare sorterar ansökningar går vi igenom i [AI-rekrytering i Sverige](/artiklar/ai-rekrytering-sverige).
+
+## Alla källor i artikeln
+
+Typ anger vilket lager källan hör till. Egen part betyder AI-bolag som skriver om AI. Intresseorganisation betyder fackförbund eller arbetsgivarorganisation.
+
+<div className="overflow-x-auto my-6">
+<table className="w-full border-collapse my-6 text-sm">
+  <thead>
+    <tr className="bg-slate-100">
+      <th className="border border-slate-300 px-3 py-2 text-left font-semibold">Källa</th>
+      <th className="border border-slate-300 px-3 py-2 text-left font-semibold">Vem</th>
+      <th className="border border-slate-300 px-3 py-2 text-left font-semibold">År</th>
+      <th className="border border-slate-300 px-3 py-2 text-left font-semibold">Vad den mäter</th>
+      <th className="border border-slate-300 px-3 py-2 text-left font-semibold">Typ</th>
+      <th className="border border-slate-300 px-3 py-2 text-left font-semibold">Länk</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td className="border border-slate-300 px-3 py-2">Anthropic Economic Index (första rapporten)</td>
+      <td className="border border-slate-300 px-3 py-2">Anthropic</td>
+      <td className="border border-slate-300 px-3 py-2">Feb 2025</td>
+      <td className="border border-slate-300 px-3 py-2">Arbetsuppgifter i Claude-samtal, förstärkning mot automatisering</td>
+      <td className="border border-slate-300 px-3 py-2">Mätt användning, egen part</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://www.anthropic.com/research/the-anthropic-economic-index">anthropic.com</a></td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-2">Anthropic Economic Index: Uneven geographic and enterprise AI adoption</td>
+      <td className="border border-slate-300 px-3 py-2">Anthropic</td>
+      <td className="border border-slate-300 px-3 py-2">Sep 2025</td>
+      <td className="border border-slate-300 px-3 py-2">Användning per land och i företagens API-trafik</td>
+      <td className="border border-slate-300 px-3 py-2">Mätt användning, egen part</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://www.anthropic.com/research/anthropic-economic-index-september-2025-report">anthropic.com</a></td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-2">Anthropic Economic Index: Economic primitives</td>
+      <td className="border border-slate-300 px-3 py-2">Anthropic</td>
+      <td className="border border-slate-300 px-3 py-2">Jan 2026</td>
+      <td className="border border-slate-300 px-3 py-2">Uppgifternas komplexitet, framgång och självständighet</td>
+      <td className="border border-slate-300 px-3 py-2">Mätt användning, egen part</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://www.anthropic.com/research/anthropic-economic-index-january-2026-report">anthropic.com</a></td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-2">Anthropic Economic Index: Learning curves</td>
+      <td className="border border-slate-300 px-3 py-2">Anthropic</td>
+      <td className="border border-slate-300 px-3 py-2">Mars 2026</td>
+      <td className="border border-slate-300 px-3 py-2">Användning hos nya och erfarna användare</td>
+      <td className="border border-slate-300 px-3 py-2">Mätt användning, egen part</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://www.anthropic.com/research/economic-index-march-2026-report">anthropic.com</a></td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-2">Labor market impacts of AI</td>
+      <td className="border border-slate-300 px-3 py-2">Anthropic</td>
+      <td className="border border-slate-300 px-3 py-2">Mars 2026</td>
+      <td className="border border-slate-300 px-3 py-2">Arbetslöshet och anställningar i exponerade yrken i USA</td>
+      <td className="border border-slate-300 px-3 py-2">Mätt effekt, egen part</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://www.anthropic.com/research/labor-market-impacts">anthropic.com</a></td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-2">Working with AI</td>
+      <td className="border border-slate-300 px-3 py-2">Anthropic</td>
+      <td className="border border-slate-300 px-3 py-2">Nov 2026</td>
+      <td className="border border-slate-300 px-3 py-2">Intervjuer vid 58 kundföretag om AI och rekrytering</td>
+      <td className="border border-slate-300 px-3 py-2">Mätt användning, egen part</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://www.anthropic.com/research/working-with-ai">anthropic.com</a></td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-2">Working with AI: Measuring the Applicability of Generative AI to Occupations</td>
+      <td className="border border-slate-300 px-3 py-2">Microsoft Research</td>
+      <td className="border border-slate-300 px-3 py-2">2025, v7 okt 2026</td>
+      <td className="border border-slate-300 px-3 py-2">Tillämpbarhet per yrke ur Bing Copilot-samtal</td>
+      <td className="border border-slate-300 px-3 py-2">Mätt användning, egen part</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://arxiv.org/abs/2507.07935">arxiv.org</a></td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-2">GPTs are GPTs</td>
+      <td className="border border-slate-300 px-3 py-2">Eloundou m.fl., OpenAI</td>
+      <td className="border border-slate-300 px-3 py-2">2023, Science 2024</td>
+      <td className="border border-slate-300 px-3 py-2">Exponering av arbetsuppgifter för språkmodeller</td>
+      <td className="border border-slate-300 px-3 py-2">Bedömning, egen part</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://arxiv.org/abs/2303.10130">arxiv.org</a></td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-2">GDPval</td>
+      <td className="border border-slate-300 px-3 py-2">OpenAI</td>
+      <td className="border border-slate-300 px-3 py-2">Sep 2025</td>
+      <td className="border border-slate-300 px-3 py-2">AI-modellers resultat på 1 320 verkliga arbetsuppgifter</td>
+      <td className="border border-slate-300 px-3 py-2">Mätt förmåga, egen part</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://openai.com/index/gdpval/">openai.com</a></td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-2">The AI Jobs Transition Framework for the EU</td>
+      <td className="border border-slate-300 px-3 py-2">OpenAI</td>
+      <td className="border border-slate-300 px-3 py-2">Juni 2026</td>
+      <td className="border border-slate-300 px-3 py-2">Yrken i EU indelade efter omställningstryck</td>
+      <td className="border border-slate-300 px-3 py-2">Bedömning, egen part</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://openai.com/index/mapping-ai-jobs-transition-eu/">openai.com</a></td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-2">Canaries in the Coal Mine?</td>
+      <td className="border border-slate-300 px-3 py-2">Brynjolfsson, Chandar och Chen, Stanford</td>
+      <td className="border border-slate-300 px-3 py-2">Rev. 12 aug 2026</td>
+      <td className="border border-slate-300 px-3 py-2">Sysselsättning per ålder och exponering i ADP:s lönedata</td>
+      <td className="border border-slate-300 px-3 py-2">Mätt effekt</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/">stanford.edu</a></td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-2">Tracking the Impact of AI on the Labor Market</td>
+      <td className="border border-slate-300 px-3 py-2">Yale Budget Lab</td>
+      <td className="border border-slate-300 px-3 py-2">2025, senast 1 dec 2026</td>
+      <td className="border border-slate-300 px-3 py-2">Yrkesmix, sysselsättning och arbetslöshet i USA</td>
+      <td className="border border-slate-300 px-3 py-2">Mätt effekt</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://budgetlab.yale.edu/research/tracking-impact-ai-labor-market">yale.edu</a></td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-2">Still Waters, Rapid Currents</td>
+      <td className="border border-slate-300 px-3 py-2">Humlum och Vestergaard</td>
+      <td className="border border-slate-300 px-3 py-2">Mars 2026</td>
+      <td className="border border-slate-300 px-3 py-2">Lön och arbetstid för AI-användare i Danmark</td>
+      <td className="border border-slate-300 px-3 py-2">Mätt effekt</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://www.nber.org/papers/w33777">nber.org</a></td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-2">Same Storm, Different Boats</td>
+      <td className="border border-slate-300 px-3 py-2">Lodefalk m.fl., Örebro universitet</td>
+      <td className="border border-slate-300 px-3 py-2">Mars 2026</td>
+      <td className="border border-slate-300 px-3 py-2">Sysselsättning per ålder i AI-exponerade yrken i Sverige</td>
+      <td className="border border-slate-300 px-3 py-2">Mätt effekt</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://www.oru.se/globalassets/oru-sv/institutioner/hh/workingpapers/workingpapers2026/wp-2-2026.pdf">oru.se</a></td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-2">Strukturomvandlingen och AI (Rapport 2026:17)</td>
+      <td className="border border-slate-300 px-3 py-2">Tillväxtanalys och Uppsala universitet</td>
+      <td className="border border-slate-300 px-3 py-2">Sep 2026</td>
+      <td className="border border-slate-300 px-3 py-2">Produktivitet, rörlighet och inkomster per utbildning och företag</td>
+      <td className="border border-slate-300 px-3 py-2">Mätt effekt</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://www.tillvaxtanalys.se/publikationer/rapport/rapportserien/strukturomvandligenochai.129145.html">tillvaxtanalys.se</a></td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-2">Arbetsmarknadsutsikterna våren 2026</td>
+      <td className="border border-slate-300 px-3 py-2">Arbetsförmedlingen</td>
+      <td className="border border-slate-300 px-3 py-2">Juni 2026</td>
+      <td className="border border-slate-300 px-3 py-2">Prognos för sysselsättning och arbetslöshet 2026 och 2027</td>
+      <td className="border border-slate-300 px-3 py-2">Bedömning</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://arbetsformedlingen.se/download/18.7e15201e19e42865f1b3546/1781533279047/arbetsmarknadsutsikterna-varen-2026.pdf">arbetsformedlingen.se</a></td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-2">Yrkesbarometern december 2026</td>
+      <td className="border border-slate-300 px-3 py-2">Arbetsförmedlingen</td>
+      <td className="border border-slate-300 px-3 py-2">Dec 2026</td>
+      <td className="border border-slate-300 px-3 py-2">Jobbmöjligheter nu och efterfrågan om fem år per yrke</td>
+      <td className="border border-slate-300 px-3 py-2">Bedömning</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://arbetsformedlingen.se/statistik/yrkes--och-kompetensanalyser/yrkesbarometer">arbetsformedlingen.se</a></td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-2">Hitta yrken</td>
+      <td className="border border-slate-300 px-3 py-2">Arbetsförmedlingen</td>
+      <td className="border border-slate-300 px-3 py-2">Kontrollerad dec 2026</td>
+      <td className="border border-slate-300 px-3 py-2">Vad AF:s yrkesvägledning visar per yrke</td>
+      <td className="border border-slate-300 px-3 py-2">Vägledning</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://arbetsformedlingen.se/for-arbetssokande/vilket-yrke-passar-dig/hitta-yrken">arbetsformedlingen.se</a></td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-2">Automatiseringen på den svenska arbetsmarknaden (Analys 2020:5)</td>
+      <td className="border border-slate-300 px-3 py-2">Arbetsförmedlingen</td>
+      <td className="border border-slate-300 px-3 py-2">Juni 2020</td>
+      <td className="border border-slate-300 px-3 py-2">Andel arbetstimmar som automatiseras till 2030</td>
+      <td className="border border-slate-300 px-3 py-2">Bedömning</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://arbetsformedlingen.se/statistik/yrkes--och-kompetensanalyser/automatiseringen-pa-den-svenska-arbetsmarknaden">arbetsformedlingen.se</a></td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-2">AI och arbetsmarknaden</td>
+      <td className="border border-slate-300 px-3 py-2">LO</td>
+      <td className="border border-slate-300 px-3 py-2">Sep 2026</td>
+      <td className="border border-slate-300 px-3 py-2">Inskrivna arbetslösa och lediga jobb efter exponering</td>
+      <td className="border border-slate-300 px-3 py-2">Mätt, intresseorganisation</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://www.lo.se/media/rpghhweg/ai-och-arbetsmarknaden.pdf">lo.se</a></td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-2">Mitt i skiftet</td>
+      <td className="border border-slate-300 px-3 py-2">Saco</td>
+      <td className="border border-slate-300 px-3 py-2">2026</td>
+      <td className="border border-slate-300 px-3 py-2">Andel anställda efter exponering och komplementaritet</td>
+      <td className="border border-slate-300 px-3 py-2">Bedömning, intresseorganisation</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://www.saco.se/globalassets/bilder-video-och-dokument/sacos-rapporter/2026/mitt-i-skiftet/sacorapport-mitt-i-skiftet.pdf">saco.se</a></td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-2">Tre år med AI: vad har hänt med jobben?</td>
+      <td className="border border-slate-300 px-3 py-2">Almega</td>
+      <td className="border border-slate-300 px-3 py-2">Maj 2026</td>
+      <td className="border border-slate-300 px-3 py-2">Forskningsöversikt och sysselsättning i exponerade branscher</td>
+      <td className="border border-slate-300 px-3 py-2">Bedömning, intresseorganisation</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://www.almega.se/app/uploads/2026/05/Tre-ar-med-AI-Vad-har-hant-med-jobben-4-maj-2026.pdf">almega.se</a></td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-2">Från potential till praktik</td>
+      <td className="border border-slate-300 px-3 py-2">Akavia</td>
+      <td className="border border-slate-300 px-3 py-2">Jan 2026</td>
+      <td className="border border-slate-300 px-3 py-2">Medlemmarnas AI-användning och förväntningar</td>
+      <td className="border border-slate-300 px-3 py-2">Mätt användning, intresseorganisation</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://www.akavia.se/siteassets/04-om-akavia/rapporter/fran-potential-till-praktik.pdf">akavia.se</a></td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-2">Exponering mot generativ AI i Sverige</td>
+      <td className="border border-slate-300 px-3 py-2">Gardberg, Heyman, Olsson och Tåg (IFN), Ekonomisk Debatt</td>
+      <td className="border border-slate-300 px-3 py-2">2024</td>
+      <td className="border border-slate-300 px-3 py-2">Exponering per individ, företag och region 2021</td>
+      <td className="border border-slate-300 px-3 py-2">Bedömning</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://ifn.se/media/1j4ddlcn/2024-gardberg-heyman-olsson-tåg-exponering-mot-generativ-ai-i-sverige-en-kartläggning.pdf">ifn.se</a></td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-2">Generative AI and Jobs: A Refined Global Index (WP 140)</td>
+      <td className="border border-slate-300 px-3 py-2">ILO</td>
+      <td className="border border-slate-300 px-3 py-2">Maj 2025</td>
+      <td className="border border-slate-300 px-3 py-2">Exponering per arbetsuppgift och yrke globalt</td>
+      <td className="border border-slate-300 px-3 py-2">Bedömning</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">ilo.org</a></td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-2">Future of Jobs Report 2027</td>
+      <td className="border border-slate-300 px-3 py-2">World Economic Forum</td>
+      <td className="border border-slate-300 px-3 py-2">Dec 2026</td>
+      <td className="border border-slate-300 px-3 py-2">Arbetsgivarnas förväntningar 2027 till 2032</td>
+      <td className="border border-slate-300 px-3 py-2">Bedömning</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://www3.weforum.org/docs/WEF_Future_of_Jobs_Report_2027.pdf">weforum.org</a></td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-2">Future of Jobs Report 2025</td>
+      <td className="border border-slate-300 px-3 py-2">World Economic Forum</td>
+      <td className="border border-slate-300 px-3 py-2">Jan 2025</td>
+      <td className="border border-slate-300 px-3 py-2">Arbetsgivarnas förväntningar 2025 till 2030</td>
+      <td className="border border-slate-300 px-3 py-2">Bedömning</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://www3.weforum.org/docs/WEF_Future_of_Jobs_Report_2025.pdf">weforum.org</a></td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-2">Gen-AI: Artificial Intelligence and the Future of Work</td>
+      <td className="border border-slate-300 px-3 py-2">IMF</td>
+      <td className="border border-slate-300 px-3 py-2">Jan 2024</td>
+      <td className="border border-slate-300 px-3 py-2">Exponering och komplementaritet per land</td>
+      <td className="border border-slate-300 px-3 py-2">Bedömning</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://www.imf.org/en/Publications/Staff-Discussion-Notes/Issues/2024/01/14/Gen-AI-Artificial-Intelligence-and-the-Future-of-Work-542379">imf.org</a></td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-2">Agents, robots, and us</td>
+      <td className="border border-slate-300 px-3 py-2">McKinsey Global Institute</td>
+      <td className="border border-slate-300 px-3 py-2">Nov 2025</td>
+      <td className="border border-slate-300 px-3 py-2">Teknisk automationspotential i amerikanska arbetstimmar</td>
+      <td className="border border-slate-300 px-3 py-2">Bedömning</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://www.mckinsey.com/mgi/our-research/agents-robots-and-us-skill-partnerships-in-the-age-of-ai">mckinsey.com</a></td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-2">The Potentially Large Effects of AI on Economic Growth</td>
+      <td className="border border-slate-300 px-3 py-2">Goldman Sachs (Briggs och Kodnani)</td>
+      <td className="border border-slate-300 px-3 py-2">Mars 2023</td>
+      <td className="border border-slate-300 px-3 py-2">Andel arbete som AI kan utföra, produktivitet och BNP</td>
+      <td className="border border-slate-300 px-3 py-2">Bedömning</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://www.gspublishing.com/content/research/en/reports/2023/03/27/d64e052b-0f6e-45d7-967b-d7be35fabd16.pdf">gspublishing.com</a></td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-2">AI R&amp;D-relevant model capabilities (kvartalsrapport)</td>
+      <td className="border border-slate-300 px-3 py-2">METR</td>
+      <td className="border border-slate-300 px-3 py-2">Nov 2026</td>
+      <td className="border border-slate-300 px-3 py-2">Hur långa uppgifter AI-agenter klarar</td>
+      <td className="border border-slate-300 px-3 py-2">Mätt förmåga</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">metr.org</a></td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-2">Measuring AI Ability to Complete Long Software Tasks</td>
+      <td className="border border-slate-300 px-3 py-2">METR (Kwa m.fl.)</td>
+      <td className="border border-slate-300 px-3 py-2">2025, v4 juli 2026</td>
+      <td className="border border-slate-300 px-3 py-2">Tidshorisont med 50 och 80 procents säkerhet</td>
+      <td className="border border-slate-300 px-3 py-2">Mätt förmåga</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://arxiv.org/abs/2503.14499">arxiv.org</a></td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-2">Trends in AI</td>
+      <td className="border border-slate-300 px-3 py-2">Epoch AI</td>
+      <td className="border border-slate-300 px-3 py-2">Nov 2026</td>
+      <td className="border border-slate-300 px-3 py-2">Beräkningskraft, kostnader och förmågeindex</td>
+      <td className="border border-slate-300 px-3 py-2">Mätt förmåga</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://epoch.ai/trends">epoch.ai</a></td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-2">AI Index Report 2026, kapitel 4: Economy</td>
+      <td className="border border-slate-300 px-3 py-2">Stanford HAI</td>
+      <td className="border border-slate-300 px-3 py-2">2026</td>
+      <td className="border border-slate-300 px-3 py-2">Investeringar, användning och arbetsmarknad, sammanställt</td>
+      <td className="border border-slate-300 px-3 py-2">Sammanställning</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf">stanford.edu</a></td>
+    </tr>
+    <tr>
+      <td className="border border-slate-300 px-3 py-2">Behind the Curtain: A white-collar bloodbath</td>
+      <td className="border border-slate-300 px-3 py-2">Axios, intervju med Dario Amodei</td>
+      <td className="border border-slate-300 px-3 py-2">Maj 2025</td>
+      <td className="border border-slate-300 px-3 py-2">Ingen mätning, prognos i intervju</td>
+      <td className="border border-slate-300 px-3 py-2">Bedömning, egen part</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://www.axios.com/2025/05/28/ai-jobs-white-collar-unemployment-anthropic">axios.com</a></td>
+    </tr>
+    <tr className="bg-slate-50">
+      <td className="border border-slate-300 px-3 py-2">Jensen Huang om Amodeis prognos</td>
+      <td className="border border-slate-300 px-3 py-2">Fortune</td>
+      <td className="border border-slate-300 px-3 py-2">Juni 2025</td>
+      <td className="border border-slate-300 px-3 py-2">Ingen mätning, uttalande</td>
+      <td className="border border-slate-300 px-3 py-2">Bedömning, egen part</td>
+      <td className="border border-slate-300 px-3 py-2"><a href="https://fortune.com/2025/06/11/nvidia-jensen-huang-disagress-anthropic-ceo-dario-amodei-ai-jobs/">fortune.com</a></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+## Vanliga frågor om AI och arbetsmarknaden
+
+<FAQContainer>
+
+  <FAQItem question="Hur påverkar AI arbetsmarknaden i Sverige just nu?">
+    Hittills syns ingen bred effekt på sysselsättningen. Tillväxtanalys och forskare vid Uppsala universitet ser i en rapport från september 2026 ingen bred och snabb strukturomvandling, och sysselsättningen i den AI-exponerade delen av ekonomin växer. Det som har mätts gäller ingången: unga 22 till 25 år i de mest AI-exponerade yrkena har fått 5,5 procent svagare sysselsättning än i mindre exponerade yrken (Örebro universitet, 2026), och nyexaminerade från de mest exponerade utbildningarna har tappat ungefär 20 procent i inkomst relativt de minst exponerade. Ingen av studierna kan fastställa att AI är orsaken.
+  </FAQItem>
+
+  <FAQItem question="Har AI gjort det svårare för unga att få jobb?">
+    Flera studier ser en svagare utveckling för unga i AI-exponerade yrken. I USA ligger sysselsättningen för 22 till 25-åringar i exponerade yrken 19 procent under den nivå den hade haft om den följt mindre exponerade jämnåriga (Stanford, revision augusti 2026). I Sverige är motsvarande skillnad 5,5 procent (Lodefalk med flera, Örebro universitet, mars 2026). Båda studierna är beskrivande och fastställer inget orsakssamband, och den svenska studien visar att det breda raset i platsannonser snarare följer Riksbankens räntehöjningar än AI.
+  </FAQItem>
+
+  <FAQItem question="Hur många jobb försvinner på grund av AI?">
+    Det vet ingen, och ingen seriös källa påstår sig veta det. WEF:s Future of Jobs Report 2027 bygger på arbetsgivarnas förväntningar och räknar med att AI både skapar och tar bort flest jobb av alla trender, med en liten nettoökning på 0,4 miljoner jobb globalt fram till 2032. Goldman Sachs ofta citerade 300 miljoner avser motsvarande heltidsjobb som är exponerade för automatisering, inte personer som förlorar jobbet. Arbetsförmedlingen skrev redan 2020 att antalet jobb som försvinner inte går att räkna ut ur en sådan modell.
+  </FAQItem>
+
+  <FAQItem question="Vad betyder det att ett yrke är exponerat för AI?">
+    Att AI tekniskt skulle kunna utföra eller påverka en del av yrkets arbetsuppgifter. Det betyder inte att jobbet försvinner. ILO skriver att exponering inte är den faktiska effekten på sysselsättningen utan en övre gräns för vad som skulle kunna påverkas om tekniken infördes fullt ut, och Microsofts forskare kallar det ett misstag att läsa deras yrkeslista som en lista över jobb som automatiseras. Hur exponeringen slår ut beror på om AI ersätter uppgifterna eller hjälper den som gör dem.
+  </FAQItem>
+
+  <FAQItem question="Vad är Anthropic Economic Index?">
+    En mätserie från AI-bolaget Anthropic som sedan februari 2025 klassar anonymiserade samtal med chattroboten Claude efter vilka arbetsuppgifter de gäller och om AI gör uppgiften själv (automatisering) eller hjälper användaren (förstärkning). I första rapporten var fördelningen 57 procent förstärkning och 43 procent automatisering, i september 2025 var automatiseringen för första gången störst med 49 procent, och i januari 2026 var förstärkningen tillbaka på 52 procent. Det är mätt användning av en enda tjänst, gjord av ett bolag som säljer tekniken, och säger inget direkt om sysselsättningen.
+  </FAQItem>
+
+  <FAQItem question="Vad säger Future of Jobs Report om AI?">
+    Den senaste utgåvan, Future of Jobs Report 2027 från december 2026, bygger på en enkät till över 1 500 arbetsgivare med över 24 miljoner anställda. De räknar med 217 miljoner nya och 128 miljoner försvunna jobb till 2032, netto 89 miljoner. AI är den enskilt största drivkraften åt båda hållen, med en liten nettoeffekt på plus 0,4 miljoner. 40 procent av kärnkompetenserna väntas förändras. Bland de svenska arbetsgivarna rankar 58 procent generativ och agentisk AI som den trend som påverkar dem mest. Det är förväntningar hos stora arbetsgivare, inte mätta förändringar.
+  </FAQItem>
+
+</FAQContainer>
