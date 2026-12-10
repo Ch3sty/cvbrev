@@ -1,0 +1,17 @@
+{
+ "alt": "Säkra yrken och AI: rader ur tabellen med exponering och utveckling för svenska yrken",
+ "fyll": {
+  "etikett": "Säkra yrken och AI",
+  "huvud": {
+   "variant": "rader",
+   "chip": "De fyra fälten",
+   "rader": [
+    { "datum": "+6,1 %", "rubrik": "Grundutbildade sjuksköterskor", "under": "Låg exponering, växande" },
+    { "datum": "+18,6 %", "rubrik": "Personal- och HR-specialister", "under": "Hög exponering, växande" },
+    { "datum": "−7,6 %", "rubrik": "Ekonomiassistenter m.fl.", "under": "Hög exponering, krympande" }
+   ],
+   "orange": 1
+  },
+  "grepp": ["Sök på yrkets namn eller SSYK-kod", "Titta på efterfrågan, inte bara exponeringen", "Räkna med att alla yrken ändras"]
+ }
+}

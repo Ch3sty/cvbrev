@@ -1,0 +1,36 @@
+{
+ "alt": "Bristyrken med läget nu, lön per månad och AI-exponering, sjuksköterskor markerade",
+ "fyll": {
+  "etikett": "Bristyrkena",
+  "huvud": {
+   "variant": "rader",
+   "chip": "Stora möjligheter till arbete",
+   "rader": [
+    {
+     "datum": "44 000 kr",
+     "etikett": "Brist",
+     "rubrik": "Grundutbildade sjuksköterskor",
+     "under": "Ej exponerad"
+    },
+    {
+     "datum": "34 600 kr",
+     "etikett": "Brist",
+     "rubrik": "Lastbilsförare",
+     "under": "Minimal"
+    },
+    {
+     "datum": "51 000 kr",
+     "etikett": "Brist",
+     "rubrik": "Revisorer",
+     "under": "Betydande"
+    }
+   ],
+   "orange": 1
+  },
+  "grepp": [
+   "Lön per månad",
+   "Efterfrågan om fem år",
+   "AI-exponering"
+  ]
+ }
+}

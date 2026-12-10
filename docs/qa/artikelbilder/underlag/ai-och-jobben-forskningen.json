@@ -1,0 +1,14 @@
+{
+ "alt": "Forskningen om AI och arbetsmarknaden: vad som är mätt, vad som är bedömt och okänt",
+ "fyll": {
+  "etikett": "AI och jobben",
+  "huvud": {
+   "variant": "steg",
+   "chip": "Mätta effekter",
+   "etiketter": ["Det här är mätt", "Det här bedömer källan", "Det här vet ingen än"],
+   "steg": ["En svagare utveckling för de yngsta i AI-exponerade yrken", "AI ändrar vem som anställs", "Om AI är orsaken"],
+   "orange": 1
+  },
+  "grepp": ["Exponering är inte ersättning", "Det som har mätts gäller ingången", "Ingen bred effekt på sysselsättning"]
+ }
+}

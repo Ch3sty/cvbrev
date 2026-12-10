@@ -1,0 +1,13 @@
+{
+ "alt": "Svårt att få jobb som nyexad: fem råd om första jobbet och AI",
+ "fyll": {
+  "etikett": "Första jobbet som nyexad",
+  "huvud": {
+   "variant": "steg",
+   "chip": "Vad kan du göra redan nu?",
+   "steg": ["Skilj på konjunktur och AI", "Sök dig till uppgifter där AI hjälper", "Visa AI-vana med exempel", "Sök traineeprogram i tid", "Förbered dig för testet"],
+   "orange": 2
+  },
+  "grepp": ["Uppgifter med omdöme", "Uppgifter med ansvar", "Uppgifter med kontakt"]
+ }
+}
