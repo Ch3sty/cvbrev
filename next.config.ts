@@ -58,6 +58,86 @@ const YOUTUBE_KORTLANKAR = [
     destination: `/verktyg/rekryteringstester/prova?typ=matris&${YT_UTM}&utm_campaign=logiktest&utm_content=kommentar`,
     permanent: false,
   },
+  // Nivåfilmen, som logiktest-raderna utan mitt_test (gäller inget enskilt test).
+  {
+    source: '/yt/nivaer',
+    destination: `/verktyg/rekryteringstester/prova?typ=matris&${YT_UTM}&utm_campaign=nivaer&utm_content=beskrivning`,
+    permanent: false,
+  },
+  {
+    source: '/yt/nivaer-guide',
+    destination: `/artiklar/logiska-tester?${YT_UTM}&utm_campaign=nivaer&utm_content=beskrivning`,
+    permanent: false,
+  },
+  {
+    source: '/yt/nivaer-ova',
+    destination: `/verktyg/rekryteringstester/prova?typ=matris&${YT_UTM}&utm_campaign=nivaer&utm_content=kommentar`,
+    permanent: false,
+  },
+  // Matrigma, tio uppgifter.
+  {
+    source: '/yt/matrigma10',
+    destination: `/verktyg/rekryteringstester/prova?typ=matris&mitt_test=matrigma&${YT_UTM}&utm_campaign=matrigma10&utm_content=beskrivning`,
+    permanent: false,
+  },
+  {
+    source: '/yt/matrigma10-guide',
+    destination: `/artiklar/matrigma-test?${YT_UTM}&utm_campaign=matrigma10&utm_content=beskrivning`,
+    permanent: false,
+  },
+  {
+    source: '/yt/matrigma10-ova',
+    destination: `/verktyg/rekryteringstester/prova?typ=matris&mitt_test=matrigma&${YT_UTM}&utm_campaign=matrigma10&utm_content=kommentar`,
+    permanent: false,
+  },
+  // Personlighetsfilmen.
+  {
+    source: '/yt/personlighet',
+    destination: `/verktyg/personlighetstest?${YT_UTM}&utm_campaign=personlighet&utm_content=beskrivning`,
+    permanent: false,
+  },
+  {
+    source: '/yt/personlighet-guide',
+    destination: `/artiklar/personlighetstest-jobb-guide?${YT_UTM}&utm_campaign=personlighet&utm_content=beskrivning`,
+    permanent: false,
+  },
+  {
+    source: '/yt/personlighet-ova',
+    destination: `/verktyg/personlighetstest?${YT_UTM}&utm_campaign=personlighet&utm_content=kommentar`,
+    permanent: false,
+  },
+  // MAP-filmen.
+  {
+    source: '/yt/map',
+    destination: `/verktyg/personlighetstest?${YT_UTM}&utm_campaign=map&utm_content=beskrivning`,
+    permanent: false,
+  },
+  {
+    source: '/yt/map-guide',
+    destination: `/artiklar/map-test-personlighetstest?${YT_UTM}&utm_campaign=map&utm_content=beskrivning`,
+    permanent: false,
+  },
+  {
+    source: '/yt/map-ova',
+    destination: `/verktyg/personlighetstest?${YT_UTM}&utm_campaign=map&utm_content=kommentar`,
+    permanent: false,
+  },
+  // I-prov-filmen.
+  {
+    source: '/yt/iprov',
+    destination: `/verktyg/rekryteringstester/prova?typ=iprov&${YT_UTM}&utm_campaign=iprov&utm_content=beskrivning`,
+    permanent: false,
+  },
+  {
+    source: '/yt/iprov-guide',
+    destination: `/artiklar/i-prov?${YT_UTM}&utm_campaign=iprov&utm_content=beskrivning`,
+    permanent: false,
+  },
+  {
+    source: '/yt/iprov-ova',
+    destination: `/verktyg/rekryteringstester/prova?typ=iprov&${YT_UTM}&utm_campaign=iprov&utm_content=kommentar`,
+    permanent: false,
+  },
 ]
 
 const nextConfig: NextConfig = {
