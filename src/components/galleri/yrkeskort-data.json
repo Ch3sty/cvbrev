@@ -249,8 +249,8 @@
   },
   "brev": {
    "namn": "Emma Andersson",
-   "roll": "Sommarjobb som säljare",
-   "mening": "Jag söker sommarjobb som säljare på Gekås Ullared för perioden juni till augusti 2026.",
+   "roll": "Extrajobb som butiksmedarbetare, kvällar och helger",
+   "mening": "Sedan 2022 jobbar jag extra som barista och skiftledare på Café Aroma.",
    "sokvolym": 700
   }
  },
@@ -570,19 +570,7 @@
   }
  },
  "kundtjanst": {
-  "kategori": "service",
-  "cv": {
-   "namn": "Lisa Eriksson",
-   "titel": "Senior Kundtjänstmedarbetare med specialisering i teknisk support",
-   "mening": "Senior kundtjänstmedarbetare med 6+ års erfarenhet från teknisk support och ärendehantering inom e-handel och telekom.",
-   "sokvolym": 1800
-  },
-  "brev": {
-   "namn": "Lisa Eriksson",
-   "roll": "Kundtjänstmedarbetare",
-   "mening": "Under min tid på Elgiganten Kundcenter har jag hanterat upp till 60 kundärenden per dag via telefon, chatt och e-post.",
-   "sokvolym": 250
-  }
+  "kategori": "service"
  },
  "kundradgivare": {
   "kategori": "ekonomi",
@@ -630,19 +618,7 @@
   }
  },
  "hemtjanst": {
-  "kategori": "vard",
-  "cv": {
-   "namn": "Anna Lindgren",
-   "titel": "Hemtjänstpersonal med kontaktmannaskap och ADL-kompetens",
-   "mening": "Erfaren hemtjänstpersonal med 6+ års erfarenhet av personcentrerad omsorg och ADL-stöd i hemmet.",
-   "sokvolym": 1100
-  },
-  "brev": {
-   "namn": "Anna Lindgren",
-   "roll": "Hemtjänstpersonal",
-   "mening": "Jag har arbetat inom hemtjänsten i sex år och besöker idag 8-12 brukare dagligen.",
-   "sokvolym": 200
-  }
+  "kategori": "vard"
  },
  "kock": {
   "kategori": "service",
@@ -1320,18 +1296,6 @@
   }
  },
  "stadare": {
-  "kategori": "service",
-  "cv": {
-   "namn": "Maria Johansson",
-   "titel": "Städare | Kontors- och institutionsstäd, maskinvana och kvalitet",
-   "mening": "Städare med 5 års erfarenhet av kontorsstäd, institutionsstäd och hemstäd.",
-   "sokvolym": 0
-  },
-  "brev": {
-   "namn": "Maria Johansson",
-   "roll": "Städare inom kontors- och institutionsstäd",
-   "mening": "Era värderingar om miljövänlig städning och professionell service stämmer helt överens med hur jag arbetar.",
-   "sokvolym": 240
-  }
+  "kategori": "service"
  }
 }
