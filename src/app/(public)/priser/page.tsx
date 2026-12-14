@@ -116,7 +116,7 @@ const NIVA = {
     premium: 'Avancerad nivå och expertnivå, övningsprov mot klockan, det fördjupade personlighetstestet och hela din testhistorik.',
   },
   brev: {
-    gratis: 'Första brevet, sedan ett i veckan, att läsa och kopiera. De två senaste går att ändra. Nedladdning ingår inte.',
+    gratis: 'Första brevet, sedan ett i veckan, att läsa och kopiera. De två senaste går att ändra. Ett brev laddar du ner gratis, i Linne eller Björk.',
     premium: `Personliga brev utan tak, alla ${BREV_MALL_ANTAL} mallar, nedladdning som PDF eller Word och tonen vald åt dig efter annonsen.`,
   },
   analys: {
@@ -264,7 +264,7 @@ export default function PriserSida() {
       namn: RUM_NAMN.brev,
       tal: FREE_LETTERS_PER_ACCOUNT,
       enhet: `brev ${GRATIS_BREVFONSTER}`,
-      rader: ['Första personliga brevet direkt', 'Alla brev sparas, och de två senaste går att ändra', 'Nedladdning ingår inte'],
+      rader: ['Första personliga brevet direkt', 'Alla brev sparas, och de två senaste går att ändra', 'En nedladdning, i Linne eller Björk'],
     },
     {
       farg: 'jobb',

@@ -307,7 +307,7 @@ describe('skrivregeln för Jobbcoach Premium', () => {
     const c = getPaywallCopy('nedladdning')
     expect(c.title).toBe('Ditt personliga brev är klart')
     expect(c.body).toBe(
-      'Läs och kopiera det fritt. Nedladdning som PDF och Word ingår i Premium, med alla mallar och hela CV-analysen.'
+      'Läs och kopiera det fritt. Ett brev per konto laddar du ner gratis i Linne eller Björk. Fler nedladdningar och alla mallar ingår i Premium, med hela CV-analysen.'
     )
     expect(c.secondary).toBe('Kopiera texten i stället')
   })

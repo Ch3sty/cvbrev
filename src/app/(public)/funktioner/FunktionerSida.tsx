@@ -427,7 +427,7 @@ export default function FunktionerSida() {
           bild={<Brevpar ariaLabel="Exempel: en annons och det personliga brevet som svarar på dess krav" />}
         >
           <Niv
-            gratis="Första brevet, sedan ett i veckan, att läsa och kopiera. De två senaste går att ändra. Nedladdning ingår inte."
+            gratis="Första brevet, sedan ett i veckan, att läsa och kopiera. De två senaste går att ändra. Ett brev laddar du ner gratis, i Linne eller Björk."
             premium={`Personliga brev utan tak, alla ${BREV_MALL_ANTAL} mallar, nedladdning som PDF eller Word och tonen vald åt dig efter annonsen.`}
           />
           <p>{dela(brev.text)[1]}</p>

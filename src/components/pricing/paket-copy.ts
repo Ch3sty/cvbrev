@@ -234,14 +234,14 @@ export const FUNKTIONER = {
       scen: 'brev',
       scenAlt: 'Annonsen blir ditt personliga brev',
       rubrik: 'Personliga brev',
-      sub: ingarGratis('första personliga brevet, sedan ett var sjunde dag. De två senaste går att ändra, nedladdning ingår inte.'),
+      sub: ingarGratis('första personliga brevet, sedan ett var sjunde dag. De två senaste går att ändra, och ett brev laddar du ner gratis i Linne eller Björk.'),
       text: 'Ett personligt brev som faktiskt svarar på annonsen är det som skiljer din ansökan från de tjugo som skickade samma mall. Klistra in annonsen, så skriver vi brevet utifrån ditt CV och det annonsen frågar efter, i den ton du väljer. Redigera, ladda ner som PDF eller Word, skicka.',
       steg: [
         'Klistra in annonsen, eller välj ett matchat jobb.',
         `Välj ton, från professionell till kreativ. I ${PREMIUM} väljer vi åt dig efter annonsen.`,
         'Det personliga brevet svarar på annonsens krav med exempel ur ditt CV.',
         // SEO:s slutbesked punkt 16: steget säger var gratis tar slut.
-        'Redigera, välj mall och skicka. Nedladdning ingår i Premium.',
+        'Redigera, välj mall och skicka. Ett brev laddar du ner gratis, fler ingår i Premium.',
       ],
       ingar: ['allt'],
     },

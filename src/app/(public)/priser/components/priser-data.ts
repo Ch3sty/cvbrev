@@ -173,11 +173,12 @@ export const COMPARISON: ComparisonGroup[] = [
       },
       // Tre nya rader, lydelsen ur nytt-innehall.md (priser, tabellen). Talen
       // och namnen ur brevmallarnas katalog.
+      // Brevets gratisfil (ägarens beslut 2026-12-14): samma regel som CV:t.
       {
         label: 'Nedladdning av brev',
         sub: 'som PDF eller Word',
-        free: NEJ,
-        premium: ja('Ingår', `PDF i alla mallar, Word i ${BREV_WORD_ANTAL}`),
+        free: g('1 gång', `i ${BREV_GRATIS_NAMN}`),
+        premium: ja('Utan tak', `PDF i alla mallar, Word i ${BREV_WORD_ANTAL}`),
       },
       {
         label: 'Brevmallar',

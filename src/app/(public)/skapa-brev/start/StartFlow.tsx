@@ -700,8 +700,8 @@ function DraftGate({
         <div className="sb-panel-kropp">
           <h2 className="p3-h2 sb-klart-rubrik">Ditt brev är klart</h2>
           <p className="sb-klart-text">
-            Skapa ett gratiskonto så får du hela brevet, och vi sparar det åt dig. Vill du ladda ner det som PDF eller Word ingår det i {paketKort()},{' '}
-            {prisPeriod(SALD_PLAN)}.
+            Skapa ett gratiskonto så får du hela brevet, och vi sparar det åt dig. Ett brev laddar du ner gratis som PDF eller Word i Linne eller
+            Björk. Fler nedladdningar ingår i {paketKort()}, {prisPeriod(SALD_PLAN)}.
           </p>
           <ul className="sb-far">
             <li>
@@ -714,7 +714,7 @@ function DraftGate({
             </li>
             <li>
               <span className="sb-far-ikon sb-far-las">{LAS}</span>
-              {`Nedladdning som PDF och Word ingår i ${texter.premium}`}
+              {`Fler nedladdningar och alla mallar ingår i ${texter.premium}`}
             </li>
           </ul>
           <Link

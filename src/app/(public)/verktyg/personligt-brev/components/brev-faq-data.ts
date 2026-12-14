@@ -12,11 +12,11 @@ export const BREV_FAQ_ITEMS = [
   },
   {
     q: 'Kan jag ladda ner brevet som Word-dokument?',
-    a: `Ja, i ${BREV_WORD_ANTAL} av våra ${BREV_MALL_ANTAL} mallar. Alla mallar laddas ner som PDF, och ${BREV_WORD_ANTAL} av dem finns också som Word-fil (.docx), gratismallarna ${BREV_GRATIS_NAMN} inräknade. Nedladdningen ingår i ${paketKort()}, både som PDF och Word. Skicka helst PDF, då ser brevet likadant ut hos rekryteraren. Word väljer du när du vill ändra i filen själv eller när annonsen ber om ett redigerbart format.`,
+    a: `Ja, i ${BREV_WORD_ANTAL} av våra ${BREV_MALL_ANTAL} mallar. Alla mallar laddas ner som PDF, och ${BREV_WORD_ANTAL} av dem finns också som Word-fil (.docx), gratismallarna ${BREV_GRATIS_NAMN} inräknade. Ett brev per konto laddar du ner gratis i ${BREV_GRATIS_NAMN}, som PDF eller Word. Fler nedladdningar ingår i ${paketKort()}. Skicka helst PDF, då ser brevet likadant ut hos rekryteraren. Word väljer du när du vill ändra i filen själv eller när annonsen ber om ett redigerbart format.`,
   },
   {
     q: 'Hur många brev kan jag skapa gratis?',
-    a: `Det första brevet är gratis, sedan skriver du ett nytt i veckan. Allt du skrivit ligger kvar att läsa och kopiera, även på gratisnivån, och de två senaste breven går att ändra. Vill du skriva utan tak och ladda ner breven som PDF och Word ingår det i ${paketKort()}, ${prisPeriod(SALD_PLAN)}.`,
+    a: `Det första brevet är gratis, sedan skriver du ett nytt i veckan. Allt du skrivit ligger kvar att läsa och kopiera, även på gratisnivån, och de två senaste breven går att ändra. Ett brev laddar du ner gratis som PDF eller Word i Linne eller Björk. Vill du skriva utan tak och ladda ner alla dina brev ingår det i ${paketKort()}, ${prisPeriod(SALD_PLAN)}.`,
   },
   {
     q: 'Kommer brevet att kännas som något vi alla skickat in?',

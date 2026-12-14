@@ -171,7 +171,7 @@ export default function PersonligtBrevSida() {
     name: 'Jobbcoach.ai Personligt brev-verktyg',
     url: 'https://www.jobbcoach.ai/verktyg/personligt-brev',
     description:
-      `Skräddarsy personliga brev som matchar jobbannonsen. ${BREV_MALL_ANTAL} mallar, samma som till ditt CV, och fem toner plus automatiskt tonval i ${PREMIUM}. Läsbart för rekryteringssystem (ATS). Nedladdning som PDF, och som Word i ${BREV_WORD_ANTAL} av mallarna, ingår i ${PREMIUM}.`,
+      `Skräddarsy personliga brev som matchar jobbannonsen. ${BREV_MALL_ANTAL} mallar, samma som till ditt CV, och fem toner plus automatiskt tonval i ${PREMIUM}. Läsbart för rekryteringssystem (ATS). Ett brev laddar du ner gratis i Linne eller Björk, och fler nedladdningar som PDF, och som Word i ${BREV_WORD_ANTAL} av mallarna, ingår i ${PREMIUM}.`,
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web browser',
     offers: {
@@ -223,7 +223,7 @@ export default function PersonligtBrevSida() {
         position: 4,
         name: 'Kopiera eller ladda ner brevet',
         text:
-          `Brevet sparas av sig självt i ditt konto. Kopiera texten direkt, eller ladda ner det med ${PREMIUM}: PDF i alla mallar, Word i ${BREV_WORD_ANTAL} av dem.`,
+          `Brevet sparas av sig självt i ditt konto. Kopiera texten direkt, eller ladda ner det. Ett brev per konto laddar du ner gratis i Linne eller Björk, och med ${PREMIUM} laddar du ner utan tak: PDF i alla mallar, Word i ${BREV_WORD_ANTAL} av dem.`,
       },
     ],
   }
@@ -372,8 +372,8 @@ export default function PersonligtBrevSida() {
                     <Ikon namn="las" />
                   </span>
                   <span>
-                    <b>{`Nedladdning som PDF och Word ingår i ${PREMIUM}`}</b>
-                    <small>Att läsa och kopiera texten är gratis.</small>
+                    <b>{`Fler nedladdningar som PDF och Word ingår i ${PREMIUM}`}</b>
+                    <small>Ett brev laddar du ner gratis i Linne eller Björk. Att läsa och kopiera texten är alltid gratis.</small>
                   </span>
                 </li>
               </ul>
@@ -629,7 +629,7 @@ export default function PersonligtBrevSida() {
                 <p>
                   <Chip typ="premium">Premium</Chip>
                 </p>
-                <p>Nedladdningen ingår i {PREMIUM}. Word när annonsen vill ha ett format du kan ändra i.</p>
+                <p>Ett brev per konto laddar du ner gratis i Linne eller Björk. Fler nedladdningar ingår i {PREMIUM}. Word när annonsen vill ha ett format du kan ändra i.</p>
               </div>
               <div className="pb-kort-mork">
                 <h3 className="p3-h3">{PRIS}</h3>
@@ -686,7 +686,7 @@ export default function PersonligtBrevSida() {
             lapp
             gratis
             rubrik="Ditt nästa brev tar tre minuter, inte tre timmar."
-            text={`Första brevet är gratis och kräver ingen kortuppgift, sedan ett var sjunde dag. Personliga brev utan tak, alla mallar och nedladdning som PDF och Word ingår i ${PREMIUM}.`}
+            text={`Första brevet är gratis och kräver ingen kortuppgift, sedan ett var sjunde dag. Ett brev laddar du ner gratis i Linne eller Björk. Personliga brev utan tak, alla mallar och nedladdning utan tak som PDF och Word ingår i ${PREMIUM}.`}
             uppsagning
             knapp={
               <>
