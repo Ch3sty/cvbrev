@@ -5,4 +5,7 @@
  */
 import type { SvepOmdirigering } from './svep-typer'
 
-export const OMDIRIGERINGAR_SVEP_A: SvepOmdirigering[] = []
+export const OMDIRIGERINGAR_SVEP_A: SvepOmdirigering[] = [
+  // Strukturen i fyra delar har flyttat till mallsidan (avstämningen 5.1).
+  { source: '/artiklar/personligt-brev-mall-gratis', destination: '/personligt-brev-mallar', permanent: true },
+]

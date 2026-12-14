@@ -1,0 +1,169 @@
+/* /personligt-brev-mallar (brevskissen version 4, docs/design/skiss-brevmallar-och-exempelbilder-2026-12-14.html). Prefix pbm-. Färgerna är sidans (plommon). */
+.pbm-hjalte-bild { display: none; }
+.pbm-filter { display: flex; gap: 8px; margin-top: 14px; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; padding-bottom: 4px; }
+.pbm-filter::-webkit-scrollbar { display: none; }
+.pbm-filter a { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 13px; border-radius: 12px; background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.2); border-bottom-width: 4px; font-size: 14px; font-weight: 700; text-decoration: none; color: var(--vagg-ink); white-space: nowrap; }
+.pbm-filter a b { font-weight: 500; color: var(--vagg-mjuk); }
+.pbm-filter a[aria-current="true"] { background: var(--papper, #fff); border-color: var(--kant-stark); color: var(--ink-1); }
+.pbm-filter a[aria-current="true"] b { color: var(--ink-3); }
+.pbm-filter svg { width: 16px; height: 16px; }
+@media (min-width: 900px) {
+  .pbm-hjalte { padding-block: 26px 30px; }
+  .pbm-hjalte::before { right: -160px; top: -260px; width: 720px; height: 720px; }
+  .pbm-hjalte-rad { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 40px; align-items: center; }
+  .pbm-sida h1 { font-size: 62px; margin-top: 18px; }
+  .pbm-under { font-size: 20px; margin-top: 16px !important; }
+  .pbm-hjalte-bild { display: block; position: relative; height: 250px; }
+  .pbm-filter { margin-top: 26px; margin-inline: 0; padding-inline: 0; flex-wrap: wrap; overflow: visible; }
+  .pbm-filter a { min-height: 44px; font-size: 14.5px; padding: 0 15px; }
+}
+.pbm-fan img { position: absolute; width: 150px; border-radius: 4px; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 6px 0 rgba(0,0,0,.25); background: #fff; }
+.pbm-fan .f1 { left: 4%; top: 34px; transform: rotate(-9deg); }
+.pbm-fan .f2 { left: 26%; top: 6px; transform: rotate(-3deg); z-index: 2; width: 170px; }
+.pbm-fan .f3 { left: 50%; top: 22px; transform: rotate(4deg); z-index: 3; width: 176px; }
+.pbm-fan .f4 { left: 71%; top: 52px; transform: rotate(10deg); }
+.pbm-fan-par { position: absolute; z-index: 4; left: 44%; top: 196px; transform: rotate(-2deg); background: var(--koppar); color: var(--koppar-text); font-weight: 800; font-size: 13.5px; padding: 6px 12px; border-radius: 10px; box-shadow: 0 4px 0 var(--koppar-klack); white-space: nowrap; }
+@media (min-width: 900px) {
+  .pbm-jc { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: 40px; padding: 26px 32px; margin-block: 6px; }
+  .pbm-jc h3 { font-size: 28px; }
+  .pbm-jc-steg { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .pbm-jc-steg li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .pbm-jc-bild { max-width: 470px; justify-self: end; width: 100%; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); }
+  .pbm-jc-form { font-size: 12px; }
+  .pbm-jc-ark .kr { font-size: 8.4px; }
+}
+.pbm-fh-jc { font-size: 13px !important; color: var(--ink-3) !important; margin-top: -2px !important; }
+.pbm-prem { margin-top: 26px; display: grid; gap: 16px; padding: 22px; border-radius: 22px; background: var(--vagg-3); color: var(--vagg-ink); }
+.pbm-prem p { color: var(--vagg-mjuk); font-size: 15px; }
+.pbm-prem .pbm-ey { color: var(--koppar-ljus); }
+.pbm-prem .pbm-prem-rubrik { font-family: var(--disp); font-weight: 700; font-size: 21px; line-height: 1.2; color: var(--vagg-ink) !important; margin-top: 6px !important; }
+@media (min-width: 900px) { .pbm-prem { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 30px 36px; margin-top: 40px; } .pbm-prem .pbm-prem-rubrik { font-size: 26px; } }
+.pbm-text { font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+.pbm-text + .pbm-text { margin-top: 12px; }
+@media (min-width: 900px) {
+  .pbm-sekt { padding-block: 104px; }
+  .pbm-sida h2 { font-size: 46px; }
+  .pbm-varde { font-size: 20px; }
+}
+
+/* CV och brev i samma design */
+.pbm-samma { display: grid; gap: 30px; }
+.pbm-parbild { position: relative; height: 330px; margin-top: 46px; }
+.pbm-parbild img { position: absolute; width: 48%; border-radius: 4px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 8px 0 var(--kant); }
+.pbm-parbild .p-cv { left: 2%; top: 22px; transform: rotate(-4deg); }
+.pbm-parbild .p-brev { right: 2%; top: 0; transform: rotate(3deg); }
+.pbm-parbild .p-lapp { position: absolute; z-index: 3; left: 50%; top: -44px; transform: translateX(-50%) rotate(-2deg); background: var(--koppar); color: var(--koppar-text); font-weight: 800; font-size: 13.5px; padding: 7px 12px; border-radius: 10px; box-shadow: 0 4px 0 var(--koppar-klack); white-space: nowrap; }
+.pbm-parbild .p-namn { position: absolute; z-index: 3; bottom: 0; font-family: var(--disp); font-weight: 700; font-size: 14px; background: var(--papper, #fff); border: 2px solid var(--kant); border-radius: 10px; padding: 4px 10px; }
+.pbm-bockar { display: grid; gap: 12px; margin-top: 20px !important; }
+.pbm-bockar li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 16px; color: var(--ink-1); }
+.pbm-bockar i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--vagg); color: var(--vagg-ink); }
+.pbm-bockar svg { width: 15px; height: 15px; }
+.pbm-bockar span { padding-top: 2px; }
+.pbm-lankrad { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-top: 24px; }
+.pbm-tlank { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
+.pbm-minipar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 26px !important; }
+.pbm-minipar li { display: grid; gap: 6px; min-width: 0; }
+.pbm-minipar .mp { position: relative; aspect-ratio: 1.05; border-radius: 12px; background: var(--ton); overflow: hidden; }
+.pbm-minipar .mp img { position: absolute; width: 56%; top: 10%; border-radius: 2px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+.pbm-minipar .mp img:first-child { left: 8%; transform: rotate(-4deg); }
+.pbm-minipar .mp img:last-child { right: 8%; transform: rotate(4deg); }
+.pbm-minipar b { font-family: var(--disp); font-size: 14px; }
+@media (min-width: 900px) {
+  .pbm-samma { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 72px; align-items: center; }
+  .pbm-parbild { height: 470px; }
+  .pbm-parbild .p-lapp { top: -48px; font-size: 15px; }
+}
+
+/* fyra delar */
+.pbm-fyra { display: grid; gap: 28px; margin-top: 28px; }
+.pbm-ark { position: relative; background: #fff; border-radius: 6px; padding: 24px 22px 28px; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 10px 0 var(--kant-stark); font-family: var(--brev-sans); font-size: 11.5px; line-height: 1.55; color: #2a2a2a; }
+.pbm-ark .a-namn { font-family: var(--brev-serif); font-size: 26px; line-height: 1.1; color: #1a1a1a; }
+.pbm-ark .a-titel { color: #1F3A5F; font-size: 13px; margin-top: 4px; }
+.pbm-ark .a-kontakt { color: #666; font-size: 10.5px; margin-top: 6px; padding-bottom: 12px; border-bottom: 1px solid #ddd; }
+.pbm-ark .a-datum { color: #666; margin-top: 12px; }
+.pbm-ark .a-mott { margin-top: 10px; }
+.pbm-ark .a-mott b { color: #1a1a1a; }
+.pbm-ark .a-rubrik { font-family: var(--brev-serif); font-weight: 700; color: #1F3A5F; font-size: 14px; margin-top: 12px; }
+.pbm-ark p { margin-top: 8px !important; }
+.pbm-del { position: relative; border-radius: 8px; padding: 2px 6px; margin-inline: -6px; }
+.pbm-del[data-aktiv] { background: var(--koppar-mjuk); box-shadow: 0 0 0 2px var(--koppar); }
+.pbm-nr { position: absolute; left: -34px; top: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--vagg); color: var(--vagg-ink); font: 800 13px/24px var(--disp); text-align: center; }
+.pbm-del[data-aktiv] .pbm-nr { background: var(--koppar); color: var(--koppar-text); }
+.pbm-ark-ram { padding-left: 34px; }
+.pbm-delar { display: grid; gap: 10px; counter-reset: d; }
+.pbm-delar li { background: var(--papper, #fff); border: 2px solid var(--kant); border-bottom-width: 5px; border-radius: 18px; padding: 16px 18px; cursor: pointer; }
+.pbm-delar li[data-aktiv] { border-color: var(--koppar); }
+.pbm-delar h3 { display: flex; align-items: center; gap: 10px; font-family: var(--disp); font-weight: 700; font-size: 18px; line-height: 1.2; }
+.pbm-delar h3 i { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--vagg); color: var(--vagg-ink); font: 800 13px/26px var(--disp); text-align: center; font-style: normal; }
+.pbm-delar li[data-aktiv] h3 i { background: var(--koppar); color: var(--koppar-text); }
+.pbm-delar p { margin-top: 8px !important; font-size: 15px; color: var(--ink-2); line-height: 1.5; }
+/* omskrivningen: en remsa ur brevet i Linnes typsnitt, med rekryterarens penna */
+.pbm-dold { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pbm-rev { margin: 14px 0 0 !important; display: grid; gap: 4px; }
+.pbm-rev-papper { position: relative; background: #fff; border-radius: 4px; padding: 16px 18px 18px 30px; font-family: var(--brev-sans); font-size: 14.5px; line-height: 1.6; color: #2a2a2a; box-shadow: 0 0 0 1px rgba(0,0,0,.07), 0 5px 0 var(--kant); transform: rotate(-0.6deg); }
+.pbm-rev-ut { margin: 0 !important; color: #8A8580; }
+.pbm-rev-ut s { text-decoration: line-through; text-decoration-color: var(--koppar); text-decoration-thickness: 2px; }
+.pbm-rev-in { position: relative; margin: 10px 0 0 !important; color: #1a1a1a; }
+.pbm-rev-in ins { text-decoration: none; background: linear-gradient(transparent 62%, var(--koppar-mjuk) 62%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.pbm-rev-caret { position: absolute; left: -20px; top: 6px; font: 700 22px/1 cursive; color: var(--koppar); }
+.pbm-rev-not { display: flex; align-items: flex-start; gap: 4px; padding-left: 26px; font: 700 21px/1.15 'Segoe Print', cursive; color: var(--koppar-ink); transform: rotate(-1.5deg); }
+.pbm-rev-pil { width: 40px; height: 27px; flex: none; transform: rotate(40deg); margin-top: -12px; }
+@media (min-width: 900px) {
+  .pbm-rev { grid-template-columns: minmax(0, 1fr) 150px; gap: 14px; align-items: center; }
+  .pbm-rev-papper { font-size: 14.5px; }
+  .pbm-rev-not { flex-direction: column; padding-left: 0; font-size: 22px; transform: rotate(-3deg); }
+  .pbm-rev-pil { width: 54px; height: 36px; transform: none; margin: 0 0 4px -18px; order: -1; }
+}
+@media (min-width: 900px) {
+  .pbm-fyra { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 64px; margin-top: 48px; align-items: start; }
+  .pbm-ark { padding: 40px 44px 48px; font-size: 13px; position: sticky; top: 24px; }
+  .pbm-ark .a-namn { font-size: 34px; }
+  .pbm-ark .a-rubrik { font-size: 16px; }
+  .pbm-delar li { padding: 20px 24px; }
+  .pbm-delar h3 { font-size: 21px; }
+}
+
+.pbm-jcdel { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; align-items: baseline; margin-top: 12px !important; padding-top: 11px; border-top: 1.5px dashed var(--kant-stark); font-size: 13.5px !important; line-height: 1.45; color: var(--ink-2) !important; }
+.pbm-jcdel b { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ton-ink); white-space: nowrap; }
+.pbm-jcdel b svg { width: 15px; height: 15px; }
+.pbm-fyra-fot { display: grid; gap: 14px; margin-top: 26px; padding-top: 20px; border-top: 2px solid var(--kant-stark); }
+.pbm-fyra-fot-rubrik { font-family: var(--disp); font-weight: 700; font-size: 19px; line-height: 1.25; color: var(--ink-1); text-wrap: balance; }
+.pbm-fyra-fot-fin { margin-top: 8px !important; font-size: 14px; line-height: 1.5; color: var(--ink-3); max-width: 70ch; }
+.pbm-fyra-fot .gk-knapp { justify-self: start; }
+@media (min-width: 900px) {
+  .pbm-jcdel { font-size: 14px !important; }
+  .pbm-fyra-fot { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 40px; margin-top: 48px; padding-top: 28px; }
+  .pbm-fyra-fot-rubrik { font-size: 22px; }
+}
+/* en väg: Jobbcoachens förslag */
+.pbm-jcdel b.du { color: var(--ink-1); }
+.pbm-artiklar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 24px; }
+.pbm-art { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; text-decoration: none; background: var(--papper, #fff); border: 2px solid var(--kant); border-bottom-width: 5px; border-radius: 18px; padding: 8px; }
+.pbm-art img { width: 112px; aspect-ratio: 3/2; object-fit: cover; border-radius: 11px; }
+.pbm-art b { font-family: var(--disp); font-weight: 700; font-size: 16px; line-height: 1.2; display: block; }
+.pbm-art span { font-size: 13px; color: var(--ink-3); }
+@media (min-width: 900px) {
+  .pbm-artiklar { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 40px; }
+  .pbm-art { grid-template-columns: minmax(0, 1fr); padding: 10px 10px 16px; }
+  .pbm-art img { width: 100%; }
+  .pbm-art div { padding: 4px 8px 0; }
+  .pbm-art b { font-size: 18px; }
+
+/* Grunden för sidans egna block (skissens .m-sida nollställer marginaler). */
+:where(.pbm-samma, .pbm-fyra, .pbm-fyra-fot, .pbm-artiklar, .pbm-guide) :where(h2, h3, p, ul, ol, figure) { margin: 0; padding: 0; }
+:where(.pbm-samma, .pbm-fyra, .pbm-artiklar) :where(ul, ol) { list-style: none; }
+.pbm-delar li { list-style: none; }
+.pbm-delar li:focus-visible { outline: 3px solid var(--koppar); outline-offset: 2px; }
+.pbm-ark p { margin-top: 8px; }
+.pbm-guide { max-width: 760px; }
+.pbm-guide h3 { margin-top: 30px; font-family: var(--disp); font-weight: 800; font-size: 21px; line-height: 1.2; letter-spacing: -0.015em; color: var(--ink-1); }
+.pbm-guide p, .pbm-guide li { font-size: 16.5px; line-height: 1.65; color: var(--ink-2); }
+.pbm-guide p { margin-top: 12px; }
+.pbm-guide ul { margin-top: 12px; padding-left: 22px; display: grid; gap: 8px; }
+.pbm-guide a { color: var(--ton-ink); text-decoration: underline; text-underline-offset: 3px; }
+.pbm-guide blockquote { margin: 14px 0 0; padding: 14px 18px; border-left: 4px solid var(--kant-stark); background: var(--papper, #fff); border-radius: 0 12px 12px 0; font-family: var(--brev-sans, Lato, Calibri, Inter, sans-serif); font-size: 15.5px; line-height: 1.6; color: #2a2a2a; }
+.pbm-guide table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 15px; background: var(--papper, #fff); border-radius: 14px; overflow: hidden; }
+.pbm-guide th, .pbm-guide td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--kant); vertical-align: top; }
+.pbm-guide th { font-weight: 700; color: var(--ink-1); background: var(--ton); }
+.pbm-tabell { overflow-x: auto; }
+.pbm-hjalte-bild .pbm-fan { position: relative; height: 100%; }

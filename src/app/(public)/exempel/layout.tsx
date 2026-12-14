@@ -27,8 +27,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://www.jobbcoach.ai/exempel',
   },
+  // SEO-svepet december 2026 (avstämningen 2026-12-14, 6 spår A punkt 2):
+  // /exempel är en mellansida. Den följs men indexeras inte och står inte i
+  // sajtkartan; brödsmulorna går via kategorisidorna i stället.
   robots: {
-    index: true,
+    index: false,
     follow: true,
   },
 }

@@ -3,8 +3,18 @@
  * Speglar yrkes-listan i /cv-exempel/[yrke] och /personligt-brev-exempel/[yrke].
  */
 
-export const TOTAL_CV_YRKEN = 89
-export const TOTAL_BREV_YRKEN = 89
+import { CV_GALLERI, BREV_GALLERI } from './galleri-data'
+
+/**
+ * Yrkessidor som slås ihop med 301 i SEO-svepet december 2026
+ * (docs/seo-avstamning-2026-12-14.md, avsnitt 5.1). De räknas inte och står
+ * inte i gallerierna. Samma lista som SAMMANSLAGNA i src/components/galleri/data.ts.
+ */
+export const SAMMANSLAGNA_SLUGS: readonly string[] = ['hemtjanst', 'kundtjanst', 'stadare']
+
+/** Antalen läses ur galleridatan, aldrig skrivna för hand. */
+export const TOTAL_CV_YRKEN = CV_GALLERI.filter((y) => !SAMMANSLAGNA_SLUGS.includes(y.slug)).length
+export const TOTAL_BREV_YRKEN = BREV_GALLERI.filter((y) => !SAMMANSLAGNA_SLUGS.includes(y.slug)).length
 export const TOTAL_EXEMPEL = TOTAL_CV_YRKEN + TOTAL_BREV_YRKEN
 
 // Kategori-konstanter

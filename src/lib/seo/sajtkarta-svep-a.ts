@@ -5,7 +5,17 @@
  */
 import type { SvepSajtkarta } from './svep-typer'
 
-export const sajtkartaSvepA: SvepSajtkarta = () => []
+/** Dagen sidorna i spår A senast ändrades (svepet), inte byggdatumet. */
+const ANDRAD = new Date('2026-12-15')
+
+export const sajtkartaSvepA: SvepSajtkarta = (baseUrl) => [
+  {
+    url: `${baseUrl}/personligt-brev-mallar`,
+    lastModified: ANDRAD,
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  },
+]
 
 /** Sökvägar (utan bas-URL) som inte ska stå i sajtkartan, till exempel noindex-sidor. */
 export const UTESLUTNA_SVEP_A: string[] = [
