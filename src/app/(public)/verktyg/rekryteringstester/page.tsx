@@ -50,6 +50,7 @@ import {
 import { MedKampanjPris } from '@/components/kampanj/Kampanj'
 import MattLank from '@/components/publikt/MattLank'
 import ProvUtfall from '@/components/artiklar/ProvUtfall'
+import ArtikelProv from '@/components/artiklar/prov/ArtikelProv'
 import { TESTTAL } from '@/components/publikt/testtal'
 import { ANTAL_TESTTYPER, GRATIS_TESTRAD_PROV, GRUNDNIVAN_ALLA_DAG, TESTTYPER_ORD } from '@/lib/plans/gratis-copy'
 import Bankbredd from '@/components/publikt/Bankbredd'
@@ -748,6 +749,22 @@ export default function RekryteringstesterSida() {
           lyft
         />
 
+        {/* Tillägg 2026-12-14 (väg a, docs/seo-avstamning-2026-12-14.md 5.5): provet spelas här.
+            Uppgift 1 ritas på servern med hubbens fasta frö, svaret startar provet i rutan,
+            och resultatet visar andel rätt och nivå. /prova står kvar som noindex. */}
+        <Lyft id="provet" etikett="Gör provet här">
+          <div className="rt-hubbprov">
+            <p className="p3-ey">Gratis rekryteringstest utan konto</p>
+            <ArtikelProv
+              typ="matris"
+              slug="rekryteringstester-hubb"
+              visaNiva
+              sourcePage="/verktyg/rekryteringstester"
+              text={`Ett begåvningstest i matrislogik med ${PROV_N} uppgifter. Svara på den första här, så fortsätter provet. Efteråt ser du andel rätt, din nivå och förklaringen till en av uppgifterna.`}
+            />
+          </div>
+        </Lyft>
+
         {/* 2. Provet utan konto: typvalet startar provet med vald typ */}
         <Lyft id="prova" etikett="Prova utan konto">
           <div className="rt-prov">
@@ -1149,6 +1166,10 @@ export default function RekryteringstesterSida() {
                   Resultatet är mer än fem staplar. Du ser vad rekryteraren lägger märke till först, hur profilen läses mot sex vanliga
                   kravprofiler, vilka frågor du lär få på intervjun och hur du kan svara. Varje dimension får sina styrkor, det att vara
                   medveten om och var du kommer till din rätt i arbetslivet.
+                </p>
+                <p>
+                  {/* Tillägg 2026-12-14, plan personlighetstest länk 12. */}
+                  Börja med vårt <TextLank href="/verktyg/personlighetstest">personlighetstest</TextLank>, tjugo påståenden utan konto.
                 </p>
                 <ul className="rt-tretest" aria-label="Tre nivåer av personlighetstestet">
                   <li>

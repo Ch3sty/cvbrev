@@ -5,7 +5,8 @@ export const metadata: Metadata = {
   title:
     'Rekryteringstester: öva logik, I-provet och mer gratis',
   description:
-    'Öva på matrislogik, deduktivt, verbalt, numeriskt, talserier, spatial förmåga och ordförråd, och inför I-provet. Grundnivån är gratis, ingen kortuppgift.',
+    // Ny description 2026-12-14 (SEO, avstämningen 1.4). Titeln byts först 14 dagar efter pushen.
+    'Öva på rekryteringstester gratis: gör ett begåvningstest direkt på sidan utan konto och se nivå och andel rätt. Matris, verbalt, numeriskt med flera.',
   keywords: [
     'rekryteringstester',
     'logiska tester',

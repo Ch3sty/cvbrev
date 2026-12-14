@@ -309,3 +309,14 @@
 .rt-tjugo { grid-template-columns: 1fr; gap: 8px; }
 /* Guidernas glyfer: vita på den mörka brickan. */
 .rt-guide .p3-dorr { color: #fff; }
+
+/* ---------- provet på hubben (väg a, 2026-12-14) ---------- */
+.rt-hubbprov { display: grid; gap: 12px; max-width: 760px; margin: 0 auto; }
+.rt-hubbprov .art-prov-text { margin: 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.5; }
+.prov3-niva { margin-top: 8px; display: grid; gap: 8px; }
+.prov3-niva-tal { margin: 0; font-size: 15px; color: var(--ink-2); }
+.prov3-niva-tal b { font-family: var(--font-sess-display); font-size: 20px; color: var(--ink-1); }
+.prov3-niva-skala { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; max-width: 360px; }
+.prov3-niva-skala li { text-align: center; font-size: 12.5px; line-height: 1.2; padding: 7px 4px; border-radius: 10px; border: 2px solid var(--sess-kant, var(--kant)); color: var(--ink-3); background: var(--papper); }
+.prov3-niva-skala li[data-aktiv] { border-color: var(--ink-1); color: var(--ink-1); font-weight: 700; }
+.prov3-niva-not { margin: 0; font-size: 13px; line-height: 18px; color: var(--ink-3); max-width: 46ch; }

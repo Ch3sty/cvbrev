@@ -34,6 +34,13 @@ import ProvUppgiftVy from '@/components/publikt/prov/ProvUppgiftVy'
 import { franMatris, franPublika, oppenPost, varmProvet, type MatrisFraga, type ProvPost } from '@/components/publikt/prov/provPost'
 import { PROV3, PROV_RAM } from '@/components/publikt/prov/prov-copy'
 import { useArtikelProv, type ArtikelProvLage } from './useArtikelProv'
+import { PROV_NIVAER, provAndel, provNiva, rattForHog } from './provNiva'
+
+/** Hubbens tillval (väg a): andel rätt och nivå i resultatet, och sidan resultatet hör till. */
+interface HubbVal {
+  visaNiva?: boolean
+  sourcePage?: string
+}
 
 export type { MatrisFraga }
 
@@ -41,13 +48,13 @@ const A = PROV_RAM.artikel
 const P3 = PROV3
 const TOMT: Record<string, VnUnderlag> = {}
 
-export function MatrisProv({ slug, forsta }: { slug: string; forsta: MatrisFraga }) {
+export function MatrisProv({ slug, forsta, visaNiva, sourcePage }: { slug: string; forsta: MatrisFraga } & HubbVal) {
   const las = useCallback((d: Record<string, unknown>) => (Array.isArray(d.questions) ? (d.questions as MatrisFraga[]) : []), [])
   const rutnat = useCallback((q: MatrisFraga) => q.grid, [])
   const { lage, svara } = useArtikelProv<MatrisFraga>({ typ: 'matris', slug, total: 5, lasUppgifter: las, rutnatFor: rutnat })
   const forstaPost = useMemo(() => franMatris(forsta), [forsta])
   const poster = useMemo(() => lage.uppgifter.map(franMatris), [lage.uppgifter])
-  return <ProvRuta typ="matris" slug={slug} lage={lage} svara={svara} forsta={forstaPost} poster={poster} deltest={[]} underlag={TOMT} />
+  return <ProvRuta typ="matris" slug={slug} lage={lage} svara={svara} forsta={forstaPost} poster={poster} deltest={[]} underlag={TOMT} visaNiva={visaNiva} sourcePage={sourcePage} />
 }
 
 export function TypProv({
@@ -55,12 +62,14 @@ export function TypProv({
   slug,
   forsta,
   underlag: forstaUnderlag,
+  visaNiva,
+  sourcePage,
 }: {
   typ: NyProvTyp
   slug: string
   forsta: PublikUppgift
   underlag: Record<string, VnUnderlag>
-}) {
+} & HubbVal) {
   const las = useCallback((d: Record<string, unknown>) => (Array.isArray(d.uppgifter) ? (d.uppgifter as PublikUppgift[]) : []), [])
   const { lage, svara, extra } = useArtikelProv<PublikUppgift>({ typ, slug, total: provAntal(typ), lasUppgifter: las })
   const extraUnderlag = extra.underlag as Record<string, VnUnderlag> | undefined
@@ -72,7 +81,7 @@ export function TypProv({
   const allaUnderlag = useMemo(() => ({ ...forstaUnderlag, ...(extraUnderlag ?? {}) }), [forstaUnderlag, extraUnderlag])
   const deltest = useMemo(() => (lage.uppgifter.length ? lage.uppgifter : [forsta]).map((u) => u.deltest ?? null), [lage.uppgifter, forsta])
   if (!forstaPost) return null
-  return <ProvRuta typ={typ} slug={slug} lage={lage} svara={svara} forsta={forstaPost} poster={poster} deltest={deltest} underlag={allaUnderlag} />
+  return <ProvRuta typ={typ} slug={slug} lage={lage} svara={svara} forsta={forstaPost} poster={poster} deltest={deltest} underlag={allaUnderlag} visaNiva={visaNiva} sourcePage={sourcePage} />
 }
 
 /* ------------------------------------------------------------ rutan */
@@ -96,6 +105,8 @@ function ProvRuta<U>({
   poster,
   deltest,
   underlag,
+  visaNiva,
+  sourcePage,
 }: {
   typ: ProvTyp
   slug: string
@@ -105,17 +116,17 @@ function ProvRuta<U>({
   forsta: ProvPost
   poster: ProvPost[]
   deltest: (string | null)[]
-}) {
+} & HubbVal) {
   const [vald, setVald] = useState<number | null>(null)
 
   if (lage.fas === 'resultat' && lage.resultat && lage.token) {
-    return <ProvResultatRuta typ={typ} slug={slug} resultat={lage.resultat} token={lage.token} poster={poster} underlag={underlag} />
+    return <ProvResultatRuta typ={typ} slug={slug} resultat={lage.resultat} token={lage.token} poster={poster} underlag={underlag} visaNiva={visaNiva} sourcePage={sourcePage} />
   }
   // Sista svaret är skickat och rättningen pågår: resultatets ruta står
   // direkt i sin slutliga storlek, utan tal och märken, så att artikeln
   // under rutan inte flyttar när svaret kommer (slutkontrollen omgång 2, CLS 0).
   if (lage.fas === 'pagar' && lage.laddar && lage.index + 1 >= lage.total && lage.token) {
-    return <ProvResultatRuta typ={typ} slug={slug} resultat={null} token={lage.token} poster={poster} underlag={underlag} total={lage.total} />
+    return <ProvResultatRuta typ={typ} slug={slug} resultat={null} token={lage.token} poster={poster} underlag={underlag} total={lage.total} visaNiva={visaNiva} sourcePage={sourcePage} />
   }
 
   const post = lage.fas === 'forsta' ? forsta : (poster[lage.index] ?? forsta)
@@ -189,9 +200,13 @@ export function ProvResultatRuta({
   poster,
   underlag,
   total: totalIn,
+  visaNiva = false,
+  sourcePage,
 }: {
   typ: ProvTyp
   slug: string
+  visaNiva?: boolean
+  sourcePage?: string
   /** Null medan rättningen pågår. */
   resultat: ProvaResultat | null
   token: string
@@ -210,6 +225,11 @@ export function ProvResultatRuta({
           <div className="min-w-0">
             <p className="res-ey text-ink-3">{P3.artikel.eyebrow(typ)}</p>
             <p className="prov3-art-tal invisible">{A.huvudtal(0, total)}</p>
+            {visaNiva ? (
+              <div className="invisible" aria-hidden="true">
+                <ProvNivaRad ratt={0} antal={total} />
+              </div>
+            ) : null}
             <p className="mt-1 max-w-[46ch] text-sm leading-5 text-ink-2" aria-live="polite">
               {A.rattar}
               <span className="invisible" aria-hidden="true">
@@ -245,7 +265,7 @@ export function ProvResultatRuta({
   }
 
   const { variant, antalFel, oppenIndex, lasta, felSet } = sparrLage(resultat)
-  const d: SparrData = { typ, variant, antalFel, antal: total, ratt: resultat.score, lasta, token, ktx, sourcePage: `/artiklar/${slug}`, cta: 'artikel-prov-gate' }
+  const d: SparrData = { typ, variant, antalFel, antal: total, ratt: resultat.score, lasta, token, ktx, sourcePage: sourcePage ?? `/artiklar/${slug}`, cta: 'artikel-prov-gate' }
   const S = P3.sparr
   const missar = variant === 'noll' ? [] : lasta
   return (
@@ -254,6 +274,7 @@ export function ProvResultatRuta({
         <div className="min-w-0">
           <p className="res-ey text-ink-3">{P3.artikel.eyebrow(typ)}</p>
           <p className="prov3-art-tal">{A.huvudtal(resultat.score, total)}</p>
+          {visaNiva ? <ProvNivaRad ratt={resultat.score} antal={total} /> : null}
           <p className="mt-1 max-w-[46ch] text-sm leading-5 text-ink-2">{P3.artikel.mening(variant, resultat.fel)}</p>
         </div>
         <ol className="prov3-art-brickor" style={{ ['--kol' as string]: total }} role="img" aria-label={brickorText(resultat.fel, total)}>
@@ -331,6 +352,37 @@ export function ProvResultatRuta({
         </div>
         <Villkorsrad className="mt-4" />
       </section>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------ hubbens nivårad */
+
+/**
+ * Andel rätt och nivå efter provet på hubben (väg a). Nivån visas som en
+ * trestegsskala med det egna steget markerat, och en rad säger vad som krävs
+ * för nästa steg (regeln: ett tal förklaras).
+ */
+function ProvNivaRad({ ratt, antal }: { ratt: number; antal: number }) {
+  const niva = provNiva(ratt, antal)
+  const hog = rattForHog(antal)
+  return (
+    <div className="prov3-niva" data-prov-niva={niva}>
+      <p className="prov3-niva-tal">
+        <b>{provAndel(ratt, antal)} %</b> rätt
+      </p>
+      <ol className="prov3-niva-skala" aria-label={`Nivå: ${niva.toLowerCase()}`}>
+        {PROV_NIVAER.map((n) => (
+          <li key={n} data-aktiv={n === niva ? '' : undefined}>
+            {n}
+          </li>
+        ))}
+      </ol>
+      <p className="prov3-niva-not">
+        {niva === 'Hög'
+          ? `${hog} rätt eller fler av ${antal} ger nivån hög. Nivåkollen i kontot mäter var du står på skalan 1 till 10.`
+          : `${hog} rätt av ${antal} ger nivån hög. Nivåkollen i kontot mäter var du står på skalan 1 till 10.`}
+      </p>
     </div>
   )
 }

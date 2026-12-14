@@ -28,18 +28,37 @@ const TEXT: Partial<Record<ProvTyp, string>> = {
 }
 const TEXT_ANNARS = 'Svara på uppgiften här, så fortsätter provet med fyra till. Efteråt ser du vilka du hade rätt och fel på, och hela förklaringen till en av uppgifterna.'
 
-export default function ArtikelProv({ typ, slug, cluster }: { typ: string; slug: string; cluster?: CtaCluster }) {
+/**
+ * visaNiva och sourcePage används av /verktyg/rekryteringstester (väg a,
+ * svepet 2026-12-14): provet spelas på hubben med andel rätt och nivå i
+ * resultatet. I artiklarna är båda av, och rutan är som förut.
+ */
+export default function ArtikelProv({
+  typ,
+  slug,
+  cluster,
+  visaNiva = false,
+  sourcePage,
+  text,
+}: {
+  typ: string
+  slug: string
+  cluster?: CtaCluster
+  visaNiva?: boolean
+  sourcePage?: string
+  text?: string
+}) {
   if (!arProvTyp(typ)) return null
   let innehall: React.ReactNode = null
   if (typ === 'matris') {
     const seed = artikelSeedMatris(slug)
     const q = questionsForToken(seed, BANK_VERSION)[0]
     if (!q) return null
-    innehall = <MatrisProv slug={slug} forsta={toPublicQuestion(q, seed, true)} />
+    innehall = <MatrisProv slug={slug} forsta={toPublicQuestion(q, seed, true)} visaNiva={visaNiva} sourcePage={sourcePage} />
   } else {
     const a = artikelUppgift(typ, slug)
     if (!a) return null
-    innehall = <TypProv typ={typ} slug={slug} forsta={a.uppgift} underlag={a.underlag} />
+    innehall = <TypProv typ={typ} slug={slug} forsta={a.uppgift} underlag={a.underlag} visaNiva={visaNiva} sourcePage={sourcePage} />
   }
   return (
     <aside
@@ -51,7 +70,7 @@ export default function ArtikelProv({ typ, slug, cluster }: { typ: string; slug:
       data-cta-variant={`prov-${typ}`}
       data-cta-slug={slug}
     >
-      <p className="art-prov-text">{TEXT[typ] ?? TEXT_ANNARS}</p>
+      <p className="art-prov-text">{text ?? TEXT[typ] ?? TEXT_ANNARS}</p>
       {innehall}
     </aside>
   )
