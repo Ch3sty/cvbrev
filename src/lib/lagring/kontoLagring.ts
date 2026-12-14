@@ -100,6 +100,8 @@ export const WEBBLASARENS_NYCKLAR: readonly string[] = [
   'tk-startlank',
   'testklar.onboarding',
   'kampanj_nu',
+  // Mallvalet på yrkessidorna (sessionStorage): sidans utseende, ingen kontodata.
+  'yrkessida-mall',
 ]
 export const WEBBLASARENS_PREFIX: readonly string[] = ['jc_sticky_dismissed:']
 

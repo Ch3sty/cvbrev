@@ -171,6 +171,7 @@ const KANDA_FILER = [
   'components/landing/LandingNavbar.tsx',
   'components/mobilapp/notiser/NotisFraga.tsx',
   'components/mobilapp/skalet/Skalet.tsx',
+  'components/publikt/yrkessida/mallval.ts',
   'components/registrering/LoginFlode.tsx',
   'components/shared/StickyMobileCTA.tsx',
   'components/tester-v4/hem/HemMatning.tsx',
