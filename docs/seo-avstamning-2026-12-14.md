@@ -292,8 +292,301 @@ Kannibaliseringen här är tre sorter: CV-sidan visas för brevfrågor och brevs
 
 ---
 
-## 4. Det ägaren behöver avgöra
+## 4. Det ägaren behöver avgöra (besvarat 14 dec, se avsnitt 5)
 
 1. **Hubbens titel.** "Rekryteringstester och begåvningstest: öva gratis online" byts cirka 14 dagar efter att provet gått live. Kräver ägarens ja.
 2. **Studentbrevet skrivs om** från sommarjobb till extrajobb. Det är text per yrke och går till copywritern, med samma persona i CV och brev.
 3. **Granskaren på förtroenderaden:** vem står där, och finns en författarsida?
+
+---
+
+## 5. Verifiering av svepet (2026-12-14, sent)
+
+Ägarens beslut för svepet:
+
+- Allt byggs i ett svep, med upp till tre Opus-agenter, och SEO gör slutkontrollen före push.
+- Alla /cv-mallar/{yrke} slås ihop med 301 på en gång.
+- De 21 sidorna med klick byter titel samtidigt som de övriga.
+- Synonymerna slås ihop.
+- Brevet får en gratis nedladdning per konto.
+- Studentbrevet skrivs om.
+- Jobbansökan, figursidan, matrislogik och en artikel om Alva Labs personlighetstest ingår.
+- Hreflang och bakåtlänkar utgår.
+
+Avsnitt 3.3 och 4 ovan gäller med de rättelser som står här.
+
+**Underlag:** Search Console 90 dagar (14 sep till 12 dec, per fråga och sida och per sida), koden på grenen (`next.config.ts`, `src/app/sitemap.ts`, `src/lib/authors.ts`, `src/lib/blog.ts`, `src/lib/jobbkartan/*`, `cv-mallar/yrkesmall-content.ts`, `exempel-data.ts`), docs/qa/faktagranskning-2026-11 och `docs/beslut-innehall-saas-lead-2026-12-03.md`. Skriptet ligger i scratchpad (`avst/b1.mjs`).
+
+### 5.0 Två saker som stoppar svepet om de inte löses först
+
+1. **Julregeln.** `docs/beslut-innehall-saas-lead-2026-12-03.md` säger:
+   > Sista publicering 14 dec; inget publikt ändras 15 dec till 3 jan, inte heller komponenter, utom rättningar av fel och backningar.
+
+   Svepet bryter mot den. Antingen upphäver ägaren regeln uttryckligen, eller så pushas svepet tidigast 4 jan. **Min rekommendation är push måndag 4 januari:**
+   - Avläsningen av logiska-tester (18 till 22 dec) blir då ostörd.
+   - 69 omdirigeringar och 178 nya yrkessidor går inte live när ingen bevakar dem.
+   - Bygget kan pågå under julen på grenen.
+2. **Granskaren kan inte vara en av författarna i `authors.ts`.** Se 5.6.
+
+### 5.1 Motsvarande sammanslagning för personliga brev
+
+**Redan klart:** de 32 gamla /artiklar/personligt-brev-{yrke}-adresserna är 301 till yrkessidorna och har 0 visningar på 90 dagar. Det enda att göra är att städa två dubbletter i `next.config.ts` (lakare och kurator står två gånger).
+
+**Slås ihop med 301:**
+
+| Från | Till | Belägg (90 d) | Vart innehållet tar vägen |
+|---|---|---|---|
+| /artiklar/personligt-brev-exempel-generella | /personligt-brev-exempel | 899 visn, 0 klick, pos 44. Delar 51 frågor med yrkesbreven och vinner 2 | Det allmänna brevet blir hubbens avsnitt "Ett allmänt personligt brev att utgå från" |
+| /artiklar/personligt-brev-jobbansokan | /personligt-brev-exempel | 1 796 visn, 0 klick. Toppfrågorna är brevexempel ("personligt brev exempel" pos 18,7, "bra personligt brev exempel" 16,7, "ansökningsbrev exempel" 15,5) | Exemplen går till hubben. "Personligt brev" och "skriva personligt brev" (pos 25 till 26) går som tillägg till skriva-personligt-brev-guide, som äger de orden. Ansökan som helhet går till nya /artiklar/jobbansokan |
+| /artiklar/fardiga-personliga-brev (**nytt förslag**) | /personligt-brev-exempel | 0 visningar på 90 dagar trots 4 533 ord, alltså troligen inte indexerad. Gör samma jobb som hubben | De tre färdiga breven och "vilka stycken du kan behålla" går till hubbens avsnitt med det allmänna brevet |
+| /artiklar/personligt-brev-mall-gratis | /personligt-brev-mallar | 395 visn, 0 klick (redan beslutat) | Strukturen i fyra delar, enligt plan D |
+| /personligt-brev-exempel/hemtjanst | /personligt-brev-exempel/**hemtjanstpersonal** | hemtjanstpersonal 428 visn, 4 klick, pos 9,2 mot hemtjanst 287 visn, 1 klick, pos 11,2. På "hemtjänst personligt brev": 9,4 mot 11,7 | Brevet med bäst text behålls. Titel och H1 säger "hemtjänst". **Analysen 4.3 föreslog /hemtjanst. Datan säger tvärtom, så den rättas här** |
+| /cv-exempel/hemtjanst, /cv-mallar/hemtjanst, /cv-mallar/hemtjanstpersonal | /cv-exempel/hemtjanstpersonal | cv: 175 mot 111 visn. Paritet med brevet | Ett hopp direkt, ingen kedja via /cv-exempel/hemtjanst |
+| /personligt-brev-exempel/kundtjanst | /personligt-brev-exempel/**kundtjanstmedarbetare** | 196 visn, 2 klick, pos 7,5 mot 69 visn, 0 klick, pos 12,9 | Samma rättelse av analysen: medarbetarsidan behålls |
+| /cv-exempel/kundtjanst, /cv-mallar/kundtjanst, /cv-mallar/kundtjanstmedarbetare | /cv-exempel/kundtjanstmedarbetare | cv: 205 mot 70 visn | Ett hopp |
+| /cv-exempel/stadare (och /cv-mallar/stadare om den finns) | /cv-exempel/lokalvardare | Brevet för städare är redan 301 till lokalvårdare. CV för städare har 74 visn och lokalvårdare 209. Exempel-paritet kräver samma persona | Posten `stadare` i brevdatan tas bort |
+
+**Differentieras, ingen 301:**
+
+| Sida | Skäl (90 d) | Åtgärd |
+|---|---|---|
+| /artiklar/personligt-brev-butik | 1 840 visn, **42 klick**, skyddad. Äger "personligt brev matbutik" (pos 6) och "personligt brev ica" (pos 4,5) | Rörs bara genom tillägg: länkarna "personligt brev för butiksbiträde", "personligt brev för butikssäljare" och "CV för butiksbiträde". Den visas för "butiksbiträde cv", och länken lämnar över ordet |
+| /artiklar/personligt-brev-folkhogskola | 543 visn, **36 klick**, pos 6,2, skyddad | Orörd, utom en länk från utbildningsartikeln |
+| /artiklar/personligt-brev-utbildning | 405 visn, 6 klick, skyddad | Äger högskola och YH. Tillägg: en länk till folkhögskoleartikeln |
+| /artiklar/personligt-brev-exempel-situationer | 322 visn, 0 klick, pos 18,7 | **Plan C6 rättas.** Titeln ska inte ta "utan erfarenhet" och "spontanansökan", som har egna artiklar (personligt-brev-utan-erfarenhet och personligt-brev-spontanansokan, 63 visn på "spontanansökan mall"). Ny seoTitle mot det sidan ensam har: praktik, intern ansökan och karriärbyte. Avsnittet om att söka utbildning länkar till utbildningsartikeln |
+| /personligt-brev-exempel/aldreboende och /underskoterska | aldreboende 1 002 visn, **9 klick**, vinner "personligt brev undersköterska" (pos 11,4) | Enligt analysen 4.3: aldreboende tar "äldreboende" och "äldrevård" i titel och H1, underskoterska får formeln. 30 %-regeln gäller |
+| /student, /sommarjobb, /gymnasieelev | Delar "personligt brev sommarjobb" och "ungdom" | Enligt 3.1: student tar extrajobb, sommarjobb tar sommarjobb, gymnasieelev tar första jobbet. Länkar åt alla håll |
+| Yrkespar | butikssaljare och saljare (203 delade visningar), barnskotare och forskollarare (166), lagerarbetare med lagerchef och terminalarbetare (92 och 61), ingenjor och civilingenjor (50, civilingenjör syns även på "projektledare personligt brev" pos 24), sjukskoterska, specialistsjukskoterska och underskoterska (57 till 63), vardbitrade, boendestod och hemtjanstpersonal | Titel och H1 med det egna yrket, en mening som skiljer dem åt, och en länk med grannyrket i ankartexten. Ingen sammanslagning, för det är olika jobb |
+| /personligt-brev-exempel/kategori/* | kategori/utbildning visas för "lärare personligt brev" (pos 79) | Kategorisidorna tar branschorden, och yrkena länkas med "Personligt brev {yrke}" |
+
+### 5.2 Nedkortningarna
+
+| Förslag | Vad texten rankar på i dag | Beslut |
+|---|---|---|
+| /cv-mallar från cirka 5 900 till 1 200–1 800 ord | 1 603 visn, 5 klick, pos 24,5. 686 av 1 299 synliga visningar är huvudorden. Svansen gäller mallens form: "cv mallen" 92, "mall för cv" 75, "cv mall exempel" 44, "ladda ner", "pdf", "2026", "enkel". **Ingen synlig fråga hänger på de cirka 70 yrkesrubrikerna**, som är merparten av orden | **Ändras.** Yrkesblocket försvinner som text och blir länkar, eftersom innehållet flyttar till yrkessidorna där det rankar. Guidetexten om att välja mall står kvar i sin helhet om den är unik (uppskattat 1 800 till 2 500 ord). Inget tak i ord: målet är att inget unikt stryks |
+| FAQ från 21 till 8–10 | Alla 21 handlar om mallar | **Ändras till 12–14 på sidan.** Inga frågor raderas. "Behöver jag foto?" flyttar till /cv-mallar/foto, "Kan jag använda Words egna mallar?" till /cv-mallar/word, "Hur lång ska mitt CV vara?" till hur-skriver-man-cv. Dubbletter slås ihop ("redigera senare" och "byta mall"). FAQPage-schemat följer |
+| /cv-exempel/larare från cirka 4 000 till 3 000 | 701 visn, 6 klick | **Ändras.** Det är min egen siffra från avsnitt 3.2, och den stryks. Bara de två överlappande listorna med 16 H4 slås ihop. Varje unik uppgift står kvar, och ordantalet blir det det blir. Samma regel gäller alla yrkessidor |
+| cv-exempel-yrken till /cv-exempel | 388 visn, 0 klick, pos 55. Toppfrågan "cv exempel" (pos 49) är hubbens ord | **Bekräftas.** Rådet per bransch flyttar till kategorisidorna och till hubbens bransch-H2. 3 286 ord, så kategorisidorna får det mesta |
+| personligt-brev-exempel-generella till hubben | se 5.1 | **Bekräftas** |
+| personligt-brev-jobbansokan till hubben | se 5.1 | **Bekräftas, med uppdelning** i hubben, skriva-personligt-brev-guide och jobbansökningssidan. Inget av de 3 321 orden stryks utan att vara prövat mot målsidan |
+| skriva-cv-guide till hur-skriver-man-cv | 2 834 visn, 0 klick, pos 56. Enda starka frågan är "vilken är den bästa sidan för att skapa ett cv?" (84 visn, pos 7,4). hur-skriver-man-cv: 712 visn, 2 klick, pos 29 | **Bekräftas.** Taket 4 500 ord (3 419 + 3 855 ord i dag) gör att det unika ryms. Avsnittet som svarar på "bästa sidan för att skapa ett cv" flyttas ordagrant |
+
+**Hubben för brev får mer text än 1 200–1 800 ord.** Det allmänna brevet och de tre färdiga breven är själva produkten för den som söker "personligt brev exempel". Riktvärdet är 2 000–3 000 ord efter galleriet. Allt som inte är exempel går till guiderna.
+
+### 5.3 Skrivjobbet per yrke och Jobbkartan
+
+**Det som får sidorna att ranka är strukturen, inte mer text.** Sidorna har redan 2 700 till 4 000 ord och egen text per yrke (analysen avsnitt 1). Det som fattas är en sida per fråga, en H1 med frågan, en bild och länkar. Skrivjobbet ska därför vara mindre och mer exakt än i 3.3:
+
+| Del | 3.3 sa | Nu |
+|---|---|---|
+| Hjältemening | 178 | **178, kvar.** En mening, kort, med en detalj ur exemplet. Kan skrivas ur `seoIntro` |
+| FAQ | 4–8 per yrke | **4 per CV-sida och 3 per brevsida, bara om de är unika.** 1 000 mallade frågor över 178 sidor är det mönster Googles uppdateringar för massproducerat innehåll slår mot. Har ett yrke inget eget att fråga om får det färre. Befintliga yrkesfrågor i datan används först |
+| Synonymer | alla | Bara yrken utan egen sida (5.1) |
+| Yrkesinnehåll | 20 yrken | **15 saknar det** i `yrkesmall-content.ts`: aldreboende, civilingenjor, gymnasieelev, loneadministrator, vaktmastare, socionom, stodpedagog, chauffor, it-tekniker, telefonforsaljare, diskare, snickare, elektriker, vaktare och stadare. stadare slås ihop (5.1), så det blir **14** |
+
+**Jobbkartan som källa och länkmål.**
+
+- **Hur den fungerar i dag:** /jobbkartan är en enda adress. Vyerna ligger i `#vy-…`, så Google ser bara en sida. Yrkessidorna kopplas till SSYK i `src/lib/jobbkartan/yrkesKoppling.ts`, som är handverifierad men bara har **15 av 89 yrken**. Datan finns för 429 SSYK-koder i `public/jobbkartan/data/yrke` (anställda per län, kön och lön per region från SCB) plus Arbetsförmedlingens annonser.
+- **Kopplingen utökas.** Varje yrke med en entydig SSYK-kod kopplas, enligt filens regel "hellre färre sidor med rätt data än fel data", med vitest som i dag. Uppskattningsvis 60 till 70 av 87.
+- **Ett serverrenderat block per yrke:** "Så många arbetar som {plural} i Sverige", största länen, andel kvinnor och män, medellön när yrket är en enda kod, och antal lediga jobb. Källraden ska vara synlig: "Källa: SCB (yrkesregistret, lönestrukturstatistiken) och Arbetsförmedlingen, hämtat {datum}". Det är unik och sann text per yrke som inte behöver skrivas för hand, och konkurrenterna har den inte.
+- **Ankartext från yrkessidan:** "Lediga jobb och lön för {plural} på Jobbkartan". Länken går till hashvyn som i dag.
+- **Tillbaka från /jobbkartan:** en serverrenderad lista "CV och personligt brev per yrke" med länkarna "CV för {yrke}" (i dag länkar sidan bara till /cv-exempel). Listan läggs efter kartan som tillägg.
+- **Schema:** inget nytt på yrkessidorna. Synlig text och källrad räcker, och Occupation-schemat ger inget utökat resultat som vi kan räkna med. På /jobbkartan kan ett `Dataset`-schema med SCB och Arbetsförmedlingen som källa läggas till som tillägg, efter att licenserna kontrollerats.
+
+**Externa källor för yrkesfakta.** Varje påstående om legitimation, utbildning, certifikat eller lag ska ha en sådan källa, enligt faktagranskningen i november:
+
+- Socialstyrelsen: legitimationer och undersköterskans skyddade yrkestitel.
+- Skolverket: lärarlegitimation, läroplaner.
+- UHR: utbildningar och behörighet.
+- Myndigheten för yrkeshögskolan.
+- Arbetsförmedlingen: yrkesbeskrivningar och yrkesprognoser.
+- SCB: SSYK och lön.
+- Arbetsmiljöverket: truck, heta arbeten, arbetsmiljöutbildningar.
+- Transportstyrelsen: körkortsbehörighet och YKB.
+- Elsäkerhetsverket: auktorisation.
+- Polismyndigheten och länsstyrelsen för bevakningsyrken.
+- Fackförbund och branschorgan bara som komplement, aldrig som enda källa för krav.
+
+### 5.4 Personlighetstestet
+
+| Rättelse | Rör den sidor som rankar? | Så görs den säkert |
+|---|---|---|
+| "Profilen mot sex kravprofiler" under Hela testet stämmer inte (`page.tsx` rad 462) | /verktyg/personlighetstest har 201 visn och 10 klick, men raden står i trappan och inte i title, H1 eller H2. Ingen synlig fråga hänger på den | **Bygg funktionen**, alltså kravprofilerna i resultatet för hela testet (`kravUtfall` på samma `BigFiveScores`). Då blir raden sann utan textändring, och det är ett tillägg i produkten. Hinns det inte i svepet tas raden bort ur trappan: ett felaktigt löfte är ett fel, och fel får rättas trots tilläggsregeln |
+| Tiderna 10 och 25 min mot uppmätt cirka 6 och 12 | Samma sida. Talen läses ur `testConfig.ts` och syns i trappan och FAQ | Sätt 7 och 15 minuter i konfigurationen, avrundat uppåt. Det är en rättning av fel. Inga rubriker ändras |
+| "Stabilitet" i provet mot "Känslomässig särbarhet" i hela testet | Ingen sökning hos oss på något av orden. Provet är publikt, hela testet är inloggat och indexeras inte | **Namnet blir "Känslomässig stabilitet"**, som tal där högt betyder lugn (100 minus särbarhet), i hela testet och i det nya Big Five-avsnittet. Provets kortform "Stabilitet" står kvar, så ingen publik text skrivs om. "Känslomässig stabilitet" är den vedertagna svenska benämningen på den vända skalan, och den förklarar sig själv. Särbarhet låter som en brist. Big Five-avsnittet nämner Neuroticism inom parentes en gång för sökordet |
+| 13 tankstreck i `interviewTips` (`insights.ts`) | Nej, texten är inloggad | Rättas fritt. Det måste göras innan ett kort ur hela testet visas som exempel på den publika sidan (avsnitt 4.4 i personlighetsplanen) |
+
+### 5.5 Logikklustret i svepet
+
+| Del | Krock? | Beslut |
+|---|---|---|
+| logiska-tester | Rörs inte. Avläsning 18 till 22 dec | Ingen ändring i svepet. Inga nya länkar till eller från sidan förrän efter 5 jan, utom länk 10 i personlighetsplanen, som väntar |
+| matrislogik-test-guide | Rankar på plats 45 till 60 och har gett 0 klick i fyra veckor (56 klick på 90 dagar, nästan alla i oktober). Delar inga huvudord med logiska-tester | **Kan gå live i svepet.** Titeln får inte innehålla "logiska tester", "logiktest", "gratis" eller "matrigma" |
+| Figursidan /artiklar/logiskt-test-figurer | Tar "logiskt test figurer" från logiska-tester (pos 13) och exempelsidan. `src/lib/blog.ts` saknar datumspärr, så filen publiceras när den pushas | **Byggs i svepet. Går live med svepet om pushen sker 4 jan eller senare** (5.0). Om pushen sker före 23 dec hålls filen utanför. Den länkas från logiska-tester först efter avläsningen 5 jan |
+| Provet på hubben (väg a) | Hubben ligger på plats 42 till 47 på gratisorden och tar inga klick från logiska-tester. Allt är tillägg | **I svepet**, med ny description |
+| Hubbens titel | Hubben är en testsida med 71 klick | **Det enda som väntar: 14 dagar efter pushen,** som en egen commit. Hubbens klick kommer nästan bara från dolda frågor, och om titel och prov byts samma dag går det inte att avgöra vad som orsakade en förändring. Det är mitt beslut enligt ägarens punkt 2 |
+| Alva Labs personlighetstest (ny artikel) | alva-labs-logiktest har 356 klick | **I svepet.** Logikartikeln får bara en tillagd länk i avsnittet "Personlighetstestet i samma utskick". Stoppregel −30 % på 14 dagar |
+
+### 5.6 Granskaren
+
+- **Fynd:** `src/lib/authors.ts` rad 2 säger ordagrant:
+  > Alla författare är fiktiva personer skapade för E-E-A-T SEO-optimering
+
+  Helena Andersson, Johan Lindberg och Linda Eriksson har författarsidor (/authors/[slug], i sajtkartan) och tilldelas varje artikel automatiskt med en hash (`getAuthorForArticle`). De står i artikelns byline och i Article-schemat som Person med påhittade meriter ("Certifierad karriärcoach", "Senior rekryteringskonsult"). Det gäller alla 153 artiklar, fast frontmattern säger "Teamet på jobbcoach.ai".
+- **Rekommendation: ingen av dem står som granskare.** "Granskad av {namn}" är ett påstående om att en människa med de meriterna har kontrollerat sidan. Det har inte hänt, och personen finns inte.
+  - Det strider mot faktagranskningen i november, som bytte ut påhittade uppgifter mot sanna (till exempel Northvolt och Skanska).
+  - Det strider mot Googles riktlinjer om vilseledande uppgifter om upphovspersoner. Upptäcks det kostar det förtroende på hela domänen, inte bara på yrkessidorna.
+- **I stället:**
+  - Raden blir "Granskad av redaktionen på jobbcoach.ai · Senast uppdaterad {datum}", med länk till en sida eller ett avsnitt på /om-oss som beskriver hur exemplen granskas (rekryterarens perspektiv, källor, faktagranskning).
+  - Vill ägaren ha ett namn ska det vara en verklig person som har granskat, med sitt riktiga namn och sin riktiga roll.
+  - I schemat är `author` organisationen jobbcoach.ai.
+- **Det befintliga problemet i artiklarna** är större än yrkessidorna. Byline och schema med fiktiva personer bör bytas till organisationen i samma svep. Det är ingen SEO-risk att ta bort dem: /authors-sidorna har ingen trafik att tala om (1 visning på 90 dagar i underlaget). /authors/* får 301 till /om-oss.
+
+**Det här kräver ägarens beslut innan spår B bygger förtroenderaden.**
+
+### 5.7 Annat som är oklart eller fel i planerna
+
+1. **/personligt-brev-exempel/stadare ska inte in i sajtkartan** (plan, Gällande ordning, Fas 0). Adressen är 301 till lokalvardare (`next.config.ts` rad 490). Analysen såg "okänd för Google", vilket är rätt för en omdirigerad adress. Raden stryks ur planen.
+2. **Omdirigeringen av /cv-mallar/{yrke} får inte vara ett jokertecken.** /cv-mallar/enkla, /foto, /word och /prova ska stå kvar. Alla 77 /cv-mallar-sidor med visningar har en motsvarande /cv-exempel-sida, så listan blir explicit, med ett hopp och utan kedjor (5.1).
+3. **Backning per sida måste gå** när 21 titlar med klick byts samtidigt. Titlarna genereras i kod, så det behövs en lista för undantag per slug (gammal titel och gammal H1) som en backning kan slå på för en enskild sida utan att röra de andra.
+4. **Brevets gratisnedladdning kräver en migrering:** en räknare per konto, som `free_cv_exports_used`, skyddad på samma sätt. Det är prodmigrering, och det stående ja:t från november gällde under ägarens frånvaro. Ägarens ja behövs för just den här. Samtidigt ska alla texter som säger "nedladdning ingår i Premium" för brev ändras: /priser, gratis-copy, paket-copy, betalväggarna, /verktyg/personligt-brev, startflödet och ett tiotal artiklar. Brevvisarens "Gratis, även som Word." blir sann och står kvar. Artiklar som rankar ändras bara i den meningen som är fel.
+5. **Pilotens avläsning 12 jan försvinner** när alla 301:or går samtidigt. Det är ägarens beslut. Det vi tappar är en kontrollgrupp. Mätningen i stället: före och efter för hela gruppen mot sajtens icke berörda sidor, 14 och 28 dagar efter pushen.
+6. **Jobbansökningsklustret:** planen sa att volymen för stödsidorna skulle kontrolleras i Semrush. Utan det byggs i svepet bara pillarsidan, mejlexemplet på soka-jobb-via-mail (tillägg) och de stödsidor som redan finns. Inga nya stödsidor på gissad volym.
+7. **Arbetsytan och produktionen:** tre agenter samtidigt får inte köra var sin `next build` eller dev-server i samma kopia, och ingen testlast får gå mot produktion. Under bygget kör varje agent bara tsc och berörda vitest. Build, full vitest, klicktest och prestanda körs en gång i slutkontrollen.
+8. **Antalen i H1** ("89 yrken") blir 87 efter sammanslagningarna och ska läsas ur datan.
+9. **De skyddade sidorna i svepet:** alva-labs-logiktest, matrigma-test, map-test-personlighetstest, styrkor-svagheter-intervju, personligt-brev-butik, personligt-brev-folkhogskola, soka-jobb-via-mail, motivationsbrev-exempel och uppsagningsbrev-mall får bara tillagda meningar. Diffen ska bara visa tillagda rader.
+
+---
+
+## 6. Arbetslistan för svepet
+
+Tre spår för tre Opus-agenter. Varje fil ägs av ett spår. Där två spår behöver samma fil skriver bara ägaren, och de andra lämnar sina rader i en egen modul som ägaren importerar.
+
+**Gemensamma regler**
+
+- Gren `feat/svep-serp-2026-12` från main. Varje spår committar bara sina filer.
+- Svenska facktermer och inga tankstreck i text.
+- Produktfacit (faktagranskningen 2026-11) gäller för allt som sägs om produkten.
+- Under bygget bara tsc och berörd vitest.
+- Ingen push. SEO gör slutkontrollen.
+
+### Spår A: gallerierna och hubbarna
+
+**Äger:** `src/components/galleri/*` (ny), `src/app/(public)/cv-mallar/page.tsx` och `components/*` utom stilsidorna, `src/app/(public)/personligt-brev-mallar/*` (ny), `src/app/(public)/cv-exempel/page.tsx` och `kategori/*`, `src/app/(public)/personligt-brev-exempel/page.tsx` och `kategori/*`, `src/app/(public)/exempel/*`, `src/lib/seo/redirects-svep-a.ts` och `src/lib/seo/sajtkarta-svep-a.ts` (nya), samt skriptet för yrkeskortens bilder.
+
+1. Komponentkitet enligt skissen: mallkort, yrkeskort med webp-bild och alt, branschchip, sökfält (formuläret till `#yrken`, ingen `?q=`) och filter (Word, Foto och Enkla som länkar, övriga som knappar). Klart först, eftersom spår B använder det.
+2. /exempel får noindex, follow och lämnar sajtkartan. Brödsmulorna går via kategorin.
+3. /cv-mallar: galleriet först, ItemList över de 40 designmallarna, yrkesblocket som länkar "CV för {yrke}", guidetexten kvar, FAQ 12–14 (5.2). Frågorna som flyttar lämnas till spår C (artiklar) eller till stilsidornas ägare (spår A).
+4. /personligt-brev-mallar enligt den godkända skissen, plus 301 från personligt-brev-mall-gratis via `redirects-svep-a.ts`.
+5. Hubbarna /cv-exempel och /personligt-brev-exempel:
+   - Kort, branscher som H2 med antal ur datan, alla länkar i serverns HTML, alt-text.
+   - "Ett helt CV att läsa".
+   - Brevhubbens avsnitt med det allmänna brevet och de tre färdiga breven (5.1). Texten skriver spår A ur källfilerna. Filerna raderar spår C.
+6. Kategorisidorna: titel per bransch, en kort text och en länk "CV för {yrke}" per yrke, och rådet per bransch från cv-exempel-yrken.
+7. Lämnar till spår C en lista över de frågor och stycken som ska flytta till artiklar.
+
+### Spår B: yrkessidorna
+
+**Äger:** `src/app/(public)/cv-exempel/[yrke]/*`, `src/app/(public)/personligt-brev-exempel/[yrke]/*` (även `exempel-data.ts`), `src/app/(public)/cv-mallar/[yrke]/*`, `yrkesmall-content.ts`, `yrkesmall-data.ts`, `pilot-slugs.ts`, `src/lib/seo/cv-kluster.ts` (och en ny brevmotsvarighet), `src/lib/jobbkartan/yrkesKoppling.ts`, `src/components/jobbkartan/YrkesKarta.tsx`, **`next.config.ts`** och **`src/app/sitemap.ts`**, samt skriptet för exemplens bilder ur PDF-motorn.
+
+1. `next.config.ts` importerar `redirects-svep-a/b/c.ts` och `sitemap.ts` importerar `sajtkarta-svep-a/b/c.ts`. Det görs först, så att de andra spåren kan skriva i sina moduler.
+2. Titel, H1 och description i kod för alla 178 sidor (avsnitt 3.3), med undantagslista per slug för backning (5.7 punkt 3). Situationssidorna får sitt tillägg i titeln.
+3. Sidans nya ordning enligt skissen:
+   - mallremsan med sex mallar och "Visa alla 40";
+   - växeln som ren länk, utan `?mall=`, och mallbytet utan att servern läser parametern;
+   - exemplet i en ram med fast A4-proportion;
+   - bilden (webp, alt) i Article och i sajtkartan;
+   - förtroenderaden enligt 5.6, när ägaren beslutat;
+   - schemat Article, FAQPage och BreadcrumbList, utan Product och HowTo;
+   - brödsmulan via kategorin;
+   - sex grannyrken.
+4. Det unika från /cv-mallar/{yrke} flyttar in, utan dubbletter och utan nedkortning (5.2). De 14 yrkena som saknar innehåll skrivs med källor (5.3).
+5. Hjältemening ×178. FAQ 4 per CV-sida och 3 per brevsida där de är unika. Synonymer. Meningar som skiljer yrkesparen åt (5.1).
+6. Studentbrevet skrivs om till extrajobb, med samma persona som /cv-exempel/student.
+7. Jobbkartan: kopplingen utökas till alla entydiga SSYK-koder, med vitest. Datablocket med källrad och ankartexten "Lediga jobb och lön för {plural} på Jobbkartan".
+8. Omdirigeringar i `redirects-svep-b.ts`:
+   - alla /cv-mallar/{yrke} till /cv-exempel/{yrke}, som en explicit lista utan enkla, foto, word och prova;
+   - hemtjänst, kundtjänst och städare enligt 5.1, ett hopp var;
+   - dubbletterna lakare och kurator städas.
+9. Sajtkartan:
+   - riktig `lastModified` ur `publicerad.ts`;
+   - bilderna;
+   - inga omdirigerade adresser (stadare, hemtjanst, kundtjanst, /exempel).
+
+### Spår C: brev, tester och artiklar
+
+**Äger:** `content/artiklar/*` (alla .mdx, även länkar som pekas om åt spår A och B), `src/app/api/letters/download/*`, `src/lib/quota/*`, `src/app/dashboard/mina-brev/*`, `src/components/brev3/*`, `src/components/paywall/*`, `src/lib/plans/*`, `src/components/pricing/*`, `src/app/(public)/priser/*`, `src/app/(public)/verktyg/personligt-brev/*`, `src/app/(public)/skapa-brev/*`, `src/app/(public)/verktyg/personlighetstest/*`, `src/lib/personlighet/*`, `src/lib/personalityTest/*`, `src/components/personalityTest/*`, `src/app/(public)/verktyg/rekryteringstester/*`, `src/app/(public)/jobbkartan/*`, `src/lib/authors.ts` och artikelns byline, `src/lib/seo/redirects-svep-c.ts` och `sajtkarta-svep-c.ts`, samt migreringen.
+
+1. **Brevets nedladdning:**
+   - migrering med räknare per konto (ägarens ja);
+   - rutten, klienterna och kvotraden;
+   - mätningen (`export_blockerad` även när klienten spärrar);
+   - alla texter enligt 5.7 punkt 4.
+2. **Personlighetstestet:**
+   - tilläggen 4.2 till 4.8;
+   - kravprofilerna i hela testets resultat;
+   - tiderna 7 och 15 minuter;
+   - "Känslomässig stabilitet";
+   - tankstrecken bort;
+   - de tolv länkarna, med 4.5 och länk 10 undantagna (5.5).
+3. **Rekryteringstester:** provet på hubben (väg a) som tillägg och ny description. Titeln väntar 14 dagar.
+4. **Artiklarna:**
+   - Sammanslagningarna: skriva-cv-guide till hur-skriver-man-cv; generella, jobbansokan och fardiga-personliga-brev raderas efter att spår A flyttat innehållet; cv-exempel-yrken raderas. Allt med 301 i `redirects-svep-c.ts`.
+   - Alla länkar till omdirigerade adresser pekas om, med ankartexterna i 3.1, 3.2 och 5.1.
+   - Tilläggen på personligt-brev-butik, utbildning och folkhogskola.
+   - Situationsartikelns nya seoTitle.
+   - sprak-i-cv: titel och nivåtabell.
+   - Tre artiklar länkar till /cv-exempel/larare (3.2).
+5. **Nya sidor:**
+   - Pillarsidan /artiklar/jobbansokan med innehållet från personligt-brev-jobbansokan.
+   - Mejlexemplet som tillägg på soka-jobb-via-mail.
+   - Alva Labs personlighetstest.
+   - Figursidan.
+   - matrislogik-test-guide byggs om.
+   Datumvillkoret för figursidan står i 5.5.
+6. **Författarna:** byline och schema till organisationen, och /authors/* får 301 till /om-oss, när ägaren beslutat (5.6).
+7. **/jobbkartan:** listan "CV och personligt brev per yrke" som tillägg.
+
+### Ordning mellan spåren
+
+1. B steg 1 (importerna) och A steg 1 (kitet) först, samma dag.
+2. Sedan parallellt.
+3. A steg 5 före C steg 4 för de artiklar som går in i hubbarna.
+4. C:s länkomskrivning sist, när alla omdirigeringar finns i modulerna.
+
+### SEO:s checklista före push
+
+1. **Grindar:**
+   - Ägarens ja på julregeln (eller datum 4 jan), på migreringen och på granskarraden.
+   - Search Console-utdrag för 90 dagar sparat före push, som nollpunkt.
+2. **Omdirigeringar:**
+   - Varje gammal adress ger 301 i ett hopp till rätt mål, utan kedjor.
+   - /cv-mallar/enkla, /foto, /word och /prova svarar 200.
+   - Ingen intern länk pekar på en omdirigerad adress (grep i content och src).
+3. **Indexering:**
+   - /exempel och alla start- och prova-sidor är noindex.
+   - Kanonisk adress utan parametrar.
+   - Ingen `<a href>` med `?mall=` eller `?q=` i serverns HTML.
+   - Sajtkartan innehåller bara 200-sidor med riktig lastmod och bilder.
+4. **On-page på alla 178 yrkessidor och hubbarna:**
+   - Title högst 60 tecken, description 110 till 158.
+   - H1 enligt formeln, en H1 per sida.
+   - Alt-text på bilder med innehåll, tom alt på mallminiatyrerna.
+   - Antalen ur datan.
+5. **Schema:**
+   - Article med image och dateModified, FAQPage och BreadcrumbList validerar.
+   - Inget Product och inget HowTo på yrkessidorna.
+   - Ingen fiktiv Person som author eller granskare.
+6. **Innehåll:**
+   - Serverns HTML innehåller exemplet, kommentarerna, de inflyttade blocken, FAQ och alla yrkeslänkar.
+   - Inga dubbletter mellan CV- och brevsidan för samma yrke.
+   - Inga tankstreck.
+   - Texterna om brevets nedladdning säger samma sak överallt.
+7. **Skyddade sidor:** diffen mot main visar bara tillagda rader. logiska-tester är orörd.
+8. **SEO-diffen** som vid publikt omgång 3: Fel 0.
+9. **Kvalitet:** tsc, full vitest och build en gång. Klicktest som ny användare i riktig webbläsare på Pixel 7 och desktop: galleri, yrkessida, mallbyte, växel och brevnedladdning gratis och Premium.
+10. **Prestanda:** LCP inom budgeten för publika sidor och CLS 0 på hubben och en yrkessida, mobil.
+11. **Efter push:**
+    - Gles kontroll i produktion (Vercels säkerhetskontroll).
+    - Begär indexering av hubbarna och tio yrkessidor.
+    - Avläsning 14 och 28 dagar efter, och backning per sida vid −30 % klick på 14 dagar.
