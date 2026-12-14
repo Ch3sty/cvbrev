@@ -281,3 +281,10 @@
 
 .gk-yg-ingress { margin: 12px 0 0; max-width: 760px; font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
 .gk-yg-ovr p.gk-yg-ovr-ingress { color: var(--ink-2); font-size: 14px; line-height: 1.5; margin-top: 6px; }
+
+/* alla yrken i en bransch som kort (kategorisidorna) */
+.gk-kortnat { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 22px 0 0; padding: 0; list-style: none; }
+.gk-kortnat > li { display: grid; min-width: 0; }
+.gk-kortnat > li[hidden] { display: none; }
+@media (min-width: 600px) { .gk-kortnat { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .gk-kortnat { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 28px; } }
