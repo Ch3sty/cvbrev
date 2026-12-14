@@ -42,3 +42,10 @@
 
 /* Vägen vidare: en ö i skog. */
 .jks .jk .jks-vidare .p3-o-text { max-width: 760px; }
+
+/* CV och personligt brev per yrke (tillägg 2026-12-14) */
+.jks-yrkeslista { display: grid; gap: 14px; }
+.jks-yrkesgrupp { display: grid; gap: 6px; }
+.jks-yrkesgrupp ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.jks-yrkesgrupp li { font-size: 15px; line-height: 1.5; color: var(--ink-3); }
+.jks-yrkesgrupp a { color: var(--ink-1); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--kant-stark, currentColor); }

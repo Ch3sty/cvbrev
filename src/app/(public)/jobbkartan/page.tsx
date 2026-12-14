@@ -27,12 +27,18 @@ import { fmt, kortLan, kvartalKort, kvartalNamn, manadNamn } from '@/lib/jobbkar
 import { SERIEBROTT_AR, SERIEBROTT_FORKLARING } from '@/lib/jobbkartan/forandring'
 import { FREE_TIER_JOB_LIMIT } from '@/lib/jobmatching/freeLimit'
 import { talOrd } from '@/components/publikt/talord'
+import Link from 'next/link'
+import { ankartext, branscher, galleriYrken, yrkesHref } from '@/components/galleri/data'
 import '@/components/jobbkartan/jobbkartan.css'
 import './jobbkartan-sida.css'
 
 const URL_SIDA = 'https://www.jobbcoach.ai/jobbkartan'
 /** Registreringen med jobbmatchningen förvald, samma adress som /verktyg/jobbmatchning använder. */
 const REGISTRERA_JOBB = '/register?borja=jobb'
+
+/** CV och personligt brev per yrke (tillägg 2026-12-14), grupperat per bransch ur galleriets data. */
+const YRKESLISTA = branscher('cv')
+const BREV_SLUGS = new Set(galleriYrken('brev').map((y) => y.slug))
 
 export const metadata: Metadata = {
   title: 'Jobbkartan: konkurrensen om jobben, yrken och kommuner',
@@ -614,6 +620,38 @@ export default async function JobbkartanSida() {
                 </Knapp>
               </div>
             </div>
+          </div>
+        </Sektion>
+
+        {/* Tillägg 2026-12-14 (SEO-avstämningen 5.3): CV och personligt brev per yrke,
+            serverrenderat, med ankartexten "CV för {yrke}". Listan läses ur galleriets data. */}
+        <Sektion botten="papper" className="yta-panel" id="jk-cv-per-yrke">
+          <div className="jks-yrkeslista">
+            <p className="p3-ey">Exempel per yrke</p>
+            <h2 className="p3-h2" style={{ maxWidth: '22ch' }}>
+              CV och personligt brev per yrke
+            </h2>
+            <p className="p3-varde">
+              Har du hittat yrket på kartan finns ett färdigt CV och ett personligt brev för samma person att utgå från.
+            </p>
+            {YRKESLISTA.map((b) => (
+              <div key={b.kategori.slug} className="jks-yrkesgrupp">
+                <h3 className="p3-h3">{b.kategori.namn}</h3>
+                <ul>
+                  {b.yrken.map((y) => (
+                    <li key={y.slug}>
+                      <Link href={yrkesHref('cv', y.slug)}>{ankartext('cv', y.namn)}</Link>
+                      {BREV_SLUGS.has(y.slug) ? (
+                        <>
+                          {' · '}
+                          <Link href={yrkesHref('brev', y.slug)}>{ankartext('brev', y.namn)}</Link>
+                        </>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </Sektion>
         <JkTillbehor />
