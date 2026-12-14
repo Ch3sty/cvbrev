@@ -117,4 +117,23 @@ export const BREV_GALLERI_FAQ: FaqItem[] = [
     a: 'Ja, för chef, enhetschef, butikschef, lagerchef, produktchef och teamledare. Välj det som ligger närmast din roll och läs hur brevet kopplar ledarerfarenheten till annonsens krav.',
     lank: { text: 'Personligt brev för chef', href: '/personligt-brev-exempel/chef' },
   },
+  // Ur artiklarna personligt-brev-exempel-generella och fardiga-personliga-brev
+  // (301 hit i SEO-svepet december 2026). Dubbletter av frågorna ovan är
+  // hopslagna med dem; antalen ur datan står inte i svaren.
+  {
+    q: 'Hur använder jag ett personligt brev exempel utan att kopiera?',
+    a: 'Läs exemplet för att förstå principen bakom varje del, inte för att låna meningarna. Titta på strukturen, tonen och hur erfarenheter kopplas till jobbet. Notera starka verb och formuleringar, men skriv om allt med din egen röst och dina egna exempel. Kopierar du formuleringar rakt av känner rekryterare ofta igen texten, och brevet tappar det personliga.',
+  },
+  {
+    q: 'Vad kännetecknar ett riktigt bra personligt brev exempel?',
+    a: 'Ett starkt exempel är anpassat till en specifik roll, har en inledning som fångar direkt, fokuserar på de viktigaste kvalifikationerna och styrker dem med konkreta resultat. Det förklarar varför just den personen söker just det jobbet, håller sig till en A4-sida och är helt felfritt. Ett brev som bara radar upp egenskaper utan bevis är ett svagt exempel, oavsett hur välskrivet det ser ut.',
+  },
+  {
+    q: 'Är det fusk att utgå från ett färdigt personligt brev?',
+    a: 'Nej. Exempel och mallar finns för att användas, och Unionen, Vision och Academic Work erbjuder dem själva. Problemet med ett färdigt brev är inte att det är fusk utan att samma text ligger öppet för alla andra som söker samma jobb. Det som skiljer ditt brev från deras är dina egna exempel och dina egna skäl att söka just den tjänsten.',
+  },
+  {
+    q: 'Märker rekryteraren att brevet är en mall eller skrivet med AI?',
+    a: 'Ofta, när texten är allmän. Rekryterare ser många identiska motivationstexter, och det som avslöjar ett brev är bristen på egna exempel, inte verktyget. Lägg tiden på dina siffror och dina skäl att söka just den tjänsten.',
+  },
 ]

@@ -50,3 +50,5 @@
 .gkh-rad-kort ul { padding-left: 20px; }
 .gkh-rad-kort a { color: var(--ton-ink); text-decoration: underline; text-underline-offset: 3px; }
 @media (min-width: 900px) { .gkh-rad-kort { padding: 26px 30px 28px; } }
+.gkh-brev-rubrik { margin: 0; font-family: var(--disp); font-weight: 800; font-size: 22px; line-height: 1.2; letter-spacing: -0.015em; color: var(--ink-1); }
+@media (min-width: 900px) { .gkh-brev-rubrik { font-size: 26px; } }
