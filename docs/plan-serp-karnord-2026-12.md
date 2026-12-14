@@ -84,11 +84,20 @@ Artikelsammanslagningar (avsnitt 4 B, C och E):
 
 **Avgjort av ägaren 2026-12-14:** brevfunktionen och Jobbcoachens prompt ändras inte i den här planen.
 
-**Öppna beslut hos ägaren:**
+**Ägaren 2026-12-14, senare samma kväll:**
 
-- Ska nedladdningen av Linne och Björk vara gratis, eller står den ärliga formuleringen kvar?
-- Lydelsen om vad personlighetstestet sparar (punkt 4.5).
-- Titeltestet på hubben för rekryteringstester.
+- **Personlighetstestet, punkt 4.5:** lydelsen är godkänd i den här formen:
+  - Utan konto sparas svaren i sju dygn och raderas sedan.
+  - Hämtar man provet till ett gratiskonto sparas profilen.
+  - Hela testet sparas i kontot och kan göras om.
+  - Ingen arbetsgivare ser resultatet, om man inte själv väljer Bli upptäckt.
+  
+  Den sista meningen kontrolleras mot `src/app/dashboard/bli-upptackt` innan den publiceras.
+- **Titeltestet på hubben för rekryteringstester ändras.** Titeln får inte innehålla "logiktest". "Gratis logiktest" ägs av logiska-tester, som redan ligger på plats 13 till 17, och två sidor på samma ord vore att kannibalisera själva. Hubbens titel siktar på dess egna ord: rekryteringstester (643 visningar, plats 27), rekryteringstest, öva på rekryteringstester och begåvningstest gratis. Ägarskapet prövas igen vid avläsningen 9 feb.
+
+**Öppet:**
+
+- **Nedladdning av brev i Linne och Björk.** Ägaren väntade sig att den skulle vara gratis inom kvoten. I koden kräver nedladdningen `letter_download` (Premium) i alla mallar (`src/app/api/letters/download/route.ts` rad 322), enligt `docs/plan-paket-och-onboarding.md` avsnitt 3 och konverteringsomgången i september: gratis att skapa, betalt att ta ut. Kvoten gäller att skriva brev. Att ändra det är ett prisbeslut och väntar på ägaren. Tills dess skriver galleriet ärligt: "gratis att skriva och spara, nedladdning ingår i Premium".
 
 ## 0. Kort om kanoniska taggar
 
