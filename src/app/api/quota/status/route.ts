@@ -13,6 +13,8 @@ import {
   nextMidnightStockholm,
 } from '@/lib/quota/quotaService';
 import { getUserScope } from '@/lib/supabase/premiumAccess';
+import { gratisBrevfil } from '@/lib/quota/brevExport.server';
+import { FREE_LETTER_EXPORTS } from '@/lib/quota/brevExport';
 import { scopeHasFeature, type Feature, type Scope } from '@/lib/access/features';
 
 /**
@@ -32,7 +34,7 @@ export const dynamic = 'force-dynamic';
 const FREE_MAX_SAVED_LETTERS = 2;
 
 export interface QuotaStatusItem {
-  key: 'letters' | 'analysis' | 'chat' | 'tests' | 'savedLetters';
+  key: 'letters' | 'letterDownload' | 'analysis' | 'chat' | 'tests' | 'savedLetters';
   label: string;
   used: number;
   /** null = ingen fast denominator (tester räknas per testtyp). */
@@ -75,7 +77,7 @@ export async function GET() {
     const nextMidnight = nextMidnightStockholm().toISOString();
 
     // Alla anrop filtrerar bara på user.id och är oberoende av varandra.
-    const [profileRes, chat, analysis, testRes, savedLettersRes] = await Promise.all([
+    const [profileRes, chat, analysis, testRes, savedLettersRes, brevfil] = await Promise.all([
       supabase
         .from('profiles')
         .select('weekly_letter_count, weekly_letter_first_used_at, onboarding_track')
@@ -94,6 +96,7 @@ export async function GET() {
         .select('id', { count: 'exact', head: true })
         .eq('user_id', user.id)
         .eq('is_saved', true),
+      gratisBrevfil(supabase, user.id),
     ]);
 
     const onboardingTrack = lasTrack(
@@ -131,6 +134,21 @@ export async function GET() {
         nextResetAt: nextLetterResetAt(forstaBrevet),
         feature: 'letter_download',
       },
+      // Brevets gratisfil (beslut 2026-12-14): en per konto i Linne eller
+      // Björk. Okänt läge (före migreringen) ritar ingen rad.
+      ...(brevfil === 'okand'
+        ? []
+        : [
+            {
+              key: 'letterDownload' as const,
+              label: 'Brevfil',
+              used: brevfil === 'anvand' ? FREE_LETTER_EXPORTS : 0,
+              limit: limitOf('letter_download', FREE_LETTER_EXPORTS),
+              nextResetAt: null,
+              feature: 'letter_download' as const,
+              perAccount: true,
+            },
+          ]),
       {
         key: 'analysis',
         label: 'Analys',

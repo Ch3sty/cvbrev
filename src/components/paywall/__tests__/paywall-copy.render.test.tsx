@@ -80,7 +80,7 @@ describe('betalväggarnas copy per spärr', () => {
     render(<PaywallCard variant="nedladdning" />)
     // copy-premium 9.1: har kunden fått något på ytan står det i rubriken.
     expect(screen.getByText('Ditt personliga brev är klart')).toBeTruthy()
-    expect(screen.getByText(/Läs och kopiera det fritt. Nedladdning som PDF och Word ingår i Premium/)).toBeTruthy()
+    expect(screen.getByText(/Läs och kopiera det fritt. Ett brev per konto laddar du ner gratis i Linne eller Björk/)).toBeTruthy()
     expect(screen.getByText('Kopiera texten i stället')).toBeTruthy()
     expect(document.body.textContent).not.toMatch(/Lås upp/)
   })

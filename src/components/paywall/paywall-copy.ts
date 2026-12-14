@@ -15,6 +15,7 @@
 
 import { suggestPlan, type Feature, type Scope } from '@/lib/access/features'
 import type { BetalvaggPlats } from '@/lib/analytics/events'
+import type { BrevFilSparr } from '@/lib/quota/brevExport'
 import { kampanjPrisPeriod, type KampanjPrisInfo } from '@/lib/kampanj/kampanj'
 import { TESTTYPER_ORD } from '@/lib/plans/gratis-copy'
 import { PASS_COPY } from '@/lib/traning/pass-copy'
@@ -96,6 +97,11 @@ export interface PaywallCopyOpts {
    * variantens sekundära.
    */
   grundKvarIdag?: number | null
+  /**
+   * Variant nedladdning: varför brevets fil spärrades. anvand = gratisfilen
+   * är använd, mall = mallen är ingen gratismall, annars den allmänna texten.
+   */
+  nedladdning?: BrevFilSparr | null
 }
 
 /** Kortformen, en gång här så att ingen rad hårdkodar ordet. */
@@ -334,10 +340,29 @@ function byggCopy(variant: PaywallVariant, plan: PlanKey, opts?: PaywallCopyOpts
 
     // PW4, alternativ A. Rubriken säger att värdet är levererat innan
     // spärren nämns.
+    // Brevets gratisfil (ägarens beslut 2026-12-14): ett brev per konto i
+    // Linne eller Björk, som PDF eller Word. Texten säger varför filen är
+    // spärrad när vi vet det, och aldrig att gratisfilen är använd när vi inte vet.
     case 'nedladdning':
+      if (opts?.nedladdning === 'anvand') {
+        return {
+          title: 'Din gratis nedladdning är använd',
+          body: `Du har laddat ner ett personligt brev. Läs och kopiera fritt. Fler nedladdningar som PDF och Word, alla mallar och hela CV-analysen ingår i ${PREMIUM}.`,
+          primary: knapp,
+          secondary: 'Kopiera texten i stället',
+        }
+      }
+      if (opts?.nedladdning === 'mall') {
+        return {
+          title: 'Ditt personliga brev är klart',
+          body: `Läs och kopiera det fritt. Den här mallen laddar du ner med ${PREMIUM}, som ger alla ${TEMPLATE_COUNT} mallar och hela CV-analysen. I Linne och Björk laddar du ner ett brev gratis.`,
+          primary: knapp,
+          secondary: 'Kopiera texten i stället',
+        }
+      }
       return {
         title: 'Ditt personliga brev är klart',
-        body: `Läs och kopiera det fritt. Nedladdning som PDF och Word ingår i ${PREMIUM}, med alla mallar och hela CV-analysen.`,
+        body: `Läs och kopiera det fritt. Ett brev per konto laddar du ner gratis i Linne eller Björk. Fler nedladdningar och alla mallar ingår i ${PREMIUM}, med hela CV-analysen.`,
         primary: knapp,
         secondary: 'Kopiera texten i stället',
       }
@@ -449,7 +474,7 @@ function byggCopy(variant: PaywallVariant, plan: PlanKey, opts?: PaywallCopyOpts
     case 'nedgraderad':
       return {
         title: 'Din period är slut',
-        body: `Allt du skrev och analyserade finns kvar att läsa och kopiera. Nu gäller gratisnivån: ${FREE_TEMPLATE_COUNT} mallar av ${TEMPLATE_COUNT}, ett personligt brev i veckan, och nedladdning ingår i ${PREMIUM}.`,
+        body: `Allt du skrev och analyserade finns kvar att läsa och kopiera. Nu gäller gratisnivån: ${FREE_TEMPLATE_COUNT} mallar av ${TEMPLATE_COUNT}, ett personligt brev i veckan och en gratis nedladdning per konto av CV och brev.`,
         primary: knapp,
         secondary: 'Fortsätt gratis',
       }

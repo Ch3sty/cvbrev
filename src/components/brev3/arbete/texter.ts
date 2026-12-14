@@ -168,6 +168,8 @@ export const BREVET = {
   gratisRad: 'Läs och kopiera ingår gratis.',
   gratisRadSlut: 'PDF och Word.',
   gratisRadMobil: (premium: string) => `Läs och kopiera ingår gratis. PDF och Word ingår i ${premium}.`,
+  /** Brevets gratisfil (beslut 2026-12-14): kvar och brevet står i Linne eller Björk. */
+  gratisFilRad: 'Ett brev per konto laddar du ner gratis, som PDF eller Word.',
   filFel: 'Filen kunde inte skapas. Försök igen om en stund.',
   kopEjRegistrerat: 'Vi väntar på bekräftelsen av ditt köp. Ladda om sidan om en liten stund, så hämtas filen.',
   // Sökt

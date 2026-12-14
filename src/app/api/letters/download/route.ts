@@ -18,6 +18,9 @@ import { harWord } from '@/lib/cv/mallar/katalog';
 import { baddaInTypsnitt } from '@/lib/cv/mallar/typsnitt-inbaddning';
 import { brevDataFranBrev } from '@/lib/letters/brevData';
 import { hamtaBrevProfil, markeraForberett } from '@/lib/letters/server';
+import { brevFilTillats, exportBlockeradReason } from '@/lib/quota/brevExport';
+import { losMallId } from '@/lib/cv/mallar/alias';
+import { gratisBrevfil, lamnaTillbakaGratisBrevfil, taGratisBrevfil } from '@/lib/quota/brevExport.server';
 import type { Letter } from '@/store/letter-store';
 
 /**
@@ -250,7 +253,8 @@ async function nyttBrevSomFil(
   supabase: ReturnType<typeof createServerClient>,
   user: { id: string; email?: string | null },
   brevId: string,
-  format: unknown
+  format: unknown,
+  opts: { gratisfil?: boolean } = {}
 ): Promise<NextResponse | null> {
   // Motorns kolumner finns inte i database.types.ts än: raden läses otypad.
   const { data: rad, error } = await (supabase.from('letters') as any)
@@ -293,7 +297,8 @@ async function nyttBrevSomFil(
     ut = `${namn}.pdf`;
   }
 
-  logPremiumUsage(user.id, 'letter_download', { format });
+  // Gratisfilen är ingen premiumanvändning och loggas inte som en.
+  if (!opts.gratisfil) logPremiumUsage(user.id, 'letter_download', { format });
 
   // Brevets väg: första nedladdningen märker brevet som förberett. Ett fel här får aldrig stoppa filen.
   try {
@@ -319,41 +324,74 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Ej autentiserad' }, { status: 401 });
     }
 
-    // Filen kräver featuren letter_download, som ligger i CV-spåret och i
-    // Allt (docs/plan-paket-och-onboarding.md avsnitt 3). Visning och
-    // kopiering av brevtexten är fortsatt gratis.
-    const harNedladdning = await userHasAccess(supabase, user.id, 'letter_download');
-    if (!harNedladdning) {
-      void captureServer('export_blockerad', user.id, { reason: 'brev' });
-      const { data: trackProfil } = await supabase
-        .from('profiles')
-        .select('onboarding_track')
-        .eq('id', user.id)
-        .maybeSingle();
-      const varde = (trackProfil as { onboarding_track?: unknown } | null)?.onboarding_track;
-      const track: Scope | null =
-        varde === 'cv' || varde === 'tester' || varde === 'allt' ? varde : null;
-
-      return NextResponse.json(
-        featureRequiredBody('letter_download', suggestPlan('letter_download', track)),
-        { status: 402 }
-      );
-    }
-
-    // Ingen kontroll av bekräftad e-post vid nedladdning (beslut 0,
-    // 2026-11-16). Spärren på sparade brev står kvar i letters/route.ts.
-
     // Läs begäransdata
     const body = await request.text();
     let parsedBody;
-    
+
     try {
       parsedBody = JSON.parse(body);
     } catch (e) {
       console.error('JSON parse error:', e);
       return NextResponse.json({ error: 'Ogiltig JSON i begäran' }, { status: 400 });
     }
-    
+
+    // Premium (featuren letter_download) laddar ner utan tak i alla mallar.
+    // Utan Premium gäller samma regel som för CV:t (ägarens beslut
+    // 2026-12-14): en gratis fil per konto, PDF eller Word, i Linne eller
+    // Björk. Bara den nya vägen (brev med id och mall_id) kan bli gratisfilen;
+    // äldre brev utan mall bland de 40 är spärrade som förut. Visning och
+    // kopiering av brevtexten är fortsatt gratis.
+    const harNedladdning = await userHasAccess(supabase, user.id, 'letter_download');
+    if (!harNedladdning) {
+      const brevId = typeof parsedBody?.id === 'string' && parsedBody.id ? parsedBody.id : null;
+      let mallId: string | null = null;
+      if (brevId) {
+        const { data: mallRad } = await (supabase.from('letters') as any)
+          .select('mall_id')
+          .eq('id', brevId)
+          .eq('user_id', user.id)
+          .maybeSingle();
+        const radMall = (mallRad as { mall_id?: string | null } | null)?.mall_id ?? null;
+        // Okänt id blir null (spärrat), aldrig förvalsmallen.
+        mallId = losMallId(radMall);
+      }
+      const gratisfil = mallId ? await gratisBrevfil(supabase, user.id) : 'okand';
+      let beslut = brevFilTillats({ kanLaddaNer: false, gratisfil, mallId });
+      // Gratisfilen tas innan filen ritas, atomiskt. Hann ett annat anrop före
+      // är den använd; saknas kolumnen är läget okänt.
+      if (beslut.ok && !(await taGratisBrevfil(user.id))) beslut = { ok: false, orsak: gratisfil === 'kvar' ? 'anvand' : 'ovrigt' };
+
+      if (!beslut.ok) {
+        const reason = exportBlockeradReason(beslut.orsak);
+        void captureServer('export_blockerad', user.id, { reason, template: mallId ?? undefined, kalla: 'server' });
+        const { data: trackProfil } = await supabase
+          .from('profiles')
+          .select('onboarding_track')
+          .eq('id', user.id)
+          .maybeSingle();
+        const varde = (trackProfil as { onboarding_track?: unknown } | null)?.onboarding_track;
+        const track: Scope | null =
+          varde === 'cv' || varde === 'tester' || varde === 'allt' ? varde : null;
+
+        return NextResponse.json(
+          featureRequiredBody('letter_download', suggestPlan('letter_download', track), { orsak: beslut.orsak }),
+          { status: 402 }
+        );
+      }
+
+      // Gratisfilen: bara den nya vägen. Blev det ingen fil lämnas den tillbaka.
+      let svar: NextResponse | null = null;
+      try {
+        svar = await nyttBrevSomFil(supabase, user, brevId!, parsedBody.format, { gratisfil: true });
+      } finally {
+        if (!svar || svar.status !== 200) await lamnaTillbakaGratisBrevfil(user.id);
+      }
+      return svar ?? NextResponse.json({ error: 'Brevet kunde inte hittas' }, { status: 404 });
+    }
+
+    // Ingen kontroll av bekräftad e-post vid nedladdning (beslut 0,
+    // 2026-11-16). Spärren på sparade brev står kvar i letters/route.ts.
+
     // Brevrummet (2026-11-21): ett brev i den nya brevmallen laddas ner med
     // sitt id. Servern läser raden och ritar filen ur brevets data, mall och
     // typsnitt. Brev utan mall_id går den gamla vägen nedan, oförändrad.

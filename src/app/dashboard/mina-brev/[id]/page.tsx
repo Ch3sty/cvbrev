@@ -19,6 +19,7 @@ import { userHasAccess } from '@/lib/supabase/premiumAccess'
 import { arBrevLastForAnvandare, hamtaBrevProfil, hamtaSokta } from '@/lib/letters/server'
 import { brevDataFranBrev, brevSprak } from '@/lib/letters/brevData'
 import { brevKvot } from '@/lib/letters/brevKvot'
+import { gratisBrevfil } from '@/lib/quota/brevExport.server'
 import { harAnnons, kravForBrev } from '@/lib/letters/lage'
 import { lasSparadeKrav } from '@/lib/letters/krav'
 import { styckenForBrev } from '@/lib/letters/stycken'
@@ -64,6 +65,7 @@ export default async function BrevetSida({
   const gammal = rad.template_id && rad.template_id in DOCX_TEMPLATES ? DOCX_TEMPLATES[rad.template_id as keyof typeof DOCX_TEMPLATES].name : null
   const s = sokta.get(id) ?? null
   const kvot = brevKvot(profil, harBetalt)
+  const gratisfil = kanLaddaNer ? 'anvand' : await gratisBrevfil(supabase, user.id)
 
   return (
     <BrevetVy
@@ -90,6 +92,7 @@ export default async function BrevetSida({
       isLocked={isLocked}
       harBetalt={harBetalt}
       kanLaddaNer={kanLaddaNer}
+      gratisfil={gratisfil}
       sokt={s ? { id: s.id, datum: s.applied_at } : null}
       kvot={{ kvar: kvot.kvar, nastaNu: kvot.nastaGratisbrev }}
       klart={klart === '1'}

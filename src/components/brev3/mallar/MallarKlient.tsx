@@ -10,9 +10,11 @@
  *  - Premium: en provad mall sparas direkt ("Brevet står nu i Björk").
  *  - Gratis: Linne och Björk sparas, övriga provas ("Du provar mallen
  *    Koppar", "Tillbaka till Linne"). Låst brev: allt provas, inget sparas.
- *  - Nedladdning kräver letter_download. Utan: BrevSparr variant nedladdning,
- *    både från PDF- och Word-knappen (Word syns för gratis på mallar med
- *    Word, saas-leads beslut 2026-11-21). Köpet går tillbaka hit med mall
+ *  - Nedladdning: letter_download (Premium) i alla mallar. Utan Premium en
+ *    gratis fil per konto i Linne eller Björk, PDF eller Word (ägarens beslut
+ *    2026-12-14, lib/quota/brevExport). Annars BrevSparr variant nedladdning
+ *    med orsaken, både från PDF- och Word-knappen (Word syns för gratis på
+ *    mallar med Word, saas-leads beslut 2026-11-21). Köpet går tillbaka hit med mall
  *    och formatet från knappen som öppnade spärren, och ?ladda=1 laddar ner
  *    filen av sig själv.
  *  - Utan brev: exempelbrevet med användarens namn och "Skriv brevet".
@@ -45,6 +47,8 @@ import { kampanjPrisPeriod, premiumKnapp } from '@/lib/kampanj/kampanj'
 import { SALD_PLAN, prisPeriod } from '@/lib/plans/plans'
 import { kopstegHref } from '@/lib/onboarding/steps'
 import { farSparaMall } from '@/lib/letters/brevRegler'
+import { capture } from '@/lib/analytics/events'
+import { arGratisBrevmall, brevFilTillats, exportBlockeradReason, type BrevFilSparr, type GratisBrevfil } from '@/lib/quota/brevExport'
 import { BREV_TYPSNITT, malltypsnittNamn, typsnittNamn } from '@/lib/letters/typsnitt'
 import { fontFace } from '@/lib/cv/mallar/typsnitt-filer'
 import type { TypsnittId } from '@/lib/cv/mallar/kontrakt'
@@ -90,6 +94,8 @@ export interface MallarKlientProps {
   harBetalt: boolean
   /** letter_download: får ladda ner PDF och Word. */
   kanLaddaNer: boolean
+  /** Brevets gratisfil per konto (gäller i Linne och Björk utan Premium). */
+  gratisfil: GratisBrevfil
   scope: Scope | null
   track: Scope | null
   harAldreBrev: boolean
@@ -126,6 +132,8 @@ export default function MallarKlient(p: MallarKlientProps) {
   const [kvitto, setKvitto] = useState<string | null>(null)
   const [fel, setFel] = useState<string | null>(null)
   const [sparr, setSparr] = useState(false)
+  const [sparrOrsak, setSparrOrsak] = useState<BrevFilSparr | null>(null)
+  const [gratisfil, setGratisfil] = useState<GratisBrevfil>(p.gratisfil)
   // Formatet från knappen som öppnade spärren: köpreturen bär det (som Brevet).
   const [sparrFormat, setSparrFormat] = useState<Filformat>('pdf')
   const [laddar, setLaddar] = useState<Filformat | null>(null)
@@ -318,7 +326,12 @@ export default function MallarKlient(p: MallarKlientProps) {
   const laddaNer = useCallback(
     async (format: Filformat) => {
       if (!brev || laddar) return
-      if (!p.kanLaddaNer) {
+      // Filen ritas ur mallen som visas när den går att spara, annars ur den sparade.
+      const filMall = visad !== sparad && kanSpara(visad) ? visad : sparad
+      const beslut = brevFilTillats({ kanLaddaNer: p.kanLaddaNer, gratisfil, mallId: filMall })
+      if (!beslut.ok) {
+        capture('export_blockerad', { reason: exportBlockeradReason(beslut.orsak), template: filMall ?? undefined, kalla: 'klient' })
+        setSparrOrsak(beslut.orsak)
         setSparrFormat(format)
         setSparr(true)
         return
@@ -334,8 +347,11 @@ export default function MallarKlient(p: MallarKlientProps) {
           setSparad(visad)
         }
         await laddaNerBrev(brev.id, format, brev.filnamn)
+        // Gratisfilen är tagen: nästa tryck öppnar spärren direkt.
+        if (!p.kanLaddaNer) setGratisfil('anvand')
       } catch (e) {
         if (e instanceof MallarFel && e.status === 402) {
+          setSparrOrsak(null)
           setSparrFormat(format)
           setSparr(true)
         }
@@ -345,7 +361,7 @@ export default function MallarKlient(p: MallarKlientProps) {
         setLaddar(null)
       }
     },
-    [brev, laddar, p.kanLaddaNer, visad, sparad, kanSpara, spara],
+    [brev, laddar, p.kanLaddaNer, gratisfil, visad, sparad, kanSpara, spara],
   )
 
   // Tillbaka från kassan (?ladda=1): filen laddas ner en gång, av sig själv.
@@ -408,7 +424,11 @@ export default function MallarKlient(p: MallarKlientProps) {
         {upptagen === 'docx' ? T.laddarNer : T.word}
       </Bricka>
     ) : null
-  const sidorad = !brev ? null : p.kanLaddaNer ? T.sidoradPremium(visadKort.word) : T.sidoradGratis(visadKort.word, pris)
+  const sidorad = !brev
+    ? null
+    : p.kanLaddaNer
+      ? T.sidoradPremium(visadKort.word)
+      : T.sidoradGratis(visadKort.word, pris, !arGratisBrevmall(visad) ? 'premiummall' : gratisfil === 'kvar' ? 'gratis' : gratisfil === 'anvand' ? 'anvand' : 'okand')
 
   return (
     <div className="b3-sida b3-ml" data-rum="brev">
@@ -662,6 +682,7 @@ export default function MallarKlient(p: MallarKlientProps) {
         isPremium={p.kanLaddaNer}
         returTill={returTill}
         mall={{ id: visad, tier: premiumMall ? 'premium' : 'free' }}
+        orsak={sparrOrsak}
       >
         {ark ? <BrevArk html={ark} lage="golv" /> : null}
       </BrevSparrLaddare>

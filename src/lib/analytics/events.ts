@@ -558,7 +558,7 @@ export interface AnalyticsEvents {
   milstolpe_nadd: { nyckel: string }
   /* Mallsatsningen fas 0 (plan-mallar-2026-11-15 avsnitt 8): servern spärrade en
      nedladdning, och sanningskällan för en lyckad CV-fil. */
-  export_blockerad: { reason: 'kvot' | 'mall' | 'word' | 'brev'; template?: string }
+  export_blockerad: { reason: 'kvot' | 'mall' | 'word' | 'brev' | 'brev_kvot' | 'brev_mall'; template?: string; kalla?: 'server' | 'klient' }
   /* Fas 0 på dagens mallytor (baslinje före Black Week). surface: galleri,
      byggare, artikel. */
   mall_bytt: { template: string; method: 'tryck' | 'lista' | 'svep' | 'pil'; tier: 'free' | 'premium'; har_word: boolean; surface: string; index?: number }

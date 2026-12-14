@@ -19,6 +19,7 @@ import { hamtaVerifieradAnvandare } from '@/lib/supabase/verifierad-anvandare'
 import { getUserScope } from '@/lib/supabase/premiumAccess'
 import { scopeHasFeature, type Scope } from '@/lib/access/features'
 import { hamtaBrevlista } from '@/lib/letters/server'
+import { gratisBrevfil } from '@/lib/quota/brevExport.server'
 import { brevMallId } from '@/lib/letters/brevRegler'
 import { brevSomText } from '@/lib/letters/brevmall/text'
 import { mallarKatalog } from '@/components/brev3/mallar/filter'
@@ -48,6 +49,7 @@ export default async function MallarPage({ searchParams }: { searchParams: Promi
   const t = (profilRes.data as { onboarding_track?: string | null } | null)?.onboarding_track
   const track: Scope | null = t === 'cv' || t === 'tester' || t === 'allt' ? t : null
   const kanLaddaNer = scopeHasFeature(scope, 'letter_download')
+  const gratisfil = kanLaddaNer ? 'anvand' : await gratisBrevfil(supabase, user.id)
 
   const valtId = forsta(params.brev)
   const rad = lista.brev.find((b) => b.id === valtId) ?? lista.brev[0] ?? null
@@ -85,6 +87,7 @@ export default async function MallarPage({ searchParams }: { searchParams: Promi
       cvMall={kalla.cvMall}
       harBetalt={lista.harBetalt}
       kanLaddaNer={kanLaddaNer}
+      gratisfil={gratisfil}
       scope={scope}
       track={track}
       harAldreBrev={lista.brev.some((b) => !b.mall_id)}

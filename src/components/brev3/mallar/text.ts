@@ -28,7 +28,15 @@ export const MALLAR_TEXT = {
   laddaNer: (mall: string) => `Ladda ner i ${mall}`,
   word: 'Word',
   laddarNer: 'Filen skapas',
-  sidoradGratis: (word: boolean, pris: string) => `${word ? 'PDF och Word' : 'PDF'} ingår i ${PAKETRADER.bricka}, ${pris}.`,
+  /** Brevets gratisfil (beslut 2026-12-14): en fil per konto i Linne eller Björk. */
+  sidoradGratis: (word: boolean, pris: string, lage: 'gratis' | 'anvand' | 'premiummall' | 'okand') =>
+    lage === 'gratis'
+      ? `Ett brev per konto laddar du ner gratis, ${word ? 'som PDF eller Word' : 'som PDF'}.`
+      : lage === 'anvand'
+        ? `Fler nedladdningar ingår i ${PAKETRADER.bricka}, ${pris}.`
+        : lage === 'premiummall'
+          ? `${word ? 'PDF och Word' : 'PDF'} i den här mallen ingår i ${PAKETRADER.bricka}, ${pris}.`
+          : `${word ? 'PDF och Word' : 'PDF'} ingår i ${PAKETRADER.bricka}, ${pris}.`,
   sidoradPremium: (word: boolean) => (word ? 'PDF att bifoga, Word att ändra i själv.' : 'Den här mallen finns som PDF.'),
   brevRad: 'Brev:',
   bytBrev: 'Byt brev',

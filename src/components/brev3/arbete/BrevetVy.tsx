@@ -40,6 +40,7 @@ import { useLetterStore, BrevFel, type Letter } from '@/store/letter-store'
 import { useNotification } from '@/context/notificationcontext'
 import { useDashboardData } from '@/contexts/DashboardDataContext'
 import { capture } from '@/lib/analytics/events'
+import { brevFilTillats, exportBlockeradReason, type BrevFilSparr, type GratisBrevfil } from '@/lib/quota/brevExport'
 import { PAKETRADER } from '@/components/paywall/paywall-copy'
 import { PremiumKnappText } from '@/components/kampanj/KampanjPrisKontext'
 import { SALD_PLAN } from '@/lib/plans/plans'
@@ -92,6 +93,8 @@ export interface BrevetVyProps {
   isLocked: boolean
   harBetalt: boolean
   kanLaddaNer: boolean
+  /** Brevets gratisfil per konto (Linne och Björk utan Premium, beslut 2026-12-14). */
+  gratisfil?: GratisBrevfil
   sokt: { id: string; datum: string | null } | null
   kvot: { kvar: number | null; nastaNu: string | null }
   klart: boolean
@@ -365,6 +368,8 @@ export default function BrevetVy(props: BrevetVyProps) {
   const [kopierat, setKopierat] = useState<'ja' | 'fel' | null>(null)
   const [laddar, setLaddar] = useState<'pdf' | 'docx' | null>(null)
   const [filFel, setFilFel] = useState(false)
+  const [sparrOrsak, setSparrOrsak] = useState<BrevFilSparr | null>(null)
+  const [gratisfil, setGratisfil] = useState<GratisBrevfil>(props.gratisfil ?? 'okand')
   // Formatet som öppnade nedladdningsspärren följer med köpet tillbaka hit.
   const [sparrFormat, setSparrFormat] = useState<'pdf' | 'docx'>('pdf')
 
@@ -381,7 +386,10 @@ export default function BrevetVy(props: BrevetVyProps) {
   }
 
   const laddaNer = async (format: 'pdf' | 'docx') => {
-    if (!kanLaddaNer) {
+    const beslut = brevFilTillats({ kanLaddaNer, gratisfil, mallId })
+    if (!beslut.ok) {
+      capture('export_blockerad', { reason: exportBlockeradReason(beslut.orsak), template: mallId ?? undefined, kalla: 'klient' })
+      setSparrOrsak(beslut.orsak)
       setSparrFormat(format)
       setSparr('nedladdning')
       return
@@ -392,7 +400,10 @@ export default function BrevetVy(props: BrevetVyProps) {
     try {
       await sparaNu()
       const utfall = await laddaNerBrev(id, format)
+      // Gratisfilen är tagen: nästa tryck öppnar spärren direkt.
+      if (utfall === 'ok' && !kanLaddaNer) setGratisfil('anvand')
       if (utfall === 'sparr') {
+        setSparrOrsak(null)
         setSparrFormat(format)
         setSparr('nedladdning')
       } else if (utfall === 'namn') setNamnKravs(true)
@@ -565,7 +576,11 @@ export default function BrevetVy(props: BrevetVyProps) {
     }
   })()
 
-  const fotRad = !kanLaddaNer ? (
+  // Gratisfilen finns kvar och brevet står i Linne eller Björk: filen är gratis nu.
+  const gratisNu = !kanLaddaNer && brevFilTillats({ kanLaddaNer, gratisfil, mallId }).ok
+  const fotRad = gratisNu ? (
+    <span>{BREVET.gratisFilRad}</span>
+  ) : !kanLaddaNer ? (
     <>
       <span className="hidden xl:inline">
         {BREVET.gratisRad} <span className="b3-premium-rad">{PAKETRADER.bricka}</span> {BREVET.gratisRadSlut}
@@ -607,7 +622,7 @@ export default function BrevetVy(props: BrevetVyProps) {
           )}
         </span>
       </div>
-      {harWord && kanLaddaNer ? (
+      {harWord && (kanLaddaNer || gratisNu) ? (
         <span className="xl:hidden">
           <LitenKnapp bred onClick={() => laddaNer('docx')} disabled={upptagen !== null}>
             {upptagen === 'docx' ? BREVET.skaparFil : `${BREVET.word}, .docx`}
@@ -785,6 +800,7 @@ export default function BrevetVy(props: BrevetVyProps) {
         scope={summary?.paket?.scope ?? null}
         track={summary?.paket?.track ?? null}
         isPremium={kanLaddaNer}
+        orsak={sparrOrsak}
         returTill={`/dashboard/mina-brev/${id}?format=${sparrFormat}`}
         mall={mallId ? { id: mallId, tier: mallKort?.niva === 'premium' ? 'premium' : 'free' } : null}
       >

@@ -4,7 +4,8 @@
  * Spärren i brevrummet (skissens Sparr-nedladdning-1440, Sparr-vecka-1440 och
  * Mobil-sparr), i två varianter:
  *
- *   nedladdning  PDF och Word ingår i Premium. Brevet i sin helhet till
+ *   nedladdning  Gratisfilen är använd eller mallen kräver Premium (ett
+ *                brev per konto laddas ner gratis i Linne eller Björk). Brevet i sin helhet till
  *                vänster (dator) eller överst (telefon), "Kopiera texten i
  *                stället" som det fria alternativet.
  *   vecka        Veckans gratisbrev är skrivet (kvoten letter_generation).
@@ -47,6 +48,7 @@ import { useFriSikt } from '@/components/shared/useFriSikt'
 import { Formatmarken } from './delar'
 import { IkonBock, IkonFlagga, IkonFram, IkonKlocka, IkonKopiera, IkonKuvert, IkonPortfolj, IkonStang } from './ikoner'
 import { veckoremsa } from './veckoremsa'
+import type { BrevFilSparr } from '@/lib/quota/brevExport'
 
 export type BrevSparrVariant = 'nedladdning' | 'vecka'
 
@@ -75,6 +77,12 @@ export interface BrevSparrProps {
   returTill?: string | null
   /** Mallen nedladdningen gällde, med i mätningen och köpet. */
   mall?: { id: string; tier: 'free' | 'premium' } | null
+  /**
+   * Variant nedladdning: varför filen spärrades (brevets gratisfil, beslut
+   * 2026-12-14). anvand = gratisfilen är använd, mall = ingen gratismall.
+   * Okänt ger den allmänna texten, som aldrig säger att filen är använd.
+   */
+  orsak?: BrevFilSparr | null
 }
 
 const PUNKTER: Record<'nedladdning' | 'nedladdningMobil' | 'vecka', readonly [string, string][]> = {
@@ -154,6 +162,7 @@ export default function BrevSparr({
   isPremium,
   returTill = null,
   mall = null,
+  orsak = null,
 }: BrevSparrProps) {
   const pathname = usePathname()
   const surface = pathname ?? ''
@@ -182,6 +191,7 @@ export default function BrevSparr({
     plan: knappPlan,
     plats: platsen,
     kampanj: sparKund ? null : kampanj,
+    nedladdning: variant === 'nedladdning' ? orsak : null,
   })
 
   const remsa = variant === 'vecka' && nastaGratis ? veckoremsa(nastaGratis, idag ?? new Date()) : null
@@ -310,7 +320,14 @@ export default function BrevSparr({
 
   if (isPremium || typeof document === 'undefined') return null
 
-  const ogon = variant === 'nedladdning' ? `Nedladdning ingår i ${PAKETRADER.bricka}` : `Brev utan tak ingår i ${PAKETRADER.bricka}`
+  const ogon =
+    variant === 'nedladdning'
+      ? orsak === 'mall'
+        ? `Mallen ingår i ${PAKETRADER.bricka}`
+        : orsak === 'anvand'
+          ? `Fler nedladdningar ingår i ${PAKETRADER.bricka}`
+          : `Nedladdning ingår i ${PAKETRADER.bricka}`
+      : `Brev utan tak ingår i ${PAKETRADER.bricka}`
   const lang = variant === 'vecka'
 
   const fel = reminder === 'error' ? <p className="b3-sparr-felrad">Kunde inte spara påminnelsen. Försök igen.</p> : null
