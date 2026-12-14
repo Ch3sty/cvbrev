@@ -320,6 +320,73 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .m-delar h3 { font-size: 21px; }
 }
 
+.m-jcdel { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; align-items: baseline; margin-top: 12px !important; padding-top: 11px; border-top: 1.5px dashed var(--kant-stark); font-size: 13.5px !important; line-height: 1.45; color: var(--ink-2) !important; }
+.m-jcdel b { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ton-ink); white-space: nowrap; }
+.m-jcdel b svg { width: 15px; height: 15px; }
+.m-fyra-fot { display: grid; gap: 14px; margin-top: 26px; padding-top: 20px; border-top: 2px solid var(--kant-stark); }
+.m-fyra-fot-rubrik { font-family: var(--disp); font-weight: 700; font-size: 19px; line-height: 1.25; color: var(--ink-1); text-wrap: balance; }
+.m-fyra-fot-fin { margin-top: 12px !important; font-size: 14px; line-height: 1.5; color: var(--ink-3); max-width: 70ch; }
+.m-fyra-fot .m-knapp { justify-self: start; }
+@container sida (min-width: 900px) {
+  .m-jcdel { font-size: 14px !important; }
+  .m-fyra-fot { gap: 0; margin-top: 48px; padding-top: 28px; }
+  .m-fyra-fot-rubrik { font-size: 22px; }
+}
+/* två likvärdiga vägar */
+.nytt { display: inline-flex; align-items: center; gap: 6px; font: 800 10.5px/1 var(--text); letter-spacing: .07em; text-transform: uppercase; font-style: normal; color: #7a3d0f; background: #FFF4E8; border: 1.5px dashed var(--koppar); border-radius: 7px; padding: 5px 7px; }
+.nytt::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--koppar); }
+.m-jc { display: block; padding: 18px 14px 16px; }
+.m-jc-huvud h3 { font-size: 22px; }
+.m-jc-vagar { display: grid; gap: 12px; margin-top: 14px; }
+.m-jc-vag { position: relative; display: grid; align-content: start; gap: 8px; background: var(--papper); border-radius: 16px; padding: 12px 12px 14px; box-shadow: 0 4px 0 var(--kant-stark); }
+.m-jc-vag h4 { font-family: var(--disp); font-weight: 800; font-size: 18px; line-height: 1.15; letter-spacing: -0.01em; margin: 4px 0 0; }
+.m-jc-vag > p { font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.m-jc-vag > .m-knapp { justify-self: start; align-self: start; }
+.m-jc-vag > .nytt { justify-self: start; align-self: start; }
+.m-jc-vagbild { background: var(--golv); border-radius: 12px; padding: 12px; min-height: 150px; display: grid; align-items: center; }
+.m-jc-vagbild .m-jc-form { box-shadow: 0 3px 0 var(--kant-stark); }
+.m-jc-fin { margin-top: 12px !important; font-size: 12.5px; color: var(--ink-3); }
+.m-sj { place-items: center; }
+.m-sj-ark { width: min(100%, 230px); background: #fff; border-radius: 4px; padding: 12px 14px 14px; box-shadow: 0 0 0 1px rgba(0,0,0,.07), 0 6px 0 var(--kant-stark); transform: rotate(-1.5deg); font-family: var(--brev-sans); }
+.m-sj-ark .n { font-family: var(--brev-serif); font-size: 15px; color: #1a1a1a; }
+.m-sj-ark .t { font-size: 8.5px; color: #1F3A5F; margin-top: 1px !important; padding-bottom: 6px; border-bottom: 1px solid #e5e5e5; }
+.m-sj-ark .z { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 6px; align-items: start; margin-top: 7px; }
+.m-sj-ark .z i { width: 14px; height: 14px; border-radius: 50%; background: var(--vagg); color: var(--vagg-ink); font: 800 8px/14px var(--disp); text-align: center; font-style: normal; }
+.m-sj-ark .z span { font-size: 9px; color: #333; line-height: 1.35; min-height: 14px; }
+.m-sj-ark .z.a span { color: #9a948d; font-style: italic; border: 1.5px dashed var(--koppar); border-radius: 4px; padding: 3px 5px; background: #FFFBF6; }
+.m-sj-ark .caret { display: inline-block; width: 1.5px; height: 10px; background: var(--koppar); margin-left: 2px; vertical-align: -1px; }
+.m-sj-ark .z span.tom { height: 22px; background: repeating-linear-gradient(#fff 0 5px, #E3E1DC 5px 8px); border-radius: 2px; }
+.m-sj-ark .z span.kort { height: 13px; width: 70%; }
+@container sida (min-width: 900px) {
+  .m-jc { padding: 24px 26px 18px; }
+  .m-jc-huvud h3 { font-size: 28px; }
+  .m-jc-vagar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+  .m-jc-vag { grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 18px; padding: 14px; }
+  .m-jc-vagbild { grid-row: 1 / span 4; min-height: 210px; }
+  .m-jc-vag .m-jc-bild { grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr); gap: 4px; }
+  .m-jc-vag .m-jc-form { padding: 8px; gap: 5px; }
+  .m-jc-vag .m-jc-form span { font-size: 9.5px; padding: 4px 5px; }
+  .m-jc-vag .m-jc-form span.lang { min-height: 30px; }
+  .m-jc-vag .m-jc-form label { font-size: 9px; }
+  .m-jc-vag .m-jc-pil svg { width: 18px; height: 18px; }
+  .m-jc-vag .m-jc-ark .kr { font-size: 6.8px; }
+}
+.m-tva { display: grid; gap: 12px; margin-top: 14px; }
+.m-tva-vag { position: relative; display: grid; gap: 6px; align-content: start; background: var(--papper); border: 2px solid var(--kant); border-bottom-width: 5px; border-radius: 18px; padding: 16px 18px; }
+.m-tva-vag b { font-family: var(--disp); font-size: 18px; line-height: 1.2; }
+.m-tva-vag span { font-size: 14.5px; color: var(--ink-2); line-height: 1.45; }
+.m-tva-vag .m-knapp { justify-self: start; margin-top: 6px; }
+.m-tva-vag .nytt { justify-self: start; }
+.m-fh-val { font-family: var(--disp); font-weight: 700; font-size: 16px; }
+.m-fh-tva { display: grid; gap: 10px; }
+.m-fh-tva .m-knapp { width: 100%; white-space: normal; text-align: center; padding-block: 12px; line-height: 1.25; font-size: 15px; min-height: 52px; }
+.m-fh-tva .m-fh-jc { margin-top: 6px !important; }
+.m-fh-tva .nytt { margin-left: 4px; vertical-align: 1px; }
+@container sida (min-width: 900px) {
+  .m-tva { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .m-tva-vag .nytt { position: absolute; right: 14px; top: 14px; }
+  .m-fh-tva { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 /* FAQ */
 .m-faq { display: grid; gap: 10px; margin-top: 26px; max-width: 860px; }
 .m-faq details { background: var(--papper); border: 2px solid var(--kant); border-bottom-width: 5px; border-radius: 18px; }
@@ -590,7 +657,7 @@ body:not(.visa-alt) .alt-not { display: none; }
       <li><b>Ärligt om gratis</b><span>Linne och Björk är gratis att skriva och spara brevet i. Nedladdningen ingår i Premium i alla mallar (produktens regel i mallrader.ts), så det står i underraden, i Premiumrutan och i första frågan.</span></li>
       <li><b>Filter som länkar</b><span>Bara det katalogen har: Gratis, Word och de fyra familjerna. Foto finns inte, brevet har aldrig foto. Antalen läses ur katalogen.</span></li>
       <li><b>Strukturen visas på ett riktigt brev</b><span>De fyra delarna ur artikeln pekar ut på exempelbrevet i Linne. Svag och stark mening visas som en omskrivning på brevpapper: den svaga stryks, den starka skrivs in, och rekryterarens penna säger vad som ändrades.</span></li>
-      <li><b>Jobbcoachen efter första raden</b><span>En rad i galleriet efter de första mallarna, aldrig i hjälten, och en knapp i förhandsvisningen. Bara det flödet gör: första stycket direkt, hela brevet med gratiskonto, nedladdning i Premium.</span></li>
+      <li><b>Två likvärdiga vägar</b><span>Skriv själv i mallen, eller låt Jobbcoachen skriva ett förslag som du ändrar. Båda står sida vid sida efter första mallraden, i förhandsvisningen och under de fyra delarna. "Använd mallen" öppnar förhandsvisningen där man väljer väg. "Skriv själv" är nytt att bygga, se den streckade märkningen.</span></li>
     </ul>
 
     <div class="s-block">
@@ -815,7 +882,7 @@ body:not(.visa-alt) .alt-not { display: none; }
   <section class="m-sekt"><div class="m-bredd">
     <p class="m-ey">Strukturen</p>
     <h2>Fyra delar i varje brev</h2>
-    <p class="m-varde">Oavsett vilken mall du väljer finns det fyra delar som måste fungera. Här är de, utpekade i ett riktigt brev i Linne.</p>
+    <p class="m-varde">Oavsett vilken mall du väljer finns det fyra delar som måste fungera. Här är de, utpekade i ett riktigt brev i Linne, och vad Jobbcoachen gör med varje del om du låter den skriva ett förslag.</p>
     <div class="m-fyra">
       <div class="m-ark-ram"><div class="m-ark" aria-label="Exempelbrev i mallen Linne">
         <div class="m-del" data-d="1" data-aktiv><span class="m-nr">1</span>
@@ -840,14 +907,15 @@ body:not(.visa-alt) .alt-not { display: none; }
         </div>
       </div></div>
       <ol class="m-delar">
-        <li data-d="1" data-aktiv><h3><i>1</i>Kontaktuppgifter och hälsningsfras</h3><p>Namnet på första raden, mejl och telefon på raden efter, datum nedanför. Skriv "Hej" och namnet om du vet vem som läser, annars "Hej rekryterande chef".</p></li>
+        <li data-d="1" data-aktiv><h3><i>1</i>Kontaktuppgifter och hälsningsfras</h3><p>Namnet på första raden, mejl och telefon på raden efter, datum nedanför. Skriv "Hej" och namnet om du vet vem som läser, annars "Hej rekryterande chef".</p><p class="m-jcdel"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h7"/></svg>Jobbcoachen</b><span>Sätter ditt namn, din kontakt och datumet, och arbetsgivaren ur annonsen. Hälsningen blir "Hej," tills du skriver in mottagarens namn.</span></p></li>
         <li data-d="2"><h3><i>2</i>Inledningen</h3><p>Här fastnar flest. Börja med det i annonsen som fick dig att söka och koppla det till något du har gjort.</p>
-          <figure class="m-rev" data-rev="inledning"><div class="m-rev-papper"><p class="m-rev-ut"><span class="m-dold">Före: </span><s>Härmed söker jag tjänsten som projektledare hos er. Jag är en driven och engagerad person som har lång erfarenhet av branschen.</s></p><p class="m-rev-in"><span class="m-rev-caret" aria-hidden="true">^</span><span class="m-dold">Efter: </span><ins>Det som fick mig att söka projektledartjänsten hos er var ert nyligen vunna tunnelbanekontrakt. Det är samma typ av storskaliga anläggningsprojekt jag drivit de senaste fem åren.</ins></p></div><figcaption class="m-rev-not"><svg class="m-rev-pil" viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M56 24C44 8 26 6 10 18"/><path d="M19 9l-9 9 11 5"/></svg><span>Nämner något konkret ur annonsen.</span></figcaption></figure></li>
-        <li data-d="3"><h3><i>3</i>Huvuddelen</h3><p>Ett krav per stycke och ett exempel per krav. Ungefär 80 till 120 ord per stycke är lagom.</p></li>
+          <figure class="m-rev" data-rev="inledning"><div class="m-rev-papper"><p class="m-rev-ut"><span class="m-dold">Före: </span><s>Härmed söker jag tjänsten som projektledare hos er. Jag är en driven och engagerad person som har lång erfarenhet av branschen.</s></p><p class="m-rev-in"><span class="m-rev-caret" aria-hidden="true">^</span><span class="m-dold">Efter: </span><ins>Det som fick mig att söka projektledartjänsten hos er var ert nyligen vunna tunnelbanekontrakt. Det är samma typ av storskaliga anläggningsprojekt jag drivit de senaste fem åren.</ins></p></div><figcaption class="m-rev-not"><svg class="m-rev-pil" viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M56 24C44 8 26 6 10 18"/><path d="M19 9l-9 9 11 5"/></svg><span>Nämner något konkret ur annonsen.</span></figcaption></figure><p class="m-jcdel"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h7"/></svg>Jobbcoachen</b><span>Läser annonsen, nämner tjänsten och vad du kan bidra med, och undviker de vanligaste inledningsfraserna.</span></p></li>
+        <li data-d="3"><h3><i>3</i>Huvuddelen</h3><p>Ett krav per stycke och ett exempel per krav. Ungefär 80 till 120 ord per stycke är lagom.</p><p class="m-jcdel"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h7"/></svg>Jobbcoachen</b><span>Kopplar annonsens krav till exempel ur ditt CV. Efteråt ser du vilka av annonsens krav brevet svarar på.</span></p></li>
         <li data-d="4"><h3><i>4</i>Avslutningen</h3><p>Gör nästa steg lätt för rekryteraren: när du kan nås och på vilket nummer.</p>
-          <figure class="m-rev" data-rev="avslutning"><div class="m-rev-papper"><p class="m-rev-ut"><span class="m-dold">Före: </span><s>Hoppas att ni tar min ansökan i beaktande. Ser fram emot att eventuellt höra från er när det passar.</s></p><p class="m-rev-in"><span class="m-rev-caret" aria-hidden="true">^</span><span class="m-dold">Efter: </span><ins>Jag berättar gärna mer i en intervju. Du når mig på 070-123 45 67 vardagar efter klockan 16.</ins></p></div><figcaption class="m-rev-not"><svg class="m-rev-pil" viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M56 24C44 8 26 6 10 18"/><path d="M19 9l-9 9 11 5"/></svg><span>Säger när och var jag når dig.</span></figcaption></figure></li>
+          <figure class="m-rev" data-rev="avslutning"><div class="m-rev-papper"><p class="m-rev-ut"><span class="m-dold">Före: </span><s>Hoppas att ni tar min ansökan i beaktande. Ser fram emot att eventuellt höra från er när det passar.</s></p><p class="m-rev-in"><span class="m-rev-caret" aria-hidden="true">^</span><span class="m-dold">Efter: </span><ins>Jag berättar gärna mer i en intervju. Du når mig på 070-123 45 67 vardagar efter klockan 16.</ins></p></div><figcaption class="m-rev-not"><svg class="m-rev-pil" viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M56 24C44 8 26 6 10 18"/><path d="M19 9l-9 9 11 5"/></svg><span>Säger när och var jag når dig.</span></figcaption></figure><p class="m-jcdel"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h7"/></svg>Jobbcoachen</b><span>Sammanfattar vad du bidrar med och ber om en intervju. När och var du nås skriver du själv.</span></p></li>
       </ol>
     </div>
+    <div class="m-fyra-fot"><p class="m-fyra-fot-rubrik">Två sätt att skriva brevet</p><div class="m-tva"><div class="m-tva-vag"><b>Skriv själv efter de fyra delarna</b><span>Du får mallen med delarna utmärkta och skriver texten själv.</span><a class="m-knapp m-knapp-liten" href="/skapa-brev/sjalv">Skriv själv</a><em class="nytt">Nytt att bygga</em></div><div class="m-tva-vag"><b>Låt Jobbcoachen skriva ett förslag</b><span>Du ändrar sedan det du vill. Första stycket ser du direkt, hela förslaget med ett gratiskonto.</span><a class="m-knapp m-knapp-liten" href="/skapa-brev/start">Låt Jobbcoachen skriva</a></div></div><p class="m-fyra-fot-fin">Linne och Björk är gratis att skriva och spara brevet i, vilken väg du än väljer. Nedladdning som PDF eller Word ingår i Premium.</p></div>
   </div></section>
 
   <section class="m-sekt m-sekt-papper"><div class="m-bredd">
@@ -1025,7 +1093,7 @@ body:not(.visa-alt) .alt-not { display: none; }
       '<span class="m-format">' + (m.word ? 'PDF · Word' : 'PDF') + '</span><span class="m-forstora">' + LUPP + '</span></button>' +
       '<div class="m-kort-rad"><h3>' + m.namn + '</h3><span class="m-chip ' + (g ? 'm-chip-gratis' : 'm-chip-prem') + '">' + (g ? 'Gratis' : 'Premium') + '</span></div>' +
       '<p class="m-stil">' + m.kort + '</p>' +
-      '<a class="m-knapp m-knapp-liten m-anv" href="/skapa-brev/start?mall=' + m.id + '">Använd mallen</a>' +
+      '<a class="m-knapp m-knapp-liten m-anv" href="#mall-' + m.id + '" data-oppna="' + m.id + '">Använd mallen</a>' +
       '<a class="m-cvlank" href="/cv-mallar/prova?mall=' + m.id + '">' + CVIKON + 'CV i samma design</a></li>';
   }
   var FAQ = [
@@ -1039,12 +1107,12 @@ body:not(.visa-alt) .alt-not { display: none; }
     ['Ska jag skicka brevet som PDF eller Word?', 'PDF, om inte annonsen ber om något annat. Då ser brevet likadant ut hos rekryteraren som hos dig.'],
     ['Passar mallarna alla yrken?', 'Ja. Mallarna är namngivna efter stil, inte yrke, och passar alla yrken. Vill du se hur brevet låter i ditt yrke finns 89 exempel på personligt brev.']
   ];
-  var JC = '<li class="m-jc"><div><p class="m-ey">Jobbcoachen</p><h3>Inget brev än? Låt Jobbcoachen skriva ett utkast i designen du väljer</h3>' +
-    '<ol class="m-jc-steg"><li>Skriv tjänsten, arbetsgivaren och vad du har gjort</li><li>Jobbcoachen skriver ett utkast i mallen, och du läser första stycket direkt</li><li>Skapa ett gratiskonto så får du hela brevet att ändra i</li></ol>' +
-    '<div class="m-jc-rad"><a class="m-knapp m-knapp-liten" href="/skapa-brev/start">Skriv ett utkast med Jobbcoachen</a><span class="m-jc-fin">Inget konto för att börja. Nedladdning ingår i Premium.</span></div></div>' +
-    '<div class="m-jc-bild" aria-hidden="true"><div class="m-jc-form"><div><label>Tjänsten</label><span>IT-projektledare till kundplattformen</span></div><div><label>Arbetsgivaren</label><span>Nordanvind Energi</span></div><div><label>Det du har gjort</label><span class="lang">Ledde införandet av en ny mobilbanksplattform, team på tolv personer</span></div></div>' +
-    '<span class="m-jc-pil">' + PIL + '</span>' +
-    '<div class="m-jc-ark"><div class="hd"><b>Erik Lindberg</b><i>Projektledare inom IT</i></div><div class="kr"><p class="ru">Ansökan: IT-projektledare till kundplattformen</p><p>Hej Maria,</p><p class="st">När ni skriver att kundplattformen ska byggas om utan att kunderna märker av bytet känner jag igen uppdraget.</p><i></i><i style="width:86%"></i><i style="width:92%"></i><i style="width:60%"></i><i></i><i style="width:74%"></i></div></div></div></li>';
+  var JC = '<li class="m-jc"><div class="m-jc-huvud"><p class="m-ey">Två sätt att börja</p><h3>Skriv brevet själv, eller låt Jobbcoachen skriva ett förslag</h3></div>' +
+    '<div class="m-jc-vagar"><div class="m-jc-vag"><div class="m-jc-vagbild m-sj">' + '<div class="m-sj-ark" aria-hidden="true"><p class="n">Erik Lindberg</p><p class="t">Projektledare inom IT</p><div class="z"><i>1</i><span>Hej Maria,</span></div><div class="z a"><i>2</i><span>Börja med det i annonsen som fick dig att söka<b class="caret"></b></span></div><div class="z"><i>3</i><span class="tom"></span></div><div class="z"><i>4</i><span class="tom kort"></span></div></div>' + '</div><h4>Skriv själv i mallen</h4><p>Du får mallen med de fyra delarna utmärkta och skriver texten själv, i din takt.</p><a class="m-knapp m-knapp-liten" href="/skapa-brev/sjalv">Skriv själv</a><em class="nytt">Nytt att bygga</em></div>' +
+    '<div class="m-jc-vag"><div class="m-jc-vagbild"><div class="m-jc-bild" aria-hidden="true"><div class="m-jc-form"><div><label>Tjänsten</label><span>IT-projektledare till kundplattformen</span></div><div><label>Arbetsgivaren</label><span>Nordanvind Energi</span></div><div><label>Det du har gjort</label><span class="lang">Ledde införandet av en ny mobilbanksplattform</span></div></div>' +
+    '<span class="m-jc-pil">' + PIL + '</span><div class="m-jc-ark"><div class="hd"><b>Erik Lindberg</b><i>Projektledare inom IT</i></div><div class="kr"><p>Hej Maria,</p><p class="st">När ni skriver att kundplattformen ska byggas om utan att kunderna märker av bytet känner jag igen uppdraget.</p><i></i><i style="width:86%"></i><i style="width:92%"></i><i style="width:60%"></i></div></div></div></div>' +
+    '<h4>Låt Jobbcoachen skriva ett förslag</h4><p>Du skriver tjänsten, arbetsgivaren och vad du har gjort. Första stycket ser du direkt, hela förslaget med ett gratiskonto, och sedan ändrar du det du vill.</p><a class="m-knapp m-knapp-liten" href="/skapa-brev/start">Låt Jobbcoachen skriva</a></div></div>' +
+    '<p class="m-jc-fin">Linne och Björk är gratis att skriva och spara brevet i, vilken väg du än väljer. Nedladdning som PDF eller Word ingår i Premium.</p></li>';
   var MINI = ['linne', 'kolumn', 'ritning', 'terrakotta'];
 
   function byggSida(rot) {
@@ -1096,7 +1164,8 @@ body:not(.visa-alt) .alt-not { display: none; }
       '<div class="m-fh-chips"><span class="m-chip ' + (g ? 'm-chip-gratis' : 'm-chip-prem') + '">' + (g ? 'Gratis att skriva i' : 'Premium') + '</span><span class="m-chip m-chip-format">' + (m.word ? 'PDF · Word' : 'PDF') + '</span><span class="m-chip" style="background:var(--ton);color:var(--ton-ink)">' + FAMILJ[m.familj] + '</span></div>' +
       '<p>' + m.kort + '. Brevet får samma huvud som CV:t i ' + m.namn + '.</p>' +
       '<div class="m-fh-farger">' + m.acc.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '<span>Fyra färger</span></div>' +
-      '<div class="m-fh-knappar"><a class="m-knapp" href="/skapa-brev/start?mall=' + id + '">Låt Jobbcoachen skriva ett utkast i ' + m.namn + ' ' + PIL + '</a><p class="m-fh-jc">Du skriver tjänsten, arbetsgivaren och vad du har gjort. Första stycket ser du direkt, hela brevet med ett gratiskonto.</p><a class="m-knapp m-knapp-vit" href="/cv-mallar/prova?mall=' + id + '">' + CVIKON + 'CV i samma design</a></div>' +
+      '<p class="m-fh-val">Två sätt att skriva brevet i ' + m.namn + '</p><div class="m-fh-tva"><div><a class="m-knapp" href="/skapa-brev/sjalv?mall=' + id + '">Skriv själv i ' + m.namn + '</a><p class="m-fh-jc">Mallen med de fyra delarna utmärkta. <em class="nytt">Nytt att bygga</em></p></div><div><a class="m-knapp" href="/skapa-brev/start?mall=' + id + '">Låt Jobbcoachen skriva ett förslag</a><p class="m-fh-jc">Första stycket direkt, hela förslaget med ett gratiskonto.</p></div></div>' +
+      '<div class="m-fh-knappar"><a class="m-knapp m-knapp-vit" href="/cv-mallar/prova?mall=' + id + '">' + CVIKON + 'CV i samma design</a></div>' +
       '<button type="button" class="m-fh-paret" data-visa="cv"><img src="' + A + '/cv/' + id + '.webp" alt="" width="112" height="158"><span><b>CV i samma design</b><span>Samma namn, typsnitt och färg i huvudet, men ett eget dokument. Tryck för att se det stort.</span></span></button>' + '<p class="m-fh-fot">' + (g ? m.namn + ' är gratis att skriva och spara brevet i. Nedladdning som PDF eller Word ingår i Premium.' : m.namn + ' ingår i Premium. Du provar den med ditt eget brev innan du bestämmer dig, och nedladdningen ingår i Premium.') + '</p></div></div>';
     sida.appendChild(skugga); sida.appendChild(fh);
     var t = typeof top === 'number' ? top : Math.max(8, (kort ? kort.offsetTop + kort.offsetParent.offsetTop : 0) - 60);
