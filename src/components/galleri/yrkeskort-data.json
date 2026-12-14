@@ -1,0 +1,1337 @@
+{
+ "aldreboende": {
+  "kategori": "vard",
+  "cv": {
+   "namn": "Amira Hassan",
+   "titel": "Undersköterska med demensinriktning",
+   "mening": "Undersköterska med sex års erfarenhet från hemtjänst och demensvård på äldreboende, med särskilt fokus på kontaktmannaskap och personcentrerad …",
+   "sokvolym": 260
+  },
+  "brev": {
+   "namn": "Amira Hassan",
+   "roll": "Undersköterska, demensavdelning",
+   "mening": "Er inriktning mot demensvård gjorde att jag ville söka just hos er.",
+   "sokvolym": 400
+  }
+ },
+ "civilingenjor": {
+  "kategori": "industri",
+  "cv": {
+   "namn": "Johan Lindqvist",
+   "titel": "Civilingenjör maskinteknik | Utvecklingsingenjör",
+   "mening": "Civilingenjör i maskinteknik med fem års erfarenhet av konstruktion och produktutveckling inom fordonsindustrins säkerhetssystem.",
+   "sokvolym": 320
+  },
+  "brev": {
+   "namn": "Johan Lindqvist",
+   "roll": "Teknisk projektledare",
+   "mening": "Hör gärna av dig om du vill diskutera min ansökan vidare, jag finns tillgänglig för ett samtal med kort varsel.",
+   "sokvolym": 250
+  }
+ },
+ "gymnasieelev": {
+  "kategori": "student",
+  "cv": {
+   "namn": "Elsa Nyberg",
+   "titel": "Gymnasieelev söker extrajobb som butiksmedarbetare",
+   "mening": "Engagerad gymnasieelev på samhällsvetenskapsprogrammet i Västerås som söker extrajobb som butiksmedarbetare vid sidan av skolan.",
+   "sokvolym": 200
+  },
+  "brev": {
+   "namn": "Elsa Nyberg",
+   "roll": "Butiksmedarbetare extra",
+   "mening": "30, helger och alla lov, och kan börja så snart ni vill ha in mig i schemat.",
+   "sokvolym": 300
+  }
+ },
+ "loneadministrator": {
+  "kategori": "ekonomi",
+  "cv": {
+   "namn": "Sofia Bergström",
+   "titel": "Löneadministratör med specialisering i Agda och kollektivavtalshantering",
+   "mening": "Erfaren löneadministratör med 7+ års erfarenhet av månatlig lönekörning, arbetsgivardeklarationer och skattehantering för 300-450 medarbetare.",
+   "sokvolym": 720
+  },
+  "brev": {
+   "namn": "Sofia Bergström",
+   "roll": "Löneadministratör",
+   "mening": "Er beskrivning av noggrannhet och förmåga att hantera deadlines är exakt hur jag jobbar.",
+   "sokvolym": 520
+  }
+ },
+ "ingenjor": {
+  "kategori": "industri",
+  "cv": {
+   "namn": "Erik Johansson",
+   "titel": "Civilingenjör Maskinteknik - Produktutveckling & Projektledning",
+   "mening": "Civilingenjör Maskinteknik med 7+ års erfarenhet från produktutveckling och projektledning inom fordonsindustri och automation.",
+   "sokvolym": 880
+  },
+  "brev": {
+   "namn": "Erik Johansson",
+   "roll": "Civilingenjör, Systemutveckling",
+   "mening": "Under min tid på Volvo Group ledde jag utvecklingen av ett nytt bromssystem som minskade energiförbrukningen med 18 procent.",
+   "sokvolym": 1400
+  }
+ },
+ "forskollarare": {
+  "kategori": "utbildning",
+  "cv": {
+   "namn": "Emma Lindström",
+   "titel": "Legitimerad förskollärare med specialisering i språkutveckling och inkluderande pedagogik",
+   "mening": "Legitimerad förskollärare med 8+ års erfarenhet från språkutveckling och inkluderande pedagogik i kommunala förskolor.",
+   "sokvolym": 880
+  },
+  "brev": {
+   "namn": "Emma Lindström",
+   "roll": "Förskollärare",
+   "mening": "Under sex år har jag arbetat med barn 1–5 år, där jag fokuserat på språkutveckling och inkluderande miljöer enligt Lpfö 18.",
+   "sokvolym": 1200
+  }
+ },
+ "receptionist": {
+  "kategori": "service",
+  "cv": {
+   "namn": "Sofia Andersson",
+   "titel": "Erfaren receptionist med specialisering inom företagsreception och kundservice",
+   "mening": "Erfaren receptionist med 6+ års erfarenhet från företagsreception och hotellbranschen.",
+   "sokvolym": 920
+  },
+  "brev": {
+   "namn": "Sofia Andersson",
+   "roll": "Receptionist",
+   "mening": "På Best Western Kom Hotel hanterar jag 60-80 gäster dagligen i en reception med högt tempo.",
+   "sokvolym": 1100
+  }
+ },
+ "lagerarbetare": {
+  "kategori": "logistik",
+  "cv": {
+   "namn": "Marcus Pettersson",
+   "titel": "Erfaren lagerarbetare med truckkort A+B och WMS-expertis",
+   "mening": "Resultatinriktad lagerarbetare med 7+ års erfarenhet från högvolymlogistik och e-handel.",
+   "sokvolym": 720
+  },
+  "brev": {
+   "namn": "Marcus Pettersson",
+   "roll": "Lagerarbetare",
+   "mening": "På DHL plockar jag konsekvent 150 orderrader per timme med 99.",
+   "sokvolym": 980
+  }
+ },
+ "administrator": {
+  "kategori": "offentlig-sektor",
+  "cv": {
+   "namn": "Anna Bergström",
+   "titel": "Senior Administratör med expertis inom ärendehantering och systemstöd",
+   "mening": "Senior Administratör med 8+ års erfarenhet från ärendehantering, koordination och systemstöd i offentlig och privat sektor.",
+   "sokvolym": 590
+  },
+  "brev": {
+   "namn": "Anna Bergström",
+   "roll": "Administrativ koordinator",
+   "mening": "På Västerviks kommun ansvarar jag för över 50 olika arbetsflöden som täcker sex olika avdelningar.",
+   "sokvolym": 880
+  }
+ },
+ "lokalvardare": {
+  "kategori": "service",
+  "cv": {
+   "namn": "Maria Eriksson",
+   "titel": "Erfaren lokalvårdare med specialisering i kontorsstädning och desinfektionsrutiner",
+   "mening": "Noggrann lokalvårdare med 6+ års erfarenhet av kontorsstädning, sjukhusmiljöer och storstädning.",
+   "sokvolym": 720
+  },
+  "brev": {
+   "namn": "Maria Eriksson",
+   "roll": "Lokalvårdare inom kommunal verksamhet",
+   "mening": "Jag ansvarar för 2 500 kvm vårdlokaler (ungefär 40 rum inklusive operationssalar och patientrum) där smittskydd och HACCP är avgörande.",
+   "sokvolym": 850
+  }
+ },
+ "handlaggare": {
+  "kategori": "offentlig-sektor",
+  "cv": {
+   "namn": "Anna Lindström",
+   "titel": "Erfaren handläggare med specialisering i socialrätt och barnavårdsutredningar",
+   "mening": "Erfaren handläggare med 7+ års erfarenhet från socialförvaltning och arbetsmarknad.",
+   "sokvolym": 880
+  },
+  "brev": {
+   "namn": "Anna Lindström",
+   "roll": "Handläggare inom barn- och ungdomsenheten",
+   "mening": "Era värderingar om barnets bästa och evidensbaserad socialtjänst stämmer helt överens med min syn på yrket.",
+   "sokvolym": 760
+  }
+ },
+ "lakare": {
+  "kategori": "vard",
+  "cv": {
+   "namn": "Dr. Erik Johansson",
+   "titel": "Specialist i internmedicin med delspecialisering kardiologi",
+   "mening": "Legitimerad läkare och specialist i internmedicin med 10+ års klinisk erfarenhet från akutmedicin och hjärtsvikt.",
+   "sokvolym": 1200
+  },
+  "brev": {
+   "namn": "Dr. Erik Johansson",
+   "roll": "ST-läkare, Internmedicin",
+   "mening": "Under min tid på akutmottagningen bedömde jag 40-50 patienter per jourpass och använde strukturerade verktyg för säker diagnostik.",
+   "sokvolym": 720
+  }
+ },
+ "underskoterska": {
+  "kategori": "vard",
+  "cv": {
+   "namn": "Lisa Andersson",
+   "titel": "Undersköterska med specialisering i geriatrisk vård",
+   "mening": "Erfaren undersköterska med 5+ års erfarenhet av personcentrerad vård inom geriatrik och hemtjänst.",
+   "sokvolym": 750
+  },
+  "brev": {
+   "namn": "Lisa Andersson",
+   "roll": "Undersköterska inom geriatrik",
+   "mening": "Era värderingar om evidensbaserad vård och patientens rätt till trygghet stämmer helt överens med hur jag arbetar.",
+   "sokvolym": 750
+  }
+ },
+ "vardadministrator": {
+  "kategori": "vard",
+  "cv": {
+   "namn": "Emma Bergström",
+   "titel": "Vårdadministratör med specialisering i patientadministration",
+   "mening": "Erfaren vårdadministratör med 6+ års erfarenhet av patientadministration, tidsbokning och journalhantering inom primärvård och sjukhus.",
+   "sokvolym": 650
+  },
+  "brev": {
+   "namn": "Emma Bergström",
+   "roll": "Vårdadministratör",
+   "mening": "Jag hanterar cirka 150 patientkontakter per dag via telefon och disk.",
+   "sokvolym": 90
+  }
+ },
+ "butiksbitrade": {
+  "kategori": "service",
+  "cv": {
+   "namn": "Emma Lindström",
+   "titel": "Butiksbiträde med 6 års erfarenhet inom mode och detaljhandel",
+   "mening": "Serviceinriktad butiksbiträde med 6 års erfarenhet från modebutiker och detaljhandel.",
+   "sokvolym": 2400
+  },
+  "brev": {
+   "namn": "Emma Lindström",
+   "roll": "Butiksbiträde",
+   "mening": "Med tre års erfarenhet av kundservice och försäljning ser jag fram emot att bidra till er butiks säljmål och skapa positiva kundmöten.",
+   "sokvolym": 670
+  }
+ },
+ "it-konsult": {
+  "kategori": "teknik",
+  "cv": {
+   "namn": "Erik Bergström",
+   "titel": "IT-konsult med specialisering inom cloud & DevOps",
+   "mening": "IT-konsult med 8+ års erfarenhet av cloud-infrastruktur och DevOps-transformationer.",
+   "sokvolym": 620
+  },
+  "brev": {
+   "namn": "Erik Bergström",
+   "roll": "IT-konsult med fokus på systemintegration",
+   "mening": "Orderhanteringstiden reducerades med 60 procent och manuell dubbelregistrering eliminerades.",
+   "sokvolym": 620
+  }
+ },
+ "student": {
+  "kategori": "student",
+  "cv": {
+   "namn": "Emma Andersson",
+   "titel": "Ekonomistudent med praktisk erfarenhet av redovisning och kundtjänst",
+   "mening": "Driven ekonomistudent på Stockholms universitet med praktisk erfarenhet från redovisningsbyrå och kundnära extrajobb.",
+   "sokvolym": 590
+  },
+  "brev": {
+   "namn": "Emma Andersson",
+   "roll": "Sommarjobb som säljare",
+   "mening": "Jag söker sommarjobb som säljare på Gekås Ullared för perioden juni till augusti 2026.",
+   "sokvolym": 700
+  }
+ },
+ "larare": {
+  "kategori": "utbildning",
+  "cv": {
+   "namn": "Emma Bergström",
+   "titel": "Legitimerad grundskollärare F-6 med behörighet i svenska och SO",
+   "mening": "Legitimerad grundskollärare med 9 års erfarenhet av undervisning i svenska och SO för årskurs F-6.",
+   "sokvolym": 2900
+  },
+  "brev": {
+   "namn": "Emma Bergström",
+   "roll": "Grundskollärare F-3 med inriktning svenska och NO",
+   "mening": "Jag söker tjänsten som grundskollärare F-3 med inriktning svenska och NO på Linköpings Montessoriskola.",
+   "sokvolym": 850
+  }
+ },
+ "sjukskoterska": {
+  "kategori": "vard",
+  "cv": {
+   "namn": "Anna Lindqvist",
+   "titel": "Specialistsjuksköterska inom anestesi och intensivvård",
+   "mening": "Specialistsjuksköterska med 8+ års erfarenhet från högspecialiserad vård inom IVA, anestesi och akutsjukvård.",
+   "sokvolym": 720
+  },
+  "brev": {
+   "namn": "Anna Lindqvist",
+   "roll": "Sjuksköterska på akutmottagningen",
+   "mening": "Er satsning på traumavård och er position som ett av Sveriges ledande akutsjukhus tilltalar mig starkt.",
+   "sokvolym": 920
+  }
+ },
+ "specialistsjukskoterska": {
+  "kategori": "vard",
+  "cv": {
+   "namn": "Emma Bergström",
+   "titel": "Specialistsjuksköterska intensivvård",
+   "mening": "Specialistsjuksköterska med 9+ års erfarenhet från högspecialiserad intensivvård och avancerad omvårdnad av kritiskt sjuka patienter.",
+   "sokvolym": 750
+  },
+  "brev": {
+   "namn": "Emma Bergström",
+   "roll": "Specialistsjuksköterska Intensivvård",
+   "mening": "Er satsning på personcentrerad vård i kombination med modern medicinteknik stämmer väl överens med min syn på intensivvårdsarbete.",
+   "sokvolym": 250
+  }
+ },
+ "barnmorska": {
+  "kategori": "vard",
+  "cv": {
+   "namn": "Sofia Andersson",
+   "titel": "Barnmorska med specialisering inom förlossningsvård och mödravård",
+   "mening": "Barnmorska med 8+ års erfarenhet från förlossningsvård, barnmorskemottagning och kvinnohälsa.",
+   "sokvolym": 850
+  },
+  "brev": {
+   "namn": "Sofia Andersson",
+   "roll": "Barnmorska",
+   "mening": "Jag utvecklade ett strukturerat amningsstöd som ökade fullammningsfrekvensen vid utskrivning från 67% till 82% under en sexmånadersperiod.",
+   "sokvolym": 280
+  }
+ },
+ "butikssaljare": {
+  "kategori": "service",
+  "cv": {
+   "namn": "Emma Karlsson",
+   "titel": "Säljare med fokus på kundupplevelse och merförsäljning",
+   "mening": "Driven butikssäljare med 4+ års erfarenhet från modehandel och elektronikbutiker.",
+   "sokvolym": 500
+  },
+  "brev": {
+   "namn": "Emma Karlsson",
+   "roll": "Butikssäljare",
+   "mening": "Jag nådde 125% av mitt månatliga försäljningsmål under Q4 2024 genom aktiv kundkontakt, produktkunskap och merförsäljning.",
+   "sokvolym": 650
+  }
+ },
+ "saljare": {
+  "kategori": "service",
+  "cv": {
+   "namn": "Erik Andersson",
+   "titel": "Säljare med specialisering i B2B-försäljning och nykundsbearbetning",
+   "mening": "Resultatdriven säljare med 6+ års erfarenhet från B2B-försäljning inom IT- och teknikbranschen.",
+   "sokvolym": 1200
+  },
+  "brev": {
+   "namn": "Erik Andersson",
+   "roll": "Säljare B2B",
+   "mening": "Under 2024 nådde jag 156% av mitt årliga försäljningsmål med totalt 4,8 miljoner kronor i ny ARR (Annual Recurring Revenue).",
+   "sokvolym": 880
+  }
+ },
+ "sommarjobb": {
+  "kategori": "student",
+  "cv": {
+   "namn": "Emma Lindqvist",
+   "titel": "Gymnasieelev som söker sommarjobb inom service och butik",
+   "mening": "Pålitlig och serviceinriktad gymnasieelev (18 år) med 2 års erfarenhet från café och extrajobb i lager.",
+   "sokvolym": 1900
+  },
+  "brev": {
+   "namn": "Emma Lindqvist",
+   "roll": "Sommarjobb",
+   "mening": "Jag heter Emma Lindqvist och söker sommarjobb på Coop Vällingby för juni-augusti 2026.",
+   "sokvolym": 3200
+  }
+ },
+ "ekonomiassistent": {
+  "kategori": "ekonomi",
+  "cv": {
+   "namn": "Anna Bergström",
+   "titel": "Ekonomiassistent med 6+ års erfarenhet inom redovisning och fakturahantering",
+   "mening": "Erfaren ekonomiassistent med 6+ års erfarenhet från både små och stora företag inom handel och tjänstesektorn.",
+   "sokvolym": 1200
+  },
+  "brev": {
+   "namn": "Anna Bergström",
+   "roll": "Ekonomiassistent",
+   "mening": "Jag arbetar tätt med vår externa redovisningskonsult och internrevisorn för att säkerställa korrekt redovisning enligt K3-regelverket.",
+   "sokvolym": 450
+  }
+ },
+ "barnskotare": {
+  "kategori": "utbildning",
+  "cv": {
+   "namn": "Anna Bergström",
+   "titel": "Barnskötare med 6 års erfarenhet inom kommunal förskola",
+   "mening": "Erfaren och engagerad barnskötare med 6 års erfarenhet från kommunal förskola.",
+   "sokvolym": 980
+  },
+  "brev": {
+   "namn": "Anna Bergström",
+   "roll": "Barnskötare till avdelning Tussilago (1-3 år)",
+   "mening": "På min nuvarande avdelning ansvarar jag för en barngrupp i åldern 1-3 år, tillsammans med förskollärare.",
+   "sokvolym": 210
+  }
+ },
+ "personlig-assistent": {
+  "kategori": "vard",
+  "cv": {
+   "namn": "Emma Svensson",
+   "titel": "Personlig Assistent med LSS-kompetens & NPF-specialisering",
+   "mening": "Engagerad personlig assistent med 5 års erfarenhet inom LSS och brukarstyrd assistans.",
+   "sokvolym": 1200
+  },
+  "brev": {
+   "namn": "Emma Svensson",
+   "roll": "Personlig assistent",
+   "mening": "Jag har sedan 2020 arbetat som personlig assistent hos Humana Assistans där jag stöttat två brukare med olika funktionsnedsättningar.",
+   "sokvolym": 180
+  }
+ },
+ "kurator": {
+  "kategori": "vard",
+  "cv": {
+   "namn": "Maria Bergström",
+   "titel": "Kurator med specialisering i psykosocialt stöd och krisbearbetning",
+   "mening": "Erfaren kurator med 7+ års erfarenhet från primärvård och elevhälsa.",
+   "sokvolym": 1200
+  },
+  "brev": {
+   "namn": "Maria Bergström",
+   "roll": "Skolkurator",
+   "mening": "Jag är certifierad i MI och har genomfört över 400 enskilda samtal med elever.",
+   "sokvolym": 540
+  }
+ },
+ "psykolog": {
+  "kategori": "vard",
+  "cv": {
+   "namn": "Erik Johansson",
+   "titel": "Legitimerad Psykolog med KBT-inriktning & neuropsykiatrisk kompetens",
+   "mening": "Legitimerad psykolog med 8+ års klinisk erfarenhet från psykiatrisk öppenvård och primärvård.",
+   "sokvolym": 1450
+  },
+  "brev": {
+   "namn": "Erik Johansson",
+   "roll": "Psykolog",
+   "mening": "Parallellt har jag utfört 45 kompletta NPF-utredningar med WISC-V och WAIS-IV.",
+   "sokvolym": 500
+  }
+ },
+ "lss-handlaggare": {
+  "kategori": "vard",
+  "cv": {
+   "namn": "Anna Bergström",
+   "titel": "LSS-handläggare",
+   "mening": "Erfaren LSS-handläggare med 7 års erfarenhet av biståndsbedömning och myndighetsutövning inom funktionshindersområdet.",
+   "sokvolym": 170
+  },
+  "brev": {
+   "namn": "Anna Bergström",
+   "roll": "LSS-handläggare",
+   "mening": "Er satsning på brukarmedverkan och stärkt samverkan med verkställare stämmer väl med hur jag vill arbeta.",
+   "sokvolym": 120
+  }
+ },
+ "hotellvard": {
+  "kategori": "service",
+  "cv": {
+   "namn": "Emma Lindqvist",
+   "titel": "Hotellvärd",
+   "mening": "Serviceinriktad hotellvärd med 4 års erfarenhet från både boutiquehotell och större hotellkedjor.",
+   "sokvolym": 210
+  },
+  "brev": {
+   "namn": "Emma Lindqvist",
+   "roll": "Hotellvärd/Receptionist",
+   "mening": "Under högsäsong hanterar jag upp till 120 incheckningar per dag och våra gästbetyg på Booking.",
+   "sokvolym": 100
+  }
+ },
+ "administrativ-assistent": {
+  "kategori": "ekonomi",
+  "cv": {
+   "namn": "Sofia Bergström",
+   "titel": "Administrativ assistent med specialisering i chefsassistans",
+   "mening": "Erfaren administrativ assistent med 6+ års erfarenhet av chefsassistans och ledningsstöd inom tech och consulting.",
+   "sokvolym": 480
+  },
+  "brev": {
+   "namn": "Sofia Bergström",
+   "roll": "Administrativ assistent",
+   "mening": "Varje månad har jag processerat cirka 80 fakturor och säkerställt att alla betalningar följer avtalade villkor.",
+   "sokvolym": 60
+  }
+ },
+ "servitris-restaurangbitrade": {
+  "kategori": "service",
+  "cv": {
+   "namn": "Sofia Lindqvist",
+   "titel": "Servitris med 4+ års erfarenhet inom à la carte och finare restaurang",
+   "mening": "Erfaren servitris med 4+ års erfarenhet från à la carte-restauranger och finare matsalar.",
+   "sokvolym": 850
+  },
+  "brev": {
+   "namn": "Sofia Lindqvist",
+   "roll": "Servitris",
+   "mening": "Fredags- och lördagskvällar hanterar jag regelbundet 15-20 bord samtidigt när vi har fullt hus.",
+   "sokvolym": 530
+  }
+ },
+ "chef": {
+  "kategori": "offentlig-sektor",
+  "cv": {
+   "namn": "Anna Bergström",
+   "titel": "Avdelningschef med 12+ års erfarenhet inom verksamhetsutveckling och ledarskap",
+   "mening": "Erfaren avdelningschef med dokumenterad förmåga att leda, utveckla och engagera team om upp till 35 medarbetare.",
+   "sokvolym": 1200
+  },
+  "brev": {
+   "namn": "Anna Bergström",
+   "roll": "Avdelningschef",
+   "mening": "I min nuvarande roll som enhetschef på Äldreomsorgen Rosengården leder jag 45 medarbetare med ett budgetansvar på 32 MSEK.",
+   "sokvolym": 490
+  }
+ },
+ "produktchef": {
+  "kategori": "teknik",
+  "cv": {
+   "namn": "Anna Bergström",
+   "titel": "Produktchef med 8+ års erfarenhet inom B2B SaaS och digital produktutveckling",
+   "mening": "Erfaren produktchef med track record av att bygga och skala B2B SaaS-produkter från MVP till product-market fit.",
+   "sokvolym": 1100
+  },
+  "brev": {
+   "namn": "Anna Bergström",
+   "roll": "Produktchef",
+   "mening": "Under mina tre år som produktchef på Fortnox ansvarade jag för en produktportfölj med 45 000 aktiva användare.",
+   "sokvolym": 180
+  }
+ },
+ "projektledare": {
+  "kategori": "offentlig-sektor",
+  "cv": {
+   "namn": "Sara Lindström",
+   "titel": "Senior Projektledare med 10+ års erfarenhet inom IT och digitalisering",
+   "mening": "Erfaren projektledare med över 10 års erfarenhet av att driva komplexa IT-projekt från koncept till leverans.",
+   "sokvolym": 2100
+  },
+  "brev": {
+   "namn": "Sara Lindström",
+   "roll": "Senior Projektledare",
+   "mening": "Projektet ökade kundens dagliga aktiva användare med 40 procent under första kvartalet.",
+   "sokvolym": 290
+  }
+ },
+ "enhetschef": {
+  "kategori": "offentlig-sektor",
+  "cv": {
+   "namn": "Maria Andersson",
+   "titel": "Enhetschef med 10+ års erfarenhet inom vård och omsorg",
+   "mening": "Erfaren enhetschef med dokumenterad förmåga att leda verksamheter med upp till 45 medarbetare och budgetansvar på 18 MSEK.",
+   "sokvolym": 880
+  },
+  "brev": {
+   "namn": "Maria Andersson",
+   "roll": "Enhetschef inom äldreomsorgen",
+   "mening": "Vårt senaste medarbetarindex ökade med 12 poäng till 74 av 100, vilket placerade oss bland kommunens bästa enheter.",
+   "sokvolym": 200
+  }
+ },
+ "elevassistent": {
+  "kategori": "utbildning",
+  "cv": {
+   "namn": "Emma Lindström",
+   "titel": "Elevassistent med 6+ års erfarenhet av elever med NPF och AST",
+   "mening": "Engagerad elevassistent med 6 års erfarenhet av att stötta elever med NPF, särskilt autism och ADHD, i grundskola och förskoleklass.",
+   "sokvolym": 950
+  },
+  "brev": {
+   "namn": "Emma Lindström",
+   "roll": "Elevassistent inom grundsärskolan",
+   "mening": "I min nuvarande roll stöttar jag dagligen 6-8 elever i årskurs 4-6, varav flera har ADHD, autism eller dyslexi.",
+   "sokvolym": 260
+  }
+ },
+ "kundtjanst": {
+  "kategori": "service",
+  "cv": {
+   "namn": "Lisa Eriksson",
+   "titel": "Senior Kundtjänstmedarbetare med specialisering i teknisk support",
+   "mening": "Senior kundtjänstmedarbetare med 6+ års erfarenhet från teknisk support och ärendehantering inom e-handel och telekom.",
+   "sokvolym": 1800
+  },
+  "brev": {
+   "namn": "Lisa Eriksson",
+   "roll": "Kundtjänstmedarbetare",
+   "mening": "Under min tid på Elgiganten Kundcenter har jag hanterat upp till 60 kundärenden per dag via telefon, chatt och e-post.",
+   "sokvolym": 250
+  }
+ },
+ "kundradgivare": {
+  "kategori": "ekonomi",
+  "cv": {
+   "namn": "Erik Bergström",
+   "titel": "Auktoriserad kundrådgivare med specialisering i företagsekonomi och bolåneförmedling",
+   "mening": "Auktoriserad kundrådgivare med 6+ års erfarenhet från företagsrådgivning och privat banking.",
+   "sokvolym": 450
+  },
+  "brev": {
+   "namn": "Erik Bergström",
+   "roll": "Kundrådgivare Privat",
+   "mening": "På Nordea har jag genomfört cirka 25 rådgivningsmöten per vecka med fokus på sparande, bolån och pensionslösningar.",
+   "sokvolym": 110
+  }
+ },
+ "kundtjanstmedarbetare": {
+  "kategori": "service",
+  "cv": {
+   "namn": "Emma Karlsson",
+   "titel": "Kundtjänstmedarbetare med specialisering i teknisk support",
+   "mening": "Erfaren kundtjänstmedarbetare med 5+ års erfarenhet av multi-channel support inom e-handel och SaaS.",
+   "sokvolym": 1200
+  },
+  "brev": {
+   "namn": "Emma Karlsson",
+   "roll": "Kundtjänstmedarbetare",
+   "mening": "På CDON har jag hanterat cirka 60 kundärenden per dag via telefon, chatt och e-post.",
+   "sokvolym": 80
+  }
+ },
+ "vardbitrade": {
+  "kategori": "vard",
+  "cv": {
+   "namn": "Maria Johansson",
+   "titel": "Erfaren Vårdbiträde med specialisering i Demensomvårdnad",
+   "mening": "Erfaren vårdbiträde med 5+ års specialisering inom demensomvårdnad och ADL-stöd för multisjuka äldre.",
+   "sokvolym": 1400
+  },
+  "brev": {
+   "namn": "Maria Johansson",
+   "roll": "Vårdbiträde inom äldreomsorg",
+   "mening": "Under mina år på Frölunda vårdboende har jag dagligen arbetat med 30-35 boende med varierande omsorgsbehov.",
+   "sokvolym": 220
+  }
+ },
+ "hemtjanst": {
+  "kategori": "vard",
+  "cv": {
+   "namn": "Anna Lindgren",
+   "titel": "Hemtjänstpersonal med kontaktmannaskap och ADL-kompetens",
+   "mening": "Erfaren hemtjänstpersonal med 6+ års erfarenhet av personcentrerad omsorg och ADL-stöd i hemmet.",
+   "sokvolym": 1100
+  },
+  "brev": {
+   "namn": "Anna Lindgren",
+   "roll": "Hemtjänstpersonal",
+   "mening": "Jag har arbetat inom hemtjänsten i sex år och besöker idag 8-12 brukare dagligen.",
+   "sokvolym": 200
+  }
+ },
+ "kock": {
+  "kategori": "service",
+  "cv": {
+   "namn": "Marcus Eriksson",
+   "titel": "Souschef med 8+ års erfarenhet inom à la carte och nordisk gastronomi",
+   "mening": "Erfaren souschef med 8+ års erfarenhet från à la carte-restauranger och fine dining.",
+   "sokvolym": 2050
+  },
+  "brev": {
+   "namn": "Marcus Eriksson",
+   "roll": "Sous Chef",
+   "mening": "På Restaurang Sjöbris har jag sedan 2021 arbetat som sous chef.",
+   "sokvolym": 190
+  }
+ },
+ "fysioterapeut": {
+  "kategori": "vard",
+  "cv": {
+   "namn": "Emma Lindström",
+   "titel": "Legitimerad Fysioterapeut",
+   "mening": "Legitimerad fysioterapeut med 7 års erfarenhet av ortopedisk och idrottsmedicinsk rehabilitering.",
+   "sokvolym": 480
+  },
+  "brev": {
+   "namn": "Emma Lindström",
+   "roll": "Fysioterapeut",
+   "mening": "Under mina år på Capio Rehab i Stockholm har jag behandlat över 800 patienter med muskuloskeletala besvär och postoperativ rehabilitering.",
+   "sokvolym": 480
+  }
+ },
+ "grundskollarare": {
+  "kategori": "utbildning",
+  "cv": {
+   "namn": "Anna Lindström",
+   "titel": "Legitimerad Grundskollärare F-6",
+   "mening": "Legitimerad grundskollärare med 8 års erfarenhet av undervisning i årskurs F-6.",
+   "sokvolym": 590
+  },
+  "brev": {
+   "namn": "Anna Lindström",
+   "roll": "Grundskollärare årskurs 4-6",
+   "mening": "Jag söker tjänsten som grundskollärare i årskurs 4-6 på Rågsveds skola.",
+   "sokvolym": 950
+  }
+ },
+ "specialpedagog": {
+  "kategori": "utbildning",
+  "cv": {
+   "namn": "Lisa Bergman",
+   "titel": "Legitimerad Specialpedagog med specialisering i NPF och läs-/skrivutveckling",
+   "mening": "Legitimerad specialpedagog med 9+ års erfarenhet av pedagogiska utredningar, handledning och elevhälsoteamarbete i grundskola F-9.",
+   "sokvolym": 320
+  },
+  "brev": {
+   "namn": "Lisa Bergman",
+   "roll": "Specialpedagog",
+   "mening": "Er satsning på inkluderande lärmiljöer och tidiga insatser matchar perfekt min pedagogiska grundsyn.",
+   "sokvolym": 600
+  }
+ },
+ "kontorsassistent": {
+  "kategori": "offentlig-sektor",
+  "cv": {
+   "namn": "Sandra Eriksson",
+   "titel": "Kontorsassistent",
+   "mening": "Strukturerad kontorsassistent med 6 års erfarenhet av kundservice, fakturering och administrativ samordning.",
+   "sokvolym": 590
+  },
+  "brev": {
+   "namn": "Sandra Eriksson",
+   "roll": "Kontorsassistent",
+   "mening": "På Folksam hanterar jag reception och telefonväxel för ett kontor med 45 medarbetare.",
+   "sokvolym": 70
+  }
+ },
+ "automationsingenior": {
+  "kategori": "industri",
+  "cv": {
+   "namn": "Erik Bergström",
+   "titel": "Automationsingenjör",
+   "mening": "Automationsingenjör med 6+ års erfarenhet av PLC-programmering (Siemens TIA Portal, Beckhoff TwinCAT), SCADA-design (WinCC, Ignition) och …",
+   "sokvolym": 820
+  },
+  "brev": {
+   "namn": "Erik Bergström",
+   "roll": "Automationsingenjör",
+   "mening": "Jag arbetar dagligen i Siemens TIA Portal och Step 7, och har driftsatt WinCC SCADA-system för processövervakning.",
+   "sokvolym": 400
+  }
+ },
+ "konstruktor": {
+  "kategori": "industri",
+  "cv": {
+   "namn": "Erik Bergström",
+   "titel": "Mekanisk konstruktör med specialisering i produktutveckling",
+   "mening": "Erfaren mekanisk konstruktör med 7+ års erfarenhet av produktutveckling och 3D-modellering inom verkstadsindustrin.",
+   "sokvolym": 800
+  },
+  "brev": {
+   "namn": "Erik Bergström",
+   "roll": "Konstruktör",
+   "mening": "Jag ledde även omdesignen av ett lyftarmssystem som minskade tillverkningstiden med 25% genom bättre svetsbarhet och färre detaljer.",
+   "sokvolym": 380
+  }
+ },
+ "truckforare": {
+  "kategori": "logistik",
+  "cv": {
+   "namn": "Marcus Johansson",
+   "titel": "Erfaren Truckförare med specialisering i högvolymlogistik",
+   "mening": "Erfaren truckförare med 6+ års dokumenterad erfarenhet från högvolymlogistik och e-handelslager.",
+   "sokvolym": 500
+  },
+  "brev": {
+   "namn": "Marcus Johansson",
+   "roll": "Truckförare",
+   "mening": "Under det senaste året har jag plockat och lastat i genomsnitt 180 orderrader per skift med en plocknoggrannhet på 99,2%.",
+   "sokvolym": 320
+  }
+ },
+ "logistiker": {
+  "kategori": "logistik",
+  "cv": {
+   "namn": "Anders Bergström",
+   "titel": "Logistikplanerare",
+   "mening": "Erfaren logistiker med 7 års gedigen erfarenhet från supply chain-hantering inom detaljhandel och e-handel.",
+   "sokvolym": 480
+  },
+  "brev": {
+   "namn": "Anders Bergström",
+   "roll": "Logistikkoordinator",
+   "mening": "När vi implementerade Ongoing Warehouse WMS ledde jag datamigration från det gamla systemet och tränade teamet i den nya plattformen.",
+   "sokvolym": 450
+  }
+ },
+ "lagerchef": {
+  "kategori": "logistik",
+  "cv": {
+   "namn": "Anna Bergström",
+   "titel": "Lagerchef",
+   "mening": "Resultatorienterad lagerchef med 10 års erfarenhet från logistikintensiva miljöer inom e-handel och detaljhandel.",
+   "sokvolym": 350
+  },
+  "brev": {
+   "namn": "Anna Bergström",
+   "roll": "Lagerchef",
+   "mening": "Jag har även lett en omstrukturering av lagerytorna som frigjorde 400 kvadratmeter för ny produktkategori utan nyinvestering.",
+   "sokvolym": 300
+  }
+ },
+ "fastighetsskotare": {
+  "kategori": "hantverk",
+  "cv": {
+   "namn": "Anders Bergström",
+   "titel": "Fastighetsskötare med VVS- och elkompetens",
+   "mening": "Erfaren fastighetsskötare med 8+ års erfarenhet av drift och underhåll inom bostadsfastigheter och kommersiella lokaler.",
+   "sokvolym": 450
+  },
+  "brev": {
+   "namn": "Anders Bergström",
+   "roll": "Fastighetsskötare",
+   "mening": "Just nu jobbar jag på Wallenstam och ansvarar för 240 lägenheter fördelade på fem fastigheter i Vasastan.",
+   "sokvolym": 400
+  }
+ },
+ "hemtjanstpersonal": {
+  "kategori": "vard",
+  "cv": {
+   "namn": "Sofia Bergström",
+   "titel": "Hemtjänstpersonal med demenskompetens",
+   "mening": "Erfaren hemtjänstpersonal med 8 års erfarenhet av personlig omvårdnad och ADL-stöd inom kommunal och privat äldreomsorg.",
+   "sokvolym": 890
+  },
+  "brev": {
+   "namn": "Sofia Bergström",
+   "roll": "Hemtjänstpersonal",
+   "mening": "Sedan 2021 arbetar jag på Attendo Hemvård där jag dagligen besöker 8-12 brukare i olika åldrar och med olika omsorgsbehov.",
+   "sokvolym": 550
+  }
+ },
+ "servicemedarbetare": {
+  "kategori": "service",
+  "cv": {
+   "namn": "Maria Andersson",
+   "titel": "Servicemedarbetare med facility- och konferensservice",
+   "mening": "Erfaren servicemedarbetare med 6+ års erfarenhet av lokalvård, konferensservice och enklare driftuppgifter inom kommersiella fastigheter.",
+   "sokvolym": 420
+  },
+  "brev": {
+   "namn": "Maria Andersson",
+   "roll": "Servicemedarbetare",
+   "mening": "Jag arbetar rutinerat i kassasystem och bokningssystem som Opera.",
+   "sokvolym": 450
+  }
+ },
+ "socialsekreterare": {
+  "kategori": "offentlig-sektor",
+  "cv": {
+   "namn": "Anna Lindström",
+   "titel": "Socialsekreterare med specialisering inom barn och unga",
+   "mening": "Legitimerad socionom med 7 års erfarenhet av myndighetsutövning och utredningsarbete inom barn- och ungdomsenheten.",
+   "sokvolym": 650
+  },
+  "brev": {
+   "namn": "Anna Lindström",
+   "roll": "Socialsekreterare inom ekonomiskt bistånd",
+   "mening": "Under 2024 hanterade jag 48 ärenden inom barn och unga, varav 14 ledde till placering enligt LVU.",
+   "sokvolym": 800
+  }
+ },
+ "hr-specialist": {
+  "kategori": "ekonomi",
+  "cv": {
+   "namn": "Emma Johansson",
+   "titel": "HR-specialist med inriktning mot rekrytering & talent management",
+   "mening": "Resultatdriven HR-specialist med 6 års erfarenhet av strategisk rekrytering, kompetensutveckling och medarbetarengagemang inom både …",
+   "sokvolym": 1000
+  },
+  "brev": {
+   "namn": "Emma Johansson",
+   "roll": "HR-specialist",
+   "mening": "På Scania har jag arbetat som HR-generalist med ansvar för en verksamhet med 280 medarbetare.",
+   "sokvolym": 480
+  }
+ },
+ "controller": {
+  "kategori": "ekonomi",
+  "cv": {
+   "namn": "Maria Eriksson",
+   "titel": "Business Controller med inriktning mot budgetering & forecasting",
+   "mening": "Business Controller med 7 års erfarenhet inom tillverknings- och detaljhandelsindustrin.",
+   "sokvolym": 880
+  },
+  "brev": {
+   "namn": "Maria Eriksson",
+   "roll": "Controller",
+   "mening": "I min nuvarande roll som Controller ansvarar jag för budgetprocessen för en affärsenhet med 180 miljoner kronor i omsättning.",
+   "sokvolym": 380
+  }
+ },
+ "kassorska": {
+  "kategori": "service",
+  "cv": {
+   "namn": "Sara Lindqvist",
+   "titel": "Kassörska med erfarenhet av dagligvaruhandel & kundservice",
+   "mening": "Serviceinriktad kassörska med 4 års erfarenhet från ICA och Coop.",
+   "sokvolym": 480
+  },
+  "brev": {
+   "namn": "Sara Lindqvist",
+   "roll": "Kassörska",
+   "mening": "Just nu jobbar jag på Coop Forum där jag betjänar cirka 80 kunder per timme under ruschtid.",
+   "sokvolym": 300
+  }
+ },
+ "butikschef": {
+  "kategori": "service",
+  "cv": {
+   "namn": "Marcus Bergström",
+   "titel": "Butikschef med fokus på försäljningstillväxt & teamutveckling",
+   "mening": "Resultatdriven butikschef med 8 års erfarenhet inom sport- och modedetaljhandel.",
+   "sokvolym": 720
+  },
+  "brev": {
+   "namn": "Marcus Bergström",
+   "roll": "Butikschef",
+   "mening": "Jag ser fram emot att bidra till er fortsatta tillväxt genom att leda butiken i Malmö mot ännu starkare resultat.",
+   "sokvolym": 700
+  }
+ },
+ "account-manager": {
+  "kategori": "service",
+  "cv": {
+   "namn": "Anna Lindgren",
+   "titel": "Account Manager med fokus på strategiskt key account management & retention",
+   "mening": "Resultatdriven account manager med 7+ års erfarenhet av B2B-relationer inom SaaS och professionella tjänster.",
+   "sokvolym": 880
+  },
+  "brev": {
+   "namn": "Anna Lindgren",
+   "roll": "Account Manager",
+   "mening": "I min nuvarande roll som Account Manager på ett SaaS-bolag ansvarar jag för en kundportfölj värd 28 miljoner kronor årligen.",
+   "sokvolym": 400
+  }
+ },
+ "systemutvecklare": {
+  "kategori": "teknik",
+  "cv": {
+   "namn": "Johan Eriksson",
+   "titel": "Systemutvecklare med fokus på fullstack-utveckling & skalbar arkitektur",
+   "mening": "Resultatdriven systemutvecklare med 6+ års erfarenhet av fullstack-utveckling inom fintech och e-handel.",
+   "sokvolym": 1300
+  },
+  "brev": {
+   "namn": "Johan Eriksson",
+   "roll": "Systemutvecklare",
+   "mening": "Jag har byggt och underhållit microservices som hanterar över 500 000 transaktioner per dygn.",
+   "sokvolym": 450
+  }
+ },
+ "devops-engineer": {
+  "kategori": "teknik",
+  "cv": {
+   "namn": "Erik Svensson",
+   "titel": "DevOps Engineer med fokus på CI/CD, Kubernetes & Infrastructure as Code",
+   "mening": "Resultatdriven DevOps Engineer med 5+ års erfarenhet av att bygga och automatisera infrastruktur inom fintech och e-handel.",
+   "sokvolym": 1100
+  },
+  "brev": {
+   "namn": "Erik Svensson",
+   "roll": "DevOps Engineer",
+   "mening": "På min nuvarande roll hos Spotify har jag byggt och underhållit Kubernetes-kluster som hanterar över 200 microservices i produktion.",
+   "sokvolym": 550
+  }
+ },
+ "projektledare-it": {
+  "kategori": "teknik",
+  "cv": {
+   "namn": "Sara Lindqvist",
+   "titel": "IT-projektledare med fokus på Agile leverans & digital transformation",
+   "mening": "Resultatdriven IT-projektledare med 7+ års erfarenhet av att leverera komplexa digitaliseringsprojekt inom bank, försäkring och retail.",
+   "sokvolym": 950
+  },
+  "brev": {
+   "namn": "Sara Lindqvist",
+   "roll": "IT-projektledare",
+   "mening": "I min nuvarande roll på Visma leder jag ett tvärfunktionellt team med 12 utvecklare, 3 testare och 2 produktägare.",
+   "sokvolym": 520
+  }
+ },
+ "fritidspedagog": {
+  "kategori": "utbildning",
+  "cv": {
+   "namn": "Emma Karlsson",
+   "titel": "Fritidspedagog med fokus på pedagogisk verksamhet & elevdelaktighet",
+   "mening": "Engagerad fritidspedagog med 6+ års erfarenhet av fritidshemsverksamhet i åk F-3 inom kommunal och fristående grundskola.",
+   "sokvolym": 720
+  },
+  "brev": {
+   "namn": "Emma Karlsson",
+   "roll": "Fritidspedagog",
+   "mening": "Min arbetssätt grundar sig i Läroplan för fritidshemmet (Lgr22) och jag arbetar systematiskt med att dokumentera och utvärdera verksamheten.",
+   "sokvolym": 550
+  }
+ },
+ "fritidsledare": {
+  "kategori": "utbildning",
+  "cv": {
+   "namn": "Marcus Lindgren",
+   "titel": "Fritidsledare med 7+ års erfarenhet av ungdomsverksamhet & aktivitetsplanering",
+   "mening": "Engagerad fritidsledare med 7+ års erfarenhet av ungdomsverksamhet på kommunala fritidsgårdar och ungdomscentra.",
+   "sokvolym": 590
+  },
+  "brev": {
+   "namn": "Marcus Lindgren",
+   "roll": "Fritidsledare",
+   "mening": "Jag arbetar utifrån Lgr22 för fritidshem och ser lärmiljön som ett verktyg för att stärka barns självkänsla och sociala färdigheter.",
+   "sokvolym": 280
+  }
+ },
+ "redovisningsekonom": {
+  "kategori": "ekonomi",
+  "cv": {
+   "namn": "Anna Lindberg",
+   "titel": "Redovisningsekonom med specialisering i bokslut & K3-redovisning",
+   "mening": "Redovisningsekonom med 6 års erfarenhet inom redovisningsbyrå och industri.",
+   "sokvolym": 590
+  },
+  "brev": {
+   "namn": "Anna Lindberg",
+   "roll": "Redovisningsekonom",
+   "mening": "Er kombination av revision, skatt och redovisning under samma tak skapar möjligheter jag vill vara en del av.",
+   "sokvolym": 500
+  }
+ },
+ "bartender": {
+  "kategori": "service",
+  "cv": {
+   "namn": "Marcus Svensson",
+   "titel": "Bartender med specialisering i cocktails & högtrycksservice",
+   "mening": "Erfaren bartender med 5 års erfarenhet från hotellbar, restaurang och nattklubb i Stockholm.",
+   "sokvolym": 480
+  },
+  "brev": {
+   "namn": "Marcus Svensson",
+   "roll": "Bartender",
+   "mening": "Vi serverade upp till 300 gäster per kväll utan att kompromissa med drinkkvaliteten.",
+   "sokvolym": 350
+  }
+ },
+ "konditor": {
+  "kategori": "service",
+  "cv": {
+   "namn": "Sofia Bergström",
+   "titel": "Konditor med specialisering i tårtor & chokladarbete",
+   "mening": "Kreativ konditor med 6 års erfarenhet från hotellkonditori, cafékonditori och traditionellt bageri.",
+   "sokvolym": 320
+  },
+  "brev": {
+   "namn": "Sofia Bergström",
+   "roll": "Konditor",
+   "mening": "Jag har tillverkat 20 till 30 tårtor per vecka vid sidan av löpande produktion av petit fours, macarons och franska desserter.",
+   "sokvolym": 210
+  }
+ },
+ "ekonom": {
+  "kategori": "ekonomi",
+  "cv": {
+   "namn": "Erik Lindqvist",
+   "titel": "Ekonom med inriktning mot affärsanalys & strategisk planering",
+   "mening": "Ekonom med 8 års erfarenhet av strategisk affärsanalys inom konsult- och industrisektorn.",
+   "sokvolym": 1100
+  },
+  "brev": {
+   "namn": "Erik Lindqvist",
+   "roll": "Ekonom",
+   "mening": "Volvo Groups fokus på hållbarhet och innovation gör tjänsten extra intressant.",
+   "sokvolym": 600
+  }
+ },
+ "scrum-master": {
+  "kategori": "teknik",
+  "cv": {
+   "namn": "Johan Andersson",
+   "titel": "Scrum Master med fokus på teamutveckling & continuous improvement",
+   "mening": "Scrum Master med 6 års erfarenhet av att coacha högpresterande utvecklingsteam inom fintech och e-handel.",
+   "sokvolym": 880
+  },
+  "brev": {
+   "namn": "Johan Andersson",
+   "roll": "Scrum Master",
+   "mening": "Jag faciliterar dagliga standups, sprintplaneringar och retrospektiv för sammanlagt 16 utvecklare.",
+   "sokvolym": 350
+  }
+ },
+ "teamledare": {
+  "kategori": "service",
+  "cv": {
+   "namn": "Erik Johansson",
+   "titel": "Teamledare med 8+ års erfarenhet inom tech och agila team",
+   "mening": "Erfaren teamledare med dokumenterad förmåga att leda team om upp till 12 personer till resultat genom coaching, målstyrning och agila arbetsmetoder.",
+   "sokvolym": 1100
+  },
+  "brev": {
+   "namn": "Erik Johansson",
+   "roll": "Teamledare",
+   "mening": "Under min nuvarande roll som teamledare på Coop Forum ansvarar jag för ett team på 18 medarbetare inom kolonial och frysta varor.",
+   "sokvolym": 220
+  }
+ },
+ "boendestod": {
+  "kategori": "vard",
+  "cv": {
+   "namn": "Marcus Lindgren",
+   "titel": "Boendestödjare med specialisering i socialpsykiatri",
+   "mening": "Engagerad boendestödjare med 5+ års erfarenhet av stödinsatser för personer med psykisk funktionsnedsättning och missbruksproblematik.",
+   "sokvolym": 390
+  },
+  "brev": {
+   "namn": "Marcus Lindgren",
+   "roll": "Boendestödjare",
+   "mening": "Att arbeta med människor som behöver stöd i vardagen är för mig både meningsfullt och utvecklande.",
+   "sokvolym": 170
+  }
+ },
+ "koksbitrade": {
+  "kategori": "service",
+  "cv": {
+   "namn": "Ahmed Hassan",
+   "titel": "Köksbiträde med erfarenhet från storkök och restaurang",
+   "mening": "Erfaren köksbiträde med 4+ års erfarenhet från restaurang och storkök.",
+   "sokvolym": 590
+  },
+  "brev": {
+   "namn": "Ahmed Hassan",
+   "roll": "Köksbiträde",
+   "mening": "På Stockholms Stadsmission serverade jag lunch till 300 gäster dagligen.",
+   "sokvolym": 150
+  }
+ },
+ "barista": {
+  "kategori": "service",
+  "cv": {
+   "namn": "Sofia Lindström",
+   "titel": "Barista | Specialiserad på espresso och latte art",
+   "mening": "Erfaren barista med 5+ års erfarenhet från specialistkaféer och hotellbarer i Stockholm.",
+   "sokvolym": 0
+  },
+  "brev": {
+   "namn": "Sofia Lindström",
+   "roll": "Barista",
+   "mening": "På Drop Coffee i Stockholm har jag serverat mellan 150 och 200 kunder dagligen under högtryck.",
+   "sokvolym": 160
+  }
+ },
+ "logistikassistent": {
+  "kategori": "logistik",
+  "cv": {
+   "namn": "Erik Johansson",
+   "titel": "Logistikassistent | WMS och godshantering",
+   "mening": "Erfaren logistikassistent med 5+ års erfarenhet från högvolymlager och e-handel.",
+   "sokvolym": 0
+  },
+  "brev": {
+   "namn": "Erik Johansson",
+   "roll": "Logistikassistent",
+   "mening": "Hos Svensk Cater administrerade jag dagligen 120 inkommande och utgående order i affärssystemet M3.",
+   "sokvolym": 140
+  }
+ },
+ "terminalarbetare": {
+  "kategori": "logistik",
+  "cv": {
+   "namn": "Marcus Bergström",
+   "titel": "Terminalarbetare | Cross-docking och godshantering",
+   "mening": "Erfaren terminalarbetare med 6+ års erfarenhet från cross-docking, inbound/outbound-processer och godshantering i högvolymmiljö.",
+   "sokvolym": 0
+  },
+  "brev": {
+   "namn": "Marcus Bergström",
+   "roll": "Terminalarbetare",
+   "mening": "Under det senaste året har jag hanterat i genomsnitt 220 kolli per skift med en skadefrekvens under 0,3 procent.",
+   "sokvolym": 70
+  }
+ },
+ "vaktmastare": {
+  "kategori": "hantverk",
+  "cv": {
+   "namn": "Peter Lindqvist",
+   "titel": "Vaktmästare | Fastighetsservice och daglig drift",
+   "mening": "Vaktmästare med 8 års erfarenhet av fastighetsnära service, varav 4 år på grundskola med ansvar för daglig drift av 8 000 kvadratmeter.",
+   "sokvolym": 0
+  },
+  "brev": {
+   "namn": "Peter Lindqvist",
+   "roll": "Vaktmästare på grundskola",
+   "mening": "I min nuvarande roll som vaktmästare på en grundskola i Malmö ansvarar jag för den dagliga driften av lokaler på 8 000 kvadratmeter.",
+   "sokvolym": 350
+  }
+ },
+ "socionom": {
+  "kategori": "offentlig-sektor",
+  "cv": {
+   "namn": "Sara Holmgren",
+   "titel": "Socionom | Myndighetsutövning vuxen, missbruk och beroende",
+   "mening": "Socionom med 6 års erfarenhet av myndighetsutövning, varav 3 år inom missbruk och beroende på vuxenenhet.",
+   "sokvolym": 0
+  },
+  "brev": {
+   "namn": "Sara Holmgren",
+   "roll": "Socionom till vuxenenheten",
+   "mening": "Motiverande samtal är grunden i mitt klientarbete, och jag har sett vad metoden gör i praktiken.",
+   "sokvolym": 300
+  }
+ },
+ "stodpedagog": {
+  "kategori": "vard",
+  "cv": {
+   "namn": "Emma Nilsson",
+   "titel": "Stödpedagog | Tydliggörande pedagogik och metodutveckling inom LSS",
+   "mening": "Utbildad stödpedagog (YH, 200 poäng) med 8 års erfarenhet inom LSS, varav 3 år med särskilt ansvar för metodutveckling och dokumentation på …",
+   "sokvolym": 0
+  },
+  "brev": {
+   "namn": "Emma Nilsson",
+   "roll": "Stödpedagog på gruppbostad LSS",
+   "mening": "Ett exempel jag är stolt över: en brukare hade under lång tid återkommande utåtagerande situationer vid morgonrutinen.",
+   "sokvolym": 250
+  }
+ },
+ "chauffor": {
+  "kategori": "logistik",
+  "cv": {
+   "namn": "Marcus Öberg",
+   "titel": "Distributionschaufför | C-körkort, YKB, skadefri körning sedan 2020",
+   "mening": "Distributionschaufför med C-körkort, giltigt YKB (till 2028) och 9 års erfarenhet av citydistribution i Stockholmsområdet.",
+   "sokvolym": 0
+  },
+  "brev": {
+   "namn": "Marcus Öberg",
+   "roll": "Distributionschaufför",
+   "mening": "I dag kör jag citydistribution med 40 till 60 stopp per pass åt ett medelstort åkeri, med allt från styckegods till tempererade livsmedel.",
+   "sokvolym": 400
+  }
+ },
+ "it-tekniker": {
+  "kategori": "teknik",
+  "cv": {
+   "namn": "David Lindberg",
+   "titel": "IT-tekniker | First line support, Microsoft 365 och Intune",
+   "mening": "IT-tekniker med 3 års erfarenhet av first line support i kommunal miljö med cirka 2 000 användare.",
+   "sokvolym": 0
+  },
+  "brev": {
+   "namn": "David Lindberg",
+   "roll": "IT-tekniker, servicedesk",
+   "mening": "I dag arbetar jag first line på en kommunal IT-avdelning med ansvar för cirka 2 000 användare.",
+   "sokvolym": 350
+  }
+ },
+ "telefonforsaljare": {
+  "kategori": "service",
+  "cv": {
+   "namn": "Felicia Ström",
+   "titel": "Telefonförsäljare B2C | Topp 3 i team, 8 % konvertering",
+   "mening": "Telefonförsäljare med 3 års erfarenhet av B2C-försäljning i högt tempo.",
+   "sokvolym": 0
+  },
+  "brev": {
+   "namn": "Felicia Ström",
+   "roll": "Telefonförsäljare B2C",
+   "mening": "I dag säljer jag elavtal B2C åt en säljbyrå i Umeå.",
+   "sokvolym": 300
+  }
+ },
+ "diskare": {
+  "kategori": "service",
+  "cv": {
+   "namn": "Elias Öström",
+   "titel": "Diskare | Restaurangdisk, tempo och stängningsrutiner",
+   "mening": "Diskare med erfarenhet från lunchrestaurang i Malmö, van vid grovdisk och findisk i huvmaskin, sortering och tempo under lunchrusning.",
+   "sokvolym": 0
+  },
+  "brev": {
+   "namn": "Elias Öström",
+   "roll": "Diskare, kvällar och helger",
+   "mening": "Jag är 18 år, går sista året på gymnasiet och kan arbeta kvällar, helger och hela loven.",
+   "sokvolym": 250
+  }
+ },
+ "snickare": {
+  "kategori": "hantverk",
+  "cv": {
+   "namn": "Viktor Åström",
+   "titel": "Snickare | Yrkesbevis, byggservice och nyproduktion",
+   "mening": "Utbildad träarbetare med yrkesbevis via BYN och 7 år i yrket: 4 år nyproduktion med stomresning och formsättning, dessförinnan 3 år byggservice …",
+   "sokvolym": 0
+  },
+  "brev": {
+   "namn": "Viktor Åström",
+   "roll": "Snickare, byggservice och renovering",
+   "mening": "Jag kommer gärna förbi och tar en kaffe, eller tar ett samtal på 070-742 19 63.",
+   "sokvolym": 400
+  }
+ },
+ "elektriker": {
+  "kategori": "hantverk",
+  "cv": {
+   "namn": "Adam Sjögren",
+   "titel": "Serviceelektriker | ECY-certifikat, felsökning och laddinfrastruktur",
+   "mening": "Installationselektriker med ECY-certifikat (2021) och 6 år i yrket, varav 2 år som serviceelektriker.",
+   "sokvolym": 0
+  },
+  "brev": {
+   "namn": "Adam Sjögren",
+   "roll": "Serviceelektriker",
+   "mening": "Jag är certifierad installationselektriker med ECY-certifikat sedan 2021 och har sex år i yrket, varav de senaste två på ren service.",
+   "sokvolym": 450
+  }
+ },
+ "vaktare": {
+  "kategori": "service",
+  "cv": {
+   "namn": "Daniel Berg",
+   "titel": "Väktare | VU1 och VU2, ronderande bevakning natt",
+   "mening": "Utbildad väktare med godkänd VU1 och VU2 via BYA och 3 år i bevakningsbranschen, varav 2 år på ronderande nattjänst med 15-20 objekt per pass: …",
+   "sokvolym": 0
+  },
+  "brev": {
+   "namn": "Daniel Berg",
+   "roll": "Ronderande väktare, natt",
+   "mening": "Jag är utbildad väktare med godkänd VU1 och VU2 via BYA och har arbetat tre år i branschen, de senaste två på ronderande nattjänst.",
+   "sokvolym": 300
+  }
+ },
+ "stadare": {
+  "kategori": "service",
+  "cv": {
+   "namn": "Maria Johansson",
+   "titel": "Städare | Kontors- och institutionsstäd, maskinvana och kvalitet",
+   "mening": "Städare med 5 års erfarenhet av kontorsstäd, institutionsstäd och hemstäd.",
+   "sokvolym": 0
+  },
+  "brev": {
+   "namn": "Maria Johansson",
+   "roll": "Städare inom kontors- och institutionsstäd",
+   "mening": "Era värderingar om miljövänlig städning och professionell service stämmer helt överens med hur jag arbetar.",
+   "sokvolym": 240
+  }
+ }
+}
