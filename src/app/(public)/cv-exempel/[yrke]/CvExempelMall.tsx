@@ -17,7 +17,7 @@ import Link from 'next/link'
 import StickyMobileCTA from '@/components/shared/StickyMobileCTA'
 import ExempelKlient from '@/components/exempel-shared/ExempelKlient'
 import YrkesKarta from '@/components/jobbkartan/YrkesKarta'
-import { YRKES_CONTENT } from '@/app/(public)/cv-mallar/yrkesmall-content'
+import { yrkesInnehall } from '@/app/(public)/cv-mallar/yrkesmall-content-nya'
 import { getAllPostsMeta } from '@/lib/blog'
 import { Sida, Hjalte, Sektion, SektionHuvud, Nr, Faq, TextLank } from '@/components/publikt/v3'
 import Rik, { inline } from '@/components/publikt/innehall/exempel/Rik'
@@ -88,7 +88,7 @@ export default function CvExempelMall({
   const nummer = ankarNummer(varfor.punkter)
   const harNummer = varfor.punkter.some((p) => p.nr)
   const tips = punkter(data.tips)
-  const innehall = YRKES_CONTENT[slug]
+  const innehall = yrkesInnehall(slug)
 
   const mallar = scenMallar('cv')
   const bas = anvandBas('cv', slug, sida.yrke)

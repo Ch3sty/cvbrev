@@ -5,7 +5,7 @@
  * flödet. page.tsx bygger schemat ur samma värden som sidan visar.
  */
 import { fragor, type RaFraga } from '@/components/publikt/innehall/exempel/exempel-data'
-import { YRKES_CONTENT } from '@/app/(public)/cv-mallar/yrkesmall-content'
+import { yrkesInnehall } from '@/app/(public)/cv-mallar/yrkesmall-content-nya'
 import { brevRubriker, cvRubriker, valjFragor, YRKESSIDOR_ANDRAD, type Dok, type Fraga, type Rubriker } from '@/lib/seo/yrkessida'
 import { YRKES_TEXT } from '@/lib/seo/yrkessida-text'
 import { titelYrke } from '@/lib/seo/cv-kluster'
@@ -67,7 +67,7 @@ export function sidData(typ: Dok, slug: string, data: any): SidData {
   // Frågor som flyttat hit från /cv-mallar (spår A) står först, även om de nämner mallar.
   const flyttade = typ === 'cv' ? CV_MALLAR_FAQ_FLYTTAS.filter((f) => f.till === `/cv-exempel/${slug}`).map(({ q, a }) => ({ q, a })) : []
   const faq = typ === 'cv'
-    ? [...flyttade, ...valjFragor('cv', egna, YRKES_CONTENT[slug]?.faqItems ?? [])].slice(0, Math.max(4, flyttade.length))
+    ? [...flyttade, ...valjFragor('cv', egna, yrkesInnehall(slug)?.faqItems ?? [])].slice(0, Math.max(4, flyttade.length))
     : valjFragor('brev', egna)
   const kategori = yrketsKategori(typ, slug)
   const bas = typ === 'cv' ? '/cv-exempel' : '/personligt-brev-exempel'

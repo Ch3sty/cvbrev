@@ -209,3 +209,12 @@ describe('sajtkartan (5.4)', () => {
     expect(kalla).not.toContain('lastModified: new Date(),')
   })
 })
+
+describe('yrkesinnehållet (5.3)', () => {
+  it('alla CV-sidor har innehållet från mallsidan, de 14 nya utan tankstreck', async () => {
+    const { yrkesInnehall, YRKES_CONTENT_NYA } = await import('@/app/(public)/cv-mallar/yrkesmall-content-nya')
+    for (const { slug } of CV) expect(yrkesInnehall(slug), slug).toBeDefined()
+    expect(Object.keys(YRKES_CONTENT_NYA)).toHaveLength(14)
+    expect(JSON.stringify(YRKES_CONTENT_NYA)).not.toMatch(TANKSTRECK)
+  })
+})
