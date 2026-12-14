@@ -15,12 +15,12 @@ describe('Jobbsökets skal', () => {
     expect(JOBB_KORT.sokta.knapp).toBe('Håll koll på sökta jobb')
   })
 
-  it('de fyra artiklarna som hade kortet förut är oförändrade', () => {
+  it('de fyra artiklarna som har kortet, pillarsidan jobbansokan i stället för den sammanslagna brevartikeln', () => {
     expect(JOBB_KORT_SLUGAR).toMatchObject({
       'ai-jobbmatchning': 'matchning',
       'soka-jobb-via-mail': 'sokta',
       'uppfoljning-efter-intervju': 'sokta',
-      'personligt-brev-jobbansokan': 'sokta',
+      jobbansokan: 'sokta',
     })
   })
 })

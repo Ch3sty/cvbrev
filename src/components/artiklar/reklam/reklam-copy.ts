@@ -348,7 +348,8 @@ export const JOBB_KORT_SLUGAR: Readonly<Record<string, keyof typeof JOBB_KORT>> 
   'ai-jobbmatchning': 'matchning',
   'soka-jobb-via-mail': 'sokta',
   'uppfoljning-efter-intervju': 'sokta',
-  'personligt-brev-jobbansokan': 'sokta',
+  // personligt-brev-jobbansokan slogs ihop 2026-12-14, pillarsidan jobbansokan tar kortet.
+  jobbansokan: 'sokta',
   'aktivitetsrapport-arbetsformedlingen': 'sokta',
 }
 
