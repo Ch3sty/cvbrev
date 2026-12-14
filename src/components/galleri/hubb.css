@@ -1,0 +1,52 @@
+/* =============================================================================
+   Textdelarna på exempelhubbarna (/cv-exempel, /personligt-brev-exempel och
+   kategorisidorna): ett helt dokument att läsa med numrerade kommentarer,
+   brevpapper och rådet per bransch. Prefix cve- (dokumentet) och gkh-.
+   ============================================================================= */
+.cve-helt { display: grid; gap: 24px; margin-top: 28px; }
+.cve-ark { background: #fff; border-radius: 6px; padding: 26px 22px 30px; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 10px 0 var(--kant-stark); font-family: var(--brev-sans, Lato, Calibri, Inter, sans-serif); font-size: 14.5px; line-height: 1.6; color: #2a2a2a; max-width: 760px; }
+.cve-ark header { padding-bottom: 12px; border-bottom: 1px solid #ddd; margin-bottom: 6px; }
+.cve-ark p, .cve-ark ul { margin: 8px 0 0; }
+.cve-ark ul { padding-left: 20px; }
+.cve-ark li { margin-top: 4px; }
+.cve-ark h3 { margin: 18px 0 0; font-family: var(--disp); font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ton-ink); }
+.cve-ark-namn { margin: 0 !important; font-family: var(--brev-serif, Georgia, serif); font-size: 28px; line-height: 1.1; color: #1a1a1a; }
+.cve-ark-titel { color: var(--ton-ink); font-size: 15px; }
+.cve-ark-kontakt { color: #666; font-size: 13px; }
+.cve-ark mark { background: linear-gradient(transparent 58%, var(--koppar-mjuk, #FBE3D0) 58%); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.cve-nr { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 6px; border-radius: 50%; background: var(--koppar, #E07A2F); color: var(--koppar-text, #1A1206); font: 800 12px/1 var(--disp); vertical-align: 2px; }
+.cve-kommentarer { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; align-content: start; }
+.cve-kommentarer > li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; background: var(--papper, #fff); border: 2px solid var(--kant); border-bottom-width: 5px; border-radius: 16px; padding: 14px 16px; }
+.cve-kommentarer > li .cve-nr { width: 28px; height: 28px; margin: 0; font-size: 13px; }
+.cve-kommentarer b { font-family: var(--disp); font-size: 16.5px; line-height: 1.25; }
+.cve-kommentarer p { margin: 4px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.cve-kommentarer > li.cve-kommentar-fot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: none; border: 0; padding: 4px 0 0; }
+@media (min-width: 900px) {
+  .cve-helt { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .cve-ark { padding: 40px 44px 44px; font-size: 15px; }
+  .cve-kommentarer { position: sticky; top: 90px; }
+}
+
+/* Brev på papper (hubbens allmänna brev och de tre färdiga breven). */
+.gkh-brev { background: #fff; border-radius: 6px; padding: 26px 22px 30px; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 10px 0 var(--kant-stark); font-family: var(--brev-sans, Lato, Calibri, Inter, sans-serif); font-size: 15px; line-height: 1.65; color: #2a2a2a; max-width: 720px; margin-top: 18px; }
+.gkh-brev p { margin: 12px 0 0; }
+.gkh-brev p:first-child { margin-top: 0; }
+.gkh-brev-etikett { margin: 0 0 12px !important; font-family: var(--text, Inter, sans-serif); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.gkh-byt { max-width: 720px; margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: var(--papper, #fff); border: 2px dashed var(--kant-stark); font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+.gkh-byt b { color: var(--ink-1); }
+.gkh-rad { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 18px; }
+.gkh-tabell { overflow-x: auto; margin-top: 16px; }
+.gkh-tabell table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14.5px; background: var(--papper, #fff); border-radius: 14px; overflow: hidden; }
+.gkh-tabell th, .gkh-tabell td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--kant); vertical-align: top; line-height: 1.5; }
+.gkh-tabell th { font-weight: 700; color: var(--ink-1); background: var(--ton); }
+.gkh-citat { margin: 14px 0 0; padding: 14px 18px; border-left: 4px solid var(--kant-stark); background: var(--papper, #fff); border-radius: 0 12px 12px 0; font-family: var(--brev-sans, Lato, Calibri, Inter, sans-serif); font-size: 15.5px; line-height: 1.6; color: #2a2a2a; }
+.gkh-citat + p.gkh-varfor { margin-top: 8px; font-size: 14.5px; color: var(--ink-2); }
+
+/* Rådet per bransch (kategorisidorna). */
+.gkh-rad-bransch { display: grid; gap: 18px; margin-top: 24px; }
+.gkh-rad-kort { background: var(--papper, #fff); border: 2px solid var(--kant); border-bottom-width: 5px; border-radius: 18px; padding: 18px 18px 20px; }
+.gkh-rad-kort h3 { margin: 0; font-family: var(--disp); font-weight: 800; font-size: 20px; line-height: 1.2; color: var(--ink-1); }
+.gkh-rad-kort p, .gkh-rad-kort ul { margin: 10px 0 0; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
+.gkh-rad-kort ul { padding-left: 20px; }
+.gkh-rad-kort a { color: var(--ton-ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 900px) { .gkh-rad-kort { padding: 26px 30px 28px; } }

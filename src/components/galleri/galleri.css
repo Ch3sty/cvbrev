@@ -278,3 +278,6 @@
   .gk-h2 { font-size: 40px; }
   .gk-varde { font-size: 18px; }
 }
+
+.gk-yg-ingress { margin: 12px 0 0; max-width: 760px; font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
+.gk-yg-ovr p.gk-yg-ovr-ingress { color: var(--ink-2); font-size: 14px; line-height: 1.5; margin-top: 6px; }

@@ -1,227 +1,290 @@
 /**
- * /cv-exempel i publikt omgång 3: navets form ur skissen brev-exempelnav,
- * i CV:ts petrol (SEO-beskedet avsnitt 14, "/cv-exempel följer med").
- * Serverkomponent. En egen kopia av CV-grenen i
- * exempel/components/GalleriPageContent.tsx, som brevnavet (P3) också
- * ritar; texten, rubrikerna, frågorna och länkarna är ordagrant dagens.
- * Alla 89 kort står i HTML:en, sökningen döljer bara dem som inte matchar.
+ * /cv-exempel i gallerisystemet (skissen docs/design/skiss-gallerisystem-2026-12-14.html,
+ * del D, och SEO-avstämningen 2026-12-14, spår A punkt 5). Serverkomponent.
+ *
+ *  - Sökfältet i hjälten filtrerar bara listan i serverns HTML; formuläret
+ *    pekar på #yrken, så inga ?q=-adresser uppstår.
+ *  - Branscherna som H2 med antal ur datan: de tre mest sökta med yrkeskort,
+ *    de övriga som rader. Alla yrken står som länkar med ankartexten
+ *    "CV för {yrke}" i serverns HTML, varje bild har alt.
+ *  - Rådet per bransch ur artikeln cv-exempel-yrken (301 hit) står under
+ *    branschens rubrik och i sin helhet på kategorisidan.
+ *  - "Ett helt CV att läsa, med kommentarer" och guiden om att använda ett
+ *    exempel, också ur cv-exempel-yrken.
+ *  - Frågorna om mallar och avsnittet "Så använder du ett CV-exempel som mall"
+ *    har flyttat till /cv-mallar.
  */
 import Link from 'next/link'
-import { Sida, Hjalte, Lyft, Sektion, SektionHuvud, Kort, Faq, O, Knapp, TextLank, Svav, Situationsrad, CvArk } from '@/components/publikt/v3'
-import { mallBild } from '@/lib/cv/mallar/katalog'
-import { KATEGORIER } from '@/app/(public)/exempel/components/exempel-data'
-import type { GalleriYrke } from '@/app/(public)/exempel/components/GalleriPageContent'
+import { Sida, Faq, O, Knapp, TextLank } from '@/components/publikt/v3'
+import {
+  BranschChips,
+  BranschGrupp,
+  BranschRader,
+  GalleriHjalte,
+  SmaIkon,
+  YrkesSok,
+  anvandHref,
+  branscher,
+  galleriYrken,
+  sokPoster,
+} from '@/components/galleri'
 import type { FaqItem } from '@/app/(public)/exempel/components/galleri-faq'
-import CvSok from './CvSok'
-import { Branscher, YrkesKortLista, normalizeKategori } from './ExempelDelar'
-import './exempel-v3.css'
+import { CV_BRANSCHRAD } from './cv-branschrad'
+import '@/components/galleri/hubb.css'
 
-/**
- * Situationsraden (SEO-förslaget K6, 2026-11-14): vanliga länkar till sidor
- * och avsnitt som redan finns, inget klientfilter och inga nya adresser.
- */
-const SITUATION_CV = [
-  { text: 'Student', href: '/cv-exempel/kategori/student' },
-  { text: 'Utan erfarenhet', href: '/artiklar/cv-utan-erfarenhet' },
-  { text: 'Karriärbyte', href: '/artiklar/hur-skriver-man-cv#cv-vid-karriarbyte' },
-  { text: 'Chef', href: '/cv-exempel/chef' },
+/** Branscherna med kort (skissen: tre öppna, mest sökta först). */
+const OPPNA = 3
+
+/** Rekryterarens kommentarer till exemplet (skissen del E, NOTER.cv). */
+const KOMMENTARER = [
+  ['Yrke, år och inriktning i första meningen', 'Rekryteraren ser på tre sekunder vem hon är och var hon har jobbat.'],
+  ['Resultat i siffror', '15 procent färre akuta inläggningar säger mer än "uppmärksam".'],
+  ['Ansvar utöver det egna passet', 'Mentorskapet visar att hon kan lära upp andra, något enhetschefer letar efter.'],
+  [
+    'Delegeringar med namn och årtal',
+    'Insulin, PEG och subkutana injektioner står uttryckligen, så att de hittas vid sökning i rekryteringssystemet.',
+  ],
 ] as const
 
-/** De tre mallarna i hjälten, riktiga bilder (dekor, aria-hidden). */
-const BUNT = ['bjork', 'koppar', 'linne'] as const
+function Nr({ n }: { n: number }) {
+  return (
+    <span className="cve-nr" aria-label={`Kommentar ${n}`}>
+      {n}
+    </span>
+  )
+}
 
-export default function CvExempelNav({ yrken, faqItems }: { yrken: GalleriYrke[]; faqItems: FaqItem[] }) {
-  const antal = yrken.length
-  const kort = yrken.map((y) => {
-    const kat = KATEGORIER.find((k) => k.slug === normalizeKategori(y.kategori))
-    return { yrke: y.namn, slug: y.slug, ovan: kat?.namn, text: y.intro }
-  })
+function rad(kategori: string) {
+  const r = CV_BRANSCHRAD.filter((x) => x.kategori === kategori)
+  return r.length ? r.map((x) => x.svar).join(' ') : undefined
+}
+
+export default function CvExempelNav({ faqItems }: { faqItems: FaqItem[] }) {
+  const alla = branscher('cv')
+  const antal = galleriYrken('cv').length
+  const ingresser = Object.fromEntries(alla.map((b) => [b.kategori.slug, rad(b.kategori.slug)]))
 
   return (
     <Sida farg="cv">
-      <Hjalte
+      <GalleriHjalte
         id="hjalte"
         brodsmulor={[
-          { name: 'Hem', href: '/' },
-          { name: 'Exempel', href: '/exempel' },
-          { name: 'CV-exempel', href: '/cv-exempel' },
+          { namn: 'Hem', href: '/' },
+          { namn: 'CV-exempel', href: '/cv-exempel' },
         ]}
-        brodsmulorSchema={false}
-        etikett="CV-exempel"
-        h1={
+        h1={`CV-exempel för ${antal} yrken`}
+        under={
           <>
-            {`CV-exempel för ${antal} yrken.`} <span>Börja med ditt.</span>
+            Färdiga CV med rekryterarens kommentarer. <b>Varje yrke har också ett personligt brev</b>, skrivet av samma person.
           </>
         }
-        h1Mindre
-        varde={`Ett CV-exempel är ett färdigt CV för ett visst yrke, skrivet som en riktig ansökan. Vi har ${antal}, från undersköterska till systemutvecklare. Välj ditt yrke eller det som ligger närmast, se hur profilen, erfarenheten och kompetenserna är formulerade och skriv sedan ditt eget med samma upplägg. Att läsa exemplen är gratis och kräver inget konto.`}
-        bild={
-          <div className="cve-bunt" aria-hidden="true">
-            {BUNT.map((id, i) => (
-              <span key={id} className={`cve-b${i + 1}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={mallBild(id).stor} alt="" width={300} height={424} />
-              </span>
-            ))}
-            <Svav stor={antal} under="yrken, ett färdigt CV var" gungar />
-          </div>
-        }
-        lyft
       >
-        <CvSok
-          action="/cv-exempel"
-          placeholder="Sök ditt yrke, till exempel undersköterska"
-          listaId="yrken"
-          rubrikId="yrken-rubrik"
-          tomId="yrken-tom"
-        />
-        <Situationsrad lankar={SITUATION_CV} />
-      </Hjalte>
+        <YrkesSok poster={sokPoster('cv')} listaId="yrken" tomId="yrken-tom" etikett="Vilket yrke söker du?" mork />
+      </GalleriHjalte>
 
-      <Lyft etikett="Välj bransch">
-        <p className="p3-ey">Välj bransch</p>
-        <Branscher yrken={yrken} allaHref="#yrken" />
-      </Lyft>
+      <div className="gk-bredd" style={{ paddingTop: 18 }}>
+        <BranschChips typ="cv" branscher={alla} />
+      </div>
 
-      {/* Alla yrken */}
-      <Sektion>
-        <SektionHuvud
-          etikett="Alla exempel"
-          rubrik={`${antal} yrken`}
-          rubrikId="yrken-rubrik"
-          varde="Inspiration för ditt eget CV. Se färdiga, ATS-optimerade CV-exempel inom vård, tech, ekonomi, service, utbildning och offentlig sektor, perfekta att utgå från för din egen jobbansökan."
-        />
-        <YrkesKortLista yrken={kort} id="yrken" />
-        <p id="yrken-tom" className="p3-liten cve-tom" hidden>
+      <div className="gk-bredd" id="yrken" style={{ paddingBottom: 10, scrollMarginTop: 80 }}>
+        {alla.slice(0, OPPNA).map((b, i) => (
+          <BranschGrupp key={b.kategori.slug} typ="cv" bransch={b} prioritet={i === 0} ingress={ingresser[b.kategori.slug]} />
+        ))}
+        <BranschRader typ="cv" branscher={alla.slice(OPPNA)} ingresser={ingresser} />
+      </div>
+      <div className="gk-bredd">
+        <p id="yrken-tom" className="gk-sok-tom" hidden>
           Inga yrken matchar sökningen. Prova ett närliggande yrke eller välj en bransch ovan.
         </p>
+      </div>
 
-        <O
-          farg="brev"
-          className="cve-o"
-          rubrikNiva="h2"
-          rubrik="Behöver du även personliga brev?"
-          varde={`En komplett ansökan kräver båda. Vi har ${antal} personliga brev-exempel inom samma yrken.`}
-          knappar={
-            <Knapp href="/personligt-brev-exempel" variant="vit">
-              Bläddra personliga brev-exempel
-            </Knapp>
-          }
-        />
-      </Sektion>
-
-      {/* Guiden om mallar */}
-      <Sektion botten="papper">
-        <SektionHuvud
-          etikett="Guide till exemplen"
-          rubrik="Så använder du ett CV-exempel som mall"
-          varde="Vad är skillnaden mellan en mall och ett exempel? Hur väljer du rätt? Är de gratis? Här är svaren."
-        />
-        <div className="cve-guide-rad">
-        <div className="cve-guide">
-          <Kort>
-            <h3 className="p3-h3">Vad är en CV-mall, och vad är skillnaden mot ett exempel?</h3>
-            <p>
-              En CV-mall är en färdig struktur som du fyller med dina egna uppgifter. Den bestämmer ordningen på sektioner, hur rubriker ser ut och
-              vilka delar som ska finnas med. Ett exempel är en ifylld CV-mall för ett specifikt yrke, där du ser hur en riktig person formulerat
-              sig.
-            </p>
-            <p>
-              I praktiken används orden ofta synonymt. Våra {antal} yrkesexempel funkar som mallar du kan kopiera strukturen från och anpassa till
-              din situation. När någon säger &quot;jag behöver en CV-mall&quot; menar de oftast just det här: en konkret förlaga att utgå från. Vill
-              du ha en tom design att fylla i finns alla våra <Link href="/cv-mallar">CV-mallar</Link> på en egen sida.
-            </p>
-          </Kort>
-          <Kort>
-            <h3 className="p3-h3">Hur väljer du rätt CV-mall för ditt yrke?</h3>
-            <p>
-              Börja med din exakta yrkestitel. Är du undersköterska söker du på &quot;undersköterska&quot;. Hittar du ingen exakt träff väljer du
-              ett närliggande yrke i samma bransch. En distriktssköterska kan hämta inspiration från sjuksköterska-mallen, en account manager från
-              säljare-mallen.
-            </p>
-            <p>
-              Det som faktiskt skiljer en bra CV-mall från en dålig är hur den hanterar tre saker: sammanfattningen längst upp, hur erfarenheter är
-              formulerade, och hur kompetenser presenteras. Två yrken med liknande arbetsuppgifter har ofta liknande behov, även om titlarna
-              skiljer sig.
-            </p>
-            <p>
-              Du kan också filtrera på <Link href="/cv-exempel/kategori/vard">bransch</Link> för att se alla mallar inom vård, tech, ekonomi,
-              service, utbildning eller offentlig sektor.
-            </p>
-          </Kort>
-          <Kort>
-            <h3 className="p3-h3">Vad gör en CV-mall ATS-optimerad?</h3>
-            <p>
-              ATS står för Applicant Tracking System, programmen som de flesta större arbetsgivare använder för att sortera ansökningar. En
-              ATS-optimerad CV-mall är byggd så att programmet kan läsa innehållet korrekt och matcha det mot jobbets krav.
-            </p>
-            <p>
-              Konkret betyder det: tydliga rubriker som &quot;Arbetslivserfarenhet&quot; och &quot;Utbildning&quot;, inga komplicerade tabeller
-              eller textboxar, ett standardtypsnitt som Garamond eller Calibri, och nyckelorden från jobbannonsen i löpande text. Designade
-              CV-mallar med kolumner och grafiska element kan se snygga ut för en människa, men ATS-system läser dem ofta som gröt.
-            </p>
-            <p>
-              Alla våra CV-mallar är skrivna med detta i åtanke. De ser professionella ut, men strukturen är byggd så att både datorn och
-              rekryteraren hittar rätt.
-            </p>
-          </Kort>
-          <Kort>
-            <h3 className="p3-h3">Är CV-mallar gratis? Kan jag ladda ner dem?</h3>
-            <p>
-              Alla våra CV-mallar är helt gratis att använda. Du behöver inget konto för att läsa dem och inspireras. Vi tar inte betalt för
-              innehållet.
-            </p>
-            <p>
-              För nedladdning gör du så här: bygg ditt eget CV med <Link href="/cv-mallar">vårt CV-verktyg</Link> och ladda ner det som färdig PDF.
-              Det är gratis att börja och du kan kopiera strukturen från vilken som helst av våra mallar i galleriet.
-            </p>
-            <p>
-              Om du hellre vill jobba i Word direkt kan du kopiera texten från en mall, klistra in den i ett tomt dokument och anpassa den. Använd
-              Garamond eller Calibri 11-12 punkter och spara som PDF innan du skickar.
-            </p>
-          </Kort>
-          <p className="cve-guide-slut">
-            Redo att börja? Välj ett exempel som passar ditt yrke.{' '}
-            <Link className="p3-lank" href="/cv-exempel#yrken">
-              Bläddra alla CV-exempel
-            </Link>
+      {/* Ett helt CV att läsa (skissen del D, planens 4B punkt 4). */}
+      <section className="gk-sekt" id="helt-cv">
+        <div className="gk-bredd">
+          <p className="gk-ey">Så ser ett bra CV ut</p>
+          <h2 className="gk-h2">Ett helt CV att läsa, med kommentarer</h2>
+          <p className="gk-varde">
+            Lisa Andersson är undersköterska med fem års erfarenhet från äldreboende och hemtjänst. Siffrorna pekar på det en rekryterare i vården
+            läser först.
           </p>
+          <div className="cve-helt">
+            <article className="cve-ark" aria-label="CV-exempel för undersköterska, Lisa Andersson">
+              <header>
+                <p className="cve-ark-namn">Lisa Andersson</p>
+                <p className="cve-ark-titel">Undersköterska med specialisering i geriatrisk vård</p>
+                <p className="cve-ark-kontakt">Stockholm · 070-123 45 67 · lisa.andersson@email.se</p>
+              </header>
+              <h3>Profil</h3>
+              <p>
+                <Nr n={1} />
+                <mark>Erfaren undersköterska med 5+ års erfarenhet av personcentrerad vård inom geriatrik och hemtjänst.</mark> Gedigen kompetens i
+                ADL-stöd, demensvård och medicinsk delegering (insulin, PEG, subkutana injektioner). Stresstålig lagspelare som skapar trygghet för
+                patienter genom empati, kommunikation och evidensbaserad omvårdnad.
+              </p>
+              <h3>Erfarenhet</h3>
+              <p>
+                <b>Undersköterska</b>, Stockholms Äldreboende, 2019 till i dag
+              </p>
+              <ul>
+                <li>Ansvarig för personcentrerad omvårdnad av 25-30 patienter dagligen inom geriatrisk avdelning</li>
+                <li>
+                  <Nr n={2} />
+                  <mark>Uppmärksammade tidiga sjukdomstecken (UVI, dehydrering) vilket minskade akuta inläggningar med 15% på avdelningen</mark>
+                </li>
+                <li>
+                  <Nr n={3} />
+                  <mark>Mentor för 6 nya undersköterskor under introduktionsperiod</mark>
+                </li>
+              </ul>
+              <p>
+                <b>Undersköterska, Hemtjänst</b>, Stockholms stad, Hemtjänsten Södermalm, 2017 till 2019
+              </p>
+              <ul>
+                <li>Självständigt hembesök hos 12-15 brukare dagligen med ADL-stöd, matlagning och medicinhantering</li>
+                <li>Implementerade fallpreventionsåtgärder som reducerade antalet fall med 20% i mitt distrikt</li>
+              </ul>
+              <h3>Utbildning</h3>
+              <p>
+                <b>Vård- och omsorgsprogrammet, Undersköterska</b>, Norra Real Gymnasium, 2014 till 2017
+              </p>
+              <h3>Kompetenser</h3>
+              <p>ADL-stöd, demensvård och BPSD, palliativ omvårdnad, såromläggning och PVK, Cosmic och Procapita</p>
+              <h3>Certifieringar</h3>
+              <p>
+                <Nr n={4} />
+                <mark>Medicinsk delegering: insulin, PEG, subkutana injektioner (2023)</mark>. Akta Ryggen (2022). HLR, förnyad 2024.
+              </p>
+              <h3>Språk</h3>
+              <p>Svenska, modersmål. Engelska, flytande i tal och skrift.</p>
+            </article>
+            <ol className="cve-kommentarer">
+              {KOMMENTARER.map(([rubrik, text], i) => (
+                <li key={rubrik}>
+                  <span className="cve-nr" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <b>{rubrik}</b>
+                    <p>{text}</p>
+                  </div>
+                </li>
+              ))}
+              <li className="cve-kommentar-fot">
+                <Link className="gk-tlank" href="/cv-exempel/underskoterska">
+                  Hela exemplet: CV för undersköterska
+                  <SmaIkon namn="pil" bredd={2.6} />
+                </Link>
+                <a className="gk-knapp gk-knapp-liten" href={anvandHref('cv', 'underskoterska')} rel="nofollow">
+                  Använd exemplet
+                </a>
+              </li>
+            </ol>
+          </div>
         </div>
-        {/* Arket bredvid guiden på dator (utseendegranskning 2): spalten till höger stod tom. Dekor. */}
-        <div className="cve-guide-bild" aria-hidden="true">
-          <CvArk />
-        </div>
-        </div>
-      </Sektion>
+      </section>
 
-      {/* Frågorna */}
-      <Sektion>
-        <Faq
-          etikett="Vanliga frågor om CV-exempel"
-          rubrik="Det du undrar om CV-exemplen"
-          ingress={
-            <>
-              Hittar du inte svaret? <a href="mailto:support@jobbcoach.ai">Hör av dig</a>.
-            </>
-          }
-          fragor={faqItems}
-        />
-      </Sektion>
+      {/* Guiden ur cv-exempel-yrken: varför CV:t anpassas efter yrket och hur exemplet blir ditt. */}
+      <section className="gk-sekt gk-sekt-papper" id="anvanda-exemplet">
+        <div className="gk-bredd">
+          <p className="gk-ey">Guide till exemplen</p>
+          <h2 className="gk-h2">Så gör du exemplet till ditt eget CV</h2>
+          <div className="gk-text">
+            <p>
+              Ett CV som skickas till alla tjänster imponerar sällan. Arbetsgivaren vill se att du förstår kraven i deras bransch och att din
+              erfarenhet matchar just dem. Att läsa ett CV-exempel för ditt eget yrke är därför ett av de snabbaste sätten att förstå vad som ska stå
+              i ditt CV, och hur det ska formuleras.
+            </p>
+            <h3>Varför ska CV:t anpassas efter yrket?</h3>
+            <p>
+              Både människan och systemet som läser CV:t letar efter yrkets signaler. En rekryterare lägger i snitt 7,4 sekunder på den första
+              genomläsningen, enligt Ladders ögonrörelsestudie (2018). På den tiden hinner ingen läsa varje rad. Rekryteraren skummar efter rätt
+              titlar, rätt system och rätt nyckelord, och saknas de hamnar CV:t i fel hög.
+            </p>
+            <p>
+              Innan en människa ser ditt CV kan det dessutom ha hamnat i ett rekryteringssystem, och en del sådana system sorterar eller söker på
+              nyckelord. Ett CV med yrkets termer blir lättare att hitta. Ett CV som beskriver dig brett och allmänt tappar i båda leden.
+            </p>
+            <h3>Fem principer som gäller alla yrken</h3>
+            <ul>
+              <li>
+                <b>Läs jobbannonsen först.</b> Vilka kompetenser, ansvarsområden och nyckelord nämns? Använd samma ord i ditt CV.
+              </li>
+              <li>
+                <b>Skriv på yrkets språk.</b> Skriv ut de system, metoder och förkortningar som är vanliga i ditt yrke. Det visar att du kan språket och
+                hjälper systemet att hitta rätt.
+              </li>
+              <li>
+                <b>Visa resultat, inte arbetsuppgifter.</b> Lyft det du har åstadkommit och sätt siffror på det när du kan: antal, hur ofta eller hur
+                mycket något förändrades.
+              </li>
+              <li>
+                <b>Prioritera rätt kompetenser.</b> Lista de hårda i ett eget avsnitt och väv in de mjuka i beskrivningen av det du har gjort.
+              </li>
+              <li>
+                <b>Skriv profiltexten för tjänsten.</b> De första raderna ska direkt visa att du passar för just den roll du söker.
+              </li>
+            </ul>
+            <h3>Från exempel till eget CV i fem steg</h3>
+            <ol>
+              <li>
+                <b>Välj rätt exempel.</b> Hitta ditt yrke eller en närliggande roll i listan ovan. Det ger dig rätt struktur och nivå.
+              </li>
+              <li>
+                <b>Plocka ut nyckelorden ur annonsen.</b> Stryk under kompetenser, system och ansvar som efterfrågas. Det är de orden ditt CV ska
+                matcha.
+              </li>
+              <li>
+                <b>Skriv om profiltexten.</b> Anpassa exemplets profil till din titel, dina år och dina nyckelord. Håll den till tre till fem rader.
+              </li>
+              <li>
+                <b>Beskriv det du har gjort med resultat.</b> Byt ut exemplets uppgifter mot dina egna och formulera dem med aktiva verb.
+              </li>
+              <li>
+                <b>Granska matchningen.</b> Jämför mot annonsen en sista gång, lägg till nyckelord som saknas och korrekturläs noga.
+              </li>
+            </ol>
+            <p>
+              Har du ett utkast kan <Link href="/verktyg/cv-analys">CV-analysen</Link> granska det. Du får en läsbarhetspoäng och ser var siffror och
+              andra uppgifter saknas. Formen väljer du bland våra <Link href="/cv-mallar">CV-mallar</Link>, och hela grunden finns i guiden om{' '}
+              <Link href="/artiklar/hur-skriver-man-cv">hur man skriver ett CV</Link>.
+            </p>
+          </div>
+        </div>
+      </section>
 
-      <Sektion luft="utan-topp">
-        <O
-          farg="cv"
-          rubrikNiva="h2"
-          rubrik="Klar att skriva ditt eget CV?"
-          varde="Använd exemplen som inspiration och bygg ditt eget med våra verktyg. Det är gratis att börja."
-          knappar={
-            <>
-              <Knapp href="/cv-mallar/prova">Skapa CV gratis</Knapp>
-              <TextLank href="/exempel">Alla exempel och mallar</TextLank>
-            </>
-          }
-        />
-      </Sektion>
+      <section className="gk-sekt" id="fragor">
+        <div className="gk-bredd">
+          <Faq
+            etikett="Vanliga frågor om CV-exempel"
+            rubrik="Det du undrar om CV-exemplen"
+            ingress={
+              <>
+                Hittar du inte svaret? <a href="mailto:support@jobbcoach.ai">Hör av dig</a>.
+              </>
+            }
+            fragor={faqItems}
+          />
+        </div>
+      </section>
+
+      <section className="gk-sekt" style={{ paddingTop: 0 }}>
+        <div className="gk-bredd">
+          <O
+            farg="brev"
+            rubrikNiva="h2"
+            rubrik="Behöver du även ett personligt brev?"
+            varde={`En hel ansökan behöver båda. Vi har ${galleriYrken('brev').length} exempel på personligt brev för samma yrken och samma personer.`}
+            knappar={
+              <>
+                <Knapp href="/personligt-brev-exempel" variant="vit">
+                  Se exemplen på personligt brev
+                </Knapp>
+                <TextLank href="/cv-mallar">CV-mallarna</TextLank>
+              </>
+            }
+          />
+        </div>
+      </section>
     </Sida>
   )
 }

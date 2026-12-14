@@ -52,6 +52,28 @@ export const CV_GALLERI_FAQ: FaqItem[] = [
     a: 'Börja med en profiltext som förklarar bytet och vad du tar med dig. Lyft de kompetenser som gäller i det nya yrket före titlarna från det gamla, och välj ett exempel från yrket du söker dig till, inte det du lämnar.',
     lank: { text: 'CV vid karriärbyte', href: '/artiklar/hur-skriver-man-cv#cv-vid-karriarbyte' },
   },
+  // Ur artikeln cv-exempel-yrken (301 hit i SEO-svepet december 2026),
+  // texten ordagrant utom länkarna, som står i lank.
+  {
+    q: 'Hur anpassar jag mitt CV efter yrket utan att skriva om allt från början?',
+    a: 'Behåll grundstrukturen med kontaktuppgifter, profil, erfarenhet, utbildning och färdigheter. Det är innehållet i varje sektion du justerar. Byt ut profiltexten så att den speglar jobbannonsen, lyft de tre till fyra mest relevanta erfarenheterna högst upp och prioritera nyckelorden som faktiskt nämns i annonsen. Resten kan stå kvar. Du behöver alltså inte ett nytt CV per ansökan, bara en medveten omprioritering.',
+  },
+  {
+    q: 'Hur viktiga är branschspecifika nyckelord i ett CV?',
+    a: 'Avgörande. En del rekryteringssystem (ATS) kan sortera eller söka på nyckelord, och en rekryterare skummar CV:t på några sekunder. Använd den terminologi som är vanlig i din bransch, till exempel systemnamn, behörigheter och metoder, och spegla de exakta orden från annonsen. Då passerar du den första gallringen och visar samtidigt att du kan språket.',
+  },
+  {
+    q: 'Ska jag fokusera på hårda eller mjuka färdigheter?',
+    a: 'Båda, men i rätt ordning. De hårda färdigheterna (system, behörigheter, metoder) visar att du kan utföra jobbet och är ofta det ATS letar efter. De mjuka (kommunikation, samarbete, problemlösning) visar hur du arbetar och fungerar i ett team. Lista de hårda i en kompetenssektion och väv in de mjuka i dina prestationsbeskrivningar, så att de blir bevisade i stället för påstådda.',
+  },
+  {
+    q: 'Hur kvantifierar jag prestationer i ett yrke utan tydliga siffror?',
+    a: "Alla resultat går inte att mäta i kronor eller procent, men nästan allt går att konkretisera. Tänk antal (boende, kunder, ärenden), frekvens (dagligen, per vecka), omfattning (ansvar för X, mentor för Y) och förändring (minskade, ökade, kortade). En undersköterska kan skriva 'omvårdnad av 25 patienter dagligen', en administratör 'kalenderansvar för 4 chefer'. Siffran behöver inte vara imponerande, den behöver vara konkret.",
+  },
+  {
+    q: 'Hur lång ska en profiltext vara per yrke?',
+    a: "Tre till fem rader, oavsett bransch. Profilen är det första rekryteraren läser och ska direkt signalera din yrkesidentitet, dina viktigaste styrkor och vilken roll du söker. Skriv den sist, när du vet vilka nyckelord från annonsen du vill ha med, och börja med din titel och erfarenhet i år. Undvik allmänna floskler som 'social och driven' utan att backa upp dem längre ner i CV:t.",
+  },
 ]
 
 export const BREV_GALLERI_FAQ: FaqItem[] = [

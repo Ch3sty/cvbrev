@@ -9,6 +9,7 @@
  * Antalen läses ur datan. Serverkomponenter.
  */
 import Link from 'next/link'
+import type { ReactNode } from 'react'
 import { IkonDisk } from './GalleriIkon'
 import { YrkesKort } from './YrkesKort'
 import { ankartext, kategoriHref, liten, yrkesHref, type Bransch, type DokTyp } from './data'
@@ -48,9 +49,12 @@ export function BranschGrupp({
   kort = 4,
   rubrikNiva = 'h2',
   prioritet = false,
+  ingress,
 }: {
   typ: DokTyp
   bransch: Bransch
+  /** En rad om branschen under rubriken (till exempel rådet ur cv-exempel-yrken). */
+  ingress?: ReactNode
   /** Hur många yrken som får kort; resten står som textlänkar. */
   kort?: number
   rubrikNiva?: 'h2' | 'h3'
@@ -71,6 +75,7 @@ export function BranschGrupp({
           Alla {bransch.yrken.length} i {liten(bransch.kort)}
         </Link>
       </div>
+      {ingress ? <p className="gk-yg-ingress">{ingress}</p> : null}
       <ul className="gk-yg-rad">
         {forsta.map((y, i) => (
           <li key={y.slug} data-yrke={sokOrd(y)}>
@@ -99,7 +104,18 @@ export function BranschGrupp({
   )
 }
 
-export function BranschRader({ typ, branscher, rubrikNiva = 'h2' }: { typ: DokTyp; branscher: readonly Bransch[]; rubrikNiva?: 'h2' | 'h3' }) {
+export function BranschRader({
+  typ,
+  branscher,
+  rubrikNiva = 'h2',
+  ingresser,
+}: {
+  typ: DokTyp
+  branscher: readonly Bransch[]
+  rubrikNiva?: 'h2' | 'h3'
+  /** En rad per bransch (nyckel: kategorins slug), före länkarna. */
+  ingresser?: Partial<Record<string, ReactNode>>
+}) {
   const R = rubrikNiva
   return (
     <ul className="gk-yg-ovr">
@@ -112,6 +128,7 @@ export function BranschRader({ typ, branscher, rubrikNiva = 'h2' }: { typ: DokTy
                 {b.kategori.namn} <span>({b.yrken.length})</span>
               </Link>
             </R>
+            {ingresser?.[b.kategori.slug] ? <p className="gk-yg-ovr-ingress">{ingresser[b.kategori.slug]}</p> : null}
             <p>
               {b.yrken.map((y, i) => (
                 <span key={y.slug} data-yrke={sokOrd(y)}>
