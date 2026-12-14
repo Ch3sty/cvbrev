@@ -1,0 +1,1465 @@
+<title>Gallerisystemet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Schibsted+Grotesk:wght@600;700;800;900&family=Lato:wght@400;700&family=Caveat:wght@600;700&display=swap">
+<style>
+/* Layout: skissens ram (studiogolv) med sex flikar A–F. Varje sida ritas av en
+   byggfunktion och läggs i en ram på 1440 och en på 412 px; ramarna är
+   containrar, så sidans egna brytpunkter (container queries) gäller som på riktigt.
+   Sajtens publika sidor finns bara i ljust läge, så skissen är medvetet ljus. */
+:root {
+  color-scheme: light;
+  --studio: #E9E6EE; --studio-2: #DEDAE6; --studio-ink: #1A1A1F; --studio-ink-2: #4A4A55; --studio-ink-3: #65656E; --studio-kant: #CFCAD9;
+  --koppar: #E07A2F; --koppar-topp: #EC8B41; --koppar-ink: #A8491A; --koppar-klack: #A8491A; --koppar-ljus: #F4B98A; --koppar-text: #1A1206; --koppar-mjuk: #FBE3D0;
+  --ink-1: #1A1A1F; --ink-2: #4A4A55; --ink-3: #65656E;
+  --papper: #FFFFFF; --positiv: #2F7D5B; --positiv-mjuk: #DCEFE5; --positiv-ink: #1F5C41; --positiv-kant: #8CC5A8;
+  --seo: #1D5FD1; --seo-mjuk: #E3ECFC;
+  --golv: #E6EFEF; --vagg: #113538; --vagg-2: #1D4D51; --vagg-3: #0B2628; --vagg-ink: #F1F8F7; --vagg-mjuk: #A3C9C8; --vagg-svag: #5C918F; --ljus: #7FCFCA; --ton: #D7ECEA; --ton-ink: #1E5F5F; --kant: #CADFDD; --kant-stark: #A9CBC8; --papper-2: #F0F7F6;
+  --disp: 'Schibsted Grotesk', Inter, system-ui, sans-serif;
+  --text: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --brev-serif: Georgia, 'Times New Roman', serif;
+  --brev-sans: Lato, Carlito, Calibri, Inter, sans-serif;
+  --mono: ui-monospace, Consolas, 'Cascadia Mono', monospace;
+}
+[data-p="cv"] { --golv: #E6EFEF; --vagg: #113538; --vagg-2: #1D4D51; --vagg-3: #0B2628; --vagg-ink: #F1F8F7; --vagg-mjuk: #A3C9C8; --vagg-svag: #5C918F; --ljus: #7FCFCA; --ton: #D7ECEA; --ton-ink: #1E5F5F; --kant: #CADFDD; --kant-stark: #A9CBC8; --papper-2: #F0F7F6; }
+[data-p="brev"] { --golv: #F2EAEE; --vagg: #3A1930; --vagg-2: #56284A; --vagg-3: #280F22; --vagg-ink: #FBF3F8; --vagg-mjuk: #D6AFC8; --vagg-svag: #9C6A8C; --ljus: #E29DCB; --ton: #F0DCE8; --ton-ink: #6E2B59; --kant: #E6D2DD; --kant-stark: #D3B3C6; --papper-2: #F9F2F6; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--studio); color: var(--studio-ink); font-family: var(--text); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; height: auto; display: block; }
+:focus-visible { outline: 3px solid var(--koppar); outline-offset: 3px; border-radius: 6px; }
+button { font: inherit; color: inherit; }
+
+/* ================= skissens ram ================= */
+.s-bredd { max-width: 1760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.s-topp { padding-block: 28px 0; }
+.s-ey { font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--koppar-ink); margin: 0; }
+.s-h1 { font-family: var(--disp); font-weight: 800; font-size: clamp(30px, 4vw, 46px); line-height: 1.05; letter-spacing: -0.03em; margin: 8px 0 0; text-wrap: balance; }
+.s-ingress { max-width: 78ch; color: var(--studio-ink-2); font-size: 16px; margin: 12px 0 0; text-wrap: pretty; }
+.s-flikar { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 8px; margin-top: 22px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; padding-block: 10px; background: var(--studio); border-bottom: 1px solid var(--studio-kant); }
+.s-flikar::-webkit-scrollbar { display: none; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--studio); }
+.s-flik { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 16px; border-radius: 14px; border: 2px solid var(--studio-kant); border-bottom-width: 4px; background: #fff; font-weight: 700; font-size: 14.5px; text-decoration: none; color: var(--studio-ink); }
+.s-flik b { font-family: var(--disp); font-size: 18px; }
+.s-flik[aria-current="page"] { background: var(--studio-ink); border-color: #000; color: #fff; }
+.s-verktyg { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 14px; }
+.s-verktyg label { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; cursor: pointer; }
+.s-vyval { display: inline-flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--studio-2); flex-wrap: wrap; }
+.s-vyval button { border: 0; background: transparent; min-height: 40px; padding: 0 14px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+.s-vyval button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 0 var(--studio-kant); }
+.s-del { padding-block: 26px 80px; }
+.s-h2 { font-family: var(--disp); font-weight: 800; font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.025em; line-height: 1.1; margin: 0; text-wrap: balance; }
+.s-h3 { font-family: var(--disp); font-weight: 700; font-size: 20px; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+.s-block { margin-top: 44px; }
+.s-block > * + * { margin-top: 14px; }
+.s-text { max-width: 78ch; color: var(--studio-ink-2); margin: 0; text-wrap: pretty; }
+.s-text b { color: var(--studio-ink); }
+.s-beslut { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin: 18px 0 0; padding: 0; list-style: none; }
+.s-beslut li { background: #fff; border: 1px solid var(--studio-kant); border-radius: 16px; padding: 16px 18px; min-width: 0; }
+.s-beslut b { display: block; font-family: var(--disp); font-size: 16.5px; margin-bottom: 4px; line-height: 1.25; }
+.s-beslut span { color: var(--studio-ink-2); font-size: 14.5px; }
+.s-scen { display: grid; gap: 28px; align-items: start; margin-top: 18px; }
+.s-scen { grid-template-columns: minmax(0, 1fr) 412px; }
+body[data-vy="dator"] .s-kol-tel, body[data-vy="telefon"] .s-kol-dator { display: none; }
+body[data-vy="dator"] .s-scen, body[data-vy="telefon"] .s-scen { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+body[data-vy="dator"] .s-kol-dator { justify-self: stretch; }
+@media (max-width: 1100px) { .s-scen { grid-template-columns: minmax(0, 1fr); } }
+.s-kol { min-width: 0; width: 100%; }
+.s-kol-tel { max-width: 412px; justify-self: center; }
+.s-etikett { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--studio-ink-3); margin-bottom: 8px; }
+.s-etikett b { font-family: var(--disp); font-size: 15px; color: var(--studio-ink); }
+.s-tabell-ram { overflow-x: auto; background: #fff; border: 1px solid var(--studio-kant); border-radius: 16px; }
+.s-tabell { border-collapse: collapse; width: 100%; min-width: 820px; font-size: 14px; }
+.s-tabell th, .s-tabell td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--studio-kant); }
+.s-tabell th { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--studio-ink-3); background: #F7F6FA; }
+.s-tabell tr:last-child td { border-bottom: 0; }
+.s-tabell code, .s-text code { font: 500 12.5px/1.4 var(--mono); background: #F3F1F7; padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+
+/* ramarna */
+.ram { position: relative; width: 100%; overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px var(--studio-kant), 0 18px 40px -24px rgba(30, 20, 40, .35); }
+.ram-tel { border-radius: 34px; box-shadow: 0 0 0 10px #17131B, 0 0 0 11px #3A3340, 0 24px 50px -20px rgba(30, 20, 40, .5); margin: 11px; width: calc(100% - 22px); }
+.ram-inner { position: absolute; left: 0; top: 0; transform-origin: 0 0; container-type: inline-size; container-name: sida; }
+.ram-fast .ram-inner { overflow: hidden; }
+.veck { position: absolute; left: 0; right: 0; height: 0; border-top: 2px dashed var(--koppar); z-index: 60; pointer-events: none; }
+.veck span { position: absolute; right: 8px; top: -22px; background: var(--koppar); color: var(--koppar-text); font: 700 11px/1 var(--text); padding: 4px 7px; border-radius: 6px; }
+
+/* SEO-markeringar och anteckningar (finns inte på sajten) */
+.seo { align-self: flex-start; color: #fff !important; font-weight: 700 !important; display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; font: 700 10.5px/1 var(--mono); letter-spacing: .02em; color: #fff; background: var(--seo); padding: 3px 6px; border-radius: 5px; white-space: nowrap; margin-right: 6px; text-transform: none; position: relative; top: -2px; }
+.seo-blk { display: block; width: fit-content; margin: 0 0 6px; top: 0; }
+.seo-not { display: flex; gap: 8px; align-items: baseline; margin-top: 8px; padding: 6px 9px; border: 1.5px dashed var(--seo); border-radius: 8px; background: var(--seo-mjuk); color: #12306B; font: 500 12px/1.35 var(--text); text-align: left; }
+.seo-not b { flex: none; font: 800 10px/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--seo); }
+.m-sida .seo-not { margin-top: 10px; }
+.m-sida .ant { margin-top: 6px; }
+.m-tlank svg { width: 18px; height: 18px; flex: none; }
+.ant { display: block; margin-top: 6px; font: 500 11.5px/1.35 var(--mono); color: var(--koppar-ink); overflow-wrap: anywhere; text-align: left; }
+.ant::before { content: '→ '; }
+body:not(.visa-seo) .seo, body:not(.visa-seo) .seo-not, body:not(.visa-seo) .ant { display: none !important; }
+
+/* ================= mocken: grund ================= */
+.m-sida { position: relative; font-family: var(--text); font-size: 16px; line-height: 1.55; color: var(--ink-1); background: var(--golv); overflow: hidden; }
+.m-sida * { box-sizing: border-box; }
+.m-sida :where(h1, h2, h3, h4, p, ul, ol, figure) { margin: 0; padding: 0; }
+.m-sida :where(ul, ol) { list-style: none; }
+.m-sida a { color: inherit; }
+.m-bredd { width: 100%; max-width: 1240px; margin: 0 auto; padding-inline: 16px; }
+@container sida (min-width: 900px) { .m-bredd { padding-inline: 40px; } }
+.m-topp { background: var(--papper); border-bottom: 1px solid var(--kant); }
+.m-topp-rad { display: flex; align-items: center; gap: 24px; min-height: 56px; }
+.m-logo { font-family: var(--disp); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; text-decoration: none; margin-right: auto; }
+.m-logo span { color: var(--koppar); }
+.m-nav, .m-topp-h { display: none; }
+.m-meny { display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid var(--kant); border-radius: 12px; background: var(--papper); }
+.m-meny svg { width: 22px; height: 22px; }
+@container sida (min-width: 900px) {
+  .m-topp-rad { min-height: 68px; }
+  .m-logo { margin-right: 0; font-size: 22px; }
+  .m-nav { display: flex; gap: 4px; margin-right: auto; }
+  .m-nav a { text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 12px; border-radius: 10px; color: var(--ink-2); }
+  .m-nav a[aria-current] { background: var(--ton); color: var(--ton-ink); }
+  .m-topp-h { display: flex; align-items: center; gap: 16px; }
+  .m-topp-h a:first-child { font-weight: 600; font-size: 15px; text-decoration: none; }
+  .m-meny { display: none; }
+}
+.m-knapp { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 22px; border: 0; border-radius: 16px; font-family: var(--text); font-weight: 700; font-size: 16px; line-height: 1.15; text-decoration: none; cursor: pointer; color: var(--koppar-text); background: linear-gradient(180deg, var(--koppar-topp), var(--koppar)); box-shadow: 0 5px 0 var(--koppar-klack); text-align: center; }
+.m-knapp-liten { min-height: 40px; padding: 0 14px; font-size: 14.5px; border-radius: 12px; box-shadow: 0 4px 0 var(--koppar-klack); }
+.m-knapp-vit { background: var(--papper); color: var(--ink-1); border: 2px solid var(--kant-stark); box-shadow: 0 4px 0 var(--kant-stark); }
+.m-knapp-bred { width: 100%; padding-block: 12px; }
+.m-knapp svg { width: 18px; height: 18px; flex: none; }
+.m-ey { font-size: 12px; line-height: 1.3; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--koppar-ink); }
+.m-tlank { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
+.m-chip { display: inline-flex; align-items: center; min-height: 22px; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.m-chip-gratis { background: var(--positiv-mjuk); color: var(--positiv-ink); }
+.m-chip-prem { background: var(--koppar-mjuk); color: var(--koppar-ink); }
+.m-sida h2.m-h2 { font-family: var(--disp); font-weight: 800; font-size: 28px; line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; }
+.m-varde { margin-top: 10px !important; font-size: 16.5px; line-height: 1.5; color: var(--ink-2); max-width: 680px; text-wrap: pretty; }
+@container sida (min-width: 900px) { .m-sida h2.m-h2 { font-size: 42px; } .m-varde { font-size: 19px; } }
+
+/* hjälten, kompakt */
+.m-hjalte { position: relative; isolation: isolate; overflow: hidden; background: var(--vagg); color: var(--vagg-ink); padding-block: 12px 16px; }
+.m-hjalte::before { content: ''; position: absolute; z-index: -1; right: -120px; top: -160px; width: 380px; height: 380px; border-radius: 50%; background: var(--vagg-2); opacity: .6; }
+.m-brod ol { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: var(--vagg-mjuk); }
+.m-brod li + li::before { content: '›'; margin-right: 6px; opacity: .7; }
+.m-brod a { text-decoration: none; }
+.m-sida h1 { font-family: var(--disp); font-weight: 800; font-size: 32px; line-height: 1.04; letter-spacing: -0.03em; margin-top: 8px; text-wrap: balance; }
+.m-under { margin-top: 8px !important; font-size: 15px; line-height: 1.45; color: var(--vagg-mjuk); max-width: 660px; text-wrap: pretty; }
+.m-under b { color: var(--vagg-ink); font-weight: 600; }
+.m-filter { display: flex; gap: 8px; margin-top: 14px; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; padding-bottom: 4px; }
+.m-filter::-webkit-scrollbar { display: none; }
+.m-filter a { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 13px; border-radius: 12px; background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.2); border-bottom-width: 4px; font-size: 14px; font-weight: 700; text-decoration: none; color: var(--vagg-ink); white-space: nowrap; }
+.m-filter a b { font-weight: 500; color: var(--vagg-mjuk); }
+.m-filter a[aria-current="true"] { background: var(--papper); border-color: var(--kant-stark); color: var(--ink-1); }
+.m-filter a[aria-current="true"] b { color: var(--ink-3); }
+@container sida (min-width: 900px) {
+  .m-hjalte { padding-block: 24px 28px; }
+  .m-hjalte::before { right: -160px; top: -260px; width: 720px; height: 720px; }
+  .m-sida h1 { font-size: 56px; margin-top: 16px; }
+  .m-under { font-size: 19px; margin-top: 14px !important; }
+  .m-filter { margin-top: 22px; margin-inline: 0; padding-inline: 0; flex-wrap: wrap; overflow: visible; }
+  .m-filter a { min-height: 44px; font-size: 14.5px; padding: 0 15px; }
+}
+
+/* ================= komponent: mallkortet ================= */
+.m-galleri { padding-block: 14px 44px; position: relative; }
+.m-galleri-rad { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 13.5px; color: var(--ink-3); margin-bottom: 10px; flex-wrap: wrap; }
+.m-galleri-rad b { color: var(--ink-1); }
+.m-nat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mk { display: grid; align-content: start; gap: 7px; min-width: 0; padding: 7px 7px 10px; border-radius: 16px; background: var(--papper); border: 2px solid var(--kant); border-bottom-width: 5px; position: relative; }
+.mk.mk-gratis { border-color: var(--positiv-kant); }
+.mk[hidden] { display: none; }
+.mk-par { position: relative; display: block; width: 100%; aspect-ratio: 0.8; padding: 0; border: 0; border-radius: 10px; background: var(--ton); overflow: hidden; cursor: zoom-in; }
+.mk-par img { position: absolute; background: #fff; border-radius: 3px; }
+.mk-par .bak { left: 25%; top: 10%; width: 72%; transform: rotate(5deg); transform-origin: 0 100%; box-shadow: 0 0 0 1px rgba(0,0,0,.07); transition: transform .2s; }
+.mk-par .fram { left: 6%; top: 5%; width: 79%; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 4px 0 rgba(0,0,0,.14); transition: transform .2s; }
+.mk-par:hover .bak { transform: rotate(8deg) translateX(6%); }
+.mk-par:hover .fram { transform: translateY(-2px); }
+.mk-format { position: absolute; left: 7%; bottom: 7px; z-index: 3; display: inline-flex; gap: 4px; }
+.mk-format span { min-height: 21px; padding: 2px 7px; border-radius: 6px; background: var(--vagg-3); color: #fff; font-size: 11.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
+.mk-format svg { width: 12px; height: 12px; }
+.mk-forstora { position: absolute; right: 7px; bottom: 7px; z-index: 3; width: 30px; height: 30px; border-radius: 9px; background: var(--papper); display: grid; place-items: center; box-shadow: 0 2px 0 var(--kant-stark); color: var(--ink-1); }
+.mk-forstora svg { width: 16px; height: 16px; }
+.mk-rad { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 2px; }
+.mk h3 { font-family: var(--disp); font-weight: 700; font-size: 16.5px; letter-spacing: -0.01em; line-height: 1.15; }
+.mk-stil { font-size: 12.5px; line-height: 1.3; color: var(--ink-3); min-height: 2.6em; }
+.mk-stil.arlig { color: var(--positiv-ink); font-weight: 600; }
+.mk-anv { width: 100%; margin-top: 2px; }
+.mk-annan { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-size: 13px; font-weight: 600; color: var(--ton-ink) !important; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.mk-annan svg { width: 15px; height: 15px; flex: none; }
+.mk.mk-vald { border-color: var(--koppar); box-shadow: 0 0 0 3px var(--koppar-mjuk); }
+@container sida (min-width: 900px) {
+  .m-galleri { padding-block: 28px 80px; }
+  .m-galleri-rad { font-size: 14.5px; margin-bottom: 16px; }
+  .m-nat { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+  .mk { padding: 9px 9px 12px; gap: 8px; }
+  .mk h3 { font-size: 18px; }
+  .mk-stil { font-size: 13.5px; min-height: 0; }
+  .m-chip { font-size: 12px; }
+}
+.m-nat > .mk { order: var(--o); }
+.m-nat > .m-jc { order: 25; grid-column: 1 / -1; }
+.m-nat > .m-fler { order: 999; grid-column: 1 / -1; }
+@container sida (min-width: 900px) { .m-nat > .m-jc { order: 55; } }
+.m-fler { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; border: 2px dashed var(--kant-stark); border-radius: 16px; color: var(--ton-ink); font-weight: 700; font-size: 14.5px; background: var(--papper-2); text-align: center; padding: 10px; }
+
+/* Jobbcoachens rad */
+.m-jc { position: relative; overflow: hidden; display: grid; gap: 16px; padding: 18px 16px 20px; border-radius: 20px; background: var(--ton); border: 2px solid var(--kant-stark); border-bottom-width: 5px; }
+.m-jc .m-ey { color: var(--ton-ink); }
+.m-jc h3 { font-family: var(--disp); font-weight: 800; font-size: 21px; line-height: 1.12; letter-spacing: -0.02em; margin-top: 6px !important; text-wrap: balance; }
+.m-jc-steg { display: grid; gap: 8px; margin-top: 12px !important; counter-reset: s; }
+.m-jc-steg li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; font-size: 14.5px; line-height: 1.4; color: var(--ink-2); counter-increment: s; }
+.m-jc-steg li::before { content: counter(s); width: 24px; height: 24px; border-radius: 50%; background: var(--vagg); color: var(--vagg-ink); font: 800 12.5px/24px var(--disp); text-align: center; }
+.m-jc-rad { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 16px; }
+.m-jc-fin { font-size: 12.5px; color: var(--ink-3); }
+.m-jc-bild { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.m-jc-bild img { width: 31%; max-width: 128px; border-radius: 3px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 5px 0 var(--kant-stark); }
+.m-jc-bild img:nth-child(1) { transform: rotate(-5deg) translateY(6px); }
+.m-jc-bild img:nth-child(3) { transform: rotate(5deg) translateY(6px); }
+.m-jc-bild .upp { width: 58px; height: 58px; flex: none; border-radius: 50%; background: var(--vagg); color: var(--vagg-ink); display: grid; place-items: center; box-shadow: 0 4px 0 var(--vagg-3); order: -1; }
+.m-jc-bild .upp svg { width: 28px; height: 28px; }
+@container sida (min-width: 900px) {
+  .m-jc { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: 40px; padding: 26px 32px; margin-block: 6px; }
+  .m-jc h3 { font-size: 28px; }
+  .m-jc-steg { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .m-jc-steg li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
+
+/* ================= komponent: ikoner ================= */
+.ik-disk { display: grid; place-items: center; border-radius: 50%; background: var(--ton); color: var(--vagg); flex: none; }
+.ik-disk svg { width: 64%; height: 64%; }
+.m-sida .f, .s-ikon .f, .fl .f { fill: var(--ljus); }
+.m-sida .v, .s-ikon .v, .fl .v { fill: #fff; }
+
+/* ================= komponent: branschchip ================= */
+.bc-rad { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding: 0 16px 6px; }
+.bc-rad::-webkit-scrollbar { display: none; }
+.bc { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px 0 6px; border-radius: 14px; background: var(--papper); border: 2px solid var(--kant); border-bottom-width: 4px; text-decoration: none; font-size: 14px; font-weight: 700; white-space: nowrap; color: var(--ink-1); }
+.bc b { font-weight: 500; color: var(--ink-3); }
+.bc .ik-disk { width: 30px; height: 30px; }
+.bc[aria-current="true"] { background: var(--vagg); border-color: var(--vagg-3); color: var(--vagg-ink); }
+.bc[aria-current="true"] b { color: var(--vagg-mjuk); }
+.bc[aria-current="true"] .ik-disk { background: var(--papper); }
+@container sida (min-width: 900px) { .bc-rad { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding: 0; } }
+
+/* ================= komponent: sök ditt yrke ================= */
+.sok { position: relative; max-width: 640px; }
+.sok label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.sok-falt { display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 8px 0 14px; border-radius: 16px; background: var(--papper); border: 2px solid var(--kant-stark); border-bottom-width: 5px; }
+.sok-falt > svg { width: 22px; height: 22px; flex: none; color: var(--ton-ink); }
+.sok-falt input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 500 16px/1.2 var(--text); color: var(--ink-1); }
+.sok-falt input::placeholder { color: var(--ink-3); }
+.sok-falt .m-knapp { min-height: 40px; padding: 0 14px; font-size: 14.5px; border-radius: 12px; box-shadow: 0 3px 0 var(--koppar-klack); }
+.sok-mork label { color: var(--vagg-ink); }
+.sok-lista { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 6px); background: var(--papper); border: 2px solid var(--kant-stark); border-radius: 18px; padding: 6px; box-shadow: 0 18px 40px -16px rgba(0,0,0,.35); }
+.sok-lista.statisk { position: relative; top: 6px; }
+.sok-lista a { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 10px; border-radius: 12px; text-decoration: none; }
+.sok-lista a[data-aktiv] { background: var(--ton); }
+.sok-lista .ik-disk { width: 40px; height: 40px; }
+.sok-lista b { display: block; font-family: var(--disp); font-size: 16px; line-height: 1.15; }
+.sok-lista b mark { background: var(--koppar-mjuk); color: inherit; border-radius: 3px; padding: 0 1px; }
+.sok-lista small { display: block; font-size: 12.5px; color: var(--ink-3); }
+.sok-lista .dokt { display: inline-flex; gap: 4px; }
+.sok-lista .dokt i { font-style: normal; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--papper-2); border: 1.5px solid var(--kant); color: var(--ton-ink); }
+.sok-lista p { font-size: 12.5px; color: var(--ink-3); padding: 6px 10px 4px; }
+
+/* ================= komponent: yrkeskortet ================= */
+.yk { position: relative; display: grid; align-content: start; background: var(--papper); border: 2px solid var(--kant); border-bottom-width: 5px; border-radius: 18px; overflow: hidden; min-width: 0; transition: transform .15s, border-color .15s; }
+.yk:hover { transform: translateY(-2px); border-color: var(--kant-stark); }
+.yk-scen { position: relative; aspect-ratio: 16 / 10; background: var(--ton); overflow: hidden; border-bottom: 2px solid var(--kant); container-type: inline-size; }
+.yk-scen::before { content: ''; position: absolute; width: 90cqw; height: 90cqw; border-radius: 50%; background: rgba(255,255,255,.35); left: 30cqw; top: -28cqw; }
+.yk-glyf { position: absolute; z-index: 2; left: 7cqw; top: 9cqw; width: 34cqw; height: 34cqw; border-radius: 50%; background: #fff; color: var(--vagg); display: grid; place-items: center; box-shadow: 0 1.6cqw 0 rgba(0,0,0,.09); }
+.yk-glyf svg { width: 64%; height: 64%; }
+.yk-glyf.bransch { width: 26cqw; height: 26cqw; left: 9cqw; top: 13cqw; background: rgba(255,255,255,.75); }
+/* mallvarianten: de två föreslagna mallarna */
+.yk-mall { position: absolute; width: 33cqw; border-radius: 1.2cqw; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 1.4cqw 0 rgba(0,0,0,.1); }
+.yk-mall.a { left: 46cqw; top: 13cqw; transform: rotate(-5deg); }
+.yk-mall.b { left: 62cqw; top: 8cqw; transform: rotate(5deg); z-index: 2; }
+.yk-mall-etikett { position: absolute; z-index: 3; left: 50cqw; bottom: 4cqw; display: flex; gap: 1.5cqw; }
+.yk-mall-etikett span { font: 700 3.6cqw/1 var(--text); padding: 1.3cqw 2.2cqw; border-radius: 99px; background: var(--papper); color: var(--ink-1); box-shadow: 0 0.6cqw 0 var(--kant-stark); white-space: nowrap; }
+.yk-mall-etikett span.g { background: var(--positiv-mjuk); color: var(--positiv-ink); box-shadow: 0 0.6cqw 0 var(--positiv-kant); }
+/* exempelvarianten: en bit av det riktiga dokumentet */
+.yk-lapp { position: absolute; z-index: 1; left: 46cqw; top: 9cqw; width: 58cqw; height: 80cqw; background: #fff; border-radius: 2cqw; padding: 5cqw 5cqw; box-shadow: 0 1.6cqw 0 rgba(0,0,0,.1); transform: rotate(3deg); font-family: var(--text); display: grid; align-content: start; gap: 1.8cqw; }
+.yk-lapp .n { font: 800 4.6cqw/1.1 var(--disp); letter-spacing: -0.02em; color: #1C1917; }
+.yk-lapp .t { font-size: 3.2cqw; line-height: 1.25; color: #57534E; }
+.yk-lapp .r { font-size: 3.4cqw; line-height: 1.38; color: #1C1917; border: 0.6cqw solid var(--koppar); background: var(--koppar-mjuk); border-radius: 1.6cqw; padding: 1.6cqw 2.2cqw; margin-inline: -2.2cqw; }
+.yk-lapp .e { font-weight: 700; font-size: 2.6cqw; letter-spacing: .1em; text-transform: uppercase; color: #6B645E; margin-top: 0.6cqw; }
+.yk-lapp i { display: block; height: 1.3cqw; border-radius: 9px; background: #E3E1DC; }
+.yk-text { padding: 11px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.yk { grid-template-rows: auto 1fr; }
+.yk-text > .yk-vagar { margin-top: auto !important; padding-top: 4px; }
+.yk h3 { font-family: var(--disp); font-weight: 700; font-size: 18px; letter-spacing: -0.01em; line-height: 1.15; }
+.yk h3 a { text-decoration: none; }
+.yk h3 a::after { content: ''; position: absolute; inset: 0; z-index: 4; }
+.yk-bransch { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-3); min-width: 0; }
+.yk-bransch .ik-disk { width: 20px; height: 20px; }
+.yk-bransch span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.yk-syn { font-size: 12.5px; line-height: 1.35; color: var(--ink-3); margin-top: -2px !important; }
+.yk-meta { flex-wrap: wrap; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.yk-meta .yk-bransch { flex: 1; }
+.yk-bada { flex: none; display: inline-flex; align-items: center; gap: 2px; font-size: 11.5px; font-weight: 700; color: var(--ton-ink); background: var(--papper-2); border: 1.5px solid var(--kant); border-radius: 99px; padding: 2px 8px 2px 6px; }
+.yk-bada svg { width: 13px; height: 13px; }
+.yk-bada span { margin-left: 3px; }
+.yk-vagar { flex-wrap: wrap; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px !important; position: relative; z-index: 5; }
+.yk-se { font-weight: 700; font-size: 14px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; color: var(--ton-ink) !important; min-height: 40px; display: inline-flex; align-items: center; }
+.yk-anv { min-height: 38px !important; padding: 0 12px !important; font-size: 13.5px !important; }
+.yk-dok { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; position: relative; z-index: 5; }
+.yk-dok a { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 0 10px; border-radius: 999px; border: 2px solid var(--kant); background: var(--papper); font-size: 12.5px; font-weight: 700; text-decoration: none; color: var(--ton-ink); }
+.yk-dok a svg { width: 14px; height: 14px; }
+.yk-dok a[aria-current="page"] { background: var(--vagg); border-color: var(--vagg); color: var(--vagg-ink); }
+.yk-forslag { font-size: 12.5px; color: var(--ink-3); }
+.yk-forslag b { color: var(--ink-1); font-weight: 600; }
+@container sida (min-width: 900px) { .yk h3 { font-size: 19px; } }
+
+/* grupper per bransch */
+.yg { margin-top: 28px; }
+.yg-huvud { display: flex; align-items: center; gap: 12px; }
+.yg-huvud .ik-disk { width: 44px; height: 44px; background: var(--papper); box-shadow: 0 0 0 2px var(--kant), 0 4px 0 var(--kant); }
+.yg-huvud h2, .yg-huvud h3 { font-family: var(--disp); font-weight: 800; font-size: 22px; letter-spacing: -0.02em; line-height: 1.15; }
+.yg-huvud h2 span, .yg-huvud h3 span { color: var(--ink-3); font-weight: 700; }
+.yg-huvud > a { margin-left: auto; display: none; font-weight: 600; font-size: 14.5px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.yg-rad { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 14px -16px 0; padding: 0 16px 8px; }
+.yg-rad::-webkit-scrollbar { display: none; }
+.yg-rad > li { flex: 0 0 244px; scroll-snap-align: start; min-width: 0; display: grid; }
+.yg-alla-li { }
+.yg-alla { display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center; min-height: 200px; background: var(--ton); border: 2px dashed var(--kant-stark); border-radius: 18px; text-decoration: none; padding: 18px; }
+.yg-alla .ik-disk { width: 60px; height: 60px; background: var(--papper); }
+.yg-alla b { font-family: var(--disp); font-size: 18px; line-height: 1.2; }
+.yg-alla span { font-size: 13.5px; color: var(--ton-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.yg-ovr { margin-top: 30px; display: grid; gap: 10px; }
+.yg-ovr li { background: var(--papper); border: 2px solid var(--kant); border-radius: 16px; padding: 12px 14px; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 12px; align-items: start; }
+.yg-ovr .ik-disk { width: 38px; height: 38px; }
+.yg-ovr h3 { font-family: var(--disp); font-size: 16.5px; line-height: 1.2; }
+.yg-ovr h3 span { color: var(--ink-3); font-weight: 600; }
+.yg-ovr p { font-size: 13.5px; line-height: 1.6; color: var(--ink-2); margin-top: 3px !important; }
+.yg-ovr p a { color: var(--ton-ink); text-decoration: underline; text-underline-offset: 2px; }
+@container sida (min-width: 900px) {
+  .yg { margin-top: 44px; }
+  .yg-huvud h2, .yg-huvud h3 { font-size: 30px; }
+  .yg-huvud .ik-disk { width: 54px; height: 54px; }
+  .yg-huvud > a { display: inline-flex; }
+  .yg-rad { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; overflow: visible; margin: 20px 0 0; padding: 0; }
+  .yg-rad.fyra { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .yg-rad > li { flex: none; }
+  .yg-rad > li.yg-alla-li { display: none; }
+  .yg-rad { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .yg-rad.tre { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .yg-ovr { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 44px; }
+}
+
+/* sektioner och fot */
+.m-sekt { padding-block: 44px; }
+.m-sekt-papper { background: var(--papper); }
+.m-sekt-ton { background: var(--ton); }
+.m-stubbe { display: grid; gap: 10px; margin-top: 18px; }
+.m-stubbe i { display: block; height: 12px; border-radius: 8px; background: var(--kant); }
+.m-faq { display: grid; gap: 10px; margin-top: 22px; max-width: 860px; }
+.m-faq div { background: var(--papper); border: 2px solid var(--kant); border-bottom-width: 5px; border-radius: 18px; padding: 14px 18px; font-family: var(--disp); font-weight: 700; font-size: 16.5px; line-height: 1.25; display: flex; justify-content: space-between; gap: 12px; }
+.m-faq div i { font-style: normal; color: var(--ton-ink); }
+@container sida (min-width: 900px) { .m-sekt { padding-block: 84px; } }
+.m-fot { background: var(--vagg-3); color: var(--vagg-mjuk); padding-block: 28px 36px; font-size: 13.5px; }
+.m-fot-rad { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.m-fot b { display: block; color: var(--vagg-ink); font-family: var(--disp); margin-bottom: 6px; font-size: 14px; }
+.m-fot a { display: block; text-decoration: none; padding: 3px 0; }
+@container sida (min-width: 900px) { .m-fot-rad { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ================= komponent: växeln CV / brev ================= */
+.vx { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 16px; background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.18); width: 100%; max-width: 440px; }
+.vx a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 15px; color: var(--vagg-ink); padding: 0 10px; white-space: nowrap; }
+.vx a svg { width: 18px; height: 18px; flex: none; }
+.vx a[aria-current="page"] { background: var(--papper); color: var(--ink-1); box-shadow: 0 3px 0 var(--kant-stark); }
+.vx-person { font-size: 13px; color: var(--vagg-mjuk); margin-top: 8px !important; }
+.vx-person b { color: var(--vagg-ink); font-weight: 600; }
+
+/* ================= komponent: mallremsan ================= */
+.rem { background: var(--papper); border-bottom: 2px solid var(--kant); }
+.rem-in { padding-block: 12px 10px; display: grid; gap: 10px; }
+.rem-topp { display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; }
+.rem-rub { font-family: var(--disp); font-weight: 800; font-size: 18px; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 8px; }
+.rem-rub small { font: 500 13.5px/1.2 var(--text); color: var(--ink-3); }
+.rem-filter { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.rem-filter::-webkit-scrollbar { display: none; }
+.rem-filter button { flex: none; min-height: 34px; padding: 0 11px; border-radius: 10px; border: 2px solid var(--kant); background: var(--papper); font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; color: var(--ink-2); }
+.rem-filter button b { font-weight: 500; color: var(--ink-3); margin-left: 3px; }
+.rem-filter button[aria-pressed="true"] { background: var(--vagg); border-color: var(--vagg); color: var(--vagg-ink); }
+.rem-filter button[aria-pressed="true"] b { color: var(--vagg-mjuk); }
+.rem-pilar { margin-left: auto; display: none; gap: 6px; }
+.rem-pilar button { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--kant); background: var(--papper); display: grid; place-items: center; cursor: pointer; box-shadow: 0 3px 0 var(--kant); }
+.rem-pilar svg { width: 16px; height: 16px; }
+.rem-spar { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; padding: 4px 2px 8px; margin-inline: -2px; }
+.rem-m { flex: 0 0 84px; scroll-snap-align: start; display: grid; gap: 4px; justify-items: center; padding: 5px 5px 6px; border-radius: 12px; border: 2px solid transparent; background: transparent; cursor: pointer; position: relative; }
+.rem-m img { width: 100%; border-radius: 3px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.1), 0 3px 0 var(--kant); transition: transform .15s; }
+.rem-m:hover img { transform: translateY(-2px); }
+.rem-m span { font-size: 12px; font-weight: 700; line-height: 1.1; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.rem-m span i { width: 7px; height: 7px; border-radius: 50%; background: var(--positiv); display: inline-block; }
+.rem-m[aria-pressed="true"] { border-color: var(--koppar); background: var(--koppar-mjuk); }
+.rem-m[aria-pressed="true"]::after { content: ''; position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border-radius: 50%; background: var(--koppar) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A1206' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center / 15px no-repeat; box-shadow: 0 2px 0 var(--koppar-klack); }
+.rem-m[hidden] { display: none; }
+.rem-fot { font-size: 12.5px; color: var(--ink-3); }
+.rem-fot b { color: var(--positiv-ink); }
+@container sida (min-width: 900px) {
+  .rem-in { padding-block: 14px 10px; }
+  .rem-pilar { display: flex; }
+  .rem-m { flex-basis: 92px; }
+}
+
+/* ================= komponent: dokumentet (förenklad mallmotor) ================= */
+.dk { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 210 / 297; background: #fff; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 10px 0 var(--kant-stark), 0 30px 50px -30px rgba(0,0,0,.4); --a: #1F3A5F; transition: opacity .18s; }
+.dk.byter { opacity: .35; }
+.dk-in { font-family: var(--brev-sans); font-size: 1.72cqw; line-height: 1.5; color: #2B2B2B; padding: 7cqw 8cqw 8cqw; min-height: 100%; }
+.dk-hd { padding-bottom: 1.1em; border-bottom: 0.12em solid var(--a); margin-bottom: 1.3em; position: relative; }
+.dk-namn { font-size: 2.5em; line-height: 1.05; font-weight: 700; color: #151515; letter-spacing: -0.01em; }
+.dk-titel { font-size: 1.12em; color: var(--a); margin-top: 0.25em; font-weight: 700; }
+.dk-kontakt { font-size: .92em; color: #666; margin-top: 0.45em; }
+.dk-foto { display: block; position: absolute; right: 0; top: 0; width: 5.6em; height: 5.6em; border-radius: 50%; background: #DAD6CF; overflow: hidden; }
+.dk-foto::before { content: ''; position: absolute; left: 30%; top: 18%; width: 40%; height: 40%; border-radius: 50%; background: #B9B3AA; }
+.dk-foto::after { content: ''; position: absolute; left: 14%; top: 62%; width: 72%; height: 60%; border-radius: 50%; background: #B9B3AA; }
+.dk-meta { color: #666; margin-bottom: 1em !important; }
+.dk-meta b { color: #222; }
+.dk-rub { font-weight: 700; color: var(--a); font-size: 1.15em; margin-bottom: 0.7em !important; }
+.dk p + p { margin-top: 0.75em; }
+.dk-kropp { display: flex; flex-direction: column; gap: 1.1em; }
+.dk-sido { order: 2; display: grid; gap: 1.1em; }
+.dk-huvud { display: grid; gap: 1.1em; align-content: start; }
+.dk-sek h4 { font-size: .9em; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--a); margin-bottom: 0.5em !important; padding-bottom: 0.25em; border-bottom: 0.08em solid #DDD; }
+.dk-jobb + .dk-jobb { margin-top: 0.8em; }
+.dk-jobb b { color: #151515; }
+.dk-jobb small { display: block; color: #777; font-size: .92em; }
+.dk ul.pk { padding-left: 1.1em !important; list-style: disc; margin-top: 0.3em !important; }
+.dk ul.pk li + li { margin-top: 0.15em; }
+.dk ul.tg { display: flex; flex-wrap: wrap; gap: 0.35em; }
+.dk ul.tg li { padding: 0.15em 0.6em; border-radius: 99px; background: color-mix(in srgb, var(--a) 10%, #fff); color: #222; }
+.dk-sido .dk-brevinfo { display: none; }
+.dk-nr { display: inline-grid; place-items: center; width: 1.65em; height: 1.65em; border-radius: 50%; background: var(--koppar); color: var(--koppar-text); font: 800 .9em/1 var(--disp); vertical-align: 0.05em; margin-right: 0.3em; box-shadow: 0 0 0 0.2em #fff; }
+.dk-hl { background: linear-gradient(transparent 58%, rgba(224,122,47,.22) 58%); }
+/* serif */
+.dk.serif .dk-namn, .dk.serif .dk-rub, .dk.serif .dk-sek h4, .dk.serifn .dk-namn { font-family: var(--brev-serif); font-weight: 400; letter-spacing: 0; }
+.dk.serif .dk-sek h4 { font-weight: 700; letter-spacing: .06em; }
+.dk.stor .dk-namn { font-size: 3.4em; font-weight: 800; letter-spacing: -0.03em; }
+.dk.ram .dk-in { box-shadow: inset 0 0 0 0.5em #fff, inset 0 0 0 0.62em var(--a); }
+/* centrerad */
+.dk.c-centrerad .dk-hd { text-align: center; border-bottom: 0; }
+.dk.c-centrerad .dk-hd::after { content: ''; display: block; width: 4em; height: 0.25em; background: var(--a); margin: 0.9em auto 0; border-radius: 9px; }
+.dk.c-centrerad .dk-foto { position: relative; margin: 0 auto 0.6em; right: auto; }
+.dk.c-centrerad .dk-sek h4 { border-bottom: 0; padding-left: 0.6em; border-left: 0.3em solid var(--a); }
+/* färgat huvud */
+.dk.c-huvud .dk-hd { background: var(--a); margin: -7cqw -8cqw 1.4em; padding: 7cqw 8cqw 1.4em; border-bottom: 0; }
+.dk.c-huvud .dk-namn, .dk.c-huvud .dk-titel { color: #fff; }
+.dk.c-huvud .dk-kontakt { color: rgba(255,255,255,.82); }
+.dk.c-huvud .dk-foto { right: 8cqw; top: 6cqw; box-shadow: 0 0 0 0.25em rgba(255,255,255,.5); }
+/* mörkt huvud */
+.dk.c-mork .dk-hd { background: #1E2126; margin: -7cqw -8cqw 1.4em; padding: 7cqw 8cqw 1.4em; border-bottom: 0.35em solid var(--a); }
+.dk.c-mork .dk-namn { color: #fff; }
+.dk.c-mork .dk-titel { color: var(--a); }
+.dk.c-mork .dk-kontakt { color: #B7BBC2; }
+.dk.c-mork .dk-sek h4, .dk.c-mork .dk-rub { color: #1E2126; border-bottom-color: var(--a); }
+.dk.c-mork .dk-foto { right: 8cqw; top: 6cqw; }
+/* tonad sida */
+.dk.c-tonad .dk-in { background: color-mix(in srgb, var(--a) 7%, #fff); }
+.dk.c-tonad .dk-hd { border-bottom: 0; padding-left: 1em; border-left: 0.5em solid var(--a); }
+.dk.c-tonad .dk-sek h4 { border-bottom: 0; background: color-mix(in srgb, var(--a) 14%, #fff); padding: 0.25em 0.6em; border-radius: 0.3em; }
+/* rubriker i marginalen */
+.dk.c-marginal .dk-sek { display: grid; grid-template-columns: 24% minmax(0, 1fr); gap: 1em; }
+.dk.c-marginal .dk-sek h4 { border-bottom: 0; text-align: right; padding-right: 0.8em; border-right: 0.12em solid var(--a); margin: 0 !important; }
+.dk.c-marginal .dk-brevkropp { padding-left: 25%; }
+.dk.c-marginal .dk-hd { border-bottom-width: 0.06em; }
+/* sidospalt */
+.dk.c-spalt .dk-in, .dk.c-spaltm .dk-in { padding: 0; display: grid; grid-template-columns: 34% minmax(0, 1fr); grid-template-areas: "sido hd" "sido huvud"; grid-template-rows: auto 1fr; min-height: 100%; }
+.dk.c-spalt.hoger .dk-in, .dk.c-spaltm.hoger .dk-in { grid-template-columns: minmax(0, 1fr) 34%; grid-template-areas: "hd sido" "huvud sido"; }
+.dk.c-spalt .dk-hd, .dk.c-spaltm .dk-hd { grid-area: hd; padding: 7cqw 6cqw 1em; margin: 0; }
+.dk.c-spalt .dk-kropp, .dk.c-spaltm .dk-kropp { display: contents; }
+.dk.c-spalt .dk-sido, .dk.c-spaltm .dk-sido { grid-area: sido; order: 0; padding: 7cqw 5cqw; align-content: start; background: color-mix(in srgb, var(--a) 11%, #fff); }
+.dk.c-spalt .dk-huvud, .dk.c-spaltm .dk-huvud { grid-area: huvud; padding: 0 6cqw 7cqw; }
+.dk.c-spaltm .dk-sido { background: var(--a); color: #EEF1F5; }
+.dk.c-spaltm .dk-sido h4 { color: #fff; border-bottom-color: rgba(255,255,255,.3); }
+.dk.c-spaltm .dk-sido ul.tg li { background: rgba(255,255,255,.14); color: #fff; }
+.dk.c-spalt .dk-sido .dk-brevinfo, .dk.c-spaltm .dk-sido .dk-brevinfo { display: block; }
+.dk.c-spalt .dk-hd .dk-kontakt, .dk.c-spaltm .dk-hd .dk-kontakt { display: none; }
+.dk.c-spalt .dk-foto, .dk.c-spaltm .dk-foto { position: relative; right: auto; margin-bottom: 0.4em; }
+.dk-brevinfo p { font-size: .95em; }
+.dk-brevinfo p + p { margin-top: 0.3em; }
+
+/* ================= yrkessidan ================= */
+.y-hjalte { position: relative; isolation: isolate; overflow: hidden; background: var(--vagg); color: var(--vagg-ink); padding-block: 12px 18px; }
+.y-hjalte::before { content: ''; position: absolute; z-index: -1; right: -140px; top: -200px; width: 460px; height: 460px; border-radius: 50%; background: var(--vagg-2); opacity: .6; }
+.y-rad { display: grid; gap: 14px; margin-top: 10px; }
+.y-titel { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 12px; align-items: center; }
+.y-titel .ik-disk { width: 54px; height: 54px; background: #fff; }
+.y-hjalte .m-ey { color: var(--koppar-ljus); display: flex; gap: 6px; flex-wrap: wrap; }
+.y-hjalte h1 { margin-top: 2px !important; font-size: 30px; }
+.y-hjalte .m-under { margin-top: 0 !important; }
+@container sida (min-width: 900px) {
+  .y-hjalte { padding-block: 20px 26px; }
+  .y-rad { grid-template-columns: minmax(0, 1fr) 440px; gap: 40px; align-items: end; margin-top: 18px; }
+  .y-titel { grid-template-columns: 76px minmax(0, 1fr); gap: 18px; }
+  .y-titel .ik-disk { width: 76px; height: 76px; }
+  .y-hjalte h1 { font-size: 48px; margin-top: 4px !important; }
+  .y-hjalte .m-under { margin-top: 12px !important; font-size: 17.5px; }
+}
+.ys { padding-block: 16px 40px; }
+.ys-grid { display: grid; gap: 18px; }
+.ys-bord { background: var(--ton); border-radius: 20px; padding: 14px 14px 22px; position: relative; }
+.ys-bord .dk { max-width: 660px; margin: 0 auto; }
+.ys-fot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 18px; font-size: 13px; color: var(--ink-3); justify-content: center; }
+.ys-fot span + span::before { content: '·'; margin-right: 14px; }
+.ys-fot .m-tlank { min-height: 36px; color: var(--ton-ink); font-size: 14px; }
+.ys-sida { display: grid; gap: 16px; align-content: start; }
+.vk { background: var(--papper); border: 2px solid var(--kant-stark); border-bottom-width: 6px; border-radius: 22px; padding: 16px; display: grid; gap: 12px; }
+.vk-vald { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 12px; align-items: center; }
+.vk-vald img { width: 58px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.1), 0 3px 0 var(--kant); background: #fff; }
+.vk-vald b { font-family: var(--disp); font-size: 22px; letter-spacing: -0.02em; line-height: 1.1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.vk-vald small { display: block; font-size: 13px; color: var(--ink-3); margin-top: 2px; }
+.vk-arlig { font-size: 13.5px; line-height: 1.45; color: var(--ink-2); background: var(--papper-2); border-radius: 12px; padding: 10px 12px; }
+.vk-arlig b { color: var(--ink-1); }
+.vk-lankar { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.vk-lankar .m-tlank { font-size: 14px; min-height: 36px; color: var(--ton-ink); }
+.nt { display: grid; gap: 10px; }
+.nt > p { margin-bottom: 2px !important; }
+.nt-k { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; background: var(--papper); border: 2px solid var(--kant); border-radius: 16px; padding: 12px 14px; }
+.nt-k i { width: 26px; height: 26px; border-radius: 50%; background: var(--koppar); color: var(--koppar-text); font: 800 13px/26px var(--disp); text-align: center; font-style: normal; }
+.nt-k b { display: block; font-family: var(--disp); font-size: 16px; line-height: 1.25; }
+.nt-k span { display: block; font-size: 14px; line-height: 1.45; color: var(--ink-2); margin-top: 3px; }
+@container sida (min-width: 900px) {
+  .ys { padding-block: 26px 70px; }
+  .ys-grid { grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; align-items: start; }
+  .ys-bord { padding: 34px 40px 24px; border-radius: 28px; }
+  .vk { padding: 20px; }
+  .mp { padding: 20px; }
+  .ys-grid > div:first-child { position: sticky; top: 16px; }
+}
+.yk-bildfil[hidden] { display: none; }
+.y-knappar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 14px; }
+.y-knappar .m-knapp { min-height: 50px; }
+.y-tl { color: var(--vagg-ink); min-height: 44px; }
+.y-tillit { display: flex; align-items: center; gap: 8px; margin-top: 12px !important; font-size: 12.5px; line-height: 1.35; color: var(--vagg-mjuk); }
+.y-tillit b { color: var(--vagg-ink); font-weight: 600; }
+.y-tillit b.plats { border-bottom: 1.5px dashed var(--vagg-mjuk); }
+.y-av { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--vagg-2); box-shadow: 0 0 0 2px var(--vagg-svag); }
+.y-vx { display: grid; gap: 0; }
+.ys-sida { display: flex; flex-direction: column; gap: 16px; }
+.ys-sida .nt { order: -1; }
+.mp { background: var(--papper); border: 2px solid var(--kant-stark); border-bottom-width: 6px; border-radius: 22px; padding: 16px; display: grid; gap: 12px; scroll-margin-top: 20px; }
+.mp h2 { font-family: var(--disp); font-weight: 800; font-size: 22px; letter-spacing: -0.02em; line-height: 1.15; margin-top: -4px !important; }
+.mp-text { font-size: 14px; color: var(--ink-2); margin-top: -4px !important; }
+.mp-urval { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.uv { width: 100%; display: grid; justify-items: start; gap: 4px; padding: 6px 6px 8px; border-radius: 14px; border: 2px solid var(--kant); background: var(--papper-2); cursor: pointer; text-align: left; position: relative; }
+.uv img { width: 100%; border-radius: 3px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.1), 0 3px 0 var(--kant); }
+.uv-namn { font-family: var(--disp); font-weight: 700; font-size: 14.5px; line-height: 1.1; margin-top: 3px; }
+.uv .m-chip { font-size: 11px; min-height: 20px; }
+.uv-fmt { font-size: 11px; color: var(--ink-3); font-weight: 600; }
+.uv[aria-pressed="true"] { border-color: var(--koppar); background: var(--koppar-mjuk); }
+.uv[aria-pressed="true"]::after { content: ''; position: absolute; top: -7px; right: -7px; width: 24px; height: 24px; border-radius: 50%; background: var(--koppar) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A1206' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center / 15px no-repeat; box-shadow: 0 2px 0 var(--koppar-klack); }
+.mp-alla { min-height: 44px; border-radius: 12px; border: 2px dashed var(--kant-stark); background: transparent; font-weight: 700; font-size: 14.5px; color: var(--ton-ink); cursor: pointer; }
+.mp-allt { display: grid; gap: 8px; }
+.mp-allt[hidden] { display: none; }
+.mp .vk { border: 0; border-radius: 0; background: transparent; border-top: 2px solid var(--kant); padding: 14px 0 0; }
+.yb { display: grid; gap: 28px; }
+.yb-blk { min-width: 0; }
+.yb-blk h2 { font-family: var(--disp); font-weight: 800; font-size: 22px; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+.yb-tips { display: grid; gap: 10px; margin-top: 14px !important; }
+.yb-tips li { background: var(--papper-2); border: 2px solid var(--kant); border-radius: 16px; padding: 14px; }
+.yb-tips b, .yb-ag b, .yb-steg b { display: block; font-family: var(--disp); font-size: 16px; line-height: 1.25; }
+.yb-tips span, .yb-ag span, .yb-steg span { display: block; font-size: 14px; color: var(--ink-2); margin-top: 3px; line-height: 1.45; }
+.yb-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px !important; }
+.yb-chips li { padding: 6px 12px; border-radius: 99px; background: var(--ton); color: var(--ton-ink); font-weight: 600; font-size: 14px; }
+.yb-term { display: grid; gap: 8px; margin: 14px 0 0; }
+.yb-term div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; padding-bottom: 8px; border-bottom: 1.5px solid var(--kant); }
+.yb-term dt { font-family: var(--disp); font-weight: 700; }
+.yb-term dd { margin: 0; font-size: 14px; color: var(--ink-2); }
+.yb-steg { display: grid; gap: 10px; margin-top: 14px !important; counter-reset: st; }
+.yb-steg li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; counter-increment: st; }
+.yb-steg li::before { content: counter(st); width: 28px; height: 28px; border-radius: 50%; background: var(--vagg); color: var(--vagg-ink); font: 800 13px/28px var(--disp); text-align: center; }
+.yb-ag { display: grid; gap: 8px; margin-top: 14px !important; }
+.yb-ag li { border-left: 4px solid var(--ljus); padding: 4px 0 4px 12px; }
+.yb-jk { display: grid; gap: 16px; background: var(--vagg); color: var(--vagg-ink); border-radius: 22px; padding: 20px; align-items: center; }
+.yb-jk h2 { color: var(--vagg-ink); }
+.yb-jk p { color: var(--vagg-mjuk); margin-top: 8px !important; font-size: 15px; }
+.yb-jk .m-tlank { color: var(--vagg-ink); }
+.jk-rutor { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; max-width: 300px; }
+.jk-rutor i { aspect-ratio: 1; border-radius: 5px; background: var(--ljus); display: block; }
+.ha { display: grid; gap: 24px; align-items: center; }
+.ha-bilder { position: relative; height: 300px; margin: 0; }
+.ha-bilder img { position: absolute; width: 46%; max-width: 240px; border-radius: 3px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 8px 0 var(--kant); }
+.ha-bilder .a { left: 6%; top: 10px; transform: rotate(-4deg); z-index: 2; }
+.ha-bilder .b { left: 44%; top: 0; transform: rotate(4deg); }
+.ha-bilder figcaption { position: absolute; left: 0; right: 0; bottom: -10px; z-index: 3; }
+@container sida (min-width: 900px) {
+  .ys-sida .nt { order: 0; }
+  .mp h2 { font-size: 26px; }
+  .yb { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 56px; }
+  .yb-bred { grid-column: 1 / -1; }
+  .yb-tips { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .yb-blk h2 { font-size: 28px; }
+  .yb-jk { grid-template-columns: minmax(0, 1fr) 300px; padding: 30px 36px; }
+  .ha { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
+  .ha-bilder { height: 380px; }
+  .yg-rad.tre { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* telefonens fasta rad och arket för att byta mall */
+.dock { position: absolute; z-index: 40; left: 0; right: 0; background: var(--papper); border-top: 2px solid var(--kant); box-shadow: 0 -12px 30px -16px rgba(0,0,0,.3); padding: 10px 16px 14px; display: grid; gap: 10px; }
+.dock-rad { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.dock-rad img { width: 34px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.12); background: #fff; }
+.dock-rad b { font-family: var(--disp); font-size: 16px; display: flex; align-items: center; gap: 6px; line-height: 1.1; }
+.dock-rad small { display: block; font-size: 12px; color: var(--ink-3); line-height: 1.25; }
+.dock .m-knapp-vit { min-height: 40px; padding: 0 12px; font-size: 14px; border-radius: 12px; }
+.blad { position: absolute; z-index: 45; left: 0; right: 0; bottom: 0; background: var(--papper); border-radius: 24px 24px 0 0; box-shadow: 0 -20px 50px -10px rgba(0,0,0,.35); padding: 8px 16px 16px; display: grid; gap: 10px; }
+.blad[hidden], .dock[hidden] { display: none; }
+.dock-sen::before { content: 'Fast rad: visas när hjältens knapp har rullats ur bild'; position: absolute; left: 12px; top: -26px; background: var(--koppar); color: var(--koppar-text); font: 700 11px/1 var(--text); padding: 5px 8px; border-radius: 6px; }
+body:not(.visa-seo) .dock-sen::before { display: none; }
+.vx-person { display: none; }
+@container sida (min-width: 900px) { .vx-person { display: block; } }
+.blad::before { content: ''; justify-self: center; width: 44px; height: 5px; border-radius: 9px; background: var(--kant-stark); }
+.blad-topp { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.blad-topp b { font-family: var(--disp); font-size: 19px; }
+.blad-topp b small { font: 500 13px/1 var(--text); color: var(--ink-3); margin-left: 6px; }
+.blad-stang { width: 40px; height: 40px; border-radius: 12px; border: 2px solid var(--kant); background: var(--papper); display: grid; place-items: center; }
+.blad-stang svg { width: 16px; height: 16px; }
+.blad .rem-spar { margin-inline: -16px; padding-inline: 14px; }
+.blad .rem-m { flex-basis: 88px; }
+.blad .vk-arlig { font-size: 12.5px; padding: 8px 10px; }
+
+/* ================= komponentarket (flik A) ================= */
+.ka { padding-block: 24px 60px; }
+.ka-sekt { margin-top: 36px; }
+.ka-sekt:first-child { margin-top: 0; }
+.ka-sekt > h2 { font-family: var(--disp); font-weight: 800; font-size: 24px; letter-spacing: -0.02em; }
+.ka-sekt > p { font-size: 14.5px; color: var(--ink-2); margin-top: 6px !important; max-width: 760px; }
+.ka-yta { margin-top: 14px; display: grid; gap: 14px; }
+.ka-rad { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.ka-rad.tre { grid-template-columns: minmax(0, 1fr); }
+.ka-anat { display: grid; gap: 6px; font-size: 13px; color: var(--ink-2); counter-reset: a; }
+.ka-anat li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; counter-increment: a; }
+.ka-anat li::before { content: counter(a); width: 22px; height: 22px; border-radius: 50%; background: var(--vagg); color: var(--vagg-ink); font: 800 11px/22px var(--disp); text-align: center; }
+.ka-anat b { color: var(--ink-1); }
+.ka-palett { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ka-farg { border-radius: 16px; overflow: hidden; border: 2px solid var(--kant); background: var(--papper); }
+.ka-farg div { display: flex; height: 54px; }
+.ka-farg div i { flex: 1; }
+.ka-farg p { padding: 8px 12px; font-size: 13px; }
+.ka-farg p b { font-family: var(--disp); font-size: 15px; display: block; }
+.ka-mork { background: var(--vagg); border-radius: 18px; padding: 16px; }
+@container sida (min-width: 900px) {
+  .ka { padding-block: 40px 90px; }
+  .ka-sekt { margin-top: 64px; }
+  .ka-sekt > h2 { font-size: 32px; }
+  .ka-rad { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .ka-rad.tre { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ka-rad.fem { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ka-palett { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ka-del { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; }
+}
+
+/* ================= ikonfamiljen (studion) ================= */
+.s-ikoner { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+.s-ikon { background: #fff; border: 1px solid var(--studio-kant); border-radius: 16px; padding: 12px; display: grid; gap: 8px; justify-items: start; min-width: 0; }
+.s-ikon .duo { display: flex; gap: 6px; }
+.s-ikon .ik-disk { width: 50px; height: 50px; }
+.s-ikon b { font-family: var(--disp); font-size: 14.5px; line-height: 1.2; }
+.s-ikon span { font-size: 12px; color: var(--studio-ink-3); line-height: 1.3; }
+.s-ikon.br { background: #F7F6FA; }
+
+/* ================= flödet (flik F) ================= */
+.fl { display: grid; gap: 0; margin-top: 18px; }
+.fl-steg { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: start; position: relative; padding-bottom: 26px; }
+.fl-steg::before { content: ''; position: absolute; left: 31px; top: 64px; bottom: 0; border-left: 3px dotted var(--studio-ink-3); }
+.fl-steg:last-child::before { display: none; }
+.fl-ik { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; background: #fff; border: 2px solid var(--studio-kant); border-bottom-width: 5px; color: var(--studio-ink); }
+.fl-ik svg { width: 34px; height: 34px; }
+.fl-steg.k .fl-ik { background: var(--koppar); border-color: var(--koppar-klack); color: var(--koppar-text); }
+.fl-kort { background: #fff; border: 1px solid var(--studio-kant); border-radius: 18px; padding: 14px 16px; min-width: 0; }
+.fl-kort h3 { font-family: var(--disp); font-size: 18px; line-height: 1.2; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.fl-kort p { margin: 6px 0 0; font-size: 14.5px; color: var(--studio-ink-2); }
+.fl-kort code { font: 500 12.5px/1.4 var(--mono); background: #F3F1F7; padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+.fl-kmark { display: inline-flex; align-items: center; gap: 6px; font: 800 11px/1 var(--text); letter-spacing: .06em; text-transform: uppercase; background: var(--koppar-mjuk); color: var(--koppar-ink); padding: 5px 8px; border-radius: 99px; }
+.fl-gren { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); margin-top: 10px; }
+.fl-gren div { border: 1.5px dashed var(--studio-kant); border-radius: 14px; padding: 10px 12px; font-size: 13.5px; color: var(--studio-ink-2); background: #FBFAFD; }
+.fl-gren b { display: block; color: var(--studio-ink); font-family: var(--disp); font-size: 14.5px; }
+.fl-band { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin-top: 16px; }
+.fl-band > div { background: #fff; border: 1px solid var(--studio-kant); border-radius: 16px; padding: 14px 16px; }
+.fl-band h4 { margin: 0 0 6px; font-family: var(--disp); font-size: 16px; }
+.fl-band ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--studio-ink-2); }
+.fl-band li + li { margin-top: 4px; }
+
+[data-del][hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .mk-par img, .yk, .rem-m img, .dk { transition: none; } }
+</style>
+
+<div class="s-bredd s-topp">
+  <p class="s-ey">Skiss · art director · 14 december 2026</p>
+  <h1 class="s-h1">Gallerisystemet: mallar, exempel och yrken</h1>
+  <p class="s-ingress">Ett system för fem sidtyper: CV-mallar, brevmallar, CV-exempel, brevexempel och yrkessidorna. Samma mallkort, samma yrkeskort med egen illustration per yrke, samma branschchip och sökfält överallt, och en mallväljare som byter design på plats. Varje vy är ritad en gång och visas i en ram på 1440 px och en på 412 px (Pixel 7). Blå etiketter visar rubriker, unik text, alt-texter och interna länkar för SEO; orange pilar visar vart knapparna leder. SEO-beslutet från samma dag är inarbetat: /cv-mallar/{yrke} slås ihop med /cv-exempel/{yrke}, så yrkessidan äger "cv {yrke}", "cv exempel {yrke}" och "cv mall {yrke}", och alla yrkeskort leder dit.</p>
+  <nav class="s-flikar" aria-label="Skissens vyer">
+    <a class="s-flik" href="#a" data-flik="a"><b>A</b> Designsystemet</a>
+    <a class="s-flik" href="#b" data-flik="b"><b>B</b> /cv-mallar</a>
+    <a class="s-flik" href="#c" data-flik="c"><b>C</b> /personligt-brev-mallar</a>
+    <a class="s-flik" href="#d" data-flik="d"><b>D</b> Exempelhubbarna</a>
+    <a class="s-flik" href="#e" data-flik="e"><b>E</b> Yrkessidan</a>
+    <a class="s-flik" href="#f" data-flik="f"><b>F</b> Flödet</a>
+  </nav>
+  <div class="s-verktyg">
+    <div class="s-vyval" role="group" aria-label="Visa">
+      <button type="button" data-vy="bada" aria-pressed="true">Dator och telefon</button>
+      <button type="button" data-vy="dator" aria-pressed="false">Bara dator</button>
+      <button type="button" data-vy="telefon" aria-pressed="false">Bara telefon</button>
+    </div>
+    <label><input type="checkbox" id="visa-seo" checked> Visa SEO-etiketter och länkmål</label>
+  </div>
+</div>
+
+<!-- ======================= A ======================= -->
+<section class="s-del" data-del="a">
+  <div class="s-bredd">
+    <h2 class="s-h2">A. Ett designsystem för alla gallerier</h2>
+    <ul class="s-beslut">
+      <li><b>Fyra delar, inga fler</b><span>Mallkortet, yrkeskortet, branschchippen och sökfältet. Mallremsan och växeln CV/brev är yrkessidans två egna. Alla sex tar data som argument (yrke, dokumenttyp, mall, länk) och vet ingenting om adresser, så de håller vilken sidstruktur SEO än landar i.</span></li>
+      <li><b>Yrket syns innan man läser</b><span>23 yrken får en egen illustration i samma familj som de tio branschikonerna: stetoskop, kassaapparat, gaffeltruck, krita på tavlan, terminalfönster. Yrken utan egen bild får branschens ikon, mindre och blekare, så att skillnaden inte ser ut som ett fel.</span></li>
+      <li><b>Ett yrkeskort i alla gallerier</b><span>Kortet visar personens namn, titel och en mening ur exemplet inringad i orange, som artikelbilderna. Rubriken är ankartexten "CV för {yrke}", synonymer står under, och kortet har två vägar: "Se exemplet" och "Använd mallen". Inga yrkesmallar: alla 40 mallar passar alla yrken (SEO-analysen 4.2).</span></li>
+      <li><b>Färgen säger dokumentet</b><span>Petrol för CV och plommon för brev, som beslutat. Branschen bärs av ikonen och aldrig av en egen färg, så att sajtens fyrfärgssystem håller. Orange är bara för handling och för det inringade.</span></li>
+      <li><b>Ärligt på kortet</b><span>Gratis eller Premium som chip. Gratiskorten byter stilraden mot vad gratis betyder: för CV gratis nedladdning som PDF eller Word, en fil per konto; för brev gratis att skriva och spara, nedladdning i Premium.</span></li>
+      <li><b>Klicka, inte läsa</b><span>Hela yrkeskortet är en länk (rubrikens länk sträcks över kortet), men "Använd mallen" ligger ovanpå och går rakt in i byggaren. Inga kapslade länkar, och alla länkar finns i serverns HTML.</span></li>
+    </ul>
+
+    <div class="s-block">
+      <h3 class="s-h3">Komponentarket</h3>
+      <p class="s-text">Samma ark på båda bredderna. Siffrorna i varje komponent förklaras i listan bredvid.</p>
+      <div class="s-scen">
+        <div class="s-kol s-kol-dator"><div class="s-etikett"><b>Dator, 1440 px</b></div><div class="ram" data-ram="system" data-w="1440"></div></div>
+        <div class="s-kol s-kol-tel"><div class="s-etikett"><b>Telefon, 412 px</b></div><div class="ram ram-tel" data-ram="system" data-w="412"></div></div>
+      </div>
+    </div>
+
+    <div class="s-block">
+      <h3 class="s-h3">Ikonfamiljen: tio branscher och 23 yrken</h3>
+      <p class="s-text">48-rutnät, 2,5 px linje med runda ändar, en fylld yta per ikon i sidans ljusa ton, alltid på en vit skiva. Branschikonerna är de som godkändes i förra skissen. Yrkesikonerna ritas för de mest sökta yrkena i vård, service och lager först; nya yrken får en ikon när de har sökvolym, annars branschens.</p>
+      <div class="s-ikoner" id="ikonlista"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= B ======================= -->
+<section class="s-del" data-del="b" hidden>
+  <div class="s-bredd">
+    <h2 class="s-h2">B. /cv-mallar</h2>
+    <ul class="s-beslut">
+      <li><b>Designmallarna först</b><span>H1, en mening och filtren, sedan galleriet. På 412 px syns första raden mallar ovanför vecket. Korten är förra skissens: CV:t framme, brevet i samma design bakom, så att paret syns innan man läst något.</span></li>
+      <li><b>Filtren är länkar</b><span>Alla, Gratis, Word, Foto och de fyra familjerna. Antalen räknas ur katalogen (2 gratis, 26 Word, 15 med foto). Foto finns bara här; brevet har aldrig foto.</span></li>
+      <li><b>Jobbcoachens rad efter första raden</b><span>För CV:t säger den det produkten gör: ladda upp ditt CV och se det i alla 40 mallar. Aldrig i hjälten.</span></li>
+      <li><b>CV-mall för ditt yrke leder till exemplet</b><span>/cv-mallar/{yrke} slås ihop med /cv-exempel/{yrke}, så här finns ingen egen yrkesmallsida. Sökfältet, branschchippen och tre öppna branscher med yrkeskort, mest sökta först, med ankartexten "CV för {yrke}". De övriga branscherna står som korta rader med textlänkar, i stället för 76 grå rutor.</span></li>
+    </ul>
+    <div class="s-scen">
+      <div class="s-kol s-kol-dator"><div class="s-etikett"><b>Dator, 1440 px</b><span>Klicka på filtren</span></div><div class="ram" data-ram="mallar" data-typ="cv" data-w="1440"></div></div>
+      <div class="s-kol s-kol-tel"><div class="s-etikett"><b>Telefon, 412 px</b><span>Pixel 7</span></div><div class="ram ram-tel" data-ram="mallar" data-typ="cv" data-w="412" data-veck="1"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= C ======================= -->
+<section class="s-del" data-del="c" hidden>
+  <div class="s-bredd">
+    <h2 class="s-h2">C. /personligt-brev-mallar: bara det som ändras</h2>
+    <p class="s-text" style="margin-top:12px">Sidan i sin helhet står i förra skissen (<a href="https://claude.ai/artifact/CDXD4SLow26JNUVm5kCLn4">Brevmallar och exempelbilder</a>, version 2): hjälten, galleriet, Jobbcoachens rad, CV och brev i samma design, de fyra delarna med omskrivningen på brevpapper, FAQ. För att systemet ska bli ett ändras fyra saker.</p>
+    <div class="s-block">
+      <div class="s-tabell-ram">
+        <table class="s-tabell">
+          <thead><tr><th>Del</th><th>Förra skissen</th><th>Nu, för att bli samma system</th></tr></thead>
+          <tbody>
+            <tr><td><b>Mallkortet</b></td><td>Eget kort för brevet, stilrad under namnet på alla kort</td><td>Samma komponent som /cv-mallar med <code>fram="brev"</code>. Gratiskorten Linne och Björk byter stilraden mot "Gratis att skriva, nedladdning i Premium". Länken säger "CV i samma design".</td></tr>
+            <tr><td><b>Filtren</b></td><td>Egen rad</td><td>Samma filterkomponent; Foto visas inte eftersom brevet saknar foto (filtret döljs när antalet är 0).</td></tr>
+            <tr><td><b>Yrken</b></td><td>Fanns inte</td><td>Nytt kort block efter galleriet: "Personligt brev för ditt yrke" med sökfältet och åtta yrkeskort i exempelvarianten. Korten leder till brevexemplet för yrket; där byts mallen på plats (E). Det är vägen från "personligt brev mall" till ett färdigt brev.</td></tr>
+            <tr><td><b>Exempelbandet</b></td><td>Tre bordsbilder i ett mörkt band</td><td>Ersätts av yrkesblocket ovan, så att samma yrkeskort syns i alla gallerier.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="s-block">
+      <h3 class="s-h3">Utsnitt: galleriets början och det nya yrkesblocket</h3>
+      <div class="s-scen">
+        <div class="s-kol s-kol-dator"><div class="s-etikett"><b>Dator, 1440 px</b><span>utsnitt</span></div><div class="ram" data-ram="mallar" data-typ="brev" data-utsnitt="1" data-w="1440"></div></div>
+        <div class="s-kol s-kol-tel"><div class="s-etikett"><b>Telefon, 412 px</b><span>utsnitt</span></div><div class="ram ram-tel" data-ram="mallar" data-typ="brev" data-utsnitt="1" data-w="412" data-veck="1"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= D ======================= -->
+<section class="s-del" data-del="d" hidden>
+  <div class="s-bredd">
+    <h2 class="s-h2">D. /cv-exempel och /personligt-brev-exempel</h2>
+    <ul class="s-beslut">
+      <li><b>Sök först, i hjälten</b><span>Den som landar på hubben letar efter sitt yrke. Sökfältet föreslår yrken med ikon och bransch medan man skriver och säger om både CV och brev finns. Utan JavaScript är det en vanlig länklista längre ned.</span></li>
+      <li><b>Branscher som H2 med antal</b><span>Tre branscher öppna med kort, sorterade efter sökvolym. De övriga sju står som rader med alla yrken som textlänkar och en länk till kategorisidan, så att alla 89 nås i ett klick utan en oändlig sida.</span></li>
+      <li><b>Kortet säger vem, vad och båda</b><span>Illustrationen visar yrket, lappen visar personen och en riktig mening ur exemplet, synonymerna fångar närliggande yrken, och märket säger att CV och brev finns för samma person. Två vägar: "Se exemplet" och "Använd mallen".</span></li>
+      <li><b>Bilden kan bli en fil</b><span>Kortets scen ritas som HTML i skissen men byggs som statisk webp (800 × 500) med alt-texten "CV-exempel undersköterska". Då har bildsöket något att visa, som beslutat i förra skissen.</span></li>
+    </ul>
+    <div class="s-block" data-p="cv">
+      <h3 class="s-h3">/cv-exempel</h3>
+      <div class="s-scen">
+        <div class="s-kol s-kol-dator"><div class="s-etikett"><b>Dator, 1440 px</b></div><div class="ram" data-ram="hubb" data-typ="cv" data-w="1440"></div></div>
+        <div class="s-kol s-kol-tel"><div class="s-etikett"><b>Telefon, 412 px</b></div><div class="ram ram-tel" data-ram="hubb" data-typ="cv" data-w="412" data-veck="1"></div></div>
+      </div>
+    </div>
+    <div class="s-block" data-p="brev">
+      <h3 class="s-h3">/personligt-brev-exempel: samma system i plommon, utsnitt med sökningen öppen</h3>
+      <div class="s-scen">
+        <div class="s-kol s-kol-dator"><div class="s-etikett"><b>Dator, 1440 px</b><span>utsnitt</span></div><div class="ram" data-ram="hubb" data-typ="brev" data-utsnitt="1" data-w="1440"></div></div>
+        <div class="s-kol s-kol-tel"><div class="s-etikett"><b>Telefon, 412 px</b><span>utsnitt</span></div><div class="ram ram-tel" data-ram="hubb" data-typ="brev" data-utsnitt="1" data-w="412"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= E ======================= -->
+<section class="s-del" data-del="e" hidden>
+  <div class="s-bredd">
+    <h2 class="s-h2">E. Yrkessidan: undersköterska</h2>
+    <ul class="s-beslut">
+      <li><b>Över vecket på Pixel 7</b><span>Brödsmulan, H1 med sökordet ("CV för undersköterska: exempel och mall"), en mening, knappen "Använd exemplet", raden med granskare och datum, och början av exemplet. Allt annat kommer efter.</span></li>
+      <li><b>Mallarna syns, inte bakom en knapp</b><span>"CV-mall för undersköterska" är en H2 med sex miniatyrer, Linne och Björk först, med Gratis eller Premium och PDF eller Word. Ett klick byter exemplet på plats, sidan rör sig inte. "Visa alla 40" fäller ut resten i panelen; på telefonen öppnar den bladet underifrån, så att arket syns ovanför medan man väljer.</span></li>
+      <li><b>Använd exemplet: sidans konverteringspunkt</b><span>Knappen säger mallen: "Använd exemplet i Koppar". CV: byggaren med mall, yrke och exemplets rubriker valda. Brev: startflödet med yrke och mall valda. Aldrig verktygets säljsida.</span></li>
+      <li><b>Exemplet är text, bilden är en fil</b><span>Exemplet står som text i serverns HTML, ritat med mallmotorns HTML, och byter bara utseende. Den riktiga bilden (webp ur PDF-motorn, alt "CV-exempel undersköterska") står i "Hela ansökan", är Articles bild och ligger i bildsajtkartan.</span></li>
+      <li><b>Det unika om yrket flyttar in</b><span>Rekryterarens tips, kompetenser, termer och system, utbildningsvägar, typiska arbetsgivare och Jobbkartan, varje block med yrket i H2. Sedan FAQ om yrket, CV och brev för samma person, och sex yrken i samma bransch.</span></li>
+      <li><b>Ärligt, i klartext under knappen</b><span>Raden byts med mallen. Linne i brev: gratis att skriva och spara, nedladdning i Premium. Linne i CV: gratis, en fil per konto. Premiummallar: du ser ditt eget innehåll i mallen innan du bestämmer dig. Brevet har inget eget färgval.</span></li>
+    </ul>
+    <div class="s-block">
+      <h3 class="s-h3">Hela sidan. Klicka på mallarna, på "Visa alla 40" och i växeln</h3>
+      <div class="s-scen">
+        <div class="s-kol s-kol-dator"><div class="s-etikett"><b>Dator, 1440 px</b><span>brevet, Koppar vald</span></div><div class="ram" data-ram="yrke" data-typ="brev" data-mall="koppar" data-w="1440"></div></div>
+        <div class="s-kol s-kol-tel"><div class="s-etikett"><b>Telefon, 412 px</b><span>Byt mall öppnar bladet</span></div><div class="ram ram-tel" data-ram="yrke" data-typ="brev" data-mall="koppar" data-w="412" data-veck="1"></div></div>
+      </div>
+    </div>
+    <div class="s-block">
+      <h3 class="s-h3">Frusna lägen: CV-fliken i Granit på datorn, bladet öppet på telefonen</h3>
+      <p class="s-text">På datorn har växeln bytts till CV och Granit valts i panelen; knappen och raden under följer. Det här är vad datorn visar utan att rulla. På telefonen har "Byt mall" i den fasta raden tryckts: bladet med alla 40 täcker nedre halvan, arkets huvud syns ovanför och byts när man trycker på en mall.</p>
+      <div class="s-scen">
+        <div class="s-kol s-kol-dator"><div class="s-etikett"><b>Dator, 1440 × 900</b></div><div class="ram ram-fast" data-ram="yrke" data-typ="cv" data-mall="granit" data-w="1440" data-h="900"></div></div>
+        <div class="s-kol s-kol-tel"><div class="s-etikett"><b>Telefon, 412 × 915</b></div><div class="ram ram-tel ram-fast" data-ram="yrke" data-typ="brev" data-mall="terrakotta" data-blad="1" data-rull="430" data-w="412" data-h="915"></div></div>
+      </div>
+    </div>
+    <div class="s-block">
+      <h3 class="s-h3">Var SEO-delarna sitter</h3>
+      <div class="s-tabell-ram">
+        <table class="s-tabell">
+          <thead><tr><th>Del</th><th>Var</th><th>Unikt per yrke</th><th>Oberoende av adress</th></tr></thead>
+          <tbody>
+            <tr><td><b>Title och H1</b></td><td>Title "CV för undersköterska: exempel och mall att fylla i", H1 "CV för undersköterska: exempel och mall". Brev: title "Personligt brev undersköterska: exempel och tips", H1 "Personligt brev för undersköterska: exempel"</td><td>Ja, yrket</td><td>Genereras i kod (cv-kluster.ts), inte ur datan. 30 %-regeln för sidor med minst 5 klick.</td></tr>
+            <tr><td><b>H2 med yrket</b></td><td>"CV-mall för undersköterska", "Det här letar rekryteraren efter hos en undersköterska", kompetenser, termer, utbildningsvägar, arbetsgivare, Jobbkartan, FAQ, "CV för fler yrken i vård och omsorg"</td><td>Ja</td><td>Blocken är komponenter som tar yrket som argument.</td></tr>
+            <tr><td><b>Unik text</b></td><td>Hjältens mening, exemplet, kommentarerna, de inflyttade blocken från mallsidan, FAQ</td><td>Ja</td><td>Allt i serverns HTML. Mallbytet ändrar bara utseendet, aldrig texten, så sidan är densamma för Google oavsett mall.</td></tr>
+            <tr><td><b>Schema</b></td><td>Article med image (bilden i "Hela ansökan") och dateModified = "Senast uppdaterad", FAQPage, BreadcrumbList</td><td>Ja</td><td>Inget Product, inget HowTo.</td></tr>
+            <tr><td><b>Förtroende</b></td><td>Raden under knappen i hjälten: "Granskad av {namn, roll} · Senast uppdaterad {datum}"</td><td>Datumet</td><td>Namnet på granskaren bestäms av ägaren; datumet är det riktiga ändringsdatumet.</td></tr>
+            <tr><td><b>Mallen i adressen</b></td><td>Mallvalet sätter <code>?mall=koppar</code> med replaceState</td><td>Nej</td><td>Kanonisk adress utan parameter.</td></tr>
+            <tr><td><b>Alt-text</b></td><td>Bilderna i "Hela ansökan": "CV-exempel undersköterska", "Personligt brev exempel undersköterska". Galleriets kort samma mönster.</td><td>Ja</td><td>Miniatyrerna i mallpanelen har tom alt; mallens namn står i knappens text.</td></tr>
+            <tr><td><b>Interna länkar</b></td><td>Brödsmulan Hem › CV-exempel › Vård och omsorg › Undersköterska, växeln, "Personligt brev för undersköterska", sex grannyrken med "CV för {yrke}", Jobbkartan</td><td>Delvis</td><td>Länkmålen kommer som argument, inte hårdkodade adresser.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= F ======================= -->
+<section class="s-del" data-del="f" hidden>
+  <div class="s-bredd">
+    <h2 class="s-h2">F. Så går en användare, och var konverteringen sker</h2>
+    <p class="s-text" style="margin-top:12px">Huvudvägen är sök, hubb, yrke, byt mall, använd. Orange steg är de tre ställen där vi räknar konvertering. Steg 5 är den viktigaste mätpunkten för det här bygget: hur många som går från exemplet in i flödet med en mall vald.</p>
+    <div class="fl" id="flode"></div>
+    <div class="fl-band">
+      <div>
+        <h4>Händelser att mäta (PostHog)</h4>
+        <ul>
+          <li><code>galleri_filter</code> med filter och sidtyp</li>
+          <li><code>yrke_sok</code> med sökord och om träffen klickades</li>
+          <li><code>mall_byt</code> med mall, dokument, yrke och plats (remsa eller blad)</li>
+          <li><code>vaxel_cv_brev</code> med riktning</li>
+          <li><code>anvand_klick</code> med mall, dokument, yrke, gratis eller premium</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Det vi vill se efter fyra veckor</h4>
+        <ul>
+          <li>Andelen av yrkessidans besök som byter mall minst en gång</li>
+          <li>Klick på "Använd" per besök, före och efter</li>
+          <li>Andelen av dem som väljer en Premiummall och sedan når köpsteget</li>
+          <li>Klick från hubbens kort jämfört med i dag, per bransch</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  'use strict';
+  var A = 'skiss-brevmallar-och-exempelbilder-2026-12-14';
+
+  /* ---------- katalogen (samma 40 för CV och brev; foto bara CV) ---------- */
+  var KATALOG = [{"id":"linne","namn":"Linne","niva":"gratis","familj":"en-spalt","word":true,"kort":"Klassisk och luftig","acc":["#1F3A5F","#1E5A3C","#7A1F2B","#3A3A3A"]},{"id":"bjork","namn":"Björk","niva":"gratis","familj":"en-spalt","word":true,"kort":"Centrerad","acc":["#1E5A3C","#1F3A5F","#8A4B2A","#5B2A4E"]},{"id":"koppar","namn":"Koppar","niva":"premium","familj":"en-spalt","word":true,"kort":"Färgat huvud","acc":["#8A4B2A","#1F3A5F","#1E5A3C","#2B2F36"]},{"id":"kalksten","namn":"Kalksten","niva":"premium","familj":"sidospalt","word":true,"kort":"Ljus sidospalt","acc":["#3B5A78","#1E5A3C","#7A1F2B","#4A5561"]},{"id":"granit","namn":"Granit","niva":"premium","familj":"sidospalt","word":true,"kort":"Mörk sidospalt, vit text","acc":["#2B2F36","#1F3A5F","#1E5A3C","#5B2A4E"]},{"id":"kolumn","namn":"Kolumn","niva":"premium","familj":"marginal","word":true,"kort":"Rubriker i marginalen","acc":["#3A3A3A","#1F3A5F","#7A1F2B","#1E5A3C"]},{"id":"arsring","namn":"Årsring","niva":"premium","familj":"marginal","word":true,"kort":"Årtalen i marginalen","acc":["#1E5A3C","#1F3A5F","#8A4B2A","#2B2F36"]},{"id":"antikva","namn":"Antikva","niva":"premium","familj":"en-spalt","word":true,"kort":"Formell serif","acc":["#7A1F2B","#1F3A5F","#3A3A3A","#1E5A3C"]},{"id":"fasad","namn":"Fasad","niva":"premium","familj":"en-spalt","word":true,"kort":"Stort namn","acc":["#1F3A5F","#8A4B2A","#1E5A3C","#2B2F36"]},{"id":"raster","namn":"Raster","niva":"premium","familj":"en-spalt","word":true,"kort":"Kompetenser i spalter","acc":["#0F6E6E","#1F3A5F","#5B2A4E","#556B2F"]},{"id":"folio","namn":"Folio","niva":"premium","familj":"en-spalt","word":true,"kort":"Elegant serif","acc":["#2F3E4E","#7A1F2B","#1E5A3C","#8A4B2A"]},{"id":"stal","namn":"Stål","niva":"premium","familj":"sidospalt","word":true,"kort":"Två spalter, mer plats","acc":["#1F3A5F","#0F6E6E","#8A4B2A","#2B2F36"]},{"id":"morkrum","namn":"Mörkrum","niva":"premium","familj":"konstnarlig","word":false,"kort":"Mörkt huvud","acc":["#E8B07A","#9FD3C7","#F2A7A7","#C9C3F5"]},{"id":"terrakotta","namn":"Terrakotta","niva":"premium","familj":"konstnarlig","word":false,"kort":"Varm tonad sida","acc":["#A24A2B","#6B5B2E","#4F6A3A","#5B2A4E"]},{"id":"kvadrat","namn":"Kvadrat","niva":"premium","familj":"konstnarlig","word":false,"kort":"Rutnät och färgblock","acc":["#3B3F8F","#1E5A3C","#8A4B2A","#2B2F36"]},{"id":"siluett","namn":"Siluett","niva":"premium","familj":"konstnarlig","word":false,"kort":"Fotot i centrum","acc":["#8C4A5A","#3B5A78","#4F6A3A","#3A3A3A"]},{"id":"ritning","namn":"Ritning","niva":"premium","familj":"konstnarlig","word":false,"kort":"Djupblå sidospalt","acc":["#123B6D","#1E5A3C","#2B2F36","#5B2A4E"]},{"id":"tidning","namn":"Tidning","niva":"premium","familj":"konstnarlig","word":false,"kort":"Tidningshuvud","acc":["#9B1B1B","#1F3A5F","#1A1A1A","#1E5A3C"]},{"id":"tusch","namn":"Tusch","niva":"premium","familj":"konstnarlig","word":false,"kort":"Stora årtal","acc":["#1A1A1A","#1F3A5F","#7A1F2B","#1E5A3C"]},{"id":"horisont","namn":"Horisont","niva":"premium","familj":"konstnarlig","word":false,"kort":"Tidsaxel under huvudet","acc":["#1B5E8A","#1E5A3C","#8A4B2A","#5B2A4E"]},{"id":"lind","namn":"Lind","niva":"premium","familj":"en-spalt","word":true,"kort":"Serif, utan linjer","acc":["#3E5C3A","#1F3A5F","#7A1F2B","#3A3A3A"]},{"id":"alm","namn":"Alm","niva":"premium","familj":"en-spalt","word":true,"kort":"Delat huvud","acc":["#1A5A80","#1E5A3C","#8A4B2A","#2B2F36"]},{"id":"valv","namn":"Valv","niva":"premium","familj":"en-spalt","word":true,"kort":"Centrerad serif, rubriklinjer","acc":["#5B2A4E","#1F3A5F","#1E5A3C","#3A3A3A"]},{"id":"sand","namn":"Sand","niva":"premium","familj":"sidospalt","word":true,"kort":"Ljus högerpanel","acc":["#7A4A1F","#1F3A5F","#1E5A3C","#4A5561"]},{"id":"furu","namn":"Furu","niva":"premium","familj":"marginal","word":true,"kort":"Årtalen till höger","acc":["#355E3B","#1F3A5F","#8A4B2A","#2B2F36"]},{"id":"ramverk","namn":"Ramverk","niva":"premium","familj":"en-spalt","word":true,"kort":"Ram runt sidan","acc":["#4B3F72","#7A1F2B","#1E5A3C","#1F3A5F"]},{"id":"index","namn":"Index","niva":"premium","familj":"en-spalt","word":true,"kort":"Numrerade avsnitt","acc":["#0B525B","#1F3A5F","#7A1F2B","#3A3A3A"]},{"id":"skylt","namn":"Skylt","niva":"premium","familj":"en-spalt","word":true,"kort":"Färgremsa och fyllda rubriker","acc":["#2F4858","#7A1F2B","#1F3A5F","#1E5A3C"]},{"id":"loft","namn":"Loft","niva":"premium","familj":"en-spalt","word":true,"kort":"Luftig, stort namn","acc":["#704214","#1F3A5F","#3A3A3A","#1E5A3C"]},{"id":"pergament","namn":"Pergament","niva":"premium","familj":"en-spalt","word":true,"kort":"Inramat huvud, serif","acc":["#6B5B2E","#1F3A5F","#3A3A3A","#5B2A4E"]},{"id":"betong","namn":"Betong","niva":"premium","familj":"en-spalt","word":true,"kort":"Grått band","acc":["#4A5561","#1F3A5F","#556B2F","#8A4B2A"]},{"id":"not","namn":"Not","niva":"premium","familj":"en-spalt","word":true,"kort":"Kompakt, rymmer mer","acc":["#1A4D6E","#1E5A3C","#7A1F2B","#2B2F36"]},{"id":"spar","namn":"Spår","niva":"premium","familj":"marginal","word":true,"kort":"Prickad tidslinje","acc":["#1B6478","#1F3A5F","#3A3A3A","#1E5A3C"]},{"id":"ek","namn":"Ek","niva":"premium","familj":"sidospalt","word":true,"kort":"Spalt med linje","acc":["#2E5A4A","#1F3A5F","#7A1F2B","#2B2F36"]},{"id":"sockel","namn":"Sockel","niva":"premium","familj":"konstnarlig","word":false,"kort":"Mörk sockel nederst","acc":["#1C2B3A","#123B6D","#1E5A3C","#5B2A4E"]},{"id":"panorama","namn":"Panorama","niva":"premium","familj":"konstnarlig","word":false,"kort":"Stående foto i bandet","acc":["#8C2F39","#1F3A5F","#1E5A3C","#4B3F72"]},{"id":"sigill","namn":"Sigill","niva":"premium","familj":"konstnarlig","word":false,"kort":"Monogram, serif","acc":["#8A2F4A","#1F3A5F","#1E5A3C","#3A3A3A"]},{"id":"kakel","namn":"Kakel","niva":"premium","familj":"konstnarlig","word":false,"kort":"Tonade rutor","acc":["#556B2F","#1F3A5F","#7A1F2B","#2B2F36"]},{"id":"kant","namn":"Kant","niva":"premium","familj":"konstnarlig","word":false,"kort":"Färgkant","acc":["#6B4A1F","#1F3A5F","#5B2A4E","#2B2F36"]},{"id":"affisch","namn":"Affisch","niva":"premium","familj":"konstnarlig","word":false,"kort":"Namnet som affisch","acc":["#6E2C00","#1F3A5F","#1E5A3C","#2B2F36"]}];
+  var FOTO = ['alm', 'betong', 'bjork', 'ek', 'fasad', 'granit', 'kakel', 'kalksten', 'kant', 'koppar', 'loft', 'morkrum', 'panorama', 'sand', 'siluett'];
+  KATALOG.forEach(function (m) { m.foto = FOTO.indexOf(m.id) >= 0; });
+  var FAMILJ = { 'en-spalt': 'En spalt', sidospalt: 'Sidospalt', marginal: 'Rubriker i marginalen', konstnarlig: 'Konstnärlig' };
+  function mall(id) { for (var i = 0; i < KATALOG.length; i++) if (KATALOG[i].id === id) return KATALOG[i]; return KATALOG[0]; }
+  var ANTAL = KATALOG.length;
+  var GRATIS = KATALOG.filter(function (m) { return m.niva === 'gratis'; });
+
+  /* arkets grundform per mall (skissens förenkling av mallmotorn) */
+  var FORM = {
+    linne: 'linje serifn', bjork: 'centrerad', koppar: 'huvud', kalksten: 'spalt', granit: 'spaltm', kolumn: 'marginal', arsring: 'marginal', antikva: 'linje serif', fasad: 'linje stor', raster: 'linje', folio: 'linje serif', stal: 'spalt', morkrum: 'mork', terrakotta: 'tonad', kvadrat: 'tonad', siluett: 'centrerad', ritning: 'spaltm', tidning: 'centrerad serif', tusch: 'marginal stor', horisont: 'huvud', lind: 'linje serif', alm: 'linje', valv: 'centrerad serif', sand: 'spalt hoger', furu: 'marginal', ramverk: 'linje ram', index: 'linje', skylt: 'huvud', loft: 'linje stor', pergament: 'centrerad serif ram', betong: 'huvud', not: 'linje', spar: 'marginal', ek: 'spalt', sockel: 'mork', panorama: 'huvud', sigill: 'centrerad serif', kakel: 'tonad', kant: 'tonad', affisch: 'huvud stor'
+  };
+
+  /* ---------- små ikoner ---------- */
+  function sv(p, sw) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 2.4) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
+  var LUPP = sv('<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/>');
+  var SOK = sv('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>', 2.6);
+  var PIL_V = sv('<path d="M15 5l-7 7 7 7"/>', 2.6), PIL_H = sv('<path d="M9 5l7 7-7 7"/>', 2.6), PIL = sv('<path d="M5 12h14M13 6l6 6-6 6"/>', 2.6);
+  var KRYSS = sv('<path d="M6 6l12 12M18 6L6 18"/>', 2.6);
+  var CVIK = sv('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>', 2);
+  var BREVIK = sv('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>', 2);
+  var KAMERA = sv('<path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/>', 2.2);
+  var UPP = sv('<path d="M12 16V5M7 10l5-5 5 5"/><path d="M5 19h14"/>', 2.6);
+  var MENY = sv('<path d="M4 7h16M4 12h16M4 17h16"/>', 2.4);
+
+  /* ---------- ikonfamiljen (48-rutnät) ---------- */
+  var IK = {
+    vard: '<path class="f" d="M24 40s-15-8.6-15-19.4A8.4 8.4 0 0 1 24 15.2a8.4 8.4 0 0 1 15 5.4C39 31.4 24 40 24 40z"/><path d="M24 40s-15-8.6-15-19.4A8.4 8.4 0 0 1 24 15.2a8.4 8.4 0 0 1 15 5.4C39 31.4 24 40 24 40z"/><path d="M24 21v10M19 26h10"/>',
+    tech: '<rect class="f" x="10" y="11" width="28" height="20" rx="3"/><rect x="10" y="11" width="28" height="20" rx="3"/><path d="M5 37h38"/><path d="M20 17.5l-4 3.5 4 3.5M28 17.5l4 3.5-4 3.5"/>',
+    industri: '<circle class="f" cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="4.5"/><path d="M35 24h5M31.8 31.8l3.5 3.5M24 35v5M16.2 31.8l-3.5 3.5M13 24H8M16.2 16.2l-3.5-3.5M24 13V8M31.8 16.2l3.5-3.5" stroke-width="3.6"/>',
+    ekonomi: '<rect class="f" x="29" y="13" width="8" height="25" rx="1.5"/><rect x="11" y="26" width="8" height="12" rx="1.5"/><rect x="20" y="19" width="8" height="19" rx="1.5"/><rect x="29" y="13" width="8" height="25" rx="1.5"/><path d="M7 38h34"/>',
+    service: '<path class="f" d="M11 18h26l-2 21H13z"/><path d="M11 18h26l-2 21H13z"/><path d="M18.5 18v-3.5a5.5 5.5 0 0 1 11 0V18"/><path d="M19 25a5 5 0 0 0 10 0"/>',
+    logistik: '<path class="f" d="M24 8l15 7.5-15 7.5-15-7.5z"/><path d="M24 8l15 7.5v17L24 40 9 32.5v-17z"/><path d="M9 15.5L24 23l15-7.5M24 23v17"/><path d="M16.5 11.8l15 7.5"/>',
+    utbildning: '<path class="f" d="M24 14c-4-3-10-4-16-3v24c6-1 12 0 16 3z"/><path d="M24 14c-4-3-10-4-16-3v24c6-1 12 0 16 3 4-3 10-4 16-3V11c-6-1-12 0-16 3z"/><path d="M24 14v24"/>',
+    offentlig: '<rect x="12" y="10" width="24" height="30" rx="3"/><rect class="f" x="18" y="7" width="12" height="6" rx="2"/><rect x="18" y="7" width="12" height="6" rx="2"/><path d="M17.5 21h13M17.5 27h13M17.5 33h7"/>',
+    hantverk: '<path class="f" d="M20 39V29h8v10z"/><path d="M8 23L24 10l16 13"/><path d="M12.5 20v19h23V20"/><path d="M20 39V29h8v10"/>',
+    student: '<path class="f" d="M4 19l20-9 20 9-20 9z"/><path d="M4 19l20-9 20 9-20 9z"/><path d="M13 23.5V31c0 3 5 5.5 11 5.5S35 34 35 31v-7.5"/><path d="M40 21v9"/>'
+  };
+  /* yrkesillustrationerna, samma rutnät och linje */
+  var GL = {
+    lakare: '<path d="M12 7h4M26 7h4"/><path d="M14 7v9a7 7 0 0 0 14 0V7"/><path d="M21 23v5a8.5 8.5 0 0 0 17 0v-2.5"/><circle class="f" cx="38" cy="20.5" r="5"/><circle cx="38" cy="20.5" r="5"/>',
+    sjukskoterska: '<g transform="rotate(45 24 24)"><rect class="f" x="19" y="13" width="10" height="19" rx="1.5"/><rect x="19" y="13" width="10" height="19" rx="1.5"/><path d="M15.5 13h17M24 13V6M19.5 6h9M24 32v10M19 19h4.5M19 25h4.5"/></g>',
+    underskoterska: '<circle class="f" cx="19" cy="31" r="9"/><circle cx="19" cy="31" r="9"/><circle cx="19" cy="31" r="2"/><path d="M11 8l3 15h14l5 11h5"/><path d="M13 15h11"/><circle class="v" cx="37" cy="38.5" r="2.5"/><circle cx="37" cy="38.5" r="2.5"/>',
+    'personlig-assistent': '<circle class="f" cx="16" cy="15" r="5.5"/><circle cx="16" cy="15" r="5.5"/><circle cx="32.5" cy="17" r="4.5"/><path d="M6 39v-3.5a10 10 0 0 1 20 0V39"/><path d="M24.5 31.5a8 8 0 0 1 16 2.5V39"/><path d="M20 30.5l5 3.5"/>',
+    forskollarare: '<rect class="f" x="7" y="25" width="15" height="15" rx="2"/><rect x="7" y="25" width="15" height="15" rx="2"/><rect x="26" y="25" width="15" height="15" rx="2"/><rect x="16.5" y="8" width="15" height="15" rx="2" transform="rotate(9 24 15.5)"/><path d="M29.5 36.5l4-8 4 8M31 33.5h5"/><circle cx="14.5" cy="32.5" r="2.5"/>',
+    larare: '<rect class="f" x="6" y="8" width="36" height="23" rx="2"/><rect x="6" y="8" width="36" height="23" rx="2"/><path d="M12 15.5h12M12 22h8"/><path d="M28 23l4-7 3 5 2-3"/><path d="M17 31l-4 9M31 31l4 9"/>',
+    butikssaljare: '<path class="f" d="M10 8h12l18 18-14 14L8 22V10a2 2 0 0 1 2-2z"/><path d="M10 8h12l18 18-14 14L8 22V10a2 2 0 0 1 2-2z"/><circle cx="16" cy="16" r="3"/><path d="M22 27l7-7"/>',
+    kassorska: '<rect class="f" x="13" y="7" width="15" height="9" rx="1.5"/><rect x="13" y="7" width="15" height="9" rx="1.5"/><path d="M20.5 16v4"/><path d="M8 20h32l-2 11H10z"/><rect x="5" y="31" width="38" height="9" rx="2"/><path d="M15 25.5h2M22.5 25.5h2M30 25.5h2M19 35.5h10"/>',
+    kock: '<path class="f" d="M14 28h20v10H14z"/><path d="M14 28h20v10H14zM14 33h20"/><path d="M14 28c-5 0-8-3.6-8-7.6a7 7 0 0 1 9.2-6.6 9 9 0 0 1 17.6 0A7 7 0 0 1 42 20.4c0 4-3 7.6-8 7.6"/>',
+    barista: '<path class="f" d="M9 21h24v7a10 10 0 0 1-10 10h-4A10 10 0 0 1 9 28z"/><path d="M9 21h24v7a10 10 0 0 1-10 10h-4A10 10 0 0 1 9 28z"/><path d="M33 24h3a4.5 4.5 0 0 1 0 9h-4"/><path d="M16 7c-2.4 3 2.4 5 0 9M24 7c-2.4 3 2.4 5 0 9"/><path d="M6 42h30"/>',
+    servitris: '<circle cx="28" cy="25" r="12"/><circle class="f" cx="28" cy="25" r="7"/><circle cx="28" cy="25" r="7"/><path d="M7 8v8a3.5 3.5 0 0 0 7 0V8M10.5 8v32"/>',
+    receptionist: '<path class="f" d="M10 33a14 14 0 0 1 28 0z"/><path d="M10 33a14 14 0 0 1 28 0z"/><path d="M5 33h38v5H5z"/><path d="M24 19v-4M20 14h8"/><path d="M15.5 28a9 9 0 0 1 5-5"/>',
+    kundtjanst: '<path d="M10 27v-3a14 14 0 0 1 28 0v3"/><rect class="f" x="6" y="24" width="8" height="12" rx="3.5"/><rect x="6" y="24" width="8" height="12" rx="3.5"/><rect x="34" y="24" width="8" height="12" rx="3.5"/><path d="M38 36c0 4-4 6-10 6h-3"/><circle cx="23" cy="42" r="1.5"/>',
+    lokalvardare: '<path class="f" d="M10 22h24l-3 18H13z"/><path d="M10 22h24l-3 18H13z"/><path d="M13 22a9 9 0 0 1 18 0"/><path d="M40 5L30 33"/><path d="M27 31l7 3 2 5"/>',
+    lagerarbetare: '<rect class="f" x="8" y="19" width="15" height="14" rx="1"/><rect x="8" y="19" width="15" height="14" rx="1"/><rect x="25" y="19" width="15" height="14" rx="1"/><rect x="16.5" y="5" width="15" height="14" rx="1"/><path d="M13.5 19v4M32.5 19v4M22 5v4M5 33h38M7 33v6M24 33v6M41 33v6M5 39h38"/>',
+    truckforare: '<path class="f" d="M7 22h18v12H7z"/><path d="M7 34V22h18v12"/><path d="M9 22l1.5-11h10L25 22"/><path d="M31 6v31h12"/><path d="M25 26h6"/><circle class="v" cx="12" cy="36.5" r="4.5"/><circle cx="12" cy="36.5" r="4.5"/><circle class="v" cx="22.5" cy="37" r="3.5"/><circle cx="22.5" cy="37" r="3.5"/>',
+    chauffor: '<rect class="f" x="4" y="12" width="24" height="20" rx="2"/><rect x="4" y="12" width="24" height="20" rx="2"/><path d="M28 18h7.5l7 7.5V32H28z"/><path d="M31 21v5h7"/><circle class="v" cx="12" cy="34" r="4.5"/><circle cx="12" cy="34" r="4.5"/><circle class="v" cx="35" cy="34" r="4.5"/><circle cx="35" cy="34" r="4.5"/>',
+    logistiker: '<path d="M5 12l11-4 16 5 11-4v27l-11 4-16-5-11 4z"/><path d="M16 8v27M32 13v27"/><path class="f" d="M24 32s-6-5.6-6-10.5a6 6 0 0 1 12 0C30 26.4 24 32 24 32z"/><path d="M24 32s-6-5.6-6-10.5a6 6 0 0 1 12 0C30 26.4 24 32 24 32z"/><circle cx="24" cy="21.5" r="2"/>',
+    systemutvecklare: '<rect class="f" x="5" y="9" width="38" height="8" rx="3"/><rect x="5" y="9" width="38" height="30" rx="3"/><path d="M5 17h38"/><path d="M13 24l5 4-5 4M22 32h10"/><circle cx="10" cy="13" r=".6"/><circle cx="14" cy="13" r=".6"/>',
+    ekonomiassistent: '<rect x="10" y="5" width="28" height="38" rx="3"/><rect class="f" x="14.5" y="9.5" width="19" height="9" rx="1.5"/><rect x="14.5" y="9.5" width="19" height="9" rx="1.5"/><path d="M16.5 25h1M24 25h1M31.5 25h0M16.5 31h1M24 31h1M16.5 37h1M24 37h1M31.5 30v8" stroke-width="3.4"/>',
+    elektriker: '<path class="f" d="M27 4L11 27h11l-3 17 18-24H26z"/><path d="M27 4L11 27h11l-3 17 18-24H26z"/>',
+    snickare: '<path d="M27 19L9 37a3.2 3.2 0 0 0 4.5 4.5L31.5 23.5"/><path class="f" d="M21 13l7-7c4 0 8 1.5 11 4.5l-2.5 2.5-3-1L30 16l4 4-4 4z"/><path d="M21 13l7-7c4 0 8 1.5 11 4.5l-2.5 2.5-3-1L30 16l4 4-4 4z"/>',
+    handlaggare: '<path class="f" d="M8 33h32v7H8z"/><path d="M8 33h32v7H8z"/><path d="M13 33v-4h22v4"/><path d="M20 29v-8h8v8"/><circle cx="24" cy="14" r="6"/>'
+  };
+  function ikon(k) { return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (GL[k] || IK[k]) + '</svg>'; }
+
+  var KATEGORIER = [
+    { slug: 'vard', namn: 'Vård och omsorg', kort: 'Vård', cv: 17, brev: 17, ym: 14 },
+    { slug: 'service', namn: 'Butik, restaurang och service', kort: 'Service', cv: 23, brev: 23, ym: 18 },
+    { slug: 'logistik', namn: 'Lager, logistik och transport', kort: 'Lager', cv: 7, brev: 7, ym: 9 },
+    { slug: 'utbildning', namn: 'Utbildning och pedagogik', kort: 'Utbildning', cv: 8, brev: 8, ym: 9 },
+    { slug: 'ekonomi', namn: 'Ekonomi och HR', kort: 'Ekonomi', cv: 8, brev: 8, ym: 6 },
+    { slug: 'offentlig', namn: 'Administration och offentlig sektor', kort: 'Offentlig', cv: 8, brev: 8, ym: 9 },
+    { slug: 'tech', namn: 'IT och utveckling', kort: 'IT', cv: 7, brev: 7, ym: 6 },
+    { slug: 'industri', namn: 'Teknik och industri', kort: 'Industri', cv: 4, brev: 4, ym: 3 },
+    { slug: 'hantverk', namn: 'Hantverk, bygg och fastighet', kort: 'Hantverk', cv: 4, brev: 4, ym: 0 },
+    { slug: 'student', namn: 'Student och första jobbet', kort: 'Student', cv: 3, brev: 3, ym: 0 }
+  ];
+  function kat(slug) { for (var i = 0; i < KATEGORIER.length; i++) if (KATEGORIER[i].slug === slug) return KATEGORIER[i]; }
+
+  /* ---------- yrkena: texten ordagrant ur exempeldatan ---------- */
+  var YRKEN = [
+    { slug: 'underskoterska', yrke: 'Undersköterska', kat: 'vard', gl: 'underskoterska', m: ['linne', 'kalksten'], cv: { namn: 'Lisa Andersson', titel: 'Undersköterska med specialisering i geriatrisk vård', mening: 'Erfaren undersköterska med 5+ års erfarenhet av personcentrerad vård inom geriatrik och hemtjänst.' }, brev: { roll: 'Undersköterska inom geriatrik', mening: 'Det jag uppskattar mest med vårdyrket är relationerna med patienterna.' } },
+    { slug: 'sjukskoterska', yrke: 'Sjuksköterska', kat: 'vard', gl: 'sjukskoterska', m: ['linne', 'kalksten'], cv: { namn: 'Anna Lindqvist', titel: 'Specialistsjuksköterska inom anestesi och intensivvård', mening: 'Specialistsjuksköterska med 8+ års erfarenhet från högspecialiserad vård inom IVA, anestesi och akutsjukvård.' }, brev: { roll: 'Sjuksköterska på akutmottagningen', mening: 'Jag trivs i högt tempo och arbetar metodiskt även när det är stressigt.' } },
+    { slug: 'lakare', yrke: 'Läkare', kat: 'vard', gl: 'lakare', m: ['linne', 'kalksten'], cv: { namn: 'Dr. Erik Johansson', titel: 'Specialist i internmedicin med delspecialisering kardiologi', mening: 'Legitimerad läkare och specialist i internmedicin med 10+ års klinisk erfarenhet från akutmedicin och hjärtsvikt.' }, brev: { roll: 'ST-läkare, Internmedicin', mening: 'Vid pneumoni använder jag CURB-65 för att bedöma svårighetsgrad och behandlingsnivå.' } },
+    { slug: 'personlig-assistent', yrke: 'Personlig assistent', kat: 'vard', gl: 'personlig-assistent', m: ['linne', 'kalksten'], cv: { namn: 'Emma Svensson', titel: 'Personlig Assistent med LSS-kompetens & NPF-specialisering', mening: 'Engagerad personlig assistent med 5 års erfarenhet inom LSS och brukarstyrd assistans.' }, brev: { roll: 'Personlig assistent', mening: 'Jag arbetar både dag-, kväll- och helgpass samt tar jourpass vid behov.' } },
+    { slug: 'barnmorska', yrke: 'Barnmorska', kat: 'vard', gl: null, m: ['linne', 'kalksten'] },
+    { slug: 'fysioterapeut', yrke: 'Fysioterapeut', kat: 'vard', gl: null, m: ['linne', 'kalksten'] },
+    { slug: 'butikssaljare', yrke: 'Butikssäljare', kat: 'service', gl: 'butikssaljare', m: ['linne', 'raster'], cv: { namn: 'Emma Karlsson', titel: 'Säljare med fokus på kundupplevelse och merförsäljning', mening: 'Driven butikssäljare med 4+ års erfarenhet från modehandel och elektronikbutiker.' }, brev: { roll: 'Butikssäljare', mening: 'Jag trivs i högt tempo och hanterar rutinmässigt 50+ kundmöten per dag, särskilt under högsäsong.' } },
+    { slug: 'kassorska', yrke: 'Kassörska', kat: 'service', gl: 'kassorska', m: ['linne', 'raster'], cv: { namn: 'Sara Lindqvist', titel: 'Kassörska med erfarenhet av dagligvaruhandel & kundservice', mening: 'Serviceinriktad kassörska med 4 års erfarenhet från ICA och Coop.' }, brev: { roll: 'Kassörska', mening: 'Jag är van vid högt tempo, flexibel med arbetstider och trivs med att jobba både vardag, kväll och helger.' } },
+    { slug: 'kock', yrke: 'Kock', kat: 'service', gl: 'kock', m: ['linne', 'terrakotta'], cv: { namn: 'Marcus Eriksson', titel: 'Souschef med 8+ års erfarenhet inom à la carte och nordisk gastronomi', mening: 'Erfaren souschef med 8+ års erfarenhet från à la carte-restauranger och fine dining.' }, brev: { roll: 'Sous Chef', mening: 'Matsäkerhet är grunden i allt jag gör.' } },
+    { slug: 'barista', yrke: 'Barista', kat: 'service', gl: 'barista', m: ['linne', 'terrakotta'], cv: { namn: 'Sofia Lindström', titel: 'Barista, specialiserad på espresso och latte art', mening: 'Erfaren barista med 5+ års erfarenhet från specialistkaféer och hotellbarer i Stockholm.' }, brev: { roll: 'Barista', mening: 'Latte art är ett av mina starkaste områden och jag tränar regelbundet för att utveckla mina mönster.' } },
+    { slug: 'receptionist', yrke: 'Receptionist', kat: 'service', gl: 'receptionist', m: ['linne', 'raster'], cv: { namn: 'Sofia Andersson', titel: 'Erfaren receptionist med specialisering inom företagsreception och kundservice', mening: 'Erfaren receptionist med 6+ års erfarenhet från företagsreception och hotellbranschen.' }, brev: { roll: 'Receptionist', mening: 'Jag arbetar strukturerat, kommunicerar tydligt och behåller lugnet även när det är fullt i receptionen.' } },
+    { slug: 'kundtjanst', yrke: 'Kundtjänst', kat: 'service', gl: 'kundtjanst', m: ['linne', 'raster'], cv: { namn: 'Lisa Eriksson', titel: 'Senior Kundtjänstmedarbetare med specialisering i teknisk support', mening: 'Senior kundtjänstmedarbetare med 6+ års erfarenhet från teknisk support och ärendehantering inom e-handel och telekom.' }, brev: { roll: 'Kundtjänstmedarbetare', mening: 'Jag trivs med att arbeta i högt tempo och behåller lugnet även när kötiden är lång.' } },
+    { slug: 'lokalvardare', yrke: 'Lokalvårdare', kat: 'service', gl: 'lokalvardare', m: ['linne', 'granit'], cv: { namn: 'Maria Eriksson', titel: 'Erfaren lokalvårdare med specialisering i kontorsstädning och desinfektionsrutiner', mening: 'Noggrann lokalvårdare med 6+ års erfarenhet av kontorsstädning, sjukhusmiljöer och storstädning.' }, brev: { roll: 'Lokalvårdare inom kommunal verksamhet', mening: 'Jag har specialutbildning i kemikaliehantering och desinfektion.' } },
+    { slug: 'servitris-restaurangbitrade', yrke: 'Servitris', kat: 'service', gl: 'servitris', m: ['linne', 'terrakotta'], cv: { namn: 'Sofia Lindqvist', titel: 'Servitris med 4+ års erfarenhet inom à la carte och finare restaurang', mening: 'Erfaren servitris med 4+ års erfarenhet från à la carte-restauranger och finare matsalar.' } },
+    { slug: 'lagerarbetare', yrke: 'Lagerarbetare', kat: 'logistik', gl: 'lagerarbetare', m: ['linne', 'granit'], cv: { namn: 'Marcus Pettersson', titel: 'Erfaren lagerarbetare med truckkort A+B och WMS-expertis', mening: 'Resultatinriktad lagerarbetare med 7+ års erfarenhet från högvolymlogistik och e-handel.' }, brev: { roll: 'Lagerarbetare', mening: 'Jag har aldrig haft en olycka eller incident på tre år.' } },
+    { slug: 'truckforare', yrke: 'Truckförare', kat: 'logistik', gl: 'truckforare', m: ['linne', 'granit'], cv: { namn: 'Marcus Johansson', titel: 'Erfaren Truckförare med specialisering i högvolymlogistik', mening: 'Erfaren truckförare med 6+ års dokumenterad erfarenhet från högvolymlogistik och e-handelslager.' }, brev: { roll: 'Truckförare', mening: 'Jag är van vid högt tempo och skiftarbete.' } },
+    { slug: 'chauffor', yrke: 'Chaufför', kat: 'logistik', gl: 'chauffor', m: ['linne', 'granit'], cv: { namn: 'Marcus Öberg', titel: 'Distributionschaufför med C-körkort och YKB', mening: 'Distributionschaufför med C-körkort, giltigt YKB (till 2028) och 9 års erfarenhet av citydistribution i Stockholmsområdet.' }, brev: { roll: 'Distributionschaufför', mening: '' } },
+    { slug: 'logistiker', yrke: 'Logistiker', kat: 'logistik', gl: 'logistiker', m: ['linne', 'granit'], cv: { namn: 'Anders Bergström', titel: 'Logistikplanerare', mening: 'Erfaren logistiker med 7 års gedigen erfarenhet från supply chain-hantering inom detaljhandel och e-handel.' }, brev: { roll: 'Logistikkoordinator', mening: 'Kontinuerlig förbättring är centralt i mitt arbetssätt.' } },
+    { slug: 'larare', yrke: 'Lärare', kat: 'utbildning', gl: 'larare', m: ['linne', 'kalksten'], cv: { namn: 'Emma Bergström', titel: 'Legitimerad grundskollärare F-6 med behörighet i svenska och SO', mening: 'Legitimerad grundskollärare med 9 års erfarenhet av undervisning i svenska och SO för årskurs F-6.' }, brev: { roll: 'Grundskollärare F-3', mening: 'Det jag värdesätter mest i läraryrket är relationerna med eleverna.' } },
+    { slug: 'forskollarare', yrke: 'Förskollärare', kat: 'utbildning', gl: 'forskollarare', m: ['linne', 'kalksten'], cv: { namn: 'Emma Lindström', titel: 'Legitimerad förskollärare med specialisering i språkutveckling', mening: 'Legitimerad förskollärare med 8+ års erfarenhet från språkutveckling och inkluderande pedagogik i kommunala förskolor.' }, brev: { roll: 'Förskollärare', mening: '' } },
+    { slug: 'systemutvecklare', yrke: 'Systemutvecklare', kat: 'tech', gl: 'systemutvecklare', m: ['linne', 'stal'] },
+    { slug: 'ekonomiassistent', yrke: 'Ekonomiassistent', kat: 'ekonomi', gl: 'ekonomiassistent', m: ['linne', 'arsring'] },
+    { slug: 'elektriker', yrke: 'Elektriker', kat: 'hantverk', gl: 'elektriker', m: ['linne', 'fasad'] },
+    { slug: 'snickare', yrke: 'Snickare', kat: 'hantverk', gl: 'snickare', m: ['linne', 'fasad'] },
+    { slug: 'handlaggare', yrke: 'Handläggare', kat: 'offentlig', gl: 'handlaggare', m: ['linne', 'antikva'] }
+  ];
+  function yrke(slug) { for (var i = 0; i < YRKEN.length; i++) if (YRKEN[i].slug === slug) return YRKEN[i]; }
+  var OVRIGA = {
+    utbildning: ['Lärare', 'Förskollärare', 'Barnskötare', 'Elevassistent', 'Specialpedagog', 'Fritidspedagog', 'Fritidsledare', 'Grundskollärare'],
+    ekonomi: ['Ekonomiassistent', 'Redovisningsekonom', 'Controller', 'Ekonom', 'HR-specialist', 'Löneadministratör', 'Account manager', 'Administrativ assistent'],
+    offentlig: ['Handläggare', 'Socialsekreterare', 'LSS-handläggare', 'Administratör', 'Kontorsassistent', 'Enhetschef', 'Chef', 'Socionom'],
+    tech: ['Systemutvecklare', 'IT-konsult', 'Projektledare IT', 'DevOps-ingenjör', 'Scrum master', 'IT-tekniker', 'Produktchef'],
+    industri: ['Ingenjör', 'Civilingenjör', 'Automationsingenjör', 'Konstruktör'],
+    hantverk: ['Elektriker', 'Snickare', 'Fastighetsskötare', 'Vaktmästare'],
+    student: ['Student', 'Sommarjobb', 'Gymnasieelev']
+  };
+  /* synonymerna på korten (analysen avsnitt 6.4): närliggande yrken och sammanslagna sidor */
+  var SYN = {
+    underskoterska: 'vårdbiträde och äldreboende', sjukskoterska: 'specialistsjuksköterska', 'personlig-assistent': 'boendestöd och LSS', kundtjanst: 'kundtjänstmedarbetare', kock: 'souschef', 'servitris-restaurangbitrade': 'restaurangbiträde', lagerarbetare: 'terminalarbetare och plockare', chauffor: 'distributionschaufför', larare: 'grundskollärare', kassorska: 'kassapersonal', lokalvardare: 'städare', logistiker: 'logistikassistent'
+  };
+  function liten(s) { return /[A-ZÅÄÖ]/.test(s.slice(1)) ? s : s.charAt(0).toLowerCase() + s.slice(1); }
+
+  /* ---------- delarna ---------- */
+  function seo(t) { return '<span class="seo">' + t + '</span>'; }
+  function sidhuvud(aktiv) {
+    var nav = [['CV-mallar', 'cvm'], ['Brevmallar', 'brm'], ['Exempel', 'ex'], ['Tester', 't'], ['Jobbsök', 'j']];
+    return '<header class="m-topp"><div class="m-bredd m-topp-rad"><a class="m-logo" href="#">jobbcoach<span>.ai</span></a><nav class="m-nav">' + nav.map(function (n) { return '<a href="#"' + (n[1] === aktiv ? ' aria-current="page"' : '') + '>' + n[0] + '</a>'; }).join('') + '</nav><div class="m-topp-h"><a href="#">Logga in</a><a class="m-knapp m-knapp-liten" href="#">Kom igång gratis</a></div><span class="m-meny">' + MENY + '</span></div></header>';
+  }
+  function fot() {
+    return '<footer class="m-fot"><div class="m-bredd m-fot-rad"><div><b>Mallar</b><a href="#">CV-mallar</a><a href="#">Mallar för personligt brev</a><a href="#">CV-mall i Word</a></div><div><b>Exempel</b><a href="#">CV-exempel</a><a href="#">Personligt brev exempel</a></div><div><b>Verktyg</b><a href="#">Skapa CV</a><a href="#">Skriv personligt brev</a><a href="#">Rekryteringstester</a></div><div><b>Om oss</b><a href="#">Priser</a><a href="#">Integritet</a></div></div></footer>';
+  }
+  function brod(led) { return '<nav class="m-brod" aria-label="Brödsmulor"><ol>' + led.map(function (l) { return '<li><a href="#">' + l + '</a></li>'; }).join('') + '</ol></nav>'; }
+
+  /* mallkortet */
+  function mallKort(m, fram, i, opt) {
+    opt = opt || {};
+    var g = m.niva === 'gratis', bak = fram === 'cv' ? 'brev' : 'cv';
+    var taggar = [g ? 'gratis' : 'premium', m.word ? 'word' : '', fram === 'cv' && m.foto ? 'foto' : '', m.familj].join(' ');
+    var fmt = '<span>' + (m.word ? 'PDF · Word' : 'PDF') + '</span>' + (fram === 'cv' && m.foto ? '<span title="Plats för foto">' + KAMERA + 'Foto</span>' : '');
+    var stil = g ? '<p class="mk-stil arlig">' + (fram === 'cv' ? 'Gratis nedladdning, PDF eller Word' : 'Gratis att skriva, nedladdning i Premium') + '</p>' : '<p class="mk-stil">' + m.kort + '</p>';
+    var href = fram === 'cv' ? '/cv-mallar/prova?mall=' + m.id : '/skapa-brev/start?mall=' + m.id;
+    return '<li class="mk' + (g ? ' mk-gratis' : '') + (opt.vald ? ' mk-vald' : '') + '" style="--o:' + ((i + 1) * 10) + '" data-f="' + taggar + '" data-id="' + m.id + '">' +
+      '<button type="button" class="mk-par" aria-label="Förhandsvisa ' + m.namn + '">' +
+      '<img class="bak" src="' + A + '/' + bak + '/' + m.id + '.webp" alt="" width="480" height="679">' +
+      '<img class="fram" src="' + A + '/' + fram + '/' + m.id + '.webp" alt="' + (fram === 'cv' ? 'CV-mall ' : 'Personligt brev mall ') + m.namn + '" width="480" height="679">' +
+      '<span class="mk-format">' + fmt + '</span><span class="mk-forstora">' + LUPP + '</span></button>' +
+      '<div class="mk-rad"><h3>' + m.namn + '</h3><span class="m-chip ' + (g ? 'm-chip-gratis' : 'm-chip-prem') + '">' + (g ? 'Gratis' : 'Premium') + '</span></div>' + stil +
+      '<a class="m-knapp m-knapp-liten mk-anv" href="#">Använd mallen</a>' +
+      '<a class="mk-annan" href="#">' + (fram === 'cv' ? BREVIK + 'Brev i samma design' : CVIK + 'CV i samma design') + '</a>' +
+      (opt.ant ? '<span class="ant">' + href + '</span>' : '') + '</li>';
+  }
+
+  /* yrkeskortet */
+  function glyfDisk(y) {
+    return y.gl ? '<span class="yk-glyf">' + ikon(y.gl) + '</span>' : '<span class="yk-glyf bransch">' + ikon(y.kat) + '</span>';
+  }
+  function ykBransch(y) { var k = kat(y.kat); return '<p class="yk-bransch"><span class="ik-disk">' + ikon(y.kat) + '</span><span>' + k.kort + '</span></p>'; }
+  function yrkesKortEx(y, typ, opt) {
+    opt = opt || {};
+    var lapp;
+    if (typ === 'cv' && y.cv) {
+      lapp = '<span class="n">' + y.cv.namn + '</span><span class="t">' + y.cv.titel + '</span><span class="e">Profil</span><span class="r">' + y.cv.mening + '</span><i></i><i style="width:80%"></i>';
+    } else if (y.brev) {
+      lapp = '<span class="t">Ansökan: ' + liten(y.brev.roll) + '</span><span class="n">Hej,</span>' + (y.brev.mening ? '<span class="r">' + y.brev.mening + '</span>' : '') + '<i></i><i style="width:88%"></i><i></i><i style="width:64%"></i>';
+    } else {
+      lapp = '<i></i><i style="width:80%"></i><i></i>';
+    }
+    var alt = (typ === 'cv' ? 'CV-exempel ' : 'Personligt brev exempel ') + liten(y.yrke);
+    var ankare = (typ === 'cv' ? 'CV för ' : 'Personligt brev ') + liten(y.yrke);
+    var syn = SYN[y.slug];
+    return '<article class="yk" data-p="' + typ + '">' +
+      '<div class="yk-scen"><img class="yk-bildfil" alt="' + alt + '" hidden>' + glyfDisk(y) + '<span class="yk-lapp" aria-hidden="true">' + lapp + '</span></div>' +
+      '<div class="yk-text">' + (opt.seo ? seo('H3 + ankartext') : '') + '<h3><a href="#">' + ankare + '</a></h3>' +
+      (syn ? '<p class="yk-syn">Även ' + syn + '</p>' : '') +
+      '<div class="yk-meta">' + ykBransch(y) + '<span class="yk-bada">' + CVIK + '+' + BREVIK + '<span>CV och brev</span></span></div>' +
+      '<p class="yk-vagar"><a class="yk-se" href="#">Se exemplet</a><a class="m-knapp m-knapp-liten yk-anv" href="#">Använd mallen</a></p>' +
+      (opt.alt ? '<p class="seo-not"><b>alt</b><span>' + alt + '</span></p>' : '') +
+      (opt.ant ? '<span class="ant">Se exemplet: /' + (typ === 'cv' ? 'cv-exempel' : 'personligt-brev-exempel') + '/' + y.slug + ' · Använd mallen: ' + (typ === 'cv' ? '/verktyg/skapa-cv/start?mall=linne&yrke=' : '/skapa-brev/start?mall=linne&yrke=') + y.slug + '</span>' : '') + '</div></article>';
+  }
+  function branschChips(typ, aktiv, antalNyckel) {
+    return '<div class="bc-rad">' + KATEGORIER.filter(function (k) { return k[antalNyckel] > 0; }).map(function (k) {
+      return '<a class="bc" href="#"' + (k.slug === aktiv ? ' aria-current="true"' : '') + '><span class="ik-disk">' + ikon(k.slug) + '</span>' + k.kort + ' <b>' + k[antalNyckel] + '</b></a>';
+    }).join('') + '</div>';
+  }
+  function sokRuta(typ, opt) {
+    opt = opt || {};
+    var varde = opt.varde || '';
+    var lista = '';
+    if (opt.oppen) {
+      var q = varde.toLowerCase();
+      var t = [['Undersköterska', 'underskoterska'], ['Sjuksköterska', 'sjukskoterska'], ['Specialistsjuksköterska', null], ['Barnskötare', null]];
+      lista = '<div class="sok-lista' + (opt.statisk ? ' statisk' : '') + '" role="listbox">' + t.map(function (r, i) {
+        var y = r[1] ? yrke(r[1]) : { kat: r[0] === 'Barnskötare' ? 'utbildning' : 'vard', gl: null };
+        var namn = r[0], j = namn.toLowerCase().indexOf(q);
+        var markerat = j >= 0 ? namn.slice(0, j) + '<mark>' + namn.slice(j, j + q.length) + '</mark>' + namn.slice(j + q.length) : namn;
+        return '<a href="#" role="option"' + (i === 0 ? ' data-aktiv' : '') + '><span class="ik-disk">' + ikon(y.gl || y.kat) + '</span><span><b>' + markerat + '</b><small>' + kat(y.kat).namn + '</small></span><span class="dokt"><i>CV</i><i>Brev</i></span></a>';
+      }).join('') + '<p>4 av 89 yrken. Enter öppnar det första.</p></div>';
+    }
+    return '<div class="sok' + (opt.mork ? ' sok-mork' : '') + '"><label for="sok-' + typ + '">' + (opt.etikett || 'Sök ditt yrke') + '</label><div class="sok-falt">' + SOK + '<input id="sok-' + typ + '" type="search" placeholder="Till exempel undersköterska eller lagerarbetare" value="' + varde + '"><a class="m-knapp" href="#">Sök</a></div>' + lista + '</div>';
+  }
+
+  /* dokumentet: Lisa Andersson, ordagrant ur exempeldatan */
+  var LISA = { namn: 'Lisa Andersson', kontakt: 'Storgatan 12, 123 45 Stockholm · 070-123 45 67 · lisa.andersson@email.se', kort: 'Stockholm · 070-123 45 67 · lisa.andersson@email.se' };
+  function nr(n) { return '<span class="dk-nr">' + n + '</span>'; }
+  function dok(typ, id) {
+    var m = mall(id), f = FORM[id] || 'linje';
+    var delar = f.split(' '), cls = 'dk c-' + delar[0] + (delar.length > 1 ? ' ' + delar.slice(1).join(' ') : '');
+    var acc = m.acc[0];
+    var foto = typ === 'cv' && m.foto ? '<span class="dk-foto" aria-hidden="true"></span>' : '';
+    var hd = '<header class="dk-hd">' + foto + '<p class="dk-namn">' + LISA.namn + '</p><p class="dk-titel">' + (typ === 'cv' ? 'Undersköterska med specialisering i geriatrisk vård' : 'Undersköterska inom geriatrik') + '</p><p class="dk-kontakt">' + (typ === 'cv' ? LISA.kort : LISA.kontakt) + '</p></header>';
+    var alt = (typ === 'cv' ? 'CV-exempel undersköterska i mallen ' : 'Personligt brev exempel undersköterska i mallen ') + m.namn;
+    if (typ === 'brev') {
+      var sido = '<aside class="dk-sido"><div class="dk-sek dk-brevinfo"><h4>Kontakt</h4><p>Storgatan 12<br>123 45 Stockholm</p><p>070-123 45 67</p><p>lisa.andersson@email.se</p></div><div class="dk-sek dk-brevinfo"><h4>Ansökan</h4><p>Undersköterska inom geriatrik</p><p>Karolinska Universitetssjukhuset</p></div></aside>';
+      var kropp = '<div class="dk-huvud dk-brevkropp"><p class="dk-meta">Stockholm, 14 december 2026<br><b>Karolinska Universitetssjukhuset</b></p><p class="dk-rub">Ansökan: undersköterska inom geriatrik</p>' +
+        '<p>Hej,</p>' +
+        '<p>Jag söker tjänsten som undersköterska inom geriatrik på Karolinska Universitetssjukhuset. Med fem års erfarenhet av personcentrerad vård och ett genuint engagemang för äldres välmående är jag övertygad om att min kompetens skulle passa väl i ert team. Era värderingar om evidensbaserad vård och patientens rätt till trygghet stämmer helt överens med hur jag arbetar.</p>' +
+        '<p>Under mina år på Stockholms äldreboende har jag utvecklat gedigen erfarenhet av ADL-stöd, demensvård och palliativ omvårdnad. ' + nr(1) + '<span class="dk-hl">Jag har regelbundet arbetat med 30-40 patienter per arbetspass</span> och har medicinsk delegering för insulin, subkutana injektioner och PEG-sondmatning. Ett konkret exempel är när jag uppmärksammade tidiga tecken på urinvägsinfektion hos en patient med demens, kontaktade läkare och startade behandling innan tillståndet förvärrades.</p>' +
+        '<p>Det jag uppskattar mest med vårdyrket är relationerna med patienterna. ' + nr(2) + '<span class="dk-hl">Att få tid att sitta ner med en orolig patient, lyssna på deras berättelser och skapa trygghet i vardagen</span> är det som driver mig. När situationen kräver det är jag lugn och beslutsam, jag har hanterat akuta fall, konfusion och plötsliga försämringar.</p>' +
+        '<p>' + nr(3) + '<span class="dk-hl">Vad som verkligen tilltalar mig med Karolinska Universitetssjukhuset är er satsning på kontinuerlig kompetensutveckling</span> och evidensbaserad omvårdnad. ' + nr(4) + 'Jag har under det senaste året genomgått utbildning i basala hygienrutiner och nutritionsbedömning, och jag ser fram emot att fortsätta utvecklas tillsammans med er.</p>' +
+        '<p>Jag ser fram emot att diskutera hur jag kan bidra till er verksamhet och till patienternas vardag. Tveka inte att kontakta mig på 070-123 45 67 eller lisa.andersson@email.se.</p>' +
+        '<p>Varma hälsningar,<br>Lisa Andersson</p></div>';
+      return '<div class="' + cls + '" style="--a:' + acc + '" role="img" aria-label="' + alt + '"><div class="dk-in">' + hd + '<div class="dk-kropp">' + kropp + sido + '</div></div></div>';
+    }
+    var cvSido = '<aside class="dk-sido"><div class="dk-sek"><h4>Kompetenser</h4><ul class="tg"><li>ADL-stöd</li><li>Demensvård och BPSD</li><li>Palliativ omvårdnad</li><li>Såromläggning och PVK</li><li>Cosmic och Procapita</li></ul></div>' +
+      '<div class="dk-sek"><h4>Certifieringar</h4><p>' + nr(4) + 'Medicinsk delegering: insulin, PEG, subkutana injektioner (2023)</p><p>Akta Ryggen (2022)</p><p>HLR, förnyad 2024</p></div>' +
+      '<div class="dk-sek"><h4>Språk</h4><p>Svenska, modersmål</p><p>Engelska, flytande i tal och skrift</p></div></aside>';
+    var cvHuvud = '<div class="dk-huvud"><div class="dk-sek"><h4>Profil</h4><p>' + nr(1) + '<span class="dk-hl">Erfaren undersköterska med 5+ års erfarenhet av personcentrerad vård inom geriatrik och hemtjänst.</span> Gedigen kompetens i ADL-stöd, demensvård och medicinsk delegering (insulin, PEG, subkutana injektioner). Stresstålig lagspelare som skapar trygghet för patienter genom empati, kommunikation och evidensbaserad omvårdnad.</p></div>' +
+      '<div class="dk-sek"><h4>Erfarenhet</h4><div><div class="dk-jobb"><b>Undersköterska</b><small>Stockholms Äldreboende · 2019 – Pågående</small><ul class="pk"><li>Ansvarig för personcentrerad omvårdnad av 25-30 patienter dagligen inom geriatrisk avdelning</li><li>' + nr(2) + '<span class="dk-hl">Uppmärksammade tidiga sjukdomstecken (UVI, dehydrering) vilket minskade akuta inläggningar med 15% på avdelningen</span></li><li>' + nr(3) + 'Mentor för 6 nya undersköterskor under introduktionsperiod</li></ul></div>' +
+      '<div class="dk-jobb"><b>Undersköterska, Hemtjänst</b><small>Stockholms Stad, Hemtjänsten Södermalm · 2017 – 2019</small><ul class="pk"><li>Självständigt hembesök hos 12-15 brukare dagligen med ADL-stöd, matlagning och medicinhantering</li><li>Implementerade fallpreventionsåtgärder som reducerade antalet fall med 20% i mitt distrikt</li></ul></div></div></div>' +
+      '<div class="dk-sek"><h4>Utbildning</h4><div class="dk-jobb"><b>Vård- och omsorgsprogrammet, Undersköterska</b><small>Norra Real Gymnasium · 2014 – 2017</small></div></div></div>';
+    return '<div class="' + cls + '" style="--a:' + acc + '" role="img" aria-label="' + alt + '"><div class="dk-in">' + hd + '<div class="dk-kropp">' + cvHuvud + cvSido + '</div></div></div>';
+  }
+  var NOTER = {
+    brev: [
+      ['Konkreta exempel istället för vaga påståenden', 'I stället för "jag är stresstålig" beskrivs situationer: 30-40 patienter per pass, tidiga tecken på urinvägsinfektion.'],
+      ['Mjuka färdigheter med bevis', 'Empatin visas med en handling, att sitta ner med en orolig patient. Det är starkare än "jag är empatisk".'],
+      ['Företagsspecifik anpassning', 'Brevet nämner arbetsgivarens satsning på kompetensutveckling. Det visar att hon läst på.'],
+      ['Kompetensutveckling som styrka', 'Namngivna utbildningar och delegeringar visar lärvilja och professionalism.']
+    ],
+    cv: [
+      ['Yrke, år och inriktning i första meningen', 'Rekryteraren ser på tre sekunder vem hon är och var hon har jobbat.'],
+      ['Resultat i siffror', '15 procent färre akuta inläggningar säger mer än "uppmärksam".'],
+      ['Ansvar utöver det egna passet', 'Mentorskapet visar att hon kan lära upp andra, något enhetschefer letar efter.'],
+      ['Delegeringar med namn och årtal', 'Insulin, PEG och subkutana injektioner står uttryckligen, så att de hittas vid sökning i rekryteringssystemet.']
+    ]
+  };
+  function arligRad(typ, m) {
+    var g = m.niva === 'gratis';
+    if (typ === 'brev') return g ? '<b>' + m.namn + ' är gratis</b> att skriva och spara brevet i. Nedladdning som PDF och Word ingår i Premium.' : '<b>' + m.namn + ' ingår i Premium.</b> Du skriver brevet till din annons och ser det i ' + m.namn + ' innan du bestämmer dig. Nedladdning ingår i Premium i alla mallar.';
+    return g ? '<b>' + m.namn + ' är gratis.</b> Du laddar ner CV:t som PDF eller Word, en fil per konto, utan kortuppgift.' : '<b>' + m.namn + ' ingår i Premium.</b> Du ser ditt eget CV i ' + m.namn + ' innan du bestämmer dig.';
+  }
+  function anvandText(typ, m) { return 'Använd exemplet i ' + m.namn; }
+  function anvandHref(typ, m) { return typ === 'brev' ? '/skapa-brev/start?yrke=underskoterska&mall=' + m.id : '/verktyg/skapa-cv/start?mall=' + m.id + '&yrke=underskoterska&rubriker=exempel'; }
+  function chip(m) { return '<span class="m-chip ' + (m.niva === 'gratis' ? 'm-chip-gratis' : 'm-chip-prem') + '">' + (m.niva === 'gratis' ? 'Gratis' : 'Premium') + '</span>'; }
+
+  /* mallremsan */
+  function remFilter(typ) {
+    var f = [['alla', 'Alla', ANTAL], ['gratis', 'Gratis', GRATIS.length], ['word', 'Word', KATALOG.filter(function (m) { return m.word; }).length]];
+    if (typ === 'cv') f.push(['foto', 'Foto', FOTO.length]);
+    Object.keys(FAMILJ).forEach(function (k) { f.push([k, FAMILJ[k], KATALOG.filter(function (m) { return m.familj === k; }).length]); });
+    return '<div class="rem-filter" role="group" aria-label="Filtrera mallarna">' + f.map(function (x, i) { return '<button type="button" data-rf="' + x[0] + '" aria-pressed="' + (i === 0) + '">' + x[1] + '<b>' + x[2] + '</b></button>'; }).join('') + '</div>';
+  }
+  function remSpar(typ, vald) {
+    return '<div class="rem-spar">' + KATALOG.map(function (m) {
+      var t = [m.niva === 'gratis' ? 'gratis' : '', m.word ? 'word' : '', typ === 'cv' && m.foto ? 'foto' : '', m.familj].join(' ');
+      return '<button type="button" class="rem-m" data-mall="' + m.id + '" data-f="' + t + '" aria-pressed="' + (m.id === vald) + '"><img src="' + A + '/' + typ + '/' + m.id + '.webp" alt="" width="480" height="679"><span>' + (m.niva === 'gratis' ? '<i></i>' : '') + m.namn + '</span></button>';
+    }).join('') + '</div>';
+  }
+
+  /* ================= sidorna ================= */
+  function sidaSystem() {
+    var vy = yrke('underskoterska');
+    var palett = '<div class="ka-palett">' +
+      '<div class="ka-farg" data-p="cv"><div><i style="background:var(--vagg)"></i><i style="background:var(--vagg-2)"></i><i style="background:var(--ljus)"></i><i style="background:var(--ton)"></i><i style="background:var(--golv)"></i></div><p><b>Petrol, CV</b>Vägg, ljus ton, golv</p></div>' +
+      '<div class="ka-farg" data-p="brev"><div><i style="background:var(--vagg)"></i><i style="background:var(--vagg-2)"></i><i style="background:var(--ljus)"></i><i style="background:var(--ton)"></i><i style="background:var(--golv)"></i></div><p><b>Plommon, brev</b>Samma roller, andra värden</p></div>' +
+      '<div class="ka-farg"><div><i style="background:var(--koppar-topp)"></i><i style="background:var(--koppar)"></i><i style="background:var(--koppar-klack)"></i><i style="background:var(--koppar-mjuk)"></i></div><p><b>Koppar, handling</b>Knappar, vald mall, inringat</p></div>' +
+      '<div class="ka-farg"><div><i style="background:var(--positiv)"></i><i style="background:var(--positiv-kant)"></i><i style="background:var(--positiv-mjuk)"></i></div><p><b>Grönt, bara gratis</b>Chip, kortkant, prick i remsan</p></div></div>';
+    var mk = '<ul class="ka-rad">' + mallKort(mall('linne'), 'cv', 0) + mallKort(mall('koppar'), 'cv', 1, { vald: true }) + mallKort(mall('linne'), 'brev', 2) + mallKort(mall('granit'), 'brev', 3) + '</ul>';
+    var mkAnat = '<ol class="ka-anat"><li><span><b>Paret.</b> Dokumentet sidan handlar om ligger framme, det andra i samma design sticker fram bakom. Klick ger stor förhandsvisning.</span></li><li><span><b>Format.</b> PDF · Word ur katalogen, och Foto när mallen har fotoplats (bara CV).</span></li><li><span><b>Chip.</b> Gratis i grönt eller Premium i koppar, aldrig båda.</span></li><li><span><b>Raden under.</b> Gratiskort säger vad gratis betyder; övriga säger stilen.</span></li><li><span><b>Använd mallen</b> öppnar flödet med mallen vald. <b>Vald</b> (koppar ram) används i yrkessidans remsa och i förhandsvisningen.</span></li></ol>';
+    var yk = '<div class="ka-rad tre">' + yrkesKortEx(yrke('underskoterska'), 'cv', { seo: true, alt: true }) + yrkesKortEx(yrke('kassorska'), 'brev') + yrkesKortEx(yrke('barnmorska'), 'cv') + '</div>';
+    var ykAnat = '<ol class="ka-anat"><li><span><b>Bilden</b> är en statisk webp (800 × 500): yrkets illustration på vit skiva och en riktig bit av exemplet, ritad av PDF-motorn, med en mening inringad. Alt "CV-exempel {yrke}".</span></li><li><span><b>Rubriken är ankartexten</b>: "CV för {yrke}" eller "Personligt brev {yrke}". Länken sträcks över hela kortet.</span></li><li><span><b>Synonymer</b> för närliggande yrken: "Även vårdbiträde och äldreboende".</span></li><li><span><b>Bransch</b> och märket <b>CV och brev</b>: båda finns för samma person. Yrken utan egen illustration (Barnmorska) får branschens ikon, mindre och blekare.</span></li><li><span><b>Två vägar</b>: "Se exemplet" till yrkessidan och "Använd mallen" rakt in i byggaren med yrket valt.</span></li></ol>';
+    return '<div class="m-sida" data-p="cv"><div class="ka m-bredd">' +
+      '<section class="ka-sekt"><h2>Färg och roll</h2><p>Två sidfärger som byter värden, samma roller. Orange betyder alltid handling eller det man ska titta på.</p><div class="ka-yta">' + palett + '</div></section>' +
+      '<section class="ka-sekt"><h2>Mallkortet</h2><p>Samma komponent i fyra gallerier: /cv-mallar, /personligt-brev-mallar, stilsidorna (/cv-mallar/word, /foto, /enkla) och förhandsvisningen.</p><div class="ka-yta ka-del">' + mk + mkAnat + '</div></section>' +
+      '<section class="ka-sekt"><h2>Yrkeskortet</h2><p>En komponent i alla fyra gallerier, i petrol för CV och plommon för brev. Mest sökta yrken först.</p><div class="ka-yta ka-del"><div style="display:grid;gap:14px;min-width:0">' + yk + '</div>' + ykAnat + '</div></section>' +
+      '<section class="ka-sekt"><h2>Branschchip och filter</h2><p>Branschchippen är länkar till kategorisidan; ikonen är samma som på korten. Filtren i hjälten är länkar som går att crawla.</p><div class="ka-yta">' + branschChips('cv', 'vard', 'cv') + '<div class="ka-mork"><div class="m-filter" style="margin:0;padding:0"><a href="#" aria-current="true">Alla <b>40</b></a><a href="#">Gratis <b>2</b></a><a href="#">Word <b>26</b></a><a href="#">Foto <b>15</b></a><a href="#">En spalt <b>21</b></a></div></div></div></section>' +
+      '<section class="ka-sekt"><h2>Sök ditt yrke</h2><p>Förslag medan man skriver, med ikon, bransch och vilka dokument som finns. Tangentbord: pilar och Enter. Utan JavaScript skickar formuläret till hubbens lista.</p><div class="ka-yta">' + sokRuta('ka', { oppen: true, varde: 'sköt', statisk: true }) + '</div></section>' +
+      '<section class="ka-sekt"><h2>Växeln och mallremsan</h2><p>Yrkessidans två egna. Växeln byter dokument för samma person; remsan byter design på plats. Vald mall har koppar ram och bock, gratismallar en grön prick.</p><div class="ka-yta"><div class="ka-mork" data-p="cv"><div class="vx"><a href="#" aria-current="page">' + CVIK + 'CV-exempel</a><a href="#">' + BREVIK + 'Personligt brev</a></div><p class="vx-person">Samma person i båda: <b>Lisa Andersson</b></p></div>' +
+      '<div class="rem" style="border:2px solid var(--kant);border-radius:18px;padding-inline:12px"><div class="rem-in"><div class="rem-topp"><span class="rem-rub">Byt mall <small>40 mallar</small></span>' + remFilter('cv') + '</div>' + remSpar('cv', 'koppar') + '</div></div></div></section>' +
+      '</div></div>';
+  }
+
+  function sidaMallar(typ, utsnitt) {
+    var cv = typ === 'cv';
+    var FILTER = [{ id: 'alla', namn: 'Alla', n: ANTAL }, { id: 'gratis', namn: 'Gratis', n: GRATIS.length }, { id: 'word', namn: 'Word', n: KATALOG.filter(function (m) { return m.word; }).length }];
+    if (cv) FILTER.push({ id: 'foto', namn: 'Foto', n: FOTO.length });
+    Object.keys(FAMILJ).forEach(function (k) { FILTER.push({ id: k, namn: FAMILJ[k], n: KATALOG.filter(function (m) { return m.familj === k; }).length }); });
+    var kort = KATALOG.map(function (m, i) { return mallKort(m, typ, i, { ant: i < 2 }); });
+    var jc = cv ?
+      '<li class="m-jc"><div><p class="m-ey">Jobbcoachen</p><h3>Har du redan ett CV? Ladda upp det och se det i alla 40 mallar</h3><ol class="m-jc-steg"><li>Ladda upp ditt CV som PDF eller Word</li><li>Bläddra mellan mallarna med din egen text i</li><li>Välj, ändra och ladda ner. Linne och Björk är gratis</li></ol><div class="m-jc-rad"><a class="m-knapp m-knapp-liten" href="#">Ladda upp ditt CV</a><span class="m-jc-fin">Inget konto för att titta.</span></div></div>' +
+      '<div class="m-jc-bild" aria-hidden="true"><img src="' + A + '/cv/linne.webp" alt=""><img src="' + A + '/cv/kalksten.webp" alt=""><img src="' + A + '/cv/terrakotta.webp" alt=""><span class="upp">' + UPP + '</span></div></li>' :
+      '<li class="m-jc"><div><p class="m-ey">Jobbcoachen</p><h3>Inget brev än? Låt Jobbcoachen skriva ett utkast i designen du väljer</h3><ol class="m-jc-steg"><li>Skriv tjänsten, arbetsgivaren och vad du har gjort</li><li>Du läser första stycket direkt</li><li>Skapa ett gratiskonto så får du hela brevet</li></ol><div class="m-jc-rad"><a class="m-knapp m-knapp-liten" href="#">Skriv ett utkast med Jobbcoachen</a><span class="m-jc-fin">Nedladdning ingår i Premium.</span></div></div>' +
+      '<div class="m-jc-bild" aria-hidden="true"><img src="' + A + '/brev/linne.webp" alt=""><img src="' + A + '/brev/koppar.webp" alt=""><img src="' + A + '/brev/ritning.webp" alt=""></div></li>';
+    if (utsnitt) kort = kort.slice(0, 10);
+    var galleri = '<section class="m-galleri" id="mall-galleri"><div class="m-bredd"><div class="m-galleri-rad"><span><b>' + ANTAL + ' mallar</b> · ' + (cv ? 'CV:t framme, brevet i samma design bakom' : 'brevet framme, CV:t i samma design bakom') + '</span><span>' + seo('ItemList') + 'Klicka på en mall för att se den stor</span></div>' +
+      '<ul class="m-nat">' + kort.join('') + jc + (utsnitt ? '<li class="m-fler">30 mallar till i galleriet</li>' : '') + '</ul></div></section>';
+    var hjalte = '<section class="m-hjalte"><div class="m-bredd">' + brod(['Hem', cv ? 'CV-mallar' : 'Mallar för personligt brev']) +
+      '<h1>' + seo('H1') + (cv ? 'CV-mallar att fylla i och ladda ner' : 'Mallar för personligt brev') + '</h1>' +
+      '<p class="m-under">' + (cv ? '40 mallar, 2 gratis: <b>Linne och Björk</b>. Ladda upp ditt CV och se det i alla mallar direkt.' : '40 mallar, alla med CV i samma design. <b>Linne och Björk</b> är gratis att skriva och spara brevet i.') + '</p>' +
+      '<nav class="m-filter" aria-label="Filtrera mallarna">' + FILTER.map(function (f, i) { return '<a href="#" data-filter="' + f.id + '" aria-current="' + (i === 0) + '">' + f.namn + ' <b>' + f.n + '</b></a>'; }).join('') + '</nav>' +
+      '<span class="ant">filtren är länkar: /cv-mallar?stil=word och stilsidorna /cv-mallar/word, /foto, /enkla</span></div></section>';
+    var yrkesdel;
+    if (cv) {
+      var grupper = ['vard', 'service', 'logistik'].map(function (s) {
+        var k = kat(s), yr = YRKEN.filter(function (y) { return y.kat === s; }).slice(0, 4);
+        return '<div class="yg"><div class="yg-huvud"><span class="ik-disk">' + ikon(s) + '</span><h3>' + seo('H3') + k.namn + ' <span>(' + k.cv + ')</span></h3><a href="#">Alla ' + k.cv + ' yrken</a></div>' +
+          '<ul class="yg-rad">' + yr.map(function (y, i) { return '<li>' + yrkesKortEx(y, 'cv', { ant: i === 0 && s === 'vard' }) + '</li>'; }).join('') +
+          '<li class="yg-alla-li"><a class="yg-alla" href="#"><span class="ik-disk">' + ikon(s) + '</span><b>' + (k.cv - yr.length) + ' yrken till</b><span>CV-exempel för ' + liten(k.kort) + '</span></a></li></ul></div>';
+      }).join('');
+      var ovr = ['utbildning', 'tech', 'ekonomi', 'offentlig'].map(function (s) {
+        var k = kat(s);
+        return '<li><span class="ik-disk">' + ikon(s) + '</span><div><h3>' + k.namn + ' <span>(' + k.cv + ')</span></h3><p>' + OVRIGA[s].slice(0, 6).map(function (n) { return '<a href="#">CV för ' + liten(n) + '</a>'; }).join(', ') + ' och fler</p></div></li>';
+      }).join('');
+      yrkesdel = '<section class="m-sekt m-sekt-papper" id="yrken"><div class="m-bredd"><p class="m-ey">CV-mall för ditt yrke</p><h2 class="m-h2">' + seo('H2') + 'Se ett färdigt CV för ditt yrke, i den mall du vill</h2><p class="m-varde">' + seo('unik text') + 'Alla 40 mallar passar alla yrken. För 89 yrken finns ett färdigt CV med rekryterarens kommentarer, och där byter du mall direkt på sidan.</p>' +
+        '<div style="margin-top:22px;display:grid;gap:16px">' + sokRuta('cvm') + branschChips('cv', null, 'cv') + '</div>' + grupper +
+        '<ul class="yg-ovr">' + ovr + '</ul><p class="seo-not"><b>länkar</b><span>Analysen 4.2: /cv-mallar/{yrke} slås ihop med /cv-exempel/{yrke}. Varje kort och textlänk leder dit med ankartexten "CV för {yrke}"; "Använd mallen" går rakt in i byggaren. Alla länkar finns i serverns HTML, sökfältet filtrerar bara.</span></p></div></section>';
+    } else {
+      var urval = ['underskoterska', 'sjukskoterska', 'kassorska', 'butikssaljare', 'kock', 'lagerarbetare', 'truckforare', 'larare'];
+      yrkesdel = '<section class="m-sekt m-sekt-papper" id="yrken"><div class="m-bredd"><p class="m-ey">Personligt brev för ditt yrke</p><h2 class="m-h2">' + seo('H2') + 'Se brevet för ditt yrke i den mall du vill</h2><p class="m-varde">89 färdiga brev med rekryterarens kommentarer. Öppna ditt yrke och byt mall direkt på sidan.</p>' +
+        '<div style="margin-top:22px">' + sokRuta('brm') + '</div><ul class="yg-rad fyra" style="margin-top:22px">' + urval.map(function (s) { return '<li>' + yrkesKortEx(yrke(s), 'brev') + '</li>'; }).join('') + '</ul>' +
+        '<p style="margin-top:18px"><a class="m-tlank" href="#">Alla 89 exempel på personligt brev</a></p></div></section>';
+    }
+    var resten = utsnitt ? '' : '<section class="m-sekt"><div class="m-bredd"><p class="m-ey">Välja mall</p><h2 class="m-h2">' + seo('H2') + 'Så väljer du CV-mall</h2><div class="m-stubbe"><i style="width:92%"></i><i style="width:86%"></i><i style="width:60%"></i></div><p class="seo-not"><b>text</b><span>1 200–1 800 ord efter galleriet enligt planen, avsnitt 4A punkt 3.</span></p></div></section>' +
+      '<section class="m-sekt m-sekt-ton"><div class="m-bredd"><h2 class="m-h2">' + seo('H2') + 'Vanliga frågor om CV-mallar</h2><div class="m-faq"><div>Är CV-mallarna gratis?<i>+</i></div><div>Kan jag få mallen som Word-fil?<i>+</i></div><div>Finns brevet i samma design?<i>+</i></div></div></div></section>' + fot();
+    return '<div class="m-sida" data-p="' + typ + '">' + sidhuvud(cv ? 'cvm' : 'brm') + hjalte + galleri + yrkesdel + resten + '</div>';
+  }
+
+  function sidaHubb(typ, utsnitt) {
+    var cv = typ === 'cv';
+    var grupper = ['vard', 'service', 'logistik'].map(function (s, gi) {
+      var k = kat(s), yr = YRKEN.filter(function (y) { return y.kat === s && (y[typ] || y.cv); }).slice(0, 4);
+      return '<section class="yg"><div class="yg-huvud"><span class="ik-disk">' + ikon(s) + '</span><h2>' + seo('H2') + k.namn + ' <span>(' + k[typ] + ')</span></h2><a href="#">Alla ' + k[typ] + ' i ' + liten(k.kort) + '</a></div>' +
+        '<ul class="yg-rad">' + yr.map(function (y, i) { return '<li>' + yrkesKortEx(y, typ, { alt: gi === 0 && i === 0, seo: gi === 0 && i === 0 }) + '</li>'; }).join('') +
+        '<li class="yg-alla-li"><a class="yg-alla" href="#"><span class="ik-disk">' + ikon(s) + '</span><b>' + (k[typ] - yr.length) + ' yrken till</b><span>Alla i ' + liten(k.kort) + '</span></a></li></ul></section>';
+    });
+    if (utsnitt) grupper = grupper.slice(0, 1);
+    var ovr = ['utbildning', 'ekonomi', 'offentlig', 'tech', 'industri', 'hantverk', 'student'].map(function (s) {
+      var k = kat(s);
+      return '<li><span class="ik-disk">' + ikon(s) + '</span><div><h2 style="font-family:var(--disp);font-size:16.5px;line-height:1.2">' + k.namn + ' <span style="color:var(--ink-3);font-weight:600">(' + k[typ] + ')</span></h2><p>' + OVRIGA[s].map(function (n) { return '<a href="#">' + n + '</a>'; }).join(', ') + '</p></div></li>';
+    }).join('');
+    var hjalte = '<section class="m-hjalte"><div class="m-bredd">' + brod(['Hem', cv ? 'CV-exempel' : 'Personligt brev exempel']) +
+      '<h1>' + seo('H1') + (cv ? 'CV-exempel för 89 yrken' : 'Personligt brev exempel för 89 yrken') + '</h1>' +
+      '<p class="m-under">' + seo('unik text') + (cv ? 'Färdiga CV med rekryterarens kommentarer. <b>Varje yrke har också ett personligt brev</b>, skrivet av samma person.' : 'Färdiga brev med rekryterarens kommentarer. <b>Varje yrke har också ett CV</b>, för samma person, och du byter mall direkt på sidan.') + '</p>' +
+      '<div style="margin-top:18px">' + sokRuta(typ + 'h', { mork: true, etikett: 'Vilket yrke söker du?', oppen: !!utsnitt, varde: utsnitt ? 'sköt' : '' }) + '</div></div></section>';
+    var chips = '<div class="m-bredd" style="padding-top:18px">' + branschChips(typ, null, typ) + '<span class="ant">/' + (cv ? 'cv-exempel' : 'personligt-brev-exempel') + '/kategori/{bransch}</span></div>';
+    var resten = utsnitt ? '' : '<div class="m-bredd"><ul class="yg-ovr">' + ovr + '</ul><p class="seo-not"><b>länkar</b><span>Alla 89 yrken nås som textlänkar från hubben. Raderna är H2 per bransch, som korten ovan.</span></p></div>' +
+      '<section class="m-sekt" style="padding-top:20px"><div class="m-bredd"><p class="m-ey">Så ser ett bra CV ut</p><h2 class="m-h2">' + seo('H2') + 'Ett helt CV att läsa, med kommentarer</h2><div class="m-stubbe"><i style="width:90%"></i><i style="width:80%"></i><i style="width:66%"></i></div><p class="seo-not"><b>text</b><span>Planens avsnitt 4B punkt 4: ett allmänt exempel som text med kommentarer i marginalen.</span></p></div></section>' + fot();
+    return '<div class="m-sida" data-p="' + typ + '">' + sidhuvud('ex') + hjalte + chips + '<div class="m-bredd" style="padding-bottom:' + (utsnitt ? '30px' : '10px') + '">' + grupper.join('') + '</div>' + resten + '</div>';
+  }
+
+  var URVAL = ['linne', 'bjork', 'kalksten', 'koppar', 'granit', 'terrakotta'];
+  function urvalKnapp(typ, m, vald) {
+    var g = m.niva === 'gratis';
+    return '<li><button type="button" class="uv" data-mall="' + m.id + '" aria-pressed="' + (m.id === vald) + '"><img src="' + A + '/' + typ + '/' + m.id + '.webp" alt="" width="480" height="679"><span class="uv-namn">' + m.namn + '</span><span class="m-chip ' + (g ? 'm-chip-gratis' : 'm-chip-prem') + '">' + (g ? 'Gratis' : 'Premium') + '</span><span class="uv-fmt">' + (m.word ? 'PDF · Word' : 'PDF') + '</span></button></li>';
+  }
+  function sidaYrke(typ, mallId, blad) {
+    var m = mall(mallId), cv = typ === 'cv';
+    var y = yrke('underskoterska');
+    var h1 = cv ? 'CV för undersköterska: exempel och mall' : 'Personligt brev för undersköterska: exempel';
+    var hjalte = '<section class="y-hjalte"><div class="m-bredd">' + brod(['Hem', cv ? 'CV-exempel' : 'Personligt brev exempel', 'Vård och omsorg', 'Undersköterska']) + seo('BreadcrumbList') +
+      '<div class="y-rad"><div><div class="y-titel"><span class="ik-disk">' + ikon('underskoterska') + '</span><div><p class="m-ey">Vård och omsorg</p><h1 class="y-h1">' + seo('H1') + h1 + '</h1></div></div>' +
+      '<p class="m-under y-under">' + seo('unik text') + (cv ? 'Lisa har fem år i geriatrik och hemtjänst. Så skriver du delegeringar, patientvolymer och certifikat så att enhetschefen ser dem direkt.' : 'Lisa söker undersköterska inom geriatrik. Brevet visar omvårdnad med konkreta exempel i stället för egenskaper.') + '</p>' +
+      '<div class="y-knappar"><a class="m-knapp" href="#" data-hero-knapp>Använd exemplet' + PIL + '</a><a class="m-tlank y-tl" href="#mallar">Se mallarna</a></div>' +
+      '<span class="ant" data-hero-href>' + anvandHref(typ, m) + '</span>' +
+      '<p class="y-tillit"><span class="y-av" aria-hidden="true"></span><span>Granskad av <b class="plats">namn, rekryterare</b> · Senast uppdaterad <time datetime="2026-12-14">14 december 2026</time></span></p></div>' +
+      '<div class="y-vx"><nav class="vx" aria-label="Dokument"><a href="#" data-vaxel="cv"' + (cv ? ' aria-current="page"' : '') + '>' + CVIK + 'CV</a><a href="#" data-vaxel="brev"' + (!cv ? ' aria-current="page"' : '') + '>' + BREVIK + 'Personligt brev</a></nav><p class="vx-person">Samma person i båda: <b>Lisa Andersson</b></p><span class="ant">/' + (cv ? 'personligt-brev-exempel' : 'cv-exempel') + '/underskoterska?mall=' + m.id + '</span></div></div></div></section>';
+    var noter = '<div class="nt"><p class="m-ey">' + seo('unik text') + 'Rekryterarens kommentarer</p>' + NOTER[typ].map(function (n, i) { return '<div class="nt-k"><i>' + (i + 1) + '</i><div><b>' + n[0] + '</b><span>' + n[1] + '</span></div></div>'; }).join('') + '</div>';
+    var valkort = '<div class="vk"><div class="vk-vald"><img data-vk-bild src="' + A + '/' + typ + '/' + m.id + '.webp" alt="" width="480" height="679"><div><p class="m-ey">Vald mall</p><b data-vk-namn>' + m.namn + ' ' + chip(m) + '</b><small data-vk-stil>' + m.kort + ' · ' + (m.word ? 'PDF och Word' : 'PDF') + '</small></div></div>' +
+      '<a class="m-knapp m-knapp-bred" href="#" data-vk-knapp>' + anvandText(typ, m) + '</a><span class="ant" data-vk-href>' + anvandHref(typ, m) + '</span>' +
+      '<p class="vk-arlig" data-vk-arlig>' + arligRad(typ, m) + '</p></div>';
+    var panel = '<section class="mp" id="mallar"><p class="m-ey">Mallarna</p><h2>' + seo('H2') + (cv ? 'CV-mall för undersköterska' : 'Personligt brev mall för undersköterska') + '</h2>' +
+      '<p class="mp-text">Alla 40 mallar passar. Klicka så byts ' + (cv ? 'CV:t' : 'brevet') + ' till vänster.</p>' +
+      '<ul class="mp-urval">' + URVAL.map(function (id) { return urvalKnapp(typ, mall(id), m.id); }).join('') + '</ul>' +
+      '<button type="button" class="mp-alla" data-alla aria-expanded="false">Visa alla 40 mallar</button>' +
+      '<div class="mp-allt" data-allt hidden>' + remFilter(typ) + remSpar(typ, m.id) + '</div>' + valkort + '</section>';
+    var stage = '<section class="ys"><div class="m-bredd ys-grid"><div><div class="ys-bord" data-papper>' + dok(typ, m.id) + '</div>' +
+      '<p class="ys-fot"><span>' + (cv ? 'Exempel-CV' : 'Exempelbrev') + '</span><span>En A4</span><span>' + (cv ? 'Två jobb, en utbildning' : 'Cirka 330 ord') + '</span></p>' +
+      '<p class="seo-not"><b>text</b><span>Exemplet är riktig text i serverns HTML, ritad med mallmotorns HTML. Mallbytet ändrar bara utseendet.</span></p></div>' +
+      '<div class="ys-sida">' + panel + noter + '</div></div></section>';
+    var unikt = cv ?
+      '<section class="m-sekt m-sekt-papper"><div class="m-bredd yb">' +
+        '<div class="yb-blk yb-bred"><h2>' + seo('H2') + 'Det här letar rekryteraren efter hos en undersköterska</h2><ul class="yb-tips"><li><b>Aktiva delegeringar i klartext</b><span>Insulin, PEG-sondmatning, subkutana injektioner. Skriv vilka du har och när de förnyades.</span></li><li><b>Patientvolymer och arbetsplatser</b><span>Hur många brukare per pass visar erfarenheten bättre än antal år.</span></li><li><b>Certifikat med utgångsdatum</b><span>HLR, Akta Ryggen och basala hygienrutiner med årtal.</span></li></ul></div>' +
+        '<div class="yb-blk"><h2>' + seo('H2') + 'Kompetenser i ett CV för undersköterska</h2><ul class="yb-chips"><li>ADL-stöd</li><li>Personcentrerad vård</li><li>Demensvård och BPSD</li><li>Palliativ omvårdnad</li><li>Sårvård</li><li>Medicinsk delegering</li><li>Dokumentation</li><li>Tvärprofessionellt samarbete</li></ul></div>' +
+        '<div class="yb-blk"><h2>' + seo('H2') + 'Termer och system för undersköterskor</h2><dl class="yb-term"><div><dt>Cosmic</dt><dd>Journalsystem i regional slutenvård</dd></div><div><dt>Procapita</dt><dd>Kommunal äldreomsorg och hemtjänst</dd></div><div><dt>IBIC</dt><dd>Individens behov i centrum</dd></div><div><dt>SoL och HSL</dt><dd>Socialtjänstlagen, hälso- och sjukvårdslagen</dd></div></dl></div>' +
+        '<div class="yb-blk"><h2>' + seo('H2') + 'Utbildningsvägar till undersköterska</h2><ol class="yb-steg"><li><b>Vård- och omsorgsprogrammet</b><span>Gymnasiet, tre år</span></li><li><b>Komvux</b><span>För vuxna som byter yrke</span></li><li><b>Skyddad yrkestitel</b><span>Bevis från Socialstyrelsen</span></li></ol></div>' +
+        '<div class="yb-blk"><h2>' + seo('H2') + 'Typiska arbetsgivare för undersköterskor</h2><ul class="yb-ag"><li><b>Kommunen</b><span>Hemtjänst, vård- och omsorgsboenden, LSS</span></li><li><b>Regionen</b><span>Sjukhus, akutmottagningar, geriatrik</span></li><li><b>Privat vård och bemanning</b><span>Äldreboenden, hemtjänstutförare</span></li></ul></div>' +
+        '<div class="yb-blk yb-jk"><div><h2>' + seo('H2') + 'Var jobben för undersköterskor finns</h2><p>Lediga jobb och lön per län ur Jobbkartan.</p><a class="m-tlank" href="#">Öppna Jobbkartan för undersköterska</a></div><div class="jk-rutor" aria-hidden="true">' + [5, 3, 2, 4, 1, 2, 3, 5, 4, 2, 1, 3, 2, 4, 3, 1, 2, 3, 2, 1, 1].map(function (v) { return '<i style="opacity:' + (0.25 + v * 0.15) + '"></i>'; }).join('') + '</div></div>' +
+        '<p class="seo-not yb-bred"><b>unik text</b><span>Inflyttat från /cv-mallar/underskoterska (yrkesmall-content.ts), omskrivet utan dubbletter. Varje block har yrket i sin H2. Jobbkartans rutor är en illustration; på sajten är det riktiga tal ur SCB.</span></p>' +
+      '</div></section>' :
+      '<section class="m-sekt m-sekt-papper"><div class="m-bredd"><p class="m-ey">Skrivtips</p><h2 class="m-h2">' + seo('H2') + 'Så skriver du ett personligt brev som undersköterska</h2><div class="m-stubbe"><i style="width:88%"></i><i style="width:74%"></i></div><p class="seo-not"><b>unik text</b><span>Tipsen med före och efter, som i dag. Yrkesfakta om kompetenser och arbetsgivare står på CV-sidan, inte här.</span></p></div></section>';
+    var faq = '<section class="m-sekt m-sekt-ton"><div class="m-bredd"><h2 class="m-h2">' + seo('H2') + seo('FAQPage') + (cv ? 'Vanliga frågor om CV för undersköterska' : 'Vanliga frågor om personligt brev för undersköterska') + '</h2><div class="m-faq">' +
+      (cv ? '<div>Hur skriver jag delegeringar i CV:t?<i>+</i></div><div>Ska jag ha foto i CV:t för vården?<i>+</i></div><div>Vad skriver jag om jag saknar erfarenhet av geriatrik?<i>+</i></div><div>Vilka certifikat vill arbetsgivarna se?<i>+</i></div>' : '<div>Vad ska stå i första stycket?<i>+</i></div><div>Hur visar jag empati utan att skriva "empatisk"?<i>+</i></div><div>Hur långt ska brevet vara?<i>+</i></div><div>Ska jag nämna arbetsgivarens värderingar?<i>+</i></div>') + '</div></div></section>';
+    var annan = cv ? 'brev' : 'cv';
+    var hela = '<section class="m-sekt"><div class="m-bredd ha"><div><p class="m-ey">Hela ansökan</p><h2 class="m-h2">' + seo('H2') + 'CV och brev för samma undersköterska</h2><p class="m-varde">Lisa Anderssons CV och hennes brev till samma tjänst, i samma design. Läs dem tillsammans så ser du hur de delar upp jobbet.</p><p><a class="m-tlank" href="#">' + (cv ? 'Personligt brev för undersköterska' : 'CV för undersköterska') + PIL + '</a></p></div>' +
+      '<figure class="ha-bilder"><img src="' + A + '/' + typ + '/linne.webp" alt="" width="480" height="679" class="a"><img src="' + A + '/' + annan + '/linne.webp" alt="" width="480" height="679" class="b"><figcaption class="seo-not"><b>alt</b><span>Bilderna ritas av PDF-motorn med Lisas text (webp, fasta mått): "' + (cv ? 'CV-exempel undersköterska' : 'Personligt brev exempel undersköterska') + '" och "' + (cv ? 'Personligt brev exempel undersköterska' : 'CV-exempel undersköterska') + '". Den första är Articles image och står i bildsajtkartan. Skissen visar mallens miniatyrer.</span></figcaption></figure></div></section>';
+    var fler = '<section class="m-sekt m-sekt-papper"><div class="m-bredd"><div class="yg-huvud" style="margin:0"><span class="ik-disk">' + ikon('vard') + '</span><h2>' + seo('H2') + (cv ? 'CV för fler yrken i vård och omsorg' : 'Personligt brev för fler yrken i vård och omsorg') + '</h2></div><ul class="yg-rad tre">' + ['sjukskoterska', 'lakare', 'personlig-assistent', 'barnmorska', 'fysioterapeut'].map(function (s) { return '<li>' + yrkesKortEx(yrke(s), typ) + '</li>'; }).join('') + '<li class="yg-alla-li"><a class="yg-alla" href="#"><span class="ik-disk">' + ikon('vard') + '</span><b>Alla 17 i vård och omsorg</b><span>Kategorisidan</span></a></li></ul><p class="seo-not"><b>länkar</b><span>Sex yrken i samma kategori med ankartexten "' + (cv ? 'CV för {yrke}' : 'Personligt brev {yrke}') + '". Brödsmulan länkar upp till kategorisidan.</span></p></div></section>';
+    var dock = '<div class="dock" data-dock><div class="dock-rad"><img data-dock-bild src="' + A + '/' + typ + '/' + m.id + '.webp" alt="" width="480" height="679"><div><b data-dock-namn>' + m.namn + ' ' + chip(m) + '</b><small>' + (cv ? 'CV:t' : 'Brevet') + ' visas i den här mallen</small></div><button type="button" class="m-knapp m-knapp-vit" data-oppna-blad>Byt mall</button></div><a class="m-knapp m-knapp-bred" href="#" data-dock-knapp>' + anvandText(typ, m) + '</a></div>';
+    var bladet = '<div class="blad" data-blad' + (blad ? '' : ' hidden') + '><div class="blad-topp"><b>Byt mall<small>' + ANTAL + ' mallar</small></b><button type="button" class="blad-stang" data-stang-blad aria-label="Stäng">' + KRYSS + '</button></div>' + remFilter(typ) + remSpar(typ, m.id) + '<p class="vk-arlig" data-blad-arlig>' + arligRad(typ, m) + '</p><a class="m-knapp m-knapp-bred" href="#" data-blad-knapp>' + anvandText(typ, m) + '</a></div>';
+    return '<div class="m-sida" data-p="' + typ + '" data-yrke-sida data-typ="' + typ + '" data-mall="' + m.id + '">' + sidhuvud('ex') + hjalte + stage + unikt + faq + hela + fler + fot() + dock + bladet + '</div>';
+  }
+
+  /* ================= interaktion ================= */
+  function filtreraRem(rot, id) {
+    rot.querySelectorAll('[data-rf]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-rf') === id)); });
+    rot.querySelectorAll('.rem-m').forEach(function (k) { k.hidden = !(id === 'alla' || k.getAttribute('data-f').split(' ').indexOf(id) >= 0); });
+  }
+  function valjMall(sida, id) {
+    var typ = sida.getAttribute('data-typ'), m = mall(id);
+    sida.setAttribute('data-mall', id);
+    var bord = sida.querySelector('[data-papper]');
+    var gammal = bord.querySelector('.dk');
+    gammal.classList.add('byter');
+    setTimeout(function () { gammal.outerHTML = dok(typ, id); skalaAlla(); }, 120);
+    sida.querySelectorAll('[data-mall].rem-m, [data-mall].uv').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mall') === id)); });
+    var t = anvandText(typ, m), src = A + '/' + typ + '/' + id + '.webp';
+    function satt(sel, fn) { var el = sida.querySelector(sel); if (el) fn(el); }
+    satt('[data-vk-namn]', function (el) { el.innerHTML = m.namn + ' ' + chip(m); });
+    satt('[data-vk-stil]', function (el) { el.textContent = m.kort + ' · ' + (m.word ? 'PDF och Word' : 'PDF'); });
+    satt('[data-vk-bild]', function (el) { el.src = src; });
+    satt('[data-vk-knapp]', function (el) { el.textContent = t; });
+    satt('[data-vk-href]', function (el) { el.textContent = anvandHref(typ, m); });
+    satt('[data-hero-href]', function (el) { el.textContent = anvandHref(typ, m); });
+    satt('[data-vk-arlig]', function (el) { el.innerHTML = arligRad(typ, m); });
+    satt('[data-dock-namn]', function (el) { el.innerHTML = m.namn + ' ' + chip(m); });
+    satt('[data-dock-bild]', function (el) { el.src = src; });
+    satt('[data-dock-knapp]', function (el) { el.textContent = t; });
+    satt('[data-blad-arlig]', function (el) { el.innerHTML = arligRad(typ, m); });
+    satt('[data-blad-knapp]', function (el) { el.textContent = t; });
+  }
+  function kopplaYrke(rot, w) {
+    var sida = rot.querySelector('[data-yrke-sida]');
+    var telefon = w < 900;
+    if (!telefon) { sida.querySelector('[data-dock]').remove(); sida.querySelector('[data-blad]').remove(); }
+    sida.addEventListener('click', function (e) {
+      var a = e.target.closest('a'); if (a) e.preventDefault();
+      var b = e.target.closest('[data-mall]');
+      if (b && (b.classList.contains('rem-m') || b.classList.contains('uv'))) { valjMall(sida, b.getAttribute('data-mall')); return; }
+      var f = e.target.closest('[data-rf]');
+      if (f) { filtreraRem(f.closest('.mp-allt, .blad'), f.getAttribute('data-rf')); return; }
+      var v = e.target.closest('[data-vaxel]');
+      if (v) { var ny = v.getAttribute('data-vaxel'); if (ny !== sida.getAttribute('data-typ')) { rot.innerHTML = sidaYrke(ny, sida.getAttribute('data-mall'), false); kopplaYrke(rot, w); placeraDock(rot, w); skalaAlla(); } return; }
+      var al = e.target.closest('[data-alla]');
+      if (al) {
+        if (telefon) { sida.querySelector('[data-blad]').hidden = false; placeraDock(rot, w); return; }
+        var allt = sida.querySelector('[data-allt]'); allt.hidden = !allt.hidden; al.setAttribute('aria-expanded', String(!allt.hidden)); al.textContent = allt.hidden ? 'Visa alla 40 mallar' : 'Visa färre'; skalaAlla(); return;
+      }
+      if (e.target.closest('[data-oppna-blad]')) { sida.querySelector('[data-blad]').hidden = false; placeraDock(rot, w); return; }
+      if (e.target.closest('[data-stang-blad]')) { sida.querySelector('[data-blad]').hidden = true; return; }
+    });
+  }
+  function placeraDock(rot, w) {
+    var sida = rot.querySelector('[data-yrke-sida]'); if (!sida) return;
+    var ram = rot.closest('.ram');
+    var h = ram && ram.hasAttribute('data-h') ? +ram.getAttribute('data-h') : 915;
+    var d = sida.querySelector('[data-dock]'), bl = sida.querySelector('[data-blad]');
+    var fast = ram && ram.hasAttribute('data-h');
+    var rull = ram && ram.hasAttribute('data-rull') ? +ram.getAttribute('data-rull') : 0;
+    sida.style.marginTop = rull ? -rull + 'px' : ''; h += rull;
+    if (d) { d.style.top = ((fast ? h : 1830) - d.offsetHeight) + 'px'; d.classList.toggle('dock-sen', !fast); }
+    sida.querySelectorAll('.rem-spar').forEach(function (sp) { var v = sp.querySelector('[aria-pressed="true"]'); if (v && !sp.dataset.flyttad) { sp.scrollLeft = Math.max(0, v.offsetLeft - sp.offsetLeft - 40); sp.dataset.flyttad = 1; } });
+    if (bl) { bl.style.bottom = 'auto'; bl.style.top = (h - bl.offsetHeight) + 'px'; }
+  }
+  function kopplaGalleri(rot) {
+    rot.addEventListener('click', function (e) {
+      var a = e.target.closest('a'); if (a) e.preventDefault();
+      var f = e.target.closest('[data-filter]');
+      if (f) {
+        var id = f.getAttribute('data-filter');
+        rot.querySelectorAll('[data-filter]').forEach(function (x) { x.setAttribute('aria-current', String(x === f)); });
+        rot.querySelectorAll('.m-nat .mk').forEach(function (k) { k.hidden = !(id === 'alla' || k.getAttribute('data-f').split(' ').indexOf(id) >= 0); });
+        skalaAlla();
+      }
+    });
+  }
+
+  /* ================= ramarna och skalningen ================= */
+  var RAMAR = [];
+  document.querySelectorAll('.ram').forEach(function (ram) {
+    var w = +ram.getAttribute('data-w');
+    var inner = document.createElement('div'); inner.className = 'ram-inner'; inner.style.width = w + 'px';
+    ram.appendChild(inner);
+    var typ = ram.getAttribute('data-ram'), dt = ram.getAttribute('data-typ'), ut = ram.hasAttribute('data-utsnitt');
+    if (typ === 'system') { inner.innerHTML = sidaSystem(); inner.addEventListener('click', function (e) { if (e.target.closest('a')) e.preventDefault(); }); }
+    else if (typ === 'mallar') { inner.innerHTML = sidaMallar(dt, ut); kopplaGalleri(inner); }
+    else if (typ === 'hubb') { inner.innerHTML = sidaHubb(dt, ut); inner.addEventListener('click', function (e) { if (e.target.closest('a')) e.preventDefault(); }); }
+    else if (typ === 'yrke') { inner.innerHTML = sidaYrke(dt, ram.getAttribute('data-mall'), ram.hasAttribute('data-blad')); kopplaYrke(inner, w); }
+    if (ram.hasAttribute('data-h')) inner.style.height = ram.getAttribute('data-h') + 'px';
+    if (ram.getAttribute('data-veck')) inner.insertAdjacentHTML('beforeend', '<div class="veck" style="top:915px"><span>Vecket, Pixel 7 (915 px)</span></div>');
+    RAMAR.push({ ram: ram, inner: inner, w: w });
+  });
+  function skalaAlla() {
+    RAMAR.forEach(function (r) {
+      if (!r.ram.offsetParent) return;
+      if (r.ram.getAttribute('data-ram') === 'yrke' && r.w < 900) placeraDock(r.inner, r.w);
+      var s = Math.min(1, r.ram.clientWidth / r.w);
+      r.inner.style.transform = 'scale(' + s + ')';
+      r.ram.style.height = Math.ceil(r.inner.offsetHeight * s) + 'px';
+    });
+  }
+  if (window.ResizeObserver) { var ro = new ResizeObserver(function () { skalaAlla(); }); RAMAR.forEach(function (r) { ro.observe(r.ram); }); }
+  window.addEventListener('resize', skalaAlla);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(skalaAlla);
+  document.querySelectorAll('img').forEach(function (i) { i.addEventListener('load', skalaAlla); });
+
+  /* ================= ikonfamiljen ================= */
+  var ik = KATEGORIER.map(function (k) { return '<div class="s-ikon br"><div class="duo"><span class="ik-disk" data-p="cv">' + ikon(k.slug) + '</span><span class="ik-disk" data-p="brev">' + ikon(k.slug) + '</span></div><b>' + k.namn + '</b><span>Bransch · ' + k.cv + ' yrken</span></div>'; });
+  Object.keys(GL).forEach(function (g) {
+    var y = YRKEN.filter(function (x) { return x.gl === g; })[0];
+    ik.push('<div class="s-ikon"><div class="duo"><span class="ik-disk" data-p="cv">' + ikon(g) + '</span><span class="ik-disk" data-p="brev">' + ikon(g) + '</span></div><b>' + (y ? y.yrke : g) + '</b><span>' + (y ? kat(y.kat).kort : '') + '</span></div>');
+  });
+  document.getElementById('ikonlista').innerHTML = ik.join('');
+
+  /* ================= flödet ================= */
+  var FIK = {
+    sok: sv('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>'),
+    hubb: sv('<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>'),
+    yrke: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + GL.underskoterska.replace(/class="[fv]"/g, '') + '</svg>',
+    byt: sv('<rect x="3" y="4" width="7" height="10" rx="1.5"/><rect x="14" y="4" width="7" height="10" rx="1.5"/><path d="M6.5 18h11M14.5 15l3 3-3 3"/>'),
+    anv: sv('<path d="M5 12h14M13 6l6 6-6 6"/>', 2.8),
+    flode: sv('<path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l3 3-3 3"/>'),
+    konto: sv('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
+    prem: sv('<path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 16.4 6.6 19.4l1.2-6L3.3 9.3l6.1-.7z"/>')
+  };
+  var STEG = [
+    { ik: "sok", rub: "Sök på Google", text: "\"cv undersköterska\", \"personligt brev undersköterska\", \"cv mall\". Yrkesfrågorna landar direkt på yrkessidan, huvudorden på hubben eller galleriet. Bildsöket visar exemplets bild.", gren: [["Huvudord", "Hubben (/cv-exempel) eller galleriet (/cv-mallar)"], ["Yrke i sökningen", "Direkt till yrkessidan, steg 3. Den äger cv, cv exempel och cv mall för yrket"]] },
+    { ik: "hubb", rub: "Hubb eller galleri", text: "Söker sitt yrke eller klickar på branschen. Kortet visar yrket med illustration, synonymer och att både CV och brev finns.", kod: "/cv-exempel · /personligt-brev-exempel · /cv-mallar · /personligt-brev-mallar", gren: [["Se exemplet", "Till yrkessidan, steg 3"], ["Använd mallen", "På yrkeskortet eller mallkortet: rakt in i steg 6 med yrke eller mall valt"]] },
+    { ik: "yrke", rub: "Yrkessidan", text: "Ser H1, en mening, knappen och början av exemplet utan att rulla. Läser exemplet och rekryterarens kommentarer; växeln byter till brevet för samma person." },
+    { ik: "byt", rub: "Byter mall på plats", text: "Sex miniatyrer syns direkt, Linne och Björk först, och alla 40 en knapptryckning bort. Exemplet byts där det står; raden under knappen säger vad som är gratis." },
+    { ik: "anv", rub: "Använd exemplet i Koppar", text: "Knappen bär mall, yrke och för CV:t exemplets rubriker in i byggaren. Här räknar vi aktiveringen.", kod: "/verktyg/skapa-cv/start?mall=koppar&yrke=underskoterska&rubriker=exempel · /skapa-brev/start?yrke=underskoterska&mall=koppar", k: "Konvertering 1: in i flödet" },
+    { ik: "flode", rub: "Flödet, som koden gör i dag", text: "CV: byggaren med mallen och rubrikerna, du fyller i och ser ditt CV i mallen. Brev, utloggad: tjänst, arbetsgivare och din erfarenhet (minst 200 tecken), annonsen valfri; första stycket kommer direkt. Brev, inloggad: annonsen krävs och ditt CV används. Inget nytt att bygga." },
+    { ik: "konto", rub: "Gratiskonto", text: "Brev: hela förslaget, sedan ändrar du allt fritt och sparar; Linne och Björk är gratis att skriva och spara i. CV: Linne och Björk laddas ner gratis, en fil per konto.", k: "Konvertering 2: konto" },
+    { ik: "prem", rub: "Premium", text: "Nedladdning av brevet (Premium i alla mallar), CV i en Premiummall eller fler CV-filer. Köpsteget visar mallen hen valde på yrkessidan.", k: "Konvertering 3: köp" }
+  ];
+  document.getElementById('flode').innerHTML = STEG.map(function (s, i) {
+    return '<div class="fl-steg' + (s.k ? ' k' : '') + '"><span class="fl-ik">' + FIK[s.ik] + '</span><div class="fl-kort"><h3>' + (i + 1) + '. ' + s.rub + (s.k ? ' <span class="fl-kmark">' + s.k + '</span>' : '') + '</h3><p>' + s.text + '</p>' + (s.kod ? '<p><code>' + s.kod + '</code></p>' : '') +
+      (s.gren ? '<div class="fl-gren">' + s.gren.map(function (g) { return '<div><b>' + g[0] + '</b>' + g[1] + '</div>'; }).join('') + '</div>' : '') + '</div></div>';
+  }).join('');
+
+  /* ================= verktyg och flikar ================= */
+  document.body.classList.add('visa-seo');
+  document.body.setAttribute('data-vy', 'bada');
+  document.getElementById('visa-seo').addEventListener('change', function (e) { document.body.classList.toggle('visa-seo', e.target.checked); skalaAlla(); });
+  document.querySelectorAll('.s-vyval button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.s-vyval button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      document.body.setAttribute('data-vy', b.getAttribute('data-vy'));
+      skalaAlla();
+    });
+  });
+  var DELAR = ['a', 'b', 'c', 'd', 'e', 'f'];
+  function visaDel() {
+    var h = (location.hash || '#a').slice(1);
+    if (DELAR.indexOf(h) < 0) h = 'a';
+    document.querySelectorAll('[data-del]').forEach(function (s) { s.hidden = s.getAttribute('data-del') !== h; });
+    document.querySelectorAll('[data-flik]').forEach(function (a) { if (a.getAttribute('data-flik') === h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    skalaAlla();
+  }
+  window.addEventListener('hashchange', visaDel);
+  visaDel();
+})();
+</script>
