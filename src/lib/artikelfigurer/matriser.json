@@ -763,5 +763,434 @@
   "misstagGranskas": [
    5
   ]
+ },
+ {
+  "id": "matrislogik-u1",
+  "title": "Antal streck från mitten",
+  "rule": "Strecken går ut från mitten och sitter alltid på samma platser. Varje rad och varje kolumn har exakt en figur med två, en med tre och en med fyra streck.",
+  "difficulty": 1,
+  "family": "latin-antal",
+  "grid": [
+   [
+    {
+     "kind": "ray",
+     "rays": [
+      0,
+      2,
+      4,
+      6
+     ]
+    },
+    {
+     "kind": "ray",
+     "rays": [
+      0,
+      2,
+      4
+     ]
+    },
+    {
+     "kind": "ray",
+     "rays": [
+      0,
+      4
+     ]
+    }
+   ],
+   [
+    {
+     "kind": "ray",
+     "rays": [
+      0,
+      2,
+      4
+     ]
+    },
+    {
+     "kind": "ray",
+     "rays": [
+      0,
+      4
+     ]
+    },
+    {
+     "kind": "ray",
+     "rays": [
+      0,
+      2,
+      4,
+      6
+     ]
+    }
+   ],
+   [
+    {
+     "kind": "ray",
+     "rays": [
+      0,
+      4
+     ]
+    },
+    {
+     "kind": "ray",
+     "rays": [
+      0,
+      2,
+      4,
+      6
+     ]
+    },
+    null
+   ]
+  ],
+  "options": [
+   {
+    "kind": "ray",
+    "rays": [
+     0,
+     4
+    ]
+   },
+   {
+    "kind": "ray",
+    "rays": [
+     0,
+     2,
+     4
+    ]
+   },
+   {
+    "kind": "ray",
+    "rays": [
+     0,
+     2,
+     4,
+     6
+    ]
+   },
+   {
+    "kind": "ray",
+    "rays": [
+     0,
+     1,
+     2,
+     4,
+     6
+    ]
+   },
+   {
+    "kind": "ray",
+    "rays": [
+     0
+    ]
+   },
+   {
+    "kind": "ray",
+    "rays": [
+     1,
+     3,
+     5
+    ]
+   }
+  ],
+  "correctAnswer": 1,
+  "misstag": [
+   "Tredje raden och tredje kolumnen har redan en med två streck.",
+   "",
+   "Tredje raden och tredje kolumnen har redan en med fyra streck.",
+   "Matrisen har ingen med fem streck.",
+   "Matrisen har ingen med ett streck.",
+   "Strecken sitter på andra platser än i matrisen."
+  ],
+  "recept": "v7g-3c-lant-04",
+  "beskrivning": "Matris med tre rader och tre kolumner, den nedre högra rutan är tom. Figurerna är streck som går ut från en mittpunkt, åt samma håll som visarna på en klocka. Rad ett: fyra streck mot tolv, tre, sex och nio; tre streck mot tolv, tre och sex; två streck mot tolv och sex. Rad två: tre streck mot tolv, tre och sex; två streck mot tolv och sex; fyra streck mot tolv, tre, sex och nio. Rad tre: två streck mot tolv och sex; fyra streck mot tolv, tre, sex och nio; tom. Alternativ A: två streck mot tolv och sex. B: tre streck mot tolv, tre och sex. C: fyra streck mot tolv, tre, sex och nio. D: fem streck mot tolv, halv två, tre, sex och nio. E: ett streck mot tolv. F: tre streck mot halv två, halv fem och halv åtta."
+ },
+ {
+  "id": "matrislogik-u2",
+  "title": "Grundformen i rader och kolumner",
+  "rule": "Alla figurer är ofyllda och har en prick. Varje rad och varje kolumn har exakt en cirkel, en kvadrat och en triangel.",
+  "difficulty": 1,
+  "family": "latin-form",
+  "grid": [
+   [
+    {
+     "kind": "stack",
+     "base": "square",
+     "symbol": "dot",
+     "baseFill": "none"
+    },
+    {
+     "kind": "stack",
+     "base": "triangle",
+     "symbol": "dot",
+     "baseFill": "none"
+    },
+    {
+     "kind": "stack",
+     "base": "circle",
+     "symbol": "dot",
+     "baseFill": "none"
+    }
+   ],
+   [
+    {
+     "kind": "stack",
+     "base": "triangle",
+     "symbol": "dot",
+     "baseFill": "none"
+    },
+    {
+     "kind": "stack",
+     "base": "circle",
+     "symbol": "dot",
+     "baseFill": "none"
+    },
+    {
+     "kind": "stack",
+     "base": "square",
+     "symbol": "dot",
+     "baseFill": "none"
+    }
+   ],
+   [
+    {
+     "kind": "stack",
+     "base": "circle",
+     "symbol": "dot",
+     "baseFill": "none"
+    },
+    {
+     "kind": "stack",
+     "base": "square",
+     "symbol": "dot",
+     "baseFill": "none"
+    },
+    null
+   ]
+  ],
+  "options": [
+   {
+    "kind": "stack",
+    "base": "circle",
+    "symbol": "dot",
+    "baseFill": "none"
+   },
+   {
+    "kind": "stack",
+    "base": "square",
+    "symbol": "dot",
+    "baseFill": "none"
+   },
+   {
+    "kind": "stack",
+    "base": "diamond",
+    "symbol": "dot",
+    "baseFill": "none"
+   },
+   {
+    "kind": "stack",
+    "base": "triangle",
+    "symbol": "dot",
+    "baseFill": "none"
+   },
+   {
+    "kind": "stack",
+    "base": "triangle",
+    "symbol": "plus",
+    "baseFill": "none"
+   },
+   {
+    "kind": "stack",
+    "base": "triangle",
+    "symbol": "dot",
+    "baseFill": "black"
+   }
+  ],
+  "correctAnswer": 3,
+  "misstag": [
+   "Tredje raden och tredje kolumnen har redan en cirkel.",
+   "Tredje raden och tredje kolumnen har redan en kvadrat.",
+   "Matrisen har ingen romb.",
+   "",
+   "Grundformen stämmer, men alla figurer har en prick.",
+   "Grundformen stämmer, men alla figurer är ofyllda."
+  ],
+  "recept": "v7g-3c-lform-03",
+  "beskrivning": "Matris med tre rader och tre kolumner, den nedre högra rutan är tom. Figurerna är ofyllda grundformer med en prick i mitten. Rad ett: kvadrat, triangel, cirkel. Rad två: triangel, cirkel, kvadrat. Rad tre: cirkel, kvadrat, tom. Alternativ A: ofylld cirkel med prick. B: ofylld kvadrat med prick. C: ofylld romb med prick. D: ofylld triangel med prick. E: ofylld triangel med plustecken. F: svart triangel med prick."
+ },
+ {
+  "id": "matrislogik-u3",
+  "title": "Former kring linjen",
+  "rule": "Kvadraten flyttar ett steg åt höger och byter sida om linjen för varje ruta. Kommer en form till kanten fortsätter den från andra sidan. Varje rad börjar förskjuten mot raden ovanför. Sidbytet följer läsordningen, uppifrån och ner.",
+  "difficulty": 2,
+  "family": "tva-rorelser",
+  "grid": [
+   [
+    {
+     "kind": "balanceline",
+     "items": [
+      {
+       "posX": 1,
+       "side": "above",
+       "shape": "square"
+      }
+     ]
+    },
+    {
+     "kind": "balanceline",
+     "items": [
+      {
+       "posX": 2,
+       "side": "below",
+       "shape": "square"
+      }
+     ]
+    },
+    {
+     "kind": "balanceline",
+     "items": [
+      {
+       "posX": 0,
+       "side": "above",
+       "shape": "square"
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "kind": "balanceline",
+     "items": [
+      {
+       "posX": 2,
+       "side": "below",
+       "shape": "square"
+      }
+     ]
+    },
+    {
+     "kind": "balanceline",
+     "items": [
+      {
+       "posX": 0,
+       "side": "above",
+       "shape": "square"
+      }
+     ]
+    },
+    {
+     "kind": "balanceline",
+     "items": [
+      {
+       "posX": 1,
+       "side": "below",
+       "shape": "square"
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "kind": "balanceline",
+     "items": [
+      {
+       "posX": 0,
+       "side": "above",
+       "shape": "square"
+      }
+     ]
+    },
+    {
+     "kind": "balanceline",
+     "items": [
+      {
+       "posX": 1,
+       "side": "below",
+       "shape": "square"
+      }
+     ]
+    },
+    null
+   ]
+  ],
+  "options": [
+   {
+    "kind": "balanceline",
+    "items": [
+     {
+      "posX": 1,
+      "side": "above",
+      "shape": "square"
+     }
+    ]
+   },
+   {
+    "kind": "balanceline",
+    "items": [
+     {
+      "posX": 0,
+      "side": "above",
+      "shape": "square"
+     }
+    ]
+   },
+   {
+    "kind": "balanceline",
+    "items": [
+     {
+      "posX": 2,
+      "side": "below",
+      "shape": "square"
+     }
+    ]
+   },
+   {
+    "kind": "balanceline",
+    "items": [
+     {
+      "posX": 1,
+      "side": "below",
+      "shape": "square"
+     }
+    ]
+   },
+   {
+    "kind": "balanceline",
+    "items": [
+     {
+      "posX": 2,
+      "side": "above",
+      "shape": "square"
+     },
+     {
+      "posX": 1,
+      "side": "above",
+      "shape": "circle",
+      "fill": "gray"
+     }
+    ]
+   },
+   {
+    "kind": "balanceline",
+    "items": [
+     {
+      "posX": 2,
+      "side": "above",
+      "shape": "square"
+     }
+    ]
+   }
+  ],
+  "correctAnswer": 5,
+  "misstag": [
+   "Kvadraten har inte flyttat.",
+   "Kvadraten har flyttat åt fel håll.",
+   "Kvadraten har inte bytt sida om linjen.",
+   "Kvadraten har inte flyttat och har inte bytt sida om linjen.",
+   "Kvadraten står rätt, men det ska inte finnas någon cirkel här.",
+   ""
+  ],
+  "recept": "v7g-3c-tva-03",
+  "beskrivning": "Matris med tre rader och tre kolumner, den nedre högra rutan är tom. Figurerna är en vågrät linje med en kvadrat ovanför eller under linjen, till vänster, i mitten eller till höger. Rad ett: i mitten ovanför; till höger under; till vänster ovanför. Rad två: till höger under; till vänster ovanför; i mitten under. Rad tre: till vänster ovanför; i mitten under; tom. Alternativ A: kvadrat i mitten ovanför. B: kvadrat till vänster ovanför. C: kvadrat till höger under. D: kvadrat i mitten under. E: kvadrat till höger ovanför och en grå cirkel i mitten ovanför. F: kvadrat till höger ovanför."
  }
 ]
