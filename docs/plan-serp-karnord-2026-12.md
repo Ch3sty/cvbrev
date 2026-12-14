@@ -319,6 +319,19 @@ Implementation görs av Opus 5.5, en agent åt gången mot produktion.
 
 ---
 
+## 6b. Tillägg 2026-12-14 kväll (ägarens beslut och SEO-strategens bedömning)
+
+- **logiska-tester rörs inte.** Ingen backning och ingen flytt. Senaste ändringen gick live 4 dec. Googles core update i november pågick 10 till 24 nov, och decemberuppdateringen är aviserad men hade inte startat 11 dec. Avläsning 18 till 22 dec med 14 dagars data. Startar decemberuppdateringen väntar vi tills den är klar plus en vecka. Analysen ligger i `docs/analys-logiska-tester-2026-12-14.md`. Dess rekommendation att backa är upphävd av ägaren.
+- **Noindex på prova- och startsidorna ligger kvar** (/verktyg/rekryteringstester/prova, /cv-mallar/prova, /skapa-brev/start, /verktyg/skapa-cv/start). SEO-strategen gjorde en ny bedömning 14 dec och kom fram till att besluten från 10 och 14 nov håller.
+- **Rekryteringstester: hubben blir testsidan (väg a).** Provet görs direkt på /verktyg/rekryteringstester, med uppgift 1 renderad på servern och andel rätt och nivå i slutet. Allt läggs till som tillägg, och H1, rubriker och text står kvar. /prova ligger kvar som noindex för artiklarnas länkar.
+  - Hubben äger rekryteringstester, rekryteringstest, begåvningstest gratis och gratis rekryteringstest.
+  - logiska-tester behåller sina gratisord.
+  - Byggs under julen och går live tidigast 7 jan, eller cirka 12 jan om logiska-tester backas 22 dec.
+  - Titeltestet ("Gratis logiktest och rekryteringstester: öva på åtta testtyper") görs som eget steg cirka 14 dagar senare och kräver ägarens ja.
+  - Egna testsidor per typ tas upp tidigast 9 feb, och bara om hubben inte är i topp 30 på "gratis logiktest".
+- **Mallgalleriet för brev:** ägaren vill ha "CV och brev i samma design", inte "samma mall", så att ingen tror att de ligger i ett och samma dokument. Visningen av svaga och starka formuleringar ritas om (röda och gröna rutor är underkända). Det öppna beslutet är hur funktionen där Jobbcoachen skriver brevet åt användaren ska lyftas i galleriet. Gratismallarna Linne och Björk är gratis att skriva och spara brevet i, men nedladdningen är Premium. Ägaren avgör om formuleringen ska stå så eller om villkoret ska ändras.
+- **Personlighetstestet:** detaljerna står i `docs/plan-personlighetstest-innehall-2026-12-14.md`. Avsnittet om vad som sparas kräver ägarens godkännande.
+
 ## 7. Det vi inte gör
 
 - Inga kanoniska taggar mellan sidor med olika innehåll (avsnitt 0).
