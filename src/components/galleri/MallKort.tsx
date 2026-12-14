@@ -35,7 +35,7 @@ export const MALL_BILD = {
 /** Vad gratis betyder, per dokument (ägarens beslut 2026-12-14 för brevet). */
 export const GRATIS_RAD: Record<DokTyp, string> = {
   cv: 'Gratis nedladdning, PDF eller Word',
-  brev: 'Gratis att skriva, spara och ladda ner en gång',
+  brev: 'Gratis att skriva, ett brev laddar du ner gratis',
 }
 
 export function mallFiltertaggar(m: MallKortData, fram: DokTyp): string {

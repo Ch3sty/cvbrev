@@ -278,7 +278,7 @@ export default function MallarHubGuideSection() {
               </Link>
               {' '}och{' '}
               <Link
-                href="/artiklar/personligt-brev-mall-gratis"
+                href="/personligt-brev-mallar"
                 className="text-[var(--koppar-ink)] font-bold hover:text-[var(--koppar-ink)] underline-offset-2 hover:underline"
               >
                 mallar för personligt brev

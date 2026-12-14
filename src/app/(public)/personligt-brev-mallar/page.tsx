@@ -116,7 +116,7 @@ export default function PersonligtBrevMallar() {
         h1="Mallar för personligt brev"
         under={
           <>
-            {ANTAL} mallar i samma design som våra CV-mallar. <b>{GRATIS_NAMN} är gratis</b> att skriva, spara och ladda ner en gång, och{' '}
+            {ANTAL} mallar i samma design som våra CV-mallar. <b>{GRATIS_NAMN} är gratis</b> att skriva och spara brev i, ett brev laddar du ner gratis, och{' '}
             {WORD_ANTAL} finns även som Word.
           </>
         }
@@ -164,7 +164,7 @@ export default function PersonligtBrevMallar() {
                   <a className="gk-knapp gk-knapp-liten" href="/skapa-brev/start" rel="nofollow" data-cta-klick="/skapa-brev/start">
                     Låt Jobbcoachen skriva ett förslag
                   </a>
-                  <span className="gk-jc-fin">Inget konto för att börja. {GRATIS_NAMN} är gratis att skriva, spara och ladda ner en gång.</span>
+                  <span className="gk-jc-fin">Inget konto för att börja. Ett brev laddar du ner gratis i {GRATIS_NAMN}, fler ingår i Premium.</span>
                 </div>
               </div>
               <div className="gk-jc-bild" aria-hidden="true">
@@ -182,7 +182,7 @@ export default function PersonligtBrevMallar() {
                 {paketNamn(SALD_PLAN)}
               </p>
               <p className="pbm-prem-rubrik">
-                {PREMIUM_ANTAL} mallar till ingår i Premium, och där laddar du ner så många brev du vill, som PDF eller Word.
+                {PREMIUM_ANTAL} mallar till och fler nedladdningar ingår i Premium, som PDF eller Word.
               </p>
               <p style={{ marginTop: 8 }}>Du provar varje mall med ditt eget brev innan du bestämmer dig, och du byter mall när du vill.</p>
             </div>
@@ -489,7 +489,7 @@ function FyraDelar() {
             <p className="pbm-fyra-fot-rubrik">Klistra in annonsen, få ett förslag och ändra allt du vill.</p>
             <p className="pbm-fyra-fot-fin">
               Jobbcoachen skriver de fyra delarna i den design du valt. Utan konto läser du första stycket direkt, med ett gratiskonto får du hela
-              förslaget och ändrar varje stycke fritt. {GRATIS_NAMN} är gratis att skriva, spara och ladda ner en gång som PDF eller Word.
+              förslaget och ändrar varje stycke fritt. {GRATIS_NAMN} är gratis att skriva och spara brev i, och ett brev per konto laddar du ner gratis som PDF eller Word. Fler nedladdningar ingår i Premium.
             </p>
           </div>
           <a className="gk-knapp gk-knapp-liten" href="/skapa-brev/start" rel="nofollow" data-cta-klick="/skapa-brev/start">

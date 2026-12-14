@@ -52,8 +52,8 @@ export default function MallarGuideSection({ type, antal }: { type: 'cv' | 'brev
               </>
             ) : (
               <>
-                Letar du efter en tom mall har vi gått igenom vilka som fungerar i{' '}
-                <Link href="/artiklar/personligt-brev-mall-gratis">Personligt brev mall gratis</Link>.
+                Letar du efter en tom design att fylla i finns alla våra{' '}
+                <Link href="/personligt-brev-mallar">mallar för personligt brev</Link> på en egen sida.
               </>
             )}
           </p>

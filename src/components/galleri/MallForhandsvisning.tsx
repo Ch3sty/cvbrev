@@ -152,7 +152,7 @@ export function arligRad(fram: DokTyp, m: Pick<MallKortData, 'namn' | 'niva'>): 
   const gratis = m.niva === 'gratis'
   if (fram === 'brev') {
     return gratis
-      ? `${m.namn} är gratis: du skriver och sparar brevet och laddar ner det en gång som PDF eller Word utan att betala.`
+      ? `${m.namn} är gratis att skriva och spara brev i, och ett brev per konto laddar du ner gratis som PDF eller Word. Fler nedladdningar ingår i Premium.`
       : `${m.namn} ingår i Premium. Du provar mallen med ditt eget brev innan du bestämmer dig.`
   }
   return gratis

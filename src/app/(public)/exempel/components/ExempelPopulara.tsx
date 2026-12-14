@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { FileText, Mail, LayoutTemplate } from 'lucide-react'
+import { FileText, Mail } from 'lucide-react'
 import {
   IconVard,
   IconTech,
@@ -16,7 +16,6 @@ import {
   IconStudent,
 } from './illustrations/ExempelIcons'
 import { POPULARA_YRKEN, type PopulartYrke } from './exempel-data'
-import { arPilotSammanslagen } from '@/app/(public)/cv-mallar/pilot-slugs'
 
 const ICON_MAP: Record<
   PopulartYrke['iconKey'],
@@ -100,16 +99,6 @@ export default function ExempelPopulara() {
                     >
                       <FileText className="w-3.5 h-3.5" strokeWidth={2.5} />
                       Se CV-exempel
-                    </Link>
-                  )}
-                  {/* Piloten (B3): yrkesmallsidan är sammanslagen med CV-exemplet. */}
-                  {arPilotSammanslagen(yrke.slug) ? null : (
-                    <Link
-                      href={`/cv-mallar/${yrke.slug}`}
-                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--ton)] hover:bg-[var(--ton)] text-[var(--koppar-ink)] font-bold text-xs transition-colors min-h-[36px]"
-                    >
-                      <LayoutTemplate className="w-3.5 h-3.5" strokeWidth={2.5} />
-                      Se CV-mallar
                     </Link>
                   )}
                   {yrke.hasBrev && (

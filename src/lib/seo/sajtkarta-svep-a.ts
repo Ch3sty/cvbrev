@@ -4,9 +4,13 @@
  * adresser tas bort automatiskt och behöver inte stå i UTESLUTNA.
  */
 import type { SvepSajtkarta } from './svep-typer'
+import { YRKESSIDOR_ANDRAD } from './yrkessida'
 
-/** Dagen sidorna i spår A senast ändrades (svepet), inte byggdatumet. */
-const ANDRAD = new Date('2026-12-15')
+/**
+ * Dagen sidorna i spår A senast ändrades (svepet), inte byggdatumet. Samma
+ * källa som yrkessidorna, så att ett datum räcker att ändra på pushdagen.
+ */
+const ANDRAD = new Date(YRKESSIDOR_ANDRAD)
 
 export const sajtkartaSvepA: SvepSajtkarta = (baseUrl) => [
   {

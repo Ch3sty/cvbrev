@@ -5,7 +5,8 @@
  * Frågorna är brevskissens nio (version 4) och frågorna ur artikeln
  * personligt-brev-mall-gratis (301 hit i SEO-svepet december 2026),
  * hopslagna där de svarar på samma sak. Svaren säger det som gäller efter
- * svepet: Linne och Björk är gratis att skriva, spara och ladda ner en gång.
+ * svepet (samma formulering som /priser och paketcopyn): ett brev per konto
+ * laddas ner gratis i Linne eller Björk, fler nedladdningar ingår i Premium.
  * Två frågor flyttar till artiklar (BREVMALLAR_FAQ_FLYTTAS).
  */
 import { brevMallKatalog } from '@/lib/letters/brevmall/katalog'
@@ -39,7 +40,7 @@ export const BESKRIVNING = `${ANTAL} mallar för personligt brev i samma design 
 export const BREVMALLAR_FAQ = [
   {
     q: 'Är mallarna för personligt brev gratis?',
-    a: `${GRATIS_NAMN} är gratis: du skriver och sparar brevet och laddar ner det en gång som PDF eller Word, utan kortuppgift. De övriga ${PREMIUM_ANTAL} ingår i ${paketKort()}, och där laddar du ner så många brev du vill. Du provar varje mall med ditt eget brev innan du bestämmer dig.`,
+    a: `${GRATIS_NAMN} är gratis att skriva och spara brev i, och ett brev per konto laddar du ner gratis i dem, som PDF eller Word och utan kortuppgift. Fler nedladdningar och de övriga ${PREMIUM_ANTAL} mallarna ingår i ${paketKort()}. Du provar varje mall med ditt eget brev innan du bestämmer dig.`,
   },
   {
     q: 'Kan jag få mallen som Word-fil?',

@@ -48,7 +48,7 @@ export const CV_MALLAR_FAQ = [
   },
   {
     q: 'Finns det ett personligt brev i samma design?',
-    a: `Ja. Alla ${MALL_ANTAL} CV-mallar finns som personligt brev med samma namn, namnhuvud, typsnitt och färg, så att CV och brev ser ut som två delar av samma ansökan. Brevet har aldrig foto, även när CV:t har plats för ett. ${GRATIS_NAMN} är gratis för brevet också: du skriver och sparar det och laddar ner det en gång som PDF eller Word.`,
+    a: `Ja. Alla ${MALL_ANTAL} CV-mallar finns som personligt brev med samma namn, namnhuvud, typsnitt och färg, så att CV och brev ser ut som två delar av samma ansökan. Brevet har aldrig foto, även när CV:t har plats för ett. I ${GRATIS_NAMN} skriver och sparar du brevet gratis, och ett brev per konto laddar du ner gratis som PDF eller Word. Fler nedladdningar ingår i Premium.`,
   },
   {
     q: 'Hur väljer jag rätt CV-mall för mitt yrke?',

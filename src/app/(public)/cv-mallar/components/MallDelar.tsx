@@ -28,10 +28,10 @@ export function Mallvagg({ mallar, etikett }: { mallar: readonly MallKort[]; eti
 
 /** Situationsraden: vanliga länkar till sidor och avsnitt som redan finns. */
 export const SITUATION = [
-  { text: 'Student', href: '/cv-mallar/student' },
+  { text: 'Student', href: '/cv-exempel/student' },
   { text: 'Utan erfarenhet', href: '/artiklar/cv-utan-erfarenhet' },
   { text: 'Karriärbyte', href: '/artiklar/hur-skriver-man-cv#cv-vid-karriarbyte' },
-  { text: 'Chef', href: '/cv-mallar/chef' },
+  { text: 'Chef', href: '/cv-exempel/chef' },
 ] as const
 
 /** Grundens situationsrad (P5a), i lyftets pappersläge. */
