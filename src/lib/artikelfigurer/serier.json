@@ -489,5 +489,590 @@
    }
   },
   "beskrivning": "Serie med fem figurer och en tom ruta sist. Figurerna är rutblock om tre gånger tre rutor där några rutor är svarta. Ett: svart i övre vänstra. Två: svart i övre högra och mitten höger. Tre: svart i nedre vänstra, nedre mitten och nedre högra. Fyra: svart i övre vänstra, övre mitten, mitten vänster och nedre vänstra. Fem: svart i övre vänstra, övre mitten, övre högra, mitten höger och nedre högra. Alternativ A: svart i övre vänstra, mitten vänster, nedre vänstra, nedre mitten och nedre högra. B: svart i övre högra, mitten vänster, mitten höger, nedre vänstra, nedre mitten och nedre högra. C: svart i övre vänstra, övre högra, mitten vänster, mitten höger, nedre vänstra, nedre mitten och nedre högra. D: svart i övre vänstra, övre mitten, övre högra, mitten vänster, nedre vänstra, nedre mitten och nedre högra. E: svart i övre högra, mitten höger, nedre vänstra, nedre mitten och nedre högra. F: svart i övre vänstra, övre mitten, övre högra, mitten vänster, mitten höger och nedre vänstra."
+ },
+ {
+  "id": "figurer-u1",
+  "niva": "grund",
+  "family": "vridning",
+  "recept": "F1",
+  "variant": "pil-steg",
+  "difficulty": 1,
+  "p_prior": 0.78,
+  "title": "Pilen, en regel",
+  "rule": "Pilen vrids 45 grader moturs i varje steg. Pilen är kort i hela raden. Spetsen är öppen i hela raden.",
+  "rad": [
+   {
+    "kind": "vector",
+    "angle": 0,
+    "length": "short",
+    "head": "open"
+   },
+   {
+    "kind": "vector",
+    "angle": 315,
+    "length": "short",
+    "head": "open"
+   },
+   {
+    "kind": "vector",
+    "angle": 270,
+    "length": "short",
+    "head": "open"
+   },
+   {
+    "kind": "vector",
+    "angle": 225,
+    "length": "short",
+    "head": "open"
+   },
+   {
+    "kind": "vector",
+    "angle": 180,
+    "length": "short",
+    "head": "open"
+   }
+  ],
+  "options": [
+   {
+    "kind": "vector",
+    "angle": 45,
+    "length": "short",
+    "head": "open"
+   },
+   {
+    "kind": "vector",
+    "angle": 135,
+    "length": "short",
+    "head": "open"
+   },
+   {
+    "kind": "vector",
+    "angle": 90,
+    "length": "short",
+    "head": "open"
+   },
+   {
+    "kind": "vector",
+    "angle": 45,
+    "length": "short",
+    "head": "filled"
+   },
+   {
+    "kind": "vector",
+    "angle": 135,
+    "length": "long",
+    "head": "filled"
+   },
+   {
+    "kind": "vector",
+    "angle": 90,
+    "length": "long",
+    "head": "open"
+   }
+  ],
+  "correctAnswer": 1,
+  "misstag": [
+   "Pilen pekar snett uppåt höger, men ska peka snett nedåt höger.",
+   "",
+   "Pilen har vridits ett steg för långt.",
+   "Pilen pekar snett uppåt höger, men ska peka snett nedåt höger. Spetsen ska vara öppen, som i hela raden.",
+   "Pilen ska vara kort, som i hela raden. Spetsen ska vara öppen, som i hela raden.",
+   "Pilen har vridits ett steg för långt. Pilen ska vara kort, som i hela raden."
+  ],
+  "regler": {
+   "prim": "pil",
+   "dims": {
+    "vinkel": {
+     "regel": "steg",
+     "s0": 0,
+     "k": 7
+    },
+    "langd": {
+     "regel": "konstant",
+     "v": "short"
+    },
+    "spets": {
+     "regel": "konstant",
+     "v": "open"
+    }
+   }
+  },
+  "fran_version": 1,
+  "beskrivning": "Serie med fem figurer och en tom ruta sist. Figurerna är pilar. Ett: kort pil uppåt med öppen spets. Två: kort pil snett uppåt vänster med öppen spets. Tre: kort pil åt vänster med öppen spets. Fyra: kort pil snett nedåt vänster med öppen spets. Fem: kort pil nedåt med öppen spets. Alternativ A: kort pil snett uppåt höger med öppen spets. B: kort pil snett nedåt höger med öppen spets. C: kort pil åt höger med öppen spets. D: kort pil snett uppåt höger med fylld spets. E: lång pil snett nedåt höger med fylld spets. F: lång pil åt höger med öppen spets."
+ },
+ {
+  "id": "figurer-u2",
+  "niva": "grund",
+  "family": "antal",
+  "recept": "F2",
+  "variant": "stralar-antal",
+  "difficulty": 1,
+  "p_prior": 0.72,
+  "title": "Strecken, en regel",
+  "rule": "Ett streck till läggs till medurs i varje steg.",
+  "rad": [
+   {
+    "kind": "ray",
+    "rays": [
+     1,
+     2
+    ]
+   },
+   {
+    "kind": "ray",
+    "rays": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "kind": "ray",
+    "rays": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "kind": "ray",
+    "rays": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "kind": "ray",
+    "rays": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  ],
+  "options": [
+   {
+    "kind": "ray",
+    "rays": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "kind": "ray",
+    "rays": [
+     0,
+     6,
+     7
+    ]
+   },
+   {
+    "kind": "ray",
+    "rays": [
+     0,
+     1,
+     2,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "kind": "ray",
+    "rays": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "kind": "ray",
+    "rays": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "kind": "ray",
+    "rays": [
+     4,
+     5,
+     6
+    ]
+   }
+  ],
+  "correctAnswer": 3,
+  "misstag": [
+   "Strecken är vridna, men i raden står de still.",
+   "Strecken är vridna, men i raden står de still. Antalet ska vara sju, inte tre.",
+   "Strecken är vridna, men i raden står de still. Antalet streck har inte ökat. Luckan ska ha ett mer än den femte figuren.",
+   "",
+   "Strecken är vridna, men i raden står de still. Antalet streck har inte ökat. Luckan ska ha ett mer än den femte figuren.",
+   "Strecken är vridna, men i raden står de still. Antalet ska vara sju, inte tre."
+  ],
+  "regler": {
+   "prim": "stralar",
+   "dims": {
+    "start": {
+     "regel": "konstant",
+     "v": 1
+    },
+    "antal": {
+     "regel": "steg",
+     "s0": 2,
+     "k": 1
+    }
+   }
+  },
+  "fran_version": 1,
+  "beskrivning": "Serie med fem figurer och en tom ruta sist. Figurerna är streck som går ut från en mittpunkt, åt samma håll som visarna på en klocka. Ett: två streck, mot halv två och tre. Två: tre streck, mot halv två, tre och halv fem. Tre: fyra streck, mot halv två, tre, halv fem och sex. Fyra: fem streck, mot halv två, tre, halv fem, sex och halv åtta. Fem: sex streck, mot halv två, tre, halv fem, sex, halv åtta och nio. Alternativ A: sju streck, mot tolv, tre, halv fem, sex, halv åtta, nio och halv elva. B: tre streck, mot tolv, nio och halv elva. C: sex streck, mot tolv, halv två, tre, halv åtta, nio och halv elva. D: sju streck, mot halv två, tre, halv fem, sex, halv åtta, nio och halv elva. E: sex streck, mot tolv, halv två, tre, halv fem, sex och halv åtta. F: tre streck, mot sex, halv åtta och nio."
+ },
+ {
+  "id": "figurer-u3",
+  "niva": "grund",
+  "family": "vaxande",
+  "recept": "F3",
+  "variant": "orbital-vaxande",
+  "difficulty": 2,
+  "p_prior": 0.65,
+  "title": "Pricken runt cirkeln, en regel",
+  "rule": "Pricken går moturs runt cirkeln, och steget växer med ett varje gång: ett, två, tre steg och så vidare. Mittpunkten är ofylld i hela raden.",
+  "rad": [
+   {
+    "kind": "orbital",
+    "center": "open",
+    "satellite": 2
+   },
+   {
+    "kind": "orbital",
+    "center": "open",
+    "satellite": 1
+   },
+   {
+    "kind": "orbital",
+    "center": "open",
+    "satellite": 7
+   },
+   {
+    "kind": "orbital",
+    "center": "open",
+    "satellite": 4
+   },
+   {
+    "kind": "orbital",
+    "center": "open",
+    "satellite": 0
+   }
+  ],
+  "options": [
+   {
+    "kind": "orbital",
+    "center": "open",
+    "satellite": 3
+   },
+   {
+    "kind": "orbital",
+    "center": "open",
+    "satellite": 5
+   },
+   {
+    "kind": "orbital",
+    "center": "open",
+    "satellite": 6
+   },
+   {
+    "kind": "orbital",
+    "center": "filled",
+    "satellite": 7
+   },
+   {
+    "kind": "orbital",
+    "center": "filled",
+    "satellite": 1
+   },
+   {
+    "kind": "orbital",
+    "center": "filled",
+    "satellite": 0
+   }
+  ],
+  "correctAnswer": 0,
+  "misstag": [
+   "",
+   "Pricken går åt fel håll.",
+   "Pricken har gått ett steg för långt.",
+   "Pricken står på fel plats. Mittpunkten ska vara ofylld, som i hela raden.",
+   "Pricken står på fel plats. Mittpunkten ska vara ofylld, som i hela raden.",
+   "Pricken står kvar som i den femte figuren. Mittpunkten ska vara ofylld, som i hela raden."
+  ],
+  "regler": {
+   "prim": "orbital",
+   "dims": {
+    "satellit": {
+     "regel": "vaxande",
+     "s0": 2,
+     "d0": -1,
+     "dd": -1
+    },
+    "mitt": {
+     "regel": "konstant",
+     "v": "open"
+    }
+   }
+  },
+  "fran_version": 1,
+  "beskrivning": "Serie med fem figurer och en tom ruta sist. Figurerna är en prick på en cirkelbana och en mittpunkt. Ett: pricken vid tre, ofylld mittpunkt. Två: pricken vid halv två, ofylld mittpunkt. Tre: pricken vid halv elva, ofylld mittpunkt. Fyra: pricken vid sex, ofylld mittpunkt. Fem: pricken vid tolv, ofylld mittpunkt. Alternativ A: pricken vid halv fem, ofylld mittpunkt. B: pricken vid halv åtta, ofylld mittpunkt. C: pricken vid nio, ofylld mittpunkt. D: pricken vid halv elva, svart mittpunkt. E: pricken vid halv två, svart mittpunkt. F: pricken vid tolv, svart mittpunkt."
+ },
+ {
+  "id": "figurer-u4",
+  "niva": "avancerad",
+  "family": "vridning",
+  "recept": "F4",
+  "variant": "pil-steg-spets",
+  "difficulty": 2,
+  "p_prior": 0.55,
+  "title": "Pilen, två regler",
+  "rule": "Pilen vrids 135 grader medurs i varje steg. Spetsen växlar mellan öppen och fylld. Pilen är lång i hela raden.",
+  "rad": [
+   {
+    "kind": "vector",
+    "angle": 225,
+    "length": "long",
+    "head": "open"
+   },
+   {
+    "kind": "vector",
+    "angle": 0,
+    "length": "long",
+    "head": "filled"
+   },
+   {
+    "kind": "vector",
+    "angle": 135,
+    "length": "long",
+    "head": "open"
+   },
+   {
+    "kind": "vector",
+    "angle": 270,
+    "length": "long",
+    "head": "filled"
+   },
+   {
+    "kind": "vector",
+    "angle": 45,
+    "length": "long",
+    "head": "open"
+   }
+  ],
+  "options": [
+   {
+    "kind": "vector",
+    "angle": 90,
+    "length": "short",
+    "head": "filled"
+   },
+   {
+    "kind": "vector",
+    "angle": 90,
+    "length": "long",
+    "head": "filled"
+   },
+   {
+    "kind": "vector",
+    "angle": 315,
+    "length": "short",
+    "head": "filled"
+   },
+   {
+    "kind": "vector",
+    "angle": 180,
+    "length": "long",
+    "head": "open"
+   },
+   {
+    "kind": "vector",
+    "angle": 180,
+    "length": "long",
+    "head": "filled"
+   },
+   {
+    "kind": "vector",
+    "angle": 90,
+    "length": "long",
+    "head": "open"
+   }
+  ],
+  "correctAnswer": 4,
+  "misstag": [
+   "Pilen pekar åt höger, men ska peka nedåt. Pilen ska vara lång, som i hela raden.",
+   "Pilen pekar åt höger, men ska peka nedåt.",
+   "Pilen har vridits ett steg för långt. Pilen ska vara lång, som i hela raden.",
+   "Spetsen ska vara fylld, inte öppen.",
+   "",
+   "Pilen pekar åt höger, men ska peka nedåt. Spetsen ska vara fylld, inte öppen."
+  ],
+  "regler": {
+   "prim": "pil",
+   "dims": {
+    "vinkel": {
+     "regel": "steg",
+     "s0": 5,
+     "k": 3
+    },
+    "langd": {
+     "regel": "konstant",
+     "v": "long"
+    },
+    "spets": {
+     "regel": "cykel",
+     "varden": [
+      "open",
+      "filled"
+     ]
+    }
+   }
+  },
+  "fran_version": 1,
+  "beskrivning": "Serie med fem figurer och en tom ruta sist. Figurerna är pilar. Ett: lång pil snett nedåt vänster med öppen spets. Två: lång pil uppåt med fylld spets. Tre: lång pil snett nedåt höger med öppen spets. Fyra: lång pil åt vänster med fylld spets. Fem: lång pil snett uppåt höger med öppen spets. Alternativ A: kort pil åt höger med fylld spets. B: lång pil åt höger med fylld spets. C: kort pil snett uppåt vänster med fylld spets. D: lång pil nedåt med öppen spets. E: lång pil nedåt med fylld spets. F: lång pil åt höger med öppen spets."
+ },
+ {
+  "id": "figurer-u5",
+  "niva": "avancerad",
+  "family": "vaxelvis",
+  "recept": "F5",
+  "variant": "sektor-vaxelvis",
+  "difficulty": 3,
+  "p_prior": 0.5,
+  "title": "Sektorhjulet, en regel",
+  "rule": "Varannan figur hör till samma serie. I den första, tredje och femte vrids de svarta sektorerna 135 grader moturs; i den andra och fjärde vrids de svarta sektorerna 135 grader medurs. Luckan hör till den andra serien. Antalet svarta sektorer är två i hela raden.",
+  "rad": [
+   {
+    "kind": "sectorwheel",
+    "filled": [
+     3,
+     4
+    ]
+   },
+   {
+    "kind": "sectorwheel",
+    "filled": [
+     6,
+     7
+    ]
+   },
+   {
+    "kind": "sectorwheel",
+    "filled": [
+     0,
+     1
+    ]
+   },
+   {
+    "kind": "sectorwheel",
+    "filled": [
+     1,
+     2
+    ]
+   },
+   {
+    "kind": "sectorwheel",
+    "filled": [
+     5,
+     6
+    ]
+   }
+  ],
+  "options": [
+   {
+    "kind": "sectorwheel",
+    "filled": [
+     2,
+     3
+    ]
+   },
+   {
+    "kind": "sectorwheel",
+    "filled": [
+     0,
+     7
+    ]
+   },
+   {
+    "kind": "sectorwheel",
+    "filled": [
+     4,
+     5
+    ]
+   },
+   {
+    "kind": "sectorwheel",
+    "filled": [
+     3
+    ]
+   },
+   {
+    "kind": "sectorwheel",
+    "filled": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "kind": "sectorwheel",
+    "filled": [
+     0
+    ]
+   }
+  ],
+  "correctAnswer": 2,
+  "misstag": [
+   "Fortsätter serien i den första, tredje och femte figuren. Luckan hör till den andra serien, den i andra och fjärde.",
+   "De svarta sektorerna har vridits ett steg för långt.",
+   "",
+   "De svarta sektorerna är vridna till fel läge. Antalet svarta sektorer ska vara två, som i hela raden.",
+   "De svarta sektorerna står som i den fjärde figuren. Den andra serien tar ett steg till innan luckan. Antalet svarta sektorer ska vara två, som i hela raden.",
+   "De svarta sektorerna är vridna till fel läge. Antalet svarta sektorer ska vara två, som i hela raden."
+  ],
+  "regler": {
+   "prim": "sektor",
+   "dims": {
+    "start": {
+     "regel": "vaxelvis",
+     "s0": 3,
+     "ke": -3,
+     "s1": 6,
+     "ko": 3
+    },
+    "antal": {
+     "regel": "konstant",
+     "v": 2
+    }
+   }
+  },
+  "fran_version": 1,
+  "beskrivning": "Serie med fem figurer och en tom ruta sist. Figurerna är cirklar delade i åtta bitar. Bitarna räknas medurs från klockan tolv, bit ett till åtta. Ett: bit fyra och fem svarta. Två: bit sju och åtta svarta. Tre: bit ett och två svarta. Fyra: bit två och tre svarta. Fem: bit sex och sju svarta. Alternativ A: bit tre och fyra svarta. B: bit ett och åtta svarta. C: bit fem och sex svarta. D: bit fyra svart. E: bit två, tre, fyra och fem svarta. F: bit ett svart."
  }
 ]
