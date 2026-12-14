@@ -2,7 +2,7 @@
 // Allt är på svenska och formulerat utan psykologi-jargong.
 //
 // Vi använder tre band per dimension: låg (0-39), medel (40-69), hög (70-100).
-// Vi ger varje användare en sammansatt bild – inte "rätt eller fel".
+// Vi ger varje användare en sammansatt bild, inte "rätt eller fel".
 
 import type { BigFiveScores, Dimension, Facet, FacetScores } from './types';
 
@@ -55,14 +55,23 @@ export const DIMENSION_META: Record<Dimension, DimensionMeta> = {
     description: 'Hur mycket du värdesätter harmoni, samarbete och omtanke om andra.',
     poles: { low: 'Rak och självständig', high: 'Empatisk och samarbetsvillig' },
   },
+  // Motorn mäter särbarhet (neuroticism). Den visas som Känslomässig
+  // stabilitet, 100 minus särbarhet, så att högt betyder lugn (ägarens beslut
+  // 2026-12-14, docs/seo-avstamning-2026-12-14.md 5.4). Talet byts med
+  // visatVarde; texterna väljs fortfarande på motorns band.
   neuroticism: {
     key: 'neuroticism',
-    name: 'Känslomässig särbarhet',
-    shortName: 'Särbarhet',
-    description: 'Hur starkt och ofta du reagerar känslomässigt på påfrestningar.',
-    poles: { low: 'Lugn och stabil', high: 'Känslig och reaktiv' },
+    name: 'Känslomässig stabilitet',
+    shortName: 'Stabilitet',
+    description: 'Hur lugn du förblir när det blir påfrestande och när något går emot dig.',
+    poles: { low: 'Känslig och reaktiv', high: 'Lugn och stabil' },
   },
 };
+
+/** Talet som visas för dimensionen: Känslomässig stabilitet är 100 minus särbarhet. */
+export function visatVarde(dim: Dimension, score: number): number {
+  return dim === 'neuroticism' ? 100 - score : score;
+}
 
 interface DimensionBandText {
   headline: string;
@@ -168,7 +177,7 @@ export const DIMENSION_TEXTS: Record<Dimension, Record<Band, DimensionBandText>>
         'Risk för överarbete och svårighet att släppa kontroll',
       ],
       workContext:
-        'Du är en idealisk medarbetare i de flesta sammanhang. Särskilt värdefull i roller som kräver noggrannhet, ansvar och uthållighet — projektledning, ekonomi, vård, juridik, ingenjörsyrken.',
+        'Du är en idealisk medarbetare i de flesta sammanhang. Särskilt värdefull i roller som kräver noggrannhet, ansvar och uthållighet: projektledning, ekonomi, vård, juridik och ingenjörsyrken.',
     },
   },
   extraversion: {
@@ -186,7 +195,7 @@ export const DIMENSION_TEXTS: Record<Dimension, Record<Band, DimensionBandText>>
         'Risk att inte synas i grupper med starka röster',
       ],
       workContext:
-        'Du trivs i roller där fokus och eget arbete värdesätts — utveckling, analys, forskning, skrivande. Du kan absolut leda, men ofta med en lugnare stil.',
+        'Du trivs i roller där fokus och eget arbete värdesätts, som utveckling, analys, forskning och skrivande. Du kan absolut leda, men ofta med en lugnare stil.',
     },
     mid: {
       headline: 'Balanserad mellan socialt och självständigt',
@@ -267,7 +276,7 @@ export const DIMENSION_TEXTS: Record<Dimension, Record<Band, DimensionBandText>>
         'Konflikträdsla kan göra svåra samtal svåra',
       ],
       workContext:
-        'Du trivs i människonära yrken — vård, utbildning, HR, kundtjänst, socialt arbete. Också värdefull i team där samarbete är avgörande.',
+        'Du trivs i människonära yrken som vård, utbildning, HR, kundtjänst och socialt arbete. Också värdefull i team där samarbete är avgörande.',
     },
   },
   neuroticism: {
@@ -290,7 +299,7 @@ export const DIMENSION_TEXTS: Record<Dimension, Record<Band, DimensionBandText>>
     mid: {
       headline: 'Normalt känslomässigt spann',
       description:
-        'Du reagerar på påfrestningar som de flesta — du känner av stress men hanterar den oftast bra.',
+        'Du reagerar på påfrestningar som de flesta. Du känner av stress men hanterar den oftast bra.',
       strengths: [
         'Realistisk uppfattning av risker och påfrestningar',
         'Empati för andras stress',
@@ -393,27 +402,27 @@ export function interviewTips(scores: BigFiveScores): string[] {
 
   if (scores.conscientiousness >= 70) {
     tips.push(
-      'Lyft fram konkreta exempel där din noggrannhet och uthållighet gjort skillnad — t.ex. projekt du fört i hamn trots motstånd.'
+      'Lyft fram konkreta exempel där din noggrannhet och uthållighet gjort skillnad, till exempel ett projekt du fört i hamn trots motstånd.'
     );
   } else if (scores.conscientiousness < 40) {
     tips.push(
-      'Prata om hur du kompenserar för din flexibla stil — t.ex. system, externa deadlines eller verktyg du använder för att hålla struktur.'
+      'Prata om hur du kompenserar för din flexibla stil, till exempel system, externa deadlines eller verktyg du använder för att hålla struktur.'
     );
   }
 
   if (scores.extraversion >= 70) {
     tips.push(
-      'Din sociala energi kommer fram naturligt — fokusera på att lyssna lika mycket som du pratar i intervjun.'
+      'Din sociala energi kommer fram naturligt. Fokusera på att lyssna lika mycket som du pratar i intervjun.'
     );
   } else if (scores.extraversion < 40) {
     tips.push(
-      'Förbered berättelser i förväg så du har dem nära till hands. Reflekterande stil är en styrka — visa det genom att svara genomtänkt.'
+      'Förbered berättelser i förväg så du har dem nära till hands. Reflekterande stil är en styrka. Visa det genom att svara genomtänkt.'
     );
   }
 
   if (scores.openness >= 70) {
     tips.push(
-      'Visa hur din nyfikenhet leder till konkreta resultat — inte bara idéer, utan implementerade lösningar.'
+      'Visa hur din nyfikenhet leder till konkreta resultat: inte bara idéer, utan lösningar som blev av.'
     );
   }
 
@@ -423,23 +432,23 @@ export function interviewTips(scores: BigFiveScores): string[] {
     );
   } else if (scores.agreeableness >= 70) {
     tips.push(
-      'Visa att du kan ta tuffa beslut även när det är obekvämt — annars kan din samarbetsvilja misstolkas som konflikträdsla.'
+      'Visa att du kan ta tuffa beslut även när det är obekvämt. Annars kan din samarbetsvilja misstolkas som konflikträdsla.'
     );
   }
 
   if (scores.neuroticism >= 70) {
     tips.push(
-      'Ha tekniker för att hantera nervositet före intervjun — andning, förberedelse, kommer-tidigt. Din uppmärksamhet på detaljer är en styrka du kan lyfta.'
+      'Ha tekniker för att hantera nervositet före intervjun: andning, förberedelse och att komma i god tid. Din uppmärksamhet på detaljer är en styrka du kan lyfta.'
     );
   } else if (scores.neuroticism < 30) {
     tips.push(
-      'Din lugna stil är en tillgång. Var noga med att också visa engagemang — för lågmäld energi kan missuppfattas som ointresse.'
+      'Din lugna stil är en tillgång. Var noga med att också visa engagemang, eftersom för lågmäld energi kan missuppfattas som ointresse.'
     );
   }
 
   if (tips.length === 0) {
     tips.push(
-      'Din balanserade profil ger dig bredd. Anpassa stilen efter rollens karaktär — mer rakhet i ledarroller, mer empati i kundnära.'
+      'Din balanserade profil ger dig bredd. Anpassa stilen efter rollen: mer rakhet i ledarroller, mer empati i kundnära roller.'
     );
   }
 

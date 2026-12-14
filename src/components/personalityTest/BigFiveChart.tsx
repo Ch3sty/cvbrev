@@ -1,6 +1,6 @@
 'use client';
 
-import { DIMENSION_META, bandFor } from '@/lib/personalityTest/insights';
+import { DIMENSION_META, bandFor, visatVarde } from '@/lib/personalityTest/insights';
 import type { BigFiveScores } from '@/lib/personalityTest/types';
 
 interface BigFiveChartProps {
@@ -37,7 +37,7 @@ export default function BigFiveChart({ scores }: BigFiveChartProps) {
         <div className="space-y-4">
           {ORDER.map((dim, idx) => {
             const meta = DIMENSION_META[dim];
-            const score = scores[dim];
+            const score = visatVarde(dim, scores[dim]);
             const band = bandFor(score);
 
             return (

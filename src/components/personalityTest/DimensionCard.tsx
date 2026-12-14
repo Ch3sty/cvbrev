@@ -5,6 +5,7 @@ import {
   DIMENSION_META,
   DIMENSION_TEXTS,
   bandFor,
+  visatVarde,
 } from '@/lib/personalityTest/insights';
 import type { Dimension } from '@/lib/personalityTest/types';
 
@@ -22,6 +23,8 @@ export default function DimensionCard({
   const meta = DIMENSION_META[dimension];
   const band = bandFor(score);
   const text = DIMENSION_TEXTS[dimension][band];
+  // Texten väljs på motorns band, talet visas som stabilitet för neuroticism.
+  const visat = visatVarde(dimension, score);
 
   return (
     <section className="steg s2 overflow-hidden rounded-2xl border border-kant bg-papper" data-index={index}>
@@ -37,7 +40,7 @@ export default function DimensionCard({
           </div>
           <div className="flex-shrink-0 text-right">
             <div className="inline-flex items-center justify-center rounded-xl border border-kant bg-papper-2 px-3 py-1.5 font-display text-lg font-bold tabular-nums text-ink-1">
-              {score}
+              {visat}
             </div>
             <div className="text-[10px] uppercase tracking-wider font-semibold text-ink-3 mt-1">
               av 100

@@ -16,12 +16,13 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Resultatskarm from '@/components/session/Resultatskarm';
 import { KNAPP_SEKUNDAR } from '@/components/shell/knappar';
-import { DIMENSION_META } from '@/lib/personalityTest/insights';
+import { DIMENSION_META, visatVarde } from '@/lib/personalityTest/insights';
 import { dagSthlm } from '@/lib/traning/datum';
 import { kortDatum } from '@/lib/traning/rubrik';
 import BigFiveChart from './BigFiveChart';
 import DimensionCard from './DimensionCard';
 import InterviewTipsCard from './InterviewTipsCard';
+import KravprofilerCard from './KravprofilerCard';
 import FacetsBreakdown from './FacetsBreakdown';
 import type { BigFiveScores, FacetScores, PersonalityTestType, Dimension } from '@/lib/personalityTest/types';
 
@@ -113,7 +114,8 @@ export default function ResultsView({ sessionId, testType, hubPath, initial = nu
   }
 
   const scores = session.scores;
-  const sorterade = [...ORDER].sort((a, b) => scores[b] - scores[a]);
+  // Ordningen följer talen som visas (Känslomässig stabilitet är 100 minus särbarhet).
+  const sorterade = [...ORDER].sort((a, b) => visatVarde(b, scores[b]) - visatVarde(a, scores[a]));
   const hogst = DIMENSION_META[sorterade[0]].name;
   const lagst = DIMENSION_META[sorterade[sorterade.length - 1]].name;
   const minuter = session.time_spent ? Math.max(1, Math.round(session.time_spent / 60)) : null;
@@ -133,7 +135,7 @@ export default function ResultsView({ sessionId, testType, hubPath, initial = nu
         ...(minuter ? [{ varde: `${minuter} min`, etikett: 'din tid' }] : []),
       ]}
       mening={
-        scores[sorterade[0]] === scores[sorterade[sorterade.length - 1]]
+        visatVarde(sorterade[0], scores[sorterade[0]]) === visatVarde(sorterade[sorterade.length - 1], scores[sorterade[sorterade.length - 1]])
           ? 'Alla fem dimensionerna ligger lika. Ingen profil är bättre än en annan.'
           : `Högst på ${hogst.toLowerCase()}, lägst på ${lagst.toLowerCase()}. Ingen profil är bättre än en annan.`
       }
@@ -144,6 +146,7 @@ export default function ResultsView({ sessionId, testType, hubPath, initial = nu
           {ORDER.map((dim, i) => (
             <DimensionCard key={dim} dimension={dim} score={scores[dim]} index={i} />
           ))}
+          <KravprofilerCard scores={scores} />
           <InterviewTipsCard scores={scores} />
           {!grund && session.facet_scores ? <FacetsBreakdown facetScores={session.facet_scores} /> : null}
         </>

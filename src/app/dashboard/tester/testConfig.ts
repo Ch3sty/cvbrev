@@ -482,7 +482,8 @@ export const TEST_CONFIGS: TestConfig[] = [
     startBody: { testType: 'personlighet-grund' },
     sessionQuery: 'testType=personlighet-grund',
     totalQuestions: 50,
-    minutes: 10,
+    // Uppmätt 5 till 7 minuter (personality_test_sessions, plan 8.3). Avrundat uppåt 2026-12-14.
+    minutes: 7,
     quotaFeature: 'test:personlighet-grund',
     nextSlug: 'personlighet-avancerad',
   },
@@ -498,7 +499,8 @@ export const TEST_CONFIGS: TestConfig[] = [
     startBody: { testType: 'personlighet-avancerad' },
     sessionQuery: 'testType=personlighet-avancerad',
     totalQuestions: 120,
-    minutes: 25,
+    // Uppmätt 11 till 12 minuter (plan 8.3). Avrundat uppåt 2026-12-14.
+    minutes: 15,
     quotaFeature: 'test:personlighet-avancerad',
     requiresFeature: 'tests_above_base',
   },

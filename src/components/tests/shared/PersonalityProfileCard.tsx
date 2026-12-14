@@ -6,7 +6,7 @@
  */
 
 import Link from 'next/link';
-import { DIMENSION_META } from '@/lib/personalityTest/insights';
+import { DIMENSION_META, visatVarde } from '@/lib/personalityTest/insights';
 import type { BigFiveScores } from '@/lib/personalityTest/types';
 
 interface ProfileSummaryCardProps {
@@ -38,7 +38,7 @@ export default function ProfileSummaryCard({
         <ul className="mt-4 space-y-3">
           {ORDER.map((dim) => {
             const meta = DIMENSION_META[dim];
-            const score = scores[dim];
+            const score = visatVarde(dim, scores[dim]);
             return (
               <li key={dim}>
                 <div className="mb-1 flex items-center justify-between text-sm">
