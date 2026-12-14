@@ -1,43 +1,34 @@
 /**
- * Brevexemplet per yrke i publikt omgång 3 (skissen brev-exempel, noten
- * docs/design/publikt-omgang3/noter/brev-exempel.md, SEO:s besked 13).
- * /personligt-brev-exempel/[yrke], 89 sidor. Serverkomponent; klientkod
- * bara i "Byt mall" (MallValjare), mätningen och den fasta knappraden.
+ * Brevexemplet per yrke, /personligt-brev-exempel/[yrke], i SEO-svepet
+ * december 2026 (skissen docs/design/skiss-gallerisystem-2026-12-14.html,
+ * vy E, och docs/seo-avstamning-2026-12-14.md, 3.3).
  *
- * SEO: brevets text, h1 (yrket), alla h2 och h3 i samma ordning och med
- * samma text, FAQ, interna länkar och ankartexter står ordagrant som i
- * ExempelMall (typ brev), som sidtypen använde före omgång 3. Metadata och
- * schemat ligger kvar i page.tsx. Hjältens och kommentarskortets länk är
- * /skapa-brev/start?yrke=<yrke>, ordagrant; bara visarens knapp får mallen
- * i adressen. Ändrat i text: slutet säger "klart på några minuter" (SEO JA).
+ * Ordningen: hjälten med H1 enligt formeln, hjältens mening, knappen "Använd
+ * exemplet i {mall}" och förtroenderaden; brevet i A4-ramen med mallremsan och
+ * rekryterarens kommentarer; varför det fungerar; skrivtipsen; skrivguiden;
+ * Jobbkartan; frågorna; hela ansökan med brevets bild; sex grannyrken.
+ * Yrkesfakta om kompetenser och arbetsgivare står på CV-sidan, inte här.
  *
- * CV-exemplen (/cv-exempel/[yrke]) ritas fortfarande av ExempelMall.
+ * Serverkomponent. Klientkod bara i remsan och knappen (YrkesScen), mätningen
+ * och den fasta knappraden. Schemat byggs i page.tsx ur samma sidData.
  */
 
 import Link from 'next/link'
 import StickyMobileCTA from '@/components/shared/StickyMobileCTA'
 import ExempelKlient from '@/components/exempel-shared/ExempelKlient'
 import YrkesKarta from '@/components/jobbkartan/YrkesKarta'
-import { BREV_MALL_ANTAL, MINIATYR_BREDD, MINIATYR_HOJD, brevMiniatyrSrc } from '@/components/publikt/brevmallar'
-import { visarAllaLank, visarFot, visarMallar } from '@/components/publikt/brevvisare/visare-data'
-import { BREV_GALLERI, CV_GALLERI } from '@/app/(public)/exempel/components/galleri-data'
-import { KATEGORIER } from '@/app/(public)/exempel/components/exempel-data'
 import { getAllPostsMeta } from '@/lib/blog'
-import { Sida, Hjalte, Sektion, SektionHuvud, Chip, Nr, Faq, Knapp, TextLank, Brevpar, MallMiniatyr, Ikon } from '@/components/publikt/v3'
-import { FORVALD_MALL_ID } from '@/lib/cv/mallar/katalog'
-import MallValjare, { type BrevValjarData } from './MallValjare'
-import BrevYrkesKort from './BrevYrkesKort'
+import { Sida, Hjalte, Sektion, SektionHuvud, Nr, Faq, TextLank } from '@/components/publikt/v3'
+import YrkesScen, { AnvandKnapp, anvandHref } from '@/components/publikt/yrkessida/YrkesScen'
+import { Fortroenderad, Grannyrken, ParRad, Vaxel } from '@/components/publikt/yrkessida/Delar'
+import { FORVAL, URVAL, scenMallar } from '@/components/publikt/yrkessida/scen-data'
+import { BILD_BREDD, BILD_HOJD, anvandBas, genitiv, type SidData } from '@/components/publikt/yrkessida/sida'
 import Rik, { inline } from './Rik'
 import { tolka } from './TipsKort'
 import { brevFalt } from './Papper'
-import { ankarNummer, brevStycken, fragor, numrera, punkter, type Ankare } from './exempel-data'
+import { ankarNummer, brevStycken, numrera, punkter, type Ankare } from './exempel-data'
 import '@/components/publikt/publikt.css'
 import './brev-exempel.css'
-
-function kategoriNamn(kategori: string | undefined): string | undefined {
-  const slug = kategori === 'teknik' ? 'tech' : kategori
-  return KATEGORIER.find((k) => k.slug === slug)?.namn
-}
 
 function antalOrd(text: string): number {
   return text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length
@@ -96,38 +87,6 @@ function TipsText({ text }: { text: string }) {
   )
 }
 
-/** Arket i hjälten (bara brett läge, aria-hidden): brevets början i Linne, två mallar bakom. */
-function HjalteArk({ brev, lappar }: { brev: ReturnType<typeof brevFalt>; lappar: { nr?: number; rubrik: string }[] }) {
-  const { halsning, stycken } = brevStycken(brev.brevText)
-  return (
-    <div className="bx-hjalte-ark" aria-hidden="true">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="bx-bakom bx-bakom-v" src={brevMiniatyrSrc('koppar')} alt="" width={MINIATYR_BREDD} height={MINIATYR_HOJD} decoding="async" />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="bx-bakom bx-bakom-h" src={brevMiniatyrSrc('ritning')} alt="" width={MINIATYR_BREDD} height={MINIATYR_HOJD} decoding="async" />
-      <div className="bx-a4 bx-a4-liten">
-        <p className="bx-a4-namn">{brev.namn}</p>
-        <p className="bx-a4-kontakt">{[brev.adress, brev.telefon, brev.epost].filter(Boolean).join(' · ')}</p>
-        <p className="bx-a4-mottagare">
-          <b>{brev.arbetsgivare}</b>
-        </p>
-        {brev.roll ? <p className="bx-a4-roll">{brev.roll}</p> : null}
-        {halsning ? <p>{halsning}</p> : null}
-        {/* Hela brevet på arket (aria-hidden): arket ska stå som ett A4, inte som en avklippt remsa. */}
-        {stycken.map((s, i) => (
-          <p key={i}>{s}</p>
-        ))}
-      </div>
-      {lappar.slice(0, 2).map((l, i) => (
-        <p key={i} className={`bx-lapp ${i === 0 ? 'bx-lapp-1' : 'bx-lapp-2'} p3-gungar ${i ? 'p3-sen' : ''}`.trim()}>
-          {l.nr ? <i>{l.nr}</i> : null}
-          <b>{l.rubrik}</b>
-        </p>
-      ))}
-    </div>
-  )
-}
-
 /** Papperet: brevet ord för ord, satt som mallen Linne, med notens siffra vid sitt stycke. */
 function BrevArk({ brev, nummer }: { brev: ReturnType<typeof brevFalt>; nummer: Map<Ankare, number[]> }) {
   const { halsning, stycken, avslut } = brevStycken(brev.brevText)
@@ -171,140 +130,97 @@ function BrevArk({ brev, nummer }: { brev: ReturnType<typeof brevFalt>; nummer: 
 }
 
 export default function BrevExempelMall({
-  slug,
+  sida,
   /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
   data,
+  cvPerson,
 }: {
-  slug: string
+  sida: SidData
+  /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
   data: any
+  /** Namnet i CV:t för samma yrke, när det är samma person. */
+  cvPerson?: string
 }) {
-  const yrke: string = data.yrke
-  const yrkeLitet = yrke.toLowerCase()
+  const { slug, y } = sida
   const varfor = numrera(punkter(data.varforDetFungerar))
   const nummer = ankarNummer(varfor.punkter)
   const harNummer = varfor.punkter.some((p) => p.nr)
   const tips = punkter(data.tips)
-  const faq = fragor(data.faq)
-  const intro: string | undefined = data.intro ?? data.heroSubtitle
 
-  // Hjältens och kommentarskortets länk står ordagrant (SEO:s besked 13). Bara visarens knapp får mallen.
-  const primarHref = `/skapa-brev/start?yrke=${slug}`
-  const slutHref = `/skapa-brev/start?yrke=${slug}`
+  const mallar = scenMallar('brev')
+  const bas = anvandBas('brev', slug, sida.yrke)
+  const forvalHref = anvandHref(bas, FORVAL)
+  const brev = brevFalt(data.exempelBrev)
+  const ord = Math.round(antalOrd(brevStycken(brev.brevText).stycken.join(' ')) / 10) * 10
+  const samma = !!cvPerson && cvPerson === brev.namn
 
-  // Lapparna i hjälten: notens rubrik.
-  const lappar = varfor.noter.slice(0, 2)
-
-  const relaterade = ((data.relaterade ?? []) as { yrke: string; slug: string }[]).map((r) => {
-    const g = BREV_GALLERI.find((y) => y.slug === r.slug) ?? CV_GALLERI.find((y) => y.slug === r.slug)
-    return { yrke: r.yrke, slug: r.slug, kategori: g?.kategori, kategoriNamn: kategoriNamn(g?.kategori) }
-  })
-
-  // Relaterade artiklar: bara de som finns, som länkar (aldrig 'Kommer snart').
+  // Relaterade artiklar: bara de som finns, som länkar.
   const finns = new Set(getAllPostsMeta().map((p) => p.slug))
   const artiklar = ((data.relateradeArtiklar ?? []) as { titel: string; slug: string }[]).filter(
     (a, i, alla) => finns.has(a.slug) && alla.findIndex((b) => b.slug === a.slug) === i,
   )
 
-  const brev = brevFalt(data.exempelBrev)
-  const papperId = 'exempel-papper'
-  const brevValjare: BrevValjarData = {
-    slug,
-    yrke: yrkeLitet,
-    mallar: visarMallar(),
-    fot: visarFot(),
-    alla: visarAllaLank(),
-    href: primarHref,
-    ctaKnappId: 'exempel-cta-knapp',
-    ctaPlatsId: 'exempel-cta-plats',
-  }
-  const ord = Math.round(antalOrd(brevStycken(brev.brevText).stycken.join(' ')) / 10) * 10
-  const harSlug = !!slug && /^[a-z0-9-]+$/.test(slug)
-
   return (
     <Sida farg="brev" className="bx">
-      {/* 1. Hjälten: kort på telefon, brevet på arket i brett läge */}
+      {/* 1. Hjälten */}
       <Hjalte
         id="hjalte"
-        className="bx-hjalte"
-        brodsmulor={[
-          { name: 'Hem', href: '/' },
-          { name: 'Exempel', href: '/exempel' },
-          { name: 'Personligt brev-exempel', href: '/personligt-brev-exempel' },
-          { name: yrke, href: `/personligt-brev-exempel/${slug}` },
-        ]}
+        brodsmulor={sida.brodsmulor}
         brodsmulorSchema={false}
-        etikett="Personligt brev-exempel"
-        h1={yrke}
-        varde={intro}
+        etikett={sida.kategori?.namn ?? 'Personligt brev exempel'}
+        h1={sida.rubriker.h1}
+        h1Mindre
+        varde={sida.hjalte}
         knappar={
           <>
-            <Knapp href={primarHref} pil data-primar="">
-              Använd som mall
-            </Knapp>
-            <TextLank href="#exemplet">Se exemplet</TextLank>
+            <AnvandKnapp anvandBas={bas} forval={FORVAL} mallar={mallar} />
+            <TextLank href="#mallar">Se mallarna</TextLank>
           </>
         }
-        bild={<HjalteArk brev={brev} lappar={lappar} />}
+        bild={<Vaxel typ="brev" slug={slug} person={samma ? brev.namn : undefined} />}
       >
-        <ul className="bx-bevis">
-          {['Komplett brev', `${BREV_MALL_ANTAL} mallar`, 'Kopiera direkt'].map((b) => (
-            <li key={b}>
-              <Ikon namn="bock" />
-              {b}
-            </li>
-          ))}
-        </ul>
+        <Fortroenderad datum={sida.andrad} />
       </Hjalte>
 
-      {/* 2. Papperet på plommonytan, med rekryterarens kommentarer */}
+      {/* 2. Brevet i A4-ramen, mallarna och rekryterarens kommentarer */}
       <Sektion id="exemplet" botten="golv">
-        <SektionHuvud
-          etikett="Vad du får här"
-          rubrik="Komplett exempel på 60 sek"
-          varde={`Här är ett färdigskrivet personligt brev för ${yrkeLitet} som du kan kopiera och anpassa direkt. Under brevet förklarar vi varför det fungerar och ger konkreta tips för din bransch.`}
-        />
-        <div className="bx-exempel">
-          <div className="bx-yta">
-            <div id={papperId} className="bx-papper">
-              <BrevArk brev={brev} nummer={nummer} />
-            </div>
-            <div className="bx-fotrad">
-              {/* Visaren laddas först vid klick. Utan JavaScript göms knappen (noscript). */}
-              <noscript dangerouslySetInnerHTML={{ __html: '<style>.ib-byt-brev{display:none!important}</style>' }} />
-              <MallValjare typ="brev" yrke={yrke} papperId={papperId} brev={brevValjare} />
-              <p className="bx-marken">
-                <span>Exempelbrev</span>
-                <span>En A4</span>
-                <span>Cirka {ord} ord</span>
-              </p>
-              {/* Länken till alla brevmallar står i serverns HTML också när visaren är stängd (SEO:s slutbesked, punkt 54 och kontrollistan punkt 6). Visaren har en egen när den är öppen. */}
-              <TextLank href={brevValjare.alla!.href} className="bx-alla-mallar">
-                {brevValjare.alla!.text}
-              </TextLank>
-            </div>
-          </div>
-          <aside className="bx-noter" aria-label="Rekryterarens kommentarer">
-            <p className="p3-ey">Rekryterarens kommentarer</p>
-            {varfor.noter.map((n, i) => (
-              <div className="bx-not" key={i}>
-                {n.nr ? <Nr typ="vagg">{n.nr}</Nr> : null}
-                <div>
-                  <b>{n.rubrik}</b>
-                  {n.text ? <span>{n.text}</span> : null}
+        <YrkesScen
+          typ="brev"
+          slug={slug}
+          rubrik={`Personligt brev mall för ${y}`}
+          ingress={`Alla ${mallar.length} mallar passar. Klicka på en mall så byts brevet på plats.`}
+          mallar={mallar}
+          urval={[...URVAL]}
+          forval={FORVAL}
+          exempel={data.exempelBrev}
+          anvandBas={bas}
+          fot={
+            <>
+              <span>Exempelbrev</span>
+              <span>A4</span>
+              <span>Cirka {ord} ord</span>
+            </>
+          }
+          noter={
+            <aside className="bx-noter" aria-label="Rekryterarens kommentarer">
+              <p className="p3-ey">Rekryterarens kommentarer</p>
+              {varfor.noter.map((n, i) => (
+                <div className="bx-not" key={i}>
+                  {n.nr ? <Nr typ="vagg">{n.nr}</Nr> : null}
+                  <div>
+                    <b>{n.rubrik}</b>
+                    {n.text ? <span>{n.text}</span> : null}
+                  </div>
                 </div>
-              </div>
-            ))}
-            <div className="bx-not-cta">
-              <p className="bx-not-cta-rub">Ditt brev på din annons</p>
-              <p>Klistra in annonsen, så skriver vi ett utkast utifrån ditt CV.</p>
-              <Knapp href={primarHref} id="exempel-cta-knapp" bred>
-                Använd som mall
-              </Knapp>
-              {/* Medan visaren är öppen: textlänken "Skriv brevet på din annons" ritas här (MallValjare). */}
-              <span id="exempel-cta-plats" />
-            </div>
-          </aside>
-        </div>
+              ))}
+            </aside>
+          }
+        >
+          <div className="bx-papper">
+            <BrevArk brev={brev} nummer={nummer} />
+          </div>
+        </YrkesScen>
+        <ParRad typ="brev" slug={slug} />
       </Sektion>
 
       {/* 3. Varför det fungerar */}
@@ -312,8 +228,8 @@ export default function BrevExempelMall({
         <Sektion botten="ton">
           <SektionHuvud
             etikett="Varför det fungerar"
-            rubrik="Det här gör brevet starkt"
-            varde={`Konkreta detaljer i exemplet som rekryterare och ATS-system letar efter för ${yrkeLitet}.`}
+            rubrik={`Det här gör brevet för ${y} starkt`}
+            varde={`Konkreta detaljer i exemplet som rekryterare letar efter hos ${y}.`}
           />
           <ul className="bx-kort-rutnat">
             {varfor.punkter.map((p, i) => {
@@ -332,10 +248,10 @@ export default function BrevExempelMall({
         </Sektion>
       ) : null}
 
-      {/* 4. Tips */}
+      {/* 4. Skrivtipsen */}
       {tips.length ? (
         <Sektion botten="golv">
-          <SektionHuvud etikett="Skrivtips" rubrik={`Tips för ${yrkeLitet}`} varde="Råden bygger på det rekryterare letar efter i din bransch." />
+          <SektionHuvud etikett="Skrivtips" rubrik={`Tips för ett personligt brev som ${y}`} varde="Råden bygger på det rekryterare letar efter i din bransch." />
           <ul className={`bx-kort-rutnat bx-tips ${tips.length % 2 ? 'bx-udda' : ''}`.trim()}>
             {tips.map((t, i) => (
               <li key={i} className="bx-kort bx-tips-kort">
@@ -356,7 +272,7 @@ export default function BrevExempelMall({
           <div className="bx-guide">
             <div className="bx-guide-text">
               <p className="p3-ey">Skrivguide</p>
-              <h2 className="p3-h2">{`Så skriver du ett personligt brev som ${yrkeLitet}`}</h2>
+              <h2 className="p3-h2">{`Så skriver du ett personligt brev som ${y}`}</h2>
               {String(data.seoIntro)
                 .split('\n\n')
                 .map((s: string, i: number) => (
@@ -392,98 +308,50 @@ export default function BrevExempelMall({
         </Sektion>
       ) : null}
 
-      {/* 5b. Var jobben finns (Jobbkartan, bara yrken med säker SSYK-koppling). Ritas av Jobbkartan. */}
+      {/* 6. Jobbkartan */}
       <YrkesKarta slug={slug} page={`/personligt-brev-exempel/${slug}`} />
 
-      {/* 6. Frågorna */}
-      {faq.length ? (
+      {/* 7. Frågorna om yrket */}
+      {sida.faq.length ? (
         <Sektion botten="golv" className="bx-faq">
-          <Faq etikett="Vanliga frågor" rubrik={`personligt brev för ${yrkeLitet}`} fragor={faq} />
+          <Faq etikett="Vanliga frågor" rubrik={`Vanliga frågor om personligt brev för ${y}`} fragor={sida.faq} />
         </Sektion>
       ) : null}
 
-      {/* 7. Hela ansökan */}
+      {/* 8. Hela ansökan, med brevets bild */}
       <Sektion botten="papper">
-        <SektionHuvud
-          etikett="Komplett ansökan"
-          rubrik="Skapa hela ansökan"
-          varde={`Ett starkt personligt brev ökar dina chanser. Men utan ett ATS-optimerat CV missar du intervjuer. Se hur du bygger en komplett ansökan för ${yrkeLitet}.`}
-        />
-        {harSlug ? (
-          <>
-            <div className="bx-par">
-              <div className="bx-par-kort bx-har">
-                <span className="bx-par-bild" aria-hidden="true">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={brevMiniatyrSrc('linne')} alt="" width={MINIATYR_BREDD} height={MINIATYR_HOJD} loading="lazy" decoding="async" />
-                </span>
-                <div>
-                  <Chip typ="koppar">Du är här</Chip>
-                  <h3 className="p3-h3">Personligt brev</h3>
-                  <p className="p3-liten">{yrke}</p>
-                  <ul className="p3-bockar p3-pa-papper">
-                    <li>
-                      <span>Engagerande inledning</span>
-                    </li>
-                    <li>
-                      <span>Rätt tonalitet och längd</span>
-                    </li>
-                    <li>
-                      <span>Stark avslutning</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              <Link className="bx-par-kort bx-par-lank" href={`/cv-exempel/${slug}`} data-p3-farg="cv">
-                <span className="bx-par-bild" aria-hidden="true">
-                  <MallMiniatyr id={FORVALD_MALL_ID} namn={false} chip={false} />
-                </span>
-                <div>
-                  <h3 className="p3-h3">CV-exempel</h3>
-                  <p className="p3-liten">{yrke}</p>
-                  <p>Se hur du strukturerar ett ATS-optimerat CV med rätt nyckelord och kvantifierade resultat för {yrkeLitet}.</p>
-                  <span className="p3-lank">Se CV-exemplet</span>
-                </div>
-              </Link>
-            </div>
-            <p className="bx-par-fot">
-              <span>Redo att skapa din egen ansökan?</span>
-              <Link className="p3-lank" href="/dashboard/skapa-cv">
-                Skapa CV
-              </Link>
-              <Link className="p3-lank" href="/dashboard/skapa-brev">
-                Skapa personligt brev
+        <div className="bx-guide">
+          <div className="bx-guide-text">
+            <p className="p3-ey">Hela ansökan</p>
+            <h2 className="p3-h2">{`CV och personligt brev för samma ${y}`}</h2>
+            <p className="p3-varde">
+              {samma
+                ? `${genitiv(brev.namn)} personliga brev och CV, i samma design. Läs dem tillsammans så ser du hur de delar upp jobbet.`
+                : 'Brevet och CV:t i samma design. Läs dem tillsammans så ser du hur de delar upp jobbet.'}
+            </p>
+            <p>
+              <Link className="p3-lank" href={`/cv-exempel/${slug}`}>
+                {`CV för ${y}`}
               </Link>
             </p>
-          </>
-        ) : null}
+          </div>
+          <figure>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="ys-bild" src={sida.bild} alt={sida.alt} width={BILD_BREDD} height={BILD_HOJD} loading="lazy" decoding="async" />
+          </figure>
+        </div>
       </Sektion>
 
-      {/* 8. Fler yrken, relaterade artiklar och verktyg */}
-      {relaterade.length || artiklar.length || data.relateradeVerktyg?.length ? (
+      {/* 9. Sex yrken i samma bransch */}
+      <Grannyrken typ="brev" slug={slug} />
+
+      {/* 10. Relaterade artiklar och verktyg */}
+      {artiklar.length || data.relateradeVerktyg?.length ? (
         <Sektion botten="golv">
-          {relaterade.length ? (
-            <>
-              <SektionHuvud
-                etikett="Andra yrken"
-                rubrik="Fler personliga brev-exempel"
-                varde={
-                  <>
-                    Hitta inspiration från liknande yrken, eller se alla{' '}
-                    <Link className="p3-lank-inline" href="/personligt-brev-exempel">
-                      {BREV_GALLERI.length} personligt brev-exempel
-                    </Link>
-                    . Alla följer samma upplägg.
-                  </>
-                }
-              />
-              <BrevYrkesKort yrken={relaterade} />
-            </>
-          ) : null}
           {artiklar.length ? (
             <div className="bx-mer">
               <p className="p3-ey">Läs mer</p>
-              <h2 className="p3-h2">Mer om {yrkeLitet}</h2>
+              <h2 className="p3-h2">Mer om {y}</h2>
               <ul className="bx-lankkort">
                 {artiklar.map((a) => (
                   <li key={a.slug}>
@@ -516,31 +384,8 @@ export default function BrevExempelMall({
         </Sektion>
       ) : null}
 
-      {/* 9. Slutet: plommonön med annonsen och brevet */}
-      <Sektion botten="golv" luft="utan-topp">
-        <div className="p3-o p3-med-bild bx-slut">
-          <div className="p3-o-rad">
-            <div className="p3-o-text">
-              <p className="p3-ey">Skapa ditt eget</p>
-              <h2 className="p3-h2">Imponerad? Skapa ditt nu</h2>
-              <p className="p3-varde">
-                Ladda upp ditt CV, klistra in jobbannonsen och välj mall, så är det klart på några minuter. Skräddarsytt för {yrkeLitet} och optimerat för
-                rekryteringssystem.
-              </p>
-              <div className="p3-knapprad">
-                <Knapp href={slutHref}>{`Skriv personligt brev som ${yrkeLitet}`}</Knapp>
-                <span className="p3-gratisrad">Inga kortuppgifter krävs</span>
-              </div>
-            </div>
-            <div className="p3-o-bild">
-              <Brevpar />
-            </div>
-          </div>
-        </div>
-      </Sektion>
-
       <ExempelKlient kind="letter" slug={slug} />
-      <StickyMobileCTA cluster="letter" slug={slug} label={`Skriv personligt brev som ${yrkeLitet}`} href={slutHref} />
+      <StickyMobileCTA cluster="letter" slug={slug} label="Använd exemplet" href={forvalHref} />
     </Sida>
   )
 }

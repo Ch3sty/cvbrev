@@ -10,6 +10,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import StilSida from '../components/StilSida'
+// Frågorna som flyttat hit från /cv-mallar (avstämningen 5.2) står sist.
+import { CV_MALLAR_FAQ_FLYTTAS } from '../components/cv-mallar-faq'
 import { ANTAL_FOTO, ANTAL_FOTO_MED_WORD, STIL_SIDOR, stilMallar } from '@/lib/seo/cv-kluster'
 import { MALL_ANTAL } from '@/lib/cv/mallar/katalog'
 import { TEMPLATE_COUNT, talSomOrd } from '@/lib/cv/template-antal'
@@ -148,7 +150,7 @@ export default function CvMallarFotoSida() {
         { href: '/artiklar/bild-i-cv-ja-eller-nej', rubrik: 'Bild i CV, ja eller nej?', text: 'När bilden hjälper och när du hellre låter bli.' },
       ]}
       faqRubrik="Vanliga frågor om CV-mallar med bild"
-      faq={FAQ}
+      faq={[...FAQ, ...CV_MALLAR_FAQ_FLYTTAS.filter((f) => f.till === STIL_SIDOR.foto.path).map(({ q, a }) => ({ q, a }))]}
       inloggadTill={`/dashboard/cv-mallar?mall=${FORSTA_GRATIS_FOTO}`}
     />
   )

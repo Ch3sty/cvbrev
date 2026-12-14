@@ -11,7 +11,7 @@ import type { MallVal } from '@/lib/cv/mallar/kontrakt'
 import type { CVMetadata } from '@/lib/cv/cv-metadata'
 import { uppsattningForTitel } from '@/lib/cv/rubriker'
 import { YRKESMALL_LIST } from '@/app/(public)/cv-mallar/yrkesmall-data'
-import { buildYrkesmallExempelCV } from '@/app/(public)/cv-mallar/[yrke]/YrkesmallExempelData'
+import { buildYrkesmallExempelCV } from '@/app/(public)/cv-mallar/yrkesmall-exempel'
 
 export type ExempelUtfall = { ok: true; mall: string; val: MallVal; cv: CVMetadata } | { ok: false; status: number; text: string }
 

@@ -52,3 +52,15 @@ describe('startbladet på /verktyg/skapa-cv', () => {
     expect(ingang.redirect).toBe(red)
   })
 })
+
+describe('mallen från yrkessidorna (SEO-svepet 2026-12)', () => {
+  it('följer med till byggaren', () => {
+    const u = byggarStart('Undersköterska', 'skriv', 'koppar')
+    expect(new URL(u, 'https://www.jobbcoach.ai').searchParams.get('mall')).toBe('koppar')
+    expect(new URL(u, 'https://www.jobbcoach.ai').searchParams.get('titel')).toBe('Undersköterska')
+  })
+  it('ett ogiltigt id följer inte med', () => {
+    expect(new URL(byggarStart('X', 'skriv', '<script>'), 'https://www.jobbcoach.ai').searchParams.get('mall')).toBeNull()
+    expect(new URL(byggarStart('X', 'skriv'), 'https://www.jobbcoach.ai').searchParams.get('mall')).toBeNull()
+  })
+})

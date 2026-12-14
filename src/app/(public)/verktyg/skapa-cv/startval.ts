@@ -10,6 +10,10 @@
  *   ladda: ?ladda=1&titel=  startbladet öppnas med titeln ifylld och
  *          uppladdningen redan uppfälld.
  *
+ *   mall:  ?mall=<id> följer med till byggaren, som läser den
+ *          (src/app/dashboard/skapa-cv/page.tsx, losMallId). Yrkessidornas
+ *          "Använd exemplet i {mall}" skickar den (SEO-svepet 2026-12).
+ *
  * Inget sparas på servern före kontot. Ren funktion, testad i
  * __tests__/startval.test.ts.
  */
@@ -23,9 +27,16 @@ export function lasStartval(raw: unknown): Startval {
 }
 
 /** Byggarens adress med valet. Utan titel öppnas startbladet som vanligt. */
-export function byggarStart(titelRa: string | null | undefined, val: Startval): string {
+/** Ett mall-id som det ser ut i katalogen; byggaren löser och prövar det själv. */
+export function lasMall(raw: unknown): string | null {
+  return typeof raw === 'string' && /^[a-z0-9-]{1,32}$/.test(raw) ? raw : null
+}
+
+export function byggarStart(titelRa: string | null | undefined, val: Startval, mall?: string | null): string {
   const titel = (titelRa ?? '').replace(/\s+/g, ' ').trim().slice(0, TITEL_MAX)
   const q = new URLSearchParams({ fran: 'registrering' })
+  const m = lasMall(mall)
+  if (m) q.set('mall', m)
   if (val === 'ladda') q.set('ladda', '1')
   if (titel) {
     q.set('titel', titel)
@@ -35,6 +46,6 @@ export function byggarStart(titelRa: string | null | undefined, val: Startval): 
 }
 
 /** Registreringen med byggaren som mål. */
-export function startvalHref(titel: string | null | undefined, val: Startval): string {
-  return `/register?${new URLSearchParams({ redirect: byggarStart(titel, val) }).toString()}`
+export function startvalHref(titel: string | null | undefined, val: Startval, mall?: string | null): string {
+  return `/register?${new URLSearchParams({ redirect: byggarStart(titel, val, mall) }).toString()}`
 }

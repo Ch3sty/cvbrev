@@ -1,10 +1,9 @@
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import CVExempelPage from './CVExempelPage'
-import { CV_PUBLICERAD, CV_ANDRAD } from './publicerad'
-import { exempelTitel, pilotBeskrivning, pilotTitel } from '@/lib/seo/cv-kluster'
-import { arPilotSammanslagen } from '@/app/(public)/cv-mallar/yrkesmall-data'
-import { pilotInnehall } from '@/components/publikt/innehall/exempel/pilot'
+import CvExempelMall from './CvExempelMall'
+import { CV_PUBLICERAD } from './publicerad'
+import { sidData, yrkesSchema } from '@/components/publikt/yrkessida/sida'
+import { galleriYrken } from '@/components/galleri'
 
 // Example data for all professions
 const exampleData: Record<string, any> = {
@@ -1607,266 +1606,6 @@ Tydlig utvecklingskurva visar att du kan växa in i teamledare- eller samordnarr
       { yrke: 'Undersköterska', slug: 'underskoterska' },
       { yrke: 'Personlig Assistent', slug: 'personlig-assistent' },
       { yrke: 'Sjuksköterska', slug: 'sjukskoterska' }
-    ]
-  },
-
-  'hemtjanst': {
-    yrke: 'Hemtjänst',
-    sokvolym: 1100,
-    kategori: 'vard',
-    metaTitle: 'CV Exempel Hemtjänst 2026 - Professionell Mall | Jobbcoach.ai',
-    metaDescription: 'Se ett komplett CV-exempel för hemtjänstpersonal. ATS-optimerat, visar ADL-stöd, Treserva-dokumentation och kvantifierbara resultat. Inkluderar certifieringar och branschspecifika nyckelord.',
-
-    seoIntro: `Söker du jobb inom hemtjänsten och behöver ett CV som sticker ut? Det här CV-exemplet för hemtjänstpersonal visar hur du strukturerar ett ATS-optimerat CV som passar svenska kommuner och privata vårdgivare.
-
-Exemplet balanserar omvårdnadskompetens (ADL-stöd, serviceinsatser, demensbrukare) med tekniska system som Treserva och Phoniro Care. Du ser konkreta kvantifieringar: "12-15 brukare per dag", "förbättrade brukarnöjdhet med 25%", och "koordinerar genomförandeplaner för 8 kontaktmannaskap". CV:t är ATS-optimerat med branschspecifika nyckelord som biståndsbedömning, hemrehabilitering och delegerade arbetsuppgifter.
-
-Använd exemplet som inspiration för ditt eget CV hemtjänst och anpassa det efter den tjänst du söker. Läs också våra tips om hur du optimerar ditt personliga brev hemtjänst för att öka dina chanser till intervju.`,
-
-    intro: 'Ett professionellt CV-exempel för hemtjänstpersonal som visar din omvårdnadskompetens, självständighet och empatiska förmåga. Detta exempel är optimerat för svenska kommuner och ATS-system.',
-
-    exempelCV: {
-      namn: 'Anna Lindgren',
-      titel: 'Hemtjänstpersonal med kontaktmannaskap och ADL-kompetens',
-      kontakt: {
-        telefon: '070-234 56 78',
-        epost: 'anna.lindgren@email.se',
-        plats: 'Göteborg',
-        linkedin: 'linkedin.com/in/annalindgren'
-      },
-
-      profil: 'Erfaren hemtjänstpersonal med 6+ års erfarenhet av personcentrerad omsorg och ADL-stöd i hemmet. Gedigen kompetens i serviceinsatser, omvårdnad och trygghetsskapande för brukare med demensdiagnoser. Självständig och flexibel yrkesperson med B-körkort som skapar tillitsfulla relationer genom empati och professionell kommunikation. Certifierad i HLR, förflyttningsteknik och demensomvårdnad. Expert på dokumentation i Treserva och Phoniro Care.',
-
-      erfarenhet: [
-        {
-          titel: 'Hemtjänstpersonal med kontaktmannaskap',
-          arbetsgivare: 'Göteborgs Stad, Hemtjänsten Centrum',
-          period: '2021 – Pågående',
-          beskrivning: [
-            'Självständigt ansvar för 12-15 brukare dagligen med ADL-stöd, personlig hygien, matlagning och medicinpåminnelse',
-            'Kontaktman för 8 brukare: koordinerar genomförandeplaner, biståndsbedömningar och tvärprofessionellt samarbete med sjuksköterskor och biståndshandläggare',
-            'Förbättrade brukarnöjdhet med 25% genom trygghetsskapande rutiner och kontinuerlig kommunikation med anhöriga',
-            'Dokumenterar vårdåtgärder i Treserva dagligen och uppmärksammar förändringar i brukarnas hälsotillstånd vilket reducerade akuta sjukhusinläggningar med 18%',
-            'Handleder 3 nyanställda under introduktionsperiod med fokus på Phoniro Care-system och ruttplanering'
-          ]
-        },
-        {
-          titel: 'Hemtjänstpersonal',
-          arbetsgivare: 'Göteborgs Stad, Hemtjänsten Väster',
-          period: '2019 – 2021',
-          beskrivning: [
-            'Ansvarig för 10-12 brukare dagligen inom geografiskt område på 8 km² med fokus på serviceinsatser och omvårdnadsinsatser',
-            'Utförde ADL-stöd (personlig hygien, på- och avklädning), matlagning, inköp, städning och social samvaro',
-            'Flexibel schemaläggning inkl. jourer, helger och kvällar för att säkerställa kontinuitet i omsorgen',
-            'Implementerade fallpreventionsåtgärder som minskade antalet hemolyckor med 30% i mitt distrikt'
-          ]
-        },
-        {
-          titel: 'Hemtjänstpersonal / Vikarie',
-          arbetsgivare: 'Göteborgs Stad, Hemtjänsten Pool',
-          period: '2018 – 2019',
-          beskrivning: [
-            'Vikarierande hemtjänstpersonal i 6 olika distrikt vilket gav bred erfarenhet av olika brukarbehov och dokumentationssystem',
-            'Grundläggande serviceinsatser och ADL-stöd för 8-12 brukare per dag',
-            'Lärde mig snabbt nya rutiner, system (Treserva, Phoniro Care) och byggde tillitsfulla relationer med brukare trots korta insatser'
-          ]
-        }
-      ],
-
-      utbildning: [
-        {
-          titel: 'Vård- och omsorgsprogrammet, Omvårdnadsinriktning',
-          skola: 'Hvitfeldtska gymnasiet',
-          period: '2015 – 2018',
-          beskrivning: 'APL på Göteborgs Stads hemtjänst och äldreboende med fokus på personcentrerad omsorg'
-        }
-      ],
-
-      kompetenser: {
-        tekniska: [
-          'Treserva: dokumentationssystem (Expert, 6+ år daglig användning)',
-          'Phoniro Care: nyckellösa lås och schemaläggning (Avancerad, 4+ år)',
-          'ADL-stöd och personlig hygien (Expert, 6+ år)',
-          'Demensomvårdnad och BPSD-hantering',
-          'Serviceinsatser: matlagning, städ, inköp, tvätt',
-          'Medicinpåminnelse och grundläggande hälsoövervakning',
-          'B-körkort (6+ år)'
-        ],
-        personliga: [
-          'Empatisk och relationsskapande (bygger tillit hos brukare med demens och deras anhöriga)',
-          'Självständig och flexibel (hanterar 12-15 brukare dagligen med olika behov och tidsplanering)',
-          'Lyhörd kommunikation (uppmärksammar tidiga sjukdomstecken och rapporterar till sjuksköterskor)',
-          'Problemlösare (anpassar insatser efter brukarnas föränderliga tillstånd och preferenser)',
-          'Stresstålig (hanterar akuta situationer, jourer och schemaförändringar med professionalism)'
-        ]
-      },
-
-      certifieringar: [
-        'HLR: Hjärt-Lungräddning (förnyad 2024)',
-        'Förflyttningsteknik och ergonomiska lyft (2023)',
-        'Demensutbildning: BPSD-hantering och personcentrerad omsorg (2022)',
-        'Basala hygienrutiner och smittskydd (2023)',
-        'Första hjälpen (2024)'
-      ],
-
-      sprak: [
-        { sprak: 'Svenska', niva: 'Modersmål' },
-        { sprak: 'Engelska', niva: 'Grundläggande' }
-      ]
-    },
-
-    varforDetFungerar: [
-      {
-        rubrik: 'Tydlig specialisering inom hemtjänst och kontaktmannaskap',
-        ankare: 'erfarenhet',
-        text: `CV:t visar progression från vikarie till fast anställd till kontaktmannaskap för 8 brukare. Arbetsuppgifterna beskriver självständigt ansvar för 12-15 brukare dagligen med konkret erfarenhet av genomförandeplaner, biståndsbedömningar och tvärprofessionellt samarbete.
-
-Varför detta fungerar: Kontaktmannaskap är en förtroenderoll som kräver både omvårdnadskompetens och samordningsförmåga. Genom att kvantifiera antal brukare (8 kontaktmannaskap, 12-15 brukare dagligen) och beskriva konkreta arbetsuppgifter visar du att du inte bara utför ADL-stöd, du har ansvar för samordning med sjuksköterskor och biståndshandläggare. Detta signalerar att tidigare arbetsgivare litat på dig med ledarskap och administration.`
-      },
-      {
-        rubrik: 'Kvantifierade resultat som bevisar omvårdnadskvalitet',
-        text: `Istället för vaga påståenden innehåller CV:t konkreta resultat: 25% förbättrad brukarnöjdhet genom trygghetsskapande rutiner, 18% reducerade akuta sjukhusinläggningar tack vare uppmärksamhet på hälsoförändringar, och 30% minskade hemolyckor genom fallpreventionsåtgärder.
-
-Varför detta fungerar: Kommuner och privata vårdgivare följer noga kvalitetsindikatorer som brukarnöjdhet, sjukhusinläggningar och hemolyckor. När du visar att du aktivt bidragit till förbättrade resultat inom dessa områden signalerar du att du förstår hemtjänstens kvalitetsarbete. Det skiljer dig från kandidater som endast listar arbetsuppgifter utan att visa faktisk påverkan på brukarnas livskvalitet och trygghet.`
-      },
-      {
-        rubrik: 'ATS-optimering med branschspecifika system och nyckelord',
-        ankare: 'kompetenser',
-        text: `CV:t nämner specifika dokumentationssystem vid namn: Treserva för daglig dokumentation (6+ år expert), Phoniro Care för nyckellösa lås och schemaläggning (4+ år avancerad). Dessutom används vedertagna termer som ADL-stöd, serviceinsatser, omvårdnadsinsatser, genomförandeplan och biståndsbedömning.
-
-Varför detta fungerar: ATS-system som läser CV:n söker efter exakta systemnamn och branschterminologi. Kommuner och privata vårdgivare använder ofta samma system nationellt, så när rekryterare söker efter "Treserva" eller "Phoniro Care" i kandidatbanken dyker detta CV upp direkt. Generiska beskrivningar som "dokumentationssystem" eller "digitala verktyg" ger inga träffar i dessa sökningar. Att ange kompetensnivå (Expert, Avancerad) visar också att du kan börja arbeta utan omfattande systemutbildning.`
-      },
-      {
-        rubrik: 'B-körkort presenterat som nödvändig kompetens',
-        ankare: 'certifieringar',
-        text: `B-körkort listas under tekniska kompetenser med specifik erfarenhetstid (6+ år), inte som en sidoanteckning. Detta visar medvetenhet om att hemtjänst kräver geografisk rörlighet mellan brukare.
-
-Varför detta fungerar: Hemtjänst innebär resor mellan brukare, ofta i glesbygd eller stora stadsområden. B-körkort är ett absolut krav för de flesta hemtjänstpositioner. Genom att placera körkortet under tekniska kompetenser (inte bara nämna det i förbifarten) och ange erfarenhetstid visar du att du förstår rollen och kan hantera ruttplanering och tidsoptimering. Många sökande glömmer detta eller nämner det endast i förbigående, vilket gör att ATS-system missar dem vid sökning på "B-körkort".`
-      },
-      {
-        rubrik: 'Certifieringar med årtal visar uppdaterad kompetens',
-        text: `Alla certifieringar är daterade: HLR (förnyad 2024), Förflyttningsteknik (2023), Demensutbildning (2022) och Basala hygienrutiner (2023). Detta visar att kompetensen är aktuell och regelbundet uppdaterad.
-
-Varför detta fungerar: Hemtjänsten har krav på gällande HLR-certifiering och ergonomisk förflyttningsteknik enligt Arbetsmiljöverket. När du anger årtal visar du att du förstår dessa krav och att din kompetens är giltig. Rekryterare kan se direkt att de inte behöver skicka dig på akuta utbildningar före anställningsstart, vilket gör dig till en mer attraktiv kandidat. Dessutom signalerar regelbundna förnyelser att du tar din professionella utveckling på allvar.`
-      },
-      {
-        rubrik: 'Balans mellan teknisk kompetens och empatiska resultat',
-        text: `CV:t kombinerar tekniska färdigheter som Treserva-dokumentation, ADL-stöd och medicinpåminnelse med mjuka färdigheter som visat ger resultat: trygghetsskapande rutiner som förbättrat brukarnöjdhet med 25%, och lyhörd kommunikation som uppmärksammat tidiga sjukdomstecken och reducerat sjukhusinläggningar med 18%.
-
-Varför detta fungerar: Hemtjänst kräver både teknisk precision och mellanmänsklig kompetens. Genom att visa att dina empatiska förmågor faktiskt lett till mätbara resultat undviker du problemet med vaga påståenden. Istället för att bara skriva "empatisk och omhändertagande" bevisar du att din förmåga att bygga tillitsfulla relationer och uppmärksamma förändringar faktiskt förbättrat brukarnas hälsa och trygghet konkret. Detta gör dina mjuka färdigheter verifierbara och trovärdiga.`
-      }
-    ],
-
-    tips: [
-      {
-        rubrik: 'Ange alltid antal brukare du hanterat',
-        text: `Rekryterare inom hemtjänst vill veta din kapacitet. Att skriva "ansvarig för brukare" säger ingenting, alla i hemtjänsten har brukare. Specificera antal, typ av insatser och geografiskt område för att visa din faktiska erfarenhet.
-
-**Exempel på före/efter**:
-
-❌ "Arbetade som hemtjänstpersonal med dagliga brukarkontakter"
-
-✅ "Självständigt ansvar för 12-15 brukare dagligen med ADL-stöd, personlig hygien och medicinpåminnelse inom 8 km² område"
-
-Konkreta siffror gör att rekryteraren direkt kan bedöma om din erfarenhetsnivå matchar tjänsten.`
-      },
-      {
-        rubrik: 'Lista dokumentationssystem med erfarenhetsnivå',
-        text: `Treserva, Phoniro Care, Lifecare, dessa system är vardagen i hemtjänsten. Om du inte nämner dem antar arbetsgivaren att du behöver upplärning. Skriv systemnamn OCH hur länge du använt dem för att visa att du kan bidra direkt.
-
-**Exempel på före/efter**:
-
-❌ "Erfarenhet av olika dokumentationssystem"
-
-✅ "Treserva, Expert, 6+ år daglig dokumentation | Phoniro Care, Avancerad, 4+ år schemaläggning och nyckellösa lås"
-
-Specifika system visar att du förstår branschens digitala infrastruktur.`
-      },
-      {
-        rubrik: 'Inkludera B-körkort tydligt',
-        text: `Hemtjänst innebär resor mellan brukare, ofta i glesbygd eller stora stadsområden. B-körkort är ett absolut krav för de flesta tjänster. Glöm inte att nämna det, annars kanske din ansökan sorteras bort redan vid första gallringen.
-
-**Exempel på före/efter**:
-
-❌ (Inget nämnt om körkort)
-
-✅ "B-körkort (6+ år), erfarenhet av ruttplanering i stadsområde med 8 km² täckning"
-
-Visa att du inte bara har körkort utan även praktisk erfarenhet av att planera effektiva rutter.`
-      },
-      {
-        rubrik: 'Kvantifiera förbättringar du bidragit till',
-        text: `Hemtjänst handlar om mer än att utföra uppgifter, det handlar om att förbättra livskvalitet. Om du minskat fallolyckor, ökat brukarnöjdhet eller förbättrat dokumentationskvalitet, skriv det med siffror. Detta skiljer dig från kandidater som bara beskriver arbetsuppgifter.
-
-**Exempel på före/efter**:
-
-❌ "God kontakt med brukare och anhöriga"
-
-✅ "Förbättrade brukarnöjdhet med 25% genom trygghetsskapande rutiner och kontinuerlig kommunikation med anhöriga"
-
-Siffror bevisar din påverkan och gör ditt CV minnesvärt.`
-      },
-      {
-        rubrik: 'Beskriv kontaktmannaskapet konkret',
-        text: `Kontaktmannaskap är en förtroendeposition inom hemtjänsten. Om du haft detta ansvar, beskriv vad det innebar: antal brukare, typ av samordning, vilka yrkesgrupper du samarbetade med. Detta visar ledarskap och kommunikationsförmåga.
-
-**Exempel på före/efter**:
-
-❌ "Kontaktman för flera brukare"
-
-✅ "Kontaktman för 8 brukare: koordinerar genomförandeplaner, biståndsbedömningar och tvärprofessionellt samarbete med sjuksköterskor och biståndshandläggare"
-
-Detaljerad beskrivning visar att du förstår ansvaret och kan hantera det.`
-      },
-      {
-        rubrik: 'Håll certifieringar aktuella med årtal',
-        text: `HLR, förflyttningsteknik och hygienrutiner är krav i hemtjänsten. Om du inte visar att dina certifieringar är giltiga kan arbetsgivaren anta att de löpt ut. Inkludera alltid årtal, det visar att du tar säkerhet på allvar och håller dig uppdaterad.
-
-**Exempel på före/efter**:
-
-❌ "Utbildad i HLR och förflyttning"
-
-✅ "HLR, förnyad 2024 | Förflyttningsteknik och ergonomiska lyft (2023) | Basala hygienrutiner (2023)"
-
-Aktuella årtal bevisar att du är redo att börja arbeta utan extra utbildningskostnader.`
-      }
-    ],
-
-    faq: [
-      {
-        fraga: 'Hur skriver jag ett CV för hemtjänst utan erfarenhet?',
-        svar: 'Fokusera på din utbildning (Vård- och omsorgsprogrammet), eventuell APL-praktik, och personliga egenskaper som empati, tålamod och fysisk uthållighet. Nämn om du har B-körkort, relevant volontärarbete eller erfarenhet av att hjälpa äldre anhöriga. Lyft fram certifieringar som HLR eller Första hjälpen om du har dem.'
-      },
-      {
-        fraga: 'Vilka nyckelord ska finnas i ett hemtjänst-CV?',
-        svar: 'Inkludera ADL-stöd, serviceinsatser, omvårdnadsinsatser, Treserva, Phoniro Care, kontaktmannaskap, genomförandeplan, biståndsbedömning, demensomvårdnad, BPSD, personcentrerad omsorg, B-körkort och delegerade arbetsuppgifter. Dessa termer används av ATS-system och rekryterare för att filtrera ansökningar.'
-      },
-      {
-        fraga: 'Ska jag inkludera B-körkort i mitt hemtjänst-CV?',
-        svar: 'Ja, absolut. B-körkort är ofta ett krav för hemtjänstjobb eftersom du behöver ta dig mellan brukare. Placera det under kompetenser och ange hur länge du haft det. Om du har erfarenhet av att köra i tjänsten, nämn det också.'
-      },
-      {
-        fraga: 'Hur beskriver jag kontaktmannaskap i CV:t?',
-        svar: 'Beskriv hur många brukare du var kontaktman för, vilka uppgifter det innebar (genomförandeplaner, dokumentation, anhörigkontakt) och hur du samarbetade med andra yrkesgrupper som sjuksköterskor och biståndshandläggare. Detta visar ledarskap och samordningsförmåga.'
-      },
-      {
-        fraga: 'Vilka system ska jag nämna i ett hemtjänst-CV?',
-        svar: 'De vanligaste är Treserva (dokumentation), Phoniro Care (nyckellösa lås och schemaläggning), Lifecare och Time Care (schemaläggning). Ange systemnamn och hur länge du använt dem, t.ex. "Treserva, 4+ år daglig dokumentation". Detta visar att du kan börja arbeta direkt.'
-      },
-      {
-        fraga: 'Hur lång ska profilsammanfattningen vara?',
-        svar: 'Håll profilsammanfattningen till 3-4 meningar (ca 50-70 ord). Inkludera antal års erfarenhet, huvudsakliga kompetensområden (t.ex. ADL-stöd, demensomvårdnad), nyckelresultat och viktigaste certifieringar. Det ska ge en snabb överblick som lockar rekryteraren att läsa vidare.'
-      },
-      {
-        fraga: 'Ska jag nämna kvälls- och helgarbete i CV:t?',
-        svar: 'Ja, om du har erfarenhet av jourer, kvällar och helger är det värdefullt att nämna. Hemtjänsten har obekväma arbetstider och arbetsgivare söker personal som är flexibla. Skriv t.ex. "Flexibel schemaläggning inkl. jourer, helger och kvällar" under relevant arbetsplats.'
-      }
-    ],
-
-    relaterade: [
-      { yrke: 'Vårdbiträde', slug: 'vardbitrade' },
-      { yrke: 'Personlig assistent', slug: 'personlig-assistent' },
-      { yrke: 'Undersköterska', slug: 'underskoterska' }
     ]
   },
 
@@ -5351,11 +5090,11 @@ Vill du komplettera ditt CV? Kolla våra exempel på personliga brev för studen
       kontakt: {
         telefon: '070-123 45 67',
         epost: 'emma.andersson@email.se',
-        plats: 'Göteborg',
+        plats: 'Stockholm',
         linkedin: 'linkedin.com/in/emmaandersson'
       },
 
-      profil: 'Driven ekonomistudent på Stockholms universitet med praktisk erfarenhet från redovisningsbyrå och kundnära extrajobb. Har arbetat med Fortnox, löpande bokföring och fakturahantering under praktikperiod som omfattade 200+ kundunderlag. Brinner för siffror och problemlösning, och trivs i miljöer där noggrannhet och servicekänsla går hand i hand. Söker nu sommarjobb eller traineeprogram inom redovisning eller controller-funktioner.',
+      profil: 'Driven ekonomistudent på Stockholms universitet med praktisk erfarenhet från redovisningsbyrå och kundnära extrajobb. Har arbetat med Fortnox, löpande bokföring och fakturahantering under praktikperiod som omfattade 200+ kundunderlag. Brinner för siffror och problemlösning, och trivs i miljöer där noggrannhet och servicekänsla går hand i hand. Söker nu extrajobb vid sidan av studierna, gärna med kundkontakt eller siffror.',
 
       erfarenhet: [
         {
@@ -9772,265 +9511,6 @@ Visa inte bara att du bytt jobb, utan att varje byte inneburit mer ansvar, stör
       { yrke: 'Kundtjänstmedarbetare', slug: 'kundtjanstmedarbetare' },
       { yrke: 'Teamledare', slug: 'teamledare' },
       { yrke: 'Ekonom', slug: 'ekonom' }
-    ]
-  },
-
-  'kundtjanst': {
-    yrke: 'Kundtjänst',
-    sokvolym: 1800,
-    kategori: 'service',
-
-    metaTitle: 'CV Exempel Kundtjänst 2026 - Professionell Mall | Jobbcoach.ai',
-    metaDescription: 'Se ett komplett CV-exempel för kundtjänst med ATS-optimering. Visar Zendesk, Salesforce, kvantifierbara resultat och teknisk support-kompetens. Inkl. tips för svensk kundservice.',
-
-    seoIntro: `Söker du jobb inom kundtjänst och behöver ett CV som sticker ut? Det här exemplet visar hur du strukturerar ett ATS-optimerat CV som passar svenska kundservicemiljöer, från teknisk support till e-handel och telekom.
-
-Du får se exakt hur du balanserar teknisk kompetens (Zendesk, Salesforce, CRM-system) med kvantifierbara resultat som NPS-score, ärendehantering och kundnöjdhet. CV:t demonstrerar progression från första linjens support till teamledare med mentorskap och kvalitetsansvar.
-
-Använd det som inspiration för ditt eget CV kundtjänst och anpassa det efter den tjänst du söker, oavsett om det gäller telefonsupport, chatt, teknisk support eller merförsäljning. Läs också våra tips om hur du kvantifierar dina resultat för att öka dina chanser till intervju.`,
-
-    intro: 'Ett professionellt CV-exempel för kundtjänst som visar din servicekompetens, tekniska färdigheter och förmåga att leverera mätbara resultat. Detta exempel är optimerat för svenska företag och ATS-system inom support, e-handel och teknisk kundservice.',
-
-    exempelCV: {
-      namn: 'Lisa Eriksson',
-      titel: 'Senior Kundtjänstmedarbetare med specialisering i teknisk support',
-      kontakt: {
-        telefon: '070-234 56 78',
-        epost: 'lisa.eriksson@email.se',
-        plats: 'Göteborg',
-        linkedin: 'linkedin.com/in/lisaeriksson'
-      },
-
-      profil: 'Senior kundtjänstmedarbetare med 6+ års erfarenhet från teknisk support och ärendehantering inom e-handel och telekom. Expert på Zendesk och Salesforce Service Cloud med gedigen kompetens i eskalerade ärenden, SLA-uppföljning och kundretention. Uppnår konsekvent NPS 85+ och FCR 78% genom empatiskt bemötande, strukturerad problemlösning och proaktiv kommunikation. Erfaren mentor för nya medarbetare med passion för att leverera utmärkt kundupplevelse.',
-
-      erfarenhet: [
-        {
-          titel: 'Senior Kundtjänstmedarbetare / Teamledare',
-          arbetsgivare: 'Klarna Bank AB, Stockholm',
-          period: '2021 – Pågående',
-          beskrivning: [
-            'Hanterar 80-100 eskalerade ärenden per dag via Zendesk (telefon, chatt, e-post) inom betalningslösningar och teknisk support',
-            'Uppnår NPS 87 och kundnöjdhet (CSAT) 92% genom strukturerad problemlösning och empatiskt bemötande, rankad top 5% i teamet',
-            'Ansvarar för kvalitetssäkring av 200+ ärenden/månad med fokus på First Contact Resolution (FCR 78%) och SLA-efterlevnad (95% inom 24h)',
-            'Mentorskap för 8 nya medarbetare under introduktionsperiod (6 veckor), reducerade onboarding-tid med 25%',
-            'Medverkar i processförbättringsprojekt som minskade genomsnittlig ärendetid från 8 till 6 minuter (25% effektivisering)'
-          ]
-        },
-        {
-          titel: 'Kundtjänstmedarbetare, Teknisk Support',
-          arbetsgivare: 'Telia Sverige AB, Stockholm',
-          period: '2019 – 2021',
-          beskrivning: [
-            'Ansvarade för teknisk support nivå 1 med 60-70 ärenden per dag via Telia ACE-telefoni och Salesforce CRM',
-            'Uppnådde bäst kundnöjdhet i teamet Q3 2020 (NPS 82) genom proaktiv felsökning av router, bredband och TV-tjänster',
-            'Hanterade reklamationer och eskalerade ärenden med 85% lösningsgrad vid första kontakt (FCR)',
-            'Identifierade återkommande tekniska problem och dokumenterade i kunskapsdatabas vilket minskade ärendeflöde med 15%',
-            'Merförsäljning av tjänster och uppgraderingar motsvarande 120 000 kr/år i tilläggsintäkter'
-          ]
-        },
-        {
-          titel: 'Kundtjänstmedarbetare',
-          arbetsgivare: 'H&M Customer Service, Borås',
-          period: '2018 – 2019',
-          beskrivning: [
-            'Första linjens support för e-handelskunder med 50-60 ärenden per dag via telefon, chatt (LiveChat) och e-post',
-            'Hanterade order, returer, betalningsfrågor och reklamationer med fokus på snabb lösning och kundnöjdhet',
-            'Svarstid under 2 minuter i 90% av fallen vilket bidrog till teamets CSAT-mål (88%)',
-            'Lärde mig Freshdesk-system, grundläggande ärendehantering och professionell kundkommunikation'
-          ]
-        }
-      ],
-
-      utbildning: [
-        {
-          titel: 'Kundserviceutbildning med IT-fokus',
-          skola: 'Jensen Yrkeshögskola, Stockholm',
-          period: '2017 – 2018',
-          beskrivning: '400 YH-poäng inkl. LIA-praktik hos Telia där jag fick erfarenhet av teknisk support, CRM-system och professionell kundkommunikation.'
-        }
-      ],
-
-      kompetenser: {
-        tekniska: [
-          'Zendesk (Expert, 3+ år)',
-          'Salesforce Service Cloud (Avancerad, 4+ år)',
-          'Telia ACE / Telefoni-system (3+ år)',
-          'Freshdesk, HubSpot, Intercom',
-          'LiveChat, Microsoft Teams, Slack',
-          'CRM-system och ärendehantering',
-          'Excel (pivottabeller, rapportering)'
-        ],
-        personliga: [
-          'Empatiskt bemötande (NPS 87, top 5% i teamet)',
-          'Stresstålig (hanterar 80-100 ärenden/dag under toppbelastning)',
-          'Problemlösning (FCR 78%, 15% över teammål)',
-          'Flerspråkig kommunikation (svenska, engelska)'
-        ]
-      },
-
-      certifieringar: [
-        'Zendesk Support Administrator Certification (2022)',
-        'Salesforce Service Cloud Basics (2021)',
-        'COPC Customer Service Standard: Foundation (2020)',
-        'Konflikthantering och svåra samtal (2023)',
-        'Merförsäljning och kundretention (2020)'
-      ],
-
-      sprak: [
-        { sprak: 'Svenska', niva: 'Modersmål' },
-        { sprak: 'Engelska', niva: 'Flytande i tal och skrift' }
-      ]
-    },
-
-    varforDetFungerar: [
-      {
-        rubrik: 'Specifika system istället för vaga termer',
-        text: `CV:t listar konkreta verktyg som Zendesk (Expert), Salesforce, Telia ACE och Freshdesk. Inga generiska formuleringar som "CRM-system" eller "kundtjänstverktyg".
-
-Varför detta fungerar: ATS-system söker efter exakta systembeteckningar som matchar jobbannonsen. En rekryterare som söker "Zendesk" hittar detta CV direkt, medan "CRM-erfarenhet" sorteras bort. Att specificera kompetensnivå (Expert) visar självinsikt och gör det lättare för rekryteraren att bedöma matchning mot rollens krav.`
-      },
-      {
-        rubrik: 'Kvantifierade resultat inom kundnöjdhet',
-        text: `Varje arbetsgivare har mätbara resultat: NPS 87 på Klarna, CSAT 92% på Telia, FCR 78% kombinerat med 80-100 ärenden per dag. Inga vaga påståenden som "hög kundnöjdhet" eller "effektiv problemlösning".
-
-Varför detta fungerar: Kundtjänst är en datadrivet funktion där rekryterare förväntar sig siffror. NPS och CSAT är branschstandard-mått som direkt visar prestation. Att kombinera kvalitetsmetrik (FCR 78%) med volym (80-100 ärenden/dag) bevisar att Lisa hanterar både hög arbetsbelastning och bibehåller kvalitet, en kritisk balans i kundtjänst.`
-      },
-      {
-        rubrik: 'Teknisk kompetens backat med konkreta bevis',
-        text: `Under teknisk support nämns inte bara "felsökning" utan specifika uppgifter: diagnostik av hårdvaru/mjukvarufrågor, remote desktop-support, eskalering till Nivå 2. System som Telia ACE och Freshdesk namnges explicit.
-
-Varför detta fungerar: Många söker kundtjänstroller utan teknisk bakgrund. Genom att specificera verktyg och processer (eskalering, diagnostik, remote support) positionerar sig Lisa för tekniska roller som betalar bättre. Rekryterare ser omedelbart att hon kan hantera komplexa ärenden, inte bara besvara enkla frågor.`
-      },
-      {
-        rubrik: 'Certifieringar med årtal och nivå',
-        text: `Certifieringarna är inte bara listade utan inkluderar årtal: Zendesk Administrator (2022), Salesforce Service Cloud (2021), COPC Customer Service Standard (2020). Detta visar progression och kontinuerlig utveckling.
-
-Varför detta fungerar: Årtal bevisar att kompetensen är aktuell, kritiskt för system som uppdateras ofta. Zendesk Administrator är inte en grundkurs utan avancerad nivå, vilket signalerar expertis. Att ha tre olika certifieringar från olika år visar engagemang för professionell utveckling, inte bara obligatorisk onboarding.`
-      },
-      {
-        rubrik: 'Profiltext som sammanfattar specialisering',
-        text: `Profiltexten nämner direkt "teknisk kundtjänst" och "B2B/B2C", kombinerat med nyckelord som Zendesk, teamledning och kundnöjdhet. Första meningen sätter tonen: "Erfaren kundtjänstspecialist med expertis i teknisk support".
-
-Varför detta fungerar: Rekryterare läser profiltexten först och avgör på 10 sekunder om kandidaten matchar. Genom att frontera "teknisk support" och "B2B/B2C" filtrerar Lisa själv, företag som söker enkel telefonsupport går vidare, medan tech-företag fastnar. Keywords som Zendesk och teamledning gör att ATS-systemet rankar CV:t högre.`
-      },
-      {
-        rubrik: 'Tydlig karriärprogression från junior till ledare',
-        text: `Rollerna visar en logisk progression: Kundtjänstmedarbetare (H&M), sedan Teknisk Support (Telia), sedan Teamledare Kundtjänst (Klarna). Ansvarsområdena växer från grundläggande support till teknisk specialisering och slutligen teamledning med sex medarbetare.
-
-Varför detta fungerar: Rekryterare letar efter röd tråd och utveckling. Progressionen från retail till telekom till fintech visar adaptionsförmåga över branscher. Att gå från junior till teamledare på sex år bevittnar både kompetens och ambition, attraktivt för företag som söker framtida ledare eller senior-roller.`
-      }
-    ],
-
-    tips: [
-      {
-        rubrik: 'Kvantifiera din ärendehantering med konkreta siffror',
-        text: `Rekryterare inom kundtjänst letar efter bevis på att du hanterar hög volym med god kvalitet. Visa både effektivitet och kundnöjdhet med mätbara resultat.
-
-**Exempel på före/efter**:
-
-❌ "Ansvarig för att hantera kundärenden via telefon och e-post"
-
-✅ "Hanterade 80+ kundärenden dagligen via telefon och e-post med 95% FCR (First Contact Resolution) och bibehöll NPS på 72"
-
-Det konkreta exemplet visar både volym, kvalitet och kundnöjdhet, tre nyckeltal som kundtjänstchefer värderar högt.`
-      },
-      {
-        rubrik: 'Nämn specifika system istället för generiska termer',
-        text: `Att skriva "CRM-system" eller "supportsystem" säger inget om din faktiska kompetens. Rekryterare söker ofta efter specifika verktyg som de redan använder.
-
-**Exempel på före/efter**:
-
-❌ "Erfaren i olika CRM-system och supportsystem"
-
-✅ "Arbetar dagligen i Zendesk, Salesforce Service Cloud och Intercom, hanterar ärenden, bygger automatiserade workflows och genererar rapporter"
-
-När du namnger exakta verktyg blir din erfarenhet konkret och verifierbar. Det visar också att du kan börja jobba direkt utan lång introduktion.`
-      },
-      {
-        rubrik: 'Visa teknisk support-kompetens med konkreta exempel',
-        text: `Teknisk kundtjänst kräver både IT-kunskap och kommunikationsförmåga. Visa att du kan felsöka och förklara lösningar på ett begripligt sätt.
-
-**Exempel på före/efter**:
-
-❌ "Hjälpte kunder med tekniska problem"
-
-✅ "Felsökte tekniska problem inom SaaS-plattformen (API-integrationer, SSO, datamigrering) och minskade eskaleringar till Level 2 med 40% genom tydliga guider"
-
-Exemplet visar både teknisk djupkunskap och förmågan att lösa problem självständigt, två avgörande kompetenser inom teknisk support.`
-      },
-      {
-        rubrik: 'Inkludera relevanta certifieringar med årtal',
-        text: `Certifieringar visar att du investerar i din kompetensutveckling och håller dig uppdaterad. Inkludera alltid när du tog certifieringen för att visa aktualitet.
-
-**Exempel på före/efter**:
-
-❌ "Certifierad inom kundservice"
-
-✅ "Zendesk Support Administrator Certification (2024), COPC Customer Experience Standard Certification (2023)"
-
-Specifika certifieringar med årtal visar att din kunskap är aktuell och relevant. Det skiljer dig från kandidater som bara skriver "god kunskap i kundservice".`
-      },
-      {
-        rubrik: 'Balansera tekniska och mjuka färdigheter med bevis',
-        text: `Kundtjänst kräver både systemkunskap och empatisk kommunikation. Visa att du behärskar båda genom att koppla färdigheter till resultat.
-
-**Exempel på före/efter**:
-
-❌ "Bra på att kommunicera och tekniskt kunnig"
-
-✅ "Kombinerar teknisk troubleshooting med empatisk kommunikation, uppnådde 4.8/5 i kundnöjdhet samtidigt som genomsnittlig lösningstid minskade från 12 till 7 minuter"
-
-När du visar hur dina färdigheter leder till konkreta resultat blir påståenden om "bra kommunikation" trovärdiga och relevanta.`
-      },
-      {
-        rubrik: 'Visa progression från agent till ledare',
-        text: `Om du har rört dig uppåt inom kundtjänst, visa den resan. Progression signalerar ambition, pålitlighet och ledarskapsförmåga.
-
-**Exempel på före/efter**:
-
-❌ "Började som kundtjänstmedarbetare och blev senare teamledare"
-
-✅ "Befordrad från Customer Support Agent till Team Lead efter 14 månader, leder nu team på 8 agenter, minskat personalomsättningen med 35% och ökat team-NPS från 68 till 79"
-
-Konkret progression med tidsram och mätbara resultat som ledare visar att företaget litade på dig, och att du levererade.`
-      }
-    ],
-
-    faq: [
-      {
-        fraga: 'Hur långt ska mitt CV för kundtjänst vara?',
-        svar: 'En A4-sida om du har 0-3 års erfarenhet, två sidor om du har 4+ år eller teamledarerfarenhet. Kundtjänst handlar om att kommunicera tydligt, ett kortfattat CV bevisar den förmågan. Prioritera kvantifierbara resultat (NPS, CSAT, ärendemängd) och specifika system (Zendesk, Salesforce) över långa beskrivningar av arbetsuppgifter.'
-      },
-      {
-        fraga: 'Vilka system ska jag inkludera i ett CV för kundtjänst?',
-        svar: 'Nämn alla ärendehanteringssystem (Zendesk, Freshdesk, ServiceNow), CRM-verktyg (Salesforce, HubSpot) och kommunikationsplattformar (Aircall, Intercom) du använt. Skriv exakta namn, inte "CRM-system". Om du är expertanvändare, nämn det. Inkludera även tekniska verktyg som remote desktop-lösningar eller diagnostikverktyg om du gjort teknisk support.'
-      },
-      {
-        fraga: 'Hur visar jag kundnöjdhet och resultat i mitt CV?',
-        svar: 'Använd branschens standardmått: NPS (Net Promoter Score), CSAT (Customer Satisfaction), FCR (First Contact Resolution) och genomsnittlig hanteringstid. Skriv konkreta siffror: "CSAT 92%" eller "NPS 87". Om du saknar exakta mått, räkna ut ungefärlig ärendemängd per dag/vecka och nämn om du fick positiv feedback, vann pris eller klarade KPI-mål.'
-      },
-      {
-        fraga: 'Ska jag inkludera NPS och andra KPI:er i mitt CV?',
-        svar: 'Ja, absolut. NPS, CSAT och FCR är branschstandard och rekryterare förväntar sig dessa siffror. Om du inte har exakta mått, uppskatta eller fokusera på relativa förbättringar: "Förbättrade CSAT från 78% till 89% på 6 månader". Inkludera även volymmått som antal ärenden per dag, det visar att du klarar arbetsbelastning samtidigt som du håller hög kvalitet.'
-      },
-      {
-        fraga: 'Hur anpassar jag CV:t för teknisk support vs generell kundtjänst?',
-        svar: 'För teknisk support: Frontera tekniska verktyg (remote desktop, diagnostik), nämn eskaleringsprocesser och tekniska certifieringar. För generell kundtjänst: Fokusera på NPS/CSAT, multikanalhantering (telefon/mejl/chatt) och konfliktlösning. Anpassa profiltexten, skriv "teknisk kundtjänstspecialist" vs "kundtjänstmedarbetare" beroende på rollen du söker.'
-      },
-      {
-        fraga: 'Vilka certifieringar är viktiga för kundtjänst?',
-        svar: 'Zendesk Administrator, Salesforce Service Cloud och COPC Customer Service Standard är branschstandard. HDI Support Center Analyst och ITIL Foundation är värdefulla för teknisk support. Inkludera alltid årtal så rekryteraren ser att kompetensen är aktuell. Undvik generiska "kundbemötande"-kurser från online-plattformar, fokusera på systemcertifieringar som faktiskt används i branschen.'
-      },
-      {
-        fraga: 'Hur visar jag att jag är stresstålig utan att bara säga det?',
-        svar: 'Visa det genom siffror: "Hanterade 80-100 ärenden dagligen samtidigt som CSAT bibehölls på 92%" bevisar att du klarar hög belastning utan att kvaliteten sjunker. Nämn specifika situationer: "Eskalerade ärenden under produktlansering" eller "Support under Black Friday med 3x normalt ärendevolym". Konkreta exempel slår abstrakt egenskapslista varje gång.'
-      }
-    ],
-
-    relaterade: [
-      { yrke: 'Receptionist', slug: 'receptionist' },
-      { yrke: 'Säljare', slug: 'saljare' },
-      { yrke: 'Administratör', slug: 'administrator' }
     ]
   },
 
@@ -23108,256 +22588,26 @@ Använd exemplet som grund för ditt eget CV som väktare och anpassa efter uppd
       { yrke: 'Receptionist', slug: 'receptionist' },
       { yrke: 'Servicemedarbetare', slug: 'servicemedarbetare' }
     ]
-  },
-
-  'stadare': {
-    yrke: 'Städare',
-    slug: 'stadare',
-    kategori: 'service',
-    metaTitle: 'CV Exempel Städare 2026 - Professionell Mall | Jobbcoach.ai',
-    metaDescription: 'Professionellt CV-exempel för städare med städmetoder, kemikaliehantering och kvalitetsuppföljning. För städföretag, kontorsstäd och institutionsstäd.',
-
-    seoIntro: `Söker du jobb som städare och vill ha ett CV som visar att städning är ett yrke med metoder, inte bara en syssla? Det här exemplet visar hur du strukturerar ett CV för städföretag, kontorsstäd, institutionsstäd och hemstäd.
-
-Du får se hur du kvantifierar arbetet med yta per dag och antal objekt, hur du visar metodkunskap kring moppsystem, färgkodning och kemikaliehantering, och hur du lyfter maskinvana med automatskurmaskin och annan utrustning. CV:t visar också självständigheten och pålitligheten som städbolag rekryterar hårdast på, städaren arbetar ofta ensam med nyckelansvar hos kund.
-
-Använd exemplet som grund för ditt eget CV som städare eller lokalvårdare och anpassa efter miljön: kontor, skola, vård och hem ställer olika krav.`,
-
-    viktigtAttTankaPa: [
-      'Kvantifiera arbetet: kvadratmeter per dag, antal objekt och typ av miljöer du städat',
-      'Visa metodkunskap: moppsystem, färgkodade dukar, kemikaliehantering och dosering',
-      'Lyft maskinvana med automatskurmaskin och annan utrustning, det skiljer yrkesstädare från tillfälliga',
-      'Betona självständighet och nyckelansvar, städbolagens största rekryteringsfråga är pålitlighet'
-    ],
-
-    exempelCV: {
-      namn: 'Maria Johansson',
-      titel: 'Städare | Kontors- och institutionsstäd, maskinvana och kvalitet',
-      kontakt: {
-        telefon: '073-456 78 90',
-        epost: 'maria.johansson@email.se',
-        plats: 'Göteborg',
-        linkedin: ''
-      },
-
-      profil: 'Städare med 5 års erfarenhet av kontorsstäd, institutionsstäd och hemstäd. Städar 800-1200 kvm kontorsyta per dag med moppsystem, färgkodade dukar och rätt kemikaliedosering, och kör automatskurmaskin, våtdammsugare och ångtvätt. Van vid egenkontroll med checklistor, nyckelansvar hos ett tiotal kunder och arbete med miljömärkta produkter (Svanen, EU Ecolabel). Arbetar med respekt för verksamheten i känsliga miljöer som äldreboende. Flexibel med dag-, kvälls- och helgpass, B-körkort och egen bil.',
-
-      erfarenhet: [
-        {
-          titel: 'Städare, kontors- och institutionsstäd',
-          arbetsgivare: 'Städserviceföretag, Göteborg',
-          period: '2021 - Pågående',
-          beskrivning: [
-            'Daglig underhållsstädning av 800-1200 kvm kontorsyta fördelad på tre till fem objekt per dag, enligt städplan och checklista',
-            'Institutionsstäd på skola och äldreboende med hänsyn till verksamhetens rutiner och de boendes integritet',
-            'Kör automatskurmaskin och våtdammsugare samt utför periodisk storstädning och golvvård',
-            'Hanterar kemikalier med korrekt dosering och val per golvtyp, upptäckte och åtgärdade felaktig kemanvändning på linoleumgolv',
-            'Nyckel- och larmansvar hos ett tiotal kundobjekt utan anmärkning under hela anställningen'
-          ]
-        },
-        {
-          titel: 'Städare, hemstäd',
-          arbetsgivare: 'Hemstädsföretag, Göteborg',
-          period: '2019 - 2021',
-          beskrivning: [
-            'Hemstäd hos återkommande privatkunder med eget schema om sex till åtta hem per dag',
-            'Byggde kundstock genom kvalitet: flera kunder följde med vid byte av arbetsgivare',
-            'Arbetade självständigt med egen bil, materialansvar och direktkontakt med kunderna'
-          ]
-        }
-      ],
-
-      utbildning: [
-        {
-          titel: 'Grundskola samt yrkesintroduktion städservice',
-          skola: 'Vuxenutbildning, Göteborg',
-          period: '2018 - 2019',
-          beskrivning: 'Utbildning i städmetoder, ergonomi, kemikaliehantering och service.'
-        }
-      ],
-
-      kompetenser: {
-        tekniska: [
-          'Moppsystem med förfuktade moppar och färgkodade dukar',
-          'Automatskurmaskin, våtdammsugare och ångtvätt',
-          'Kemikaliehantering: dosering, pH och val per material',
-          'Golvvård: linoleum, sten, trä och textil',
-          'Underhållsstädning och periodisk storstädning',
-          'Egenkontroll med checklistor och kvalitetsuppföljning',
-          'Miljömärkta produkter: Svanen och EU Ecolabel',
-          'Ergonomiska arbetssätt och rätt lyftteknik'
-        ],
-        personliga: [
-          'Pålitlig: nyckel- och larmansvar utan anmärkning i fem år',
-          'Självgående: planerar rutt och prioritering över dagens objekt',
-          'Noggrann: ser det andra missar, lampkupor, dörrkarmar, bakom möbler',
-          'Respektfull i känsliga miljöer, hälsar och tar hänsyn till boende',
-          'Flexibel: dag, kväll och helg efter verksamhetens behov'
-        ]
-      },
-
-      certifieringar: [
-        'Utbildning i kemikaliehantering och dosering (2021)',
-        'Ergonomi och lyftteknik (2020)',
-        'B-körkort och egen bil (2018)'
-      ],
-
-      sprak: [
-        { sprak: 'Svenska', niva: 'Flytande' },
-        { sprak: 'Engelska', niva: 'God' }
-      ]
-    },
-
-    varforDetFungerar: [
-      {
-        rubrik: 'Ytan och objekten gör kapaciteten mätbar',
-        text: `800-1200 kvm per dag fördelat på tre till fem objekt, sex till åtta hem per dag under hemstädsåren, och tydliga miljötyper: kontor, skola, äldreboende, hem.
-
-**Varför detta fungerar:** Städbranschen kalkylerar allt i yta och tid, och en arbetsledare som ser Marias siffror kan direkt placera henne i sin objektsplanering. Kvantifieringen bevisar också tempo utan att påstå det, den som hinner 1200 kvm med bibehållen kvalitet har sitt arbetssätt under kontroll. Det skiljer yrkesstädaren från sökande som bara skriver städvana.`
-      },
-      {
-        rubrik: 'Metodkunskapen visar att städning är ett yrke',
-        text: `Moppsystem med förfuktade moppar, färgkodade dukar, kemikaliedosering per golvtyp och exemplet med linoleumgolvet som räddades från fel kem.
-
-**Varför detta fungerar:** Professionell städning bygger på metoder som skyddar både material, hygien och arbetsmiljö, och färgkodningen är branschens hygiengrund. Linoleumexemplet bevisar materialkunskap genom handling: fel kem på fel golv är ett dyrt och vanligt misstag, och en städare som upptäcker och åtgärdar det sparar kunden pengar. Sådan kunskap motiverar också högre kvalitet i upphandlade kontrakt.`
-      },
-      {
-        rubrik: 'Maskinvanan öppnar de större objekten',
-        text: `Automatskurmaskin, våtdammsugare och ångtvätt listas med sammanhang, tillsammans med periodisk storstädning och golvvård.
-
-**Varför detta fungerar:** Större kontors- och institutionsobjekt kräver maskinstädning, och maskinvana är ofta skillnaden mellan att kunna ta ett objekt själv och att behöva gå bredvid. Golvvården är dessutom städbranschens mest kvalificerade och bäst betalda moment. För arbetsgivaren betyder raderna att Maria kan sättas på hela objektsfloran utan upplärningskostnad.`
-      },
-      {
-        rubrik: 'Nyckelansvaret bevisar pålitligheten',
-        text: `Nyckel- och larmansvar hos ett tiotal kundobjekt utan anmärkning i fem år, och hemstädskunder som följde med vid arbetsgivarbyte.
-
-**Varför detta fungerar:** Städare arbetar ofta ensamma i kunders lokaler utanför kontorstid, och pålitligheten är därför branschens hårdaste urvalskriterium. Felfritt nyckelansvar över tid är det starkaste bevis som finns, och kunder som aktivt följer efter en städare är servicebranschens finaste betyg. Båda går att verifiera med referenser, vilket gör dem trovärdiga.`
-      },
-      {
-        rubrik: 'Känsliga miljöer hanteras med synlig respekt',
-        text: `Institutionsstädet beskrivs med hänsyn till verksamhetens rutiner och de boendes integritet, och bland personliga kompetenser står att Maria hälsar och tar hänsyn.
-
-**Varför detta fungerar:** Städning på äldreboenden, skolor och vårdmiljöer sker mitt i pågående verksamhet, och upphandlande kunder ställer uttryckliga krav på bemötande. En städare som förstår att hon är gäst i någons hem eller arbetsdag, och kan formulera det, matchar exakt det kvalitetskrav som skiljer kontrakt som förnyas från kontrakt som tappas.`
-      },
-      {
-        rubrik: 'Miljöprofilen matchar upphandlingarnas krav',
-        text: `Arbete med Svanen- och EU Ecolabel-märkta produkter nämns i profilen, tillsammans med rätt dosering som både miljö- och ekonomifråga.
-
-**Varför detta fungerar:** Offentliga upphandlingar och stora kontorskunder ställer rutinmässigt miljökrav på städleverantörer, och personal som redan arbetar med miljömärkta produkter och korrekt dosering är ett försäljningsargument i anbuden. Överdosering är dessutom en verklig kostnad, så doseringsdisciplin är ekonomi. Få städ-CV:n visar den kopplingen.`
-      }
-    ],
-
-    tips: [
-      {
-        rubrik: 'Kvantifiera med branschens mått',
-        text: `Yta, objekt och miljötyper är städbolagens planeringsspråk.
-
-**Exempel på före/efter:**
-❌ "Erfaren städare med högt tempo"
-✅ "Städar 800-1200 kvm kontorsyta per dag fördelat på tre till fem objekt, enligt städplan med egenkontroll och checklista"`
-      },
-      {
-        rubrik: 'Visa metoderna, inte bara viljan',
-        text: `Moppsystem, färgkodning och kemkunskap skiljer yrkesstädare från tillfälliga.
-
-**Exempel på före/efter:**
-❌ "Noggrann och van vid städning"
-✅ "Arbetar med moppsystem, färgkodade dukar och kemikaliedosering per golvtyp, upptäckte och åtgärdade felaktig kemanvändning på linoleumgolv"`
-      },
-      {
-        rubrik: 'Gör pålitligheten verifierbar',
-        text: `Nyckelansvar och kundlojalitet är branschens starkaste bevis.
-
-**Exempel på före/efter:**
-❌ "Pålitlig och ansvarstagande"
-✅ "Nyckel- och larmansvar hos ett tiotal kundobjekt utan anmärkning i fem år, flera hemstädskunder följde med vid arbetsgivarbyte"`
-      },
-      {
-        rubrik: 'Anpassa efter miljön du söker till',
-        text: `Kontor, vård, skola och hem ställer olika krav, spegla tjänsten.
-
-**Exempel på före/efter:**
-❌ Samma CV till kontorsstäd och äldreboende
-✅ Till kontor: yta, tempo, maskiner, kvällspass. Till vård och boende: hygienrutiner, integritet, bemötande. Till hemstäd: självständighet, kundrelationer, körkort`
-      }
-    ],
-
-    faq: [
-      {
-        fraga: 'Vad ska ett CV för städare innehålla?',
-        svar: 'Fyra bärande delar: kvantifierat arbete (kvadratmeter per dag, antal objekt, miljötyper), metodkunskap (moppsystem, färgkodade dukar, kemikaliedosering), maskinvana (automatskurmaskin och annan utrustning) samt bevisen på pålitlighet: nyckelansvar, referenser och år utan anmärkning. Lägg till flexibilitet kring arbetstider och B-körkort, många objekt städas utanför kontorstid och nås med bil.'
-      },
-      {
-        fraga: 'Hur skriver jag CV för städjobb utan erfarenhet?',
-        svar: 'Städning är en vanlig ingång på arbetsmarknaden och arbetsgivarna lär ut metoderna, det de rekryterar är pålitlighet och ork. Visa dem med det du har: hemansvar, andra fysiska jobb, skolnärvaro eller föreningsåtaganden. Skriv tillgängligheten tydligt, tidiga morgnar och kvällar är branschens vardag, och nämn körkort om du har det. En ärlig rad om att du vet att jobbet är fysiskt visar att du söker med öppna ögon.'
-      },
-      {
-        fraga: 'Vad är skillnaden mellan städare och lokalvårdare i CV:t?',
-        svar: 'Titlarna används i praktiken om samma yrke: lokalvårdare är vanligare i offentlig sektor och upphandlingar, städare i vardagsspråk och privata bolag. Sök på båda och använd annonsens ord i din ansökan. Innehållet i CV:t är detsamma: metoder, yta, maskiner och pålitlighet. Specialiseringar som golvvård, sanering eller flyttstäd är däremot värda att namnge separat, de efterfrågas specifikt.'
-      },
-      {
-        fraga: 'Vilken metodkunskap är värd att skriva ut?',
-        svar: 'Moppsystem med förfuktade moppar, färgkodade dukar per utrymme (branschens hygiengrund), kemikaliedosering och val per material, samt egenkontroll med checklistor. Arbetar du i upphandlade kontrakt kan kvalitetsuppföljning enligt beställarens krav vara värd att nämna. Metoderna visar att du städar systematiskt och materialsäkert, det är skillnaden mellan yrkesstädning och att bara torka ytor.'
-      },
-      {
-        fraga: 'Hur viktig är maskinvana för en städare?',
-        svar: 'Ofta avgörande för de större objekten: automatskurmaskin krävs på stora golvytor i kontor, skolor och gallerior, och golvvård (polish, oljning, textilrengöring) är branschens mest kvalificerade moment. Lista maskinerna du kört med sammanhang: "kör automatskurmaskin på kontorsobjekt om 1200 kvm". Har du bara manuell vana, skriv att du vill lära maskiner, arbetsgivare utbildar gärna pålitlig personal vidare.'
-      },
-      {
-        fraga: 'Hur visar jag pålitlighet i ett städ-CV?',
-        svar: 'Med verifierbara fakta: nyckel- och larmansvar med antal objekt och år utan anmärkning, kunder som begärt just dig eller följt med vid byte, och referenser från arbetsledare. Städare arbetar ensamma i kunders lokaler, ofta utanför kontorstid, så pålitligheten är branschens viktigaste urvalsfråga. En konkret rad slår alla adjektiv: fem års nyckelansvar utan anmärkning går att ringa och kontrollera.'
-      },
-      {
-        fraga: 'Ska jag nämna miljömärkta produkter och dosering?',
-        svar: 'Ja, särskilt mot större bolag och offentliga kontrakt. Upphandlingar ställer rutinmässigt miljökrav, och personal med vana vid Svanen- och EU Ecolabel-produkter samt korrekt dosering stärker arbetsgivarens anbud. Dosering är dessutom ekonomi: överdosering kostar kem och kan skada material. En mening om miljömedvetet arbetssätt med rätt dosering visar både ansvar och kostnadsmedvetenhet.'
-      },
-      {
-        fraga: 'Vilka arbetstider och krav ska jag vara beredd på?',
-        svar: 'Kontorsstäd sker ofta tidig morgon eller kväll när lokalerna är tomma, hemstäd på dagtid, och vård- och skolmiljöer mitt i verksamheten. Ange din flexibilitet tydligt i CV:t, den avgör ofta. B-körkort behövs för objektsrundor och hemstäd. Fysiskt är yrket krävande: stående arbete, rörelse hela passet och vikten av rätt ergonomi, nämn gärna att du arbetar med riktig lyftteknik, det signalerar hållbarhet över tid.'
-      }
-    ],
-
-    relaterade: [
-      { yrke: 'Lokalvårdare', slug: 'lokalvardare' },
-      { yrke: 'Hemtjänstpersonal', slug: 'hemtjanstpersonal' },
-      { yrke: 'Vaktmästare', slug: 'vaktmastare' }
-    ]
   }
 }
 
-// Generate metadata for SEO
+// Metadata ur samma regler som sidan (src/lib/seo/yrkessida.ts): titel, H1 och
+// description genereras i kod enligt SEO-avstämningen 2026-12-14 (3.3), med
+// backning per sida i src/lib/seo/titel-undantag.ts.
 export async function generateMetadata({ params }: { params: Promise<{ yrke: string }> }): Promise<Metadata> {
   const { yrke } = await params
   const data = exampleData[yrke]
+  if (!data) return { title: 'CV-exempel hittas inte' }
 
-  if (!data) {
-    return {
-      title: 'CV-exempel hittas inte',
-    }
-  }
-
-  // Exempelsidan är alltid den kanoniska URL:en
+  const sida = sidData('cv', yrke, data)
   const canonicalUrl = `https://www.jobbcoach.ai/cv-exempel/${yrke}`
-
-  // Titelregeln i SEO-svepet 2026-11-17 (B6): exempelsidan säljer inte en
-  // mall per yrke, så "mall" står inte i titeln. Pilotens fem (B3) tar båda
-  // sökintentionerna och har egen titel och beskrivning. metaTitle i datan
-  // används inte längre.
-  const pilot = arPilotSammanslagen(yrke)
-  const titel = pilot ? pilotTitel(data.yrke) : exempelTitel(data.yrke)
-  const beskrivning = pilot ? pilotBeskrivning(data.yrke) : data.metaDescription
+  const { titel, beskrivning } = sida.rubriker
 
   return {
     title: titel,
     description: beskrivning,
-
-    // Canonical URL
-    alternates: {
-      canonical: canonicalUrl,
-    },
-
-    // Open Graph metadata
-    // OG-bild genereras dynamiskt per yrke via opengraph-image.tsx
+    alternates: { canonical: canonicalUrl },
+    // OG-bilden genereras per yrke av opengraph-image.tsx.
     openGraph: {
       type: 'article',
       url: canonicalUrl,
@@ -23365,180 +22615,42 @@ export async function generateMetadata({ params }: { params: Promise<{ yrke: str
       description: beskrivning,
       siteName: 'Jobbcoach.ai',
       locale: 'sv_SE',
+      modifiedTime: sida.andrad,
     },
-
-    // Twitter Card metadata - använder samma dynamiska OG-bild
-    twitter: {
-      card: 'summary_large_image',
-      title: titel,
-      description: beskrivning,
-    },
-
-    // Additional metadata
-    keywords: `cv exempel, ${data.yrke.toLowerCase()}, cv mall, jobbansökan, ATS-optimering, ${data.yrke.toLowerCase()} jobb`,
-
-    // Author and publisher
-    authors: [{ name: 'Jobbcoach.ai' }],
-    creator: 'Jobbcoach.ai',
-    publisher: 'Jobbcoach.ai',
+    twitter: { card: 'summary_large_image', title: titel, description: beskrivning },
+    authors: [{ name: 'jobbcoach.ai' }],
+    creator: 'jobbcoach.ai',
+    publisher: 'jobbcoach.ai',
   }
 }
 
-// Generera statiska paths för alla yrken vid build-time (SSG)
+// Alla yrken byggs vid bygget (SSG). Sammanslagna yrken finns inte i datan.
 export async function generateStaticParams() {
-  const yrken = Object.keys(exampleData)
-  return yrken.map((yrke) => ({
-    yrke,
-  }))
+  return Object.keys(exampleData).map((yrke) => ({ yrke }))
 }
 
 export default async function Page({ params }: { params: Promise<{ yrke: string }> }) {
   const { yrke } = await params
   const data = exampleData[yrke]
+  if (!data) notFound()
 
-  if (!data) {
-    notFound()
-  }
-
-  // SEO: Schema markup för att garantera att CV-innehållet indexeras
-
-  // Bygg articleBody från profil + erfarenhet för att ge sökmotorn
-  // textinnehåll att indexera
-  const articleBodyText = [
+  const sida = sidData('cv', yrke, data)
+  // Brödtexten i Article: profilen och erfarenheten, samma text som papperet.
+  const brodtext = [
     data.exempelCV.profil,
-    ...((data.exempelCV.erfarenhet as any[]) || []).flatMap((e: any) =>
-      [e.titel, e.arbetsgivare, ...((e.beskrivning as string[]) || [])]
-    ),
+    ...((data.exempelCV.erfarenhet as any[]) || []).flatMap((e: any) => [e.titel, e.arbetsgivare, ...((e.beskrivning as string[]) || [])]),
   ]
     .filter(Boolean)
     .join('. ')
-
-  // 1. Article Schema - för CV-innehållet
-  const articleSchema = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": `CV-exempel för ${data.yrke}`,
-    "description": data.intro,
-    "articleBody": articleBodyText,
-    "author": {
-      "@type": "Organization",
-      "name": "Jobbcoach.ai",
-      "url": "https://www.jobbcoach.ai"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Jobbcoach.ai",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://www.jobbcoach.ai/logo.png"
-      }
-    },
-    "datePublished": CV_PUBLICERAD[yrke] ?? CV_ANDRAD,
-    "dateModified": CV_ANDRAD,
-    "about": {
-      "@type": "Occupation",
-      "name": data.yrke,
-      "description": `CV-guide och exempel för ${data.yrke}`
-    },
-    "keywords": `cv, ${data.yrke.toLowerCase()}, jobbansökan, ATS-optimering`
-  }
-
-  // 2. FAQPage Schema - för featured snippets. Piloten (B3) får yrkesmallens
-  // frågor efter exempelsidans, samma som de synliga.
-  const pilot = pilotInnehall(yrke, data)
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": (data.faq as any[])
-      .filter((item: any) =>
-        item.fraga &&
-        item.svar &&
-        item.fraga.trim() !== '' &&
-        item.svar.trim() !== ''
-      )
-      .map((item: any) => ({
-        "@type": "Question",
-        "name": item.fraga,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": item.svar
-        }
-      }))
-      .concat(
-        (pilot?.faqTillagda ?? []).map((f) => ({
-          "@type": "Question",
-          "name": f.q,
-          "acceptedAnswer": { "@type": "Answer", "text": f.a },
-        })),
-      )
-  }
-
-  // 3. HowTo Schema - för tips-sektionen
-  const howToSchema = {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": `Hur du skriver ett CV som ${data.yrke}`,
-    "description": `Steg-för-steg guide för att skriva ett ATS-optimerat CV för ${data.yrke}`,
-    "step": (data.tips as any[]).map((tip: any, index: number) => ({
-      "@type": "HowToStep",
-      "position": index + 1,
-      "name": tip.rubrik,
-      "text": tip.text
-    }))
-  }
-
-  // 4. BreadcrumbList Schema - för navigation
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Hem",
-        "item": "https://www.jobbcoach.ai"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Exempel",
-        "item": "https://www.jobbcoach.ai/exempel"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "CV-exempel",
-        "item": "https://www.jobbcoach.ai/cv-exempel"
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
-        "name": data.yrke,
-        "item": `https://www.jobbcoach.ai/cv-exempel/${yrke}`
-      }
-    ]
-  }
+  const schema = yrkesSchema(sida, CV_PUBLICERAD[yrke] ?? sida.andrad, brodtext)
+  const brevPerson = galleriYrken('brev').find((y) => y.slug === yrke)?.person
 
   return (
     <>
-      {/* Schema markup för SEO - 4 typer för maximal synlighet */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <CVExempelPage data={data} slug={yrke} />
+      {schema.map((s, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
+      ))}
+      <CvExempelMall sida={sida} data={data} brevPerson={brevPerson} />
     </>
   )
 }

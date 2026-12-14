@@ -8,6 +8,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import StilSida from '../components/StilSida'
+// Frågorna som flyttat hit från /cv-mallar (avstämningen 5.2) står sist.
+import { CV_MALLAR_FAQ_FLYTTAS } from '../components/cv-mallar-faq'
 import { STIL_SIDOR } from '@/lib/seo/cv-kluster'
 import { MALL_ANTAL, MALL_KATALOG, WORD_ANTAL } from '@/lib/cv/mallar/katalog'
 import { TEMPLATE_COUNT, WORD_TEMPLATE_COUNT, talSomOrd } from '@/lib/cv/template-antal'
@@ -164,7 +166,7 @@ export default function CvMallarWordSida() {
         { href: '/artiklar/ats-vanligt-cv', rubrik: 'ATS-vänligt CV', text: 'Så bygger du ett CV som rekryteringssystemen läser rätt.' },
       ]}
       faqRubrik="Vanliga frågor om CV-mallar i Word"
-      faq={FAQ}
+      faq={[...FAQ, ...CV_MALLAR_FAQ_FLYTTAS.filter((f) => f.till === STIL_SIDOR.word.path).map(({ q, a }) => ({ q, a }))]}
       inloggadTill="/dashboard/cv-mallar"
     />
   )

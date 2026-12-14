@@ -111,3 +111,61 @@ export const STIL_SIDOR: Record<Stil, { path: string; titel: string; beskrivning
 // ── /cv-mallar (B4) och /exempel (B7) ──────────────────────────────────
 
 export const CV_MALLAR_BESKRIVNING = `CV-mallar för svenska jobb: ${TEMPLATE_COUNT} mallar att fylla i och ladda ner som PDF eller Word, ${FREE_TEMPLATE_COUNT} av dem gratis. Ladda upp ditt CV och se det i mallarna direkt.`
+
+// ── Yrkessidorna i SEO-svepet december 2026 (avstämningen avsnitt 3.3) ──
+
+/**
+ * Yrket som det står i titel och H1, när datans namn inte är det folk söker
+ * på: sammanslagna synonymer (5.1), äldreboende som tar äldrevården (4.3) och
+ * namn med versaler som inte är förkortningar.
+ */
+export const TITEL_YRKE: Record<string, string> = {
+  hemtjanstpersonal: 'hemtjänst',
+  kundtjanstmedarbetare: 'kundtjänst',
+  aldreboende: 'äldreboende och äldrevård',
+  'servitris-restaurangbitrade': 'servitris och restaurangbiträde',
+  boendestod: 'boendestödjare',
+  'devops-engineer': 'DevOps engineer',
+}
+
+/** Yrket i titel, H1 och löptext för en slug. */
+export function titelYrke(slug: string, yrke: string): string {
+  return TITEL_YRKE[slug] ?? yrkeILopptext(yrke)
+}
+
+/** Situationssidorna (3.3): titeln får ett tillägg som säger situationen. */
+export const SITUATION: Record<string, { cv: string; brev: string }> = {
+  student: { cv: 'för extrajobb', brev: 'och tips för extrajobb' },
+  gymnasieelev: { cv: 'för första jobbet', brev: 'för första jobbet' },
+}
+
+export function cvYrkesTitel(slug: string, yrke: string): string {
+  const y = titelYrke(slug, yrke)
+  const s = SITUATION[slug]
+  if (s) return forstaSomRyms([`CV för ${y}: exempel och mall ${s.cv}`, `CV för ${y}: exempel och mall`], TITEL_MAX)
+  return forstaSomRyms([`CV för ${y}: exempel och mall att fylla i`, `CV för ${y}: exempel och mall`], TITEL_MAX)
+}
+
+export function cvYrkesH1(slug: string, yrke: string): string {
+  return `CV för ${titelYrke(slug, yrke)}: exempel och mall`
+}
+
+/** Beskrivningar som är skrivna för hand i avstämningen (3.2). */
+const CV_BESKRIVNING_EGEN: Record<string, string> = {
+  larare:
+    'CV för lärare med legitimation, ämnen och årskurser överst. Färdigt exempel med rekryterarens kommentarer, välj mall och ladda ner gratis som PDF eller Word.',
+}
+
+/** 110 till 158 tecken, yrket i första halvan, en detalj ur exemplet. */
+export function cvYrkesBeskrivning(slug: string, yrke: string, detalj: string): string {
+  if (CV_BESKRIVNING_EGEN[slug]) return CV_BESKRIVNING_EGEN[slug]
+  const y = titelYrke(slug, yrke)
+  return forstaSomRyms(
+    [
+      `CV för ${y} med ${detalj}. Färdigt exempel med rekryterarens kommentarer, välj mall och ladda ner gratis som PDF eller Word.`,
+      `CV för ${y} med ${detalj}. Färdigt exempel med rekryterarens kommentarer, välj mall och ladda ner som PDF eller Word.`,
+      `CV för ${y} med ${detalj}. Färdigt exempel med rekryterarens kommentarer och mallar att fylla i.`,
+    ],
+    BESKRIVNING_MAX,
+  )
+}

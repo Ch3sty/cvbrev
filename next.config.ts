@@ -390,7 +390,8 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/personligt-brev-exempel-roller',
-        destination: '/artiklar/personligt-brev-exempel-generella',
+        // Generella-artikeln slås ihop med hubben i svepet (redirects-svep-a.ts), så målet är hubben direkt.
+        destination: '/personligt-brev-exempel',
         permanent: true,
       },
       {
@@ -481,16 +482,6 @@ const nextConfig: NextConfig = {
       {
         source: '/artiklar/personligt-brev-lokalvardare',
         destination: '/personligt-brev-exempel/lokalvardare',
-        permanent: true,
-      },
-      {
-        source: '/artiklar/personligt-brev-lakare',
-        destination: '/personligt-brev-exempel/lakare',
-        permanent: true,
-      },
-      {
-        source: '/artiklar/personligt-brev-kurator',
-        destination: '/personligt-brev-exempel/kurator',
         permanent: true,
       },
       // Redirect gamla stadare-URL till lokalvardare

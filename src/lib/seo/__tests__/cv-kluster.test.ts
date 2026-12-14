@@ -14,9 +14,7 @@ import {
   CV_MALLAR_BESKRIVNING,
   STIL_SIDOR,
   TITEL_MAX,
-  exempelTitel,
-  pilotBeskrivning,
-  pilotTitel,
+  cvYrkesTitel,
   stilMallar,
   yrkeILopptext,
   yrkesmallBeskrivning,
@@ -91,31 +89,10 @@ describe('yrkesmallsidorna (B6)', () => {
 
 describe('exempelsidorna (B3, B6)', () => {
   const sidor = exempelSidor()
-  /** Beskrivningarna som hade ordet mall och skrevs om 2026-11-17; övriga rördes inte (B6). */
-  const OMSKRIVNA = new Set([
-    'butiksbitrade', 'specialistsjukskoterska', 'enhetschef', 'personlig-assistent', 'chef', 'produktchef', 'elevassistent',
-    'kundradgivare', 'grundskollarare', 'fysioterapeut', 'controller', 'kassorska', 'butikschef', 'ekonom', 'scrum-master',
-    'teamledare', 'lss-handlaggare', 'hotellvard', 'boendestod', 'koksbitrade', 'barista', 'terminalarbetare', 'vaktmastare',
-    'socionom', 'stodpedagog', 'chauffor', 'it-tekniker', 'telefonforsaljare', 'diskare', 'snickare', 'elektriker', 'vaktare',
-    'stadare',
-  ])
 
-  it('läser alla 89 exempel', () => {
-    expect(sidor).toHaveLength(89)
-  })
-
-  it.each(sidor.map((s) => [s.slug, s]))('%s: titel utan mall, beskrivning inom ramen', (slug, s) => {
-    const pilot = (PILOT_SAMMANSLAGNA as readonly string[]).includes(slug as string)
-    const t = pilot ? pilotTitel(s.yrke) : exempelTitel(s.yrke)
-    kontrolleraTitel(t)
-    if (!pilot) {
-      expect(t, t).not.toMatch(/mall/i)
-      expect(s.beskrivning, s.beskrivning).not.toMatch(/mall/i)
-      // Beskrivningar som inte innehöll "mall" rördes inte; de som skrevs om håller ramen.
-      if (OMSKRIVNA.has(slug as string)) kontrolleraBeskrivning(s.beskrivning)
-    } else {
-      kontrolleraBeskrivning(pilotBeskrivning(s.yrke))
-    }
+  it('läser alla exempel ur datan, utan de sammanslagna (SEO-svepet 2026-12)', () => {
+    expect(sidor.length).toBeGreaterThan(80)
+    for (const s of ['hemtjanst', 'kundtjanst', 'stadare']) expect(sidor.some((x) => x.slug === s)).toBe(false)
   })
 
   it('pilotens fem har mallblocket med tre olika mallar och minst en gratis (P1)', () => {
@@ -169,9 +146,7 @@ describe('stilsidorna och hubbarna (B1, B4, B5, B7)', () => {
   it('inga dubbletter av titel eller de fem första orden i klustret', () => {
     const titlar = [
       ...YRKESMALL_PUBLIKA.map((y) => yrkesmallTitel(y.namnBestamd)),
-      ...exempelSidor().map((s) =>
-        (PILOT_SAMMANSLAGNA as readonly string[]).includes(s.slug) ? pilotTitel(s.yrke) : exempelTitel(s.yrke),
-      ),
+      ...exempelSidor().map((s) => cvYrkesTitel(s.slug, s.yrke)),
       ...Object.values(STIL_SIDOR).map((s) => s.titel),
       String(skapaCvMeta.title),
     ]

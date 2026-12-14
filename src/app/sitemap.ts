@@ -2,7 +2,9 @@
 import { MetadataRoute } from 'next';
 import { getAllPostsMeta, getAllInsikterMeta } from '@/lib/blog'; // Din befintliga funktion för att hämta post-metadata
 import { KATEGORIER } from '@/app/(public)/exempel/components/exempel-data';
-import { YRKESMALL_PUBLIKA } from '@/app/(public)/cv-mallar/yrkesmall-data';
+import { galleriYrken, kortBild } from '@/components/galleri/data';
+import { YRKESSIDOR_ANDRAD } from '@/lib/seo/yrkessida';
+import { exempelBild } from '@/components/publikt/yrkessida/bild';
 import { getAllAuthorIds } from '@/lib/authors';
 import { senastAndrad } from '@/lib/sitemap-datum';
 import { OMDIRIGERINGAR_SVEP_A } from '@/lib/seo/redirects-svep-a';
@@ -26,7 +28,9 @@ function sajtkartansUteslutna(): Set<string> {
   ]);
 }
 
-// Sitemapen byggs av MDX-filer i repot och ändras bara vid deploy. Utan
+// Inget byggdatum som lastModified (SEO-svepet 2026-12, avstämningen 5.4):
+// en sida får ett datum bara när det är sidans riktiga ändringsdatum, annars
+// utelämnas det. Sitemapen byggs av MDX-filer i repot och ändras bara vid deploy. Utan
 // revalidate räknade varje sökmotorträff som en ISR-läsning på 86 kB.
 export const revalidate = 86400;
 
@@ -38,80 +42,73 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 1,
     },
     {
       url: `${baseUrl}/funktioner`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/exempel`,
-      lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.95,
     },
     {
       url: `${baseUrl}/priser`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/artiklar`,
-      lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/cv-mallar`,
-      lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.95, // Huvudhub fOr "cv mall"-sokintent
     },
     // Stilsidorna (SEO-svepet 2026-11-17, B5 och B8): /cv-mallar minus 0,1.
     ...['word', 'foto', 'enkla'].map((stil) => ({
       url: `${baseUrl}/cv-mallar/${stil}`,
-      lastModified: new Date(),
       changeFrequency: 'weekly' as const,
       priority: 0.85,
     })),
     {
       url: `${baseUrl}/cv-exempel`,
-      lastModified: new Date(),
+      lastModified: new Date(YRKESSIDOR_ANDRAD),
+      // Yrkeskortens bilder står på hubben (bildsajtkartan, plan I).
+      images: galleriYrken('cv').map((y) => `${baseUrl}${kortBild('cv', y.slug)}`),
       changeFrequency: 'weekly',
       priority: 0.9, // Galleri-översikt
     },
     {
       url: `${baseUrl}/personligt-brev-exempel`,
-      lastModified: new Date(),
+      lastModified: new Date(YRKESSIDOR_ANDRAD),
+      // Yrkeskortens bilder står på hubben (bildsajtkartan, plan I).
+      images: galleriYrken('brev').map((y) => `${baseUrl}${kortBild('brev', y.slug)}`),
       changeFrequency: 'weekly',
       priority: 0.9, // Galleri-översikt
     },
     {
       url: `${baseUrl}/for-rekryterare`,
-      lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/for-rekryterare/insikter`,
-      lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/rakna-ut`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/jobbkartan`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
@@ -127,37 +124,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
       'traffsakerhet',
     ].map((slug) => ({
       url: `${baseUrl}/rakna-ut/${slug}`,
-      lastModified: new Date(),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),
     {
       url: `${baseUrl}/om-oss`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${baseUrl}/kontakt`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${baseUrl}/integritetspolicy`,
-      lastModified: new Date(),
       changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
       url: `${baseUrl}/anvandarvillkor`,
-      lastModified: new Date(),
       changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
       url: `${baseUrl}/for-rekryterare/villkor`,
-      lastModified: new Date(),
       changeFrequency: 'yearly',
       priority: 0.3,
     },
@@ -167,63 +158,53 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const verktygPages: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/verktyg/skapa-cv`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/verktyg/bli-upptackt`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/verktyg/cv-analys`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/verktyg/personligt-brev`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/verktyg/linkedin-optimering`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/verktyg/jobbmatchning`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.85,
     },
     {
       // Sökta tjänster, ny i publikt omgång 3 (seo-besked-skisser.md).
       url: `${baseUrl}/verktyg/sokta-tjanster`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/verktyg/rekryteringstester`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/verktyg/jobbcoachen`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.85,
     },
     {
       // Personlighetsprovet utan konto (docs/design/rod-trad-prov-spec-2026-09-24.md).
       url: `${baseUrl}/verktyg/personlighetstest`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.85,
     },
@@ -253,235 +234,42 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Författarsidor (E-E-A-T)
   const authorPages: MetadataRoute.Sitemap = getAllAuthorIds().map((id) => ({
     url: `${baseUrl}/authors/${id}`,
-    lastModified: new Date(),
     changeFrequency: 'monthly',
     priority: 0.5,
   }));
 
-  // 4. Lägg till CV-exempel sidor
-  const CV_EXEMPEL = [
-    'aldreboende',
-    'civilingenjor',
-    'gymnasieelev',
-    'underskoterska',
-    'vardadministrator',
-    'vardbitrade',
-    'hemtjanst',
-    'forskollarare',
-    'ingenjor',
-    'receptionist',
-    'lagerarbetare',
-    'administrator',
-    'lokalvardare',
-    'handlaggare',
-    'lakare',
-    'butiksbitrade',
-    'it-konsult',
-    'student',
-    'larare',
-    'sjukskoterska',
-    'specialistsjukskoterska',
-    'butikssaljare',
-    'saljare',
-    'sommarjobb',
-    'ekonomiassistent',
-    'barnmorska',
-    'barnskotare',
-    'personlig-assistent',
-    'kurator',
-    'servitris-restaurangbitrade',
-    'chef',
-    'produktchef',
-    'projektledare',
-    'elevassistent',
-    'enhetschef',
-    'kundradgivare',
-    'kundtjanst',
-    'kundtjanstmedarbetare',
-    'kock',
-    'fysioterapeut',
-    'grundskollarare',
-    'specialpedagog',
-    'kontorsassistent',
-    'automationsingenior',
-    'konstruktor',
-    'truckforare',
-    'logistiker',
-    'loneadministrator',
-    'lagerchef',
-    'fastighetsskotare',
-    'hemtjanstpersonal',
-    'servicemedarbetare',
-    'socialsekreterare',
-    'hr-specialist',
-    'controller',
-    'kassorska',
-    'butikschef',
-    'account-manager',
-    'systemutvecklare',
-    'devops-engineer',
-    'projektledare-it',
-    'fritidspedagog',
-    'redovisningsekonom',
-    'bartender',
-    'konditor',
-    'ekonom',
-    'scrum-master',
-    'teamledare',
-    'fritidsledare',
-    'psykolog',
-    'lss-handlaggare',
-    'hotellvard',
-    'administrativ-assistent',
-    'boendestod',
-    'koksbitrade',
-    'barista',
-    'logistikassistent',
-    'terminalarbetare',
-    'vaktmastare',
-    'socionom',
-    'stodpedagog',
-    'chauffor',
-    'it-tekniker',
-    'telefonforsaljare',
-    'diskare',
-    'snickare',
-    'elektriker',
-    'vaktare',
-    'stadare',
-    // Lägg till fler CV-exempel här när de skapas
-  ];
-
-  const cvExempelPages: MetadataRoute.Sitemap = CV_EXEMPEL.map((yrke) => ({
-    url: `${baseUrl}/cv-exempel/${yrke}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly',
-    priority: 0.85, // Högt prio för SEO-viktiga sidor
-  }));
-
-  // 5. Lägg till personligt brev exempel-sidor
-  const PERSONLIGT_BREV_EXEMPEL = [
-    'aldreboende',
-    'civilingenjor',
-    'gymnasieelev',
-    'underskoterska',
-    'student',
-    'larare',
-    'sjukskoterska',
-    'butikssaljare',
-    'saljare',
-    'sommarjobb',
-    'ekonomiassistent',
-    'barnskotare',
-    'bartender',
-    'personlig-assistent',
-    'administrator',
-    'forskollarare',
-    'handlaggare',
-    'ingenjor',
-    'it-konsult',
-    'kurator',
-    'lagerarbetare',
-    'lakare',
-    'receptionist',
-    'lokalvardare',
-    'butiksbitrade',
-    'servitris-restaurangbitrade',
-    'chef',
-    'projektledare',
-    'elevassistent',
-    'kundtjanst',
-    'vardbitrade',
-    'hemtjanst',
-    'kock',
-    'kontorsassistent',
-    'konstruktor',
-    'specialpedagog',
-    'fritidspedagog',
-    'redovisningsekonom',
-    'hr-specialist',
-    'systemutvecklare',
-    'account-manager',
-    'controller',
-    'scrum-master',
-    'truckforare',
-    'lagerchef',
-    'barnmorska',
-    'specialistsjukskoterska',
-    'loneadministrator',
-    'teamledare',
-    'enhetschef',
-    'produktchef',
-    'boendestod',
-    'barista',
-    'koksbitrade',
-    'logistikassistent',
-    'lss-handlaggare',
-    'kundradgivare',
-    'hotellvard',
-    'vardadministrator',
-    'kundtjanstmedarbetare',
-    'terminalarbetare',
-    'administrativ-assistent',
-    'grundskollarare',
-    'socialsekreterare',
-    'projektledare-it',
-    'butikschef',
-    'fysioterapeut',
-    'ekonom',
-    'devops-engineer',
-    'psykolog',
-    'logistiker',
-    'fastighetsskotare',
-    'hemtjanstpersonal',
-    'servicemedarbetare',
-    'automationsingenior',
-    'kassorska',
-    'fritidsledare',
-    'konditor',
-    'vaktmastare',
-    'socionom',
-    'stodpedagog',
-    'chauffor',
-    'it-tekniker',
-    'telefonforsaljare',
-    'diskare',
-    'snickare',
-    'elektriker',
-    'vaktare',
-    // Lägg till fler personligt brev-exempel här när de skapas
-  ];
-
-  const brevExempelPages: MetadataRoute.Sitemap = PERSONLIGT_BREV_EXEMPEL.map((yrke) => ({
-    url: `${baseUrl}/personligt-brev-exempel/${yrke}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly',
-    priority: 0.7,
-  }));
+  // 4 och 5. Yrkessidorna för CV och brev (SEO-svepet 2026-12, avstämningen 3.3 och 5.4):
+  // sidans riktiga ändringsdatum (YRKESSIDOR_ANDRAD, samma som förtroenderaden och
+  // dateModified) och exemplets bild. Listan läses ur galleriets data; de
+  // sammanslagna yrkena (hemtjanst, kundtjanst, stadare) står inte där.
+  const yrkesAndrad = new Date(YRKESSIDOR_ANDRAD);
+  const yrkesPost = (typ: 'cv' | 'brev', slug: string, priority: number): MetadataRoute.Sitemap[number] => ({
+    url: `${baseUrl}${typ === 'cv' ? '/cv-exempel' : '/personligt-brev-exempel'}/${slug}`,
+    lastModified: yrkesAndrad,
+    changeFrequency: 'monthly',
+    priority,
+    images: [`${baseUrl}${exempelBild(typ, slug)}`, `${baseUrl}${kortBild(typ, slug)}`],
+  });
+  const cvExempelPages: MetadataRoute.Sitemap = galleriYrken('cv').map((y) => yrkesPost('cv', y.slug, 0.85));
+  const brevExempelPages: MetadataRoute.Sitemap = galleriYrken('brev').map((y) => yrkesPost('brev', y.slug, 0.8));
 
   // 6. Kategori-sidor (NYA: 6 CV-kategorier + 6 brev-kategorier = 12 nya rankingsidor)
   const cvKategoriPages: MetadataRoute.Sitemap = KATEGORIER.map((kat) => ({
     url: `${baseUrl}/cv-exempel/kategori/${kat.slug}`,
-    lastModified: new Date(),
+    lastModified: new Date(YRKESSIDOR_ANDRAD),
     changeFrequency: 'monthly',
     priority: 0.85,
   }));
 
   const brevKategoriPages: MetadataRoute.Sitemap = KATEGORIER.map((kat) => ({
     url: `${baseUrl}/personligt-brev-exempel/kategori/${kat.slug}`,
-    lastModified: new Date(),
+    lastModified: new Date(YRKESSIDOR_ANDRAD),
     changeFrequency: 'monthly',
     priority: 0.85,
   }));
 
-  // 7. Yrkesmall-sidor (/cv-mallar/[yrke]) - dedikerade fOr "cv mall {yrke}"-sokintent.
-  // Pilotens fem (B3) 308:ar till /cv-exempel och står inte här.
-  const yrkesmallPages: MetadataRoute.Sitemap = YRKESMALL_PUBLIKA.map(({ slug }) => ({
-    url: `${baseUrl}/cv-mallar/${slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly',
-    priority: 0.85,
-  }));
+  // 7. Yrkesmallsidorna (/cv-mallar/[yrke]) är sammanslagna med /cv-exempel/[yrke]
+  // i svepet (redirects-svep-b.ts) och står inte längre i sajtkartan.
 
   // 8. Insikter för rekryterare (/for-rekryterare/insikter/[slug])
   const insikterPages: MetadataRoute.Sitemap = getAllInsikterMeta().map((post) => ({
@@ -491,10 +279,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  // 9. Kombinera alla sidor. Svepets moduler lägger till sina poster, och
-  // omdirigerade eller uteslutna adresser filtreras bort.
+  // 9. Kombinera alla sidor. Svepets moduler står först, så att en sida som
+  // finns både där och här får modulens riktiga datum (dubbletter tas bort,
+  // första vinner). Omdirigerade och uteslutna adresser filtreras bort.
   const uteslutna = sajtkartansUteslutna();
   const alla = [
+    ...sajtkartaSvepA(baseUrl),
+    ...sajtkartaSvepB(baseUrl),
+    ...sajtkartaSvepC(baseUrl),
     ...staticPages,
     ...verktygPages,
     ...articlePages,
@@ -503,11 +295,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...brevExempelPages,
     ...cvKategoriPages,
     ...brevKategoriPages,
-    ...yrkesmallPages,
     ...insikterPages,
-    ...sajtkartaSvepA(baseUrl),
-    ...sajtkartaSvepB(baseUrl),
-    ...sajtkartaSvepC(baseUrl),
   ];
   const sett = new Set<string>();
   return alla.filter((post) => {
