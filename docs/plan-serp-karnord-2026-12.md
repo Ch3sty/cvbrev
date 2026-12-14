@@ -18,6 +18,77 @@ Skriven 2026-12-14. Ersätter avsnitt 2 och 3 i `docs/plan-huvudord-2026-12.md` 
 
 ---
 
+## Gällande ordning (samlad 2026-12-14 kväll)
+
+Den här listan går före tidplanen i avsnitt 6. Underlaget finns i:
+
+- `docs/analys-logiska-tester-2026-12-14.md`
+- `docs/analys-yrkessidor-2026-12-14.md`
+- `docs/plan-personlighetstest-innehall-2026-12-14.md`
+- skissen `docs/design/skiss-brevmallar-och-exempelbilder-2026-12-14.html`, version 4, godkänd av ägaren 2026-12-14
+- helhetsskissen av gallerisystemet `docs/design/skiss-gallerisystem-2026-12-14.html`, som pågår.
+
+**Fas 0, vecka 51 (15 till 21 dec): små och säkra steg. Logikklustret rörs inte.**
+
+Ägaren:
+- Begär indexering av de fem pilotadresserna under /cv-mallar.
+- Tar fram sökvolym i Semrush för yrkena gånger fyra sökmönster.
+- Söker fem kärnord och fem yrkesord i ett privat fönster på mobilen, för att se AI-översikt och bildkarusell.
+
+Bygge:
+- /exempel får noindex, och brödsmulorna går via kategorin.
+- Alt-text på alla bilder i exempelhubbarna.
+- Bildsajtkarta.
+- Sajtkartans lastmod ska visa sidans riktiga datum, inte byggdatumet.
+- /personligt-brev-exempel/stadare läggs in i sajtkartan.
+- Ny titel och nivåtabell på sprak-i-cv.
+
+Avläsningar:
+- 18 dec: sammanslagningarna från 4 dec.
+- 18 till 22 dec: logiska-tester.
+
+**Fas 1, julen: byggs nu, går live efter avläsningarna.**
+
+- /personligt-brev-mallar enligt den godkända skissen, med 301 från personligt-brev-mall-gratis.
+- Omställningen av /cv-mallar: galleriet först och ItemList över designmallarna.
+- Hubbarna /cv-exempel och /personligt-brev-exempel får nya kort, bilder och kategorier med antal, enligt helhetsskissen.
+
+**Fas 2, januari: yrkessidorna och sammanslagningarna.**
+
+Yrkessidorna, enligt avsnittet om arkitektur i analysen av yrkessidorna:
+- H1 och titlar genereras i kod.
+- Mallarna visas på sidan, och mallväljaren byter mall på plats.
+- En bild av exemplet.
+- Hemtjänst och hemtjänstpersonal slås ihop, liksom kundtjänst och kundtjänstmedarbetare.
+
+/cv-mallar/{yrke} slås ihop till /cv-exempel/{yrke} med 301, i tre omgångar:
+- Starten avgörs av pilotens avläsning 12 jan, eller 26 jan.
+- De 21 sidor som har klick byter titel 14 dagar senare än de övriga.
+
+Artikelsammanslagningar (avsnitt 4 B, C och E):
+- cv-exempel-yrken
+- personligt-brev-exempel-generella
+- personligt-brev-jobbansokan
+- skriva-cv-guide
+
+Övrigt:
+- Provet på /verktyg/rekryteringstester går live tidigast 7 jan. Titeltestet görs cirka 14 dagar senare och kräver ägarens ja.
+- Personlighetstestet får sina tillägg och tolv interna länkar.
+
+**Fas 3, februari: nya ytor och helhetsavläsning.**
+
+- Pillarsidan om jobbansökan och dess stödsidor, med volym verifierad i Semrush.
+- Figursidan för logiska tester.
+- matrislogik-test-guide byggs om.
+- Avläsning 9 feb, helhet 23 feb.
+
+**Öppna beslut hos ägaren:**
+
+- Ska nedladdningen av Linne och Björk vara gratis, eller står den ärliga formuleringen kvar?
+- Ska Jobbcoachens prompt inleda med något konkret ur annonsen och skriva in när och var man nås i avslutningen?
+- Lydelsen om vad personlighetstestet sparar (punkt 4.5).
+- Titeltestet på hubben för rekryteringstester.
+
 ## 0. Kort om kanoniska taggar
 
 Nej, en kanonisk tagg löser inte det här. Tre skäl:
