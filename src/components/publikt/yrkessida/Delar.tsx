@@ -280,3 +280,11 @@ export function YrkesInnehall({ yrke, innehall, tipsRubriker }: { yrke: string; 
     </Sektion>
   )
 }
+
+/** "Gäller även hemtjänst": synonymerna utan egen sida (avstämningen 2.2 punkt 9), ur galleriets data. */
+export function Synonymer({ typ, slug }: { typ: DokTyp; slug: string }) {
+  const syn = galleriYrken(typ).find((y) => y.slug === slug)?.synonymer ?? []
+  if (!syn.length) return null
+  const lista = syn.length < 2 ? syn[0] : `${syn.slice(0, -1).join(', ')} och ${syn[syn.length - 1]}`
+  return <p className="ys-synonymer">{`Gäller även ${lista}.`}</p>
+}

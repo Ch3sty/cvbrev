@@ -25,7 +25,7 @@ import { tolka } from '@/components/publikt/innehall/exempel/TipsKort'
 import { CvPapper } from '@/components/publikt/innehall/exempel/Papper'
 import { ankarNummer, numrera, punkter } from '@/components/publikt/innehall/exempel/exempel-data'
 import YrkesScen, { AnvandKnapp, anvandHref } from '@/components/publikt/yrkessida/YrkesScen'
-import { Fortroenderad, Grannyrken, ParRad, Vaxel, YrkesInnehall } from '@/components/publikt/yrkessida/Delar'
+import { Fortroenderad, Synonymer, Grannyrken, ParRad, Vaxel, YrkesInnehall } from '@/components/publikt/yrkessida/Delar'
 import { FORVAL, URVAL, scenMallar } from '@/components/publikt/yrkessida/scen-data'
 import { BILD_BREDD, BILD_HOJD, anvandBas, genitiv, type SidData } from '@/components/publikt/yrkessida/sida'
 import '@/components/publikt/publikt.css'
@@ -120,6 +120,7 @@ export default function CvExempelMall({
         }
         bild={<Vaxel typ="cv" slug={slug} person={brevPerson && brevPerson === person ? person : undefined} />}
       >
+        <Synonymer typ="cv" slug={slug} />
         <Fortroenderad datum={sida.andrad} />
       </Hjalte>
 
