@@ -262,7 +262,7 @@ export const POPULARA_YRKEN: PopulartYrke[] = [
 export const EXEMPEL_FAQ_ITEMS = [
   {
     q: 'Hur många yrkes-exempel har ni?',
-    a: 'Vi har 89 CV-exempel och 89 personliga brev-exempel, totalt 178 yrkesspecifika mallar fördelade över tio kategorier. Mallarna täcker allt från vård, IT och teknik till ekonomi, butik och restaurang, logistik, utbildning, offentlig sektor, hantverk och student. Varje yrke har dessutom egen tips-lista och vanliga frågor som hjälper dig att skräddarsy din egen ansökan.',
+    a: `Vi har ${TOTAL_CV_YRKEN} CV-exempel och ${TOTAL_BREV_YRKEN} exempel på personligt brev, totalt ${TOTAL_EXEMPEL} yrkesexempel fördelade över tio kategorier. Mallarna täcker allt från vård, IT och teknik till ekonomi, butik och restaurang, logistik, utbildning, offentlig sektor, hantverk och student. Varje yrke har dessutom egen tips-lista och vanliga frågor som hjälper dig att skräddarsy din egen ansökan.`,
   },
   {
     q: 'Är exemplen gratis att använda?',

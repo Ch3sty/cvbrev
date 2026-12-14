@@ -2,7 +2,7 @@
  * Galleri-yrken extraherade fran tidigare hardkodad lista.
  * Anvands av /cv-exempel och /personligt-brev-exempel galleri-sidorna.
  */
-import { GalleriYrke } from './GalleriPageContent'
+import type { GalleriYrke } from './GalleriPageContent'
 
 export const CV_GALLERI: GalleriYrke[] = [
   {

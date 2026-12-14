@@ -8,4 +8,7 @@ import type { SvepSajtkarta } from './svep-typer'
 export const sajtkartaSvepA: SvepSajtkarta = () => []
 
 /** Sökvägar (utan bas-URL) som inte ska stå i sajtkartan, till exempel noindex-sidor. */
-export const UTESLUTNA_SVEP_A: string[] = []
+export const UTESLUTNA_SVEP_A: string[] = [
+  // /exempel är noindex, follow sedan svepet (avstämningen 6, spår A punkt 2).
+  '/exempel',
+]
