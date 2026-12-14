@@ -1,4 +1,7 @@
 import type { NextConfig } from "next";
+import { OMDIRIGERINGAR_SVEP_A } from "./src/lib/seo/redirects-svep-a";
+import { OMDIRIGERINGAR_SVEP_B } from "./src/lib/seo/redirects-svep-b";
+import { OMDIRIGERINGAR_SVEP_C } from "./src/lib/seo/redirects-svep-c";
 
 // Korta adresser till länkarna i YouTube-filmernas beskrivningar och fästa
 // kommentarer: jobbcoach.ai/yt/<namn>. De långa adresserna med utm-märkning
@@ -299,6 +302,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       ...YOUTUBE_KORTLANKAR,
+      // SEO-svepet december 2026 (docs/seo-avstamning-2026-12-14.md, avsnitt 6):
+      // varje spår har sin egen modul i src/lib/seo, och listorna läses här.
+      ...OMDIRIGERINGAR_SVEP_A,
+      ...OMDIRIGERINGAR_SVEP_B,
+      ...OMDIRIGERINGAR_SVEP_C,
       // Gästinbjudningarna och den kortkrävande provperioden är borttagna
       // (ägarens beslut 2026-09-22). Adresserna levde i mejl och externa
       // länkar, så de pekas om till prissidan i stället för att ge 404.

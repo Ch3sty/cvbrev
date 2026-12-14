@@ -5,6 +5,26 @@ import { KATEGORIER } from '@/app/(public)/exempel/components/exempel-data';
 import { YRKESMALL_PUBLIKA } from '@/app/(public)/cv-mallar/yrkesmall-data';
 import { getAllAuthorIds } from '@/lib/authors';
 import { senastAndrad } from '@/lib/sitemap-datum';
+import { OMDIRIGERINGAR_SVEP_A } from '@/lib/seo/redirects-svep-a';
+import { OMDIRIGERINGAR_SVEP_B } from '@/lib/seo/redirects-svep-b';
+import { OMDIRIGERINGAR_SVEP_C } from '@/lib/seo/redirects-svep-c';
+import { sajtkartaSvepA, UTESLUTNA_SVEP_A } from '@/lib/seo/sajtkarta-svep-a';
+import { sajtkartaSvepB, UTESLUTNA_SVEP_B } from '@/lib/seo/sajtkarta-svep-b';
+import { sajtkartaSvepC, UTESLUTNA_SVEP_C } from '@/lib/seo/sajtkarta-svep-c';
+
+/**
+ * Adresser som inte får stå i sajtkartan: allt som omdirigeras i svepets tre
+ * moduler och det spåren uttryckligen utesluter (docs/seo-avstamning-2026-12-14.md,
+ * SEO:s checklista punkt 3). Sajtkartan ska bara innehålla sidor som svarar 200.
+ */
+function sajtkartansUteslutna(): Set<string> {
+  return new Set([
+    ...[...OMDIRIGERINGAR_SVEP_A, ...OMDIRIGERINGAR_SVEP_B, ...OMDIRIGERINGAR_SVEP_C].map((r) => r.source),
+    ...UTESLUTNA_SVEP_A,
+    ...UTESLUTNA_SVEP_B,
+    ...UTESLUTNA_SVEP_C,
+  ]);
+}
 
 // Sitemapen byggs av MDX-filer i repot och ändras bara vid deploy. Utan
 // revalidate räknade varje sökmotorträff som en ISR-läsning på 86 kB.
@@ -471,8 +491,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  // 9. Kombinera alla sidor
-  return [
+  // 9. Kombinera alla sidor. Svepets moduler lägger till sina poster, och
+  // omdirigerade eller uteslutna adresser filtreras bort.
+  const uteslutna = sajtkartansUteslutna();
+  const alla = [
     ...staticPages,
     ...verktygPages,
     ...articlePages,
@@ -483,5 +505,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...brevKategoriPages,
     ...yrkesmallPages,
     ...insikterPages,
+    ...sajtkartaSvepA(baseUrl),
+    ...sajtkartaSvepB(baseUrl),
+    ...sajtkartaSvepC(baseUrl),
   ];
+  const sett = new Set<string>();
+  return alla.filter((post) => {
+    const sokvag = post.url.slice(baseUrl.length) || '/';
+    if (uteslutna.has(sokvag) || sett.has(post.url)) return false;
+    sett.add(post.url);
+    return true;
+  });
 }
