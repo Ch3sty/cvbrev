@@ -576,8 +576,8 @@
   "kategori": "ekonomi",
   "cv": {
    "namn": "Erik Bergström",
-   "titel": "Auktoriserad kundrådgivare med specialisering i företagsekonomi och bolåneförmedling",
-   "mening": "Auktoriserad kundrådgivare med 6+ års erfarenhet från företagsrådgivning och privat banking.",
+   "titel": "SwedSec-licensierad kundrådgivare med specialisering i företagsekonomi och bolåneförmedling",
+   "mening": "SwedSec-licensierad kundrådgivare med 6+ års erfarenhet från företagsrådgivning och privat banking.",
    "sokvolym": 450
   },
   "brev": {
@@ -669,8 +669,8 @@
   "kategori": "utbildning",
   "cv": {
    "namn": "Lisa Bergman",
-   "titel": "Legitimerad Specialpedagog med specialisering i NPF och läs-/skrivutveckling",
-   "mening": "Legitimerad specialpedagog med 9+ års erfarenhet av pedagogiska utredningar, handledning och elevhälsoteamarbete i grundskola F-9.",
+   "titel": "Specialpedagog med specialisering i NPF och läs-/skrivutveckling",
+   "mening": "Specialpedagog med specialpedagogexamen och 9+ års erfarenhet av pedagogiska utredningar, handledning och elevhälsoteamarbete i grundskola F-9.",
    "sokvolym": 320
   },
   "brev": {
@@ -820,7 +820,7 @@
   "cv": {
    "namn": "Anna Lindström",
    "titel": "Socialsekreterare med specialisering inom barn och unga",
-   "mening": "Legitimerad socionom med 7 års erfarenhet av myndighetsutövning och utredningsarbete inom barn- och ungdomsenheten.",
+   "mening": "Socionom med 7 års erfarenhet av myndighetsutövning och utredningsarbete inom barn- och ungdomsenheten.",
    "sokvolym": 650
   },
   "brev": {

@@ -1866,7 +1866,7 @@ Anna Bergström`
 
 När du söker jobb som bartender konkurrerar du ofta med kandidater som har liknande tekniska färdigheter. Det som skiljer ett starkt personligt brev från ett generiskt är specifika exempel: hur många gäster du serverar under en kvällsrush, vilka kassasystem du behärskar, och hur du bidragit till ökad försäljning genom upselling eller signatur-drinkar. Nämn konkret erfarenhet av klassiska cocktails, drinkmixning under press och hur du hanterar ansvarsfull alkoholservering enligt svensk lagstiftning.
 
-ATS-system som används vid rekrytering till bartenderjobb söker efter nyckelord som mixology, POS-system, gästbemötande och serveringstillstånd. Genom att inkludera relevanta termer från jobbannonsen och koppla dem till konkreta resultat ökar du chansen att ditt personligt brev når fram till rekryteraren och leder till intervju.`,
+ATS-system som används vid rekrytering till bartenderjobb söker efter nyckelord som mixology, POS-system, gästbemötande och ansvarsfull alkoholservering. Genom att inkludera relevanta termer från jobbannonsen och koppla dem till konkreta resultat ökar du chansen att ditt personligt brev når fram till rekryteraren och leder till intervju.`,
 
     intro: 'Som bartender är du barens ansikte utåt och förvandlar ingredienser till upplevelser. Ett starkt personligt brev visar att du behärskar både klassiska tekniker och modern mixology, samtidigt som du levererar service som får gäster att komma tillbaka.',
 
@@ -1882,7 +1882,7 @@ ATS-system som används vid rekrytering till bartenderjobb söker efter nyckelor
 
 Jag söker tjänsten som bartender på Tjoget eftersom ert fokus på klassisk cocktailkultur och avslappnad atmosfär matchar precis hur jag ser på mitt yrke. Med tre års erfarenhet från både högvolymbar och cocktailbar har jag lärt mig att kombinera teknisk precision med genuin gästkontakt, två saker som jag ser är centrala i er verksamhet.
 
-Under mina två år på Lydmar Hotel Bar serverade jag i genomsnitt 120 gäster per kväll och utvecklade tre signatur-drinkar som blev permanenta på menyn, vilket ökade vår gin-försäljning med 30 procent. Jag behärskar klassiska cocktails som Old Fashioned och Negroni, arbetar rutinerat i Abacus POS-system och har svenskt serveringstillstånd sedan 2022. På TAK Stockholm jobbade jag ett år i en högvolymbar där jag lärde mig att hålla kvalitet även när tempot är högt. Vi serverade upp till 300 gäster per kväll utan att kompromissa med drinkkvaliteten. Jag är van vid att hantera kontanter, kortbetalningar och att stänga kvällskassan korrekt.
+Under mina två år på Lydmar Hotel Bar serverade jag i genomsnitt 120 gäster per kväll och utvecklade tre signatur-drinkar som blev permanenta på menyn, vilket ökade vår gin-försäljning med 30 procent. Jag behärskar klassiska cocktails som Old Fashioned och Negroni, arbetar rutinerat i Abacus POS-system och har gått utbildningen i ansvarsfull alkoholservering 2022. På TAK Stockholm jobbade jag ett år i en högvolymbar där jag lärde mig att hålla kvalitet även när tempot är högt. Vi serverade upp till 300 gäster per kväll utan att kompromissa med drinkkvaliteten. Jag är van vid att hantera kontanter, kortbetalningar och att stänga kvällskassan korrekt.
 
 Det som lockar mig med Tjoget är er reputation för att vara en bar där bartenders får utrymme att utvecklas och där klassisk mixology värderas lika högt som gästupplevelsen. Jag uppskattar att ni har en tydlig drinkmeny med fokus på välbalanserade klassiker snarare än att jaga trender, vilket speglar min egen syn på yrket.
 
@@ -1901,7 +1901,7 @@ Marcus Svensson`
       },
       {
         titel: 'ATS-optimering med branschspecifika termer',
-        beskrivning: 'Texten innehåller nyckelord som rekryteringssystem söker efter: cocktailmixning, mixology, klassiska cocktails, POS-system (specifikt Abacus), serveringstillstånd, gästbemötande, kassahantering och mise en place. Dessa termer är både naturligt integrerade och direkt kopplade till verkliga arbetsuppgifter, vilket gör att brevet passerar automatiska screeningsystem samtidigt som det läses som äkta erfarenhet.'
+        beskrivning: 'Texten innehåller nyckelord som rekryteringssystem söker efter: cocktailmixning, mixology, klassiska cocktails, POS-system (specifikt Abacus), ansvarsfull alkoholservering, gästbemötande, kassahantering och mise en place. Dessa termer är både naturligt integrerade och direkt kopplade till verkliga arbetsuppgifter, vilket gör att brevet passerar automatiska screeningsystem samtidigt som det läses som äkta erfarenhet.'
       },
       {
         titel: 'Balans mellan teknisk kompetens och social förmåga',
@@ -1913,7 +1913,7 @@ Marcus Svensson`
       },
       {
         titel: 'Tydlig ansvarsfull alkoholservering och regelefterlevnad',
-        beskrivning: 'Genom att nämna svenskt serveringstillstånd sedan 2022, korrekt kassastängning och rutinerad hantering av kontanter och kortbetalningar visar kandidaten att hen förstår de juridiska och administrativa kraven i yrket. Detta är särskilt viktigt för arbetsgivare som behöver veta att personal kan hantera alkoholservering enligt lag och att kassarutiner följs noggrant.'
+        beskrivning: 'Genom att nämna utbildningen i ansvarsfull alkoholservering, korrekt kassastängning och rutinerad hantering av kontanter och kortbetalningar visar kandidaten att hen förstår de juridiska och administrativa kraven i yrket. Detta är särskilt viktigt för arbetsgivare som behöver veta att personal kan hantera alkoholservering enligt lag och att kassarutiner följs noggrant.'
       }
     ],
 
@@ -1932,7 +1932,7 @@ Marcus Svensson`
       },
       {
         rubrik: 'Betona ansvarsfull alkoholservering och regelkunskap',
-        text: 'Nämn att du har svenskt serveringstillstånd och att du är van vid att bedöma gästers berusningsnivå, neka servering vid behov och hantera svåra situationer professionellt. Om du genomgått utbildning i ansvarsfull alkoholservering eller arbetat i miljöer med strikt alkoholpolicy, lyft fram det.\n\nArbetsgivare vill veta att du kan hantera juridiska krav och undvika situationer som kan leda till böter eller indragen serveringstillstånd. Ge gärna exempel: "Har erfarenhet av att neka servering och hantera situationen utan konflikt, i linje med svensk alkohollag."'
+        text: 'Nämn att du har gått utbildningen i ansvarsfull alkoholservering och att du är van vid att bedöma gästers berusningsnivå, neka servering vid behov och hantera svåra situationer professionellt. Om du genomgått utbildning i ansvarsfull alkoholservering eller arbetat i miljöer med strikt alkoholpolicy, lyft fram det.\n\nArbetsgivare vill veta att du kan hantera juridiska krav och undvika situationer som kan leda till att restaurangen förlorar sitt serveringstillstånd. Ge gärna exempel: "Har erfarenhet av att neka servering och hantera situationen utan konflikt, i linje med svensk alkohollag."'
       },
       {
         rubrik: 'Anpassa till bartyp och koncept i jobbannonsen',
@@ -1951,7 +1951,7 @@ Marcus Svensson`
       },
       {
         q: 'Hur visar jag att jag förstår ansvarsfull alkoholservering?',
-        a: 'Nämn ditt serveringstillstånd och ge konkreta exempel på hur du hanterat situationer där ansvarsfull servering krävts. Skriv exempelvis "Jag har svenskt serveringstillstånd sedan 2022 och är van vid att bedöma gästers berusningsnivå och neka servering professionellt när det behövs".\n\nOm du genomgått specifik utbildning i ansvarsfull alkoholservering eller arbetat på ställen med strikta policyer, lyft fram det. Du kan också nämna hur du hanterat svåra situationer: "Jag har erfarenhet av att hantera överservering utan konflikt och samarbetar med dörrvakter när situationer kräver det". Detta visar att du tar juridiska krav på allvar.'
+        a: 'Nämn utbildningen i ansvarsfull alkoholservering och ge konkreta exempel på hur du hanterat situationer där ansvarsfull servering krävts. Skriv exempelvis "Jag har gått utbildningen i ansvarsfull alkoholservering 2022 och är van vid att bedöma gästers berusningsnivå och neka servering professionellt när det behövs".\n\nOm du genomgått specifik utbildning i ansvarsfull alkoholservering eller arbetat på ställen med strikta policyer, lyft fram det. Du kan också nämna hur du hanterat svåra situationer: "Jag har erfarenhet av att hantera överservering utan konflikt och samarbetar med dörrvakter när situationer kräver det". Detta visar att du tar juridiska krav på allvar.'
       },
       {
         q: 'Behöver jag nämna kassasystem och administrativa uppgifter?',
@@ -3589,7 +3589,7 @@ Det visar ambition och att du redan tänker på hur du ska lyckas i rollen. Öpp
 
     seoIntro: `Ett personligt brev servitris eller restaurangbiträde som visar din gästserviceförmåga och stresstålighet hjälper dig att få intervju i en konkurrensutsatt bransch. Restauranger och caféer får många ansökningar, och krögare vill snabbt se att du kan hantera högt tempo, leverera bra service och bidra till en positiv gästupplevelse.
 
-Inom restaurangbranschen förväntas du kunna ta emot beställningar, servera mat och dryck, hantera kassa och ofta även förbereda enklare rätter eller drycker. Nämn erfarenhet av kassasystem som iZettle, Trivec eller Square, samt om du har kunskaper inom vin, öl eller cocktails som är relevanta för tjänsten. Serveringstillstånd (ansvarsfull alkoholservering) är ofta ett krav eller stark merit. För finare restauranger är erfarenhet av à la carte-servering och menykunskap viktigt, medan caféer värderar barista-kunskaper och snabb service.
+Inom restaurangbranschen förväntas du kunna ta emot beställningar, servera mat och dryck, hantera kassa och ofta även förbereda enklare rätter eller drycker. Nämn erfarenhet av kassasystem som iZettle, Trivec eller Square, samt om du har kunskaper inom vin, öl eller cocktails som är relevanta för tjänsten. Utbildning i ansvarsfull alkoholservering är ofta ett krav eller en stark merit. För finare restauranger är erfarenhet av à la carte-servering och menykunskap viktigt, medan caféer värderar barista-kunskaper och snabb service.
 
 Använd vårt exempel som inspiration och anpassa det efter restaurangens profil och koncept. Brevet är ATS-optimerat för restaurangkedjor som använder digitala rekryteringssystem. Beskriv konkreta situationer där du gett utmärkt service eller hanterat utmanande gäster professionellt.`,
 

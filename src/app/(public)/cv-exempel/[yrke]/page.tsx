@@ -1480,7 +1480,7 @@ Varför detta fungerar: ATS-system som läser CV:n söker efter exakta systemnam
         ankare: 'certifieringar',
         text: `Alla certifieringar är daterade: HLR (2024), Förflyttningsteknik (2023) och Demensutbildning (2022). Detta visar att kompetensen är aktuell och regelbundet uppdaterad.
 
-Varför detta fungerar: Vårdorganisationer har krav på gällande HLR-certifiering och ergonomisk förflyttningsteknik enligt Arbetsmiljöverket. När du anger årtal visar du att du förstår dessa krav och att din kompetens är giltig. Rekryterare kan se direkt att de inte behöver skicka dig på akuta utbildningar före anställningsstart, vilket gör dig till en mer attraktiv kandidat.`
+Varför detta fungerar: Många vårdgivare kräver aktuell HLR och utbildning i förflyttningsteknik. När du anger årtal visar du att du förstår dessa krav och att din kompetens är giltig. Rekryterare kan se direkt att de inte behöver skicka dig på akuta utbildningar före anställningsstart, vilket gör dig till en mer attraktiv kandidat.`
       },
       {
         rubrik: 'Balans mellan teknisk kompetens och empatiska resultat',
@@ -1738,7 +1738,7 @@ Varför detta fungerar: Många skriver "Montessori" eller "Reggio Emilia" på CV
         rubrik: 'Uppdaterade certifieringar med årtal',
         text: `Certifieringssektionen visar "Första hjälpen barn & HLR (förnyad 2024)", "Teckenspråk/TAKK (2022)", "Bornholmsmodellen (2023)" och "ICDP-certifierad handledare (2024)", alla med specifika årtal.
 
-Varför detta fungerar: Första hjälpen för barn är obligatoriskt i de flesta förskolor och måste förnyas regelbundet. När rekryteraren ser att din certifiering är från 2024 vet de att du uppfyller Arbetsmiljöverkets krav och kan börja arbeta direkt. Årtal på pedagogiska certifieringar (ICDP, Bornholmsmodellen) visar att du aktivt uppdaterar din kompetens, vilket väger tungt när kommuner satsar på specifika metoder och söker certifierade pedagoger.`
+Varför detta fungerar: Första hjälpen för barn är obligatoriskt i de flesta förskolor och måste förnyas regelbundet. När rekryteraren ser att utbildningen är från 2024 vet de att den är aktuell och att du kan börja arbeta direkt. Årtal på pedagogiska certifieringar (ICDP, Bornholmsmodellen) visar att du aktivt uppdaterar din kompetens, vilket väger tungt när kommuner satsar på specifika metoder och söker certifierade pedagoger.`
       },
       {
         rubrik: 'Profiltext som kopplar erfarenhet till läroplan',
@@ -3566,7 +3566,7 @@ Om annonsen betonar "god samarbetsförmåga" eller "tvärprofessionellt arbete",
 
       certifieringar: [
         'Specialistbevis Internmedicin: Socialstyrelsen (2021)',
-        'Läkarlegitimation: Socialstyrelsen (2014, förnyad 2024)',
+        'Läkarlegitimation: Socialstyrelsen (2014)',
         'ACLS (Advanced Cardiovascular Life Support): instruktörscertifierad (förnyad 2024)',
         'ATLS (Advanced Trauma Life Support) (2015, förnyad 2023)',
         'Ekokardiografi TTE nivå 2: Svensk Kardiologisk Förening (2020)',
@@ -7559,15 +7559,15 @@ Samma assistent kan ha båda erfarenheterna, men betonar olika saker beroende p�
     yrke: 'Servitris & Restaurangbiträde',
     sokvolym: 850,
     metaTitle: 'CV Exempel Servitris & Restaurangbiträde 2026 | Jobbcoach.ai',
-    metaDescription: 'Professionellt CV-exempel för servitris med kvantifierbara resultat. Visar gästbemötande, kassasystem (Trivec) och serveringstillstånd. ATS-optimerat för restaurangbranschen.',
+    metaDescription: 'Professionellt CV-exempel för servitris med kvantifierbara resultat. Visar gästbemötande, kassasystem (Trivec) och ansvarsfull alkoholservering. ATS-optimerat för restaurangbranschen.',
 
     seoIntro: `Söker du jobb som servitris eller restaurangbiträde och behöver ett CV som sticker ut? Det här CV-exemplet visar hur du strukturerar din erfarenhet från bordsservice, gästbemötande och kassahantering för att övertyga både ATS-system och rekryterare inom restaurangbranschen.
 
-CV:t kombinerar kvantifierbara resultat (hanterar 40+ gäster per kväll, ökade bordsomsättning med 20%) med branschspecifika kompetenser som serveringstillstånd, kassasystem (Trivec, iZettle) och bokningssystem (OpenTable). Det visar även progression från sommarjobb på café till erfaren servitris på à la carte-restaurang.
+CV:t kombinerar kvantifierbara resultat (hanterar 40+ gäster per kväll, ökade bordsomsättning med 20%) med branschspecifika kompetenser som ansvarsfull alkoholservering, kassasystem (Trivec, iZettle) och bokningssystem (OpenTable). Det visar även progression från sommarjobb på café till erfaren servitris på à la carte-restaurang.
 
 Använd detta exempel som inspiration när du skriver ditt eget CV som servitris, anpassa det efter din erfarenhet och den tjänst du söker. Kombinera det med ett starkt personligt brev för att maximera dina chanser till intervju.`,
 
-    intro: 'Professionellt CV-exempel för servitris och restaurangbiträde med fokus på gästbemötande, bordsservice och kassahantering. Visar kvantifierbara resultat och branschspecifika system som Trivec, OpenTable och serveringstillstånd. ATS-optimerat för restaurangbranschen.',
+    intro: 'Professionellt CV-exempel för servitris och restaurangbiträde med fokus på gästbemötande, bordsservice och kassahantering. Visar kvantifierbara resultat och branschspecifika system som Trivec, OpenTable och ansvarsfull alkoholservering. ATS-optimerat för restaurangbranschen.',
 
     exempelCV: {
       namn: 'Sofia Lindqvist',
@@ -7578,7 +7578,7 @@ Använd detta exempel som inspiration när du skriver ditt eget CV som servitris
         plats: 'Göteborg',
         linkedin: 'linkedin.com/in/sofialindqvist'
       },
-      profil: 'Erfaren servitris med 4+ års erfarenhet från à la carte-restauranger och finare matsalar. Specialist på gästbemötande, menypresentation och dryckesrekommendationer med gedigen vinkunskap. Serveringstillstånd-certifierad (2020) med kompetens i kassasystem (Trivec, iZettle) och bokningssystem (OpenTable, DinnerBooking). Serviceinriktad lagspelare som trivs i högt tempo och skapar minnesvärda gästupplevelser genom professionell service och uppmärksamhet på detaljer.',
+      profil: 'Erfaren servitris med 4+ års erfarenhet från à la carte-restauranger och finare matsalar. Specialist på gästbemötande, menypresentation och dryckesrekommendationer med gedigen vinkunskap. Utbildad i ansvarsfull alkoholservering (2020) med kompetens i kassasystem (Trivec, iZettle) och bokningssystem (OpenTable, DinnerBooking). Serviceinriktad lagspelare som trivs i högt tempo och skapar minnesvärda gästupplevelser genom professionell service och uppmärksamhet på detaljer.',
 
       erfarenhet: [
         {
@@ -7599,7 +7599,7 @@ Använd detta exempel som inspiration när du skriver ditt eget CV som servitris
           arbetsgivare: 'Bistro Söder',
           period: '2020 – 2022',
           beskrivning: [
-            'Hanterade både bordsservice (30+ gäster per skift) och bardisk med alkoholservering enligt serveringstillstånd',
+            'Hanterade både bordsservice (30+ gäster per skift) och bardisk med alkoholservering enligt alkohollagen',
             'Flexibel schemaläggning inkl. lunch, middag och helger för att säkerställa god bemanning under rusningar',
             'Minskade kassakonflikter med 90% genom noggrann kassarutiner och daglig avstämning',
             'Tog ansvar för allergenkännedom och matlagsinformation till gäster med särskilda kostbehov',
@@ -7632,7 +7632,7 @@ Använd detta exempel som inspiration när du skriver ditt eget CV som servitris
         tekniska: [
           'Kassasystem: Trivec och iZettle (Expert, 4+ år)',
           'Bokningssystem: OpenTable och DinnerBooking (Avancerad, 2+ år)',
-          'Serveringstillstånd: ansvarsfull alkoholservering',
+          'Ansvarsfull alkoholservering',
           'Vinkunskap och dryckesrekommendationer',
           'Allergenkännedom och kosthållning',
           'Menypresentation och merförsäljning'
@@ -7646,7 +7646,7 @@ Använd detta exempel som inspiration när du skriver ditt eget CV som servitris
       },
 
       certifieringar: [
-        'Serveringstillstånd: ansvarsfull alkoholservering (2020)',
+        'Ansvarsfull alkoholservering (2020)',
         'Livsmedelshantering och hygien (2019)',
         'Allergenkännedom (2022)',
         'HLR och första hjälpen (förnyad 2023)'
@@ -7675,7 +7675,7 @@ Använd detta exempel som inspiration när du skriver ditt eget CV som servitris
       },
       {
         siffra: '70%',
-        text: 'av jobbannonser kräver serveringstillstånd och kassasystem-erfarenhet, lyft dessa tydligt i CV:t'
+        text: 'av jobbannonser efterfrågar utbildning i ansvarsfull alkoholservering och kassasystem-erfarenhet, lyft dessa tydligt i CV:t'
       }
     ],
 
@@ -7683,7 +7683,7 @@ Använd detta exempel som inspiration när du skriver ditt eget CV som servitris
       {
         rubrik: 'Branschspecifika system som ATS-system söker efter',
         ankare: 'kompetenser',
-        text: `CV:t nämner specifika system som Trivec (kassasystem), OpenTable och DinnerBooking (bokningssystem) tillsammans med serveringstillstånd och allergenkännedom.
+        text: `CV:t nämner specifika system som Trivec (kassasystem), OpenTable och DinnerBooking (bokningssystem) tillsammans med ansvarsfull alkoholservering och allergenkännedom.
 
 Varför detta fungerar: Restaurangbranschen använder dessa system dagligen, och ATS-algoritmer söker efter exakt dessa termer. När du skriver "Trivec kassasystem" istället för bara "kassaerfarenhet" matchar du både jobbannonsens kravlista och de nyckelord rekryterare filtrerar på. Du visar omedelbart att du kan börja jobba utan omfattande systemutbildning.`
       },
@@ -7696,16 +7696,16 @@ Varför detta fungerar: "Ansvarig för bordsservice" säger ingenting om omfattn
       },
       {
         rubrik: 'Teknisk kompetens balanserad med bevisad serviceförmåga',
-        text: `CV:t kombinerar tekniska färdigheter (Trivec, OpenTable, serveringstillstånd, allergenkännedom) med konkreta serviceresultat: merförsäljning av vin, positiva TripAdvisor-betyg och mentorskap för nya kollegor.
+        text: `CV:t kombinerar tekniska färdigheter (Trivec, OpenTable, ansvarsfull alkoholservering, allergenkännedom) med konkreta serviceresultat: merförsäljning av vin, positiva TripAdvisor-betyg och mentorskap för nya kollegor.
 
 Varför detta fungerar: Många skriver "serviceinriktad och gästvänlig" utan att bevisa det. Du visar service genom handling: 4.8/5.0 på TripAdvisor, proaktiv försäljning (30% fler vinflaskor), och förmåga att utbilda nya kollegor. Rekryterare ser att du förstår helheten, både den tekniska sidan och det mellanmänskliga.`
       },
       {
         rubrik: 'Uppdaterade certifieringar som är lagkrav i branschen',
         ankare: 'certifieringar',
-        text: `CV:t listar serveringstillstånd (2020), livsmedelshantering (2019), allergenkännedom (2022) och HLR (förnyad 2023). Varje certifiering har årtal och tydlig koppling till arbetet.
+        text: `CV:t listar ansvarsfull alkoholservering (2020), livsmedelshantering (2019), allergenkännedom (2022) och HLR (förnyad 2023). Varje certifiering har årtal och tydlig koppling till arbetet.
 
-Varför detta fungerar: Serveringstillstånd är lagkrav för alkoholservering i Sverige. Genom att skriva "Serveringstillstånd (2020)" visar du att du uppfyller grundkravet omedelbart. Allergenkännedom är obligatoriskt enligt livsmedelslagstiftning, rekryterare vet att du kan jobba enligt lag från dag 1 utan att skickas på obligatoriska kurser.`
+Varför detta fungerar: Restaurangen har serveringstillståndet från kommunen, men många arbetsgivare vill att personalen har gått utbildningen i ansvarsfull alkoholservering. Genom att skriva "Ansvarsfull alkoholservering (2020)" visar du att du har den direkt. Allergenkännedom är obligatoriskt enligt livsmedelslagstiftning, rekryterare vet att du kan jobba enligt lag från dag 1 utan att skickas på obligatoriska kurser.`
       },
       {
         rubrik: 'Profiltext som säljer in kompetens på 10 sekunder',
@@ -7773,13 +7773,13 @@ Inkludera alltid antal års erfarenhet, typ av restaurang och 1-2 specialisering
       },
       {
         rubrik: 'Lyft fram certifieringar som är lagkrav eller meriterande',
-        text: `Serveringstillstånd, livsmedelshantering och allergenkännedom är ofta lagkrav eller grundkrav för anställning. Lyft dessa tydligt i en dedikerad sektion med årtal.
+        text: `Ansvarsfull alkoholservering, livsmedelshantering och allergenkännedom är ofta krav eller meriter för anställning. Lyft dessa tydligt i en dedikerad sektion med årtal.
 
 **Exempel på före/efter**:
 
 ❌ "Har gått kurs i livsmedelshantering"
 
-✅ "Serveringstillstånd, ansvarsfull alkoholservering (2020), Livsmedelshantering och hygien (2019), Allergenkännedom (2022), HLR och första hjälpen (förnyad 2023)"
+✅ "Ansvarsfull alkoholservering (2020), Livsmedelshantering och hygien (2019), Allergenkännedom (2022), HLR och första hjälpen (förnyad 2023)"
 
 Årtal visar att certifieringarna är aktuella. Om certifieringen förnyas, skriv "förnyad 2023" för att visa att den är uppdaterad.`
       },
@@ -7800,15 +7800,15 @@ Varje roll visar ökad komplexitet: fler gäster, mer avancerade system och spec
     faq: [
       {
         fraga: 'Hur skriver jag ett bra CV som servitris utan erfarenhet?',
-        svar: 'Fokusera på transferable skills från andra jobb eller studier: kundkontakt från butik, stresshantering från sommarjobb, eller lagarbete från idrott. Lyft fram utbildning (Hotell- och restaurangprogrammet eller VFU), eventuella certifieringar (serveringstillstånd, livsmedelshantering), och dina personliga egenskaper (serviceinriktad, stresstålig, lagspelare). Använd profiltexten för att sälja in motivation och potential.'
+        svar: 'Fokusera på transferable skills från andra jobb eller studier: kundkontakt från butik, stresshantering från sommarjobb, eller lagarbete från idrott. Lyft fram utbildning (Hotell- och restaurangprogrammet eller VFU), eventuella certifieringar (ansvarsfull alkoholservering, livsmedelshantering), och dina personliga egenskaper (serviceinriktad, stresstålig, lagspelare). Använd profiltexten för att sälja in motivation och potential.'
       },
       {
         fraga: 'Vilka kompetenser ska jag inkludera i mitt CV som servitris?',
-        svar: 'Inkludera både tekniska och personliga kompetenser. Tekniska: kassasystem (Trivec, iZettle), bokningssystem (OpenTable), serveringstillstånd, allergenkännedom, vinkunskap. Personliga: serviceinriktad, stresstålig, lagspelare, uppmärksamhet på detaljer. Viktigt: Backa upp personliga egenskaper med konkreta exempel i erfarenhetsbeskrivningarna (t.ex. "Stresstålig, hanterade 50+ gäster under lunch-rush").'
+        svar: 'Inkludera både tekniska och personliga kompetenser. Tekniska: kassasystem (Trivec, iZettle), bokningssystem (OpenTable), ansvarsfull alkoholservering, allergenkännedom, vinkunskap. Personliga: serviceinriktad, stresstålig, lagspelare, uppmärksamhet på detaljer. Viktigt: Backa upp personliga egenskaper med konkreta exempel i erfarenhetsbeskrivningarna (t.ex. "Stresstålig, hanterade 50+ gäster under lunch-rush").'
       },
       {
-        fraga: 'Ska jag skriva serveringstillstånd i CV:t eller personligt brev?',
-        svar: 'Båda! Skriv serveringstillstånd i CV:t under en dedikerad sektion "Certifieringar" med årtal. Nämn det även kort i profiltexten om jobbet kräver alkoholservering. I personligt brev kan du berätta mer om hur du tillämpar ansvarsfull alkoholservering i praktiken. Serveringstillstånd är ofta ett lagkrav, genom att lyfta det tydligt i CV:t passerar du ATS-systemets första screening.'
+        fraga: 'Ska jag skriva ansvarsfull alkoholservering i CV:t eller personligt brev?',
+        svar: 'Båda! Skriv utbildningen i ansvarsfull alkoholservering i CV:t under en dedikerad sektion "Certifieringar" med årtal. Nämn det även kort i profiltexten om jobbet kräver alkoholservering. I personligt brev kan du berätta mer om hur du tillämpar ansvarsfull alkoholservering i praktiken. Serveringstillståndet är restaurangens och ges av kommunen, men många arbetsgivare kräver utbildningen av personalen, så lyft den tydligt i CV:t.'
       },
       {
         fraga: 'Vilka kassasystem ska jag kunna som servitris?',
@@ -7922,7 +7922,7 @@ Använd detta exempel som inspiration när du skriver ditt eget CV som kock, anp
 
       certifieringar: [
         'HACCP-certifiering (2023, förnyad årligen)',
-        'Livsmedelshygien Nivå 3: Livsmedelsverket (2023)',
+        'Livsmedelshygien nivå 3 (2023)',
         'Allergenkännedom och specialkost (2022)',
         'Brandskyddskurs för storkök (2024)',
         'Gesällbrev i kockyrket (2016)'
@@ -8051,7 +8051,7 @@ Inkludera alltid antal års erfarenhet, kökstyp (à la carte/bankett/catering) 
 
 ❌ "Har gått HACCP-kurs"
 
-✅ "HACCP-certifiering (2023, förnyad årligen), Livsmedelshygien Nivå 3, Livsmedelsverket (2023), Brandskyddskurs för storkök (2024)"
+✅ "HACCP-certifiering (2023, förnyad årligen), Livsmedelshygien nivå 3 (2023), Brandskyddskurs för storkök (2024)"
 
 Årtal visar att certifieringarna är aktuella. "Förnyad årligen" signalerar att du håller dig uppdaterad, ett måste för ledande kökspositioner.`
       },
@@ -9257,7 +9257,7 @@ Använd detta som mall när du skapar ditt eget CV för finansiell rådgivare. A
 
     exempelCV: {
       namn: 'Erik Bergström',
-      titel: 'Auktoriserad kundrådgivare med specialisering i företagsekonomi och bolåneförmedling',
+      titel: 'SwedSec-licensierad kundrådgivare med specialisering i företagsekonomi och bolåneförmedling',
       kontakt: {
         telefon: '070-234 56 78',
         epost: 'erik.bergstrom@email.se',
@@ -9265,7 +9265,7 @@ Använd detta som mall när du skapar ditt eget CV för finansiell rådgivare. A
         linkedin: 'linkedin.com/in/erikbergstrom'
       },
 
-      profil: 'Auktoriserad kundrådgivare med 6+ års erfarenhet från företagsrådgivning och privat banking. SwedSec-licensierad med gedigen kompetens i kreditbedömning, bolåneförmedling och investeringsrådgivning. Specialist på att bygga långsiktiga kundrelationer genom proaktiv rådgivning och skräddarsydda finansiella lösningar. Dokumenterad förmåga att öka korsförsäljning och kundnöjdhet genom behovsanalys och regelefterlevnad enligt MiFID II och AML/KYC-direktiv.',
+      profil: 'SwedSec-licensierad kundrådgivare med 6+ års erfarenhet från företagsrådgivning och privat banking. SwedSec-licensierad med gedigen kompetens i kreditbedömning, bolåneförmedling och investeringsrådgivning. Specialist på att bygga långsiktiga kundrelationer genom proaktiv rådgivning och skräddarsydda finansiella lösningar. Dokumenterad förmåga att öka korsförsäljning och kundnöjdhet genom behovsanalys och regelefterlevnad enligt MiFID II och AML/KYC-direktiv.',
 
       erfarenhet: [
         {
@@ -9353,7 +9353,7 @@ Använd detta som mall när du skapar ditt eget CV för finansiell rådgivare. A
     varforDetFungerar: [
       {
         rubrik: 'SwedSec-licens syns direkt i profiltexten',
-        text: `CV:t öppnar med "Auktoriserad kundrådgivare med 6+ års erfarenhet" och nämner SwedSec-licens redan i andra meningen. Certifieringarna listar specifika licenser med förnyelsedatum: "SwedSec Regelkunskap Bas (Förnyad 2024)" och "SwedSec Rådgivning Bas, Aktier, Fonder, Obligationer (2023)".
+        text: `CV:t öppnar med "SwedSec-licensierad kundrådgivare med 6+ års erfarenhet" och upprepar licensen i certifieringarna. Certifieringarna listar specifika licenser med förnyelsedatum: "SwedSec Regelkunskap Bas (Förnyad 2024)" och "SwedSec Rådgivning Bas, Aktier, Fonder, Obligationer (2023)".
 
 **Varför detta fungerar:** SwedSec-licens är ett absolut krav för rådgivning inom bank och finans i Sverige. Genom att placera denna information högst upp i CV:t visar du omedelbart att du är auktoriserad att ge finansiell rådgivning. ATS-system söker efter exakt denna term, och rekryterare behöver inte leta efter den. Förnyelsedatum bevisar att din kompetens är aktuell och regelefterlevd.`
       },
@@ -9377,7 +9377,7 @@ Använd detta som mall när du skapar ditt eget CV för finansiell rådgivare. A
       },
       {
         rubrik: 'Profiltext som matchar både företag och privatrådgivning',
-        text: `Profiltexten öppnar med "Auktoriserad kundrådgivare med 6+ års erfarenhet från företagsrådgivning och privat banking" och specificerar sedan SwedSec-licens, kreditbedömning, bolåneförmedling och investeringsrådgivning. Detta täcker hela spektrumet av rådgivartjänster.
+        text: `Profiltexten öppnar med "SwedSec-licensierad kundrådgivare med 6+ års erfarenhet från företagsrådgivning och privat banking" och specificerar sedan SwedSec-licens, kreditbedömning, bolåneförmedling och investeringsrådgivning. Detta täcker hela spektrumet av rådgivartjänster.
 
 **Varför detta fungerar:** Många kundrådgivare specialiserar sig på antingen privat eller företag. Genom att visa erfarenhet från båda områdena ökar du din anställningsbarhet markant. Profiltexten fångar rekryterarens uppmärksamhet direkt genom att visa bredd. ATS-system rankar CV:n högre när nyckelord (SwedSec, kreditbedömning, bolåneförmedling) finns tidigt i dokumentet.`
       },
@@ -9434,7 +9434,7 @@ Detta visar att du inte bara säljer produkter, utan gör det på ett regelefter
 
 ❌ "Erfaren kundrådgivare med bred kompetens inom bank"
 
-✅ "Auktoriserad kundrådgivare med specialisering i bolåneförmedling och försäkringsrådgivning. 4+ års erfarenhet av UC-kreditprövningar, amorteringsplanering och rådgivning enligt bolånetaket. Förmedlade bolån för totalt 180 MSEK under 2023 med 85% kundnöjdhet."
+✅ "SwedSec-licensierad kundrådgivare med specialisering i bolåneförmedling och försäkringsrådgivning. 4+ års erfarenhet av UC-kreditprövningar, amorteringsplanering och rådgivning enligt bolånetaket. Förmedlade bolån för totalt 180 MSEK under 2023 med 85% kundnöjdhet."
 
 Läs jobbannonsen noggrant och identifiera vilka nyckelord som återkommer. Använd exakt samma termer i din profiltext för att matcha ATS-systemets filter.`
       },
@@ -9487,7 +9487,7 @@ Visa inte bara att du bytt jobb, utan att varje byte inneburit mer ansvar, stör
       },
       {
         fraga: 'Vad ska jag skriva i sammanfattningen/profiltexten?',
-        svar: 'Börja med din titel och specialisering ("Auktoriserad kundrådgivare med specialisering i företagsrådgivning"). Nämn sedan SwedSec-licens, antal års erfarenhet och huvudsakliga kompetensområden (kreditbedömning, bolåneförmedling, investeringsrådgivning). Avsluta med ett konkret resultat eller din drivkraft. Håll det till 3-4 meningar och undvik fluff som "passionerad om finans", visa istället vad du åstadkommit.'
+        svar: 'Börja med din titel och specialisering ("SwedSec-licensierad kundrådgivare med specialisering i företagsrådgivning"). Nämn sedan SwedSec-licens, antal års erfarenhet och huvudsakliga kompetensområden (kreditbedömning, bolåneförmedling, investeringsrådgivning). Avsluta med ett konkret resultat eller din drivkraft. Håll det till 3-4 meningar och undvik fluff som "passionerad om finans", visa istället vad du åstadkommit.'
       },
       {
         fraga: 'Ska jag nämna vilka banker jag arbetat på?',
@@ -10320,7 +10320,7 @@ Använd detta exempel som inspiration för att strukturera ditt eget CV. Kvantif
 
     exempelCV: {
       namn: 'Lisa Bergman',
-      titel: 'Legitimerad Specialpedagog med specialisering i NPF och läs-/skrivutveckling',
+      titel: 'Specialpedagog med specialisering i NPF och läs-/skrivutveckling',
       kontakt: {
         telefon: '070-345 67 89',
         epost: 'lisa.bergman@email.se',
@@ -10328,7 +10328,7 @@ Använd detta exempel som inspiration för att strukturera ditt eget CV. Kvantif
         linkedin: 'linkedin.com/in/lisabergman'
       },
 
-      profil: 'Legitimerad specialpedagog med 9+ års erfarenhet av pedagogiska utredningar, handledning och elevhälsoteamarbete i grundskola F-9. Specialist på NPF (neuropsykiatriska funktionsnedsättningar), läs- och skrivsvårigheter samt implementering av extra anpassningar och särskilt stöd enligt Skollagen. Genomför 45+ pedagogiska utredningar årligen med fokus på kartläggning, åtgärdsprogram och uppföljning. Handleder 12 pedagoger i evidensbaserade metoder för tillgänglig lärmiljö och inkluderande undervisning.',
+      profil: 'Specialpedagog med specialpedagogexamen och 9+ års erfarenhet av pedagogiska utredningar, handledning och elevhälsoteamarbete i grundskola F-9. Specialist på NPF (neuropsykiatriska funktionsnedsättningar), läs- och skrivsvårigheter samt implementering av extra anpassningar och särskilt stöd enligt Skollagen. Genomför 45+ pedagogiska utredningar årligen med fokus på kartläggning, åtgärdsprogram och uppföljning. Handleder 12 pedagoger i evidensbaserade metoder för tillgänglig lärmiljö och inkluderande undervisning.',
 
       erfarenhet: [
         {
@@ -10442,9 +10442,9 @@ Varför detta fungerar: Specialpedagogexamen är lagkrav för tjänsten, utan de
       },
       {
         rubrik: 'Profiltext sammanfattar kärnkompetens effektivt',
-        text: `Profiltexten öppnar med "Legitimerad specialpedagog med 9+ års erfarenhet av pedagogiska utredningar, handledning och elevhälsoteamarbete i grundskola F-9. Specialist på NPF, läs- och skrivsvårigheter samt extra anpassningar och särskilt stöd enligt Skollagen. Genomför 45+ pedagogiska utredningar årligen, handleder 12 pedagoger."
+        text: `Profiltexten öppnar med "Specialpedagog med specialpedagogexamen och 9+ års erfarenhet av pedagogiska utredningar, handledning och elevhälsoteamarbete i grundskola F-9. Specialist på NPF, läs- och skrivsvårigheter samt extra anpassningar och särskilt stöd enligt Skollagen. Genomför 45+ pedagogiska utredningar årligen, handleder 12 pedagoger."
 
-Varför detta fungerar: Första meningen avgör om rekryterare läser vidare. "Legitimerad specialpedagog" är vagt, tusentals kandidater skriver samma sak. "9+ års erfarenhet av utredningar, handledning och elevhälsoteam, specialist på NPF och läs-/skrivsvårigheter, 45+ utredningar årligen" visar omedelbart djup, specialisering och omfattning. Genom att nämna Skollagen signalerar du juridisk medvetenhet. ATS-system rankar CV:n med nyckelord tidigt i dokumentet högre.`
+Varför detta fungerar: Första meningen avgör om rekryterare läser vidare. "Specialpedagog" är vagt, tusentals kandidater skriver samma sak. "9+ års erfarenhet av utredningar, handledning och elevhälsoteam, specialist på NPF och läs-/skrivsvårigheter, 45+ utredningar årligen" visar omedelbart djup, specialisering och omfattning. Genom att nämna Skollagen signalerar du juridisk medvetenhet. ATS-system rankar CV:n med nyckelord tidigt i dokumentet högre.`
       },
       {
         rubrik: 'Karriärprogression från lärare till systemansvar',
@@ -11658,7 +11658,7 @@ Använd detta som inspiration för ditt eget CV truckförare och anpassa det eft
           titel: 'Truckutbildning A1-A4, B1-B2',
           skola: 'TÜV Nord Sverige AB',
           period: '2017',
-          beskrivning: 'Omfattande körkortsutbildning i motviktstruck, skjutstativtruck, plocktruckar och ledstaplingstruckar. Certifierad enligt Arbetsmiljöverkets föreskrifter.'
+          beskrivning: 'Omfattande körkortsutbildning i motviktstruck, skjutstativtruck, plocktruckar och ledstaplingstruckar. Utbildad enligt Arbetsmiljöverkets föreskrifter om truckkörning.'
         }
       ],
 
@@ -12976,7 +12976,7 @@ Varför detta fungerar: Hemtjänst kräver både teknisk precision (korrekt medi
         rubrik: 'Certifieringar med årtal visar uppdaterad kompetens',
         text: `Alla fem certifieringar är daterade: HLR förnyad 2024, Medicindelegering 2023, Demensutbildning Silviasystrar 2022, Akta Ryggen 2023, Palliativ vård 2021. Detta visar att kompetensen är giltig och regelbundet uppdaterad enligt branschkrav.
 
-Varför detta fungerar: Hemtjänsten har lagkrav på gällande HLR-certifiering och ergonomisk förflyttningsteknik enligt Arbetsmiljöverket. Medicindelegering kräver förnyelse vart tredje år. När du anger årtal visar du att du förstår dessa krav och att din kompetens är giltig. Rekryterare kan se direkt att de inte behöver skicka dig på akuta utbildningar före anställningsstart, vilket sparar både tid och kostnader. Dessutom signalerar specialutbildningar som Demensutbildning Silviasystrar att du aktivt söker fördjupning inom omvårdnad.`
+Varför detta fungerar: Många arbetsgivare i hemtjänsten kräver aktuell HLR och utbildning i förflyttningsteknik, och en delegering gäller bara en begränsad tid innan den ska förnyas. När du anger årtal visar du att du förstår dessa krav och att din kompetens är giltig. Rekryterare kan se direkt att de inte behöver skicka dig på akuta utbildningar före anställningsstart, vilket sparar både tid och kostnader. Dessutom signalerar specialutbildningar som Demensutbildning Silviasystrar att du aktivt söker fördjupning inom omvårdnad.`
       },
       {
         rubrik: 'Profiltext som sammanfattar specialisering',
@@ -13400,7 +13400,7 @@ Använd detta exempel som mall när du bygger ditt eget CV. Kombinera det gärna
         plats: 'Uppsala',
         linkedin: 'linkedin.com/in/annalindstrom'
       },
-      profil: 'Legitimerad socionom med 7 års erfarenhet av myndighetsutövning och utredningsarbete inom barn- och ungdomsenheten. Gedigen kompetens i BBIC-metodik och riskbedömningar enligt LVU, med över 300 genomförda vårdutredningar. Specialist på samverkan med skola, BUP och polis i komplexa ärenden kring barn i utsatta miljöer. Driven av att säkerställa barnets bästa genom evidensbaserade beslut och relationsskapande arbete med familjer i kris.',
+      profil: 'Socionom med 7 års erfarenhet av myndighetsutövning och utredningsarbete inom barn- och ungdomsenheten. Gedigen kompetens i BBIC-metodik och riskbedömningar enligt LVU, med över 300 genomförda vårdutredningar. Specialist på samverkan med skola, BUP och polis i komplexa ärenden kring barn i utsatta miljöer. Driven av att säkerställa barnets bästa genom evidensbaserade beslut och relationsskapande arbete med familjer i kris.',
       erfarenhet: [
         {
           titel: 'Socialsekreterare Barn och Unga',
@@ -13471,7 +13471,7 @@ Använd detta exempel som mall när du bygger ditt eget CV. Kombinera det gärna
         ]
       },
       certifieringar: [
-        'Legitimerad socionom (2018)',
+        'Socionomexamen (2018)',
         'BBIC-certifierad handläggare (2020)',
         'ASI-intervjuutbildning (2019)',
         'Motiverande samtal (MI) grundutbildning (2019)',
@@ -13506,9 +13506,9 @@ Varför detta fungerar: Socialsekreterare behöver både hårdare juridiska kuns
       },
       {
         rubrik: 'Certifieringar med årtal visar aktualitet',
-        text: `Alla certifieringar har årtal: Legitimerad socionom (2018), BBIC-certifierad (2020), ASI-intervjuare (2019), MI-utbildad (2019), FREDA-utbildad (2021). Du ser direkt att kompetensen är aktuell och att personen kontinuerligt vidareutbildar sig.
+        text: `Alla certifieringar har årtal: Socionomexamen (2018), BBIC-certifierad (2020), ASI-intervjuare (2019), MI-utbildad (2019), FREDA-utbildad (2021). Du ser direkt att kompetensen är aktuell och att personen kontinuerligt vidareutbildar sig.
 
-Varför detta fungerar: Årtal gör skillnad. BBIC-certifiering från 2015 kan vara utdaterad mot nya versioner. Årtal 2020 visar att du jobbat med den metodik som används idag. Legitimerad socionom överst signalerar att grundkravet är uppfyllt. Rekryterare behöver inte gissa om dina certifieringar är aktuella, de ser det direkt.`
+Varför detta fungerar: Årtal gör skillnad. BBIC-certifiering från 2015 kan vara utdaterad mot nya versioner. Årtal 2020 visar att du jobbat med den metodik som används idag. Socionomexamen överst signalerar att grundkravet är uppfyllt. Rekryterare behöver inte gissa om dina certifieringar är aktuella, de ser det direkt.`
       },
       {
         rubrik: 'Profiltext följer 4-komponentmodellen',
@@ -13553,7 +13553,7 @@ Inkludera: andel beslut som står sig vid överprövning, aktiveringsresultat, m
       },
       {
         rubrik: 'Lyft fram certifieringar med årtal',
-        text: `Börja med grundkravet överst: "Legitimerad socionom (2018)". Därefter branschspecifika certifieringar: BBIC-certifierad (2020), ASI-intervjuare (2019), MI-utbildad (2019), FREDA-utbildad (2021). Årtal visar att din kompetens är aktuell, BBIC från 2015 kan vara utdaterad mot nya versioner. Om du saknar legitimation men läser termin 6, skriv "Socionomprogrammet, termin 6/6, examen juni 2026". Placera certifieringar direkt efter Kompetenser eller Utbildning.`
+        text: `Börja med grundkravet överst: "Socionomexamen (2018)". Därefter branschspecifika certifieringar: BBIC-certifierad (2020), ASI-intervjuare (2019), MI-utbildad (2019), FREDA-utbildad (2021). Årtal visar att din kompetens är aktuell, BBIC från 2015 kan vara utdaterad mot nya versioner. Om du saknar legitimation men läser termin 6, skriv "Socionomprogrammet, termin 6/6, examen juni 2026". Placera certifieringar direkt efter Kompetenser eller Utbildning.`
       },
       {
         rubrik: 'Balansera juridisk kompetens med relationsskapande',
@@ -13597,7 +13597,7 @@ Kombinera juridiska begrepp (LVU, riskbedömning, SoL) med relationsmetoder (MI,
       },
       {
         fraga: 'Vad ska stå i min profil/sammanfattning som socialsekreterare?',
-        svar: 'Följ 4-komponentmodellen: (1) Erfarenhet, antal år och inom vilken del av socialtjänsten, (2) Specialisering, barn och unga, ekonomiskt bistånd, missbruk, äldre, (3) Keywords, BBIC, LVU, MI, Treserva (beroende på tjänst), (4) Drivkrafter, vad som motiverar dig. Exempel: "Legitimerad socionom med 5 års erfarenhet inom barn och unga i utsatta situationer. Specialist på BBIC-utredningar, LVU-ärenden och samverkan med BUP och skola. BBIC-certifierad, MI-utbildad, van vid Treserva. Driven av att skapa långsiktigt hållbara lösningar för barn och familjer." Håll dig till 60-70 ord.'
+        svar: 'Följ 4-komponentmodellen: (1) Erfarenhet, antal år och inom vilken del av socialtjänsten, (2) Specialisering, barn och unga, ekonomiskt bistånd, missbruk, äldre, (3) Keywords, BBIC, LVU, MI, Treserva (beroende på tjänst), (4) Drivkrafter, vad som motiverar dig. Exempel: "Socionom med 5 års erfarenhet inom barn och unga i utsatta situationer. Specialist på BBIC-utredningar, LVU-ärenden och samverkan med BUP och skola. BBIC-certifierad, MI-utbildad, van vid Treserva. Driven av att skapa långsiktigt hållbara lösningar för barn och familjer." Håll dig till 60-70 ord.'
       },
       {
         fraga: 'Hur skriver jag om erfarenhet från ekonomiskt bistånd?',
@@ -14252,7 +14252,7 @@ Använd exemplet som inspiration för att lyfta din egen erfarenhet inom detaljh
       },
 
       certifieringar: [
-        'Ansvarsfull alkoholförsäljning: Folkhälsomyndigheten (2021)',
+        'Utbildning i ålderskontroll och ansvarsfull försäljning av folköl och tobak (2021)',
         'Kundservice i detaljhandeln: Handelsrådet (2020)',
         'Kontanthantering & säkerhet: ICA Akademin (2021)',
         'HLR-utbildning (2023)'
@@ -14360,7 +14360,7 @@ Struktur: [Erfarenhet i år] + [Kedja/butikstyp] + [Specialisering] + [System] +
 
 ❌ "Får sälja alkohol och tobak"
 
-✅ "Ansvarsfull alkoholförsäljning, Folkhälsomyndigheten (2021)
+✅ "Utbildning i ålderskontroll och ansvarsfull försäljning av folköl och tobak (2021)
 Kontanthantering & säkerhet, ICA Akademin (2021)
 Kundservice i detaljhandeln, Handelsrådet (2020)"
 
@@ -14407,7 +14407,7 @@ Tekniska färdigheter (Extenda, kontanthantering) kan du lista direkt. Men "stre
       },
       {
         fraga: 'Ska jag nämna alkohol- och tobaksförsäljning?',
-        svar: 'Ja, absolut. "Ansvarsfull alkoholförsäljning" från Folkhälsomyndigheten är ett lagkrav för att sälja folköl, och visar att du kan börja sälja direkt. Nämn även ålderskontroll: "Genomförde korrekt ålderskontroll för 18+ varor utan incidenter". Detta är särskilt viktigt för kvällsjobb och helger då alkoholförsäljningen är högre.'
+        svar: 'Ja. Butiken ansvarar för att ålderskontrollen görs enligt alkohollagen och tobakslagen, och en utbildning i ålderskontroll visar att du kan sköta den från första passet. Nämn även ålderskontroll: "Genomförde korrekt ålderskontroll för 18+ varor utan incidenter". Detta är särskilt viktigt för kvällsjobb och helger då alkoholförsäljningen är högre.'
       },
       {
         fraga: 'Hur beskriver jag kontanthantering och kassadifferens?',
@@ -16394,11 +16394,11 @@ Konkreta exempel på kundutbildning och mentorskap bevisar din kommunikativa fö
     kategori: 'service',
 
     metaTitle: 'CV Exempel Bartender 2026 – Professionell Mall | Jobbcoach.ai',
-    metaDescription: 'Komplett CV-exempel för bartender med cocktailkunskap, kassahantering och högtrycksservice. ATS-optimerat med serveringstillstånd och kvantifierade resultat.',
+    metaDescription: 'Komplett CV-exempel för bartender med cocktailkunskap, kassahantering och högtrycksservice. ATS-optimerat med ansvarsfull alkoholservering och kvantifierade resultat.',
 
     seoIntro: `Söker du jobb som bartender och behöver ett CV som visar din cocktailkunskap, stresstålighet och förmåga att leverera i högt tempo? Det här exemplet demonstrerar hur du skapar ett professionellt bartender-CV som imponerar på restaurangchefer och krogsägare.
 
-CV:t balanserar tekniska färdigheter som mixologi och kassahantering med mjuka egenskaper som gästbemötande och teamarbete under press. Du hittar branschspecifika termer som serveringstillstånd, POS-system, cocktailmeny och merförsäljning, precis de nyckelord som arbetsgivare i restaurangbranschen letar efter. Exemplet visar hur du kvantifierar bartender-arbete: "Serverade 200+ gäster per kväll" och "Ökade snittnotan med 22% genom merförsäljning".
+CV:t balanserar tekniska färdigheter som mixologi och kassahantering med mjuka egenskaper som gästbemötande och teamarbete under press. Du hittar branschspecifika termer som ansvarsfull alkoholservering, POS-system, cocktailmeny och merförsäljning, precis de nyckelord som arbetsgivare i restaurangbranschen letar efter. Exemplet visar hur du kvantifierar bartender-arbete: "Serverade 200+ gäster per kväll" och "Ökade snittnotan med 22% genom merförsäljning".
 
 Använd exemplet som inspiration för att lyfta din egen erfarenhet från hotellbar, nattklubb eller finare restaurang. Ett välstrukturerat CV ökar dina chanser till intervju, oavsett om du söker fast tjänst eller säsongsarbete.`,
 
@@ -16415,7 +16415,7 @@ Använd exemplet som inspiration för att lyfta din egen erfarenhet från hotell
         linkedin: 'linkedin.com/in/marcussvensson'
       },
 
-      profil: 'Erfaren bartender med 5 års erfarenhet från hotellbar, restaurang och nattklubb i Stockholm. Specialiserad på klassiska cocktails, signature drinks och vinservice med serveringstillstånd från Folkhälsomyndigheten. Hanterar 200+ gäster per kväll med fokus på snabb service och merförsäljning. Teamorienterad med dokumenterad förmåga att höja gästnöjdhet och öka snittnotan.',
+      profil: 'Erfaren bartender med 5 års erfarenhet från hotellbar, restaurang och nattklubb i Stockholm. Specialiserad på klassiska cocktails, signature drinks och vinservice, utbildad i ansvarsfull alkoholservering. Hanterar 200+ gäster per kväll med fokus på snabb service och merförsäljning. Teamorienterad med dokumenterad förmåga att höja gästnöjdhet och öka snittnotan.',
 
       erfarenhet: [
         {
@@ -16448,7 +16448,7 @@ Använd exemplet som inspiration för att lyfta din egen erfarenhet från hotell
           beskrivning: [
             'Kombinerad roll som servitör och bartender i restaurang med 120 sittplatser',
             'Hanterade vinservice och cocktails till à la carte-gäster',
-            'Erhöll serveringstillstånd och genomgick WSET Level 2-utbildning'
+            'Gick utbildningen i ansvarsfull alkoholservering och WSET Level 2'
           ]
         }
       ],
@@ -16473,7 +16473,7 @@ Använd exemplet som inspiration för att lyfta din egen erfarenhet från hotell
           'Cocktails & mixologi (Expert)',
           'Kassasystem (Trivec, iZettle, Square)',
           'Vinkunskap (WSET Level 2)',
-          'Serveringstillstånd',
+          'Ansvarsfull alkoholservering',
           'Inventering & beställning',
           'Flair bartending'
         ],
@@ -16487,7 +16487,7 @@ Använd exemplet som inspiration för att lyfta din egen erfarenhet från hotell
       },
 
       certifieringar: [
-        'Serveringstillstånd: Folkhälsomyndigheten (2019, förnyat 2024)',
+        'Ansvarsfull alkoholservering (2019, repeterad 2024)',
         'WSET Level 2 Award in Wines (2020)',
         'European Bartender School: Diploma (2019)',
         'Ansvarsfull alkoholservering: Visita (2023)'
@@ -16503,9 +16503,9 @@ Använd exemplet som inspiration för att lyfta din egen erfarenhet från hotell
     varforDetFungerar: [
       {
         rubrik: 'Branschspecifika termer som fångar arbetsgivare',
-        text: `CV:t nämner serveringstillstånd, WSET-certifiering, Trivec och iZettle, branschtermer som krogsägare och restaurangchefer känner igen direkt.
+        text: `CV:t nämner ansvarsfull alkoholservering, WSET-certifiering, Trivec och iZettle, branschtermer som krogsägare och restaurangchefer känner igen direkt.
 
-Varför detta fungerar: Restaurangbranschen har specifik terminologi. Arbetsgivare filtrerar ofta efter "serveringstillstånd", ett lagkrav för att servera alkohol. Genom att explicit nämna certifieringar och kassasystem visar Marcus att han förstår branschens krav och kan börja arbeta direkt utan upplärning.`
+Varför detta fungerar: Restaurangbranschen har specifik terminologi. Arbetsgivare filtrerar ofta efter "ansvarsfull alkoholservering", en utbildning som många kräver av personalen i baren. Genom att explicit nämna certifieringar och kassasystem visar Marcus att han förstår branschens krav och kan börja arbeta direkt utan upplärning.`
       },
       {
         rubrik: 'Siffror som visar kapacitet och resultat',
@@ -16521,15 +16521,15 @@ Varför detta fungerar: En bartender måste kunna mixa drinks OCH hantera gäste
       },
       {
         rubrik: 'Certifieringar som visar professionalism',
-        text: `Serveringstillstånd (2019, förnyat 2024), WSET Level 2 (2020) och European Bartender School, alla med årtal som visar aktualitet och kontinuerlig utveckling.
+        text: `Ansvarsfull alkoholservering (2019, repeterad 2024), WSET Level 2 (2020) och European Bartender School, alla med årtal som visar aktualitet och kontinuerlig utveckling.
 
-Varför detta fungerar: Serveringstillstånd är lagkrav och måste förnyas. Genom att visa förnyelsedatum bevisar Marcus att dokumentationen är aktuell. WSET är internationellt erkänt och signalerar vinkunskap utöver grundnivå, meriterande för finare restauranger och hotellbarer.`
+Varför detta fungerar: Utbildningen i ansvarsfull alkoholservering är ofta ett krav från arbetsgivaren. Genom att visa när den repeterades visar Marcus att kunskapen är aktuell. WSET är internationellt erkänt och signalerar vinkunskap utöver grundnivå, meriterande för finare restauranger och hotellbarer.`
       },
       {
         rubrik: 'Profiltext som säljer på 10 sekunder',
-        text: `Profilen sammanfattar: 5 års erfarenhet + kontext (hotellbar, nattklubb) + specialisering (cocktails, vinservice) + certifiering (serveringstillstånd) + resultat (200+ gäster, merförsäljning).
+        text: `Profilen sammanfattar: 5 års erfarenhet + kontext (hotellbar, nattklubb) + specialisering (cocktails, vinservice) + utbildning (ansvarsfull alkoholservering) + resultat (200+ gäster, merförsäljning).
 
-Varför detta fungerar: Restaurangchefer har ofta bråttom och scannar CV:n snabbt. Marcus profiltext levererar de kritiska komponenterna: erfarenhet, miljöer, kompetenser och kvantifierade resultat, allt inom fyra meningar. Serveringstillståndet nämns tidigt för att visa att grundkraven är uppfyllda.`
+Varför detta fungerar: Restaurangchefer har ofta bråttom och scannar CV:n snabbt. Marcus profiltext levererar de kritiska komponenterna: erfarenhet, miljöer, kompetenser och kvantifierade resultat, allt inom fyra meningar. Utbildningen i ansvarsfull alkoholservering nämns tidigt för att visa att grundkraven är uppfyllda.`
       },
       {
         rubrik: 'Tydlig karriärprogression i branschen',
@@ -16541,16 +16541,16 @@ Varför detta fungerar: Progression signalerar ambition och att kandidaten har f
 
     tips: [
       {
-        rubrik: 'Inkludera serveringstillstånd och branschcertifieringar',
-        text: `Serveringstillstånd är ett lagkrav för att servera alkohol, nämn det explicit med förnyelsedatum. Komplettera med relevanta certifieringar som WSET, bartenderskolor eller ansvarsfull alkoholservering.
+        rubrik: 'Inkludera ansvarsfull alkoholservering och branschcertifieringar',
+        text: `Serveringstillståndet är restaurangens, men många arbetsgivare kräver att personalen har gått utbildningen i ansvarsfull alkoholservering. Nämn den med årtal. Komplettera med relevanta certifieringar som WSET, bartenderskolor eller ansvarsfull alkoholservering.
 
 **Exempel på före/efter**:
 
 ❌ "Erfarenhet av att servera alkohol"
 
-✅ "Serveringstillstånd, Folkhälsomyndigheten (2019, förnyat 2024), WSET Level 2 (2020), European Bartender School Diploma (2019)"
+✅ "Ansvarsfull alkoholservering (2019, repeterad 2024), WSET Level 2 (2020), European Bartender School Diploma (2019)"
 
-Arbetsgivare filtrerar ofta efter serveringstillstånd först. Utan det är du inte anställningsbar för alkoholservering, ge det tydlig synlighet.`
+Arbetsgivare filtrerar ofta efter utbildningen i ansvarsfull alkoholservering, så ge den tydlig synlighet.`
       },
       {
         rubrik: 'Kvantifiera gästvolym och omsättning',
@@ -16622,8 +16622,8 @@ Kreativitet och specialkunskap är meriterande för barer som vill sticka ut. Vi
         svar: 'För bartenders rekommenderas 1 sida. Branschen värderar praktisk erfarenhet framför långa texter. Fokusera på dina senaste 2-3 arbetsplatser med kvantifierade resultat (gästvolym, omsättning, merförsäljning). Om du har relevant certifiering (WSET, bartenderskola), ge den synlighet.'
       },
       {
-        fraga: 'Måste jag ha serveringstillstånd för att söka bartenderjobb?',
-        svar: 'Ja, serveringstillstånd är lagkrav för att servera alkohol i Sverige. Kursen tar en dag och kostar ca 1 500-3 000 kr. Nämn alltid ditt serveringstillstånd med utfärdandeår i CV:t, det är ofta första filtret i rekryteringen. Utan det kommer du inte förbi grundkraven.'
+        fraga: 'Måste jag ha gått ansvarsfull alkoholservering för att söka bartenderjobb?',
+        svar: 'Det är inget krav i lagen för dig som anställd, för serveringstillståndet är restaurangens och ges av kommunen. Men många barer och restauranger vill att personalen har gått utbildningen i ansvarsfull alkoholservering, och den står ofta i annonsen. Har du gått den, skriv den med årtal i CV:t.'
       },
       {
         fraga: 'Hur beskriver jag erfarenhet från nattklubb vs restaurang?',

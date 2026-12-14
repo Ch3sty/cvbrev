@@ -14,7 +14,6 @@
  */
 
 import Link from 'next/link'
-import StickyMobileCTA from '@/components/shared/StickyMobileCTA'
 import ExempelKlient from '@/components/exempel-shared/ExempelKlient'
 import YrkesKarta from '@/components/jobbkartan/YrkesKarta'
 import { yrkesInnehall } from '@/app/(public)/cv-mallar/yrkesmall-content-nya'
@@ -24,7 +23,7 @@ import Rik, { inline } from '@/components/publikt/innehall/exempel/Rik'
 import { tolka } from '@/components/publikt/innehall/exempel/TipsKort'
 import { CvPapper } from '@/components/publikt/innehall/exempel/Papper'
 import { ankarNummer, numrera, punkter } from '@/components/publikt/innehall/exempel/exempel-data'
-import YrkesScen, { AnvandKnapp, anvandHref } from '@/components/publikt/yrkessida/YrkesScen'
+import YrkesScen, { AnvandKnapp } from '@/components/publikt/yrkessida/YrkesScen'
 import { Fortroenderad, Synonymer, Grannyrken, ParRad, Vaxel, YrkesInnehall } from '@/components/publikt/yrkessida/Delar'
 import { FORVAL, URVAL, scenMallar } from '@/components/publikt/yrkessida/scen-data'
 import { BILD_BREDD, BILD_HOJD, anvandBas, genitiv, type SidData } from '@/components/publikt/yrkessida/sida'
@@ -92,7 +91,6 @@ export default function CvExempelMall({
 
   const mallar = scenMallar('cv')
   const bas = anvandBas('cv', slug, sida.yrke)
-  const forvalHref = anvandHref(bas, FORVAL)
   const person: string = data.exempelCV?.namn ?? ''
 
   // Relaterade artiklar: bara de som finns, som länkar.
@@ -307,7 +305,6 @@ export default function CvExempelMall({
       ) : null}
 
       <ExempelKlient kind="cv" slug={slug} />
-      <StickyMobileCTA cluster="cv" slug={slug} label="Använd exemplet" href={forvalHref} />
     </Sida>
   )
 }

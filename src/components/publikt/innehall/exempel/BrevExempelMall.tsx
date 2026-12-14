@@ -14,12 +14,11 @@
  */
 
 import Link from 'next/link'
-import StickyMobileCTA from '@/components/shared/StickyMobileCTA'
 import ExempelKlient from '@/components/exempel-shared/ExempelKlient'
 import YrkesKarta from '@/components/jobbkartan/YrkesKarta'
 import { getAllPostsMeta } from '@/lib/blog'
 import { Sida, Hjalte, Sektion, SektionHuvud, Nr, Faq, TextLank } from '@/components/publikt/v3'
-import YrkesScen, { AnvandKnapp, anvandHref } from '@/components/publikt/yrkessida/YrkesScen'
+import YrkesScen, { AnvandKnapp } from '@/components/publikt/yrkessida/YrkesScen'
 import { Fortroenderad, Synonymer, Grannyrken, ParRad, Vaxel } from '@/components/publikt/yrkessida/Delar'
 import { FORVAL, URVAL, scenMallar } from '@/components/publikt/yrkessida/scen-data'
 import { BILD_BREDD, BILD_HOJD, anvandBas, genitiv, type SidData } from '@/components/publikt/yrkessida/sida'
@@ -149,7 +148,6 @@ export default function BrevExempelMall({
 
   const mallar = scenMallar('brev')
   const bas = anvandBas('brev', slug, sida.yrke)
-  const forvalHref = anvandHref(bas, FORVAL)
   const brev = brevFalt(data.exempelBrev)
   const ord = Math.round(antalOrd(brevStycken(brev.brevText).stycken.join(' ')) / 10) * 10
   const samma = !!cvPerson && cvPerson === brev.namn
@@ -386,7 +384,6 @@ export default function BrevExempelMall({
       ) : null}
 
       <ExempelKlient kind="letter" slug={slug} />
-      <StickyMobileCTA cluster="letter" slug={slug} label="Använd exemplet" href={forvalHref} />
     </Sida>
   )
 }

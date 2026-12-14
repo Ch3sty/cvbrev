@@ -84,3 +84,33 @@
 
 /* Hela ansökan: exemplets bild */
 .ys-bild { display: block; width: 100%; max-width: 420px; height: auto; aspect-ratio: 800 / 1131; border-radius: 6px; box-shadow: var(--lyft-stor); background: #fff; }
+
+/* Telefonen: den fasta raden och bladet (skissen vy E). Fasta över sidan, så inget flyttas. */
+.ys-dock, .ys-blad { display: none; }
+@media (max-width: 899px) {
+  html:has(.ys-grid) body { padding-bottom: 132px; }
+  .ys-dock {
+    display: grid; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--papper); color: var(--ink-1);
+    border-top: 1px solid var(--kant); box-shadow: 0 -8px 24px rgba(0, 0, 0, .12);
+    transform: translateY(110%); visibility: hidden; transition: transform .2s ease, visibility 0s linear .2s;
+  }
+  .ys-dock[data-synlig] { transform: none; visibility: visible; transition: transform .2s ease; }
+  .ys-dock-rad { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+  .ys-dock-rad img { width: 40px; height: auto; aspect-ratio: 210 / 297; border-radius: 3px; border: 1px solid var(--kant); }
+  .ys-dock-text { display: grid; min-width: 0; }
+  .ys-dock-text b { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+  .ys-dock-text small { color: var(--ink-2); font-size: 13px; }
+  .ys-dock-byt, .ys-blad-stang { min-height: 44px; padding: 0 16px; border: 2px solid var(--kant-stark); border-radius: 999px; background: transparent; color: var(--ink-1); font: inherit; font-weight: 700; cursor: pointer; }
+  .ys-blad {
+    display: grid; grid-template-rows: auto minmax(0, 1fr) auto; position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+    max-height: 58vh; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); background: var(--papper); color: var(--ink-1);
+    border-radius: 18px 18px 0 0; box-shadow: 0 -12px 32px rgba(0, 0, 0, .22);
+  }
+  .ys-blad-topp { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 10px; }
+  .ys-blad-topp p { margin: 0; }
+  .ys-blad-topp small { color: var(--ink-2); margin-left: 6px; }
+  .ys-blad-lista { overflow-y: auto; overscroll-behavior: contain; padding: 2px; }
+  .ys-blad-fot { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--kant); }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) { .ys-dock, .ys-dock[data-synlig] { transition: none; } }

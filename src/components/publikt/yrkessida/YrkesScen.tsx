@@ -13,8 +13,17 @@
  *  - Ingen adress med ?mall=. Valet ligger i webbläsaren (mallval.ts).
  *  - Miniatyrerna har tom alt; mallens namn står i knappens text. Panelen med
  *    alla mallar ritas först vid klick och har ingen egen adress.
+ *
+ * Telefonen (skissen vy E, "Byt mall öppnar bladet"): en fast rad längst ned
+ * med vald mall, "Byt mall" och knappen, som syns först när hjältens knapp har
+ * rullats ur bild. "Byt mall" öppnar ett blad underifrån med alla mallar, och
+ * arket rullas upp så att det syns ovanför bladet. Raden och bladet ligger
+ * fast över sidan (position fixed), så de flyttar inget (CLS 0). Bladet är en
+ * dialog: fokus flyttas in, Tab stannar i bladet, Escape och Stäng stänger och
+ * fokus går tillbaka till "Byt mall".
  */
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
+import { createPortal } from 'react-dom'
 import { capture } from '@/lib/analytics/events'
 import { sattMall, useValdMall } from './mallval'
 import { arligRad } from '@/components/galleri/MallForhandsvisning'
@@ -105,11 +114,12 @@ export default function YrkesScen({
 
   const ovriga = mallar.filter((x) => !urval.includes(x.id))
   const href = anvandHref(anvandBas, m.id)
+  const ramRef = useRef<HTMLDivElement>(null)
 
   return (
     <div className="ys-grid">
       <div className="ys-vanster">
-        <div className="ys-ram" data-mall={vald}>
+        <div className="ys-ram" data-mall={vald} ref={ramRef}>
           <div className="ys-papper" hidden={visaRitad}>
             {children}
           </div>
@@ -156,7 +166,143 @@ export default function YrkesScen({
         </section>
         {noter}
       </div>
+      <MobilVal
+        typ={typ}
+        mallar={[...urval.map((id) => mallar.find((x) => x.id === id)).filter((x): x is ScenMall => !!x), ...ovriga]}
+        m={m}
+        href={href}
+        ramRef={ramRef}
+        knapp={(x) => knapp(x, 'kant')}
+      />
     </div>
+  )
+}
+
+/** Hjältens knapp har detta id; den fasta raden visas när knappen är ur bild. */
+export const HJALTE_KNAPP_ID = 'ys-hjalte-knapp'
+
+function MobilVal({
+  typ,
+  mallar,
+  m,
+  href,
+  ramRef,
+  knapp,
+}: {
+  typ: 'cv' | 'brev'
+  mallar: ScenMall[]
+  m: ScenMall
+  href: string
+  ramRef: RefObject<HTMLDivElement | null>
+  knapp: (x: ScenMall) => ReactNode
+}) {
+  const [monterad, setMonterad] = useState(false)
+  const [synlig, setSynlig] = useState(false)
+  const [oppen, setOppen] = useState(false)
+  const bytRef = useRef<HTMLButtonElement>(null)
+  const bladRef = useRef<HTMLDivElement>(null)
+  const stangRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    setMonterad(true)
+    const el = document.getElementById(HJALTE_KNAPP_ID)
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setSynlig(true)
+      return
+    }
+    const obs = new IntersectionObserver(([e]) => setSynlig(!e.isIntersecting && e.boundingClientRect.top < 0))
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [])
+
+  const stang = useCallback(() => {
+    setOppen(false)
+    bytRef.current?.focus({ preventScroll: true })
+  }, [])
+
+  useEffect(() => {
+    if (!oppen) return
+    ramRef.current?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    stangRef.current?.focus({ preventScroll: true })
+    const tangent = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        stang()
+        return
+      }
+      if (e.key !== 'Tab' || !bladRef.current) return
+      const fokus = bladRef.current.querySelectorAll<HTMLElement>('button, a[href]')
+      if (!fokus.length) return
+      const forsta = fokus[0]
+      const sista = fokus[fokus.length - 1]
+      if (e.shiftKey && document.activeElement === forsta) {
+        e.preventDefault()
+        sista.focus()
+      } else if (!e.shiftKey && document.activeElement === sista) {
+        e.preventDefault()
+        forsta.focus()
+      }
+    }
+    document.addEventListener('keydown', tangent)
+    return () => document.removeEventListener('keydown', tangent)
+  }, [oppen, stang, ramRef])
+
+  if (!monterad) return null
+  const chip = <span className={`ys-chip ${m.niva === 'gratis' ? 'ys-chip-gratis' : ''}`.trim()}>{m.niva === 'gratis' ? 'Gratis' : 'Premium'}</span>
+  return createPortal(
+    <>
+      <div className="ys-dock" data-synlig={synlig || oppen ? '' : undefined} aria-hidden={!(synlig || oppen)}>
+        <div className="ys-dock-rad">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={m.bild} alt="" width={m.bredd} height={m.hojd} />
+          <div className="ys-dock-text">
+            <b>
+              {m.namn} {chip}
+            </b>
+            <small>{typ === 'cv' ? 'CV:t' : 'Brevet'} visas i den här mallen</small>
+          </div>
+          <button
+            ref={bytRef}
+            type="button"
+            className="ys-dock-byt"
+            aria-haspopup="dialog"
+            aria-expanded={oppen}
+            aria-controls="ys-blad"
+            tabIndex={synlig || oppen ? 0 : -1}
+            onClick={() => setOppen(true)}
+          >
+            Byt mall
+          </button>
+        </div>
+        <a className="p3-knapp p3-knapp-bred" href={href} data-cta-klick={href} tabIndex={synlig || oppen ? 0 : -1}>
+          {`Använd exemplet i ${m.namn}`}
+        </a>
+      </div>
+      {oppen ? (
+        <div className="ys-blad" id="ys-blad" role="dialog" aria-modal="true" aria-labelledby="ys-blad-rubrik" ref={bladRef}>
+          <div className="ys-blad-topp">
+            <p id="ys-blad-rubrik">
+              <b>Byt mall</b> <small>{mallar.length} mallar</small>
+            </p>
+            <button ref={stangRef} type="button" className="ys-blad-stang" onClick={stang}>
+              Stäng
+            </button>
+          </div>
+          <ul className="ys-urval ys-blad-lista">
+            {mallar.map((x) => (
+              <li key={x.id}>{knapp(x)}</li>
+            ))}
+          </ul>
+          <div className="ys-blad-fot">
+            <p className="ys-arlig">{arligRad(typ, m)}</p>
+            <a className="p3-knapp p3-knapp-bred" href={href} data-cta-klick={href}>
+              {`Använd exemplet i ${m.namn}`}
+            </a>
+          </div>
+        </div>
+      ) : null}
+    </>,
+    document.body,
   )
 }
 
@@ -167,7 +313,7 @@ export function AnvandKnapp({ anvandBas, forval, mallar }: { anvandBas: string; 
   const m = mallar.find((x) => x.id === vald) ?? mallar[0]
   const href = anvandHref(anvandBas, m.id)
   return (
-    <a className="p3-knapp" href={href} data-cta-klick={href} data-primar="">
+    <a className="p3-knapp" href={href} data-cta-klick={href} data-primar="" id={HJALTE_KNAPP_ID}>
       {`Använd exemplet i ${m.namn}`}
     </a>
   )
