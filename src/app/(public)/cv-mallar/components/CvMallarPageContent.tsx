@@ -1,19 +1,19 @@
 /**
- * /cv-mallar i publikt omgång 3 (skissen cv-mallar, noten
- * docs/design/publikt-omgang3/noter/cv-mallar.md). Serverkomponent.
+ * /cv-mallar i gallerisystemet (skissen docs/design/skiss-gallerisystem-2026-12-14.html,
+ * del B, och SEO-svepet december 2026, avstämningen avsnitt 5.2 och 6 spår A).
+ * Serverkomponent.
  *
- * Texten är dagens, ordagrant och i samma ordning (SEO-beskedet avsnitt 8,
- * sidan har den hårda regeln): H1, alla elva H2, de 74 yrkenas H3, de 26
- * Word-mallarnas H3, stegen, fördelarna, guiden, frågorna och länkarna.
- * Formen är ny: mallväggen i hjälten, uppladdningen och arbetsytan i det
- * lyfta kortet, yrkena i grupper med "Visa alla" (allt står i HTML:en,
- * dolt med CSS och details), filterchips över de 40 mallarna (CSS, ingen
- * JavaScript) och Premiumremsan. Talen ur katalogen och datan.
+ * Ordningen: hjälten med H1, en mening och filtren, sedan designgalleriet
+ * med de 40 mallkorten (CV:t framme, brevet i samma design bakom) och
+ * Jobbcoachens rad efter första raden. Därefter uppladdningen, yrkesblocket
+ * som leder till /cv-exempel/{yrke} med ankartexten "CV för {yrke}" (alla
+ * yrken som länkar i serverns HTML), guidetexten i sin helhet och frågorna.
+ * /cv-mallar/{yrke} slås ihop med /cv-exempel/{yrke}, så här finns ingen
+ * egen yrkesmallsida längre. Talen ur katalogen och datan.
  */
 import Link from 'next/link'
 import {
   Sida,
-  Hjalte,
   Sektion,
   SektionHuvud,
   Kort,
@@ -26,27 +26,34 @@ import {
   Talbrickor,
   Knapp,
   Knapprad,
-  TextLank,
   PrisRad,
   MallMiniatyr,
-  Filterchips,
   type FaqFraga,
 } from '@/components/publikt/v3'
+import {
+  BranschChips,
+  BranschGrupp,
+  BranschRader,
+  GalleriFilter,
+  GalleriHjalte,
+  MallForhandsvisning,
+  MallKort,
+  SmaIkon,
+  YrkesSok,
+  branscher,
+  galleriYrken,
+  sokPoster,
+  type FilterVal,
+  type MallKortData,
+} from '@/components/galleri'
 import ProvaProvider from '@/components/cv/Dokument/prova/ProvaKontext'
 import { MALL_KATALOG, MALL_ANTAL, GRATIS_ANTAL, PREMIUM_ANTAL, WORD_ANTAL } from '@/lib/cv/mallval/katalog'
 import { prisInfo } from '@/lib/cv/mallval/pris.server'
-import { PAKETRADER } from '@/components/paywall/paywall-copy'
-import { CV_GALLERI } from '@/app/(public)/exempel/components/galleri-data'
 import { SALD_PLAN, paketNamn } from '@/lib/plans/plans'
-import { YRKESMALL_PUBLIKA, type Yrkesmall } from '../yrkesmall-data'
 import { FUNKTIONER, STEG, WORD_INGRESS, WORD_RADER } from './mallar-produkt'
-import { arPilotSammanslagen } from '../pilot-slugs'
 import { ANTAL_EN_SPALT, ANTAL_FOTO, STIL_SIDOR, stilMallar, type Stil } from '@/lib/seo/cv-kluster'
-import { MallKortet, Mallvagg, ProvaLyft, Situationsrad } from './MallDelar'
-import YrkeSok from './YrkeSok'
+import { ProvaLyft, Situationsrad } from './MallDelar'
 import './mallar-v3.css'
-
-type Mall = (typeof MALL_KATALOG)[number]
 
 /**
  * Mallar efter stil (SEO-svepet 2026-11-17, B4 punkt 3): ett kort per
@@ -65,60 +72,43 @@ function uppraknat(namn: string[]): string {
   return namn.length < 2 ? namn.join('') : `${namn.slice(0, -1).join(', ')} och ${namn[namn.length - 1]}`
 }
 
-const KATEGORI_LABEL: Record<Yrkesmall['kategori'], string> = {
-  vard: 'Vård',
-  utbildning: 'Utbildning',
-  service: 'Service',
-  teknik: 'Tech',
-  ekonomi: 'Ekonomi',
-  'offentlig-sektor': 'Offentlig sektor',
-  hantverk: 'Hantverk',
-  industri: 'Teknik',
-  logistik: 'Logistik',
-  student: 'Student',
-}
-
-/** Grupperna i den ordning yrkena först förekommer i datan. */
-function grupperaYrken(yrken: Yrkesmall[]) {
-  const ordning: Yrkesmall['kategori'][] = []
-  const per = new Map<Yrkesmall['kategori'], Yrkesmall[]>()
-  for (const y of yrken) {
-    if (!per.has(y.kategori)) {
-      per.set(y.kategori, [])
-      ordning.push(y.kategori)
-    }
-    per.get(y.kategori)!.push(y)
-  }
-  return ordning.map((k) => ({ kategori: k, namn: KATEGORI_LABEL[k], yrken: per.get(k)! }))
-}
-
-/** Hur många yrken per grupp som syns på dator innan "Visa alla" (skissen: åtta). */
-const SYNLIGA_DATOR = 8
-/** Och i telefonen (skissen: tre). Själva döljandet står i mallar-v3.css. */
-const SYNLIGA_TELEFON = 3
-
-/** Mallväggen i hjälten: åtta mallar ur katalogen, gratismallarna med. */
-const VAGG_IDS = ['linne', 'koppar', 'ritning', 'bjork', 'granit', 'terrakotta', 'kalksten', 'morkrum']
-const VAGG = VAGG_IDS.map((id) => MALL_KATALOG.find((m) => m.id === id)).filter((m): m is Mall => Boolean(m))
-
-/** Filtren över rutnätet, antalen ur katalogen. */
 const FAMILJ_NAMN: Record<string, string> = {
   'en-spalt': 'En spalt',
   sidospalt: 'Sidospalt',
   marginal: 'Rubriker i marginalen',
   konstnarlig: 'Konstnärlig',
 }
-const FILTER = [
+
+/**
+ * Filtren i hjälten (avstämningen 2.2 punkt 4): Word, Foto och Enkla är
+ * länkar till stilsidorna, de övriga knappar utan adress. Antalen ur katalogen.
+ */
+const FILTER: FilterVal[] = [
   { id: 'alla', namn: 'Alla', antal: MALL_ANTAL },
   { id: 'gratis', namn: 'Gratis', antal: GRATIS_ANTAL },
-  { id: 'word', namn: 'Word', antal: WORD_ANTAL },
-  { id: 'foto', namn: 'Foto', antal: MALL_KATALOG.filter((m) => m.foto).length },
-  ...Object.entries(FAMILJ_NAMN).map(([id, namn]) => ({ id, namn, antal: MALL_KATALOG.filter((m) => m.familj === id).length })),
-].filter((f) => f.antal > 0)
+  { id: 'word', namn: 'Word', antal: WORD_ANTAL, href: STIL_SIDOR.word.path },
+  { id: 'foto', namn: 'Foto', antal: ANTAL_FOTO, href: STIL_SIDOR.foto.path },
+  { id: 'enkla', namn: 'Enkla', antal: ANTAL_EN_SPALT, href: STIL_SIDOR.enkla.path },
+  ...Object.entries(FAMILJ_NAMN)
+    .filter(([id]) => id !== 'en-spalt')
+    .map(([id, namn]) => ({ id, namn, antal: MALL_KATALOG.filter((m) => m.familj === id).length })),
+]
 
-function filterTaggar(m: Mall): string {
-  return [m.niva === 'gratis' ? 'gratis' : '', m.word ? 'word' : '', m.foto ? 'foto' : '', m.familj].filter(Boolean).join(' ')
-}
+const KORT: MallKortData[] = MALL_KATALOG.map((m) => ({
+  id: m.id,
+  namn: m.namn,
+  niva: m.niva,
+  word: m.word,
+  foto: m.foto,
+  familj: m.familj,
+  kort: m.kort,
+}))
+
+/** De tre mallarna i Jobbcoachens rad (skissen). */
+const JC_BILDER = ['linne', 'kalksten', 'terrakotta']
+
+/** Branscherna med kort i yrkesblocket, resten som rader (skissen: tre öppna). */
+const OPPNA_BRANSCHER = 3
 
 const WORD_MALLAR = MALL_KATALOG.filter((m) => m.word).map((m, i) => ({ mall: m, rad: WORD_RADER[i] }))
 const LINNE = GRATIS_MALLAR[0] ?? MALL_KATALOG[0]
@@ -239,168 +229,123 @@ function FelArk({ ruta, forst }: { ruta: { left: string; top: string; width: str
   )
 }
 
-interface CvMallarPageContentProps {
-  yrkesmallar: Yrkesmall[]
-  faqItems: readonly FaqFraga[]
-}
-
-export default function CvMallarPageContent({ yrkesmallar, faqItems }: CvMallarPageContentProps) {
-  const grupper = grupperaYrken(yrkesmallar)
+export default function CvMallarPageContent({ faqItems }: { faqItems: readonly FaqFraga[] }) {
+  const alla = branscher('cv')
+  const oppna = alla.slice(0, OPPNA_BRANSCHER)
+  const ovriga = alla.slice(OPPNA_BRANSCHER)
+  const antalYrken = galleriYrken('cv').length
   return (
     <Sida farg="cv">
       <ProvaProvider katalog={MALL_KATALOG} surface="mallsida" pris={prisInfo()}>
         <div id="innehall">
-          <Hjalte
+          <GalleriHjalte
             id="hjalte"
             brodsmulor={[
-              { name: 'Hem', href: '/' },
-              { name: 'Exempel', href: '/exempel' },
-              { name: 'CV-mallar', href: '/cv-mallar' },
+              { namn: 'Hem', href: '/' },
+              { namn: 'CV-mallar', href: '/cv-mallar' },
             ]}
-            brodsmulorSchema={false}
-            etikett={`${MALL_ANTAL} CV-mallar`}
-            h1={
+            h1="CV-mallar att fylla i och ladda ner"
+            under={
               <>
-                CV-mallar att fylla i och ladda ner. <span>{MALL_ANTAL} mallar, {GRATIS_ANTAL} gratis.</span>
+                {MALL_ANTAL} mallar, {GRATIS_ANTAL} gratis: <b>{uppraknat(GRATIS_NAMN)}</b>. Ladda upp ditt CV och se det i alla mallar direkt.
               </>
             }
-            h1Mindre
-            varde={
-              <>
-                En CV-mall är en färdig layout som du fyller med dina egna uppgifter. Vi har {MALL_ANTAL} mallar, och {GRATIS_ANTAL} av dem är
-                gratis: {uppraknat(GRATIS_NAMN)}. <b>Ladda upp ditt CV och se det i alla mallar direkt.</b> Kontot behövs först när du laddar
-                ner gratismallarna som PDF eller Word.
-              </>
-            }
-            knappar={
-              <>
-                <Knapp href="#ladda-upp" pil>
-                  Ladda upp ditt CV
-                </Knapp>
-                <TextLank href="#mall-galleri">Se alla {MALL_ANTAL} mallar</TextLank>
-              </>
-            }
-            brickor={[
-              { tal: String(MALL_ANTAL), text: 'mallar, i fyra färger var' },
-              { tal: String(GRATIS_ANTAL), text: `gratis: ${uppraknat(GRATIS_NAMN)}` },
-              { tal: String(WORD_ANTAL), text: 'finns som Word' },
-              { tal: String(ANTAL_FOTO), text: 'har plats för foto' },
-            ]}
-            bild={<Mallvagg mallar={VAGG} etikett={`${VAGG.length} av de ${MALL_ANTAL} CV-mallarna`} />}
-            lyft
-          />
+          >
+            <GalleriFilter val={FILTER} listaId="mall-galleri" />
+          </GalleriHjalte>
 
-          {/* Resultatet på samma sida: uppladdningen och arbetsytan i det lyfta kortet. */}
-          <ProvaLyft etikett="Se ditt eget CV i mallarna" under={<Situationsrad />} />
-
-          {/* Yrkesmallar: snabblänkarna för "cv mall {yrke}", i grupper.
-              id="yrken" är fotens ankare "CV-mallar per yrke" (SEO:s slutbesked, punkt 26). */}
-          <Sektion id="yrken">
-            <SektionHuvud
-              etikett={`${yrkesmallar.length} yrken i ${grupper.length} grupper`}
-              rubrik="CV-mallar för ditt yrke"
-              varde={
-                <>
-                  Alla våra mallar passar alla yrken, men rubrikerna, exemplet och råden skiljer sig. På varje yrkessida ser du ditt yrkes CV i
-                  mallarna, med rubriker som rekryterare i branschen känner igen, till exempel &quot;Klinisk erfarenhet&quot; eller &quot;Behörigheter
-                  och körkort&quot;. Klicka på ditt yrke för att se vad rekryteraren letar efter och hur du får fram det i mallen.
-                </>
-              }
-            />
-            <YrkeSok listaId="cvm-yrken" tomId="cvm-yrken-tom" />
-            <div className="cvm-grupper" id="cvm-yrken">
-              {grupper.map((g) => {
-                const forsta = g.yrken.slice(0, SYNLIGA_DATOR)
-                const resten = g.yrken.slice(SYNLIGA_DATOR)
-                const kort = (y: Yrkesmall) => {
-                  // Piloten (B3): yrkesmallsidan är sammanslagen med CV-exemplet.
-                  const pilot = arPilotSammanslagen(y.slug)
-                  return (
-                    <li key={y.slug} data-yrke={`${y.namn} ${y.slug} ${g.namn}`.toLowerCase()}>
-                      <Link
-                        href={pilot ? `/cv-exempel/${y.slug}` : `/cv-mallar/${y.slug}`}
-                        className="cvm-yrke"
-                        aria-label={pilot ? `Se CV-exempel och mallar för ${y.namn}` : `Se CV-mall för ${y.namn}`}
-                      >
-                        <h3 className="p3-h3">{y.namn}</h3>
-                        <p>{y.intro}</p>
-                        <span className="cvm-yrke-fot">
-                          <span>{PAKETRADER.mallarGratisOchPaket}</span>
-                          <b>{pilot ? 'Se exempel och mall' : 'Se mall'}</b>
-                        </span>
-                      </Link>
-                    </li>
-                  )
-                }
-                return (
-                  <div key={g.kategori} className="cvm-grupp" data-grupp="">
-                    <div className="cvm-grupp-huvud">
-                      <p className="cvm-grupp-namn">{g.namn}</p>
-                      <Chip>{g.yrken.length}</Chip>
-                    </div>
-                    <ul className="cvm-grupp-rad">{forsta.map(kort)}</ul>
-                    {g.yrken.length > SYNLIGA_TELEFON ? (
-                      <details className={`cvm-fler ${resten.length ? '' : 'cvm-bara-telefon'}`.trim()}>
-                        <summary>
-                          Visa alla {g.yrken.length} i {g.namn}
-                        </summary>
-                        {resten.length ? <ul className="cvm-grupp-rad">{resten.map(kort)}</ul> : null}
-                      </details>
-                    ) : null}
-                  </div>
-                )
-              })}
-            </div>
-            <p id="cvm-yrken-tom" className="p3-liten cvm-sok-tom" hidden>
-              Inga yrken matchar sökningen. Prova ett närliggande yrke.
-            </p>
-          </Sektion>
-
-          {/* Alla mallar: riktiga miniatyrer, var och en till provsidan. */}
-          <Sektion botten="ton" id="mall-galleri">
-            <SektionHuvud
-              etikett="Hela utbudet"
-              rubrik="Alla våra CV-mallar"
-              varde={
-                <>
-                  Välj formen för din ansökan: en spalt, sidospalt, rubriker i marginalen eller en konstnärlig layout. Alla {MALL_ANTAL} mallar är
-                  testade mot rekryteringssystem och byggda för svenska arbetsgivare, och varje mall finns i fyra färger. {GRATIS_ANTAL} är gratis:{' '}
-                  {uppraknat(GRATIS_NAMN)}. Yrkessidorna hjälper dig med rubrikerna och innehållet för din bransch.
-                </>
-              }
-            >
-              <p className="p3-text">Klicka på en mall så ser du den med ett färdigt CV, eller ladda upp ditt eget.</p>
-            </SektionHuvud>
-            <div className="cvm-filtrera">
-              <Filterchips className="cvm-filter" namn="cvm-filter" idPrefix="cvm-f-" val={FILTER} forval="alla" legend="Filtrera mallarna" />
-              <ul className="cvm-mallnat">
-                {MALL_KATALOG.map((m) => (
-                  <li key={m.id} id={`mall-${m.id}`} data-f={filterTaggar(m)}>
-                    <MallKortet mall={m} href={`/cv-mallar/prova?mall=${encodeURIComponent(m.id)}`} />
-                  </li>
+          {/* Designgalleriet först (skissen del B). ItemList-schemat över de 40 står i page.tsx. */}
+          <section className="gk-galleri" aria-label={`${MALL_ANTAL} CV-mallar`}>
+            <div className="gk-bredd">
+              <p className="gk-galleri-rad">
+                <span>
+                  <b>{MALL_ANTAL} mallar</b> · CV:t framme, brevet i samma design bakom
+                </span>
+                <span>Klicka på en mall för att se den stor</span>
+              </p>
+              <ul className="gk-nat" id="mall-galleri">
+                {KORT.map((m, i) => (
+                  <MallKort key={m.id} mall={m} fram="cv" index={i} prioritet={i < 4} />
                 ))}
+                <li className="gk-jc">
+                  <div>
+                    <p className="gk-ey">Jobbcoachen</p>
+                    <h3>Har du redan ett CV? Ladda upp det och se det i alla {MALL_ANTAL} mallar</h3>
+                    <ol className="gk-jc-steg">
+                      <li>Ladda upp ditt CV som PDF eller Word</li>
+                      <li>Bläddra mellan mallarna med din egen text i</li>
+                      <li>Välj, ändra och ladda ner. {uppraknat(GRATIS_NAMN)} är gratis</li>
+                    </ol>
+                    <div className="gk-jc-rad">
+                      <a className="gk-knapp gk-knapp-liten" href="#ladda-upp">
+                        Ladda upp ditt CV
+                      </a>
+                      <span className="gk-jc-fin">Inget konto för att titta.</span>
+                    </div>
+                  </div>
+                  <div className="gk-jc-bild" aria-hidden="true">
+                    <span className="gk-upp">
+                      <SmaIkon namn="upp" bredd={2.6} />
+                    </span>
+                    {JC_BILDER.map((id) => (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img key={id} src={`/mallar/v2/${id}-stor.webp`} alt="" width={300} height={424} loading="lazy" decoding="async" />
+                    ))}
+                  </div>
+                </li>
               </ul>
-            </div>
-            <div className="p3-premium cvm-prem">
-              <div className="cvm-prem-rad">
-                <div>
-                  <p className="p3-ey">{paketNamn(SALD_PLAN)}</p>
-                  <p className="cvm-prem-rubrik" style={{ marginTop: 8 }}>
-                    {PREMIUM_ANTAL} mallar till ingår i Premium, med PDF i alla och Word i {WORD_ANTAL} av de {MALL_ANTAL}.
-                  </p>
-                  <p style={{ marginTop: 8, fontSize: 15.5 }}>
-                    Du ser ditt CV i varje mall innan du bestämmer dig. Du betalar först när du laddar ner en Premiummall.
-                  </p>
+              <MallForhandsvisning listaId="mall-galleri" fram="cv" mallar={KORT} familjNamn={FAMILJ_NAMN} />
+              <div className="p3-premium cvm-prem" style={{ marginTop: 28 }}>
+                <div className="cvm-prem-rad">
+                  <div>
+                    <p className="p3-ey">{paketNamn(SALD_PLAN)}</p>
+                    <p className="cvm-prem-rubrik" style={{ marginTop: 8 }}>
+                      {PREMIUM_ANTAL} mallar till ingår i Premium, med PDF i alla och Word i {WORD_ANTAL} av de {MALL_ANTAL}.
+                    </p>
+                    <p style={{ marginTop: 8, fontSize: 15.5 }}>
+                      Du ser ditt CV i varje mall innan du bestämmer dig. Du betalar först när du laddar ner en Premiummall.
+                    </p>
+                  </div>
+                  <Knapprad>
+                    <PrisRad />
+                    <Knapp href="/priser" data-cta-klick="/priser">
+                      Se vad som ingår
+                    </Knapp>
+                  </Knapprad>
                 </div>
-                <Knapprad>
-                  <PrisRad />
-                  <Knapp href="/priser" data-cta-klick="/priser">
-                    Se vad som ingår
-                  </Knapp>
-                </Knapprad>
               </div>
             </div>
-          </Sektion>
+          </section>
+
+          {/* Resultatet på samma sida: uppladdningen och arbetsytan i det lyfta kortet (#ladda-upp). */}
+          <ProvaLyft etikett="Se ditt eget CV i mallarna" under={<Situationsrad />} />
+
+          {/* CV-mall för ditt yrke (skissen del B): leder till exemplet, där mallen byts på plats.
+              id="yrken" är fotens ankare "CV-mallar per yrke". */}
+          <section className="gk-sekt gk-sekt-papper" id="yrken">
+            <div className="gk-bredd">
+              <p className="gk-ey">CV-mall för ditt yrke</p>
+              <h2 className="gk-h2">Se ett färdigt CV för ditt yrke, i den mall du vill</h2>
+              <p className="gk-varde">
+                Alla {MALL_ANTAL} mallar passar alla yrken. För {antalYrken} yrken finns ett färdigt CV med rekryterarens kommentarer, och där byter
+                du mall direkt på sidan. Rubrikerna, exemplet och råden är skrivna för yrket, till exempel &quot;Klinisk erfarenhet&quot; i vården
+                eller &quot;Behörigheter och körkort&quot; på lagret.
+              </p>
+              <div style={{ marginTop: 22, display: 'grid', gap: 16 }}>
+                <YrkesSok poster={sokPoster('cv')} listaId="cvm-yrken" tomId="cvm-yrken-tom" />
+                <BranschChips typ="cv" branscher={alla} />
+              </div>
+              <div id="cvm-yrken">
+                {oppna.map((b) => (
+                  <BranschGrupp key={b.kategori.slug} typ="cv" bransch={b} rubrikNiva="h3" />
+                ))}
+                <BranschRader typ="cv" branscher={ovriga} rubrikNiva="h3" />
+              </div>
+              <p id="cvm-yrken-tom" className="gk-sok-tom" hidden>
+                Inga yrken matchar sökningen. Prova ett närliggande yrke eller välj en bransch.
+              </p>
+            </div>
+          </section>
 
           {/* Från /verktyg/cv-mallar (308 hit sedan 2026-11-16): Word-avsnittet
               med ankaret #word, stegen och funktionerna, ordagrant. */}
@@ -767,13 +712,13 @@ export default function CvMallarPageContent({ yrkesmallar, faqItems }: CvMallarP
               etikett="CV-exempel"
               rubrikNiva="h2"
               rubrik="Letar du efter ett färdigt CV-exempel i stället?"
-              varde={`Vi har ${CV_GALLERI.length} färdiga CV-exempel för specifika yrken. Använd dem som inspiration när du skriver ditt eget innehåll.`}
+              varde={`Vi har ${antalYrken} färdiga CV-exempel för specifika yrken. Använd dem som inspiration när du skriver ditt eget innehåll.`}
               knappar={<Knapp href="/cv-exempel">Se CV-exempel</Knapp>}
               bild={
                 <Talbrickor
                   brickor={[
-                    { tal: String(CV_GALLERI.length), text: 'färdiga CV-exempel' },
-                    { tal: String(YRKESMALL_PUBLIKA.length), text: 'yrken med egen mallsida' },
+                    { tal: String(antalYrken), text: 'färdiga CV-exempel' },
+                    { tal: String(alla.length), text: 'branscher' },
                   ]}
                 />
               }

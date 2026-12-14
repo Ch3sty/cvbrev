@@ -240,3 +240,41 @@
 }
 
 @media (prefers-reduced-motion: reduce) { .gk-mk-par img, .gk-yk { transition: none; } }
+
+/* hjälten på gallerisidorna (skissens m-hjalte) ------------------------------- */
+.gk-hjalte { position: relative; isolation: isolate; overflow: hidden; background: var(--vagg); color: var(--vagg-ink); padding-block: 14px 20px; }
+.gk-hjalte::before { content: ''; position: absolute; z-index: -1; right: -120px; top: -160px; width: 380px; height: 380px; border-radius: 50%; background: var(--vagg-2); opacity: .6; }
+.gk-brod ol { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--vagg-mjuk); }
+.gk-brod li + li::before { content: '›'; margin-right: 6px; opacity: .7; }
+.gk-brod a { color: inherit; text-decoration: none; }
+.gk-brod a:hover { text-decoration: underline; }
+.gk-hjalte h1 { margin: 8px 0 0; font-family: var(--disp); font-weight: 800; font-size: 32px; line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; color: var(--vagg-ink); }
+.gk-under { margin: 8px 0 0; font-size: 15px; line-height: 1.45; color: var(--vagg-mjuk); max-width: 660px; text-wrap: pretty; }
+.gk-under b { color: var(--vagg-ink); font-weight: 600; }
+.gk-hjalte-extra { margin-top: 18px; }
+.gk-hjalte-rad { display: grid; gap: 18px; }
+@media (min-width: 900px) {
+  .gk-hjalte { padding-block: 24px 30px; }
+  .gk-hjalte::before { right: -160px; top: -260px; width: 720px; height: 720px; }
+  .gk-hjalte h1 { font-size: 56px; margin-top: 16px; }
+  .gk-under { font-size: 19px; margin-top: 14px; }
+  .gk-hjalte-rad.gk-med-bild { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: 40px; }
+}
+
+/* sektioner och text --------------------------------------------------------- */
+.gk-sekt { padding-block: 44px; scroll-margin-top: 80px; }
+.gk-sekt-papper { background: var(--papper, #fff); }
+.gk-sekt-ton { background: var(--ton); }
+.gk-h2 { margin: 6px 0 0; font-family: var(--disp); font-weight: 800; font-size: 28px; line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; color: var(--ink-1); }
+.gk-varde { margin: 10px 0 0; font-size: 16.5px; line-height: 1.5; color: var(--ink-2); max-width: 680px; text-wrap: pretty; }
+.gk-text { max-width: 720px; font-size: 16.5px; line-height: 1.65; color: var(--ink-2); }
+.gk-text p { margin: 14px 0 0; }
+.gk-text h3 { margin: 28px 0 0; font-family: var(--disp); font-weight: 800; font-size: 21px; line-height: 1.2; letter-spacing: -0.015em; color: var(--ink-1); }
+.gk-text ul, .gk-text ol { margin: 12px 0 0; padding-left: 22px; }
+.gk-text li { margin-top: 6px; }
+.gk-text a { color: var(--ton-ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 900px) {
+  .gk-sekt { padding-block: 72px; }
+  .gk-h2 { font-size: 40px; }
+  .gk-varde { font-size: 18px; }
+}

@@ -5,15 +5,16 @@
  *  - /cv-exempel = innehallsexempel ("hur skriver jag mitt CV")
  *  - /cv-mallar  = mall-design ("vilken mall ska jag valja")
  *
- * SEO: ItemList (yrkessidorna), ItemList med en Product per mall, HowTo,
- * BreadcrumbList och FAQPage JSON-LD. Canonical: /cv-mallar (self).
+ * SEO: ItemList över de 40 designmallarna (en Product per mall, url till
+ * kortets ankare), HowTo, BreadcrumbList (i hjälten) och FAQPage JSON-LD.
+ * Canonical: /cv-mallar (self). SEO-svepet december 2026: yrkeslistan över
+ * /cv-mallar/{yrke} är borta, de sidorna slås ihop med /cv-exempel/{yrke}.
  * Sedan 2026-11-16 den enda mallsidan: /verktyg/cv-mallar 308:ar hit och dess
  * innehåll (Word-avsnittet #word, stegen, funktionerna, Product-listan och
  * frågorna) står här (SEO-strategens beslut ur Search Console).
  */
 import type { Metadata } from 'next'
 import CvMallarPageContent from './components/CvMallarPageContent'
-import { YRKESMALL_LIST, YRKESMALL_PUBLIKA } from './yrkesmall-data'
 import { CV_MALLAR_BESKRIVNING } from '@/lib/seo/cv-kluster'
 import { CV_MALLAR_FAQ } from './components/cv-mallar-faq'
 import { FREE_TEMPLATE_COUNT, TEMPLATE_COUNT } from '@/lib/cv/template-antal'
@@ -54,37 +55,6 @@ export function generateMetadata(): Metadata {
 }
 
 export default function CvMallarHub() {
-  // ItemList med yrkesmall-sidor (driver SEO for "cv mall {yrke}"-cluster)
-  const itemListSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: 'CV-mallar för svenska yrken',
-    // Yrkesmallsidorna som finns (B3): pilotens fem 308:ar till /cv-exempel.
-    description: `CV-mallar för ${YRKESMALL_PUBLIKA.length} svenska yrken, med rätt sektioner och rekryterarens tips per yrke.`,
-    numberOfItems: YRKESMALL_PUBLIKA.length,
-    itemListElement: YRKESMALL_PUBLIKA.map((y, idx) => ({
-      '@type': 'ListItem',
-      position: idx + 1,
-      name: `CV-mall för ${y.namn}`,
-      url: `https://www.jobbcoach.ai/cv-mallar/${y.slug}`,
-    })),
-  }
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Hem', item: 'https://www.jobbcoach.ai' },
-      { '@type': 'ListItem', position: 2, name: 'Exempel', item: 'https://www.jobbcoach.ai/exempel' },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: 'CV-mallar',
-        item: 'https://www.jobbcoach.ai/cv-mallar',
-      },
-    ],
-  }
-
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -104,14 +74,6 @@ export default function CvMallarHub() {
       <RedirectLoggedIn to="/dashboard/cv-mallar" />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <script
@@ -122,7 +84,7 @@ export default function CvMallarHub() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema()) }}
       />
-      <CvMallarPageContent yrkesmallar={YRKESMALL_LIST} faqItems={CV_MALLAR_FAQ} />
+      <CvMallarPageContent faqItems={CV_MALLAR_FAQ} />
     </>
   )
 }
