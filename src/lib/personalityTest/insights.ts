@@ -454,3 +454,12 @@ export function interviewTips(scores: BigFiveScores): string[] {
 
   return tips;
 }
+
+/** Delfaktorerna i det fördjupade testet, sex per dimension, i visningsordning. */
+export const DIMENSION_FACETER: Record<Dimension, Facet[]> = {
+  neuroticism: ['n1_anxiety', 'n2_anger', 'n3_depression', 'n4_self_consciousness', 'n5_immoderation', 'n6_vulnerability'],
+  extraversion: ['e1_friendliness', 'e2_gregariousness', 'e3_assertiveness', 'e4_activity_level', 'e5_excitement_seeking', 'e6_cheerfulness'],
+  openness: ['o1_imagination', 'o2_artistic_interests', 'o3_emotionality', 'o4_adventurousness', 'o5_intellect', 'o6_liberalism'],
+  agreeableness: ['a1_trust', 'a2_morality', 'a3_altruism', 'a4_cooperation', 'a5_modesty', 'a6_sympathy'],
+  conscientiousness: ['c1_self_efficacy', 'c2_orderliness', 'c3_dutifulness', 'c4_achievement_striving', 'c5_self_discipline', 'c6_cautiousness'],
+};

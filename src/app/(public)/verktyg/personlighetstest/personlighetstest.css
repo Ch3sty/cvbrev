@@ -138,3 +138,33 @@
 }
 /* Läget mot kravprofilen är en bricka, ingen knapp. */
 .pt-sida .p3-chip-koppar { min-height: 28px; padding: 2px 11px; font-size: 13px; background: var(--koppar-mjuk); color: var(--koppar-ink); box-shadow: none; }
+
+/* ---------- tillägg 2026-12-14 (plan personlighetstest 4.2 till 4.6) ---------- */
+.pt-tabell-ram { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 8px; }
+.pt-tabell { width: 100%; border-collapse: collapse; background: var(--papper); border: 2px solid var(--kant); border-radius: 16px; overflow: hidden; font-size: 15px; }
+.pt-tabell th, .pt-tabell td { text-align: left; vertical-align: top; padding: 12px 14px; border-top: 1.5px solid var(--kant); color: var(--ink-2); }
+.pt-tabell thead th { border-top: 0; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.pt-tabell tbody th { color: var(--ink-1); font-family: var(--disp); font-size: 15.5px; white-space: nowrap; }
+.pt-las-tabell { min-width: 720px; }
+.pt-exempel, .pt-bigfive { display: grid; gap: 16px; max-width: 820px; }
+.pt-skalrad { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; list-style: none; padding: 0; margin: 0; }
+.pt-skalrad li { display: grid; justify-items: center; gap: 4px; text-align: center; padding: 10px 4px; border: 2px solid var(--kant); border-radius: 12px; background: var(--papper); font-size: 12.5px; line-height: 1.25; color: var(--ink-2); }
+.pt-skalrad b { font-family: var(--disp); font-size: 18px; color: var(--ink-1); }
+.pt-bigfive-lista { display: grid; gap: 8px; padding-left: 20px; color: var(--ink-2); }
+.pt-bigfive-lista b { color: var(--ink-1); }
+.pt-resultat, .pt-leverantorer { display: grid; gap: 16px; margin-top: 20px; }
+.pt-exkort { border: 2px solid var(--kant); border-radius: 16px; background: var(--papper-2, var(--papper)); padding: 14px; }
+.pt-exkort em { display: block; font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--koppar-ink); }
+.pt-exkort b { display: block; margin-top: 4px; font-family: var(--disp); font-size: 17px; color: var(--ink-1); }
+.pt-exkort span { display: block; margin-top: 8px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
+.pt-exkort ul, .pt-facetter, .pt-sparas ul { padding-left: 20px; display: grid; gap: 6px; color: var(--ink-2); }
+.pt-facetter b { color: var(--ink-1); }
+.pt-sparas { max-width: 820px; }
+.pt-format { margin-top: 16px; max-width: 820px; }
+@media (min-width: 900px) {
+  .pt-resultat { grid-template-columns: 1fr 1fr; }
+  .pt-leverantorer { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 520px) {
+  .pt-skalrad li { font-size: 11px; padding: 8px 2px; }
+}

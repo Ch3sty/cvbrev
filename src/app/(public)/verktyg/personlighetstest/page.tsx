@@ -27,8 +27,12 @@ import { ANTAL_PASTAENDEN } from '@/lib/personlighet/smakprov-pastaenden'
 import { MedKampanjPris } from '@/components/kampanj/Kampanj'
 import { TESTTAL } from '@/components/publikt/testtal'
 import type { BigFiveScores } from '@/lib/personalityTest/types'
-import { bandFor } from '@/lib/personalityTest/insights'
-import { KRAVPROFILER, bandOrd, faktorUtfall, segment, visadPoang, type Faktor } from '@/lib/personlighet/smakprov-tolkning'
+import { bandFor, DIMENSION_FACETER, DIMENSION_META, DIMENSION_TEXTS, FACET_META } from '@/lib/personalityTest/insights'
+import { ITEMS_GRUND } from '@/lib/personalityTest/itemsGrund'
+import type { Dimension } from '@/lib/personalityTest/types'
+import { KRAVPROFILER, LASNING, bandOrd, faktorUtfall, segment, visadPoang, type Faktor } from '@/lib/personlighet/smakprov-tolkning'
+import { SKALA } from '@/lib/personlighet/smakprov-pastaenden'
+import Link from 'next/link'
 import {
   Sida,
   Hjalte,
@@ -107,6 +111,80 @@ const FAQ = [
     q: 'Vad ingår om jag betalar?',
     a: `Grundtestet med femtio påståenden är gratis. Med ${paketKort()}, ${prisPeriod(SALD_PLAN)}, ingår det fördjupade testet med 120 påståenden och 30 delfaktorer, och intervjuprovet utan tak.`,
   },
+  // Tillägg 2026-12-14 (plan personlighetstest 4.7). Tiderna ur testConfig.
+  {
+    q: 'Hur lång tid tar personlighetstestet?',
+    a: `Provet med tjugo påståenden tar två till tre minuter. Hela testet med femtio påståenden tar högst ${TESTTAL.personlighetGrund.minuter} minuter för de flesta, och det fördjupade testet med 120 påståenden ungefär ${TESTTAL.personlighetFordjupad.minuter}.`,
+  },
+  {
+    q: 'Vad ser rekryteraren av mitt resultat?',
+    a: 'Ingenting. Resultatet är ditt. Rekryterarens eget test, till exempel MAP, gör du i rekryteringen. Vårt test visar hur en rekryterare brukar läsa en sådan profil, så att du vet vad du kan få frågor om.',
+  },
+  {
+    q: 'Varifrån kommer påståendena?',
+    a: 'Provets tjugo påståenden är skrivna för arbetslivet. Hela testet och det fördjupade testet bygger på International Personality Item Pool (IPIP), en fri samling påståenden för femfaktormodellen som forskare får använda, översatt till svenska.',
+  },
+  {
+    q: 'Kan jag göra testet flera gånger?',
+    a: 'Ja. Provet utan konto kan du göra tre gånger per dygn. Hela testet går att göra om i kontot, och tidigare resultat sparas. Profilen rör sig långsamt, så det är mest värt att göra om inför en ny rekrytering.',
+  },
+  {
+    q: 'Vad är skillnaden mellan provet och hela testet?',
+    a: 'Provet har tjugo påståenden och visar ett bandord och en rad per faktor. Hela testet har femtio påståenden och visar ett tal av 100 per faktor, med styrkor, det att vara medveten om, hur faktorn märks i arbetslivet, profilen mot sex kravprofiler och intervjutips för din profil.',
+  },
+]
+
+/** Exempel ur hela testet (IPIP, fri källa), ett per faktor. Läses ur itemsGrund, skrivs aldrig av. */
+const EXEMPEL_ID: { id: string; faktor: string }[] = [
+  { id: 'g-21', faktor: 'Samvetsgrannhet' },
+  { id: 'g-01', faktor: 'Utåtriktning' },
+  { id: 'g-31', faktor: 'Stabilitet' },
+  { id: 'g-11', faktor: 'Vänlighet' },
+  { id: 'g-41', faktor: 'Öppenhet' },
+]
+const EXEMPEL_PASTAENDEN = EXEMPEL_ID.map((e) => ({ ...e, text: ITEMS_GRUND.find((i) => i.id === e.id)?.text ?? '' })).filter((e) => e.text)
+
+/** Faktorerna med engelska namnet, för avsnittet om femfaktormodellen. */
+const BIG_FIVE: { namn: string; engelska: string; text: string }[] = [
+  { namn: 'Samvetsgrannhet', engelska: 'Conscientiousness', text: 'struktur, noggrannhet och uthållighet' },
+  { namn: 'Utåtriktning', engelska: 'Extraversion', text: 'hur mycket energi du får av andra människor' },
+  { namn: 'Känslomässig stabilitet', engelska: 'Neuroticism, vänd skala', text: 'hur lugn du förblir under press' },
+  { namn: 'Vänlighet', engelska: 'Agreeableness', text: 'samarbete, omtanke och hur rakt du säger ifrån' },
+  { namn: 'Öppenhet', engelska: 'Openness', text: 'nyfikenhet på nya idéer och arbetssätt' },
+]
+
+/** Faktorerna i tabellen över läsningarna, i provets ordning. */
+const LAS_ORDNING: { faktor: Faktor; namn: string }[] = FAKTORER.map((f) => ({ faktor: f.faktor, namn: f.rubrik }))
+
+/** Delfaktorerna per dimension, i provets ordning av faktorer. */
+const FACETT_ORDNING: Dimension[] = ['conscientiousness', 'extraversion', 'neuroticism', 'agreeableness', 'openness']
+
+/** Exempelkortet ur hela testet: öppenhet, låg. */
+const EXEMPELKORT = DIMENSION_TEXTS.openness.low
+
+/** Leverantörernas test, med längd enligt leverantören (siffrorna ur artiklarna). */
+const LEVERANTORER: { namn: string; text: string; tid: string; href: string; lank: string }[] = [
+  {
+    namn: 'MAP från Assessio',
+    text: 'Ett av de vanligaste personlighetstesten i svensk rekrytering, byggt på femfaktormodellen.',
+    tid: '20 till 40 minuter',
+    href: '/artiklar/map-test-personlighetstest',
+    lank: 'MAP-testet från Assessio',
+  },
+  {
+    namn: 'Alva Labs',
+    text: 'Kommer ofta i samma utskick som Alvas logiktest, och läses mot rollens kravprofil.',
+    tid: 'cirka 15 minuter',
+    href: '/artiklar/alva-labs-personlighetstest',
+    lank: 'Alva Labs personlighetstest',
+  },
+  {
+    namn: 'Aon och cut-e',
+    text: 'ADEPT-15 och cut-e:s personlighetsformulär, vanliga hos större arbetsgivare.',
+    tid: 'cirka 30 minuter',
+    href: '/artiklar/aon-cut-e-test',
+    lank: 'Aon och cut-e',
+  },
 ]
 
 /** Saras profil, exempel. Samma nivåer som exemplet på /verktyg/rekryteringstester. */
@@ -158,6 +236,8 @@ export default function PersonlighetstestSida() {
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web browser',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'SEK', description: 'Gratis, utan konto' },
+    isAccessibleForFree: true,
+    inLanguage: 'sv',
   }
 
   const faqSchema = {
@@ -183,8 +263,8 @@ export default function PersonlighetstestSida() {
 
       <Sida farg="tran" className="pt-sida">
         <Hjalte
-          // Baslinjen har ingen BreadcrumbList här; schemat ändras bara med SEO:s ja.
-          brodsmulorSchema={false}
+          // BreadcrumbList påslaget 2026-12-14 (plan personlighetstest 4.8, SEO).
+          brodsmulorSchema
           brodsmulor={[
             { name: 'Hem', href: '/' },
             { name: 'Verktyg', href: '/funktioner' },
@@ -297,6 +377,49 @@ export default function PersonlighetstestSida() {
           </div>
         </Lyft>
 
+        {/* Tillägg 2026-12-14, plan 4.2: exempel på påståenden i hela testet */}
+        <Sektion id="exempel-pastaenden">
+          <SektionHuvud
+            etikett="Så ser frågorna ut"
+            rubrik="Exempel på påståenden i testet"
+            varde="Här är fem påståenden ur hela testet, ett per faktor. Du tar ställning till varje påstående på samma femgradiga skala som i provet."
+          />
+          <div className="pt-exempel">
+            <table className="pt-tabell">
+              <thead>
+                <tr>
+                  <th scope="col">Påstående</th>
+                  <th scope="col">Faktor</th>
+                </tr>
+              </thead>
+              <tbody>
+                {EXEMPEL_PASTAENDEN.map((e) => (
+                  <tr key={e.id}>
+                    <td>{e.text}</td>
+                    <td>{e.faktor}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <ol className="pt-skalrad" aria-label="Skalan i testet">
+              {SKALA.map((s) => (
+                <li key={s.value}>
+                  <b>{s.value}</b>
+                  <span>{s.label}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="p3-text">
+              Hälften av påståendena är formulerade åt andra hållet, så att ett högt svar ger ett lägre värde på faktorn. Det är så testet ser om du
+              svarar konsekvent. Tänk på hur du är på jobbet, och ta första rimliga svaret.
+            </p>
+            <p className="p3-text">
+              Fler exempel, med vad det betyder om du instämmer, finns i{' '}
+              <Link href="/artiklar/personlighetstest-jobb-guide">guiden om personlighetstest vid rekrytering</Link>.
+            </p>
+          </div>
+        </Sektion>
+
         {/* Så fungerar det: stegen som väg med en bild var */}
         <Sektion id="sa-funkar-det">
           <SektionHuvud etikett="Från kryss till profil" rubrik="Så fungerar det" varde="Från tjugo kryss till en profil du kan ta med dig in i intervjun." />
@@ -341,6 +464,40 @@ export default function PersonlighetstestSida() {
               </li>
             ))}
           </ol>
+        </Sektion>
+
+        {/* Tillägg 2026-12-14, plan 4.3: femfaktormodellen */}
+        <Sektion id="big-five">
+          <SektionHuvud
+            etikett="Modellen"
+            rubrik="Bygger på femfaktormodellen (Big Five)"
+            varde="Femfaktormodellen beskriver personlighet på fem dimensioner med en skala, inte som typer. Det är samma modell som MAP och de flesta personlighetstest i svensk rekrytering bygger på."
+          />
+          <div className="pt-bigfive">
+            <p className="p3-text">
+              Varje faktor är en skala från låg till hög, och de flesta hamnar någonstans i mitten. Ingen ände är bättre än den andra. Det som avgör
+              i en rekrytering är hur profilen möter det rollen kräver.
+            </p>
+            <ul className="pt-bigfive-lista">
+              {BIG_FIVE.map((f) => (
+                <li key={f.namn}>
+                  <b>{f.namn}</b> ({f.engelska}): {f.text}.
+                </li>
+              ))}
+            </ul>
+            <p className="p3-text">
+              Påståendena i hela testet och i det fördjupade testet kommer från{' '}
+              <a href="https://ipip.ori.org/" rel="noopener" target="_blank">
+                International Personality Item Pool (IPIP)
+              </a>
+              , en samling påståenden för femfaktormodellen som är fri att använda för forskning, översatt till svenska av oss.
+            </p>
+            <p className="p3-text">
+              I forskningen heter den femte faktorn Neuroticism och mäter hur starkt du reagerar på påfrestningar. Vi visar samma skala vänd, som
+              Känslomässig stabilitet, så att ett högt värde betyder lugn under press. I provet står den kort som Stabilitet. Vill du läsa mer om
+              modellen finns den i <Link href="/artiklar/personlighetstest-jobb-guide">guiden om personlighetstest vid rekrytering</Link>.
+            </p>
+          </div>
         </Sektion>
 
         {/* De fem faktorerna läst mot en kravprofil som går att välja */}
@@ -431,6 +588,69 @@ export default function PersonlighetstestSida() {
           </article>
         </Sektion>
 
+        {/* Tillägg 2026-12-14, plan 4.4: vad resultatet säger. Läsningarna ur LASNING, korten ur DIMENSION_TEXTS. */}
+        <Sektion id="resultatet">
+          <SektionHuvud
+            etikett="Resultatet"
+            rubrik="Vad resultatet säger om dig"
+            varde="Provet visar ett bandord per faktor, aldrig poäng: hög, mitt emellan eller låg. Till varje bandord hör en mening om hur en rekryterare läser det. Här är alla femton."
+          />
+          <div className="pt-tabell-ram">
+            <table className="pt-tabell pt-las-tabell">
+              <thead>
+                <tr>
+                  <th scope="col">Faktor</th>
+                  <th scope="col">Hög</th>
+                  <th scope="col">Mitt emellan</th>
+                  <th scope="col">Låg</th>
+                </tr>
+              </thead>
+              <tbody>
+                {LAS_ORDNING.map((f) => (
+                  <tr key={f.faktor}>
+                    <th scope="row">{f.namn}</th>
+                    <td>{LASNING[f.faktor].high}</td>
+                    <td>{LASNING[f.faktor].mid}</td>
+                    <td>{LASNING[f.faktor].low}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="pt-resultat">
+            <div className="p3-kort">
+              <h3 className="p3-h3">I hela testet får du också</h3>
+              <p>
+                Hela testet med femtio påståenden visar ett tal av 100 per faktor. Varje faktor får ett kort med en rubrik och en beskrivning, dina
+                styrkor, det att vara medveten om och hur faktorn märks i arbetslivet. Du ser också profilen mot sex kravprofiler och får
+                intervjutips för just din profil.
+              </p>
+              <div className="pt-exkort" aria-label="Exempel på ett kort ur hela testet">
+                <em>Exempel: {DIMENSION_META.openness.name}, låg</em>
+                <b>{EXEMPELKORT.headline}</b>
+                <p>{EXEMPELKORT.description}</p>
+                <span>Styrkor</span>
+                <ul>
+                  {EXEMPELKORT.strengths.slice(0, 2).map((s) => (
+                    <li key={s}>{s}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div className="p3-kort">
+              <h3 className="p3-h3">I det fördjupade testet</h3>
+              <p>Det fördjupade testet delar varje faktor i sex delfaktorer, 30 totalt. Det ingår i {paketKort()}.</p>
+              <ul className="pt-facetter">
+                {FACETT_ORDNING.map((d) => (
+                  <li key={d}>
+                    <b>{DIMENSION_META[d].name}:</b> {DIMENSION_FACETER[d].map((f) => FACET_META[f].name).join(', ')}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Sektion>
+
         {/* Hela testet: tre steg i en trappa */}
         <Sektion>
           <div className="p3-vagg pt-femtio">
@@ -480,6 +700,47 @@ export default function PersonlighetstestSida() {
               </div>
             </div>
           </div>
+        </Sektion>
+
+        {/* Tillägg 2026-12-14, plan 4.5. Lydelsen godkänd av ägaren 2026-12-14. Bli upptäckt kontrollerad:
+            personlighetsdelen visas bara med eget samtycke (ConsentModal). */}
+        <Sektion id="det-har-sparas">
+          <div className="p3-kort pt-sparas">
+            <h2 className="p3-h2">Det här sparas, och det här ser ingen annan</h2>
+            <ul>
+              <li>Utan konto sparas svaren i sju dygn och raderas sedan.</li>
+              <li>Hämtar man provet till ett gratiskonto sparas profilen.</li>
+              <li>Hela testet sparas i kontot och kan göras om.</li>
+              <li>Ingen arbetsgivare ser resultatet, om man inte själv väljer Bli upptäckt.</li>
+            </ul>
+          </div>
+        </Sektion>
+
+        {/* Tillägg 2026-12-14, plan 4.6: leverantörernas test */}
+        <Sektion id="i-rekryteringen">
+          <SektionHuvud
+            etikett="I rekryteringen"
+            rubrik="Personlighetstestet du får i en rekrytering"
+            varde="Arbetsgivaren skickar sitt eget test. Här är de vanligaste i Sverige, med längd enligt leverantören."
+          />
+          <div className="pt-leverantorer">
+            {LEVERANTORER.map((l) => (
+              <div key={l.namn} className="p3-kort">
+                <h3 className="p3-h3">{l.namn}</h3>
+                <p>{l.text}</p>
+                <p>
+                  <b>Tid:</b> {l.tid}
+                </p>
+                <p>
+                  <Link href={l.href}>{l.lank}</Link>
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="p3-text pt-format">
+            Formatet är detsamma som i vårt prov: påståenden på en femgradig skala, utan rätt eller fel. Vårt test är inte leverantörernas test och
+            ger inte deras resultat, men du vänjer dig vid formatet.
+          </p>
         </Sektion>
 
         <Sektion luft="utan-topp">
