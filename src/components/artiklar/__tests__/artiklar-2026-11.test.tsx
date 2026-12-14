@@ -65,7 +65,7 @@ describe('CvOchBrevPar', () => {
     const text = mdx('cv-och-personligt-brev-samma-mall')
     const [a, b] = parFot().split(/(?<=\.) /)
     expect(a).toBe('Hos oss är mallarna Linne och Björk gratis för båda dokumenten.')
-    expect(b).toBe('Att ladda ner brevet ingår i Premium, oavsett om du väljer PDF eller Word.')
+    expect(b).toBe('Ett brev per konto laddar du ner gratis i Linne eller Björk, som PDF eller Word.')
     expect(text.split(a).length - 1).toBe(2)
     expect(text.split(b).length - 1).toBe(2)
   })

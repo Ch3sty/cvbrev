@@ -28,7 +28,7 @@ export const PAR_MALL_IDS = ['linne', 'bjork', 'kalksten', 'granit', 'kolumn', '
 
 /** FAQ 5 och 6 i artikeln, ordagrant (saas-lead 3.4): ändras FAQ ändras fotraden samtidigt. */
 export function parFot(): string {
-  return `Hos oss är mallarna ${BREV_GRATIS_NAMN} gratis för båda dokumenten. Att ladda ner brevet ingår i ${paketKort()}, oavsett om du väljer PDF eller Word.`
+  return `Hos oss är mallarna ${BREV_GRATIS_NAMN} gratis för båda dokumenten. Ett brev per konto laddar du ner gratis i ${BREV_GRATIS_NAMN.split(' och ').join(' eller ')}, som PDF eller Word.`
 }
 
 export function parMallar(): ParMall[] {
