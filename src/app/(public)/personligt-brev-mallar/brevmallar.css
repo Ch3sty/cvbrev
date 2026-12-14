@@ -148,6 +148,7 @@
   .pbm-art img { width: 100%; }
   .pbm-art div { padding: 4px 8px 0; }
   .pbm-art b { font-size: 18px; }
+}
 
 /* Grunden för sidans egna block (skissens .m-sida nollställer marginaler). */
 :where(.pbm-samma, .pbm-fyra, .pbm-fyra-fot, .pbm-artiklar, .pbm-guide) :where(h2, h3, p, ul, ol, figure) { margin: 0; padding: 0; }
