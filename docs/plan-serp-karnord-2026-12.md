@@ -82,10 +82,11 @@ Artikelsammanslagningar (avsnitt 4 B, C och E):
 - matrislogik-test-guide byggs om.
 - Avläsning 9 feb, helhet 23 feb.
 
+**Avgjort av ägaren 2026-12-14:** brevfunktionen och Jobbcoachens prompt ändras inte i den här planen.
+
 **Öppna beslut hos ägaren:**
 
 - Ska nedladdningen av Linne och Björk vara gratis, eller står den ärliga formuleringen kvar?
-- Ska Jobbcoachens prompt inleda med något konkret ur annonsen och skriva in när och var man nås i avslutningen?
 - Lydelsen om vad personlighetstestet sparar (punkt 4.5).
 - Titeltestet på hubben för rekryteringstester.
 
