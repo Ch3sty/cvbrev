@@ -95,9 +95,17 @@ Artikelsammanslagningar (avsnitt 4 B, C och E):
   Den sista meningen kontrolleras mot `src/app/dashboard/bli-upptackt` innan den publiceras.
 - **Titeltestet på hubben för rekryteringstester ändras.** Titeln får inte innehålla "logiktest". "Gratis logiktest" ägs av logiska-tester, som redan ligger på plats 13 till 17, och två sidor på samma ord vore att kannibalisera själva. Hubbens titel siktar på dess egna ord: rekryteringstester (643 visningar, plats 27), rekryteringstest, öva på rekryteringstester och begåvningstest gratis. Ägarskapet prövas igen vid avläsningen 9 feb.
 
+**Ägaren 2026-12-14, sista beslutsrundan:**
+
+1. **Nedladdning:** brevet får samma regel som CV, alltså en gratis nedladdning per konto i Linne och Björk. Underlaget finns i `docs/analys-nedladdning-kvot-2026-12-14.md`. Textfelet "Gratis, även som Word." i brevvisaren rättas så att det stämmer med den nya regeln.
+2. **Hubbens titel för rekryteringstester:** SEO-strategen bestämmer titel och tidpunkt. Förslaget står i `docs/seo-avstamning-2026-12-14.md`.
+3. **Studentbrevet** skrivs om från sommarjobb till extrajobb.
+4. **Granskare** på yrkessidorna är en av de befintliga författarna i `src/lib/authors.ts`.
+5. **Allt byggs i ett svep och pushas:** skisserna, yrkessidorna, brev- och CV-exemplen med struktur, titlar, bilder och alt-texter.
+
 **Öppet:**
 
-- **Nedladdning av brev i Linne och Björk.** Ägaren väntade sig att den skulle vara gratis inom kvoten. I koden kräver nedladdningen `letter_download` (Premium) i alla mallar (`src/app/api/letters/download/route.ts` rad 322), enligt `docs/plan-paket-och-onboarding.md` avsnitt 3 och konverteringsomgången i september: gratis att skapa, betalt att ta ut. Kvoten gäller att skriva brev. Att ändra det är ett prisbeslut och väntar på ägaren. Tills dess skriver galleriet ärligt: "gratis att skriva och spara, nedladdning ingår i Premium".
+- **Nedladdning av brev i Linne och Björk** (avgjort ovan, punkt 1; texten nedan är bakgrund). Ägaren väntade sig att den skulle vara gratis inom kvoten. I koden kräver nedladdningen `letter_download` (Premium) i alla mallar (`src/app/api/letters/download/route.ts` rad 322), enligt `docs/plan-paket-och-onboarding.md` avsnitt 3 och konverteringsomgången i september: gratis att skapa, betalt att ta ut. Kvoten gäller att skriva brev. Att ändra det är ett prisbeslut och väntar på ägaren. Tills dess skriver galleriet ärligt: "gratis att skriva och spara, nedladdning ingår i Premium".
 
 ## 0. Kort om kanoniska taggar
 
