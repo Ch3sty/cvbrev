@@ -131,7 +131,7 @@ export default function StilSida(p: StilSidaProps) {
                   return (
                     <li key={m.id} id={`mall-${m.id}`}>
                       <MallKortet mall={m} href={href} under={ARTIKEL.mallrad(gratis, m.word)} />
-                      <Link href={href} data-cta-klick={href} className="cvm-mall-knapp">
+                      <Link href={href} rel="nofollow" data-cta-klick={href} className="cvm-mall-knapp">
                         {gratis ? 'Fyll i gratis' : 'Prova med ditt CV'}
                       </Link>
                     </li>

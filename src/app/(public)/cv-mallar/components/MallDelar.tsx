@@ -67,7 +67,7 @@ export function ProvaLyft({ etikett, under }: { etikett: string; under?: ReactNo
 export function MallKortet({ mall, href, under }: { mall: MallKort; href: string; under?: ReactNode }) {
   const gratis = mall.niva === 'gratis'
   return (
-    <Link href={href} data-cta-klick={href} className={`cvm-mall ${gratis ? 'cvm-gratis' : ''}`.trim()}>
+    <Link href={href} rel="nofollow" data-cta-klick={href} className={`cvm-mall ${gratis ? 'cvm-gratis' : ''}`.trim()}>
       <MallMiniatyr id={mall.id} storlek="stor" format />
       <small>{under ?? mall.kort}</small>
     </Link>

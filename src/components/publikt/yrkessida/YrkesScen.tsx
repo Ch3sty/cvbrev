@@ -158,7 +158,7 @@ export default function YrkesScen({
             <p className="ys-vald-rad">
               <span>Vald mall</span> <b>{m.namn}</b>
             </p>
-            <a className="p3-knapp p3-knapp-bred" href={href} data-cta-klick={href}>
+            <a className="p3-knapp p3-knapp-bred" href={href} rel="nofollow" data-cta-klick={href}>
               {`Använd exemplet i ${m.namn}`}
             </a>
             <p className="ys-arlig">{arligRad(typ, m)}</p>
@@ -274,7 +274,7 @@ function MobilVal({
             Byt mall
           </button>
         </div>
-        <a className="p3-knapp p3-knapp-bred" href={href} data-cta-klick={href} tabIndex={synlig || oppen ? 0 : -1}>
+        <a className="p3-knapp p3-knapp-bred" href={href} rel="nofollow" data-cta-klick={href} tabIndex={synlig || oppen ? 0 : -1}>
           {`Använd exemplet i ${m.namn}`}
         </a>
       </div>
@@ -295,7 +295,7 @@ function MobilVal({
           </ul>
           <div className="ys-blad-fot">
             <p className="ys-arlig">{arligRad(typ, m)}</p>
-            <a className="p3-knapp p3-knapp-bred" href={href} data-cta-klick={href}>
+            <a className="p3-knapp p3-knapp-bred" href={href} rel="nofollow" data-cta-klick={href}>
               {`Använd exemplet i ${m.namn}`}
             </a>
           </div>
@@ -313,7 +313,7 @@ export function AnvandKnapp({ anvandBas, forval, mallar }: { anvandBas: string; 
   const m = mallar.find((x) => x.id === vald) ?? mallar[0]
   const href = anvandHref(anvandBas, m.id)
   return (
-    <a className="p3-knapp" href={href} data-cta-klick={href} data-primar="" id={HJALTE_KNAPP_ID}>
+    <a className="p3-knapp" href={href} rel="nofollow" data-cta-klick={href} data-primar="" id={HJALTE_KNAPP_ID}>
       {`Använd exemplet i ${m.namn}`}
     </a>
   )
