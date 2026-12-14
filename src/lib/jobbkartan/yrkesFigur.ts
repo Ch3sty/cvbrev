@@ -174,3 +174,69 @@ export function miniKarta(): MiniKarta {
   }
   return miniCache
 }
+
+/* ------------------------------------------------------------ Talen per yrke */
+
+/**
+ * Datablocket på yrkessidorna (SEO-avstämningen 2026-12-14, 5.3): hur många som
+ * arbetar i yrket, de största länen, andelen kvinnor och män och medellönen när
+ * yrket är en enda kod. Allt ur samma SCB-filer som kartan, senaste året.
+ * Antalet lediga jobb per yrke finns inte i Jobbkartans data (bara per län), så
+ * det visas inte.
+ */
+export interface YrkesTal {
+  plural: string
+  /** Anställda i hela landet, med mellanslag som tusentalsavgränsare. */
+  antal: string
+  /** De tre län där flest arbetar i yrket, med antal. */
+  storstaLan: { namn: string; antal: string }[]
+  /** Andel kvinnor och män i procent, heltal. */
+  kvinnor: number
+  man: number
+  lon: { kr: string; ar: string } | null
+  /** Året i yrkesregistret. */
+  ar: string
+  /** Dagen då datan hämtades från SCB. */
+  hamtad: string
+  href: string
+}
+
+export function yrkesTal(slug: string): YrkesTal | null {
+  const k = YRKES_KOPPLING[slug]
+  if (!k) return null
+  const filer = k.koder.map((kod) => YRKESFILER[kod])
+  if (filer.some((f) => !f)) return null
+  const LAN = OVERSIKT.lanKoder
+  const AR = OVERSIKT.ar.length
+  const A = AR - 1
+  const perLan = LAN.map((kod, i) => ({ kod, n: filer.reduce((s, f) => s + (f.lan[i * AR + A] || 0), 0) }))
+  const tot = perLan.reduce((s, l) => s + l.n, 0)
+  if (!tot) return null
+  const man = filer.reduce((s, f) => s + (f.kon?.[0] || 0), 0)
+  const kv = filer.reduce((s, f) => s + (f.kon?.[1] || 0), 0)
+  const konTot = man + kv
+  let lon: YrkesTal['lon'] = null
+  const f0 = filer[0]
+  if (filer.length === 1 && f0.lon) {
+    const se = OVERSIKT.lonRegioner.indexOf('SE')
+    for (let ai = OVERSIKT.lonAr.length - 1; ai >= 0 && !lon; ai--) {
+      const v = f0.lon[se]?.[ai]
+      if (v > 0) lon = { kr: fmt(v), ar: OVERSIKT.lonAr[ai] }
+    }
+  }
+  const fig = yrkesFigur(slug)
+  return {
+    plural: k.plural,
+    antal: fmt(tot),
+    storstaLan: [...perLan]
+      .sort((a, b) => b.n - a.n)
+      .slice(0, 3)
+      .map((l) => ({ namn: OVERSIKT.lanNamn[l.kod], antal: fmt(l.n) })),
+    kvinnor: konTot ? Math.round((kv / konTot) * 100) : 0,
+    man: konTot ? 100 - Math.round((kv / konTot) * 100) : 0,
+    lon,
+    ar: OVERSIKT.ar[A],
+    hamtad: OVERSIKT.hamtad,
+    href: fig?.href ?? '/jobbkartan',
+  }
+}

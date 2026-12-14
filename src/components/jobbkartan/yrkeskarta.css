@@ -77,3 +77,6 @@
   .yk-ramp { grid-column: 1 / -1; order: -1; display: flex; }
   .yk-ramp i { flex: 1; width: auto; }
 }
+
+/* Utan karta (inget län sticker ut): talen tar hela bredden. */
+.yk-g.yk-utan-karta { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'huvud' 'kropp' 'fot'; }

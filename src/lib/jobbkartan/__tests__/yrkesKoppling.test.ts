@@ -3,7 +3,7 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { CV_GALLERI, BREV_GALLERI } from '@/app/(public)/exempel/components/galleri-data'
 import { YRKES_KOPPLING, YRKESFILER } from '../yrkesKoppling'
-import { miniKarta, yrkesFigur } from '../yrkesFigur'
+import { miniKarta, yrkesFigur, yrkesTal } from '../yrkesFigur'
 import { OVERSIKT } from '../data'
 
 const index = JSON.parse(
