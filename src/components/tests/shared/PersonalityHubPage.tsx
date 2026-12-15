@@ -317,7 +317,7 @@ export default function PersonalityHubPage({
               <h2 className="text-kort text-ink-1">Så läser du din profil</h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-2">{config.levelBlurb}</p>
               <p className="mt-3 text-sm leading-relaxed text-ink-2">
-                Det finns inga rätt svar och ingen poäng. Du får en profil på fem dimensioner och en beskrivning av hur en rekryterare brukar
+                Det finns inga rätt svar och ingen poäng. Du får din profil i fem personlighetsdrag och en beskrivning av hur en rekryterare brukar
                 läsa den.
               </p>
             </section>

@@ -478,7 +478,7 @@ export const TEST_CONFIGS: TestConfig[] = [
     title: 'Personlighetstest',
     description: 'Femtio påståenden om hur du är. Du får en profil, inte ett betyg.',
     levelBlurb:
-      'Big Five på fem dimensioner. Svara som du faktiskt är, inte som du tror att en rekryterare vill ha det, annars blir profilen oanvändbar för dig.',
+      'Testet mäter fem personlighetsdrag. Svara som du faktiskt är, inte som du tror att en rekryterare vill ha det, annars blir profilen oanvändbar för dig.',
     api: '/api/personalityTest',
     startBody: { testType: 'personlighet-grund' },
     sessionQuery: 'testType=personlighet-grund',
@@ -496,7 +496,7 @@ export const TEST_CONFIGS: TestConfig[] = [
     title: 'Personlighetstest Fördjupat',
     description: 'Etthundratjugo påståenden som bryter ner varje dimension i facetter.',
     levelBlurb:
-      'Samma fem dimensioner, men uppdelade i facetter. Två personer med samma grundprofil kan skilja sig helt här, och det är den skillnaden en rekryterare läser.',
+      'Samma fem personlighetsdrag, men vart och ett delat i sex mindre delar. Två personer med samma resultat kan skilja sig här, och det är den skillnaden en rekryterare läser.',
     api: '/api/personalityTest',
     startBody: { testType: 'personlighet-avancerad' },
     sessionQuery: 'testType=personlighet-avancerad',
