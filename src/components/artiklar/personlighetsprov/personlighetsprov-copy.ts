@@ -1,19 +1,25 @@
 /**
- * All text i personlighetsprovet, ordagrant ur copytabellen i
- * docs/design/rod-trad-prov-2026-09-24.html (avsnitten "Personlighetsprovet
- * (publikt)" och "Sidan /verktyg/personlighetstest").
+ * All text i Personlighetstest Snabbtest, ordagrant ur textfacit
+ * docs/design/personlighet-resultat-2026-12-15/copy-personlighet-2026-12-15.md
+ * (B0, B1, B2) och den godkända skissen (skiss-personlighet-resultat-
+ * 2026-12-15.html, sektion B), där skissen gäller när de skiljer sig.
+ * Provets mekanik (räknaren, felen, kvoten) står kvar ur
+ * docs/design/rod-trad-prov-2026-09-24.html.
  *
- * Påståendena och de femton faktormeningarna är innehåll och bor i
- * src/lib/personlighet/. Svenska facktermer, vi-form, inga talstreck.
+ * Påståendena, rubrikerna per läge och rekryterarraderna är innehåll och
+ * bor i src/lib/personlighet/. Svenska facktermer, vi-form, inga
+ * talstreck, inga tal av 100. Big Five nämns inte här.
  */
 
 export const ANTAL = 20
 
 export const COPY = {
-  eyebrow: 'Personlighetstestet',
+  /** Panelens huvud i artiklarna (på verktygssidan står sidans h1 i stället). */
+  eyebrow: 'Personlighetstest Snabbtest',
   rubrik: 'Se vad rekryteraren läser ut av dig',
-  ingress:
-    'Tjugo påståenden, ungefär två minuter. Du får en profil på de fem faktorerna och en rad per faktor om hur en rekryterare läser den.',
+  /** B0: ingången före påstående 1. */
+  ingang: '20 påståenden, ungefär tre minuter. Du ser direkt var du skiljer dig mest från andra jobbsökare. Din färg och ditt djur räknas fram ur samma svar och syns när du skapar ett gratiskonto.',
+  ingangBild: 'Tjugo kort, tre minuter och fyra djur bakom ett frågetecken',
   steg: {
     raknare: (n: number) => `Påstående ${n} av ${ANTAL}`,
     hoger: 'Inga rätt eller fel',
@@ -30,48 +36,55 @@ export const COPY = {
   sparas: 'Svar sparas i panelen',
   fotnot: 'Inget konto behövs. Svaren sparas i sju dagar så att du kan hämta hela tolkningen.',
   laddar: { rubrik: 'Vi räknar ihop din profil', meta: 'Tar en sekund.' },
-  resultat: {
-    eyebrow: 'Din profil',
-    titel: 'Fem faktorer, 1 till 5',
-    tydligast: 'Ditt tydligaste drag',
-    iArbetet: 'I arbetet',
-    lasning: 'Det rekryteraren läser ut',
-    andra: (n: string) => `Dina ${n} andra drag`,
-    enRad: 'En rad per faktor',
-  },
-  /** Omgång 3: provets huvud och raden ovanför skalan på telefonen (samma som i det inloggade testet). */
-  typ: 'Personlighet',
+  /** Provets huvud och raden ovanför skalan på telefonen. */
+  typ: 'Personlighetstest Snabbtest',
   fraga: 'Hur väl stämmer det på dig?',
-  segment: (n: number) => `${n} av 5`,
-  last: {
-    kravprofiler: 'Så läses din profil mot sex vanliga kravprofiler',
-    intervju: 'Det du kan säga på intervjun, faktor för faktor',
-    omvanda: 'De tio påståendena som var omvända, och hur konsekvent du svarade',
-    sr: 'Du ser hela tolkningen när du skapat ett konto.',
-  },
-  sparr: {
-    eyebrow: 'Hela tolkningen',
-    rubrik: 'Se vad rekryteraren läser ut av hela profilen',
-    text: 'Med ett gratiskonto sparar vi profilen inför intervjun, och hela testet med 50 påståenden ingår.',
-    knapp: 'Skapa konto gratis',
+  /** B1: toppen, det suddade färgkortet och de fem personlighetsdragen. */
+  resultat: {
+    namn: 'Personlighetstest Snabbtest',
+    under: '20 påståenden · utan konto',
+    eyebrow: 'Det här utmärker dig, troligen',
+    text: 'En första bild ur 20 svar. Med 30 svar till blir den säker.',
+    fargEy: 'Din färg och ditt djur är framräknade',
+    fargKlar: 'Syns med ett gratiskonto',
+    dragRubrik: 'Dina fem personlighetsdrag, troligen',
+    dragUnder: 'Inget läge är bättre än ett annat.',
+    stickerUt: 'Sticker ut',
     /**
-     * De låsta raderna (omgång 3). Sanna mot /dashboard/intervju/profil/[token]
-     * efter claim: kravtabellen (KRAVPROFILER), intervjupunkterna (en per
-     * faktor) och de tio omvända påståendena med konsekvensen.
+     * Jämförelsen ska vara sann (samordnarens avgörande 2026-12-15): normen
+     * bygger på svenska svar på ett liknande test, justerade för jobbsökare,
+     * och vägs månad för månad samman med våra egna användares svar.
      */
-    lasta: {
-      krav: { titel: (n: string) => `Profilen mot ${n} kravprofiler`, text: 'Hur dina drag möter kraven i ekonomi, sälj, vård, IT, ledarskap och lager.' },
-      intervju: { titel: 'Vad du kan säga på intervjun', text: 'Ett råd per drag, med exemplet rekryteraren lyssnar efter.' },
-      omvanda: { titel: 'Dina omvända påståenden', text: 'Vilka tio som var omvända och hur konsekvent du svarade.' },
-    },
-    villkor: 'Inget kreditkort. Avsluta när du vill.',
+    bandet:
+      'Det orange bandet visar var du troligen ligger. Med 20 påståenden är det brett, därför står det "troligen". Vi jämför med hur jobbsökare brukar svara: svenska svar på ett liknande test och våra egna användares svar.',
+    matare: (namn: string) => `${namn}: ditt läge jämfört med hur jobbsökare brukar svara`,
+  },
+  /** B2: förhandsvisningen efter de fem personlighetsdragen. */
+  sparr: {
+    eyebrow: 'Nästa steg: Personlighetstest',
+    rubrik: 'Svara på 30 till, så får du ett resultat du kan lita på',
+    framsteg: { aria: '20 av 50 påståenden besvarade', vanster: '20 klara', hoger: '30 kvar, ungefär fyra minuter' },
+    fargEy: 'Din färg och ditt djur',
+    fargKlar: 'Framräknade ur dina svar. Syns direkt när du skapat kontot.',
+    fragaEy: 'En fråga du sannolikt får på intervjun, ur dina egna svar',
+    fragaAria: 'Frågan syns med konto',
+    jobbEy: 'Jobb där din profil kan vara en styrka',
+    jobbAria: 'Bedömningen syns med konto',
+    spannEy: 'Säkrare svar med 30 påståenden till',
+    spannNu: 'Nu',
+    spannMed: 'Med konto',
+    knapp: 'Skapa gratiskonto och se din färg och ditt djur',
+    foljer: 'Dina 20 svar följer med. Du fortsätter på påstående 21 av 50.',
+    exempel: 'Se ett exempel på rapporten',
     igen: 'Gör om provet',
   },
+  /** Inloggad: provet ägs direkt, färgen och fortsättningen ligger i kontot. */
   inloggad: {
-    rubrik: 'Profilen ligger i ditt konto',
-    text: 'Där finns hela tolkningen, och hela testet med 50 påståenden.',
-    knapp: 'Se hela tolkningen',
+    knapp: 'Se din färg och ditt djur',
   },
+  /** Kvotens spärr. */
+  kvotKnapp: 'Skapa konto gratis',
+  kvotVillkor: 'Inget kreditkort. Avsluta när du vill.',
   fel: {
     server: {
       rubrik: 'Vi kunde inte räkna ihop profilen just nu',
@@ -88,6 +101,13 @@ export const COPY = {
     ip: 'Tre prov på ett dygn räcker för en profil. Med ett gratiskonto gör du hela testet med 50 påståenden och sparar resultatet.',
   },
 } as const
+
+/**
+ * Exempelrapporten öppnas från snabbtestets resultat (skissen B2, surface
+ * snabbtest_resultat). Fram till visningen i P5 finns: publika sidans
+ * avsnitt om resultatet.
+ */
+export const EXEMPEL_HREF = '/verktyg/personlighetstest#resultatet'
 
 /** Sidan /verktyg/personlighetstest. */
 export const SIDA = {

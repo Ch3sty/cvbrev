@@ -13,6 +13,10 @@ import { getUserScope } from '@/lib/supabase/premiumAccess'
 import { scopeHasFeature, type Feature } from '@/lib/access/features'
 import { testSkrivKlient } from '@/lib/tests/skrivKlient'
 import { avgorStartlage, type Startlage } from '@/lib/personlighet/startlage'
+import { hamtaNorm } from '@/lib/personlighet/norm.server'
+import { raknaProv } from '@/lib/personlighet/resultat'
+import { fargNyckel } from '@/lib/personlighet/farg'
+import type { Farg } from '@/lib/personlighet/typer'
 import type { BigFiveScores, FacetScores, PersonalityTestType } from './types'
 
 /** Ett avslutat försök på startskärmen. */
@@ -37,23 +41,46 @@ export interface PersonlighetStartlage {
    * avsnitt 4.3 punkt 2). Snabbtestets lägen bara för grundtestet.
    */
   lage: Startlage | 'last'
-  /** Kontots senaste hämtade prov (bara grundtestet), för B3 och fortsättningen. */
-  snabbtest: { token: string; created_at: string } | null
+  /**
+   * Kontots senaste hämtade prov (bara grundtestet), för B3 och
+   * fortsättningen. Färgen bara i läget fran_snabbtest: kontot finns, så
+   * den får visas ("troligen", skissen B3). Poängen lämnar aldrig servern.
+   */
+  snabbtest: { token: string; created_at: string; farg?: Farg | 'mittemellan'; z?: number } | null
 }
 
+type ProvRad = { token: string; created_at: string; scores: BigFiveScores | null }
+
 /** Kontots senaste hämtade snabbtest. Tabellen läses bara med admin-klienten. */
-async function senasteProv(userId: string): Promise<{ token: string; created_at: string } | null> {
+async function senasteProv(userId: string): Promise<ProvRad | null> {
   try {
     const { data } = await testSkrivKlient()
       .from('anon_personality_samples')
-      .select('token, created_at')
+      .select('token, created_at, scores')
       .eq('claimed_by', userId)
       .order('created_at', { ascending: false })
       .limit(1)
       .maybeSingle()
-    return (data as { token: string; created_at: string } | null) ?? null
+    return (data as ProvRad | null) ?? null
   } catch {
     return null
+  }
+}
+
+/**
+ * Provets färg mot provnormen, som snabbtestet räknade den (spec 3.6), och
+ * z för det personlighetsdrag som sticker ut mest: punkten i bilden av
+ * bandet efter 20 och 50 (H4).
+ */
+async function provFarg(prov: ProvRad): Promise<{ farg?: Farg | 'mittemellan'; z?: number }> {
+  if (!prov.scores) return {}
+  try {
+    const norm = await hamtaNorm(testSkrivKlient() as never, 'prov')
+    const r = raknaProv(prov.scores, norm)
+    const z = Object.values(r.drag).reduce((a, d) => (Math.abs(d.z) > Math.abs(a) ? d.z : a), 0)
+    return { farg: fargNyckel(r.farg), z: Math.round(z * 10) / 10 }
+  } catch {
+    return {}
   }
 }
 
@@ -97,7 +124,14 @@ export async function lasPersonlighetStart(
     }
     const last = kravs ? !scopeHasFeature(scope, kravs) : false
     const lage = last ? 'last' : avgorStartlage({ prov: snabbtest, sessioner: rader, pagaende: pagaende !== null })
-    return { forsok, pagaende, last, lage, snabbtest }
+    const prov = snabbtest
+      ? {
+          token: snabbtest.token,
+          created_at: snabbtest.created_at,
+          ...(lage === 'fran_snabbtest' ? await provFarg(snabbtest) : {}),
+        }
+      : null
+    return { forsok, pagaende, last, lage, snabbtest: prov }
   } catch (e) {
     // Next signalerar dynamisk rendering med ett fel; det får inte sväljas.
     unstable_rethrow(e)

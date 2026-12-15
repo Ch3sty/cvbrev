@@ -805,6 +805,23 @@ export interface AnalyticsEvents {
   cv_review_viewed: { tier: 'free' | 'premium'; cv_id: string; har_forslag: boolean }
   /** Hämtningen av Jobbcoachens förslag startade (servern tog emot den). forsta_gangen: kontot hade inga hämtade förslag förut. */
   cv_suggestions_fetched: { tier: 'free' | 'premium'; cv_id: string; forsta_gangen: boolean; kalla: 'genomgang' | 'ditt_cv' }
+  /* Personlighetstestets nya resultat (docs/plan-personlighet-resultat-2026-12.md 6.7). */
+  /**
+   * Ett personlighetsresultat visades. antal 20 är snabbtestet (P2), som
+   * aldrig bär farg_typ: färgen lämnar inte servern före kontot.
+   */
+  personality_result_viewed: {
+    antal: 20 | 50 | 120
+    version: string
+    farg_typ?: 'ren' | 'tva' | 'mittemellan'
+    nara_grans?: number
+    slug?: string
+  }
+  /** Startskärmen för ett personlighetstest visades, med läget (P2, P4). */
+  personality_start_viewed: {
+    lage: 'ny' | 'fran_snabbtest' | 'snabbtest_gammal' | 'pagaende' | 'klar' | 'last'
+    test: 'personlighet-grund' | 'personlighet-avancerad'
+  }
 }
 
 /** Det betalvagg_visad och betalvagg_i_bild bär. */

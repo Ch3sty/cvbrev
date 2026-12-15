@@ -54,6 +54,8 @@ function fakeAdmin() {
         select: () => b,
         eq: () => b,
         is: () => b,
+        order: () => b,
+        limit: () => b,
         single: () => Promise.resolve(svar()),
         maybeSingle: () => Promise.resolve(svar()),
         then: (res: (v: unknown) => unknown, rej?: (e: unknown) => unknown) => Promise.resolve({ data: null, error: null }).then(res, rej),
@@ -86,9 +88,16 @@ vi.mock('@/lib/tests/anon-session', async (orig) => ({
   ...(await orig<typeof import('@/lib/tests/anon-session')>()),
   getAnonSession: async () => db.anonSession,
 }))
+// Claim: anspråket prövas i smakprov-rad; här bara vart det leder.
+vi.mock('@/lib/personlighet/smakprov-rad', () => ({
+  hamtaEllerGorAnsprak: async (_a: unknown, token: string) => (db.user ? { token, source_slug: 'map-test-personlighetstest' } : null),
+}))
+vi.mock('@/lib/activation-tracking', () => ({ logActivityServer: async () => {} }))
 
 import { POST as testSession } from '@/app/api/public/test-session/route'
 import { POST as personlighetsprov } from '@/app/api/public/personlighetsprov/route'
+import { POST as personlighetsprovClaim } from '@/app/api/public/personlighetsprov/claim/route'
+import { FARGER, MITTEMELLAN, FRAGOR } from '@/lib/personlighet/innehall'
 import { hamtaProvResultat } from '@/lib/tests/prov-resultat.server'
 import { artikelUppgift, valjProv, genomgaProv, rattaSvar } from '@/lib/tests/prov-typer.server'
 import { SMAKPROV_PASTAENDEN } from '@/lib/personlighet/smakprov-pastaenden'
@@ -222,26 +231,79 @@ describe('POST /api/public/personlighetsprov', () => {
     slug: 'map-test-personlighetstest',
   })
 
-  it('besökaren: profilen utan råpoäng, kravprofiler eller href', async () => {
-    const t = '44444444-5555-4666-8777-888888888888'
-    const res = await personlighetsprov(req(kropp(t)))
-    expect(res.status).toBe(200)
-    const data = await res.json()
-    expect(Object.keys(data).sort()).toEqual(['expiresAt', 'faktorer', 'lockedCounts', 'mening', 'token'])
-    expect(data.token).toBe(t)
-    expect(data.faktorer).toHaveLength(5)
-    for (const f of data.faktorer) expect(Object.keys(f).sort()).toEqual(['band', 'bandOrd', 'key', 'lasning', 'namn', 'segment'])
-    // lockedCounts är bara antal platshållarrader; inga poäng och inga listor med innehåll.
-    expect(data.lockedCounts).toEqual({ krav: 6, intervju: 5, omvanda: 3 })
-    expect(JSON.stringify(data)).not.toMatch(/"scores"|"raw|"answers"/i)
+  /** Svar som ger utslag: omväxlande ytterlägen, så att något sticker ut. */
+  const spridd = (token: string) => ({
+    ...kropp(token),
+    answers: SMAKPROV_PASTAENDEN.map((p, i) => ({ id: p.id, value: [5, 1, 5, 2, 4][i % 5] })),
   })
 
-  it('inloggad: href till profilen', async () => {
+  /** Allt som skulle avslöja färgen, djuret, en hel fråga eller ett yrkesutfall. */
+  function lasta(data: unknown): string[] {
+    const text = JSON.stringify(data)
+    const fynd: string[] = []
+    for (const f of Object.values(FARGER)) for (const s of [f.namn, f.typnamn, f.djur, f.djurObestamd, f.kort]) if (text.includes(s)) fynd.push(s)
+    for (const s of [MITTEMELLAN.typnamn, MITTEMELLAN.djur]) if (text.includes(s)) fynd.push(s)
+    for (const drag of Object.values(FRAGOR.drag)) for (const sida of Object.values(drag)) for (const q of sida) if (text.includes(q.text)) fynd.push(q.text)
+    if (/"(farg|djur|inslag|zE|zA|typ|utfall|svarRedoFras|ouppfyllda|krav|scores|answers)"/.test(text)) fynd.push('nyckel')
+    if (/En styrka här|Ha ett svar redo/.test(text)) fynd.push('utfall')
+    return fynd
+  }
+
+  it.each([
+    ['jämna svar', kropp('44444444-5555-4666-8777-888888888888')],
+    ['spridda svar', spridd('44444444-5555-4666-8777-888888888889')],
+  ])('besökaren, %s: tre lägen, inga låsta fält, ingen färg och inget djur', async (_n, k) => {
+    const res = await personlighetsprov(req(k))
+    expect(res.status).toBe(200)
+    const data = await res.json()
+    expect(Object.keys(data).sort()).toEqual(['band', 'drag', 'expiresAt', 'fargDold', 'fraga', 'rubrik', 'token', 'yrken'])
+    expect(data.token).toBe(k.token)
+    expect(data.fargDold).toBe(true)
+    expect(data.rubrik).toMatch(/^Troligen /)
+    expect(data.drag).toHaveLength(5)
+    for (const d of data.drag) {
+      expect(Object.keys(d).sort()).toEqual(['key', 'namn', 'niva', 'nivaOrd', 'polord', 'rad', 'stickerUt', 'undertext', 'z'])
+      expect(['troligenMindre', 'troligenSomDeFlesta', 'troligenMer']).toContain(d.niva)
+      expect(d.nivaOrd).toMatch(/^Troligen /)
+      expect(d.rad).toMatch(/^Kan läsas som /)
+    }
+    // Frågan: högst fyra ord och antalet ord, aldrig hela.
+    if (data.fraga) {
+      expect(Object.keys(data.fraga).sort()).toEqual(['antalOrd', 'borjan'])
+      expect(data.fraga.borjan.split(/\s+/).length).toBeLessThanOrEqual(4)
+      expect(data.fraga.antalOrd).toBeGreaterThan(4)
+    }
+    // Tre yrkesområden, bara namnen.
+    expect(data.yrken).toHaveLength(3)
+    for (const y of data.yrken) expect(typeof y).toBe('string')
+    expect(lasta(data)).toEqual([])
+    expect(JSON.stringify(data)).not.toMatch(/av 100|%/)
+    expect(data.href).toBeUndefined()
+  })
+
+  it('spridda svar: något sticker ut, med chip i listan och i rubriken', async () => {
+    const data = await (await personlighetsprov(req(spridd('44444444-5555-4666-8777-88888888888a')))).json()
+    const ut = data.drag.filter((d: { stickerUt: boolean }) => d.stickerUt)
+    expect(ut.length).toBeGreaterThan(0)
+    expect(ut.length).toBeLessThanOrEqual(3)
+    // De som sticker ut står först.
+    expect(data.drag.slice(0, ut.length).every((d: { stickerUt: boolean }) => d.stickerUt)).toBe(true)
+  })
+
+  it('inloggad: href till startskärmen med provet, fortfarande utan färg', async () => {
     db.user = { id: 'user-1' }
     const t = '55555555-6666-4777-8888-999999999999'
     const data = await (await personlighetsprov(req(kropp(t)))).json()
-    expect(typeof data.href).toBe('string')
-    expect(data.href).toContain(t)
+    expect(data.href).toBe(`/dashboard/tester/personlighet-grund?fran=${t}`)
+    expect(lasta(data)).toEqual([])
+  })
+
+  it('claim leder till startskärmen för personlighetstestet', async () => {
+    db.user = { id: 'user-1' }
+    const t = '55555555-6666-4777-8888-99999999999a'
+    const res = await personlighetsprovClaim(req({ token: t }))
+    expect(res.status).toBe(200)
+    expect(await res.json()).toEqual({ redirect: `/dashboard/tester/personlighet-grund?fran=${t}` })
   })
 
   it('ogiltig kropp (fel antal svar) ger 400', async () => {

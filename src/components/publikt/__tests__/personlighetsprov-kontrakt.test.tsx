@@ -35,19 +35,33 @@ function json(status: number, data: unknown) {
   return Promise.resolve({ ok: status >= 200 && status < 300, status, json: () => Promise.resolve(data) } as Response)
 }
 
+/** Serverns svar i P2:s form (prov-svar.ts). */
 function profil(token: string, href?: string) {
-  const f = (key: string, namn: string) => ({ key, namn, band: 'mitt', bandOrd: 'I mitten', segment: 3, lasning: 'En läsning.' })
+  const f = (key: string, namn: string, z: number, stickerUt: boolean) => ({
+    key,
+    namn,
+    undertext: 'Undertext',
+    niva: stickerUt ? 'troligenMer' : 'troligenSomDeFlesta',
+    nivaOrd: stickerUt ? 'Troligen mer något' : 'Troligen som de flesta',
+    z,
+    polord: { mindre: 'Mindre', mer: 'Mer' },
+    stickerUt,
+    rad: 'Kan läsas som någon.',
+  })
   return {
     token,
-    mening: 'Du är en sådan som rekryteraren läser som stabil.',
-    faktorer: [
-      f('openness', 'Öppenhet'),
-      f('conscientiousness', 'Samvetsgrannhet'),
-      f('extraversion', 'Extraversion'),
-      f('agreeableness', 'Vänlighet'),
-      f('stability', 'Stabilitet'),
+    rubrik: 'Troligen omtänksam',
+    drag: [
+      f('agreeableness', 'Vänlighet', 1.1, true),
+      f('openness', 'Öppenhet', 0.3, false),
+      f('conscientiousness', 'Samvetsgrannhet', 0.2, false),
+      f('extraversion', 'Utåtriktning', -0.1, false),
+      f('stability', 'Stabilitet', 0, false),
     ],
-    lockedCounts: { krav: 6, intervju: 5, omvanda: 3 },
+    band: { nu: 1.05, med50: 0.74 },
+    fargDold: true,
+    fraga: { borjan: 'Berätta om en gång', antalOrd: 12 },
+    yrken: ['Pedagogik', 'Hantverk', 'Naturbruk'],
     expiresAt: href ? null : '2026-11-27T00:00:00Z',
     ...(href ? { href } : {}),
   }
@@ -103,6 +117,14 @@ describe.each<[string, string]>([
     expect(document.querySelectorAll('h1, h2, h3')).toHaveLength(0)
     expect(document.querySelector('[data-cta-position]')).toBeNull()
 
+    // B0: ingångsraden står före påstående 1 och säger att färgen och djuret syns med ett gratiskonto.
+    const ingang = document.querySelector<HTMLElement>('[data-ingang]')!
+    const forsta = document.querySelector<HTMLElement>('[data-pastaende]')!
+    expect(ingang).not.toBeNull()
+    expect(ingang.textContent).toContain('20 påståenden, ungefär tre minuter.')
+    expect(ingang.textContent).toContain('syns när du skapar ett gratiskonto')
+    expect(ingang.compareDocumentPosition(forsta) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+
     await svaraAlla(4)
     await vanta(600)
     await waitFor(() => expect(handelse('sample_completed')).toHaveLength(1), { timeout: 3000 })
@@ -128,6 +150,10 @@ describe.each<[string, string]>([
     const gate = document.querySelector<HTMLAnchorElement>('a[data-cta="personlighetsprov-gate"]')
     expect(gate).not.toBeNull()
     expect(gate!.getAttribute('href')).toBe(`/register?personlighet=${body.token}`)
+    expect(gate!.textContent).toBe('Skapa gratiskonto och se din färg och ditt djur')
+    expect(document.body.textContent).toContain('Dina 20 svar följer med. Du fortsätter på påstående 21 av 50.')
+    expect(document.querySelector('[data-ingang]')).toBeNull()
+    expect(handelse('personality_result_viewed')).toEqual([{ antal: 20, version: 'prov', slug }])
     expect(document.querySelectorAll('h1, h2, h3')).toHaveLength(0)
     gate!.addEventListener('click', (e) => e.preventDefault())
     fireEvent.click(gate!)
@@ -135,15 +161,15 @@ describe.each<[string, string]>([
   }, 15000)
 })
 
-it('inloggad: länken till profilen med data-cta="personlighetsprov-konto", ingen spärr och ingen väntande token', async () => {
-  svar = (body) => json(200, profil(body.token, `/dashboard/intervju/profil/${body.token}`))
+it('inloggad: länken till startskärmen med data-cta="personlighetsprov-konto", ingen spärr och ingen väntande token', async () => {
+  svar = (body) => json(200, profil(body.token, `/dashboard/tester/personlighet-grund?fran=${body.token}`))
   render(<Personlighetsprov slug="map-test-personlighetstest" />)
   await svaraAlla(2)
   await vanta(600)
   await waitFor(() => expect(handelse('sample_completed')).toHaveLength(1), { timeout: 3000 })
   const body = JSON.parse(String((fetchMock.mock.calls[0] as [string, RequestInit])[1].body))
   const konto = document.querySelector<HTMLAnchorElement>('a[data-cta="personlighetsprov-konto"]')
-  expect(konto?.getAttribute('href')).toBe(`/dashboard/intervju/profil/${body.token}`)
+  expect(konto?.getAttribute('href')).toBe(`/dashboard/tester/personlighet-grund?fran=${body.token}`)
   expect(document.querySelector('a[data-cta="personlighetsprov-gate"]')).toBeNull()
   expect(handelse('signup_gate_shown')).toHaveLength(0)
   expect(sessionStorage.getItem('jc_pending_personlighet')).toBeNull()

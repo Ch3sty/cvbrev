@@ -1,15 +1,17 @@
 /**
  * POST /api/public/personlighetsprov
  *
- * Personlighetsprovet i artiklarna och på /verktyg/personlighetstest
- * (docs/design/rod-trad-prov-spec-2026-09-24.md, avsnitt 5). Besökaren
- * skickar tjugo svar och får profilen: en mening och fem faktorer med
- * bandord, segment och en läsning i rekryterarens perspektiv.
+ * Personlighetstest Snabbtest i artiklarna och på /verktyg/personlighetstest
+ * (docs/plan-personlighet-resultat-2026-12.md P2, skissen B1 och B2).
+ * Besökaren skickar tjugo svar och får en första bild: tre lägen med
+ * "troligen" mot provnormen, mätarens punkt och band, de som sticker ut, en
+ * rekryterarrad per personlighetsdrag, frågan som fyra ord och tre
+ * yrkesområdesnamn utan bedömning (provSvar).
  *
  * Ren beräkning, ingen modell. Omvändningen görs här med motorns
- * computeScores och lämnar aldrig servern: svaret innehåller inga råpoäng,
- * ingen faktor per påstående och inga kravprofiler. Allt det visas först på
- * /dashboard/intervju/profil/[token] efter claim.
+ * computeScores och lämnar aldrig servern. Färgen och djuret räknas men
+ * skickas aldrig före kontot (fargDold): de visas på startskärmen efter
+ * claim. Inga råpoäng, ingen hel fråga, inga yrkesutfall.
  *
  * Kvot: tre prov per IP och dygn för besökare utan konto (scope
  * anon_personality). Inloggade har ingen kvot, raden ägs direkt. Raden
@@ -23,9 +25,11 @@ import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { createServerClient } from '@/lib/supabase/server'
 import { checkIpRateLimit, getClientIp, hashIp } from '@/lib/rate-limit/ip'
 import { poangForSmakprov } from '@/lib/personlighet/smakprov-facit'
-import { faktorUtfall, profilMening } from '@/lib/personlighet/smakprov-tolkning'
+import { provSvarUrPoang } from '@/lib/personlighet/prov-svar'
+import { hamtaNorm } from '@/lib/personlighet/norm.server'
+import type { Norm } from '@/lib/personlighet/norm'
 import { validerBegaran } from '@/lib/personlighet/smakprov-validering'
-import { profilHref } from '@/lib/intervju/lankar'
+import { fortsattHref } from '@/lib/intervju/lankar'
 import type { BigFiveScores } from '@/lib/personalityTest/types'
 import { COPY } from '@/components/artiklar/personlighetsprov/personlighetsprov-copy'
 
@@ -33,25 +37,16 @@ import { COPY } from '@/components/artiklar/personlighetsprov/personlighetsprov-
 const IP_LIMIT = 3
 const SCOPE = 'anon_personality'
 
-/** Antal platshållarrader i de tre låsta blocken. */
-const LOCKED_COUNTS = { krav: 6, intervju: 5, omvanda: 3 } as const
-
-/** Det synliga svaret. Samma form för ny rad och för en upprepad token. */
-function synligtSvar(token: string, scores: BigFiveScores, expiresAt: string | null, inloggad: boolean) {
+/**
+ * Det synliga svaret. Samma form för ny rad och för en upprepad token.
+ * Räknas om vid varje visning mot provnormens senaste version (spec 2.3).
+ */
+function synligtSvar(token: string, scores: BigFiveScores, norm: Norm, expiresAt: string | null, inloggad: boolean) {
   return {
     token,
-    mening: profilMening(scores),
-    faktorer: faktorUtfall(scores).map((f) => ({
-      key: f.key,
-      namn: f.namn,
-      band: f.band,
-      bandOrd: f.bandOrd,
-      segment: f.segment,
-      lasning: f.lasning,
-    })),
-    lockedCounts: LOCKED_COUNTS,
+    ...provSvarUrPoang(scores, norm),
     expiresAt,
-    ...(inloggad ? { href: profilHref(token) } : {}),
+    ...(inloggad ? { href: fortsattHref(token) } : {}),
   }
 }
 
@@ -95,7 +90,7 @@ export async function POST(request: Request) {
     if (agare && agare !== user?.id) {
       return NextResponse.json({ error: 'invalid' }, { status: 400 })
     }
-    return NextResponse.json(synligtSvar(rad.token, rad.scores, rad.expires_at, Boolean(user)))
+    return NextResponse.json(synligtSvar(rad.token, rad.scores, await hamtaNorm(admin, 'prov'), rad.expires_at, Boolean(user)))
   }
 
   // 3. Kvot, bara anonym.
@@ -136,5 +131,5 @@ export async function POST(request: Request) {
   const row = data as { token: string; expires_at: string | null }
 
   // 5. Det synliga svaret.
-  return NextResponse.json(synligtSvar(row.token, scores, row.expires_at, Boolean(user)))
+  return NextResponse.json(synligtSvar(row.token, scores, await hamtaNorm(admin, 'prov'), row.expires_at, Boolean(user)))
 }

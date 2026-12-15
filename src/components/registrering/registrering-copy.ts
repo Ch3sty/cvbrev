@@ -120,10 +120,11 @@ export const SMAKPROV: Record<
     knapp: 'Skapa konto och läs återkopplingen',
     status: 'Ditt svar är sparat i sju dagar',
   },
+  /* Personlighetstest Snabbtest (P2, skissen B2): kontoknappen lovade färgen och djuret. */
   personlighet: {
-    eyebrow: 'Ditt personlighetsprov',
-    rubrik: 'Skapa konto och läs hela tolkningen',
-    knapp: 'Skapa konto och läs tolkningen',
+    eyebrow: 'Ditt snabbtest',
+    rubrik: 'Skapa konto och se din färg och ditt djur',
+    knapp: 'Skapa konto och se din färg',
     status: 'Ditt svar är sparat i sju dagar',
   },
   test: {

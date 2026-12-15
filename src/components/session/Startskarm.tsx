@@ -74,6 +74,11 @@ export interface StartskarmProps {
   fortsattTillganglig: boolean
   /** Under kortet: Ditt bästa, Dina försök, hjälpen. */
   efter?: ReactNode
+  /**
+   * Över kortet, på väggens kant (personlighetstestets färgkort, skissen B3).
+   * Tar kortets överlapp mot väggen. Bara i den inbäddade startsidan (inline).
+   */
+  fore?: ReactNode
   /** Toppraden i rummet (inline): anroparens egen. */
   topprad?: ReactNode
   /**
@@ -253,7 +258,8 @@ export default function Startskarm(p: StartskarmProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const lyft = 'relative z-[2] -mt-[30px] rounded-2xl border border-[color:var(--lyft-kant)] bg-papper p-4 shadow-lyft sm:p-5'
+  const overlapp = p.inline && p.fore ? '' : '-mt-[30px]'
+  const lyft = `relative z-[2] ${overlapp} rounded-2xl border border-[color:var(--lyft-kant)] bg-papper p-4 shadow-lyft sm:p-5`
   const knappEl = (klass: string) =>
     p.knapp ? (
       <button
@@ -301,6 +307,7 @@ export default function Startskarm(p: StartskarmProps) {
         </div>
         <div className="flex-1 px-4 lg:px-10">
           <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-4">
+            {p.fore ? <div className="relative z-[2] -mt-[30px] w-full max-w-3xl">{p.fore}</div> : null}
             <div className="w-full max-w-3xl">{kort}</div>
             {p.efter}
           </div>

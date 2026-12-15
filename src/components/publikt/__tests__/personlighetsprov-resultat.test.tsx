@@ -1,12 +1,14 @@
 /**
- * Personlighetsprovets resultat i omgång 3 (beslut C) på /verktyg/personlighetstest.
+ * Personlighetstest Snabbtest på /verktyg/personlighetstest (P2, skissen B1
+ * och B2).
  *
  * Hela sidan renderas, så att ingressen och h1 går att kontrollera i
- * resultatläget. Vaktar: alla fem dragen öppet med bandord och läsningen
- * (raden om hur en rekryterare läser draget), tydligaste draget först (serverns
- * ordning, faktorer[0]) med sidans "i arbetet"-text, de låsta raderna utan
- * kravprofilernas och intervjuråden text, spärrens rubrik, och att ingressen
- * och den enda h1:an står kvar när resultatet visas.
+ * resultatläget. Vaktar det som inte får stå publikt: intervjuråden
+ * (INTERVJU), kravprofilernas "väger tungt", de omvända påståendena, hela
+ * frågor, yrkesutfall, färgen och djuret. Och att resultatet har de fem
+ * personlighetsdragen med "troligen" och rekryterarraden, de som sticker ut
+ * först med chip, att ingressen och den enda h1:an står kvar och att det
+ * fasta arket bär vägen till kontot.
  */
 
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
@@ -22,7 +24,10 @@ vi.mock('next/navigation', () => ({
 
 import PersonlighetstestSida from '@/app/(public)/verktyg/personlighetstest/page'
 import { ANTAL_PASTAENDEN } from '@/lib/personlighet/smakprov-pastaenden'
-import { INTERVJU, KRAVPROFILER, LASNING } from '@/lib/personlighet/smakprov-tolkning'
+import { INTERVJU, KRAVPROFILER } from '@/lib/personlighet/smakprov-tolkning'
+import { FARGER, FRAGOR, NIVAER } from '@/lib/personlighet/innehall'
+import { provSvar } from '@/lib/personlighet/prov-svar'
+import { raknaFarg } from '@/lib/personlighet/farg'
 
 globalThis.ResizeObserver ??= class {
   observe() {}
@@ -40,14 +45,19 @@ globalThis.IntersectionObserver ??= class {
 
 const INGRESS = 'Tjugo påståenden på samma modell som MAP och de flesta test i svensk rekrytering. Du får din profil direkt och en rad per faktor om hur en rekryterare läser den.'
 
-/** Serverns ordning: tydligaste draget först. Medvetet inte sidans faktorordning. */
-const FAKTORER = [
-  { key: 'openness', namn: 'Öppenhet', band: 'low', bandOrd: 'Låg', segment: 1, lasning: LASNING.openness.low },
-  { key: 'conscientiousness', namn: 'Samvetsgrannhet', band: 'high', bandOrd: 'Hög', segment: 5, lasning: LASNING.conscientiousness.high },
-  { key: 'stability', namn: 'Stabilitet', band: 'high', bandOrd: 'Hög', segment: 4, lasning: LASNING.stability.high },
-  { key: 'extraversion', namn: 'Utåtriktning', band: 'mid', bandOrd: 'Mitt emellan', segment: 3, lasning: LASNING.extraversion.mid },
-  { key: 'agreeableness', namn: 'Vänlighet', band: 'mid', bandOrd: 'Mitt emellan', segment: 3, lasning: LASNING.agreeableness.mid },
-]
+/** Ett riktigt serversvar (provSvar) för en profil där Vänlighet, Utåtriktning och Samvetsgrannhet sticker ut. */
+const SVAR = provSvar({
+  normVersion: 'prior-2026-12a',
+  drag: {
+    agreeableness: { z: 1.1, niva: 'troligenMer' },
+    extraversion: { z: -0.8, niva: 'troligenMindre' },
+    conscientiousness: { z: 0.6, niva: 'troligenMer' },
+    openness: { z: 0.1, niva: 'troligenSomDeFlesta' },
+    stability: { z: -0.3, niva: 'troligenSomDeFlesta' },
+  },
+  stickerUt: ['agreeableness', 'extraversion', 'conscientiousness'],
+  farg: raknaFarg(-0.8, 1.1, { prov: true }),
+})
 
 function json(status: number, data: unknown) {
   return Promise.resolve({ ok: status >= 200 && status < 300, status, json: () => Promise.resolve(data) } as Response)
@@ -66,13 +76,7 @@ beforeEach(() => {
     'fetch',
     vi.fn((_url: string, init?: RequestInit) => {
       const { token } = JSON.parse(String(init?.body))
-      return json(200, {
-        token,
-        mening: 'Det rekryteraren lägger märke till först: låg öppenhet och hög samvetsgrannhet.',
-        faktorer: FAKTORER,
-        lockedCounts: { krav: 6, intervju: 5, omvanda: 3 },
-        expiresAt: '2026-11-27T00:00:00Z',
-      })
+      return json(200, { token, ...SVAR, expiresAt: '2026-11-27T00:00:00Z' })
     })
   )
 })
@@ -81,8 +85,8 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-describe('personlighetsprovets resultat på verktygssidan', () => {
-  it('fem drag öppet, tydligaste först, låsta rader utan facit, ingressen kvar', async () => {
+describe('snabbtestets resultat på verktygssidan', () => {
+  it('fem personlighetsdrag med troligen, de som sticker ut först, inget låst publikt, ingressen kvar', async () => {
     const { container } = render(<PersonlighetstestSida />)
     const provet = container.querySelector('#provet')!
     // Före: en h1, ingressen, inga rubriker i provrutan.
@@ -97,38 +101,43 @@ describe('personlighetsprovets resultat på verktygssidan', () => {
     await vanta(600)
     await waitFor(() => expect(container.querySelector('[data-personlighet-profil]')).not.toBeNull(), { timeout: 3000 })
 
-    // Tydligaste draget är serverns första, med sin läsning och sidans "i arbetet"-text.
-    const forsta = container.querySelector<HTMLElement>('[data-drag-forsta]')!
-    expect(forsta.getAttribute('data-drag-forsta')).toBe('openness')
-    expect(forsta.textContent).toContain('Öppenhet')
-    expect(forsta.textContent).toContain('Låg')
-    expect(forsta.textContent).toContain(LASNING.openness.low)
-    expect(forsta.textContent).toContain('Nyfikenhet på nya arbetssätt och idéer.')
+    // Rubriken med troligen, polorden för de tre som sticker ut.
+    expect(container.querySelector('[data-prov-rubrik]')!.textContent).toBe('Troligen omtänksam, eftertänksam och strukturerad')
 
-    // De fyra andra som rader, i serverns ordning, var och en med bandord och läsning.
+    // De fem i serverns ordning, var och en med läget i ord, mätaren och rekryterarraden.
     const rader = [...container.querySelectorAll<HTMLElement>('[data-drag]')]
-    expect(rader.map((r) => r.getAttribute('data-drag'))).toEqual(['conscientiousness', 'stability', 'extraversion', 'agreeableness'])
+    expect(rader.map((r) => r.getAttribute('data-drag'))).toEqual(['agreeableness', 'extraversion', 'conscientiousness', 'stability', 'openness'])
     rader.forEach((r, i) => {
-      const f = FAKTORER[i + 1]
-      expect(r.textContent).toContain(f.namn)
-      expect(r.textContent).toContain(f.bandOrd)
-      expect(r.querySelector('[data-lasning]')!.textContent).toBe(f.lasning)
+      const d = SVAR.drag[i]
+      expect(r.textContent).toContain(d.namn)
+      expect(r.textContent).toContain(d.nivaOrd)
+      expect(r.querySelector('[data-matare]')).not.toBeNull()
+      expect(r.querySelector('[data-lasning]')!.textContent).toBe(d.rad)
+      expect(r.textContent!.includes('Sticker ut')).toBe(i < 3)
     })
-    expect(container.querySelectorAll('[data-lasning]')).toHaveLength(5)
+    expect(rader[0].textContent).toContain(NIVAER.agreeableness.troligen.mer.rubrik)
 
-    // Spärren: rubriken, kontoknappen och tre låsta rader utan kravprofilernas och intervjuråden text.
+    // Förhandsvisningen: suddat färgkort, frågan som fyra ord, tre namn, kontoknappen.
     const sparr = container.querySelector<HTMLElement>('[data-personlighet-sparr]')!
-    expect(sparr.textContent).toContain('Se vad rekryteraren läser ut av hela profilen')
+    expect(sparr.textContent).toContain('Svara på 30 till, så får du ett resultat du kan lita på')
+    expect(sparr.querySelector('[data-fargkort-suddat]')).not.toBeNull()
     expect(sparr.querySelector('a[data-cta="personlighetsprov-gate"]')).not.toBeNull()
-    expect([...sparr.querySelectorAll('[data-last]')].map((l) => l.getAttribute('data-last'))).toEqual(['krav', 'intervju', 'omvanda'])
-    expect(sparr.querySelector('[data-last="krav"]')!.textContent).toContain('sex kravprofiler')
+    const glimt = sparr.querySelector<HTMLElement>('[data-prov-fraga] .pers-glimt-forsta span')!
+    expect(glimt.textContent!.replace('”', '').split(/\s+/).length).toBeLessThanOrEqual(4)
+    expect([...sparr.querySelectorAll('[data-prov-yrken] li')]).toHaveLength(3)
+    expect(sparr.querySelector('a[data-exempelrapport]')?.getAttribute('href')).toContain('/verktyg/personlighetstest#')
+
+    // Inget som hör till kontot står publikt.
     const sidtext = container.textContent ?? ''
-    for (const k of KRAVPROFILER) {
-      expect(sidtext).not.toContain(k.vagerTungt)
+    for (const k of KRAVPROFILER) expect(sidtext).not.toContain(k.vagerTungt)
+    for (const band of Object.values(INTERVJU)) for (const text of Object.values(band)) expect(sidtext).not.toContain(text)
+    for (const drag of Object.values(FRAGOR.drag)) for (const sida of Object.values(drag)) for (const q of sida) expect(sidtext).not.toContain(q.text)
+    for (const f of Object.values(FARGER)) {
+      expect(provet.textContent).not.toContain(f.typnamn)
+      expect(provet.textContent).not.toContain(`Ditt djur: ${f.djur}`)
     }
-    for (const band of Object.values(INTERVJU)) {
-      for (const text of Object.values(band)) expect(sidtext).not.toContain(text)
-    }
+    expect(provet.querySelector('[data-fargkort]')).toBeNull()
+    expect(provet.textContent).not.toMatch(/omvända|En styrka här|Ha ett svar redo|av 100/)
     expect(sidtext).not.toMatch(/Passar profilen|Räkna med en fråga om|Kräver ett bra svar om/)
 
     // Ingressen och h1 står kvar i resultatläget, inga rubriker i provrutan.

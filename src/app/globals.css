@@ -5124,3 +5124,149 @@ html[data-flow-active='true'] .cv3-remsa { display: none; }
 .prov3-reg { --prov3-golv: #EBEDF6; background: var(--prov3-golv); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .prov3-reg { --prov3-golv: #0E1120; } }
 :root[data-theme="dark"] .prov3-reg { --prov3-golv: #0E1120; }
+
+/* ------------------------------------------------------------------------
+   Personlighetstestets nya resultat (docs/plan-personlighet-resultat-2026-12.md),
+   ritat av ur skiss-personlighet-resultat-2026-12-15.html. P2: snabbtestet
+   (B0, B1, B2), färgkortet (B3) och startskärmen (H4). Prefix pers-.
+   ------------------------------------------------------------------------ */
+:root {
+  --pers-rod-mjuk: #FADCD5; --pers-rod-ink: #8E2B1A;
+  --pers-gul-mjuk: #FBEFCB; --pers-gul-ink: #7A5608;
+  --pers-gron-mjuk: #D5EEDF; --pers-gron-ink: #1E5C3D;
+  --pers-bla-mjuk: #DAE5F6; --pers-bla-ink: #23447A;
+  --pers-mitt-mjuk: #ECEAF2; --pers-mitt-ink: #3C3C46;
+  --pers-kurva: #D3D8EE; --pers-spann: rgba(224, 122, 47, .28);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):has([data-rum]) {
+    --pers-rod-mjuk: #3D1E19; --pers-rod-ink: #F3A495; --pers-gul-mjuk: #3A2F12; --pers-gul-ink: #F2D27E;
+    --pers-gron-mjuk: #163327; --pers-gron-ink: #8FD8AF; --pers-bla-mjuk: #17284A; --pers-bla-ink: #A9C3F0;
+    --pers-mitt-mjuk: #2A2A33; --pers-mitt-ink: #C9C8D2;
+    --pers-kurva: #2A3258; --pers-spann: rgba(242, 163, 104, .30);
+  }
+}
+:root[data-theme="dark"]:has([data-rum]) {
+  --pers-rod-mjuk: #3D1E19; --pers-rod-ink: #F3A495; --pers-gul-mjuk: #3A2F12; --pers-gul-ink: #F2D27E;
+  --pers-gron-mjuk: #163327; --pers-gron-ink: #8FD8AF; --pers-bla-mjuk: #17284A; --pers-bla-ink: #A9C3F0;
+  --pers-mitt-mjuk: #2A2A33; --pers-mitt-ink: #C9C8D2;
+  --pers-kurva: #2A3258; --pers-spann: rgba(242, 163, 104, .30);
+}
+
+/* Mätaren */
+.pers-matare { display: block; width: 100%; height: auto; }
+
+/* Färgkortet (B3, C1) */
+.pers-fargtopp { --ft-mjuk: var(--pers-gron-mjuk); --ft-ink: var(--pers-gron-ink); display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 14px 12px 10px; border-radius: 22px; background: var(--ft-mjuk); box-shadow: 0 1px 2px rgba(20, 20, 40, .05), 0 12px 26px -14px rgba(20, 20, 40, .3); min-width: 0; }
+.pers-fargtopp[data-farg="rod"] { --ft-mjuk: var(--pers-rod-mjuk); --ft-ink: var(--pers-rod-ink); }
+.pers-fargtopp[data-farg="gul"] { --ft-mjuk: var(--pers-gul-mjuk); --ft-ink: var(--pers-gul-ink); }
+.pers-fargtopp[data-farg="bla"] { --ft-mjuk: var(--pers-bla-mjuk); --ft-ink: var(--pers-bla-ink); }
+.pers-fargtopp[data-farg="mittemellan"] { --ft-mjuk: var(--pers-mitt-mjuk); --ft-ink: var(--pers-mitt-ink); }
+.pers-fargtopp.pers-fargtopp-hoger { grid-template-columns: 76px minmax(0, 1fr) 44px; }
+.pers-fargtopp.pers-fargtopp-stor { grid-template-columns: 96px minmax(0, 1fr); padding: 14px 16px 14px 12px; }
+.pers-fargtopp.pers-fargtopp-stor.pers-fargtopp-hoger { grid-template-columns: 96px minmax(0, 1fr) 44px; }
+.pers-ft-ey { margin: 0; font-size: 11.5px; line-height: 15px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--ft-ink); }
+.pers-ft-farg { margin: 2px 0 0; font: 800 21px/1.1 var(--font-sess-display); letter-spacing: -.015em; color: var(--ft-ink); }
+.pers-fargtopp-stor .pers-ft-farg { font-size: 24px; }
+.pers-ft-djur { margin: 3px 0 0; font-size: 13.5px; line-height: 18px; color: var(--ink-1); }
+.pers-ft-djur b { font-weight: 700; }
+.pers-andas { animation: pers-andas 4.2s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes pers-andas { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+@media (prefers-reduced-motion: reduce) { .pers-andas { animation: none; } }
+
+/* Det suddade färgkortet (B1, B2): samma bild för alla */
+.pers-fargdold { display: grid; grid-template-columns: 76px minmax(0, 1fr) 40px; gap: 12px; align-items: center; padding: 12px 14px 12px 10px; border-radius: 22px; position: relative; overflow: hidden; isolation: isolate; background: var(--papper); color: var(--ink-1); box-shadow: 0 1px 2px rgba(20, 20, 40, .05), 0 12px 26px -14px rgba(20, 20, 40, .3); min-width: 0; }
+.pers-fargdold::before { content: ""; position: absolute; inset: -30px; z-index: -1; filter: blur(14px); background:
+  radial-gradient(circle at 18% 30%, var(--pers-gron-mjuk) 0 22%, transparent 42%),
+  radial-gradient(circle at 46% 80%, var(--pers-gul-mjuk) 0 20%, transparent 44%),
+  radial-gradient(circle at 74% 20%, var(--pers-bla-mjuk) 0 22%, transparent 44%),
+  radial-gradient(circle at 96% 85%, var(--pers-rod-mjuk) 0 22%, transparent 44%), var(--papper-2); }
+.pers-fargdold-stor { grid-template-columns: 96px minmax(0, 1fr); padding: 16px; }
+.pers-fd-bild { width: 76px; height: 76px; border-radius: 18px; display: grid; place-items: center; background: rgba(255, 255, 255, .55); }
+.pers-fargdold-stor .pers-fd-bild { width: 96px; height: 96px; }
+.pers-silhuett { filter: brightness(0) blur(5px); opacity: .26; }
+.pers-fd-ey { margin: 0; font-size: 11.5px; line-height: 15px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-2); }
+.pers-fd-klar { margin: 2px 0 0; font: 800 20px/1.12 var(--font-sess-display); letter-spacing: -.015em; color: var(--ink-1); }
+.pers-fargdold-stor .pers-fd-klar { font-size: 16px; line-height: 1.25; }
+.pers-fd-sudd { display: flex; gap: 6px; margin-top: 7px; }
+.pers-fd-sudd i { display: block; height: 10px; border-radius: 5px; background: var(--ink-3); opacity: .35; filter: blur(2.5px); }
+.pers-fd-las { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--papper); color: var(--ink-2); box-shadow: 0 3px 0 var(--kant-stark); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):has([data-rum]) .pers-silhuett { filter: brightness(0) invert(1) blur(5px); opacity: .28; }
+  :root:not([data-theme="light"]):has([data-rum]) .pers-fd-bild { background: rgba(255, 255, 255, .06); }
+}
+:root[data-theme="dark"]:has([data-rum]) .pers-silhuett { filter: brightness(0) invert(1) blur(5px); opacity: .28; }
+:root[data-theme="dark"]:has([data-rum]) .pers-fd-bild { background: rgba(255, 255, 255, .06); }
+
+/* B0: ingången före påstående 1, på väggens färg */
+.pers-ingang { display: grid; gap: 12px; margin: -12px -12px 12px; padding: 16px 16px 18px; border-radius: 24px 24px 18px 18px; background: var(--vagg, #1B2246); color: var(--vagg-ink, #F5F6FC); }
+.pers-ingang-bild { display: block; width: 100%; max-width: 360px; height: auto; margin-inline: auto; }
+.pers-ingang-text { margin: 0; font-size: 15px; line-height: 22px; color: var(--vagg-ink, #F5F6FC); }
+@container pp (min-width: 720px) {
+  .pers-ingang { margin: -20px -36px 20px; padding: 22px 36px 24px; border-radius: 30px 30px 20px 20px; grid-template-columns: 300px minmax(0, 1fr); align-items: center; gap: 28px; }
+  .pers-ingang-text { font-size: 17px; line-height: 26px; }
+}
+
+/* B1: toppen, de fem personlighetsdragen */
+.pers-vaggkort { border-radius: 22px; background: var(--vagg, #1B2246); color: var(--vagg-ink, #F5F6FC); padding: 16px 18px 20px; }
+.pers-vk-namn { margin: 0; font: 700 15px/20px var(--font-sess-display); color: var(--vagg-ink, #F5F6FC); }
+.pers-vk-namn small { display: block; font: 500 12px/16px Inter, system-ui, sans-serif; color: var(--vagg-mjuk, #AEB4DA); }
+.pers-vk-ey { margin: 14px 0 0; color: var(--koppar-ljus); }
+.pers-vk-rubrik { margin: 6px 0 0; font: 800 26px/1.12 var(--font-sess-display); letter-spacing: -.02em; text-wrap: balance; color: var(--vagg-ink, #F5F6FC); }
+.pers-vk-text { margin: 8px 0 0; font-size: 15px; line-height: 22px; color: var(--vagg-mjuk, #AEB4DA); }
+.pers-kort { border-radius: 22px; background: var(--papper); border: 2px solid var(--sess-kant, var(--kant)); padding: 16px 16px 18px; }
+.pers-kort-ey { margin: 0; font-size: 11.5px; line-height: 15px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ton-ink); }
+.pers-liten { margin: 4px 0 0; font-size: 13px; line-height: 18px; color: var(--ink-3); }
+.pers-draglista { display: grid; gap: 0; margin: 12px 0 0; padding: 0; list-style: none; }
+.pers-drag { display: grid; gap: 4px; padding: 14px 0; }
+.pers-drag + .pers-drag { border-top: 1.5px solid var(--kant); }
+.pers-drag-topp { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.pers-drag-namn { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+.pers-drag-namn small { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink-3); }
+.pers-chip { display: inline-flex; align-items: center; flex: none; padding: 5px 10px; border-radius: 999px; font-size: 12.5px; line-height: 16px; font-weight: 700; background: var(--koppar-mjuk); color: var(--koppar-ink); }
+.pers-drag-niva { margin: 0; font: 800 19px/1.15 var(--font-sess-display); letter-spacing: -.01em; text-wrap: balance; color: var(--ink-1); }
+.pers-poler { display: flex; justify-content: space-between; gap: 12px; margin-top: -2px; font-size: 12.5px; line-height: 16px; font-weight: 600; color: var(--ink-3); }
+.pers-drag-rad { margin: 6px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-2); }
+.pers-arlig { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; margin: 6px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--papper-2); font-size: 13px; line-height: 19px; color: var(--ink-2); }
+.pers-arlig svg { color: var(--ink-3); }
+
+/* B2: förhandsvisningen på väggens kort */
+.pers-sparr { display: grid; gap: 14px; }
+.pers-sparr .pp-sparr-rubrik { margin-top: 0; }
+.pers-framsteg { display: grid; gap: 6px; }
+.pers-framsteg-bar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--papper-2); }
+.pers-framsteg-bar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--koppar-ljus), var(--koppar)); }
+.pers-framsteg-etik { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; line-height: 16px; font-weight: 600; color: var(--ink-3); }
+.pers-framsteg-mork .pers-framsteg-bar { background: rgba(255, 255, 255, .12); }
+.pers-framsteg-mork .pers-framsteg-etik { color: var(--vagg-mjuk); }
+.pers-fh { display: grid; gap: 8px; min-width: 0; padding: 14px; border-radius: 16px; background: var(--papper); color: var(--ink-1); }
+.pers-fh-ey { margin: 0; font-size: 11.5px; line-height: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ton-ink); }
+.pers-glimt { display: grid; gap: 7px; min-width: 0; }
+.pers-glimt > i, .pers-glimt-forsta i { display: block; height: 11px; border-radius: 6px; background: var(--ink-3); opacity: .28; filter: blur(1.5px); }
+.pers-glimt-forsta { display: flex; align-items: center; gap: 6px; min-width: 0; margin: 0; }
+.pers-glimt-forsta span { flex: none; white-space: nowrap; font: 700 17px/1.25 var(--font-sess-display); color: var(--ink-1); }
+.pers-glimt-forsta i { flex: 1; min-width: 30px; }
+.pers-fh-jobb { display: grid; margin: 0; padding: 0; list-style: none; }
+.pers-fh-jobb li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1.5px solid var(--kant); font-size: 14px; line-height: 19px; font-weight: 700; }
+.pers-fh-jobb li:last-child { border-bottom: 0; }
+.pers-fh-jobb li > i { display: block; flex: none; width: 116px; height: 22px; border-radius: 999px; background: repeating-linear-gradient(90deg, var(--kant-stark) 0 38px, transparent 38px 46px); opacity: .55; filter: blur(2.5px); }
+.pers-spannbild { display: grid; gap: 10px; }
+.pers-sb-rad { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; align-items: center; }
+.pers-sb-tal { display: grid; line-height: 1.05; }
+.pers-sb-tal b { font: 900 22px/1.05 var(--font-sess-display); letter-spacing: -.02em; color: var(--ink-1); }
+.pers-sb-tal small { font-size: 11px; font-weight: 700; letter-spacing: .02em; color: var(--ink-3); }
+.pers-sb-nu .pers-sb-tal b { color: var(--koppar-ink); }
+.pers-knapp { text-align: center; text-wrap: balance; }
+.pers-foljer { margin: 10px 0 0; text-align: center; font-size: 13px; line-height: 18px; color: var(--vagg-mjuk); }
+.pers-under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-top: 6px; }
+.pers-exlank { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; line-height: 20px; color: var(--vagg-ink); text-decoration: underline; text-decoration-color: var(--vagg-svag); text-underline-offset: 3px; }
+.pers-exlank svg { flex: none; }
+@container pp (min-width: 720px) {
+  .pers-vaggkort { padding: 20px 24px 24px; }
+  .pers-vk-rubrik { font-size: 32px; }
+  .pers-kort { padding: 20px 22px 20px; }
+}
+
+/* Startskärmen (H4, B3): den grå rutan och korten under */
+.pers-gra-ruta { border-radius: 14px; background: var(--papper-2); padding: 14px 16px; }
+.pers-gra-ey { margin: 0; font-size: 11.5px; line-height: 15px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }

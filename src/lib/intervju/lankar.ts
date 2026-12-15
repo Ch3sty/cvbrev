@@ -17,8 +17,18 @@ export function nyttProvHref(fraga?: string): string {
 /** Resultatsidan för ett intervjuprov. */
 export const provHref = (token: string) => `/dashboard/intervju/${token}`
 
-/** Tolkningssidan för personlighetsprovet. */
+/**
+ * Den gamla tolkningssidan för personlighetsprovet. Sedan P2
+ * (docs/plan-personlighet-resultat-2026-12.md 4.3 punkt 1) gör den bara
+ * anspråket och skickar vidare till startskärmen (fortsattHref).
+ */
 export const profilHref = (token: string) => `/dashboard/intervju/profil/${token}`
+
+/**
+ * Startskärmen för personlighetstestet med snabbtestet hämtat (skissen B3):
+ * färgen och djuret "troligen", sedan Fortsätt på påstående 21.
+ */
+export const fortsattHref = (token: string) => `/dashboard/tester/personlighet-grund?fran=${encodeURIComponent(token)}`
 
 /**
  * Köpsteget för paketet som säljs, Jobbcoach Premium (spec-rummen 17.3).

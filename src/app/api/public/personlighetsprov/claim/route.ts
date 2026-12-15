@@ -3,8 +3,9 @@
  *
  * Kopplar ett anonymt personlighetsprov till det nyss skapade kontot
  * (docs/design/rod-trad-prov-spec-2026-09-24.md, avsnitt 5), som
- * intervjuprovets claim. Först därefter visas hela tolkningen, på
- * /dashboard/intervju/profil/[token]. Raden blir permanent.
+ * intervjuprovets claim. Raden blir permanent. Redirect till startskärmen
+ * för personlighetstestet (docs/plan-personlighet-resultat-2026-12.md 4.3
+ * punkt 1, skissen B3): färgen och djuret "troligen", sedan påstående 21.
  *
  * Idempotent: har samma användare redan hämtat provet får hon samma
  * redirect igen. Hämtat av någon annan, utgånget eller okänt ger 404.
@@ -18,7 +19,7 @@ import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { logActivityServer } from '@/lib/activation-tracking'
 import { hamtaEllerGorAnsprak } from '@/lib/personlighet/smakprov-rad'
 import { arUuid } from '@/lib/personlighet/smakprov-validering'
-import { profilHref } from '@/lib/intervju/lankar'
+import { fortsattHref } from '@/lib/intervju/lankar'
 
 export async function POST(request: Request) {
   let token: unknown
@@ -58,5 +59,5 @@ export async function POST(request: Request) {
     console.error('[personlighetsprov/claim] Kunde inte logga aktivitet:', err)
   }
 
-  return NextResponse.json({ redirect: profilHref(rad.token) })
+  return NextResponse.json({ redirect: fortsattHref(rad.token) })
 }

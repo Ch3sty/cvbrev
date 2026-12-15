@@ -1,28 +1,32 @@
 'use client'
 
 /**
- * Personlighetsprovet (docs/design/rod-trad-prov-spec-2026-09-24.md, avsnitt 3)
- * i omgång 3:s formspråk (skissen "Testerna, omgång 3: publika proven",
- * Publik-personlighet och Publik-personlighet-resultat, beslut C).
+ * Personlighetstest Snabbtest (docs/plan-personlighet-resultat-2026-12.md P2,
+ * skissen skiss-personlighet-resultat-2026-12-15.html sektion B), i omgång
+ * 3:s formspråk för publika prov.
  *
- * En scen på golvet som byter innehåll på plats: inbjudan, svarar, laddar,
- * resultat, plus fel och kvot. Huvudet har typens märke, stapeln i bitar
- * (tio bitar om två påståenden) och kapseln "7 av 20". Påståendet står på
- * papper (.sess-personlighet-kort) och skalan är det inloggade testets fem
- * ringar (LikertScale, .sess-skala) med provets egna ord för lägena.
+ * En scen på golvet som byter innehåll på plats: ingången (B0), svarar,
+ * laddar, resultat, plus fel och kvot. Huvudet har typens namn, stapeln i
+ * bitar (tio bitar om två påståenden) och kapseln "7 av 20". Påståendet står
+ * på papper (.sess-personlighet-kort) och skalan är det inloggade testets
+ * fem ringar (LikertScale) med provets egna ord för lägena.
  *
- * Resultatet: alla fem dragen öppet med band, bandord och läsningen (raden
- * om hur en rekryterare läser draget), tydligaste draget först som ett stort
- * kort. Spärren är ett mörkt kort med de låsta raderna: kravprofilerna,
- * intervjuråden och de omvända påståendena. Omvändningen, kravprofilerna och
- * intervjupunkterna lämnar aldrig servern före claim: raderna är tomma
- * platshållare med antal ur lockedCounts.
+ * Ingången (B0) säger före påstående 1 att färgen och djuret syns med ett
+ * gratiskonto. Resultatet (B1): rubriken med "troligen", det suddade
+ * färgkortet, de fem personlighetsdragen med tre lägen, mätare med brett
+ * band och en rekryterarrad per drag. Förhandsvisningen (B2): färgkortet
+ * suddat, frågan som fyra ord och grå linjer, tre yrkesområden utan
+ * bedömning, bandet efter 20 och 50, kontoknappen och exempelrapporten.
+ *
+ * Färgen och djuret lämnar aldrig servern före kontot: kortet är samma
+ * suddade bild för alla. Frågan kommer som fyra ord och antalet ord,
+ * yrkesområdena utan utfall.
  *
  * `sida` (verktygssidan /verktyg/personlighetstest): sidans h1 och ingress
- * står ovanför, så panelens eget huvud ritas inte. Resultatet och spärren
- * står i två kolumner från 1024 px, och på telefonen ligger kontoknappen i
- * ett fast ark i tumgrepp. I artiklarna står panelens huvud kvar och allt
- * står i en kolumn.
+ * står ovanför, så panelens eget huvud ritas inte. Resultatet och
+ * förhandsvisningen står i två kolumner från 960 px, och på telefonen ligger
+ * kontoknappen i ett fast ark i tumgrepp. I artiklarna står panelens huvud
+ * kvar och allt står i en kolumn.
  *
  * Ett tryck svarar och går vidare efter 160 ms. Påstående 1 och skalan
  * ritas på servern. Rubrikerna är p med display-stil, aldrig h1 till h6, så
@@ -39,8 +43,11 @@ import LoadingSkeleton from '@/components/shell/LoadingSkeleton'
 import FlowError from '@/components/shell/FlowError'
 import StatusRow from '@/components/shell/StatusRow'
 import LikertScale from '@/components/personalityTest/LikertScale'
-import { Las } from '@/components/session/Marke'
-import { KNAPP_PRIMAR, LANK } from '@/components/shell/knappar'
+import { KNAPP_PRIMAR } from '@/components/shell/knappar'
+import { AllaDjur } from '@/components/personlighet/Djur'
+import FargkortSuddat from '@/components/personlighet/FargkortSuddat'
+import Matare from '@/components/personlighet/Matare'
+import Spannbild from '@/components/personlighet/Spannbild'
 import {
   ANTAL_PASTAENDEN,
   SKALA,
@@ -50,35 +57,29 @@ import {
   type SkalVarde,
   type SmakprovId,
 } from '@/lib/personlighet/smakprov-pastaenden'
-import { BAND_ORD, type Faktor } from '@/lib/personlighet/smakprov-tolkning'
-import { COPY } from './personlighetsprov-copy'
+import type { ProvSvar } from '@/lib/personlighet/prov-svar'
+import { COPY, EXEMPEL_HREF } from './personlighetsprov-copy'
 
 export interface PersonlighetsprovProps {
   /** Artikelns slug eller 'verktyg/personlighetstest', för eventen och source_page. */
   slug?: string
   /** Verktygssidan: inget eget huvud, två kolumner i resultatet, fast ark på telefonen. */
   sida?: boolean
-  /** Faktorns "i arbetet"-text per namn (verktygssidans avsnitt De fem faktorerna). */
+  /**
+   * Faktorns "i arbetet"-text per namn (verktygssidans avsnitt De fem
+   * faktorerna). Används inte sedan P2: rekryterarraden per
+   * personlighetsdrag kommer ur innehållet. Står kvar så att sidan inte
+   * behöver ändras.
+   */
   iArbetet?: Record<string, string>
 }
 
 type Phase = 'inbjudan' | 'svarar' | 'laddar' | 'resultat'
 type FelTyp = 'server' | 'natverk'
 
-interface ResultatFaktor {
-  key: Faktor
-  namn: string
-  band?: string
-  bandOrd: string
-  segment: number
-  lasning: string
-}
-
-interface Resultat {
+/** Serverns svar (prov-svar.ts) plus token, giltighet och, för inloggad, vägen in. */
+export type Resultat = ProvSvar & {
   token: string
-  mening: string
-  faktorer: ResultatFaktor[]
-  lockedCounts: { krav: number; intervju: number; omvanda: number }
   expiresAt: string | null
   href?: string
 }
@@ -91,8 +92,6 @@ interface Sparat {
 
 const EYEBROW = 'text-[11px] font-semibold uppercase leading-4 tracking-[.08em]'
 const ETIKETTER = SKALA.map((s) => s.label)
-const TAL_ORD = ['noll', 'ett', 'två', 'tre', 'fyra', 'fem', 'sex', 'sju', 'åtta', 'nio', 'tio']
-const talOrd = (n: number) => TAL_ORD[n] ?? String(n)
 
 /** Tio bitar om två påståenden. */
 const BITAR = 10
@@ -153,13 +152,14 @@ function nyToken(forsta: SmakprovId): { token: string; ordning: SmakprovId[] } {
 
 const FORSTA = SMAKPROV_PASTAENDEN[0].id
 
-/** Bandets ton: hög i koppar, övriga i indigo. Bandordet bär meningen, inte färgen. */
-function bandTon(f: ResultatFaktor): 'hog' | 'mitt' | 'lag' {
-  const b = f.band ?? (f.bandOrd === BAND_ORD.high ? 'high' : f.bandOrd === BAND_ORD.low ? 'low' : 'mid')
-  return b === 'high' ? 'hog' : b === 'low' ? 'lag' : 'mitt'
+/** Grå linjer för resten av frågan: ungefär sju ord per linje, högst tre. */
+function gloggLinjer(antalOrd: number): string[] {
+  const kvar = Math.max(0, antalOrd - 4)
+  const n = Math.min(3, Math.max(1, Math.ceil(kvar / 7)))
+  return ['94%', '76%', '58%'].slice(3 - n)
 }
 
-export default function Personlighetsprov({ slug, sida = false, iArbetet }: PersonlighetsprovProps) {
+export default function Personlighetsprov({ slug, sida = false }: PersonlighetsprovProps) {
   const rubrikId = useId()
   const citatId = useId()
 
@@ -229,6 +229,7 @@ export default function Personlighetsprov({ slug, sida = false, iArbetet }: Pers
       slug,
       duration_ms: startRef.current ? Date.now() - startRef.current : undefined,
     })
+    capture('personality_result_viewed', { antal: 20, version: 'prov', slug })
     if (!resultat.href) {
       storePendingPersonlighet(resultat.token)
       capture('signup_gate_shown', { kind: 'personality', cluster: 'test', slug })
@@ -351,7 +352,7 @@ export default function Personlighetsprov({ slug, sida = false, iArbetet }: Pers
     requestAnimationFrame(() => citatRef.current?.focus())
   }
 
-  const ram = `prov-rum not-prose pp-ram ${sida ? 'pp-sida' : 'my-8'}`
+  const ram = `prov-rum not-prose pp-ram pers ${sida ? 'pp-sida' : 'my-8'}`
   const etikett = sida ? { 'aria-label': COPY.eyebrow } : { 'aria-labelledby': rubrikId }
 
   /* -------------------------------------------------------------- huvudet */
@@ -363,7 +364,6 @@ export default function Personlighetsprov({ slug, sida = false, iArbetet }: Pers
       <p className="mt-1.5 font-display text-[26px] font-extrabold leading-[30px] tracking-[-0.02em] text-ink-1 [text-wrap:balance] sm:text-[32px] sm:leading-[36px]">
         {COPY.rubrik}
       </p>
-      <p className="mt-2 text-[15px] leading-[23px] text-ink-2 sm:text-[17px] sm:leading-[26px]">{COPY.ingress}</p>
     </div>
   )
 
@@ -383,9 +383,9 @@ export default function Personlighetsprov({ slug, sida = false, iArbetet }: Pers
               onClick={() => capture('signup_started', { cluster: 'test', source_page: kallsida })}
               className={`mt-4 ${KNAPP_PRIMAR} sm:w-auto sm:min-w-[240px]`}
             >
-              {COPY.sparr.knapp}
+              {COPY.kvotKnapp}
             </Link>
-            <p className="mt-3 text-[13px] leading-[18px] text-ink-3">{COPY.sparr.villkor}</p>
+            <p className="mt-3 text-[13px] leading-[18px] text-ink-3">{COPY.kvotVillkor}</p>
           </div>
         </div>
       </aside>
@@ -395,183 +395,150 @@ export default function Personlighetsprov({ slug, sida = false, iArbetet }: Pers
   /* ----------------------------------------------------------- resultatet */
   if (phase === 'resultat' && resultat) {
     const inloggad = Boolean(resultat.href)
-    const registerHref = `/register?personlighet=${encodeURIComponent(resultat.token)}`
-    const [forsta, ...ovriga] = resultat.faktorer
-    const arbete = forsta ? iArbetet?.[forsta.namn] : undefined
+    const kontoHref = resultat.href ?? `/register?personlighet=${encodeURIComponent(resultat.token)}`
     const startaKonto = () => capture('signup_started', { cluster: 'test', source_page: kallsida })
-
-    const lasta = [
-      { key: 'krav', titel: COPY.sparr.lasta.krav.titel(talOrd(resultat.lockedCounts.krav)), text: COPY.sparr.lasta.krav.text, rader: resultat.lockedCounts.krav, bild: 'krav' as const },
-      { key: 'intervju', titel: COPY.sparr.lasta.intervju.titel, text: COPY.sparr.lasta.intervju.text, rader: resultat.lockedCounts.intervju, bild: 'intervju' as const },
-      { key: 'omvanda', titel: COPY.sparr.lasta.omvanda.titel, text: COPY.sparr.lasta.omvanda.text, rader: resultat.lockedCounts.omvanda, bild: 'omvanda' as const },
-    ]
+    const toppZ = resultat.drag[0]?.z ?? 0
 
     return (
       <div className={ram}>
         {huvud}
         <div className="pp-scen pp-scen-res" data-personlighet-resultat>
           <aside {...etikett} aria-live="polite" className="pp-res" data-personlighet-profil>
-            <div className="pp-huvud">
-              <span className="pp-ik" aria-hidden="true">
-                <Citat />
-              </span>
-              <p ref={resultatRef} tabIndex={-1} className="pp-typ focus:outline-none">
-                <span>{COPY.resultat.eyebrow}</span>
-                <small>{COPY.resultat.titel}</small>
+            {/* B1: toppen på väggen */}
+            <div className="pers-vaggkort">
+              <p className="pers-vk-namn">
+                {COPY.resultat.namn}
+                <small>{COPY.resultat.under}</small>
               </p>
-              <span className="sess-kapsel pp-klar">
-                <KlarBock />
-                <b>{ANTAL_PASTAENDEN}</b> av {ANTAL_PASTAENDEN}
-              </span>
+              <p className={`${EYEBROW} pers-vk-ey`}>{COPY.resultat.eyebrow}</p>
+              <p ref={resultatRef} tabIndex={-1} className="pers-vk-rubrik focus:outline-none" data-prov-rubrik>
+                {resultat.rubrik}
+              </p>
+              <p className="pers-vk-text">{COPY.resultat.text}</p>
             </div>
-            <p className="pp-mening">{resultat.mening}</p>
 
-            {forsta ? (
-              <div className="sess-personlighet-kort pp-drag" data-drag-forsta={forsta.key}>
-                <p className={`${EYEBROW} text-koppar-ink`}>{COPY.resultat.tydligast}</p>
-                <div className="pp-dragtopp">
-                  <p className="pp-dragnamn">{forsta.namn}</p>
-                  <span className="pp-band" data-ton={bandTon(forsta)}>
-                    {forsta.bandOrd}
-                  </span>
-                </div>
-                <div className="pp-matare" role="img" aria-label={COPY.segment(forsta.segment)}>
-                  {[1, 2, 3, 4, 5].map((i) => (
-                    <i key={i} data-fylld={i <= forsta.segment ? '' : undefined} />
-                  ))}
-                </div>
-                <div className="pp-andar" aria-hidden="true">
-                  <span>{BAND_ORD.low}</span>
-                  <span>{BAND_ORD.mid}</span>
-                  <span>{BAND_ORD.high}</span>
-                </div>
-                <div className={`pp-brunnar ${arbete ? '' : 'pp-brunnar-en'}`.trim()}>
-                  {arbete ? (
-                    <div className="pp-brunn">
-                      <p className="pp-brunn-rubrik">
-                        <span aria-hidden="true">
-                          <IkonVaska />
-                        </span>
-                        {COPY.resultat.iArbetet}
-                      </p>
-                      <p className="pp-brunn-text">{arbete}</p>
-                    </div>
-                  ) : null}
-                  <div className="pp-brunn">
-                    <p className="pp-brunn-rubrik">
-                      <span aria-hidden="true">
-                        <IkonLupp />
+            <div className="mt-3">
+              <FargkortSuddat ey={COPY.resultat.fargEy} klar={COPY.resultat.fargKlar} />
+            </div>
+
+            <div className="pers-kort mt-3" data-prov-drag>
+              <p className="pers-kort-ey">{COPY.resultat.dragRubrik}</p>
+              <p className="pers-liten">{COPY.resultat.dragUnder}</p>
+              <ul className="pers-draglista">
+                {resultat.drag.map((d) => (
+                  <li key={d.key} className="pers-drag" data-drag={d.key} data-niva={d.niva}>
+                    <div className="pers-drag-topp">
+                      <span className="pers-drag-namn">
+                        {d.namn}
+                        <small>{d.undertext}</small>
                       </span>
-                      {COPY.resultat.lasning}
+                      {d.stickerUt ? <span className="pers-chip">{COPY.resultat.stickerUt}</span> : null}
+                    </div>
+                    <p className="pers-drag-niva">{d.nivaOrd}</p>
+                    <Matare z={d.z} band={resultat.band.nu} prov etikett={COPY.resultat.matare(d.namn)} />
+                    <div className="pers-poler" aria-hidden="true">
+                      <span>{d.polord.mindre}</span>
+                      <span>{d.polord.mer}</span>
+                    </div>
+                    <p className="pers-drag-rad" data-lasning>
+                      {d.rad}
                     </p>
-                    <p className="pp-brunn-text" data-lasning>
-                      {forsta.lasning}
-                    </p>
-                  </div>
+                  </li>
+                ))}
+              </ul>
+              <p className="pers-arlig">
+                <IkonInfo />
+                <span>{COPY.resultat.bandet}</span>
+              </p>
+            </div>
+          </aside>
+
+          {/* B2: förhandsvisningen */}
+          <section ref={sparrRef} aria-label={COPY.sparr.eyebrow} className="pp-sparr pers-sparr" data-personlighet-sparr>
+            <p className={`${EYEBROW} pp-sparr-kick`}>{COPY.sparr.eyebrow}</p>
+            <p className="pp-sparr-rubrik">{COPY.sparr.rubrik}</p>
+
+            <div className="pers-framsteg pers-framsteg-mork">
+              <div className="pers-framsteg-bar" role="img" aria-label={COPY.sparr.framsteg.aria}>
+                <i style={{ width: '40%' }} />
+              </div>
+              <div className="pers-framsteg-etik">
+                <span>{COPY.sparr.framsteg.vanster}</span>
+                <span>{COPY.sparr.framsteg.hoger}</span>
+              </div>
+            </div>
+
+            <FargkortSuddat ey={COPY.sparr.fargEy} klar={COPY.sparr.fargKlar} stor />
+
+            {resultat.fraga ? (
+              <div className="pers-fh" data-prov-fraga>
+                <p className="pers-fh-ey">{COPY.sparr.fragaEy}</p>
+                <div className="pers-glimt" role="img" aria-label={COPY.sparr.fragaAria}>
+                  <p className="pers-glimt-forsta">
+                    <span>”{resultat.fraga.borjan}</span>
+                    <i />
+                  </p>
+                  {gloggLinjer(resultat.fraga.antalOrd).map((w) => (
+                    <i key={w} style={{ width: w }} />
+                  ))}
                 </div>
               </div>
             ) : null}
 
-            {ovriga.length ? (
-              <>
-                <p className="pp-fyra">
-                  <b>{COPY.resultat.andra(talOrd(ovriga.length))}</b>
-                  <span>{COPY.resultat.enRad}</span>
-                </p>
-                <ul className="pp-rader">
-                  {ovriga.map((f) => (
-                    <li key={f.key} className="pp-rad" data-drag={f.key}>
-                      <div className="pp-rad-topp">
-                        <span className="pp-rad-namn">{f.namn}</span>
-                        <span className="pp-band pp-band-liten" data-ton={bandTon(f)}>
-                          {f.bandOrd}
-                        </span>
-                        <span className="pp-mini" role="img" aria-label={COPY.segment(f.segment)}>
-                          {[1, 2, 3, 4, 5].map((i) => (
-                            <i key={i} data-fylld={i <= f.segment ? '' : undefined} />
-                          ))}
-                        </span>
-                      </div>
-                      <p className="pp-rad-text" data-lasning>
-                        {f.lasning}
-                      </p>
+            {resultat.yrken.length ? (
+              <div className="pers-fh" data-prov-yrken>
+                <p className="pers-fh-ey">{COPY.sparr.jobbEy}</p>
+                <ul className="pers-fh-jobb">
+                  {resultat.yrken.map((y) => (
+                    <li key={y}>
+                      <span>{y}</span>
+                      <i aria-hidden="true" />
+                      <span className="sr-only">{COPY.sparr.jobbAria}</span>
                     </li>
                   ))}
                 </ul>
-              </>
+              </div>
             ) : null}
-          </aside>
 
-          <section
-            ref={sparrRef}
-            aria-label={inloggad ? COPY.inloggad.rubrik : COPY.sparr.eyebrow}
-            className="pp-sparr"
-            data-personlighet-sparr
-          >
-            {inloggad ? null : (
-              <p className={`${EYEBROW} pp-sparr-kick`}>
-                <Las storlek={14} />
-                {COPY.sparr.eyebrow}
-              </p>
-            )}
-            <p className="pp-sparr-rubrik">{inloggad ? COPY.inloggad.rubrik : COPY.sparr.rubrik}</p>
-            <p className="pp-sparr-text">{inloggad ? COPY.inloggad.text : COPY.sparr.text}</p>
+            <div className="pers-fh">
+              <p className="pers-fh-ey">{COPY.sparr.spannEy}</p>
+              <Spannbild z={toppZ} nu={COPY.sparr.spannNu} efter={COPY.sparr.spannMed} />
+            </div>
 
             <div ref={knapparRef} className="pp-knappar">
-              {inloggad ? (
-                <Link href={resultat.href!} data-cta="personlighetsprov-konto" className={`${KNAPP_PRIMAR} sess-knapp`}>
-                  {COPY.inloggad.knapp}
+              <Link
+                href={kontoHref}
+                data-cta={inloggad ? 'personlighetsprov-konto' : 'personlighetsprov-gate'}
+                onClick={inloggad ? undefined : startaKonto}
+                className={`${KNAPP_PRIMAR} sess-knapp pers-knapp`}
+              >
+                {inloggad ? COPY.inloggad.knapp : COPY.sparr.knapp}
+              </Link>
+              <p className="pers-foljer">{COPY.sparr.foljer}</p>
+              <div className="pers-under">
+                <Link href={EXEMPEL_HREF} className="pers-exlank" data-exempelrapport="snabbtest_resultat">
+                  <IkonRapport />
+                  {COPY.sparr.exempel}
                 </Link>
-              ) : (
-                <Link href={registerHref} data-cta="personlighetsprov-gate" onClick={startaKonto} className={`${KNAPP_PRIMAR} sess-knapp`}>
-                  {COPY.sparr.knapp}
-                  <Pil />
-                </Link>
-              )}
-              <div className="pp-under">
-                {inloggad ? <span /> : <p className="pp-villkor">{COPY.sparr.villkor}</p>}
                 <button type="button" onClick={gorOm} className="pp-om">
                   {COPY.sparr.igen}
                 </button>
               </div>
             </div>
-
-            {inloggad ? null : (
-              <>
-                <p className="sr-only">{COPY.last.sr}</p>
-                <ul className="pp-lasta">
-                  {lasta.map((l) => (
-                    <li key={l.key} data-last={l.key}>
-                      <span className="pp-lasbild" aria-hidden="true">
-                        <LastBild typ={l.bild} rader={l.rader} />
-                        <span className="pp-lasikon">
-                          <Las storlek={13} />
-                        </span>
-                      </span>
-                      <span className="pp-lastext">
-                        <b>{l.titel}</b>
-                        <span>{l.text}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
           </section>
         </div>
 
         {sida && !inloggad ? (
           <div className="pp-ark" data-personlighet-ark data-dold={kortetSyns ? '' : undefined} aria-hidden={kortetSyns || undefined}>
             <Link
-              href={registerHref}
+              href={kontoHref}
               data-cta="personlighetsprov-gate"
               data-plats="ark"
               onClick={startaKonto}
               tabIndex={kortetSyns ? -1 : undefined}
-              className={`${KNAPP_PRIMAR} sess-knapp`}
+              className={`${KNAPP_PRIMAR} sess-knapp pers-knapp`}
             >
               {COPY.sparr.knapp}
-              <Pil />
             </Link>
           </div>
         ) : null}
@@ -585,11 +552,18 @@ export default function Personlighetsprov({ slug, sida = false, iArbetet }: Pers
   const felCopy = fel === 'natverk' ? COPY.fel.natverk : COPY.fel.server
   const aktuellBit = Math.floor(index / PER_BIT)
   const bitLage = (i: number) => (laddar || (i + 1) * PER_BIT <= index ? 'besvarad' : i === aktuellBit ? 'aktuell' : undefined)
+  const ingang = phase === 'inbjudan' && index === 0 && !token
 
   return (
     <aside className={ram} {...etikett}>
       {huvud}
       <div className="pp-scen pp-scen-prov" data-personlighet-prov>
+        {ingang ? (
+          <div className="pers-ingang" data-ingang>
+            <IngangBild />
+            <p className="pers-ingang-text">{COPY.ingang}</p>
+          </div>
+        ) : null}
         <div className="pp-huvud pp-huvud-prov">
           <div className="pp-huvud-typ">
             <span className="pp-ik" aria-hidden="true">
@@ -624,7 +598,7 @@ export default function Personlighetsprov({ slug, sida = false, iArbetet }: Pers
               <LoadingSkeleton variant="writing" label={COPY.laddar.rubrik} meta={COPY.laddar.meta} className="pp-laddar" />
             </div>
           ) : (
-            <p id={citatId} ref={citatRef} tabIndex={-1} className="pp-pastaende focus:outline-none">
+            <p id={citatId} ref={citatRef} tabIndex={-1} className="pp-pastaende focus:outline-none" data-pastaende>
               {textFor(aktuellt)}
             </p>
           )}
@@ -680,83 +654,75 @@ function Citat({ stor = false }: { stor?: boolean }) {
   )
 }
 
-function KlarBock() {
+function IkonInfo() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="11" fill="var(--sess-ratt)" />
-      <path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="2" />
+      <path d="M12 11v6M12 7.5v.5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
     </svg>
   )
 }
 
-function Pil() {
+function IkonRapport() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M5 12h14M13 6l6 6-6 6" />
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 2h8l5 5v15H6z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M14 2v5h5M9 13h6M9 17h6" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
 }
 
-function IkonVaska() {
+/**
+ * Ingångens bild (skissen B0, .ingang-bild): 20 kort, tre minuter och de
+ * fyra djuren bakom ett frågetecken. Ritad av ur skissen.
+ */
+function IngangBild() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="7" width="18" height="13" rx="2" />
-      <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18" />
-    </svg>
-  )
-}
-
-function IkonLupp() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="11" cy="11" r="6.5" />
-      <path d="M16 16l4.5 4.5" />
-    </svg>
-  )
-}
-
-/** De låsta radernas bild: tomma platshållare, en per låst rad (antal ur lockedCounts). */
-function LastBild({ typ, rader }: { typ: 'krav' | 'intervju' | 'omvanda'; rader: number }) {
-  const n = Math.max(1, Math.min(rader, 6))
-  if (typ === 'omvanda') {
-    return (
-      <svg viewBox="0 0 116 58" className="pp-lassvg">
-        {Array.from({ length: Math.min(n, 3) }, (_, i) => {
-          const y = 12 + i * 17
-          const vand = i % 2 === 1
-          return (
-            <g key={i}>
-              <rect x="14" y={y - 3} width="72" height="6" rx="3" fill="var(--pp-las-spar)" />
-              <circle cx={vand ? 26 : 74} cy={y} r="6" fill={vand ? 'var(--sess-lucka)' : 'var(--pp-las-ljus)'} />
-              <path d={vand ? `M98 ${y}h-10m4-4l-4 4 4 4` : `M90 ${y}h10m-4-4l4 4-4 4`} fill="none" stroke={vand ? 'var(--sess-lucka)' : 'var(--pp-las-ljus)'} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-            </g>
-          )
-        })}
-      </svg>
-    )
-  }
-  const h = 58 / n
-  return (
-    <svg viewBox="0 0 116 58" className="pp-lassvg">
-      {Array.from({ length: n }, (_, i) => {
-        const y = i * h + h / 2
-        return (
-          <g key={i}>
-            {typ === 'krav' ? (
-              <>
-                <rect x="14" y={y - 2.5} width="34" height="5" rx="2.5" fill="var(--pp-las-ljus)" />
-                <rect x="54" y={y - 2.5} width="22" height="5" rx="2.5" fill="var(--pp-las-spar)" />
-                <rect x="82" y={y - 2.5} width="20" height="5" rx="2.5" fill={i % 3 === 0 ? 'var(--sess-lucka)' : 'var(--pp-las-spar)'} />
-              </>
-            ) : (
-              <>
-                <circle cx="18" cy={y} r="3" fill="var(--sess-lucka)" />
-                <rect x="26" y={y - 2.5} width={i % 2 ? 60 : 76} height="5" rx="2.5" fill="var(--pp-las-ljus)" />
-              </>
-            )}
-          </g>
-        )
-      })}
+    <svg className="pers-ingang-bild" viewBox="0 0 360 150" role="img" aria-label={COPY.ingangBild}>
+      <g transform="translate(12 18)">
+        <rect x="18" y="14" width="96" height="112" rx="14" fill="#2B3470" transform="rotate(-8 66 70)" />
+        <rect x="10" y="8" width="96" height="112" rx="14" fill="#354290" transform="rotate(-3 58 64)" />
+        <rect x="6" y="4" width="96" height="112" rx="14" fill="#F5F6FC" />
+        <rect x="20" y="20" width="58" height="7" rx="3.5" fill="#1B2246" />
+        <rect x="20" y="32" width="44" height="7" rx="3.5" fill="#C9CEEA" />
+        <g transform="translate(20 58)">
+          <circle cx="6" cy="6" r="6" fill="#DFE3F6" />
+          <circle cx="23" cy="6" r="6" fill="#DFE3F6" />
+          <circle cx="40" cy="6" r="6" fill="#E07A2F" />
+          <circle cx="57" cy="6" r="6" fill="#DFE3F6" />
+          <circle cx="74" cy="6" r="6" fill="#DFE3F6" />
+        </g>
+        <text x="20" y="100" fontFamily="Schibsted Grotesk, sans-serif" fontWeight="900" fontSize="22" fill="#1B2246">
+          1
+        </text>
+        <text x="34" y="100" fontFamily="Inter, sans-serif" fontSize="11" fill="#65656E">
+          av 20
+        </text>
+      </g>
+      <g transform="translate(150 22)">
+        <circle cx="38" cy="44" r="34" fill="#2B3470" />
+        <circle cx="38" cy="44" r="27" fill="#F5F6FC" />
+        <path d="M38 44 L38 22 A22 22 0 0 1 57 33 Z" fill="#F4B98A" />
+        <rect x="32" y="2" width="12" height="7" rx="3" fill="#F4B98A" />
+        <text x="38" y="58" textAnchor="middle" fontFamily="Schibsted Grotesk, sans-serif" fontWeight="900" fontSize="16" fill="#1B2246">
+          3 min
+        </text>
+      </g>
+      <defs>
+        <filter id="pers-f-vit" colorInterpolationFilters="sRGB">
+          <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.97  0 0 0 0 0.99  0 0 0 .9 0" />
+        </filter>
+      </defs>
+      <g transform="translate(240 10)">
+        <rect x="0" y="0" width="112" height="128" rx="18" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.22)" strokeWidth="1.5" strokeDasharray="5 5" />
+        <g filter="url(#pers-f-vit)">
+          <AllaDjur />
+        </g>
+        <circle cx="56" cy="62" r="17" fill="#F4B98A" />
+        <text x="56" y="69" textAnchor="middle" fontFamily="Schibsted Grotesk, sans-serif" fontWeight="900" fontSize="19" fill="#1A1206">
+          ?
+        </text>
+      </g>
     </svg>
   )
 }
