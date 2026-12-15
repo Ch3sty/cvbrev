@@ -18,6 +18,25 @@ Skriven 2026-12-14. Ersätter avsnitt 2 och 3 i `docs/plan-huvudord-2026-12.md` 
 
 ---
 
+## Läget efter pushen 2026-12-15
+
+Fas 0 till 3 nedan gick live i ett svep 2026-12-15 (main 6628319f). Hubbens titel på /verktyg/rekryteringstester byttes samma dag på ägarens order (ba679235), alltså inte 14 dagar senare. Avläsningen av hubben visar därför provet och titeln tillsammans.
+
+**Indexering i Search Console** (ungefär tio adresser per dag; pilotadresserna under /cv-mallar utgår, de omdirigeras):
+
+| Datum | Adresser | Status |
+|---|---|---|
+| 15 dec | /verktyg/rekryteringstester, /personligt-brev-mallar, /artiklar/jobbansokan, /artiklar/alva-labs-personlighetstest, /artiklar/logiskt-test-figurer, /cv-mallar | Begärd |
+| 16 dec | /cv-exempel, /personligt-brev-exempel, /verktyg/personlighetstest, /artiklar/matrislogik-test-guide, /personligt-brev-exempel/barnskotare, /cv-exempel/saljare, /personligt-brev-exempel/student, /personligt-brev-exempel/aldreboende, /cv-exempel/butikssaljare, /cv-exempel/larare | Väntar |
+| 17 dec | /cv-exempel/underskoterska, /cv-exempel/barnskotare, /cv-exempel/ingenjor, /personligt-brev-exempel/butikssaljare | Väntar |
+| När som helst | /sitemap.xml skickas in igen under Sajtkartor | Väntar |
+
+Yrkessidorna är valda efter flest visningar på 90 dagar i `docs/qa/seo-svep-2026-12/nollpunkt-gsc.json`, med visningarna för de sammanslagna /cv-mallar-sidorna inräknade. Övriga sidor hittas via sajtkartan.
+
+**Avläsningar:** logiska-tester 18 till 22 dec, svepet 29 dec och 12 jan, helheten 23 feb.
+
+---
+
 ## Gällande ordning (samlad 2026-12-14 kväll)
 
 Den här listan går före tidplanen i avsnitt 6. Underlaget finns i:
