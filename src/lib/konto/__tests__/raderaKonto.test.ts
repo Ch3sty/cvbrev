@@ -441,3 +441,18 @@ describe('raderaKontotsFiler', () => {
     expect(lag.hinkar.cvs.size).toBe(0)
   })
 })
+
+describe('personlighetsdelningarna (plan-personlighet-resultat 2.2)', () => {
+  it('räknas före deleteUser, loggas som antal och hamnar aldrig i avslutsraden', async () => {
+    const logg = vi.spyOn(console, 'info').mockImplementation(() => {})
+    const { klient, inserts } = admin(null, null, {}, null, null, {}, {
+      profil: { created_at: '2026-11-01T10:00:00Z', last_active: null },
+      antal: { personality_shares: 1 },
+    })
+    expect(await raderaKonto(klient, U1, { kalla: 'webb', anledning: null })).toEqual({ ok: true })
+    expect(logg).toHaveBeenCalledWith(expect.stringContaining('1 personlighetsdelningar'))
+    expect(JSON.stringify(logg.mock.calls)).not.toContain(U1)
+    expect(Object.keys(inserts.konto_avslut[0]).sort()).toEqual([...AVSLUT_KOLUMNER].sort())
+    logg.mockRestore()
+  })
+})

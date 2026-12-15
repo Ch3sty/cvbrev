@@ -3,8 +3,8 @@ import { cookies } from 'next/headers';
 import { createServerClient } from '@/lib/supabase/server';
 import { testSkrivKlient } from '@/lib/tests/skrivKlient';
 import { unikaSvar, SVARSNYCKLAR } from '@/lib/tests/sparaSvar';
-import { ITEMS_GRUND } from '@/lib/personalityTest/itemsGrund';
-import { ITEMS_AVANCERAD } from '@/lib/personalityTest/itemsAvancerad';
+import { bankForSession } from '@/lib/personalityTest/bank';
+import { raknaForSession } from '@/lib/personlighet/resultat.server';
 import { computeScores, isComplete } from '@/lib/personalityTest/scoring';
 import type { PersonalityAnswer } from '@/lib/personalityTest/types';
 import { logPremiumUsage } from '@/lib/premium/logPremiumUsage';
@@ -47,9 +47,7 @@ export async function POST(request: Request) {
       });
     }
 
-    const itemBank = session.test_type === 'personlighet-grund'
-      ? ITEMS_GRUND
-      : ITEMS_AVANCERAD;
+    const itemBank = bankForSession(session);
 
     const answers = unikaSvar<PersonalityAnswer>(session.answers, SVARSNYCKLAR.personlighet);
 
@@ -66,6 +64,21 @@ export async function POST(request: Request) {
       (Date.now() - new Date(session.started_at).getTime()) / 1000
     );
 
+    // Det nya resultatet (lägen, färg, svarsstil) fryses i samma uppdatering
+    // som completed_at (docs/plan-personlighet-resultat-2026-12.md avsnitt 2.3).
+    // Råpoängen i scores räknas som förut. Fel i räkningen får aldrig fälla
+    // avslutet: då fryses resultatet vid första visningen i stället.
+    let resultat = null;
+    try {
+      resultat = await raknaForSession(
+        testSkrivKlient(),
+        { ...session, answers, scores: profile.scores, facet_scores: profile.facetScores ?? null, time_spent: timeSpent },
+        { medHistorik: true }
+      );
+    } catch (e) {
+      console.error('[personlighet] resultatet kunde inte räknas vid avslut:', e);
+    }
+
     const { error: updateError } = await testSkrivKlient()
       .from('personality_test_sessions')
       .update({
@@ -73,6 +86,7 @@ export async function POST(request: Request) {
         time_spent: timeSpent,
         scores: profile.scores,
         facet_scores: profile.facetScores ?? null,
+        ...(resultat ? { resultat, norm_version: resultat.normVersion } : {}),
       })
       .eq('id', sessionId)
       .eq('user_id', user.id);

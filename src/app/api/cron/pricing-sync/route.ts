@@ -15,6 +15,7 @@ import { cleanupExpiredPublicDrafts } from '@/lib/letters/public-draft';
 import { cleanupExpiredAnonSessions } from '@/lib/tests/anon-session';
 import { cleanupExpiredIntervjuprov } from '@/lib/intervju/rad';
 import { cleanupExpiredSmakprov } from '@/lib/personlighet/smakprov-rad';
+import { uppdateraNormer } from '@/lib/personlighet/norm.server';
 import { collectAdminMetrics, dagStr } from '@/lib/admin/collect';
 import { KAMPANJER, arStartdag } from '@/lib/kampanj/kampanj';
 import { kampanjMottagare, skickaKampanj } from '@/lib/email/kampanjUtskick';
@@ -293,6 +294,21 @@ export async function GET(request: NextRequest) {
     } else {
       results.intervjuprovCleanup = { skipped: true, reason: 'Midnattsslotten rensar' };
       results.personlighetsprovCleanup = { skipped: true, reason: 'Midnattsslotten rensar' };
+    }
+
+    // ====================================
+    // 2c2. PERSONLIGHETSNORMEN (midnattsslotten, första dagen i månaden)
+    // ====================================
+    // docs/plan-personlighet-resultat-2026-12.md avsnitt 3.1: en ny normversion
+    // per testversion, skriven en gång och aldrig ändrad. Faller den här får
+    // resten av körningen fortsätta; resultaten räknas då mot förra normen.
+    if (!isMorningSlot && now.getUTCDate() === 1) {
+      try {
+        results.personlighetsnorm = await uppdateraNormer(supabaseAdmin, now);
+      } catch (error: any) {
+        console.error('[Personlighetsnorm] beräkningen föll:', error);
+        results.personlighetsnorm = { success: false, error: error.message };
+      }
     }
 
     // ====================================

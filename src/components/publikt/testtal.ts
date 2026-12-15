@@ -38,6 +38,9 @@ export const TESTTAL = {
   personlighetProv: ANTAL_PASTAENDEN,
 } as const
 
+/** Personlighetstest Snabbtest, 20 påståenden: tre minuter (beslut-premium 5.1). */
+export const PERSONLIGHET_PROV_MINUTER = 3
+
 /** Övningsprovens kortaste och längsta tid, "25 till 40 minuter". */
 export const PROV_MINUTER = (() => {
   const m = [TESTTAL.matrisProv.provMinuter, TESTTAL.verbalProv.provMinuter, TESTTAL.numeriskProv.provMinuter]

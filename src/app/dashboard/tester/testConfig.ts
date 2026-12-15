@@ -474,7 +474,8 @@ export const TEST_CONFIGS: TestConfig[] = [
     slug: 'personlighet-grund',
     kind: 'personlighet',
     level: 'grund',
-    title: 'Personlighetstest, grundnivå',
+    // Namnen ur beslut-premium 5.1 (docs/plan-personlighet-resultat-2026-12.md P1).
+    title: 'Personlighetstest',
     description: 'Femtio påståenden om hur du är. Du får en profil, inte ett betyg.',
     levelBlurb:
       'Big Five på fem dimensioner. Svara som du faktiskt är, inte som du tror att en rekryterare vill ha det, annars blir profilen oanvändbar för dig.',
@@ -482,8 +483,9 @@ export const TEST_CONFIGS: TestConfig[] = [
     startBody: { testType: 'personlighet-grund' },
     sessionQuery: 'testType=personlighet-grund',
     totalQuestions: 50,
-    // Uppmätt 5 till 7 minuter (personality_test_sessions, plan 8.3). Avrundat uppåt 2026-12-14.
-    minutes: 7,
+    // Uppmätt 5 till 7 minuter (personality_test_sessions, plan 8.3). Sex
+    // minuter enligt beslut-premium 5.1 (2026-12-15).
+    minutes: 6,
     quotaFeature: 'test:personlighet-grund',
     nextSlug: 'personlighet-avancerad',
   },
@@ -491,7 +493,7 @@ export const TEST_CONFIGS: TestConfig[] = [
     slug: 'personlighet-avancerad',
     kind: 'personlighet',
     level: 'avancerad',
-    title: 'Personlighetstest, avancerad nivå',
+    title: 'Personlighetstest Fördjupat',
     description: 'Etthundratjugo påståenden som bryter ner varje dimension i facetter.',
     levelBlurb:
       'Samma fem dimensioner, men uppdelade i facetter. Två personer med samma grundprofil kan skilja sig helt här, och det är den skillnaden en rekryterare läser.',
@@ -499,8 +501,9 @@ export const TEST_CONFIGS: TestConfig[] = [
     startBody: { testType: 'personlighet-avancerad' },
     sessionQuery: 'testType=personlighet-avancerad',
     totalQuestions: 120,
-    // Uppmätt 11 till 12 minuter (plan 8.3). Avrundat uppåt 2026-12-14.
-    minutes: 15,
+    // Uppmätt 11 till 12 minuter (plan 8.3). Tolv minuter enligt
+    // beslut-premium 5.1 (2026-12-15).
+    minutes: 12,
     quotaFeature: 'test:personlighet-avancerad',
     requiresFeature: 'tests_above_base',
   },

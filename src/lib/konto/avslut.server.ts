@@ -42,6 +42,19 @@ async function rakna(admin: SupabaseClient, tabell: string, userId: string, slut
 }
 
 /**
+ * Personlighetsdelningarna före raderingen (docs/plan-personlighet-resultat-
+ * 2026-12.md avsnitt 2.2). Raderna går med kontot genom on delete cascade;
+ * räkningen är bara för loggen och ingår inte i avslutsraden. Fel ger null.
+ */
+export async function raknaDelningar(admin: SupabaseClient, userId: string): Promise<number | null> {
+  try {
+    return await rakna(admin, 'personality_shares', userId)
+  } catch {
+    return null
+  }
+}
+
+/**
  * Avslutsraden för kontot, eller null när kontot är undantaget. Kastar vid
  * läsfel; raderingen fångar det och raderar ändå.
  */

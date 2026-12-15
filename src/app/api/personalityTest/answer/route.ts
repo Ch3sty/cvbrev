@@ -3,8 +3,7 @@ import { cookies } from 'next/headers';
 import { createServerClient } from '@/lib/supabase/server';
 import { testSkrivKlient } from '@/lib/tests/skrivKlient';
 import { sparaTestsvar, SVARSNYCKLAR } from '@/lib/tests/sparaSvar';
-import { ITEMS_GRUND } from '@/lib/personalityTest/itemsGrund';
-import { ITEMS_AVANCERAD } from '@/lib/personalityTest/itemsAvancerad';
+import { bankForSession } from '@/lib/personalityTest/bank';
 import type { PersonalityAnswer, LikertValue } from '@/lib/personalityTest/types';
 
 function isValidValue(v: unknown): v is LikertValue {
@@ -32,7 +31,7 @@ export async function POST(request: Request) {
 
     const { data: session, error: fetchError } = await supabase
       .from('personality_test_sessions')
-      .select('id, test_type, answers, completed_at')
+      .select('id, test_type, test_version, answers, completed_at')
       .eq('id', sessionId)
       .eq('user_id', user.id)
       .single();
@@ -48,10 +47,8 @@ export async function POST(request: Request) {
       );
     }
 
-    // Verifiera att questionId hör till rätt frågebatteri
-    const itemBank = session.test_type === 'personlighet-grund'
-      ? ITEMS_GRUND
-      : ITEMS_AVANCERAD;
+    // Verifiera att questionId hör till rätt frågebatteri (efter testversion)
+    const itemBank = bankForSession(session);
     const validIds = new Set(itemBank.map((i) => i.id));
     if (!validIds.has(questionId)) {
       return NextResponse.json({ error: 'Invalid questionId' }, { status: 400 });

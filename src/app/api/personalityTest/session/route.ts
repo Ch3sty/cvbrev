@@ -3,6 +3,7 @@ import { cookies } from 'next/headers';
 import { createServerClient } from '@/lib/supabase/server';
 import { testSkrivKlient } from '@/lib/tests/skrivKlient';
 import { checkTestSessionAccess } from '@/lib/tests/sessionGate';
+import { skapaPersonlighetSession } from '@/lib/personalityTest/skapaSession.server';
 
 type TestType = 'personlighet-grund' | 'personlighet-avancerad';
 
@@ -34,23 +35,15 @@ export async function POST(request: Request) {
       return NextResponse.json(sparr.body, { status: 402 });
     }
 
-    const { data: session, error: createError } = await testSkrivKlient()
-      .from('personality_test_sessions')
-      .insert({
-        user_id: user.id,
-        test_type: testType,
-        answers: [],
-      })
-      .select()
-      .single();
-
-    if (createError) {
-      console.error('Error creating personality session:', createError);
-      return NextResponse.json(
-        { error: 'Failed to create session' },
-        { status: 500 }
-      );
+    // Alla nya grundsessioner är grund-v2. Med franSnabbtest följer provets
+    // 20 svar med om provet är kontots och högst 90 dagar gammalt
+    // (docs/plan-personlighet-resultat-2026-12.md avsnitt 4.3).
+    const franSnabbtest = typeof body?.franSnabbtest === 'string' ? body.franSnabbtest : null;
+    const svar = await skapaPersonlighetSession(testSkrivKlient(), user.id, testType, franSnabbtest);
+    if (!svar.ok) {
+      return NextResponse.json({ error: svar.fel }, { status: svar.status });
     }
+    const session = svar.session;
 
     return NextResponse.json({ session });
   } catch (error) {

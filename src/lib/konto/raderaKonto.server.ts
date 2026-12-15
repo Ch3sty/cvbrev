@@ -51,7 +51,7 @@
 // kontovyn i appen säger det före bekräftelsen.
 
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { lasAvslut, type AvslutOpts } from './avslut.server'
+import { lasAvslut, raknaDelningar, type AvslutOpts } from './avslut.server'
 import { raderaIPosthog } from './posthogRadering.server'
 
 const LEVANDE = new Set(['active', 'trialing', 'past_due', 'unpaid', 'incomplete'])
@@ -288,6 +288,10 @@ export async function raderaKonto(
     console.error('[raderaKonto] rader', detalj)
     return { ok: false, fel: 'radering', detalj }
   }
+
+  // Delningslänkarna går med kontot (cascade). Antalet loggas, aldrig id:n.
+  const delningar = await raknaDelningar(admin, userId)
+  if (delningar) console.info(`[raderaKonto] ${delningar} personlighetsdelningar tas bort med kontot`)
 
   const { error } = await admin.auth.admin.deleteUser(userId)
   if (error) {

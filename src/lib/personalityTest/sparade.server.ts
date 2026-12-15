@@ -11,6 +11,8 @@ import { createServerClient } from '@/lib/supabase/server'
 import { hamtaVerifieradAnvandare } from '@/lib/supabase/verifierad-anvandare'
 import { getUserScope } from '@/lib/supabase/premiumAccess'
 import { scopeHasFeature, type Feature } from '@/lib/access/features'
+import { testSkrivKlient } from '@/lib/tests/skrivKlient'
+import { avgorStartlage, type Startlage } from '@/lib/personlighet/startlage'
 import type { BigFiveScores, FacetScores, PersonalityTestType } from './types'
 
 /** Ett avslutat försök på startskärmen. */
@@ -30,6 +32,29 @@ export interface PersonlighetStartlage {
   forsok: PersonlighetForsok[]
   pagaende: { id: string; kvar: number } | null
   last: boolean
+  /**
+   * Läget för startskärmen (docs/plan-personlighet-resultat-2026-12.md
+   * avsnitt 4.3 punkt 2). Snabbtestets lägen bara för grundtestet.
+   */
+  lage: Startlage | 'last'
+  /** Kontots senaste hämtade prov (bara grundtestet), för B3 och fortsättningen. */
+  snabbtest: { token: string; created_at: string } | null
+}
+
+/** Kontots senaste hämtade snabbtest. Tabellen läses bara med admin-klienten. */
+async function senasteProv(userId: string): Promise<{ token: string; created_at: string } | null> {
+  try {
+    const { data } = await testSkrivKlient()
+      .from('anon_personality_samples')
+      .select('token, created_at')
+      .eq('claimed_by', userId)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle()
+    return (data as { token: string; created_at: string } | null) ?? null
+  } catch {
+    return null
+  }
 }
 
 const VECKA_MS = 7 * 24 * 60 * 60 * 1000
@@ -43,7 +68,7 @@ export async function lasPersonlighetStart(
     const user = await hamtaVerifieradAnvandare()
     if (!user) return null
     const supabase = createServerClient({ cookies: await cookies() })
-    const [res, scope] = await Promise.all([
+    const [res, scope, snabbtest] = await Promise.all([
       supabase
         .from('personality_test_sessions')
         .select('id, scores, answers, completed_at, created_at')
@@ -52,6 +77,7 @@ export async function lasPersonlighetStart(
         .order('created_at', { ascending: false })
         .limit(30),
       kravs ? getUserScope(supabase as never, user.id).catch(() => null) : Promise.resolve(null),
+      testType === 'personlighet-grund' ? senasteProv(user.id) : Promise.resolve(null),
     ])
     if (res.error) return null
     type Rad = { id: string; scores: BigFiveScores | null; answers: unknown; completed_at: string | null; created_at: string }
@@ -70,7 +96,8 @@ export async function lasPersonlighetStart(
       if (besvarade < antal) pagaende = { id: senaste.id, kvar: antal - besvarade }
     }
     const last = kravs ? !scopeHasFeature(scope, kravs) : false
-    return { forsok, pagaende, last }
+    const lage = last ? 'last' : avgorStartlage({ prov: snabbtest, sessioner: rader, pagaende: pagaende !== null })
+    return { forsok, pagaende, last, lage, snabbtest }
   } catch (e) {
     // Next signalerar dynamisk rendering med ett fel; det får inte sväljas.
     unstable_rethrow(e)
@@ -111,6 +138,10 @@ export async function lasPersonlighetResultat(sessionId: string, testType: Perso
 export interface PersonlighetSparade {
   answers: unknown[]
   completed: boolean
+  /** Null betyder v1 (docs/plan-personlighet-resultat-2026-12.md avsnitt 2.1). */
+  testVersion: string | null
+  /** Provet som följde med in (grund-v2), för ordningen med provets 20 först. */
+  snabbtestToken: string | null
 }
 
 export async function lasPersonlighetSvar(sessionId: string): Promise<PersonlighetSparade | null> {
@@ -120,13 +151,18 @@ export async function lasPersonlighetSvar(sessionId: string): Promise<Personligh
     const supabase = createServerClient({ cookies: await cookies() })
     const { data, error } = await supabase
       .from('personality_test_sessions')
-      .select('answers, completed_at')
+      .select('answers, completed_at, test_version, snabbtest_token')
       .eq('id', sessionId)
       .eq('user_id', user.id)
       .maybeSingle()
     if (error || !data) return null
-    const rad = data as { answers: unknown; completed_at: string | null }
-    return { answers: Array.isArray(rad.answers) ? rad.answers : [], completed: Boolean(rad.completed_at) }
+    const rad = data as { answers: unknown; completed_at: string | null; test_version: string | null; snabbtest_token: string | null }
+    return {
+      answers: Array.isArray(rad.answers) ? rad.answers : [],
+      completed: Boolean(rad.completed_at),
+      testVersion: rad.test_version ?? null,
+      snabbtestToken: rad.snabbtest_token ?? null,
+    }
   } catch {
     return null
   }

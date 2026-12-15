@@ -6,6 +6,7 @@
 import { redirect } from 'next/navigation'
 import TestSessionView from '@/components/personalityTest/TestSessionView'
 import { ITEMS_GRUND } from '@/lib/personalityTest/itemsGrund'
+import { ordningForSession } from '@/lib/personalityTest/itemsGrundV2'
 import { lasPersonlighetSvar } from '@/lib/personalityTest/sparade.server'
 
 const BAS = '/dashboard/tester/personlighet-grund/test'
@@ -14,5 +15,11 @@ export default async function PersonlighetGrundTestPage({ params }: { params: Pr
   const { sessionId } = await params
   const sparade = await lasPersonlighetSvar(sessionId)
   if (sparade?.completed) redirect(`${BAS}/${sessionId}/results`)
-  return <TestSessionView sessionId={sessionId} testType="personlighet-grund" items={ITEMS_GRUND} resultsBasePath={BAS} sparade={sparade} />
+  // Påståendena efter testversion (docs/plan-personlighet-resultat-2026-12.md
+  // avsnitt 4.2 och 4.3): v1-sessioner (test_version null) avslutas på v1,
+  // allt nytt är grund-v2 i sessionens seedade ordning, med provets 20 först.
+  // Gick läsningen inte är sessionen med största sannolikhet ny, alltså v2.
+  const items =
+    sparade && sparade.testVersion === null ? ITEMS_GRUND : ordningForSession(sessionId, sparade?.snabbtestToken ?? null)
+  return <TestSessionView sessionId={sessionId} testType="personlighet-grund" items={items} resultsBasePath={BAS} sparade={sparade} />
 }
