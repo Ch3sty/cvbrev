@@ -1,5 +1,6 @@
 /**
- * Exempelrapportens fyra uppslag som webp för publika sidan
+ * Exempelrapportens sidor som webp för publika sidan, med en liten
+ * miniatyr per sida (200 px bred) till bläddringens tumrad
  * (docs/plan-personlighet-resultat-2026-12.md P5, skissen I3).
  *
  *   npx tsx scripts/personlighet/exempelbilder.ts
@@ -12,10 +13,11 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import puppeteer from 'puppeteer'
+import sharp from 'sharp'
 import { rapportHtml, rapportSidorHtml } from '@/lib/personlighet/rapport/mall'
 import { saraRapportIndata } from '@/lib/personlighet/rapport/exempel'
 import { rapportFontFaceInbaddad } from '@/lib/personlighet/rapport/typsnitt.server'
-import { EXEMPEL_BILDER } from '@/lib/personlighet/rapport/exempelbilder'
+import { EXEMPEL_BILDER, tummeFil } from '@/lib/personlighet/rapport/exempelbilder'
 
 async function main() {
   const inn = { ...saraRapportIndata(), exempel: true }
@@ -32,11 +34,16 @@ async function main() {
     await page.evaluate(() => document.fonts.ready.then(() => true))
     const sektioner = await page.$$('section.rp')
     for (const b of EXEMPEL_BILDER) {
-      const i = sidor.findIndex((s) => s.typ === b.typ)
-      if (i < 0) throw new Error(`Sidan ${b.typ} saknas`)
+      // nr: vilken sida av samma typ (frågorna och yrkesområdena kan ta flera).
+      const avTypen = sidor.map((s, n) => ({ s, n })).filter((x) => x.s.typ === b.typ)
+      const i = avTypen[b.nr ?? 0]?.n ?? -1
+      if (i < 0) throw new Error(`Sidan ${b.typ} ${b.nr ?? 0} saknas`)
       const fil = path.join(ut, b.fil)
       await sektioner[i].screenshot({ path: fil as `${string}.webp`, type: 'webp', quality: 82 })
       console.log('Skrev', fil, fs.statSync(fil).size, 'byte')
+      const tumme = path.join(ut, tummeFil(b.fil))
+      await sharp(fil).resize({ width: 200 }).webp({ quality: 80 }).toFile(tumme)
+      console.log('Skrev', tumme, fs.statSync(tumme).size, 'byte')
     }
   } finally {
     await browser.close()

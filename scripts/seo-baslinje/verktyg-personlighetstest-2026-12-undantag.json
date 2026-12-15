@@ -1,0 +1,57 @@
+{
+  "_om": "Omritningen av /verktyg/personlighetstest och personlighetsklustrets länkar, 2026-12-15 (docs/design/verktyg-personlighetstest-2026-12/: skissen, plan-personlighetsklustret-slutlig.md och seo-verktyg-personlighetstest.md; alva-flytt.md för logiksidan). Bara de beslutade skillnaderna: description enligt planen 4.3 (ägarens ja), H2-bytet i planen 4.6 fråga 2, WebApplication med featureList och image (4.7) och den nya descriptionen, FAQPage med rättelserna F12 till F15, R4, R5 och sex nya frågor (4.5), guidens T1 till T3 som nya rubriker, och guidelänken som tas bort ur Alva-logiksidans personlighetsavsnitt (alva-flytt.md 2b, ägarens ja). Baslinje: docs/qa/seo-diff/verktyg-personlighetstest-2026-12-fore-live.json, tagen mot live 2026-12-15. Läses av scripts/seo-diff-artiklar.ts.",
+  "META_BYTT": [
+    {
+      "path": "/verktyg/personlighetstest",
+      "falt": "description",
+      "efter": "Gratis personlighetstest på femfaktormodellen (Big Five). Tjugo påståenden utan konto, din profil direkt och din färg och ditt djur med ett gratiskonto.",
+      "datum": "2026-12-15",
+      "skal": "Planen 4.3, ägarens ja 2026-12-15: description nämner Big Five och färg och djur, andra och tredje förslaget i autocomplete."
+    }
+  ],
+  "RUBRIK_BYTT": [
+    {
+      "path": "/verktyg/personlighetstest",
+      "fore": "h2 Så ser rapporten från det fördjupade testet ut",
+      "efter": "h2 Så ser dina resultat från det fördjupade testet ut",
+      "datum": "2026-12-15",
+      "skal": "Planen 4.6 fråga 2: rubriken lades till 15 december och rankar inte, \"rapport\" har ingen volym, \"dina resultat\" är ägarens ordval."
+    }
+  ],
+  "LD_UNDANTAG": [
+    {
+      "path": "/verktyg/personlighetstest",
+      "datum": "2026-12-15",
+      "skal": "WebApplication: description följer den nya descriptionen, featureList med fyra rader och image (sidans OG-bild) läggs till (planen 4.7). FAQPage: rättelserna F12 till F15, R4 och R5 i svaren och sex nya frågor sist (planen 4.5), byggd ur samma lista som FAQ:n på sidan.",
+      "andrade": ["WebApplication", "FAQPage"]
+    }
+  ],
+  "RUBRIK_NY": [
+    {
+      "path": "/artiklar/personlighetstest-jobb-guide",
+      "rubrik": "h3#hogan-hpi-hds-och-mvpi Hogan: HPI, HDS och MVPI",
+      "datum": "2026-12-15",
+      "skal": "T1 i plan-artiklar-personlighet-2026-12.md (P6), tidigarelagd av ägaren 2026-12-15: nytt H3 sist i Vanliga personlighetstest i svensk rekrytering."
+    },
+    {
+      "path": "/artiklar/personlighetstest-jobb-guide",
+      "rubrik": "h3#thomas-ppa-och-hpti Thomas: PPA och HPTI",
+      "datum": "2026-12-15",
+      "skal": "T2: nytt H3 efter T1."
+    },
+    {
+      "path": "/artiklar/personlighetstest-jobb-guide",
+      "rubrik": "h2#fargtester-och-disc-i-rekrytering Färgtester och DISC i rekrytering",
+      "datum": "2026-12-15",
+      "skal": "T3: nytt H2 efter Big Five mot typtester, med länken personlighet och färg."
+    }
+  ],
+  "LANK_BORTA": [
+    {
+      "path": "/artiklar/alva-labs-logiktest",
+      "lank": "/artiklar/personlighetstest-jobb-guide",
+      "datum": "2026-12-15",
+      "skal": "alva-flytt.md 2b, ägarens uttryckliga ja 2026-12-15: personlighetsavsnittet lämnar över till Alva-personlighetsartikeln, guidelänken tas bort därifrån (guiden har länkar från tolv andra sidor)."
+    }
+  ]
+}

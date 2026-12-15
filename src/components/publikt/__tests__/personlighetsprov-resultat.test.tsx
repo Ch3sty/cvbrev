@@ -132,7 +132,9 @@ describe('snabbtestets resultat på verktygssidan', () => {
     const sidtext = container.textContent ?? ''
     for (const k of KRAVPROFILER) expect(sidtext).not.toContain(k.vagerTungt)
     for (const band of Object.values(INTERVJU)) for (const text of Object.values(band)) expect(sidtext).not.toContain(text)
-    for (const drag of Object.values(FRAGOR.drag)) for (const sida of Object.values(drag)) for (const q of sida) expect(sidtext).not.toContain(q.text)
+    // Undantag: de två exempelfrågorna i Frågor rekryteraren lär ställa (SEO-rättelse F9 i den godkända skissen).
+    const exempelfragor = [FRAGOR.drag.conscientiousness.mer[0].text, FRAGOR.drag.extraversion.mindre[0].text]
+    for (const drag of Object.values(FRAGOR.drag)) for (const sida of Object.values(drag)) for (const q of sida) if (!exempelfragor.includes(q.text)) expect(sidtext).not.toContain(q.text)
     for (const f of Object.values(FARGER)) {
       expect(provet.textContent).not.toContain(f.typnamn)
       expect(provet.textContent).not.toContain(`Ditt djur: ${f.djur}`)

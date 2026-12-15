@@ -2987,6 +2987,9 @@ html {
 .pp-fotrad p { margin: 0; }
 .pp-fotrad .pp-tillbaka { background: var(--sess-tangent); }
 .pp-fotnot { margin: 20px 28px 0; text-align: center; font-size: 13px; line-height: 18px; color: var(--ink-3); }
+/* L1: raden hem till verktyget i artiklarnas panel. */
+.pp-hem { margin: 10px 28px 0; text-align: center; font-size: 14px; line-height: 20px; color: var(--ink-2); text-wrap: pretty; }
+.pp-hem a { color: var(--koppar-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
 @container pp (min-width: 720px) {
   .pp-scen { border-radius: 32px; box-shadow: 0 6px 0 var(--sess-kant), 0 28px 48px var(--sess-skugga); padding: 20px 36px 24px; }

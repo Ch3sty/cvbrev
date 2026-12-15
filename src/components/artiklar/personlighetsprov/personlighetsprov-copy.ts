@@ -100,6 +100,15 @@ export const COPY = {
       lank: 'Försök igen',
     },
   },
+  /**
+   * L1 i personlighetsklustrets plan (2026-12-15): raden i panelens fot i
+   * artiklarna, synlig från start och i HTML:en, med länken hem till verktyget.
+   */
+  hem: {
+    fore: 'Snabbtestet är första steget i vårt ',
+    lank: 'personlighetstest',
+    efter: ', där du också ser hela trappan och ett exempel på resultatet.',
+  },
   kvot: {
     ip: 'Tre prov på ett dygn räcker för en profil. Med ett gratiskonto gör du hela testet med 50 påståenden och sparar resultatet.',
   },
@@ -116,5 +125,6 @@ export const SIDA = {
   title: 'Personlighetstest gratis: vad rekryteraren läser ut av dig',
   h1: 'Personlighetstest, gratis och utan konto',
   description:
-    'Tjugo påståenden på femfaktormodellen, samma modell som MAP och de flesta svenska rekryteringstest. Din profil direkt, med en rad per faktor.',
+    // Personlighetsklustrets plan 4.3, ägarens ja 2026-12-15.
+    'Gratis personlighetstest på femfaktormodellen (Big Five). Tjugo påståenden utan konto, din profil direkt och din färg och ditt djur med ett gratiskonto.',
 } as const

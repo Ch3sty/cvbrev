@@ -3,6 +3,11 @@
  * skissen I1 till I3): de beslutade ersättningarna finns och de gamla
  * meningarna inte, tilläggen finns, och allt annat som rankar står kvar
  * (H1, FAQ-frågorna, rubrikerna).
+ *
+ * Omritningen 2026-12-15 (personlighetsklustrets plan R3, R4, 4.5, 4.6 fråga 2):
+ * Fördjupat säger vad man får i stället för "30 delfaktorer" och "arbetsstil",
+ * exempelrapporten heter "Så ser dina resultat från det fördjupade testet ut"
+ * och visar elva sidor, och sex nya FAQ-frågor står sist.
  */
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -71,7 +76,9 @@ describe('publika sidan: de beslutade ersättningarna', () => {
     expect(brickor).toContain('3 min')
     expect(brickor).not.toContain('2 min')
     expect(text).toContain(`${TESTTAL.personlighetGrund.minuter} minuter. Profilen sparas i ditt konto`)
-    expect(text).toContain(`${TESTTAL.personlighetFordjupad.minuter} minuter, 30 delfaktorer`)
+    // R3: inga delfaktorer som köpargument i trappan.
+    expect(text).toContain(`${TESTTAL.personlighetFordjupad.minuter} minuter. Alla frågor din profil väcker, var den är en styrka i alla ${ANTAL_YRKESOMRADEN} yrkesområden och dina resultat att ladda ned.`)
+    expect(text).not.toContain('30 delfaktorer. Din arbetsstil')
   })
 
   it('trappans stegrubriker heter Snabbtest, Personlighetstest och Fördjupat', () => {
@@ -93,7 +100,7 @@ describe('publika sidan: de beslutade ersättningarna', () => {
     const { text } = sida()
     expect(text).not.toMatch(/intervjuguide/)
     expect(text).toContain('får du också fler frågor din profil sannolikt väcker, och vad rekryteraren lyssnar efter.')
-    expect(text).toContain('Din arbetsstil och fler frågor din profil väcker.')
+    expect(text).not.toContain('Din arbetsstil och fler frågor din profil väcker.')
   })
 
   it('steg 2 säger att profilen sparas i kontot', () => {
@@ -151,27 +158,54 @@ describe('publika sidan: tilläggen', () => {
   it('trappans rad, banden och Vad du ser i varje steg', () => {
     const { text, container } = sida()
     expect(text).toContain('Ju fler påståenden du svarar på, desto säkrare och utförligare blir resultatet.')
-    expect(container.querySelectorAll('.pt-band svg').length).toBe(3)
+    // Tre i trappan och tre i Hur säkert är ett personlighetstest?
+    expect(container.querySelectorAll('.pt-trio .pt-band svg').length).toBe(3)
+    expect(container.querySelectorAll('.pt-saker .pt-band svg').length).toBe(3)
+    expect(text).toContain('Tre frågor du sannolikt får på en intervju')
     expect(text).toContain('Vad du ser i varje steg')
     expect(text).toContain(`Alla ${ANTAL_YRKESOMRADEN} yrkesområden`)
   })
 
-  it('exempelrapporten direkt efter trappan: fyra uppslag och bläddringen, ingen nedladdning', () => {
+  it('exempelrapporten direkt efter exemplet: elva sidor att bläddra i, ingen nedladdning', () => {
     const { container } = sida()
     const ex = container.querySelector('#exempelrapport')!
-    expect(ex.textContent).toContain('Så ser rapporten från det fördjupade testet ut')
-    expect(ex.querySelectorAll('img').length).toBe(4)
+    // Planen 4.6 fråga 2: H2-bytet.
+    expect(ex.querySelector('h2')?.textContent).toBe('Så ser dina resultat från det fördjupade testet ut')
+    expect(ex.querySelectorAll('.pt-bok-sida img').length).toBe(11)
+    // Köpknappen under exemplet (planen 4.6).
+    expect(ex.textContent).toMatch(/Köp Premium/)
     const lank = ex.querySelector('a[href="/personlighet/exempelrapport?fran=publik_sida"]')
     expect(lank?.textContent).toContain('Bläddra i hela exemplet')
     expect(ex.querySelector('a[download], a[href$=".pdf"]')).toBeNull()
-    // Direkt efter trappans sektion.
-    const trappan = container.querySelector('.pt-femtio')!.closest('section')!
-    expect(trappan.nextElementSibling).toBe(ex)
+    // Direkt efter exemplet efter snabbtestet, som står direkt efter trappan.
+    const trappan = container.querySelector('#hela-testet')!
+    expect(trappan.nextElementSibling).toBe(container.querySelector('#exempelresultat'))
+    expect(container.querySelector('#exempelresultat')!.nextElementSibling).toBe(ex)
   })
 
-  it('två FAQ-frågor sist, också i FAQPage', () => {
-    const { faq } = sida()
+  it('P5:s två FAQ-frågor och omritningens sex nya sist, också i FAQPage', () => {
+    const { faq, container } = sida()
     const namn = faq.mainEntity.map((q) => q.name)
-    expect(namn.slice(-2)).toEqual(['Hur många påståenden behöver jag svara på?', 'Vad är min färg och mitt djur?'])
+    expect(namn.slice(-8)).toEqual([
+      'Hur många påståenden behöver jag svara på?',
+      'Vad är min färg och mitt djur?',
+      'Finns det ett gratis Big Five-test på svenska?',
+      'Är det här samma sak som 16 personligheter eller Myers-Briggs?',
+      'Kan ett personlighetstest visa vilket jobb som passar mig?',
+      'Hur tillförlitligt är ett personlighetstest?',
+      'Kan man misslyckas på ett personlighetstest?',
+      'Kan jag ladda ned mitt resultat?',
+    ])
+    // FAQ och FAQPage följer varandra.
+    const synliga = [...container.querySelectorAll('.p3-faq summary')].map((s) => s.textContent)
+    expect(synliga).toEqual(namn)
+  })
+
+  it('ingen SVT-uppgift på sidan (ägaren 2026-12-15)', () => {
+    const { text, container, faq } = sida()
+    expect(text).not.toMatch(/SVT|Stiftelsen för tillämpad psykologi/)
+    expect(container.querySelector('a[href*="svt.se"]')).toBeNull()
+    expect(JSON.stringify(faq)).not.toMatch(/SVT/)
+    expect(text).toContain('Ett test är aldrig säkrare än påståendena och jämförelsen bakom det')
   })
 })

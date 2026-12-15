@@ -367,6 +367,21 @@ export default function Personlighetsprov({ slug, sida = false }: Personlighetsp
     </div>
   )
 
+  /*
+   * L1 (personlighetsklustrets plan 3.2): i artiklarna en rad i panelens fot
+   * med länken hem till verktyget, i alla lägen och i den serverrenderade
+   * HTML:en. Aldrig på verktyget självt (sida).
+   */
+  const hem = sida ? null : (
+    <p className="pp-hem" data-personlighet-hem>
+      {COPY.hem.fore}
+      <Link href="/verktyg/personlighetstest" onClick={() => capture('personality_tool_link_clicked', { source_slug: slug })}>
+        {COPY.hem.lank}
+      </Link>
+      {COPY.hem.efter}
+    </p>
+  )
+
   /* -------------------------------------------------------------- kvoten */
   if (kvot) {
     return (
@@ -388,6 +403,7 @@ export default function Personlighetsprov({ slug, sida = false }: Personlighetsp
             <p className="mt-3 text-[13px] leading-[18px] text-ink-3">{COPY.kvotVillkor}</p>
           </div>
         </div>
+        {hem}
       </aside>
     )
   }
@@ -528,6 +544,7 @@ export default function Personlighetsprov({ slug, sida = false }: Personlighetsp
           </section>
         </div>
 
+        {hem}
         {sida && !inloggad ? (
           <div className="pp-ark" data-personlighet-ark data-dold={kortetSyns ? '' : undefined} aria-hidden={kortetSyns || undefined}>
             <Link
@@ -640,6 +657,7 @@ export default function Personlighetsprov({ slug, sida = false }: Personlighetsp
         </div>
       </div>
       <p className="pp-fotnot">{COPY.fotnot}</p>
+      {hem}
     </aside>
   )
 }

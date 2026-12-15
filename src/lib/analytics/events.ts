@@ -833,6 +833,8 @@ export interface AnalyticsEvents {
     lage: 'ny' | 'fran_snabbtest' | 'snabbtest_gammal' | 'pagaende' | 'klar' | 'last'
     test: 'personlighet-grund' | 'personlighet-avancerad'
   }
+  /** Länken från det inbäddade snabbtestet till /verktyg/personlighetstest (personlighetsklustret L1), per artikel. */
+  personality_tool_link_clicked: { source_slug?: string }
   /** Exempelrapporten (Sara) öppnades, med ytan den öppnades från (P5). */
   report_example_opened: { surface: 'publik_sida' | 'snabbtest_resultat' | 'premiumkort' | 'personlighet_start' | 'direkt' }
   /** Exempelrapporten stängdes: hur många olika sidor som visades (P5). */

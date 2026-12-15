@@ -185,3 +185,24 @@ it('kvoten: spärren med data-cta="personlighetsprov-gate" mot /register', async
   expect(document.body.textContent).toContain('Du har gjort tre personlighetstest idag.')
   expect(handelse('sample_completed')).toHaveLength(0)
 }, 15000)
+
+// L1 i personlighetsklustrets plan (2026-12-15): i artiklarna en rad i panelens
+// fot med länken hem till verktyget, från start och i HTML:en, mätt per artikel.
+// Aldrig på verktyget självt.
+describe('länken hem till verktyget (L1)', () => {
+  it('står i artikelns panel från start och mäts med artikelns slug', () => {
+    render(<Personlighetsprov slug="map-test-personlighetstest" />)
+    const rad = document.querySelector('[data-personlighet-hem]')!
+    expect(rad.textContent).toBe('Snabbtestet är första steget i vårt personlighetstest, där du också ser hela trappan och ett exempel på resultatet.')
+    const lank = rad.querySelector('a')!
+    expect(lank.getAttribute('href')).toBe('/verktyg/personlighetstest')
+    expect(lank.textContent).toBe('personlighetstest')
+    fireEvent.click(lank)
+    expect(capture).toHaveBeenCalledWith('personality_tool_link_clicked', { source_slug: 'map-test-personlighetstest' })
+  })
+
+  it('saknas på verktygssidan', () => {
+    render(<Personlighetsprov slug="verktyg/personlighetstest" sida />)
+    expect(document.querySelector('[data-personlighet-hem]')).toBeNull()
+  })
+})

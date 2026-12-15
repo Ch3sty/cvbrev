@@ -91,6 +91,8 @@ const BETALVAGG_KLASS: Record<BetalvaggPlats, TackLage | 'tvetydig' | 'utan'> = 
 const OVRIGA_LAGE: Record<string, TackLage> = {
   kurvan: 'tester',
   mejl_dagen_fore_provet: 'tester',
+  // Köpknappen på /verktyg/personlighetstest (personlighetsklustrets plan 4.6).
+  personlighetstest: 'tester',
 }
 
 /** Platser och källor som inte väljer något läge: regeln går vidare. */
