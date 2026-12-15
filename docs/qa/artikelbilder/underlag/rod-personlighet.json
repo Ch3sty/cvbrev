@@ -1,0 +1,8 @@
+{
+ "alt": "Färgkortet för röd, Pådrivaren, med raden Utåtriktad och rak. Tar plats och driver på beslut.",
+ "fyll": {
+  "etikett": "Röd i jobbet",
+  "huvud": { "typ": "fraga", "chip": "RÖD, PÅDRIVAREN", "uppgiftText": "Utåtriktad och rak. Tar plats och driver på beslut." },
+  "vanster": { "typ": "bockar", "rader": ["Styrkor i jobbet", "Svagheter, och när de märks", "Röd under stress"] }
+ }
+}

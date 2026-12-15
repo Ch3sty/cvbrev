@@ -1,0 +1,8 @@
+{
+ "alt": "Färgkortet för grön, Lyssnaren: Eftertänksam och omtänksam. Låter andra tala till punkt och stöttar.",
+ "fyll": {
+  "etikett": "Grön i jobbet",
+  "huvud": { "typ": "fraga", "chip": "GRÖN, LYSSNAREN", "uppgiftText": "Eftertänksam och omtänksam. Låter andra tala till punkt och stöttar." },
+  "vanster": { "typ": "bockar", "rader": ["Styrkor i jobbet", "Svagheter, och när de märks", "Grön under stress"] }
+ }
+}

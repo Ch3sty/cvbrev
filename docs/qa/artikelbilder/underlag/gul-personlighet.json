@@ -1,0 +1,8 @@
+{
+ "alt": "Färgkortet för gul, Kontaktskaparen, med raden Utåtriktad och omtänksam. Skapar kontakt och stämning.",
+ "fyll": {
+  "etikett": "Gul i jobbet",
+  "huvud": { "typ": "fraga", "chip": "GUL, KONTAKTSKAPAREN", "uppgiftText": "Utåtriktad och omtänksam. Skapar kontakt och stämning." },
+  "vanster": { "typ": "bockar", "rader": ["Styrkor i jobbet", "Svagheter, och när de märks", "Gul under stress"] }
+ }
+}
