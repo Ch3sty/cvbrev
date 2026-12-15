@@ -5,7 +5,25 @@ Verktyg: puppeteer 24.18 med Chrome, en webbläsare åt gången. Utloggad, ny an
 
 Flöden enligt `docs/design/skiss-gallerisystem-2026-12-14.html` vy F (sök, hubb, yrke, byt mall, använd) och `docs/design/skiss-brevmallar-och-exempelbilder-2026-12-14.html` version 4.
 
-## Resultat
+## Omtest 2026-12-15, efter rättningarna: godkänt
+
+Servern på 3100 är ombyggd med 3acc9817 (F1), 5ecc5589 (F2 och menyn) och e9bb9d5a (skarp CV-bild). En webbläsare i taget, stängd efter varje omgång. Inga nya fel.
+
+**F1, provet på /verktyg/rekryteringstester: rättat.**
+- Alla fem uppgifterna spelades med vanliga klick på 1024, 1440, 1920 och Pixel 7. Svara och "Visa resultatet" träffas i sin egen mitt (`elementFromPoint` ger knappen), och provet går 1, 2, 3, 4, 5 och sedan till resultatet. Inga konsolfel, ingen horisontell scroll.
+- Nivåraden vid lågt resultat (1024, 1920 och Pixel 7, skarpt): "0 av 5 rätt", 0 %, Låg markerad, "Du hade 0 av 5 rätt. Med 4 rätt eller fler blir nivån hög."
+- Nivåraden vid högt resultat (1440): 5 av 5 gick inte att nå skarpt utan facit, så rättningens svar skrevs om i webbläsaren till 5 av 5 (fel tomt, variant noll, som `valjOppetFacit`). Resultatet visar "5 av 5 rätt", 100 %, Hög markerad, "Du hade 5 av 5 rätt, och nivån räknas som hög från 4 rätt." Facitkortet under visade då "Fel" för uppgift 1, men det kommer av simuleringen (bara sammanfattningen skrevs om), inte av sidan.
+- IP-gränsen (tre prov per dygn) slog till under omtestet. Meddelandet "Du har gjort tre prov idag. Skapa ett gratiskonto så tränar du vidare direkt." visas tydligt ovanför Svara. Den egna lokala raden i `public_rate_limits` (::1-hashen, scope `anon_test`, 2026-12-15) nollställdes två gånger med update, enligt ägarens ja från 2026-11-20. Inga andra rader rördes.
+
+**F2, yrkessidorna på Pixel 7: rättat.** Med `overflow-anchor: none` på html (som Safari) byttes Björk, Kalksten, Terrakotta, Koppar och Björk igen i remsan, i panelen efter "Visa alla 40" och i bladet "Byt mall", på larare, underskoterska, brev/student och brev/civilingenjor. scrollY, hjältens höjd och knappraden (114 px, knappen staplad över "Se mallarna") var oförändrade i alla 60 byten. Knappen är 56 px hög och texten klipps inte ("Använd exemplet i Terrakotta" ryms). Den fasta raden är 57 px.
+
+**Förhandsvisningen på /cv-mallar, Pixel 7 med deviceScaleFactor 3: skarp.** `currentSrc` är `/mallar/v2/koppar-xl.webp` och `/mallar/v2/linne-xl.webp` (filerna är 900 × 1273, `srcset` 300w och 900w). `naturalWidth` rapporteras som 292, men det är webbläsarens omräkning mot `sizes` (100vw minus 120 px) och inte filens storlek. Skärmdumpen visar läsbar text. Ingen xl-bild hämtas innan dialogen öppnas. LCP på /cv-mallar är 0,59 s (0,87 / 0,59 / 0,58), samma element (`img.gk-fram` linne-stor.webp) och CLS 0,0005. Före rättningen var den 0,58 s.
+
+**Menyn:** "Personligt brev-exempel, 86 yrken att utgå från". "89 yrken" finns inte längre i sidans HTML.
+
+**Snabbt varv** på båda vyerna: /cv-mallar, /personligt-brev-mallar, /cv-exempel, /personligt-brev-exempel, /cv-exempel/kategori/vard, /cv-exempel/underskoterska, /personligt-brev-exempel/student, de tre nya artiklarna, /verktyg/rekryteringstester och /verktyg/personlighetstest. Alla svarar 200 eller 304, utan konsolfel, trasiga bilder, horisontell scroll eller överlapp. De tre artiklarna har sina nya delningsbilder (`<slug>-v2-og.jpg`).
+
+## Resultat, första omgången
 
 **Inte godkänt.** Ett blockerande fel: provet på `/verktyg/rekryteringstester` går inte att spela på dator. Ett fel med lägre allvar: yrkessidorna flyttar scrollY 58 px på telefon när en mall med långt namn väljs. Allt annat fungerar på båda vyerna.
 
