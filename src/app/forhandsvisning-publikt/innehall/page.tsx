@@ -21,7 +21,6 @@ import SlutBand from '@/components/publikt/innehall/SlutBand'
 import Huvudtal from '@/components/publikt/innehall/Huvudtal'
 import Kallkort from '@/components/publikt/innehall/Kallkort'
 import ProvMatris from '@/components/publikt/innehall/ProvMatris'
-import { AUTHORS } from '@/lib/authors'
 
 export const dynamic = 'force-dynamic'
 
@@ -44,7 +43,6 @@ const KORT = [
 
 export default function ForhandsvisningInnehall() {
   if (process.env.NODE_ENV === 'production' && process.env.PUBLIKT_FORHANDSVISNING !== '1') notFound()
-  const linda = AUTHORS.find((a) => a.id === 'linda') ?? AUTHORS[0]
   return (
     <PubliktSida>
       <ArtikelHjalte
@@ -54,9 +52,10 @@ export default function ForhandsvisningInnehall() {
         ingress="Matrislogik är det vanligaste logiska testet vid rekrytering. Lär dig regeltyperna, se exempel lösta steg för steg och öva gratis inför ditt skarpa test."
         primar={{ text: 'Prova fem frågor gratis', href: '/verktyg/rekryteringstester/prova' }}
         lasGuiden="vad-matrislogik-egentligen-mater"
-        forfattare={linda}
         datum="2026-06-17"
         datumText="17 juni 2026"
+        granskad="2026-11-15"
+        granskadText="15 november 2026"
         lasminuter={15}
         bild={{ src: '/images/artiklar/matrislogik-test-guide.webp', alt: 'Matrislogik-test med rutnät av figurer' }}
       />
@@ -81,7 +80,17 @@ export default function ForhandsvisningInnehall() {
                 <ProvMatris />
               </div>
             </aside>
-            <Signatur forfattare={linda} publicerad="2026-06-17" publiceradText="17 juni 2026" />
+            <Signatur publicerad="2026-06-17" publiceradText="17 juni 2026" granskad="2026-11-15" granskadText="15 november 2026" />
+            {/* Avsändarkortet med en rättelse, bara i förhandsvisningen (exempeltext). */}
+            <Signatur
+              publicerad="2026-06-17"
+              publiceradText="17 juni 2026"
+              uppdaterad="2026-12-02"
+              uppdateradText="2 december 2026"
+              granskad="2026-11-15"
+              granskadText="15 november 2026"
+              rattelser={[{ datum: '2026-12-02', datumText: '2 december 2026', text: 'Exempel: Vi skrev tidigare att en nyexaminerad landar på 150 till 250 ord. Källorna säger 200 till 300 ord, och det står nu i texten.' }]}
+            />
           </div>
           <aside className="ib-sido">
             <Innehall headings={RUBRIKER} variant="sido" />

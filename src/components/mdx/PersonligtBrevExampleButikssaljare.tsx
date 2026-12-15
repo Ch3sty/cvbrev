@@ -3,10 +3,10 @@
 import React, { useState } from 'react';
 import { Download, Copy } from 'lucide-react';
 
-const EXEMPEL_BREV = `Linda Eriksson
+const EXEMPEL_BREV = `Moa Lundgren
 Galleriagatan 14
 411 16 Göteborg
-linda.eriksson@email.se
+moa.lundgren@email.se
 070-890 12 34
 
 H&M Nordstan
@@ -30,7 +30,7 @@ Jag ser fram emot möjligheten att bidra till H&M Nordstans fortsatta framgång.
 
 Med vänlig hälsning,
 
-Linda Eriksson`;
+Moa Lundgren`;
 
 export default function PersonligtBrevExampleButikssaljare() {
   const [copied, setCopied] = useState(false);

@@ -157,6 +157,7 @@ function startSchema() {
     '@graph': [
       {
         '@type': 'Organization',
+        '@id': 'https://www.jobbcoach.ai/#organization',
         name: 'Jobbcoach.ai',
         url: 'https://www.jobbcoach.ai',
         logo: 'https://www.jobbcoach.ai/icon.png',
@@ -486,7 +487,7 @@ export default function Startsidan({ konton }: { konton: number | null }) {
 
       {/* 6. Medierna på mörk yta: indigo, sidans färg (grafiten finns inte publikt längre). */}
       <Sektion>
-        <O farg="tran" rubrikNiva="h2" etikett="Bekräftat av medierna" ikon={false} rubrik="Robotarna har redan läst ditt CV.">
+        <O farg="tran" rubrikNiva="h2" etikett="Vad medierna skriver om jobbsök" ikon={false} rubrik="Robotarna har redan läst ditt CV.">
           <p className="p3-varde">
             Sveriges största redaktioner har samma slutsats: rekryteringen har förändrats i grunden. Den första som läser din
             ansökan är inte en människa.

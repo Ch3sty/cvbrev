@@ -14,7 +14,7 @@ describe('sidornas färg', () => {
   })
 
   it('ger sidor utan egen del indigo, som startsidan', () => {
-    for (const s of ['/', '/hjalpcenter', '/kontakt', '/press', '/karriar', '/integrationer', '/exempel', '/authors/helena', '/artiklar', '/login', '/auth/forgot-password', '/finns-inte', null, undefined]) {
+    for (const s of ['/', '/hjalpcenter', '/kontakt', '/press', '/redaktionen', '/integrationer', '/exempel', '/artiklar', '/login', '/auth/forgot-password', '/finns-inte', null, undefined]) {
       expect(fargForSokvag(s)).toBe('tran')
     }
   })

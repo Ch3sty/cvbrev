@@ -164,6 +164,8 @@ export const FORETAG: readonly NavLank[] = [
   { label: 'Funktioner', href: '/funktioner' },
   { label: 'Priser', href: '/priser' },
   { label: 'Artiklar', href: '/artiklar' },
+  // Policysidan (redaktionen 2026-12, skissen D): länkas från foten.
+  { label: 'Så arbetar redaktionen', href: '/redaktionen' },
   { label: 'Kontakt', href: '/kontakt' },
   { label: 'Hjälpcenter', href: '/hjalpcenter' },
   { label: 'För rekryterare', href: '/for-rekryterare' },

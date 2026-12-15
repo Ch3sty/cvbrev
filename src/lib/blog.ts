@@ -34,6 +34,10 @@ export type Frontmatter = {
   imageAlt?: string; // Alt för artikelbilden i hjälten när den inte står först i texten
   /** Senaste innehållsändringen (ägarbeslut 3, del B). dateModified läser updated ?? date. Sätts bara när texten ändrats. */
   updated?: string;
+  /** Senaste granskning av redaktionen (redaktionen 2026-12). Saknas fältet räknar granskadDatum() fram dagen. */
+  granskad?: string;
+  /** Sakfel som rättats, en rad per rättelse i avsändarkortet (policyn, Uppdateringar och rättelser). */
+  rattelser?: { datum: string; text: string }[];
   faq?: FaqItemData[]; // <-- FAQ-fältet är nu inkluderat
   howto?: HowToData; // <-- HowTo-schema för artiklar med stegguider
 };

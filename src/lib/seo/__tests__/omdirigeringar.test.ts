@@ -6,7 +6,13 @@ import { describe, expect, it } from 'vitest'
 import nextConfig from '../../../../next.config'
 
 describe('enstaka omdirigeringar', () => {
-  const FORVANTADE: [string, string][] = [['/rekryteringstester', '/verktyg/rekryteringstester']]
+  const FORVANTADE: [string, string][] = [
+    ['/rekryteringstester', '/verktyg/rekryteringstester'],
+    // Redaktionen 2026-12: författarsidorna till policysidan, karriärsidan till Om oss.
+    ['/authors', '/redaktionen'],
+    ['/authors/:slug*', '/redaktionen'],
+    ['/karriar', '/om-oss'],
+  ]
 
   it('finns, permanenta, ett hopp', async () => {
     const lista = (await nextConfig.redirects!()) as { source: string; destination: string; permanent?: boolean; has?: unknown }[]

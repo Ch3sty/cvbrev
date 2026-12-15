@@ -365,6 +365,11 @@ const nextConfig: NextConfig = {
       // Search Console 2026-11-19: okänd för Google, inga visningar eller länkar,
       // så det här är bekvämlighet mot 404, inte en SEO-flytt. Ett hopp.
       { source: '/rekryteringstester', destination: '/verktyg/rekryteringstester', permanent: true },
+      // Redaktionen i stället för påhittade skribenter (docs/design/redaktionen-2026-12):
+      // författarsidorna är borttagna och går till policysidan, karriärsidan till Om oss.
+      { source: '/authors', destination: '/redaktionen', permanent: true },
+      { source: '/authors/:slug*', destination: '/redaktionen', permanent: true },
+      { source: '/karriar', destination: '/om-oss', permanent: true },
       // Gamla prefix-lösa artikel-URL:er (externa backlinks Google minns) → /artiklar/<slug>.
       // Åtgärdar "Not found (404)" i Search Console.
       ...[

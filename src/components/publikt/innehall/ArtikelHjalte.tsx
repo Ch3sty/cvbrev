@@ -4,15 +4,17 @@
  * artikelbilden snett till höger (under texten på mobil). Väggen i
  * klustrets rum, vågen ner mot läsningen.
  *
- * SEO: h1 är frontmatter.title. Författarens namn står kvar som h3 och
- * författarbilden är fortfarande sidans första bild, som i dag
- * (ägarbeslut 5). Artikelbilden har samma src och alt som i MDX, mått
+ * SEO: h1 är frontmatter.title. Avsändaren är redaktionen (docs/design/
+ * redaktionen-2026-12, skissens variant 1): märket, namnet som länk till
+ * /redaktionen och brickan med senaste granskningsdatum. Ingen rubriktagg
+ * och märket är dekor, så artikelbilden är sidans första bild. Artikelbilden har samma src och alt som i MDX, mått
  * 1536 × 1024 och priority, så att den är LCP på dator som förut.
  */
 
 import Image from 'next/image'
 import Link from 'next/link'
-import type { Author } from '@/lib/authors'
+import { REDAKTIONEN } from '@/lib/seo/granskare'
+import RedaktionsMarke, { Bock } from './RedaktionsMarke'
 import Rum from '../Rum'
 import type { RumNamn } from '../telefon/Telefon'
 import Smula from './Smula'
@@ -24,9 +26,10 @@ export default function ArtikelHjalte({
   ingress,
   primar,
   lasGuiden,
-  forfattare,
   datum,
   datumText,
+  granskad,
+  granskadText,
   lasminuter,
   bild,
 }: {
@@ -37,9 +40,11 @@ export default function ArtikelHjalte({
   primar: { text: string; href: string } | null
   /** Id på första rubriken i texten. */
   lasGuiden?: string
-  forfattare: Author
   datum: string
   datumText: string
+  /** Senast granskad, åååå-mm-dd, och samma dag i löptext. */
+  granskad: string
+  granskadText: string
   lasminuter: number
   bild: { src: string; alt: string } | null
 }) {
@@ -75,21 +80,22 @@ export default function ArtikelHjalte({
             </div>
           ) : null}
           <div className="ib-forf">
-            <Image
-              src={forfattare.image}
-              alt={`${forfattare.name} - ${forfattare.title}`}
-              width={40}
-              height={40}
-              priority
-            />
+            <RedaktionsMarke className="ib-marke" />
             <div>
-              <h3>{forfattare.name}</h3>
-              <p>{forfattare.title}. Granskad av HR-experter.</p>
+              <Link className="ib-forf-namn" href={REDAKTIONEN.href}>
+                {REDAKTIONEN.namn}
+              </Link>
               <ul className="ib-meta">
                 <li>
                   <time dateTime={datum}>{datumText}</time>
                 </li>
                 <li>{lasminuter} min läsning</li>
+                <li className="ib-gransk">
+                  <i>
+                    <Bock />
+                  </i>
+                  Granskad <time dateTime={granskad}>{granskadText}</time>
+                </li>
               </ul>
             </div>
           </div>

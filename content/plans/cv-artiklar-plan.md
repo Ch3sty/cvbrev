@@ -275,7 +275,7 @@ Denna plan identifierar 28 högprioriterade artikelmöjligheter inom CV-området
 - Säkerställ att alla variationer ("hur ska ett cv se ut", "hur ska cv se ut", "hur ska en cv se ut") nämns naturligt i texten
 - Lägg till visuella exempel på bra vs dåligt CV-layout
 - Inkludera checklist för utseende
-- Stärk E-E-A-T genom att referera till rekryterare/HR-experter
+- Stärk E-E-A-T genom att hänvisa till källor som Arbetsförmedlingen och fackförbunden
 
 ---
 

@@ -9,7 +9,6 @@ export const siteMetadata = {
   defaultTitle: 'Jobbcoach.ai - CV, personligt brev, jobbmatchning & rekryteringstester',
   defaultDescription: 'Skapa ATS-anpassade CV:n och personliga brev, få jobbmatchning och träna på rekryteringstester. Ett effektivt verktyg för arbetssökande i Sverige.',
   tagline: 'Ett effektivt verktyg för arbetssökande',
-  twitterHandle: '@jobbcoach_ai',
   locale: 'sv_SE',
 
   // Färger för OG-bilder (gradient) - Matchar startsidan exakt

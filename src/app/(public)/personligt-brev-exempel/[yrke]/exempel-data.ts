@@ -412,7 +412,7 @@ Undvik allmänna fraser om att du "alltid velat jobba i butik", det säger ingen
     yrke: 'Undersköterska',
     sokvolym: 750,
     metaTitle: 'Personligt Brev Exempel Undersköterska - Jobbcoach.ai',
-    metaDescription: 'Se ett komplett personligt brev-exempel för undersköterska. Skrivet av rekryteringsexperter, ATS-optimerat och anpassat efter svenska vårdmiljöer. Inkluderar tips och branschspecifika nyckelord.',
+    metaDescription: 'Se ett komplett personligt brev-exempel för undersköterska. Granskat av redaktionen, ATS-optimerat och anpassat efter svenska vårdmiljöer. Inkluderar tips och branschspecifika nyckelord.',
 
     // SEO-rik introduktion
     seoIntro: 'Söker du jobb som undersköterska och behöver skriva ett personligt brev som sticker ut? Det här exemplet visar hur du skriver ett ATS-optimerat personligt brev som passar svenska vårdmiljöer.\n\nDu får se exakt hur du balanserar teknisk kompetens (ADL-stöd, medicindelegering, dokumentationssystem) med de mjuka färdigheter som rekryterare söker (empati, kommunikation, samarbete). Brevet är anpassat efter Karolinska Universitetssjukhusets värderingar och visar konkreta exempel från geriatrisk vård.\n\nAnvänd det som inspiration för din egen jobbansökan undersköterska och anpassa det efter den tjänst du söker. Läs också våra tips om hur du optimerar ditt CV undersköterska för att öka dina chanser till intervju.',
@@ -1529,7 +1529,7 @@ Anna Lindqvist`
     yrke: 'Ekonomiassistent',
     sokvolym: 450,
     metaTitle: 'Personligt Brev Ekonomiassistent - Färdigt exempel (2026)',
-    metaDescription: 'Se ett komplett personligt brev-exempel för ekonomiassistent. Skrivet av rekryteringsexperter, ATS-optimerat och anpassat efter svenska redovisnings- och ekonomiavdelningar. Inkluderar tips och nyckelord som visar bokföringskompetens.',
+    metaDescription: 'Se ett komplett personligt brev-exempel för ekonomiassistent. Granskat av redaktionen, ATS-optimerat och anpassat efter svenska redovisnings- och ekonomiavdelningar. Inkluderar tips och nyckelord som visar bokföringskompetens.',
 
     seoIntro: 'Söker du jobb som ekonomiassistent och behöver skriva ett personligt brev som visar din precision och systemkännedom? Det här exemplet demonstrerar hur du beskriver bokföringskompetens, redovisningssystem och ekonomiadministration med konkreta exempel som både ATS-system och ekonomichefer uppskattar.\n\nDu får se exakt hur du visar konkreta funktioner du behärskar (leverantörsreskontra, kundreskontra, månadsavslut, moms- och skattedeklarationer, attesthantering) och kombinerar teknisk kompetens med tillförlitlighet och tidspress-hantering. Brevet är anpassat efter svensk redovisningskontext med fokus på noggrannhet, kommunikation med leverantörer och redovisningskonsulter samt arbete både självständigt och i team.\n\nPassar lika bra för små företag, medelstora organisationer eller större koncerner med dedikerade ekonomifunktioner. Använd det som inspiration för din jobbansökan ekonomiassistent och komplettera med våra tips om hur du optimerar ditt CV ekonomiassistent för maximala chanser till intervju.',
 
@@ -2015,7 +2015,7 @@ Marcus Svensson`
     yrke: 'Personlig assistent',
     sokvolym: 180,
     metaTitle: 'Personligt Brev Personlig Assistent - Färdigt exempel (2026)',
-    metaDescription: 'Se ett komplett personligt brev-exempel för personlig assistent. Skrivet av rekryteringsexperter, ATS-optimerat och anpassat för LSS-verksamhet. Inkluderar tips och nyckelord som visar kompetens inom NPF, ADL-stöd och personcentrerat arbetssätt.',
+    metaDescription: 'Se ett komplett personligt brev-exempel för personlig assistent. Granskat av redaktionen, ATS-optimerat och anpassat för LSS-verksamhet. Inkluderar tips och nyckelord som visar kompetens inom NPF, ADL-stöd och personcentrerat arbetssätt.',
 
     seoIntro: 'Ett starkt personligt brev för personlig assistent visar inte bara din erfarenhet av grundläggande behov och ADL-stöd, det demonstrerar din förmåga att arbeta personcentrerat, respektera integritet och skapa meningsfulla relationer med brukare. Detta exempel visar hur du kombinerar konkret LSS-erfarenhet med de personliga egenskaper som gör skillnad: tålamod, lyhördhet och förmåga att läsa brukarens behov.\n\nBrevet lyfter fram specifika detaljer som arbetsgivare inom LSS-verksamhet värderar högt: erfarenhet av olika funktionsnedsättningar (NPF, fysisk funktionsnedsättning), konkreta exempel på dagliga rutiner (morgon/kvällsrutiner, matlagning, medicinering), aktivitetsstöd och social delaktighet. Det visar också hur du löst vardagliga situationer och byggt rutiner som fungerar, kompetenser du lär dig genom att faktiskt arbeta nära brukare i deras vardag.\n\nAnvänd detta exempel som mall för att strukturera ditt eget brev. Byt ut NPF-exemplet om du har erfarenhet av fysisk funktionsnedsättning istället. Lägg till konkreta dagliga rutiner du faktiskt utfört, morgonstöd, medicinering, aktiviteter. Kom ihåg att arbetsgivare söker någon som förstår balansen mellan professionellt stöd och respekt för brukarens självbestämande.',
 
@@ -6657,7 +6657,7 @@ Jag är övertygad om att min erfarenhet från avancerad intensivvård och mitt 
     yrke: 'Löneadministratör',
     sokvolym: 520,
     metaTitle: 'Personligt Brev Löneadministratör - Färdigt exempel (2026)',
-    metaDescription: 'Se ett komplett personligt brev-exempel för löneadministratör. Skrivet av rekryteringsexperter, ATS-optimerat med fokus på löneberedning, kollektivavtal och lönesystem som Hogia/Visma. Inkluderar tips och nyckelord.',
+    metaDescription: 'Se ett komplett personligt brev-exempel för löneadministratör. Granskat av redaktionen, ATS-optimerat med fokus på löneberedning, kollektivavtal och lönesystem som Hogia/Visma. Inkluderar tips och nyckelord.',
 
     seoIntro: 'Söker du jobb som löneadministratör och behöver skriva ett personligt brev som visar din precision och systemkännedom? Det här exemplet demonstrerar hur du beskriver löneberedning, kollektivavtal och lönehantering med konkreta exempel som både ATS-system och HR-chefer uppskattar.\n\nDu får se exakt hur du visar konkreta funktioner du behärskar (löneberedning, semesterberäkning, kollektivavtal, arbetsgivaravgifter, skattedeklaration, lönesystem) och kombinerar teknisk kompetens med tillförlitlighet och sekretesshantering. Brevet är anpassat efter svensk lönekontext med fokus på noggrannhet, kommunikation med anställda och myndigheter samt arbete både självständigt och i team.\n\nPassar lika bra för små företag, medelstora organisationer eller större koncerner med dedikerade HR-avdelningar. Använd det som inspiration för din jobbansökan löneadministratör och komplettera med våra tips om hur du optimerar ditt CV löneadministratör för maximala chanser till intervju.',
 
@@ -6824,7 +6824,7 @@ Sofia Bergström`
     yrke: 'Teamledare',
     sokvolym: 220,
     metaTitle: 'Personligt Brev Teamledare - Färdigt exempel (2026)',
-    metaDescription: 'Se ett komplett personligt brev-exempel för teamledare. Skrivet av rekryteringsexperter, ATS-optimerat med fokus på personalansvar, medarbetarutveckling och coachande ledarskap. Inkluderar tips och nyckelord.',
+    metaDescription: 'Se ett komplett personligt brev-exempel för teamledare. Granskat av redaktionen, ATS-optimerat med fokus på personalansvar, medarbetarutveckling och coachande ledarskap. Inkluderar tips och nyckelord.',
 
     seoIntro: 'Ska du söka jobb som teamledare och vill skriva ett personligt brev som visar ditt ledarskap med konkreta resultat? Det här exemplet demonstrerar hur du beskriver teamansvar, medarbetarutveckling och operativa resultat på ett sätt som imponerar på rekryterare. Du får se hur en kandidat med åtta års erfarenhet presenterar sin förmåga att minska personalomsättning, öka medarbetarnöjdhet och hantera det dagliga ledarskapet.\n\nBrevet innehåller nyckelord som ATS-system söker efter: teamledare, personalansvar, utvecklingssamtal, coachande ledarskap, schemaplanering, nyckeltal och konflikthantering. Du ser också hur kandidaten balanserar operativt ansvar med personalutveckling och visar konkreta siffror som gör brevet trovärdigt. Metoden med dagliga avstämningar och strukturerade mål beskrivs på ett sätt som visar ledarstil utan att bli abstrakt.\n\nOavsett om du söker din första teamledarroll eller vill ta nästa steg i karriären ger exemplet en tydlig mall att utgå från. Använd våra tips för att anpassa brevet efter din egen bransch och erfarenhet.',
 

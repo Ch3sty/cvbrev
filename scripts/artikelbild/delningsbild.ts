@@ -22,18 +22,15 @@
 //   hel       insikternas och Räkna ut:s bilder (1536 × 1024, verlopp och text
 //             nära kanterna). Hela bilden i 630 i höjd, sidorna fylls med
 //             bildens egen kant, förlängd och suddad.
-//   portratt  författarnas porträtt (500 × 500, friställda). Hela porträttet i
-//             630 × 630 mitt på vit botten.
 // =============================================================================
 
 import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
 import sharp from 'sharp'
-import { AUTHORS } from '../../src/lib/authors'
 import { DELNINGSBILD_BREDD as B, DELNINGSBILD_HOJD as H, delningsbildSrc } from '../../src/lib/delningsbild'
 
-type Sort = 'bord' | 'hel' | 'portratt'
+type Sort = 'bord' | 'hel'
 type Jobb = { webp: string; sort: Sort }
 
 const PUBLIC = 'public'
@@ -60,7 +57,6 @@ function allaJobb(): Jobb[] {
     ...artiklar.map((a) => ({ webp: a.image, sort: 'bord' as const })),
     ...bildIFrontmatter('content/rekryterare').map((a) => ({ webp: a.image, sort: 'hel' as const })),
     { webp: '/images/rakna-ut.webp', sort: 'hel' as const },
-    ...AUTHORS.map((a) => ({ webp: a.image, sort: 'portratt' as const })),
   ]
 }
 
@@ -82,7 +78,7 @@ async function rita(fil: string, sort: Sort): Promise<Buffer> {
       .resize(w, H, { fit: 'fill' })
       .extend({ left: vanster, right: B - w - vanster, extendWith: 'copy' })
       .toBuffer()
-  } else if (sort === 'hel') {
+  } else {
     // Kanten förlängd och sedan suddad, så att förlängningen inte blir randig
     // där en ljus cirkel eller ett verlopp når bildens kant.
     const w = Math.round((w0 * H) / h0)
@@ -92,13 +88,6 @@ async function rita(fil: string, sort: Sort): Promise<Buffer> {
     bild = await sharp(forlangd)
       .blur(24)
       .composite([{ input: forgrund, left: vanster, top: 0 }])
-      .toBuffer()
-  } else {
-    // Porträtten är friställda (genomskinlig botten): lägg dem på vitt.
-    const portratt = await sharp(fil).flatten({ background: '#ffffff' }).resize(H, H).toBuffer()
-    bild = await sharp({ create: { width: B, height: H, channels: 3, background: { r: 255, g: 255, b: 255 } } })
-      .composite([{ input: portratt, left: Math.floor((B - H) / 2), top: 0 }])
-      .png()
       .toBuffer()
   }
 

@@ -1,163 +1,207 @@
 /**
- * Om oss, publikt omgång 3 (skissen docs/design/publikt-omgang3/sidor/om-oss.html,
- * noten noter/om-oss.md, SEO:s besked avsnitt 5, nytt-innehall.md avsnitt om-oss).
+ * Om oss, redaktionen 2026-12 (skissen docs/design/redaktionen-2026-12/
+ * skiss-redaktionen.html, del C, godkänd av ägaren 2026-12-15).
  *
- * Hjälten på indigoväggen med de fyra delarna som växer uppåt (i stället för
- * telefonen Mitt jobbsök), historien som en väg med en bild per steg, löftena
- * som tre kort med bild och sist talen och kontaktrutan på en indigoyta.
+ * Auktoritet byggd på sådant som går att kontrollera: vad tjänsten gör, hur
+ * mycket som finns och används, hur redaktionen arbetar och var vi finns.
+ * Ingen påhittad personal, inga kunder, citat eller medietal.
  *
- * h1, de tre h2, de sju h3, brödsmulorna, länkarna och JSON-LD (i page.tsx)
- * är oförändrade. Talen kommer från page.tsx, samma källa som startsidan.
- * Hjältens block är vanlig text, inte role="img" (nytt-innehall.md: sidan
- * har ont om ord och blocken är sanna). Serverkomponent.
+ * Ordningen: hjälten med de fyra delarna, Det här gör vi, I siffror, Så
+ * arbetar redaktionen, källorna och tre löften, historien från 2024 och
+ * kontakten med båda adresserna och tre kanaler. Årtalen (ägaren 2026-12-15):
+ * cvbrev.se startade 2023, jobbcoach.ai grundades 2024.
+ *
+ * Användningstalen kommer från page.tsx (src/lib/publikt/antal.ts, ägaren och
+ * testkontona bortraknade, avrundade nedåt). Övriga tal läses ur koden och
+ * innehållet. Serverkomponent.
  */
 
 import type { ReactNode } from 'react'
-import { Sida, Hjalte, Sektion, SektionHuvud, O, Nr, Dorr, Ikon, Knapp, TextLank, type Farg } from '@/components/publikt/v3'
-import { PLAN_BY_KEY, SALD_PLAN, paketKort } from '@/lib/plans/plans'
+import { Sida, Hjalte, Sektion, SektionHuvud, Dorr, Knapp, TextLank, type Farg } from '@/components/publikt/v3'
+import GranskningsArk from '@/components/publikt/redaktionen/GranskningsArk'
+import { BANK_PER_TYP, BANK_TYPER, BANK_MAX, BANK_VISAT, bankTal } from '@/lib/tester/bankbredd'
+import { TEST_TYP_NAMN } from '@/components/illustrations/TestGlyfer'
+import { ANTAL_TESTTYPER } from '@/lib/tester/antal-testtyper'
 import { TESTTYPER_ORD } from '@/lib/plans/gratis-copy'
+import { MALL_KATALOG } from '@/lib/cv/mallar/katalog'
+import { SLUGGAR as KALKYLATORER } from '@/lib/rakna/delning'
+import { FACEBOOK_URL, INSTAGRAM_URL, YOUTUBE_URL } from '@/lib/sociala-konton'
+import { REDAKTIONEN } from '@/lib/seo/granskare'
 import { storForst } from '@/components/publikt/talord'
+import '@/components/publikt/redaktionen/redaktionen.css'
 import './om-oss.css'
 
-type Steg = {
-  period: string
-  rubrik: string
-  text: string
-  farg: Farg
-  bild: ReactNode
-  nu?: boolean
+export type OmOssSiffror = {
+  /** Avrundade nedåt, null när talet inte gick att läsa. */
+  konton: number | null
+  tester: number | null
+  cv: number | null
+  brev: number | null
+  artiklar: number
+  insikter: number
+  /** Sidor med underlag i faktagranskningen november 2026. */
+  granskade: number
 }
 
-/** Ett litet ark med linjer (m = koppar, k = kort, h = halv). */
-function Blad({ rader }: { rader: readonly ('' | 'm' | 'k' | 'h')[] }) {
+const MALLAR = MALL_KATALOG.length
+const GRATISMALLAR = MALL_KATALOG.filter((m) => m.niva === 'gratis').length
+const UPPGIFTER = bankTal(BANK_VISAT)
+
+const DELAR: { farg: Farg; rubrik: string; kort: string; text: string; tal: ReactNode; bricka: string }[] = [
+  {
+    farg: 'tran',
+    rubrik: 'Rekryteringstester',
+    kort: `${storForst(TESTTYPER_ORD)} testtyper och personlighetstestet`,
+    text: 'Matrislogik, numeriskt och verbalt resonemang och fem typer till, i tre nivåer. Personlighetstestet mäter de fem drag som arbetsgivarnas personlighetstester bygger på.',
+    tal: (
+      <>
+        <small>över</small>
+        {UPPGIFTER}
+        <small>uppgifter</small>
+      </>
+    ),
+    bricka: `${ANTAL_TESTTYPER} testtyper`,
+  },
+  {
+    farg: 'cv',
+    rubrik: 'CV',
+    kort: 'Byggaren, analysen och LinkedIn',
+    text: 'Ladda upp ditt CV och se det i mallarna direkt. CV-analysen visar var det tappar och vad du kan göra åt det.',
+    tal: (
+      <>
+        {MALLAR}
+        <small>mallar</small>
+      </>
+    ),
+    bricka: `${MALLAR} mallar, ${GRATISMALLAR} gratis`,
+  },
+  {
+    farg: 'brev',
+    rubrik: 'Personliga brev',
+    kort: 'Fem toner, samma mallar som CV:t',
+    text: 'Klistra in annonsen, välj ton och få ett brev som utgår från kravprofilen. Här började vi.',
+    tal: (
+      <>
+        {MALLAR}
+        <small>mallar</small>
+      </>
+    ),
+    bricka: '5 toner',
+  },
+  {
+    farg: 'jobb',
+    rubrik: 'Jobbsöket',
+    kort: 'Matchade jobb och Sökta tjänster',
+    text: 'Matchade jobb ur annonserna, Sökta tjänster med veckans mål och Jobbcoachen när du kör fast.',
+    tal: (
+      <>
+        0 kr
+        <small>Sökta tjänster</small>
+      </>
+    ),
+    bricka: 'Sökta tjänster gratis',
+  },
+]
+
+const KALLOR = [
+  'Arbetsförmedlingen',
+  'SCB',
+  'Skatteverket',
+  'Försäkringskassan',
+  'CSN',
+  'Polisen',
+  'Integritetsskyddsmyndigheten',
+  'Svensk lag',
+  'Fackförbunden',
+  'Testleverantörerna',
+  'Publicerad forskning',
+] as const
+
+const HISTORIA = [
+  { nar: '2023', rubrik: 'Det började som cvbrev.se', text: 'En enkel idé: göra det lättare att skriva personliga brev som fungerar för svenska arbetsgivare.' },
+  { nar: 'Vintern 2024', rubrik: 'cvbrev.se blev jobbcoach.ai', text: 'Användarna ville ha hjälp med mer än brevet: CV, jobbsöket och intervjun. Det nya namnet speglar det större uppdraget.' },
+  { nar: '2025 och framåt', rubrik: 'Fler verktyg', text: 'CV-analysen, jobbmatchningen, Sökta tjänster, LinkedIn-profilen och Jobbcoachen kom till ett i taget.' },
+  {
+    nar: '2026, nu',
+    rubrik: 'Rekryteringstesterna',
+    text: `${storForst(TESTTYPER_ORD)} testtyper i tre nivåer och ett personlighetstest, med över ${UPPGIFTER} uppgifter att öva på.`,
+    nu: true,
+  },
+] as const
+
+/** Löftesikonerna: vågen, låset och EU:s stjärnor (skissens symboler). */
+const LOFTES_IKON: Record<'vag' | 'las' | 'eu', ReactNode> = {
+  vag: (
+    <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 3v18M5 7h14M7 7l-3 7h6zM17 7l-3 7h6z" />
+    </g>
+  ),
+  las: (
+    <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+      <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" />
+      <path d="M8 10.5V8a4 4 0 018 0v2.5" />
+    </g>
+  ),
+  eu: (
+    <g fill="currentColor">
+      {Array.from({ length: 12 }, (_, i) => {
+        const v = (i * Math.PI) / 6
+        return <circle key={i} cx={12 + 8 * Math.sin(v)} cy={12 - 8 * Math.cos(v)} r="1.6" />
+      })}
+    </g>
+  ),
+}
+
+function LoftesIkon({ namn }: { namn: keyof typeof LOFTES_IKON }) {
   return (
-    <span className="oo-blad">
-      {rader.map((r, i) => (
-        <i key={i} className={r ? `oo-${r}` : undefined} />
-      ))}
-    </span>
+    <i className="oo-lofte-ikon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" focusable="false">
+        {LOFTES_IKON[namn]}
+      </svg>
+    </i>
   )
 }
 
-const MILSTOLPAR: Steg[] = [
-  {
-    period: '2023',
-    rubrik: 'Det började som cvbrev.se',
-    text: 'En enkel idé: göra det lättare att skriva personliga brev som fungerar för svenska arbetsgivare. De som använde den kom snabbare till sitt första utkast.',
-    farg: 'brev',
-    bild: <Blad rader={['', '', 'm', '', 'k', 'h']} />,
-  },
-  {
-    period: 'Hösten 2024',
-    rubrik: 'Användarna ville ha mer',
-    text: 'Det personliga brevet var bara ena halvan. Användarna bad om hjälp med CV, jobbsökning, intervjuförberedelse och lön. Problemet var större än vi först trott.',
-    farg: 'cv',
-    bild: (
-      <span className="oo-par">
-        <Blad rader={['', '', '', 'k']} />
-        <Blad rader={['', 'm', '', '', 'h', '']} />
-      </span>
-    ),
-  },
-  {
-    period: 'Vintern 2024',
-    rubrik: 'cvbrev.se blev Jobbcoach.ai',
-    text: 'Det nya namnet speglar det större uppdraget: en partner genom hela jobbsöket, från första utkastet till första anställningsdagen.',
-    farg: 'tran',
-    bild: (
-      <span className="oo-namn">
-        <s>cvbrev.se</s>
-        <Ikon namn="pil" />
-        <span className="oo-logga">
-          <i>J</i>Jobbcoach<span>.ai</span>
-        </span>
-      </span>
-    ),
-  },
-  {
-    period: '2025 och framåt',
-    rubrik: 'En plattform med fler verktyg',
-    // Textbeslut INF-2: rekryteringstester först (SEO).
-    text: 'Vi lanserar verktyg löpande, alla med svenska källor och svensk arbetsmarknad som utgångspunkt: rekryteringstester, CV-analys, jobbmatchning, sökta tjänster, LinkedIn-profilen och Jobbcoachen.',
-    farg: 'tran',
-    bild: (
-      <span className="oo-fyra">
-        {(['tran', 'cv', 'brev', 'jobb'] as const).map((f) => (
-          <span key={f} data-p3-farg={f}>
-            <Dorr ikon={f} />
-          </span>
-        ))}
-      </span>
-    ),
-    nu: true,
-  },
-]
+function SocialIkon({ namn }: { namn: 'fb' | 'ig' | 'yt' }) {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+      {namn === 'fb' ? (
+        <>
+          <circle cx="12" cy="12" r="11" fill="#1877F2" />
+          <path d="M13.3 19v-6h2l.3-2.4h-2.3V9.1c0-.7.2-1.1 1.2-1.1h1.2V5.9a16 16 0 00-1.8-.1c-1.8 0-3 1.1-3 3.1v1.8h-2V13h2v6z" fill="#fff" />
+        </>
+      ) : namn === 'ig' ? (
+        <>
+          <rect x="1" y="1" width="22" height="22" rx="6.5" fill="#E1306C" />
+          <rect x="6" y="6" width="12" height="12" rx="3.6" fill="none" stroke="#fff" strokeWidth="1.8" />
+          <circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" strokeWidth="1.8" />
+          <circle cx="15.9" cy="8.1" r="1" fill="#fff" />
+        </>
+      ) : (
+        <>
+          <rect x="1" y="4" width="22" height="16" rx="5" fill="#FF0000" />
+          <path d="M10 8.6v6.8l5.8-3.4z" fill="#fff" />
+        </>
+      )}
+    </svg>
+  )
+}
 
-const KALLOR = ['Arbetsförmedlingen', 'SCB', 'Fackförbunden', 'Försäkringskassan', 'CSN', 'Skatteverket'] as const
+const tal = (n: number) => n.toLocaleString('sv-SE')
 
-const LOFTEN: { rubrik: string; text: string; bild: ReactNode }[] = [
-  {
-    rubrik: 'Du behåller kontrollen',
-    text: 'Vi loggar aldrig in på dina konton, varken LinkedIn, Arbetsförmedlingen eller någon annanstans. Du klistrar in det som behövs och kopierar tillbaka resultatet. Inget delat lösenord, ingen automatik bakom ryggen.',
-    bild: (
-      <span className="oo-flode">
-        <span>
-          <i>1</i>Du klistrar in
-        </span>
-        <span>
-          <i>2</i>Vi skriver
-        </span>
-        <span>
-          <i>3</i>Du kopierar tillbaka och skickar
-        </span>
-        <span className="oo-aldrig">
-          <i>
-            <Ikon namn="las" />
-          </i>
-          Ditt lösenord stannar hos dig
-        </span>
-      </span>
-    ),
-  },
-  {
-    rubrik: 'Svenska källor i botten',
-    // SEO:s besked avsnitt 5 (B-19): källorna står med när svaret bygger på dem.
-    text: 'Svaren bygger på Arbetsförmedlingen, SCB, fackförbunden, Försäkringskassan, CSN och Skatteverket. Vi gissar inte, vi hänvisar, och när svaret bygger på källorna står de med.',
-    bild: (
-      <span className="oo-kallor">
-        {KALLOR.map((k) => (
-          <span key={k}>{k}</span>
-        ))}
-      </span>
-    ),
-  },
-  {
-    rubrik: 'Du betalar bara när du behöver mer',
-    text: `Du provar det mesta utan kortuppgifter. Behöver du mer finns allt i ${paketKort()}, en månad i taget, och du säger upp i ditt konto utan att uppge skäl.`,
-    bild: (
-      <span className="oo-tvapris">
-        <span className="oo-g">
-          <b>0 kr</b>
-          <span>Gratisnivån, inget kort</span>
-        </span>
-        <span className="oo-p">
-          <b>{PLAN_BY_KEY[SALD_PLAN].amount} kr</b>
-          <span>
-            {paketKort()}, {PLAN_BY_KEY[SALD_PLAN].suffix}
-          </span>
-        </span>
-      </span>
-    ),
-  },
-]
+export default function OmOssSida({ siffror }: { siffror: OmOssSiffror }) {
+  const stora = [
+    { tal: siffror.konton, text: 'konton för att söka jobb' },
+    { tal: siffror.tester, text: 'genomförda rekryteringstester' },
+    { tal: siffror.cv, text: 'CV inlästa och bearbetade' },
+    { tal: siffror.brev, text: 'personliga brev skrivna på riktiga annonser' },
+  ].filter((s): s is { tal: number; text: string } => typeof s.tal === 'number')
+  const bank = [...BANK_TYPER].sort((a, b) => BANK_PER_TYP[b] - BANK_PER_TYP[a])
 
-const tal = (n: number) => `${n.toLocaleString('sv-SE')}+`
-
-export default function OmOssSida({ konton, brev }: { konton: number | null; brev: number | null }) {
   return (
     <Sida farg="tran">
       <main>
-        {/* 1. Hjälten: från ett verktyg till fyra delar */}
+        {/* 1. Hjälten: löftet och de fyra delarna med ett tal var */}
         <Hjalte
           id="hjalte"
           brodsmulor={[
@@ -165,133 +209,251 @@ export default function OmOssSida({ konton, brev }: { konton: number | null; bre
             { name: 'Om oss', href: '/om-oss' },
           ]}
           brodsmulorSchema={false}
-          etikett="Om Jobbcoach.ai"
-          h1="Vi hjälper dig att nå dina karriärmål"
-          varde={
-            <>
-              Vi har byggt jobbverktyg som förstår svensk arbetsmarknad. Ingen amerikansk import, ingen gissning.{' '}
-              <b>Verktygen vi själva hade velat ha när vi sökte jobb.</b>
-            </>
-          }
+          etikett="Om jobbcoach.ai"
+          h1="Verktygen vi själva hade velat ha när vi sökte jobb"
+          varde="Rekryteringstester, CV, personliga brev och hjälp med hela jobbsöket, byggt för svensk arbetsmarknad och med svenska källor."
           knappar={
             <>
               <Knapp href="/funktioner" pil data-primar="">
                 Se våra verktyg
               </Knapp>
-              <TextLank href="#vart-team">Så började det</TextLank>
+              <TextLank href={REDAKTIONEN.href}>{REDAKTIONEN.lank}</TextLank>
             </>
           }
           bild={
-            <div
-              className="oo-vaxt"
-              role="group"
-              aria-label="Från ett verktyg 2023 till fyra delar i dag: personliga brev, CV, Jobbsöket och rekryteringstester"
-            >
-              <p className="oo-etk oo-etk-nu">I dag: fyra delar i samma konto</p>
-              <p className="oo-v" data-p3-farg="tran">
-                <Dorr ikon="tran" />
-                <b>Rekryteringstester</b>
-                <span>{storForst(TESTTYPER_ORD)} testtyper i tre nivåer</span>
-              </p>
-              <p className="oo-v" data-p3-farg="jobb">
-                <Dorr ikon="jobb" />
-                <b>Jobbsöket</b>
-                <span>Matchade jobb, Sökta tjänster och Jobbcoachen</span>
-              </p>
-              <p className="oo-v" data-p3-farg="cv">
-                <Dorr ikon="cv" />
-                <b>CV</b>
-                <span>Analys, mallar och LinkedIn</span>
-              </p>
-              <p className="oo-v" data-p3-farg="brev">
-                <Dorr ikon="brev" />
-                <b>Personliga brev</b>
-                <span>Här började vi</span>
-              </p>
-              <p className="oo-etk">2023: ett verktyg, cvbrev.se</p>
+            <div className="oo-fyra" role="group" aria-label="Fyra delar i samma konto">
+              {DELAR.map((d) => (
+                <div key={d.farg} className="oo-del" data-p3-farg={d.farg}>
+                  <Dorr ikon={d.farg} />
+                  <span>
+                    <b>{d.rubrik}</b>
+                    <span>{d.kort}</span>
+                  </span>
+                  <em>{d.tal}</em>
+                </div>
+              ))}
             </div>
           }
-        />
+        >
+          <p className="oo-stampel">
+            <span className="oo-stampel-j" aria-hidden="true">
+              J
+            </span>
+            <span>
+              <b>Grundat 2024</b>
+              <span>i Sverige, för svensk arbetsmarknad</span>
+            </span>
+          </p>
+        </Hjalte>
 
-        {/* 2. Historien som en väg */}
-        <Sektion id="vart-team" aria-labelledby="om-berattelse">
-          <SektionHuvud etikett="Vår historia" rubrik="Från cvbrev.se till Jobbcoach.ai" rubrikId="om-berattelse" />
-          <ol
-            className="p3-vagsteg oo-hist"
-            data-n={MILSTOLPAR.length}
-            style={{ ['--n' as string]: Math.min(MILSTOLPAR.length, 4) }}
-          >
-            {MILSTOLPAR.map((m, i) => (
-              <li key={m.rubrik} className={m.nu ? 'oo-nu' : undefined} data-p3-farg={m.farg}>
-                <Nr typ={m.nu ? 'koppar' : 'ton'}>{i + 1}</Nr>
-                <small>{m.nu ? `${m.period}, nu` : m.period}</small>
-                <h3 className="p3-h3">{m.rubrik}</h3>
-                <p>{m.text}</p>
-                <div className="p3-steg-bild" aria-hidden="true">
-                  {m.bild}
-                </div>
+        {/* 2. Det här gör vi */}
+        <Sektion aria-labelledby="om-delar">
+          <SektionHuvud
+            etikett="Det här gör vi"
+            rubrik="Fyra delar i samma konto"
+            rubrikId="om-delar"
+            varde="För dig som söker jobb i Sverige, oavsett om det är ditt första jobb eller ett byte mitt i karriären. Du övar på testerna arbetsgivarna använder, skriver CV och brev i samma mallar och håller ordning på jobben du söker."
+          />
+          <ul className="oo-delar">
+            {DELAR.map((d) => (
+              <li key={d.farg} className="p3-kort oo-delkort" data-p3-farg={d.farg}>
+                <Dorr ikon={d.farg} />
+                <h3 className="p3-h3">{d.rubrik}</h3>
+                <p>{d.text}</p>
+                <span className="oo-bricka">{d.bricka}</span>
               </li>
             ))}
-          </ol>
+          </ul>
         </Sektion>
 
-        {/* 3. Tre löften */}
-        <Sektion botten="ton" farg="jobb" aria-labelledby="om-loften">
-          <SektionHuvud etikett="Så arbetar vi" rubrik="Tre saker vi lovar" rubrikId="om-loften" />
-          <ol className="oo-loften">
-            {LOFTEN.map((l, i) => (
-              <li key={l.rubrik} className="oo-lofte">
-                <div className="oo-lofte-text">
-                  <Nr>{i + 1}</Nr>
-                  <h3 className="p3-h3">{l.rubrik}</h3>
-                  <p>{l.text}</p>
-                </div>
-                <div className="oo-lofte-bild" aria-hidden="true">
-                  {l.bild}
-                </div>
-              </li>
-            ))}
-          </ol>
-        </Sektion>
-
-        {/* 4. Talen och kontakten */}
-        <Sektion aria-labelledby="om-kontakt">
-          <O farg="tran" som="div" className="oo-slut">
-            <div className="oo-slut-rad">
-              {konton || brev ? (
-                <div className="oo-tal" role="group" aria-label="Jobbcoach.ai i siffror">
-                  {konton ? (
-                    <div>
-                      <b>{tal(konton)}</b>
-                      <span>har skapat konto för att söka jobb med svenska verktyg.</span>
-                    </div>
-                  ) : null}
-                  {brev ? (
-                    <div>
-                      <b>{tal(brev)}</b>
-                      <span>personliga brev skrivna på riktiga annonser sedan starten.</span>
-                    </div>
-                  ) : null}
-                </div>
-              ) : (
-                <div />
-              )}
-              <div className="oo-kontakt">
-                <p className="p3-ey">Kontakt</p>
-                <h2 id="om-kontakt" className="p3-h2">
-                  Saknar du något, eller har du en fråga?
-                </h2>
-                <p>
-                  Vi läser varje mejl och svarar inom ett par vardagar. Mycket av det som finns i verktygen i dag kom från
-                  användare som skrev till oss.
-                </p>
-                <div className="p3-knapprad">
-                  <Knapp href="/register">Skapa konto gratis</Knapp>
-                  <TextLank href="mailto:info@jobbcoach.ai">info@jobbcoach.ai</TextLank>
-                </div>
+        {/* 3. I siffror */}
+        <Sektion luft="utan-topp" aria-labelledby="om-siffror">
+          <div className="oo-o">
+            <p className="p3-ey">I siffror</p>
+            <h2 id="om-siffror" className="p3-h2">
+              Så mycket har gjorts hos oss
+            </h2>
+            <p className="oo-lead">Räknat ur vår databas och vårt innehåll. Våra egna konton och testkonton är inte med.</p>
+            {stora.length ? (
+              <div className="oo-stora">
+                {stora.map((s) => (
+                  <div key={s.text} className="oo-stor">
+                    <small>över</small>
+                    <b>{tal(s.tal)}</b>
+                    <span>{s.text}</span>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+            <div className="oo-bank">
+              <div
+                className="oo-staplar"
+                role="img"
+                aria-label={`Uppgifter per testtyp: ${bank.map((t) => `${TEST_TYP_NAMN[t]} ${BANK_PER_TYP[t]}`).join(', ')}`}
+              >
+                {bank.map((t) => (
+                  <div key={t} className="oo-st">
+                    <span>{storForst(TEST_TYP_NAMN[t])}</span>
+                    <em style={{ width: `${((BANK_PER_TYP[t] / BANK_MAX) * 100).toFixed(1)}%` }}>
+                      <b>{BANK_PER_TYP[t]}</b>
+                    </em>
+                  </div>
+                ))}
+              </div>
+              <div className="oo-bank-sum">
+                <small>över</small>
+                <b>{UPPGIFTER}</b>
+                <span>uppgifter att öva på i de {TESTTYPER_ORD} testtyperna. Stapeln visar hur många per typ.</span>
               </div>
             </div>
-          </O>
+            <div className="oo-smatal">
+              <div>
+                <b>{siffror.artiklar}</b>
+                <span>artiklar om jobbsök</span>
+              </div>
+              <div>
+                <b>{siffror.insikter}</b>
+                <span>insikter för rekryterare</span>
+              </div>
+              <div>
+                <b>{MALLAR}</b>
+                <span>mallar för CV och brev</span>
+              </div>
+              <div>
+                <b>{KALKYLATORER.length}</b>
+                <span>kalkylatorer för lön och skatt</span>
+              </div>
+            </div>
+          </div>
+        </Sektion>
+
+        {/* 4. Så arbetar redaktionen */}
+        <Sektion botten="ton" aria-labelledby="om-redaktionen">
+          <div className="oo-r2">
+            <div>
+              <SektionHuvud
+                etikett="Så arbetar redaktionen"
+                rubrik="Artiklarna läses mening för mening"
+                rubrikId="om-redaktionen"
+                varde={`Artiklarna skrivs av redaktionen på jobbcoach.ai. Varje artikel läses och gås igenom mening för mening innan den publiceras, och varje siffra ska gå att hitta i en källa. I november 2026 gick vi igenom alla ${siffror.granskade} artiklar och insikter på nytt.`}
+              />
+              <div className="p3-knapprad">
+                <TextLank href={REDAKTIONEN.href}>Läs hur vi arbetar</TextLank>
+              </div>
+            </div>
+            <GranskningsArk kalla="SCB, lönestatistik" />
+          </div>
+        </Sektion>
+
+        {/* 5. Källorna och tre löften */}
+        <Sektion aria-labelledby="om-kallor">
+          <SektionHuvud
+            etikett="Källorna vi bygger på"
+            rubrik="Svenska källor, utskrivna i texten"
+            rubrikId="om-kallor"
+            varde="Vi läser källorna själva och skriver ut dem i artiklarna, så att du kan läsa vidare och kontrollera oss. Där källorna är oeniga säger vi det."
+          />
+          <ul className="oo-brickor">
+            {KALLOR.map((k) => (
+              <li key={k}>
+                <i aria-hidden="true" />
+                {k}
+              </li>
+            ))}
+          </ul>
+          <ul className="oo-loften">
+            <li className="p3-kort oo-lofte">
+              <LoftesIkon namn="vag" />
+              <div>
+                <h3 className="p3-h3">Ingen betalar för att synas</h3>
+                <p>Vi säljer egna verktyg och länkar till dem. Ingen annan betalar för att nämnas i våra texter, och där en gratis väg räcker säger vi det.</p>
+              </div>
+            </li>
+            <li className="p3-kort oo-lofte">
+              <LoftesIkon namn="las" />
+              <div>
+                <h3 className="p3-h3">Du behåller kontrollen</h3>
+                <p>Vi loggar aldrig in på dina konton, varken LinkedIn, Arbetsförmedlingen eller någon annanstans. Du klistrar in det som behövs och kopierar tillbaka resultatet.</p>
+              </div>
+            </li>
+            <li className="p3-kort oo-lofte">
+              <LoftesIkon namn="eu" />
+              <div>
+                <h3 className="p3-h3">Dina uppgifter ligger i EU</h3>
+                <p>
+                  Både databasen och fillagringen ligger i EU. Hur vi hanterar dina uppgifter står i{' '}
+                  <a href="/integritetspolicy">integritetspolicyn</a>.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </Sektion>
+
+        {/* 6. Historien */}
+        <Sektion botten="ton" aria-labelledby="om-berattelse">
+          <SektionHuvud etikett="Vår historia" rubrik="Från cvbrev.se till Jobbcoach.ai" rubrikId="om-berattelse" />
+          <ol className="oo-hist">
+            {HISTORIA.map((h) => (
+              <li key={h.rubrik} className={'nu' in h && h.nu ? 'oo-nu' : undefined}>
+                <small>{h.nar}</small>
+                <h3 className="p3-h3">{h.rubrik}</h3>
+                <p>{h.text}</p>
+              </li>
+            ))}
+          </ol>
+        </Sektion>
+
+        {/* 7. Kontakten */}
+        <Sektion aria-labelledby="om-kontakt">
+          <div className="oo-o oo-kontakt">
+            <div>
+              <p className="p3-ey">Kontakt</p>
+              <h2 id="om-kontakt" className="p3-h2">
+                Saknar du något, eller har du en fråga?
+              </h2>
+              <p className="oo-lead">
+                Vi läser varje mejl och svarar inom ett par vardagar. Mycket av det som finns i verktygen i dag kom från användare som
+                skrev till oss.
+              </p>
+              <ul className="oo-sociala">
+                <li>
+                  <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">
+                    <SocialIkon namn="fb" />
+                    Facebook
+                  </a>
+                </li>
+                <li>
+                  <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+                    <SocialIkon namn="ig" />
+                    Instagram
+                  </a>
+                </li>
+                <li>
+                  <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer">
+                    <SocialIkon namn="yt" />
+                    YouTube
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div className="rd-post oo-post">
+              <a href="mailto:info@jobbcoach.ai">
+                <small>Frågor och fel i innehållet</small>
+                <b>info@jobbcoach.ai</b>
+                <span>Förslag, samarbeten, press och sakfel i artiklarna.</span>
+              </a>
+              <a href="mailto:support@jobbcoach.ai">
+                <small>Tekniska problem</small>
+                <b>support@jobbcoach.ai</b>
+                <span>Inloggning, betalning, kontot och verktygen.</span>
+              </a>
+              <a href="/kontakt">
+                <small>Formulär</small>
+                <b>Kontaktsidan</b>
+                <span>Skriv direkt på sajten, så hamnar det rätt.</span>
+              </a>
+            </div>
+          </div>
         </Sektion>
       </main>
     </Sida>

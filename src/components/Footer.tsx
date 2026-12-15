@@ -14,12 +14,13 @@
 
 import Link from 'next/link'
 import { FORETAG, FOT_DELAR } from '@/components/landing/nav-data'
-import { FACEBOOK_URL } from '@/lib/sociala-konton'
+import { FACEBOOK_URL, YOUTUBE_URL } from '@/lib/sociala-konton'
 import '@/components/publikt/v3/ram.css'
 
 const SOCIALA = [
   { label: 'Facebook', href: FACEBOOK_URL },
   { label: 'Instagram', href: 'https://www.instagram.com/jobbcoach.ai/' },
+  { label: 'YouTube', href: YOUTUBE_URL },
   { label: 'info@jobbcoach.ai', href: 'mailto:info@jobbcoach.ai' },
 ] as const
 

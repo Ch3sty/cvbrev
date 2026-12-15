@@ -84,7 +84,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@jobbcoach_ai',
     title: 'Jobbcoach.ai - CV, personligt brev, jobbmatchning & rekryteringstester',
     description: 'Skapa ATS-anpassade CV:n och personliga brev, få jobbmatchning och träna på rekryteringstester. Ett effektivt verktyg för arbetssökande i Sverige.',
     images: ['https://www.jobbcoach.ai/opengraph-image'],

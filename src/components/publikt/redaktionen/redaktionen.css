@@ -1,0 +1,30 @@
+/* Granskningsarket och redaktionens delar (docs/design/redaktionen-2026-12,
+   skissen del C och D). Prefix rd-, bara tokens utom arkets egna gråtoner. */
+
+.rd-illu { position: relative; width: 100%; max-width: 460px; margin: 0 auto; padding: 24px 6px 0 0; }
+.rd-stort-marke { position: absolute; z-index: 1; left: -8px; top: -26px; width: 72px; height: 72px; filter: drop-shadow(0 6px 0 rgba(0, 0, 0, .25)); }
+.rd-ark { position: relative; background: #fff; color: var(--ink-1); border-radius: 10px; padding: 26px 26px 22px; transform: rotate(-2deg); box-shadow: 0 10px 0 rgba(0, 0, 0, .08), 0 30px 60px rgba(27, 34, 70, .18); }
+.rd-ark-rad { display: grid; grid-template-columns: 1fr 26px; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px dashed var(--kant); }
+.rd-ark-rad:last-of-type { border-bottom: 0; }
+.rd-ark-rad span { display: block; height: 9px; border-radius: 5px; background: #D9DCE8; }
+.rd-ark-rad span + span { margin-top: 6px; }
+.rd-ok { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #DCEFE5; color: #2F7D5B; font-style: normal; }
+.rd-ok svg { width: 14px; height: 14px; }
+.rd-stryk span { background: #F4C9A8; }
+.rd-stryk .rd-ok { background: var(--koppar-mjuk); color: var(--koppar-ink); font-weight: 800; font-size: 16px; }
+.rd-ark-kalla { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--ton-ink); background: var(--ton); padding: 5px 10px; border-radius: 8px; }
+.rd-ark-lapp { position: absolute; right: -6px; bottom: 60px; background: var(--koppar); color: var(--koppar-text); font-weight: 700; font-size: 13.5px; padding: 6px 12px; border-radius: 10px; box-shadow: 0 4px 0 var(--koppar-klack); transform: rotate(3deg); }
+@media (min-width: 900px) {
+  .rd-illu { padding: 10px 20px 10px 0; }
+  .rd-stort-marke { left: -26px; top: -22px; width: 92px; height: 92px; }
+  .rd-ark-lapp { right: -16px; }
+}
+
+/* Brevlådorna: info@ och support@ som kort */
+.rd-post { display: grid; gap: 16px; margin-top: 22px; }
+.rd-post > * { min-width: 0; background: var(--papper); color: var(--ink-1); border: 2px solid var(--kant); border-radius: 18px; padding: 18px 20px; box-shadow: 0 4px 0 var(--kant-stark); text-decoration: none; }
+.rd-post small { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.rd-post b { display: block; font-family: var(--disp); font-size: 19px; margin: 4px 0; overflow-wrap: anywhere; color: var(--ton-ink); }
+.rd-post span { display: block; font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
+.rd-post a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 620px) { .rd-post { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

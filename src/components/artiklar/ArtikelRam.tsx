@@ -8,9 +8,10 @@
  * Efter läsningen slutkortet (PremiumBlock, kommer som prop) och Läs vidare
  * med relaterade, Verktyg och Mest lästa.
  *
- * SEO-spärren: h1, rubrikernas text och id, alla interna länkar,
- * författarens namn som h3 och författarbilden som första bild är
- * oförändrade. Reklamkortens rubriker är inte rubrikelement.
+ * SEO-spärren: h1, rubrikernas text och id och alla interna länkar är
+ * oförändrade. Reklamkortens rubriker är inte rubrikelement. Redaktionen
+ * 2026-12: författarens h3 och porträtt är borta, avsändaren är
+ * redaktionen utan rubriktagg (docs/design/redaktionen-2026-12).
  *
  * Publikt omgång 3 (beslut 8): sidan får grundens skal (<Sida>) i klustrets
  * färg, så att menyn, kampanjraden och foten tar samma färg som toppen.
@@ -22,7 +23,6 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { format, parseISO } from 'date-fns'
 import { sv } from 'date-fns/locale'
-import type { Author } from '@/lib/authors'
 import type { Heading } from '@/lib/extractHeadings'
 import type { ArtikelPaket, CtaCluster } from '@/lib/cta/clusters'
 import PubliktSida from '@/components/publikt/PubliktSida'
@@ -68,7 +68,8 @@ interface ArtikelRamProps {
   date: string
   tags?: string[]
   readingTime: number
-  author: Author
+  /** Senast granskad, åååå-mm-dd (granskadDatum). */
+  granskad: string
   headings: Heading[]
   cluster: CtaCluster
   paket: ArtikelPaket | null
@@ -94,7 +95,7 @@ export default function ArtikelRam({
   date,
   tags,
   readingTime,
-  author,
+  granskad,
   headings,
   cluster,
   paket,
@@ -119,9 +120,10 @@ export default function ArtikelRam({
         ingress={description}
         primar={primar}
         lasGuiden={headings[0]?.id}
-        forfattare={author}
         datum={date}
         datumText={datumText(date)}
+        granskad={granskad}
+        granskadText={datumText(granskad)}
         lasminuter={readingTime}
         bild={bild}
       />

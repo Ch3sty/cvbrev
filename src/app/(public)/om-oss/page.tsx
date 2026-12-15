@@ -1,26 +1,42 @@
 /**
- * /om-oss, publikt omgång 3 (skissen om-oss). Sektionerna och sidans färg i OmOssSida.
- * SEO: Organization och AboutPage med brödsmulor som JSON-LD, oförändrade.
+ * /om-oss, redaktionen 2026-12 (skissen del C). Sektionerna i OmOssSida.
+ * SEO: Organization (samma @id som artiklarnas author och publisher) och
+ * AboutPage med brödsmulor som JSON-LD.
+ *
+ * Användningstalen läses en gång per dygn (revalidate), utan ägaren och
+ * testkontona, och avrundas nedåt (src/lib/publikt/antal.ts).
  */
 import OmOssSida from './OmOssSida'
-import { antalBrev, antalKonton } from '@/lib/publikt/antal'
+import { omOssTal, omRunt } from '@/lib/publikt/antal'
+import { getAllInsikterMeta, getAllPostsMeta } from '@/lib/blog'
+import { FAKTAGRANSKADE } from '@/lib/artiklar/faktagranskade'
+import { ORGANISATION_ID } from '@/lib/seo/granskare'
+import { SOCIALA_KONTON } from '@/lib/sociala-konton'
 
 export const revalidate = 86400
 
 export default async function OmOssPage() {
-  // Samma källa som startsidans talrad (src/lib/publikt/antal.ts).
-  const [konton, brev] = await Promise.all([antalKonton(), antalBrev()])
-  // === Schema.org markup ===
+  const tal = await omOssTal()
+  const siffror = {
+    konton: omRunt(tal.konton),
+    tester: omRunt(tal.tester),
+    cv: omRunt(tal.cv),
+    brev: omRunt(tal.brev),
+    artiklar: getAllPostsMeta().length,
+    insikter: getAllInsikterMeta().length,
+    granskade: FAKTAGRANSKADE.size,
+  }
 
   const organizationSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': ORGANISATION_ID,
     name: 'Jobbcoach.ai',
     url: 'https://www.jobbcoach.ai',
     logo: 'https://www.jobbcoach.ai/logo.png',
     description:
-      'Svenska jobbverktyg byggda för svensk arbetsmarknad. CV-byggare, jobbmatchning, karriärrådgivning, rekryteringstester och LinkedIn-optimering, allt med svenska källor.',
-    foundingDate: '2023',
+      'Svenska jobbverktyg byggda för svensk arbetsmarknad: rekryteringstester, CV, personliga brev och jobbmatchning, med svenska källor.',
+    foundingDate: '2024',
     email: 'info@jobbcoach.ai',
     contactPoint: {
       '@type': 'ContactPoint',
@@ -33,11 +49,11 @@ export default async function OmOssPage() {
       '@type': 'Country',
       name: 'Sweden',
     },
+    sameAs: SOCIALA_KONTON,
     knowsAbout: [
       'CV-skrivning',
       'Personliga brev',
       'Jobbsökning',
-      'Karriärrådgivning',
       'Rekryteringstester',
       'LinkedIn-optimering',
       'Svensk arbetsmarknad',
@@ -49,8 +65,9 @@ export default async function OmOssPage() {
     '@type': 'AboutPage',
     name: 'Om Jobbcoach.ai',
     url: 'https://www.jobbcoach.ai/om-oss',
+    about: { '@id': ORGANISATION_ID },
     description:
-      'Lär känna teamet och plattformen bakom Jobbcoach.ai. Vi bygger svenska jobbverktyg sedan 2023, från cvbrev.se till en komplett karriärplattform.',
+      'Vad jobbcoach.ai gör, hur mycket som finns och används, hur redaktionen arbetar och hur du når oss. Från cvbrev.se 2023 till jobbcoach.ai 2024.',
     breadcrumb: {
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -81,7 +98,7 @@ export default async function OmOssPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
       />
 
-      <OmOssSida konton={konton} brev={brev} />
+      <OmOssSida siffror={siffror} />
     </>
   )
 }

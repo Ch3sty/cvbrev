@@ -9,8 +9,7 @@ export const metadata: Metadata = {
     'om jobbcoach.ai',
     'om oss jobbcoach',
     'svensk jobbportal',
-    'jobbcoach grundare',
-    'jobbcoach team',
+    'redaktionen jobbcoach',
     'cvbrev jobbcoach',
     'svenska karriärverktyg',
     'jobbcoach historia',
@@ -18,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Om Jobbcoach.ai: svenska jobbverktyg byggda för svensk arbetsmarknad',
     description:
-      'Vi har byggt jobbverktyg för svensk arbetsmarknad sedan 2023. Möt teamet och se vad plattformen gör för dig.',
+      'Vi har byggt jobbverktyg för svensk arbetsmarknad sedan 2023. Se vad plattformen gör, hur redaktionen arbetar och hur du når oss.',
     url: 'https://www.jobbcoach.ai/om-oss',
     siteName: 'Jobbcoach.ai',
     type: 'website',
@@ -28,7 +27,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Om Jobbcoach.ai: svenska jobbverktyg byggda för svensk arbetsmarknad',
     description:
-      'Vi har byggt jobbverktyg för svensk arbetsmarknad sedan 2023. Möt teamet bakom plattformen.',
+      'Vi har byggt jobbverktyg för svensk arbetsmarknad sedan 2023. Se vad plattformen gör och hur redaktionen arbetar.',
   },
   robots: {
     index: true,

@@ -1,38 +1,58 @@
 /**
- * Signaturen i slutet av artikeln, före FAQ (spec-publikt-v2 del B 3.1,
- * rad 2e): författaren, specialistområdena, publicerad och granskad.
- * "Uppdaterad" visas bara när frontmatter har fältet updated (ägarbeslut 3).
+ * Avsändarkortet i slutet av artikeln, före FAQ (docs/design/redaktionen-2026-12,
+ * skissens del B). Samma plats som förut: märket, "Redaktionen på jobbcoach.ai",
+ * en mening ur policyn, rättelseraden när frontmatter har rattelser, tre datum
+ * och länken "Så arbetar redaktionen". Inga källor: de står redan i artikeln.
+ *
+ * "Senast ändrad" visas bara när frontmatter har updated (ägarbeslut 3).
  * Inga rubrikelement, så att rubrikträdet är oförändrat.
  */
 
-import Image from 'next/image'
-import type { Author } from '@/lib/authors'
+import Link from 'next/link'
+import { REDAKTIONEN } from '@/lib/seo/granskare'
+import RedaktionsMarke, { Bock, Penna, Pil } from './RedaktionsMarke'
+
+export type SignaturRattelse = { datum: string; datumText: string; text: string }
 
 export default function Signatur({
-  forfattare,
   publicerad,
   publiceradText,
   uppdaterad,
   uppdateradText,
+  granskad,
+  granskadText,
+  rattelser = [],
 }: {
-  forfattare: Author
   publicerad: string
   publiceradText: string
   uppdaterad?: string
   uppdateradText?: string
+  granskad: string
+  granskadText: string
+  rattelser?: SignaturRattelse[]
 }) {
   return (
-    <div className="not-prose ib-signatur">
+    <aside className="not-prose ib-signatur" aria-label="Om artikeln">
       <div className="ib-signatur-h">
-        <Image src={forfattare.image} alt="" width={44} height={44} loading="lazy" />
+        <RedaktionsMarke className="ib-marke" storlek={52} />
         <div>
-          <b>{forfattare.name}</b>
-          <span>
-            {forfattare.title}.
-            {forfattare.expertise?.length ? ` Specialistområden: ${forfattare.expertise.join(', ')}.` : ''}
-          </span>
+          <b>{REDAKTIONEN.namn}</b>
+          <span>{REDAKTIONEN.mening}</span>
         </div>
       </div>
+      {rattelser.map((r) => (
+        <div key={`${r.datum}-${r.text}`} className="ib-ratt">
+          <i>
+            <Penna />
+          </i>
+          <div>
+            <small>
+              Rättat <time dateTime={r.datum}>{r.datumText}</time>
+            </small>
+            <p>{r.text}</p>
+          </div>
+        </div>
+      ))}
       <dl className="ib-datum">
         <div>
           <dt>Publicerad</dt>
@@ -42,17 +62,26 @@ export default function Signatur({
         </div>
         {uppdaterad && uppdateradText ? (
           <div>
-            <dt>Uppdaterad</dt>
+            <dt>Senast ändrad</dt>
             <dd>
               <time dateTime={uppdaterad}>{uppdateradText}</time>
             </dd>
           </div>
         ) : null}
-        <div>
-          <dt>Granskad</dt>
-          <dd>av HR-experter</dd>
+        <div className="ib-datum-gr">
+          <dt>Senast granskad</dt>
+          <dd>
+            <i>
+              <Bock />
+            </i>
+            <time dateTime={granskad}>{granskadText}</time>
+          </dd>
         </div>
       </dl>
-    </div>
+      <Link className="ib-signatur-lank" href={REDAKTIONEN.href}>
+        {REDAKTIONEN.lank}
+        <Pil />
+      </Link>
+    </aside>
   )
 }

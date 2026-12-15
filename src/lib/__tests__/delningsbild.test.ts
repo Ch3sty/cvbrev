@@ -9,7 +9,6 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import sharp from 'sharp'
-import { AUTHORS } from '@/lib/authors'
 import { delningsbildSrc, RAKNA_UT_DELNINGSBILD } from '../delningsbild'
 
 const ROT = path.resolve(__dirname, '../../..')
@@ -46,10 +45,6 @@ describe('delningsbilderna', () => {
 
   for (const i of bilder('content/rekryterare').filter((x) => x.image?.endsWith('.webp'))) {
     it(`${i.namn} har sin delnings-JPG i 1200 × 630`, () => kontrollera(i.image))
-  }
-
-  for (const f of AUTHORS) {
-    it(`författaren ${f.id} har sin delnings-JPG i 1200 × 630`, () => kontrollera(f.image))
   }
 
   it('Räkna ut har sin delnings-JPG i 1200 × 630', () => kontrollera(new URL(RAKNA_UT_DELNINGSBILD.url).pathname.replace(/-og\.jpg$/, '.webp')))

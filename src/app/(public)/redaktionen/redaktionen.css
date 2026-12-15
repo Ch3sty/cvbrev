@@ -1,0 +1,63 @@
+/* /redaktionen (docs/design/redaktionen-2026-12, skissen del D). Prefix rk-,
+   bara tokens. Policyn som läsyta: innehållet till vänster på dator, texten
+   i läsbredd. Mobilen först, dator från 1000 px. */
+
+.rk-sekt { padding-top: 48px; }
+.rk-pol { display: grid; gap: 0; }
+.rk-toc { display: none; }
+.rk-text { min-width: 0; max-width: 760px; }
+
+.rk-avsnitt { padding-bottom: 48px; scroll-margin-top: 90px; }
+.rk-avsnitt h2 { font-family: var(--disp); font-weight: 800; font-size: 26px; line-height: 1.12; letter-spacing: -0.025em; color: var(--ink-1); margin: 0 0 14px; }
+.rk-avsnitt p { font-size: 17px; line-height: 1.7; color: var(--ink-1); }
+.rk-avsnitt p + p { margin-top: 14px; }
+.rk-avsnitt p a { color: var(--ink-1); text-decoration: underline; text-decoration-color: var(--koppar); text-decoration-thickness: 2px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+
+/* Bylinen som den står i artiklarna */
+.rk-by { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; max-width: 520px; margin-top: 24px; padding: 16px 18px; border-radius: 18px; background: var(--vagg); color: var(--vagg-ink); }
+.rk-by b { display: block; font-weight: 700; font-size: 16px; color: #fff; }
+.rk-by span { display: block; margin-top: 4px; font-size: 14.5px; color: var(--vagg-mjuk); }
+
+/* Stegen: en riktig ordning, därför numrerade */
+.rk-steg { display: grid; gap: 16px; margin-top: 26px; padding: 0; list-style: none; }
+.rk-steg li { background: var(--papper); border: 2px solid var(--kant); border-radius: 20px; padding: 20px; box-shadow: 0 4px 0 var(--kant-stark); }
+.rk-nr { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 14px; border-radius: 14px; background: var(--ton); color: var(--ton-ink); font-family: var(--disp); font-weight: 800; font-size: 20px; box-shadow: 0 3px 0 var(--kant-stark); }
+.rk-steg li:last-child .rk-nr { background: var(--koppar); color: var(--koppar-text); box-shadow: 0 3px 0 var(--koppar-klack); }
+.rk-steg b { display: block; margin-bottom: 6px; font-family: var(--disp); font-size: 18px; color: var(--ink-1); }
+.rk-steg li > span:last-child { display: block; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+
+/* Källorna som kort */
+.rk-kallor { display: grid; gap: 14px; margin: 4px 0 16px; padding: 0; list-style: none; }
+.rk-kallor li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: start; background: var(--papper); border: 2px solid var(--kant); border-radius: 18px; padding: 16px 18px; }
+.rk-kallor i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--ton); color: var(--ton-ink); }
+.rk-kallor span { font-size: 16px; line-height: 1.5; color: var(--ink-1); }
+
+/* Avsändarkortet som exempel */
+.rk-exempel { margin: 24px 0 0; max-width: 640px; }
+.rk-exempel figcaption { font-size: 14px; line-height: 1.45; color: var(--ink-3); }
+.rk-exempel .ib-signatur { margin: 10px 0 0; }
+
+/* Inte rådgivning: streckad ruta */
+.rk-ruta { padding: 20px 22px; border-radius: 18px; border: 2px dashed var(--kant-stark); background: var(--papper-2, var(--golv)); }
+.rk-ruta h2 { font-size: 22px; }
+
+@media (min-width: 620px) {
+  .rk-kallor { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rk-steg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .rk-sekt { padding-top: 56px; }
+  .rk-pol { grid-template-columns: 250px minmax(0, 1fr); gap: 70px; }
+  .rk-toc { display: block; position: relative; }
+  .rk-toc > div { position: sticky; top: 96px; border-left: 3px solid var(--koppar); padding-left: 16px; }
+  .rk-toc p { margin-bottom: 10px; font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .rk-toc ul { margin: 0; padding: 0; list-style: none; }
+  .rk-toc li + li { margin-top: 9px; }
+  .rk-toc a { font-weight: 600; font-size: 15px; color: var(--ink-1); text-decoration: none; }
+  .rk-toc a:hover { text-decoration: underline; text-decoration-color: var(--koppar); text-underline-offset: 3px; }
+  .rk-avsnitt { padding-bottom: 56px; }
+  .rk-avsnitt h2 { font-size: 32px; }
+  .rk-avsnitt p { font-size: 18px; }
+  .rk-steg { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 30px; }
+  .rk-ruta h2 { font-size: 24px; }
+}

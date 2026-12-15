@@ -6,6 +6,7 @@ import { sv } from 'date-fns/locale'
 import Link from 'next/link'
 import { getAllInsikterMeta, getInsiktBySlug } from '@/lib/blog'
 import { delningsbild } from '@/lib/delningsbild'
+import { GRANSKARE_ORGANISATION, UTGIVARE_ORGANISATION } from '@/lib/seo/granskare'
 import Breadcrumb from '@/components/Breadcrumb'
 import CustomImage from '@/components/mdx/Image'
 import FAQContainer from '@/components/mdx/FAQContainer'
@@ -94,8 +95,8 @@ export default async function InsiktPage({ params }: Props) {
     dateModified: fm.date,
     inLanguage: 'sv-SE',
     image: fm.image ? `https://www.jobbcoach.ai${fm.image}` : undefined,
-    author: { '@type': 'Organization', name: 'Jobbcoach.ai' },
-    publisher: { '@type': 'Organization', name: 'Jobbcoach.ai', url: 'https://www.jobbcoach.ai' },
+    author: GRANSKARE_ORGANISATION,
+    publisher: UTGIVARE_ORGANISATION,
     mainEntityOfPage: `https://www.jobbcoach.ai/for-rekryterare/insikter/${slug}`,
   }
 

@@ -34,8 +34,8 @@ export function ListHuvud({ antal }: { antal: number }) {
         </p>
         <h1 className="mt-2 text-h1-pub text-ink-1">Artiklar som förbättrar din jobbsökning</h1>
         <p className="mt-4 max-w-[58ch] text-base leading-[27px] text-ink-2 lg:text-lg lg:leading-[29px]">
-          Lär dig skriva starkare ansökningar och CV:n som går igenom. Guider som granskas av
-          HR-experter och uppdateras varje vecka.
+          Lär dig skriva starkare ansökningar och CV:n som går igenom. Artiklarna skrivs av
+          redaktionen och granskas mot källorna innan de publiceras.
         </p>
       </div>
       <div className="hidden text-ink-1 lg:block" aria-hidden="true">

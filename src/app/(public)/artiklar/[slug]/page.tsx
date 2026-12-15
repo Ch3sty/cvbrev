@@ -100,9 +100,11 @@ import {
 // BroadConversionBanner binds per artikel i ArticlePage.
 const CVTemplateShowcase = MallMiniatyrer;
 
-// Importera författarsystem
-import { getAuthorForArticle, generateAuthorSchema } from '@/lib/authors';
-import { SOCIALA_KONTON } from '@/lib/sociala-konton';
+// Avsändaren är redaktionen (docs/design/redaktionen-2026-12): ingen person,
+// schemat och datumen läses ur src/lib/seo/granskare.ts och src/lib/artiklar.
+import { REDAKTIONEN } from '@/lib/seo/granskare';
+import { artikelSchema } from '@/lib/artiklar/artikelSchema';
+import { granskadDatum, rattelser } from '@/lib/artiklar/granskadDatum';
 import { delningsbild } from '@/lib/delningsbild';
 
 // Korrekt typdefinition för props med Promise
@@ -157,7 +159,7 @@ export async function generateMetadata(
             images: delning ? [delning] : undefined,
             type: 'article',
             publishedTime: publishedDate,
-            authors: post.frontmatter.author ? [post.frontmatter.author] : undefined,
+            authors: [REDAKTIONEN.namn],
             tags: post.frontmatter.tags,
         },
         twitter: {
@@ -186,66 +188,12 @@ export async function generateStaticParams() {
 
 // --- HJÄLPFUNKTIONER FÖR SCHEMA MARKUP ---
 function generateEnhancedArticleSchema(post: Post, slug: string, headings: any[]): React.ReactNode | null {
-    if (!post || !post.frontmatter || !post.frontmatter.title || !post.frontmatter.date || !slug) {
+    const schema = artikelSchema(post, slug, headings);
+    if (!schema) {
         console.warn("generateArticleSchema: Saknar nödvändig data (post, titel, datum eller slug).");
         return null;
     }
-    const siteBaseUrl = "https://www.jobbcoach.ai";
-    const publisherName = "jobbcoach.ai";
-    const publisherLogoUrl = `${siteBaseUrl}/images/logo-cvbrev-600x60.png`;
-    const canonicalUrl = `${siteBaseUrl}/artiklar/${slug}`;
-
-    // Hämta författare från vårt nya system
-    const articleAuthor = getAuthorForArticle(slug, post.frontmatter.tags || [], post.frontmatter.title);
-    const authorSchema = generateAuthorSchema(articleAuthor, canonicalUrl);
-
-    const publisher = {
-        "@type": "Organization",
-        "name": publisherName,
-        "logo": { "@type": "ImageObject", "url": publisherLogoUrl },
-        "sameAs": SOCIALA_KONTON
-    };
-    const imageUrl = post.frontmatter.image ? (post.frontmatter.image.startsWith('http') ? post.frontmatter.image : `${siteBaseUrl}${post.frontmatter.image}`) : undefined;
-    try {
-        const schema: Record<string, any> = {
-            "@context": "https://schema.org", "@type": "BlogPosting",
-            "mainEntityOfPage": { "@type": "WebPage", "@id": canonicalUrl },
-            "headline": post.frontmatter.title,
-            "description": post.frontmatter.description || undefined,
-            "image": imageUrl ? { "@type": "ImageObject", "url": imageUrl, "width": 1536, "height": 1024 } : undefined,
-            "datePublished": new Date(post.frontmatter.date).toISOString(),
-            // Ärligt ändringsdatum (ägarbeslut 3, del B): updated om artikeln
-            // ändrats, annars publiceringsdagen. Aldrig byggdagen.
-            "dateModified": new Date(post.frontmatter.updated ?? post.frontmatter.date).toISOString(),
-            "author": authorSchema,
-            "publisher": publisher,
-            "url": canonicalUrl,
-            "inLanguage": "sv-SE",
-            "articleSection": "Career Advice",
-            "wordCount": post.content.split(/\s+/).length,
-            "keywords": post.frontmatter.tags?.join(', ')
-        };
-
-        // Add Table of Contents structured data for SEO
-        if (headings && headings.length > 0) {
-            schema.hasPart = headings.map(heading => ({
-                "@type": "WebPageElement",
-                "name": heading.text,
-                "url": `${canonicalUrl}#${heading.id}`,
-                "isPartOf": { "@type": "Article", "url": canonicalUrl }
-            }));
-
-            // Add speakable schema for voice assistants
-            schema.speakable = {
-                "@type": "SpeakableSpecification",
-                "cssSelector": ["h1", "h2", ".article-content"]
-            };
-        }
-
-        Object.keys(schema).forEach(key => { if (typeof schema[key] === 'object' && schema[key] !== null && Object.keys(schema[key]).length === 0) { delete schema[key]; } else if (schema[key] === undefined) { delete schema[key]; } });
-        if (schema.image && !schema.image.url) { delete schema.image; }
-        return (<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema, null, 2) }} key="article-schema" />);
-    } catch (error) { console.error("Error generating Article schema:", error); return null; }
+    return (<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema, null, 2) }} key="article-schema" />);
 }
 
 function generateFaqSchema(data: FaqItemData[] | undefined): React.ReactNode | null {
@@ -448,7 +396,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     const cluster: CtaCluster = getCtaVariantForTags(post.frontmatter.tags);
     const verktyg = inlineVerktygForKluster(cluster, post.frontmatter.tags);
     const paket = paketForKluster(cluster, post.frontmatter.tags);
-    const author = getAuthorForArticle(slug, post.frontmatter.tags || [], post.frontmatter.title);
+    // Avsändaren och datumen (redaktionen 2026-12): granskad ur frontmatter,
+    // annars faktagranskningen för sidor med underlag, annars publiceringsdagen.
+    const granskad = granskadDatum({ slug, date: post.frontmatter.date, granskad: post.frontmatter.granskad });
+    const artikelRattelser = rattelser(post.frontmatter.rattelser);
     const relaterade = relateradeArtiklar(allPostsMeta, slug, post.frontmatter.tags || []);
     // Jobbsöket tar hela skalets reklam i artiklarna i JOBB_SKAL_SLUGAR
     // (aktivitetsrapporten, saas-lead 10.4): hjälteknappen, mobilknappen och
@@ -498,11 +449,13 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         Link: Link,
         ArtikelSignatur: () => (
             <Signatur
-                forfattare={author}
                 publicerad={post.frontmatter.date}
                 publiceradText={datumText(post.frontmatter.date)}
                 uppdaterad={post.frontmatter.updated}
                 uppdateradText={post.frontmatter.updated ? datumText(post.frontmatter.updated) : undefined}
+                granskad={granskad}
+                granskadText={datumText(granskad)}
+                rattelser={artikelRattelser.map((r) => ({ ...r, datumText: datumText(r.datum) }))}
             />
         ),
         UppsagningstidRaknare: UppsagningstidRaknare,
@@ -689,7 +642,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 date={post.frontmatter.date}
                 tags={post.frontmatter.tags}
                 readingTime={readingTime}
-                author={author}
+                granskad={granskad}
                 headings={headings}
                 cluster={cluster}
                 paket={paket}

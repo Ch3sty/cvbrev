@@ -5,7 +5,6 @@ import { KATEGORIER } from '@/app/(public)/exempel/components/exempel-data';
 import { galleriYrken, kortBild } from '@/components/galleri/data';
 import { YRKESSIDOR_ANDRAD } from '@/lib/seo/yrkessida';
 import { exempelBild } from '@/components/publikt/yrkessida/bild';
-import { getAllAuthorIds } from '@/lib/authors';
 import { senastAndrad } from '@/lib/sitemap-datum';
 import { OMDIRIGERINGAR_SVEP_A } from '@/lib/seo/redirects-svep-a';
 import { OMDIRIGERINGAR_SVEP_B } from '@/lib/seo/redirects-svep-b';
@@ -133,6 +132,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      // Policysidan, målet för de gamla författaradresserna (redaktionen 2026-12).
+      url: `${baseUrl}/redaktionen`,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
       url: `${baseUrl}/kontakt`,
       changeFrequency: 'monthly',
       priority: 0.7,
@@ -231,12 +236,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
-  // Författarsidor (E-E-A-T)
-  const authorPages: MetadataRoute.Sitemap = getAllAuthorIds().map((id) => ({
-    url: `${baseUrl}/authors/${id}`,
-    changeFrequency: 'monthly',
-    priority: 0.5,
-  }));
 
   // 4 och 5. Yrkessidorna för CV och brev (SEO-svepet 2026-12, avstämningen 3.3 och 5.4):
   // sidans riktiga ändringsdatum (YRKESSIDOR_ANDRAD, samma som förtroenderaden och
@@ -290,7 +289,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...staticPages,
     ...verktygPages,
     ...articlePages,
-    ...authorPages,
     ...cvExempelPages,
     ...brevExempelPages,
     ...cvKategoriPages,

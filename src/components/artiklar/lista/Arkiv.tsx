@@ -55,8 +55,8 @@ export function ArkivHjalte({
             <p className="pub-kick">Karriärbibliotek</p>
             <h1 className="ib-h1-stor">Artiklar som förbättrar din jobbsökning</h1>
             <p className="pub-ingress">
-              Lär dig skriva starkare ansökningar och CV:n som går igenom. Guider som granskas av HR-experter och
-              uppdateras varje vecka.
+              Lär dig skriva starkare ansökningar och CV:n som går igenom. Artiklarna skrivs av redaktionen och
+              granskas mot källorna innan de publiceras.
             </p>
             <p className="ib-antal">
               <b>{antal}</b>artiklar
