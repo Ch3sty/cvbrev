@@ -177,6 +177,12 @@ export default function Delningsdialog({ open, onClose, sessionId, ord, farg, st
   return (
     <Sheet open={open} onClose={upptagen ? () => {} : onClose} size="md" bare>
       <div className="pers pers-dela font-sess-text" data-delningsdialog={lage.steg}>
+        {/* Stäng syns från 640 px; på telefonen är arket draget nedåt eller dimman (QA 2026-12-15). */}
+        <button type="button" className="pers-dela-stang" aria-label={D.dialog.stang} onClick={upptagen ? undefined : onClose} disabled={upptagen}>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
         {lage.steg === 'laddar' ? (
           <p aria-busy="true" className="pers-dela-laddar">
             {D.dialog.rubrik}

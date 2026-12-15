@@ -5763,7 +5763,9 @@ html[data-flow-active='true'] .cv3-remsa { display: none; }
    (skissens .ig i cqw) och sidan mottagaren landar på (G4, G7). */
 .pers-ft-dela { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: var(--papper); color: var(--ft-ink); box-shadow: 0 3px 0 rgba(20, 20, 40, .18); border: 0; cursor: pointer; }
 .pers-ft-dela:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(20, 20, 40, .18); }
-.pers-dela { display: grid; gap: 14px; padding: 18px 18px 22px; color: var(--ink-1); }
+.pers-dela { position: relative; display: grid; gap: 14px; padding: 18px 18px 22px; color: var(--ink-1); }
+.pers-dela-stang { display: none; }
+@media (min-width: 640px) { .pers-dela-stang { display: inline-flex; position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 10px; color: var(--ink-2); background: transparent; } .pers-dela-stang:hover { background: var(--papper-2, #f2f2f5); color: var(--ink-1); } }
 .pers-dela-h { margin: 0; font: 800 22px/1.15 var(--font-sess-display); letter-spacing: -.015em; color: var(--ink-1); }
 .pers-dela-laddar { margin: 0; min-height: 120px; color: var(--ink-3); font-size: 14px; }
 .pers-dela-flikar { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--papper-2); }

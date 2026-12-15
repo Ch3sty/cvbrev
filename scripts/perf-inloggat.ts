@@ -64,7 +64,7 @@ interface RouteDef {
   namn: string;
   budget: Budget;
   /** Slås upp i databasen först, till exempel ett brev-id. */
-  dynamisk?: 'letter' | 'application' | 'testSession' | 'testResult' | 'serieSession' | 'serieResult' | 'figurpass' | 'figurprov' | 'dedSession' | 'dedResult' | 'deduktivpass' | 'deduktivprov' | 'nivakoll' | 'verbalSession' | 'numSession' | 'talSession' | 'talResult' | 'steg2pass' | 'iprov' | 'personlighet';
+  dynamisk?: 'letter' | 'application' | 'testSession' | 'testResult' | 'serieSession' | 'serieResult' | 'figurpass' | 'figurprov' | 'dedSession' | 'dedResult' | 'deduktivpass' | 'deduktivprov' | 'nivakoll' | 'verbalSession' | 'numSession' | 'talSession' | 'talResult' | 'steg2pass' | 'iprov' | 'personlighet' | 'personlighetResultat' | 'fordjupatResultat';
   /**
    * Våg 3b:s förhandsvisning (fixturer, ingen databas). Finns bara när
    * servern startats med TRANING_FORHANDSVISNING=1; mäts bara med
@@ -157,6 +157,10 @@ const ROUTES: RouteDef[] = [
   { path: '/dashboard/tester/iprov', namn: 'iprov startskärm', budget: 'flode' },
   { path: '/dashboard/tester/iprov/ID', namn: 'iprov deltest', budget: 'flode', dynamisk: 'iprov' },
   { path: '/dashboard/tester/personlighet-grund/test/ID', namn: 'personlighet påstående', budget: 'flode', dynamisk: 'personlighet' },
+  // Personlighetens nya resultat (plan-personlighet-resultat-2026-12 avsnitt 7.5).
+  { path: '/dashboard/tester/personlighet-avancerad', namn: 'personlighet fördjupat start', budget: 'lista' },
+  { path: '/dashboard/tester/personlighet-grund/test/ID/results', namn: 'personlighet resultat 50', budget: 'lista', dynamisk: 'personlighetResultat' },
+  { path: '/dashboard/tester/personlighet-avancerad/test/ID/results', namn: 'personlighet resultat 120', budget: 'lista', dynamisk: 'fordjupatResultat' },
 
   // Flödessidor och deras steg. Stegen bär tyngst innehåll och mäts var för sig.
   { path: '/dashboard/skapa-brev', namn: 'skapa-brev', budget: 'flode' },
@@ -296,12 +300,14 @@ async function main() {
     sb.from('logic_test_v4_sessions').select('id').eq('user_id', userId).eq('test_type', 'verbal-resonemang').is('completed_at', null).limit(1),
     sb.from('logic_test_v4_sessions').select('id').eq('user_id', userId).eq('test_type', 'numerical-reasoning').is('completed_at', null).limit(1),
   ]);
-  const [{ data: tal }, { data: talKlar }, { data: s2pass }, { data: iprov }, { data: pers }] = await Promise.all([
+  const [{ data: tal }, { data: talKlar }, { data: s2pass }, { data: iprov }, { data: pers }, { data: persKlar }, { data: fordKlar }] = await Promise.all([
     sb.from('logic_test_v4_sessions').select('id').eq('user_id', userId).eq('test_type', 'talserier-grund').is('completed_at', null).limit(1),
     sb.from('logic_test_v4_sessions').select('id').eq('user_id', userId).eq('test_type', 'talserier-grund').not('completed_at', 'is', null).limit(1),
     sb.from('logic_test_v4_sessions').select('id').eq('user_id', userId).in('test_type', ['talserie-pass', 'spatial-pass', 'ordforrad-pass']).limit(1),
     sb.from('logic_test_v4_sessions').select('id').eq('user_id', userId).eq('test_type', 'iprov-prov').limit(1),
     sb.from('personality_test_sessions').select('id').eq('user_id', userId).eq('test_type', 'personlighet-grund').is('completed_at', null).limit(1),
+    sb.from('personality_test_sessions').select('id').eq('user_id', userId).eq('test_type', 'personlighet-grund').not('completed_at', 'is', null).limit(1),
+    sb.from('personality_test_sessions').select('id').eq('user_id', userId).eq('test_type', 'personlighet-avancerad').not('completed_at', 'is', null).limit(1),
   ]);
   const idPerTyp: Record<string, string | null> = {
     talSession: tal?.[0]?.id ?? null,
@@ -309,6 +315,8 @@ async function main() {
     steg2pass: s2pass?.[0]?.id ?? null,
     iprov: iprov?.[0]?.id ?? null,
     personlighet: pers?.[0]?.id ?? null,
+    personlighetResultat: persKlar?.[0]?.id ?? null,
+    fordjupatResultat: fordKlar?.[0]?.id ?? null,
     verbalSession: vSess?.[0]?.id ?? null,
     numSession: nSess?.[0]?.id ?? null,
     deduktivpass: dedPass?.[0]?.id ?? null,
