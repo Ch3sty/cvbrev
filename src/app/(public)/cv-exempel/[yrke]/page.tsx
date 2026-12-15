@@ -6597,7 +6597,7 @@ Detta CV-exempel för enhetschef visar hur du strukturerar erfarenhet från olik
       },
       {
         rubrik: 'Branschspecifika system och certifieringar',
-        text: `Primula, Adato, Power BI, SAM enligt AFS 2015:4 - med konkreta resultat kopplade till varje system. Inte bara "god systemvana".
+        text: `Primula, Adato, Power BI, SAM enligt AFS 2015:4, med konkreta resultat kopplade till varje system. Inte bara "god systemvana".
 
 **Varför detta fungerar:** Inom vård och kommun är specifika system branschstandard. Att nämna Primula eller Adato signalerar omedelbart att du kan jobba från dag ett utan omfattande introduktion. Certifieringar som "Arbetsmiljöansvar enligt AFS 2015:4" och "SAM" är ofta krav eller meriterande - utan dessa hamnar ditt CV längre ner i rankingen. Specifika föreskrifter (SOSFS 2011:9, SoL, LVU) visar också juridisk kompetens.`
       },
@@ -19984,7 +19984,7 @@ Använd det som inspiration för ditt eget CV logistikassistent och anpassa det 
         rubrik: 'Aktuella certifieringar visar giltiga kompetenser',
         text: `CV:t listar truckkort med exakta datum: "Truckkort A1 - Motvikstruck (2018, förlängt 2023)" och specialcertifieringar som ADR Grundkurs (2022) och HLR (förnyad 2024). Varje certifiering har årtal och koppling till faktiskt arbete.
 
-**Varför detta fungerar:** Truckkort utan årtal kan betyda utgångna certifikat. Genom att visa förnyelsedatum slipper du frågan "är dina truckkort giltiga?". ADR-certifiering öppnar dörrar till specialiserade lager med farligt gods, vilket ger konkurrensfördel. Rekryterare ser att de kan anställa dig direkt utan att omedelbart skicka dig på obligatoriska utbildningar - vilket sparar både tid och pengar.`
+**Varför detta fungerar:** Truckkort utan årtal kan betyda utgångna certifikat. Genom att visa förnyelsedatum slipper du frågan "är dina truckkort giltiga?". ADR-certifiering öppnar dörrar till specialiserade lager med farligt gods, vilket ger konkurrensfördel. Rekryterare ser att de kan anställa dig direkt utan att omedelbart skicka dig på obligatoriska utbildningar, vilket sparar både tid och pengar.`
       },
       {
         rubrik: 'Profiltext optimerad för logistikbranschen',
@@ -20232,7 +20232,7 @@ Använd det som inspiration för ditt eget CV terminalarbetare och anpassa det e
         rubrik: 'Aktuella certifieringar visar giltiga kompetenser',
         text: `CV:t listar truckkort med exakta datum: "Truckkort A1 - Motvikstruck (2018, förlängt 2024)" och specialcertifieringar som ADR Grundkurs (2022), Säkerhetsutbildning Terminal (2023) och HLR (förnyad 2024). Varje certifiering har årtal och koppling till faktiskt arbete.
 
-**Varför detta fungerar:** Truckkort utan årtal kan betyda utgångna certifikat. Genom att visa förnyelsedatum slipper du frågan "är dina truckkort giltiga?". ADR-certifiering öppnar dörrar till terminaler med farligt gods, vilket ger konkurrensfördel. Säkerhetsutbildning Terminal visar att du är inskolad i arbetsgivarens säkerhetsrutiner. Rekryterare ser att de kan anställa dig direkt utan att omedelbart skicka dig på obligatoriska utbildningar - vilket sparar både tid och pengar.`
+**Varför detta fungerar:** Truckkort utan årtal kan betyda utgångna certifikat. Genom att visa förnyelsedatum slipper du frågan "är dina truckkort giltiga?". ADR-certifiering öppnar dörrar till terminaler med farligt gods, vilket ger konkurrensfördel. Säkerhetsutbildning Terminal visar att du är inskolad i arbetsgivarens säkerhetsrutiner. Rekryterare ser att de kan anställa dig direkt utan att omedelbart skicka dig på obligatoriska utbildningar, vilket sparar både tid och pengar.`
       },
       {
         rubrik: 'Profiltext optimerad för terminalbranschen',

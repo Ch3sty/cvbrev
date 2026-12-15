@@ -556,7 +556,7 @@ Lisa Andersson`
         beskrivning: 'Professionella CV-mallar anpassade för vårdyrken med rätt struktur för ATS-system'
       },
       {
-        namn: 'Jobbcoachen - Karriärråd',
+        namn: 'Karriärråd med Jobbcoachen',
         slug: '/verktyg/jobbcoachen',
         beskrivning: 'Få personliga råd om din karriär inom vården från vår AI-coach'
       },
@@ -852,7 +852,7 @@ Emma Bergström`
         beskrivning: 'Professionella CV-mallar anpassade för lärare med rätt struktur för ATS-system'
       },
       {
-        namn: 'Jobbcoachen - Karriärråd',
+        namn: 'Karriärråd med Jobbcoachen',
         slug: '/verktyg/jobbcoachen',
         beskrivning: 'Få personliga råd om din lärarkarriär från vår AI-coach'
       },
@@ -1015,7 +1015,7 @@ Erik Andersson`
         beskrivning: 'Professionella CV-mallar anpassade för sales med fokus på kvantifierade resultat och KPI:er'
       },
       {
-        namn: 'Jobbcoachen - Karriärråd',
+        namn: 'Karriärråd med Jobbcoachen',
         slug: '/verktyg/jobbcoachen',
         beskrivning: 'Få personliga råd om din karriär inom sales från vår AI-coach'
       },
@@ -1345,7 +1345,7 @@ Emma Karlsson`
         beskrivning: 'Professionella CV-mallar anpassade för detaljhandeln med fokus på försäljningsresultat'
       },
       {
-        namn: 'Jobbcoachen - Karriärråd',
+        namn: 'Karriärråd med Jobbcoachen',
         slug: '/verktyg/jobbcoachen',
         beskrivning: 'Få personliga råd om din karriär inom retail från vår AI-coach'
       },
@@ -1508,7 +1508,7 @@ Anna Lindqvist`
         beskrivning: 'Professionella CV-mallar anpassade för sjuksköterskor med rätt struktur för ATS-system'
       },
       {
-        namn: 'Jobbcoachen - Karriärråd',
+        namn: 'Karriärråd med Jobbcoachen',
         slug: '/verktyg/jobbcoachen',
         beskrivning: 'Få personliga råd om din sjuksköterskekarriär från vår AI-coach'
       },
@@ -1673,7 +1673,7 @@ Anna Bergström`
         beskrivning: 'Professionella CV-mallar anpassade för ekonomiassistenter med rätt struktur för ATS-system'
       },
       {
-        namn: 'Jobbcoachen - Karriärråd',
+        namn: 'Karriärråd med Jobbcoachen',
         slug: '/verktyg/jobbcoachen',
         beskrivning: 'Få personliga råd om din ekonomiassistent-karriär från vår AI-coach'
       },
@@ -1839,7 +1839,7 @@ Anna Bergström`
         beskrivning: 'Professionella CV-mallar anpassade för barnskötare med rätt struktur för ATS-system'
       },
       {
-        namn: 'Jobbcoachen - Karriärråd',
+        namn: 'Karriärråd med Jobbcoachen',
         slug: '/verktyg/jobbcoachen',
         beskrivning: 'Få personliga råd om din barnskötare-karriär från vår AI-coach'
       },
@@ -1993,7 +1993,7 @@ Marcus Svensson`
         beskrivning: 'Professionella CV-mallar anpassade för bartenders med rätt struktur för ATS-system'
       },
       {
-        namn: 'Jobbcoachen - Karriärråd',
+        namn: 'Karriärråd med Jobbcoachen',
         slug: '/verktyg/jobbcoachen',
         beskrivning: 'Få personliga råd om din bartender-karriär från vår AI-coach'
       },
@@ -2158,7 +2158,7 @@ Emma Svensson`
         beskrivning: 'Professionella CV-mallar anpassade för personliga assistenter med rätt struktur för ATS-system och LSS-verksamhet'
       },
       {
-        namn: 'Jobbcoachen - Karriärråd',
+        namn: 'Karriärråd med Jobbcoachen',
         slug: '/verktyg/jobbcoachen',
         beskrivning: 'Få personliga råd om din karriär inom personlig assistans från vår AI-coach'
       },
@@ -3333,7 +3333,7 @@ Maria Bergström`,
     metaTitle: 'Personligt brev Butiksbiträde – Visa din servicekänsla | Jobbcoach.ai',
     metaDescription: 'Skriv ett personligt brev som butiksbiträde som får dig att sticka ut. Se konkreta exempel och lär dig visa din servicekänsla och försäljningsförmåga.',
 
-    seoIntro: `Ett personligt brev butiksbiträde som visar din serviceförmåga och praktiska erfarenhet av butiksarbete hjälper dig att sticka ut bland många sökande. Detaljhandeln har hög personalomsättning och butikschefer får ofta många ansökningar - ditt brev måste snabbt visa att du förstår vad jobbet innebär och kan bidra direkt.
+    seoIntro: `Ett personligt brev butiksbiträde som visar din serviceförmåga och praktiska erfarenhet av butiksarbete hjälper dig att sticka ut bland många sökande. Detaljhandeln har hög personalomsättning och butikschefer får ofta många ansökningar, så ditt brev måste snabbt visa att du förstår vad jobbet innebär och kan bidra direkt.
 
 Som butiksbiträde förväntas du hantera kassa, kundservice, varupåfyllning och ofta även städning och ordning i butiken. Nämn erfarenhet av kassasystem du använt, vare sig det är Extenda, Visma eller andra system. Om du arbetat med inventering, varumottagning eller merförsäljning, lyft dessa erfarenheter konkret. För livsmedelsbutiker är kunskap om kyl- och frysrutiner samt allergenmärkning meriterande, medan klädbutiker värderar intresse för mode och visual merchandising.
 
@@ -6801,7 +6801,7 @@ Sofia Bergström`
         beskrivning: 'Professionella CV-mallar anpassade för löneadministratörer med rätt struktur för ATS-system'
       },
       {
-        namn: 'Jobbcoachen - Karriärråd',
+        namn: 'Karriärråd med Jobbcoachen',
         slug: '/verktyg/jobbcoachen',
         beskrivning: 'Få personliga råd om din löneadministratör-karriär från vår AI-coach'
       },
@@ -6957,7 +6957,7 @@ Erik Johansson`
         beskrivning: 'Professionella CV-mallar anpassade för teamledare med rätt struktur för ATS-system'
       },
       {
-        namn: 'Jobbcoachen - Karriärråd',
+        namn: 'Karriärråd med Jobbcoachen',
         slug: '/verktyg/jobbcoachen',
         beskrivning: 'Få personliga råd om din teamledarkarriär från vår AI-coach'
       },
@@ -7122,7 +7122,7 @@ Maria Andersson`
         beskrivning: 'Professionella CV-mallar anpassade för enhetschefer med rätt struktur för ATS-system'
       },
       {
-        namn: 'Jobbcoachen - Karriärråd',
+        namn: 'Karriärråd med Jobbcoachen',
         slug: '/verktyg/jobbcoachen',
         beskrivning: 'Få personliga råd om din chefskarriär inom offentlig sektor från vår AI-coach'
       },
@@ -7283,7 +7283,7 @@ Anna Bergström`
         beskrivning: 'Professionella CV-mallar anpassade för produktchefer med rätt struktur för tech-rekrytering'
       },
       {
-        namn: 'Jobbcoachen - Karriärråd',
+        namn: 'Karriärråd med Jobbcoachen',
         slug: '/verktyg/jobbcoachen',
         beskrivning: 'Få personliga råd om din produktkarriär från vår AI-coach'
       },
@@ -7430,7 +7430,7 @@ Jag vill bidra med min erfarenhet, mitt lugn i pressade situationer och min för
         beskrivning: 'Professionella CV-mallar anpassade för boendestödjare och omsorgsyrken'
       },
       {
-        namn: 'Jobbcoachen - Karriärråd',
+        namn: 'Karriärråd med Jobbcoachen',
         slug: '/verktyg/jobbcoachen',
         beskrivning: 'Få personliga råd om din karriär inom boendestöd från vår AI-coach'
       },
@@ -7573,7 +7573,7 @@ Jag är redo att börja omgående och arbetar gärna varierande scheman inklusiv
         beskrivning: 'Professionella CV-mallar anpassade för barista och caféjobb'
       },
       {
-        namn: 'Jobbcoachen - Karriärråd',
+        namn: 'Karriärråd med Jobbcoachen',
         slug: '/verktyg/jobbcoachen',
         beskrivning: 'Få personliga råd om din karriär inom café och restaurang från vår AI-coach'
       },
@@ -7720,7 +7720,7 @@ Jag kan börja med kort varsel och trivs med varierande arbetstider inklusive kv
         beskrivning: 'Professionella CV-mallar anpassade för köksbiträde och restaurangjobb'
       },
       {
-        namn: 'Jobbcoachen - Karriärråd',
+        namn: 'Karriärråd med Jobbcoachen',
         slug: '/verktyg/jobbcoachen',
         beskrivning: 'Få personliga råd om din karriär inom restaurang från vår AI-coach'
       },
@@ -7851,7 +7851,7 @@ Jag ser fram emot att berätta mer om hur jag kan bidra till ert team och är ti
         beskrivning: 'Professionella CV-mallar anpassade för kontorsassistent och administratörer'
       },
       {
-        namn: 'Jobbcoachen - Karriärråd',
+        namn: 'Karriärråd med Jobbcoachen',
         slug: '/verktyg/jobbcoachen',
         beskrivning: 'Få personliga råd om din karriär inom administration från vår AI-coach'
       },
@@ -8118,7 +8118,7 @@ Jag kan börja inom två veckor och ser fram emot att diskutera hur mina erfaren
         beskrivning: 'Professionella CV-mallar anpassade för logistikassistent och lagerroller'
       },
       {
-        namn: 'Jobbcoachen - Karriärråd',
+        namn: 'Karriärråd med Jobbcoachen',
         slug: '/verktyg/jobbcoachen',
         beskrivning: 'Få personliga råd om din karriär inom logistik från vår AI-coach'
       },
@@ -8268,7 +8268,7 @@ Jag kan börja inom fyra veckor och ser fram emot att diskutera hur jag kan stä
         beskrivning: 'Professionella CV-mallar anpassade för handläggare och socionomer'
       },
       {
-        namn: 'Jobbcoachen - Karriärråd',
+        namn: 'Karriärråd med Jobbcoachen',
         slug: '/verktyg/jobbcoachen',
         beskrivning: 'Få personliga råd om din karriär inom socialtjänst från vår AI-coach'
       },
@@ -8415,7 +8415,7 @@ Jag kan börja inom tre veckor och ser fram emot att diskutera hur jag kan stär
         beskrivning: 'Professionella CV-mallar anpassade för bank och finansbranschen'
       },
       {
-        namn: 'Jobbcoachen - Karriärråd',
+        namn: 'Karriärråd med Jobbcoachen',
         slug: '/verktyg/jobbcoachen',
         beskrivning: 'Få personliga råd om din karriär inom finans från vår AI-coach'
       },
@@ -8562,7 +8562,7 @@ Med tre års erfarenhet av gästservice i högt tempo, systemvana i Opera och Me
         beskrivning: 'Professionella CV-mallar anpassade för hotell och besöksnäring'
       },
       {
-        namn: 'Jobbcoachen - Karriärråd',
+        namn: 'Karriärråd med Jobbcoachen',
         slug: '/verktyg/jobbcoachen',
         beskrivning: 'Få personliga råd om din karriär inom hotellbranschen från vår AI-coach'
       },
@@ -8713,7 +8713,7 @@ Jag kan börja inom tre veckor och ser fram emot att diskutera hur jag kan stär
         beskrivning: 'Professionella CV-mallar anpassade för vårdadministration och hälso- och sjukvård'
       },
       {
-        namn: 'Jobbcoachen - Karriärråd',
+        namn: 'Karriärråd med Jobbcoachen',
         slug: '/verktyg/jobbcoachen',
         beskrivning: 'Få personliga råd om din karriär inom vårdadministration från vår AI-coach'
       },
@@ -8860,7 +8860,7 @@ Jag kan börja inom två veckor och ser fram emot att diskutera hur jag kan bidr
         beskrivning: 'Professionella CV-mallar anpassade för kundtjänst och serviceyrken'
       },
       {
-        namn: 'Jobbcoachen - Karriärråd',
+        namn: 'Karriärråd med Jobbcoachen',
         slug: '/verktyg/jobbcoachen',
         beskrivning: 'Få personliga råd om din karriär inom kundservice från vår AI-coach'
       },
@@ -9416,7 +9416,7 @@ Anna Lindström`
     varforDetFungerar: [
       {
         titel: 'Visar juridisk kompetens med konkreta lagrum',
-        beskrivning: 'Brevet nämner SoL, LVU, LVM, BBIC och Förvaltningslagen - alla centrala för socialsekreterare. Detta visar att Anna behärskar den juridiska grunden och förstår vikten av rättssäkerhet. ATS-system letar efter just dessa juridiska termer.'
+        beskrivning: 'Brevet nämner SoL, LVU, LVM, BBIC och Förvaltningslagen, alla centrala för socialsekreterare. Detta visar att Anna behärskar den juridiska grunden och förstår vikten av rättssäkerhet. ATS-system letar efter just dessa juridiska termer.'
       },
       {
         titel: 'Kvantifierar ärendebelastning och arbetssätt',
