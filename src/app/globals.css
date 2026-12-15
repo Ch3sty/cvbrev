@@ -5329,6 +5329,8 @@ html[data-flow-active='true'] .cv3-remsa { display: none; }
   .pers-golv-forst:has(.pers-topp-farg-mob) + .pers-desk-grid { margin-top: -30px; position: relative; z-index: 2; }
   .pers-res-stack { gap: 18px; }
 }
+/* Den sparade profilen i appens ram: rummets topprad står ovanför, så raden med testets namn behöver bara lite luft. */
+.pers-vagg-topp.pers-vagg-topp-ram { padding-top: 2px; }
 
 /* Korten */
 .pers-res .pers-kort { display: grid; gap: 12px; min-width: 0; border-radius: 20px; background: var(--papper); border: 1.5px solid var(--kant); padding: 18px; }

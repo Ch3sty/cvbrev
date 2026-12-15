@@ -140,7 +140,7 @@ describe('startskärmen i läget klar (P4)', () => {
     const sektion = container.querySelector('[data-senaste-profil]')!
     expect(sektion.textContent).toContain('Omtänksam, eftertänksam och strukturerad')
     expect(sektion.textContent).toContain('Grön, Lyssnaren · golden retrievern')
-    expect(sektion.querySelector('a')!.getAttribute('href')).toBe('/dashboard/tester/personlighet-grund/test/s1/results')
+    expect(sektion.querySelector('a')!.getAttribute('href')).toBe('/dashboard/tester/personlighet-grund/profil/s1')
     expect(sektion.textContent).not.toMatch(/\b(55|70|30|85|45)\b/)
   })
 })

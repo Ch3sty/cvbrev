@@ -8,6 +8,7 @@
  * färg och djur förvalt (P6).
  */
 
+import type { ReactNode } from 'react'
 import Link from 'next/link'
 import Fargkort from '../Fargkort'
 import { DelaFargKnapp } from '../delning/DelaKnappar'
@@ -15,20 +16,28 @@ import { DragIkon, IkonX } from './Bilder'
 import { COPY, FARG_ID, TESTER_HREF } from './resultat-copy'
 import type { ResultatVyData } from './vy'
 
-export function Vagg({ vy }: { vy: ResultatVyData }) {
+/**
+ * `topprad` satt (även null): profilen i appens ram. Rummets topprad står
+ * överst och krysset ut ur sessionsramen ritas inte. Utelämnad: sessionsramen.
+ */
+export function Vagg({ vy, topprad }: { vy: ResultatVyData; topprad?: ReactNode }) {
   const T = COPY.topp
   const farg = vy.farg
+  const iRam = topprad !== undefined
   return (
     <div className="pers-res-vagg">
       <div className="pers-res-inre">
-        <div className="pers-vagg-topp">
+        {iRam ? topprad : null}
+        <div className={iRam ? 'pers-vagg-topp pers-vagg-topp-ram' : 'pers-vagg-topp'}>
           <div className="min-w-0">
             <p className="pers-vagg-namn">{vy.titel}</p>
             <p className="pers-vagg-under">{vy.under}</p>
           </div>
-          <Link href={TESTER_HREF} className="pers-stang" aria-label={COPY.stang} data-kryss="">
-            <IkonX />
-          </Link>
+          {iRam ? null : (
+            <Link href={TESTER_HREF} className="pers-stang" aria-label={COPY.stang} data-kryss="">
+              <IkonX />
+            </Link>
+          )}
         </div>
         <div className="pers-topp-grid">
           <div className="min-w-0" role="status">

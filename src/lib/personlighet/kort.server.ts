@@ -118,7 +118,7 @@ export async function lasPersonlighetKort(admin: Klient, userId: string, nu = Da
         antal: resultat.antal,
         dag: kortDag(rad.completed_at),
         svar: kortSvar(resultat),
-        resultatHref: testPaths.results(rad.test_type, rad.id),
+        resultatHref: testPaths.profil(rad.test_type, rad.id),
         fordjupat: { klar: klara.some((r) => r.test_type === 'personlighet-avancerad'), pagar: avPagar },
         yrken: { ...KORT_YRKEN },
       },

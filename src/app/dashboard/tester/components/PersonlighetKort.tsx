@@ -64,7 +64,7 @@ export default function PersonlighetKort({
     } else if (stat.hasProfile && stat.latestSessionId && stat.lastCompletedAt) {
       const d = datum(stat.lastCompletedAt);
       lage = { typ: 'profil', etikett: K.gjord(d), aria: `${K.rubrik}, ${namn.toLowerCase()}, profilen gjord ${d}` };
-      href = `/dashboard/tester/${slug}/test/${stat.latestSessionId}/results`;
+      href = testPaths.profil(slug, stat.latestSessionId);
     } else {
       lage = {
         typ: 'ny',

@@ -549,6 +549,13 @@ export const testPaths = {
     `/dashboard/tester/${slug}/test/${sessionId}`,
   results: (slug: string, sessionId: string) =>
     `/dashboard/tester/${slug}/test/${sessionId}/results`,
+  /**
+   * Personlighetstestets sparade profil i appens ram med sidomenyn. results
+   * är vyn direkt efter testet, i sessionsramen; allt som öppnar profilen
+   * i efterhand länkar hit.
+   */
+  profil: (slug: string, sessionId: string) =>
+    `/dashboard/tester/${slug}/profil/${sessionId}`,
 }
 
 /* --------------------------- Behörighet och tid --------------------------- */

@@ -115,7 +115,7 @@ describe('lasPersonlighetKort mot en fejkad klient', () => {
     if (kort.lage !== 'klar') return
     expect(kort.antal).toBe(50)
     expect(kort.dag).toBe('14 dec')
-    expect(kort.resultatHref).toBe('/dashboard/tester/personlighet-grund/test/sess-1/results')
+    expect(kort.resultatHref).toBe('/dashboard/tester/personlighet-grund/profil/sess-1')
     expect(kort.svar.orden).toBe('Omtänksam, eftertänksam och strukturerad')
     expect(kort.fordjupat).toEqual({ klar: false, pagar: null })
     expect(db.fragor.filter((t) => t === 'personality_test_sessions')).toHaveLength(1)

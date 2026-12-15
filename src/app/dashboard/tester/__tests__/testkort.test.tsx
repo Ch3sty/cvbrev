@@ -138,7 +138,7 @@ const klar = (antal: 50 | 120, fordjupatKlar: boolean): PersonlighetKort => ({
   antal,
   dag: '14 dec',
   svar: kortSvar(sara(antal)),
-  resultatHref: `/dashboard/tester/personlighet-${antal === 120 ? 'avancerad' : 'grund'}/test/s1/results`,
+  resultatHref: `/dashboard/tester/personlighet-${antal === 120 ? 'avancerad' : 'grund'}/profil/s1`,
   fordjupat: { klar: fordjupatKlar, pagar: null },
   yrken: { antal: 21, visa: true },
 })
@@ -187,7 +187,7 @@ describe('personlighetskortet (P4)', () => {
     expect(kort.textContent).toContain('Grön, Lyssnaren · golden retrievern')
     expect(kort.textContent).toContain('Kan läsas som någon som håller ihop gruppen.')
     expect(kort.textContent).toContain('Här är din profil en styrka')
-    expect(kort.querySelector('a.pers-knapp-vit')!.getAttribute('href')).toBe('/dashboard/tester/personlighet-grund/test/s1/results')
+    expect(kort.querySelector('a.pers-knapp-vit')!.getAttribute('href')).toBe('/dashboard/tester/personlighet-grund/profil/s1')
     const rad = kort.querySelector<HTMLAnchorElement>('[data-prisyta="personlighet_dashboard"]')!
     expect(rad.textContent).toContain('Med Personlighetstest Fördjupat ser du också')
     expect(rad.textContent).toContain('alla 21 yrkesområden')

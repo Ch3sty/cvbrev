@@ -12,7 +12,15 @@
  * skiljer dig), de fem personlighetsdragen, (120: delarna och
  * arbetsstilen), Din färg, vad en rekryterare ser, frågorna, Så svarade du,
  * jobben, Om testet, Premiumkortet, Dela och Vidare.
+ *
+ * Två ramar, som Startskarm. Direkt efter testet (results-rutten) står vyn
+ * i sessionsramen: hela skärmen, med krysset ut. Den sparade profilen
+ * (profil-rutten, `inline`) står inne i appens vanliga ram med sidomenyn:
+ * rummets topprad i stället för krysset, och sidan rullar som andra sidor.
+ * Innehållet är detsamma.
  */
+
+import type { ReactNode } from 'react'
 
 import Link from 'next/link'
 import Arbetsstil from './Arbetsstil'
@@ -33,20 +41,23 @@ import Yrken from './Yrken'
 import { COPY, TESTER_HREF } from './resultat-copy'
 import type { ResultatVyData } from './vy'
 
-export default function ResultatVy({ vy }: { vy: ResultatVyData }) {
+export default function ResultatVy({ vy, inline = false, topprad }: { vy: ResultatVyData; inline?: boolean; topprad?: ReactNode }) {
   const V = COPY.vidare
   const medSkiljer = vy.skiljer !== null
+  // I appens ram äger skalet <main> och rullningen.
+  const Yta = inline ? 'div' : 'main'
   return (
     <div
-      className="pers-res fixed inset-0 z-50 flex h-dvh flex-col bg-golv font-sess-text"
+      className={`pers-res flex flex-col bg-golv font-sess-text ${inline ? 'flex-1' : 'fixed inset-0 z-50 h-dvh'}`}
       data-sessionsram="resultat"
       data-resultat=""
       data-resultatskarm="personlighet"
       data-personlighet-resultat={vy.antal}
+      data-personlighet-ram={inline ? 'sida' : 'session'}
       data-behorighet={vy.behorighet}
     >
-      <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-        <Vagg vy={vy} />
+      <Yta className={inline ? 'flex-1' : 'min-h-0 flex-1 overflow-y-auto overscroll-contain'}>
+        <Vagg vy={vy} topprad={inline ? (topprad ?? null) : undefined} />
         <div className="pers-res-golv">
           <div className="pers-res-inre pers-res-stack">
             <div className="pers-golv-forst">
@@ -102,7 +113,7 @@ export default function ResultatVy({ vy }: { vy: ResultatVyData }) {
             </div>
           </div>
         </div>
-      </main>
+      </Yta>
       <ResultatVisad antal={vy.antal} version={vy.matning.version} fargTyp={vy.matning.fargTyp} naraGrans={vy.matning.naraGrans} />
     </div>
   )

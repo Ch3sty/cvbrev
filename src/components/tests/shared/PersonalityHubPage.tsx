@@ -307,7 +307,7 @@ export default function PersonalityHubPage({
                 <span>{svensktDatum(senaste.completed_at)}</span>
               </div>
               {startlage?.svar ? <Svar3 svar={startlage.svar} /> : null}
-              <Link href={testPaths.results(config.slug, senaste.id)} className="pers-knapp-vit">
+              <Link href={testPaths.profil(config.slug, senaste.id)} className="pers-knapp-vit">
                 {C.seProfil}
               </Link>
             </section>

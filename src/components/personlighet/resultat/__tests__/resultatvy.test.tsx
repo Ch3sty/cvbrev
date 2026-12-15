@@ -256,3 +256,28 @@ describe('Dela (P6)', () => {
     expect(container.querySelector('[data-dela-farg]')?.getAttribute('aria-label')).toBe('Dela din färg och ditt djur')
   })
 })
+
+describe('ramen: direkt efter testet eller den sparade profilen', () => {
+  it('direkt efter testet: sessionsramen över hela skärmen, med krysset ut', () => {
+    const { container } = render(<ResultatVy vy={vy50()} />)
+    const rot = container.querySelector('[data-resultatskarm="personlighet"]')!
+    expect(rot.className).toContain('fixed')
+    expect(rot.getAttribute('data-personlighet-ram')).toBe('session')
+    expect(container.querySelector('main')).not.toBeNull()
+    expect(container.querySelector('[data-kryss]')).not.toBeNull()
+  })
+
+  it('den sparade profilen: i appens ram med rummets topprad, utan kryss, samma innehåll', () => {
+    const v = vy50()
+    const { container } = render(<ResultatVy vy={v} inline topprad={<div data-topprad="" />} />)
+    const rot = container.querySelector('[data-resultatskarm="personlighet"]')!
+    expect(rot.className).not.toContain('fixed')
+    expect(rot.getAttribute('data-personlighet-ram')).toBe('sida')
+    // Skalet äger <main>; sidan lägger ingen egen.
+    expect(container.querySelector('main')).toBeNull()
+    expect(container.querySelector('[data-kryss]')).toBeNull()
+    expect(container.querySelector('[data-topprad]')).not.toBeNull()
+    expect(container.querySelectorAll('[data-fraga]')).toHaveLength(3)
+    expect(container.textContent).toContain(v.rubrik)
+  })
+})

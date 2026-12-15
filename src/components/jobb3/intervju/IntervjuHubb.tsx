@@ -43,6 +43,7 @@ import {
   type Fraga,
 } from '@/components/jobb3/kit'
 import { FRAGA_ORDNING, FRAGOR, type FragaId } from '@/components/artiklar/intervjuprov/fragor'
+import { testPaths } from '@/app/dashboard/tester/testConfig'
 import { archetypeFor } from '@/lib/recruiter/workStyle'
 import { faktorUtfall, profilRubrik } from '@/lib/personlighet/smakprov-tolkning'
 import { FORDJUPAT_HREF, GRUNDTEST_HREF, nyttProvHref, profilHref, provHref } from '@/lib/intervju/lankar'
@@ -327,7 +328,7 @@ function ProfilKort({ data }: { data: InforIntervjunData }) {
   if (profil) {
     const grund = profil.testType === 'personlighet-grund'
     const slug = grund ? 'personlighet-grund' : 'personlighet-avancerad'
-    const analysHref = profil.sessionId ? `/dashboard/tester/${slug}/test/${profil.sessionId}/results` : `/dashboard/tester/${slug}`
+    const analysHref = profil.sessionId ? testPaths.profil(slug, profil.sessionId) : `/dashboard/tester/${slug}`
     const d = profil.completedAt ? datum(profil.completedAt) : ''
     return (
       <Kort luft>
