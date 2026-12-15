@@ -125,13 +125,13 @@ export function Svar3({ svar }: { svar: KortSvar }) {
 }
 
 /** Fördjupat-raden (H3, H5): vad man får och när, med Premiumkortets tre illustrationer. */
-function FordjupatRad({ premium, antalYrken, visaYrken }: { premium: boolean; antalYrken: number; visaYrken: boolean }) {
+function FordjupatRad({ harPremium, antalYrken, visaYrken }: { harPremium: boolean; antalYrken: number; visaYrken: boolean }) {
   const ref = useRef<HTMLAnchorElement>(null)
   const kampanj = useKampanjPris()
   const kampanjNyckel = kampanj?.nyckel ?? null
   useEffect(() => {
     const el = ref.current
-    if (premium || !el) return
+    if (harPremium || !el) return
     try {
       return vidIBild(el, () => {
         capture('paywall_shown', {
@@ -147,15 +147,15 @@ function FordjupatRad({ premium, antalYrken, visaYrken }: { premium: boolean; an
     } catch {
       return
     }
-  }, [premium, kampanjNyckel])
+  }, [harPremium, kampanjNyckel])
   return (
     <Link
       ref={ref}
       href={FORDJUPAT_HUB}
       className="pers-pk-djupare"
-      data-prisyta={premium ? undefined : PLATS}
+      data-prisyta={harPremium ? undefined : PLATS}
       onClick={() => {
-        if (premium) return
+        if (harPremium) return
         capture('paywall_cta_clicked', {
           variant: 'personlighet',
           surface: PLATS,
@@ -177,19 +177,19 @@ function FordjupatRad({ premium, antalYrken, visaYrken }: { premium: boolean; an
         <b>{K.fordjupat.rubrik}</b>
         <small>{K.fordjupat.text(antalYrken, visaYrken)}</small>
       </span>
-      <span className="pers-chip-glas">{premium ? K.fordjupat.chipIngar : K.fordjupat.chip}</span>
+      <span className="pers-chip-glas">{harPremium ? K.fordjupat.chipIngar : K.fordjupat.chip}</span>
     </Link>
   )
 }
 
-function stegTre(premium: boolean, klarLage: boolean): Steg {
-  return { lage: 'kommer', text: klarLage || premium ? K.trappa.rad(FORDJUPAT.fragor, FORDJUPAT.minuter) : K.trappa.premium(FORDJUPAT.fragor) }
+function stegTre(harPremium: boolean, klarLage: boolean): Steg {
+  return { lage: 'kommer', text: klarLage || harPremium ? K.trappa.rad(FORDJUPAT.fragor, FORDJUPAT.minuter) : K.trappa.premium(FORDJUPAT.fragor) }
 }
 
-export default function PersonlighetsKort({ kort, premium }: { kort: PersonlighetKort; premium: boolean }) {
+export default function PersonlighetsKort({ kort, premium: harPremium }: { kort: PersonlighetKort; premium: boolean }) {
   if (kort.lage === 'klar') {
     const f = kort.fordjupat
-    const tre: Steg = f.klar ? { lage: 'klar', text: K.trappa.klart } : f.pagar ? { lage: 'nu', text: K.trappa.nu(f.pagar.besvarade + 1, f.pagar.antal) } : stegTre(premium, true)
+    const tre: Steg = f.klar ? { lage: 'klar', text: K.trappa.klart } : f.pagar ? { lage: 'nu', text: K.trappa.nu(f.pagar.besvarade + 1, f.pagar.antal) } : stegTre(harPremium, true)
     return (
       <section className="pers-pk pers-pk-klar" data-pkort="klar" aria-label={kort.antal === 120 ? K.namnFordjupat : K.namn}>
         <div className="pers-pk-namn">
@@ -201,7 +201,7 @@ export default function PersonlighetsKort({ kort, premium }: { kort: Personlighe
           {K.seProfil}
         </Link>
         <Minitrappa steg={[{ lage: 'klar', text: K.trappa.klart }, { lage: 'klar', text: K.trappa.klart }, tre]} />
-        {f.klar ? null : <FordjupatRad premium={premium} antalYrken={kort.yrken.antal} visaYrken={kort.yrken.visa} />}
+        {f.klar ? null : <FordjupatRad harPremium={harPremium} antalYrken={kort.yrken.antal} visaYrken={kort.yrken.visa} />}
       </section>
     )
   }
@@ -233,7 +233,7 @@ export default function PersonlighetsKort({ kort, premium }: { kort: Personlighe
           steg={[
             { lage: 'klar', text: kort.provDag ? K.trappa.klartDag(kort.provDag) : K.trappa.klart },
             { lage: 'nu', text: K.trappa.nu(pagar.besvarade + 1, pagar.antal) },
-            stegTre(premium, false),
+            stegTre(harPremium, false),
           ]}
         />
         <Link href={GRUND_HUB} className="pers-kop pers-pk-knapp">
@@ -265,7 +265,7 @@ export default function PersonlighetsKort({ kort, premium }: { kort: Personlighe
           steg={
             fordjupat
               ? [{ lage: 'kommer', text: K.trappa.rad(TESTTAL.personlighetProv, PERSONLIGHET_PROV_MINUTER) }, { lage: 'kommer', text: K.trappa.rad(GRUND.fragor, GRUND.minuter) }, nu]
-              : [{ lage: 'klar', text: K.trappa.klart }, nu, stegTre(premium, false)]
+              : [{ lage: 'klar', text: K.trappa.klart }, nu, stegTre(harPremium, false)]
           }
         />
         <Link href={fordjupat ? FORDJUPAT_HUB : GRUND_HUB} className="pers-kop pers-pk-knapp">
@@ -292,7 +292,7 @@ export default function PersonlighetsKort({ kort, premium }: { kort: Personlighe
         steg={[
           { lage: 'nu', text: K.trappa.rad(TESTTAL.personlighetProv, PERSONLIGHET_PROV_MINUTER) },
           { lage: 'kommer', text: K.trappa.rad(GRUND.fragor, GRUND.minuter) },
-          stegTre(premium, false),
+          stegTre(harPremium, false),
         ]}
       />
       <Link href={SNABBTEST_HREF} className="pers-kop pers-pk-knapp">

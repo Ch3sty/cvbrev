@@ -26,7 +26,7 @@ function Rad({ y }: { y: VyYrke }) {
 
 export default function Yrken({ vy }: { vy: ResultatVyData }) {
   const J = COPY.jobb
-  const premium = vy.behorighet === 'premium'
+  const harPremium = vy.behorighet === 'premium'
   const lista = vy.yrken.lista
   const forst = lista.slice(0, FORST)
   const resten = lista.slice(FORST)
@@ -64,8 +64,8 @@ export default function Yrken({ vy }: { vy: ResultatVyData }) {
           </ul>
         </details>
       ) : null}
-      {premium ? null : <YrkenSuddade namn={vy.yrken.suddade} antal={vy.yrken.antalTotalt} matas={vy.premiumkort?.medPris ?? false} />}
-      <p className="pers-liten">{premium ? J.fotPremium : J.fot}</p>
+      {harPremium ? null : <YrkenSuddade namn={vy.yrken.suddade} antal={vy.yrken.antalTotalt} matas={vy.premiumkort?.medPris ?? false} />}
+      <p className="pers-liten">{harPremium ? J.fotPremium : J.fot}</p>
     </section>
   )
 }
