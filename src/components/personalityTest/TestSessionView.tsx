@@ -235,7 +235,12 @@ export default function TestSessionView({ sessionId, testType, items, resultsBas
   const visaDelresultat = async () => {
     setDel({ steg: 'laddar' });
     try {
-      const res = await fetch(`/api/personalityTest/delresultat?sessionId=${encodeURIComponent(sessionId)}`, { cache: 'no-store' });
+      // Tio sekunder, sedan felraden och Fortsätt på 21 öppen: ett hängt anrop
+      // får aldrig låsa provet (QA 2026-12-15 såg laddningen stå kvar en gång).
+      const res = await fetch(`/api/personalityTest/delresultat?sessionId=${encodeURIComponent(sessionId)}`, {
+        cache: 'no-store',
+        signal: AbortSignal.timeout(10_000),
+      });
       const data = res.ok ? await res.json() : null;
       if (!data?.delresultat) {
         setDel({ steg: 'fel' });
