@@ -65,7 +65,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ session
       {
         resultat: las.resultat,
         profil: { namn: (profil as { full_name?: string | null } | null)?.full_name ?? null, datum: las.rad.completed_at },
-        arbetsstil: arbetsstilFor(las.rad),
+        arbetsstil: arbetsstilFor(las.rad, las.resultat),
       },
       { fontFace: rapportFontFaceInbaddad() }
     )

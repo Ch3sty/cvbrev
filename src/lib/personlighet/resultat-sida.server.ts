@@ -46,7 +46,7 @@ export async function lasResultatSida(sessionId: string, testType: PersonalityTe
       testType,
       completedAt: las.rad.completed_at,
       premium,
-      arbetsstil: fullt ? arbetsstilFor(las.rad) : null,
+      arbetsstil: fullt ? arbetsstilFor(las.rad, las.resultat) : null,
       dag: kortDag(las.rad.completed_at),
     })
     // Delningen (P6): bara polorden att välja bland och färgen, aldrig nivåer eller tal.

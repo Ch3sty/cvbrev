@@ -11,6 +11,7 @@ vi.mock('@/lib/supabase/verifierad-anvandare', () => ({ hamtaVerifieradAnvandare
 
 import { ALLA_DELAR } from '../norm'
 import { arbetsstilFor } from '../resultat-sida.server'
+import { NEUTRAL_ARBETSSTIL } from '../arbetsstil'
 
 const SCORES = { openness: 55, conscientiousness: 80, extraversion: 35, agreeableness: 85, neuroticism: 40 }
 
@@ -34,5 +35,23 @@ describe('arbetsstilFor', () => {
 
   it('utan facetter (personlighetstestet) finns ingen arbetsstil', () => {
     expect(arbetsstilFor({ scores: SCORES as never, facet_scores: null })).toBeNull()
+  })
+})
+
+describe('arbetsstilFor mot det frysta resultatet', () => {
+  const drag = (niva: Record<string, string>) =>
+    ({ drag: Object.fromEntries(Object.entries(niva).map(([f, n]) => [f, { z: 0, niva: n, nara: false }])) }) as never
+
+  it('arketypen står kvar när dess två personlighetsdrag inte ligger under de flesta', () => {
+    // SCORES: högst A (85) och C (80).
+    const a = arbetsstilFor({ scores: SCORES as never, facet_scores: facetter() as never }, drag({ agreeableness: 'nagotMer', conscientiousness: 'somDeFlesta', openness: 'nagotMindre', extraversion: 'tydligtMindre', stability: 'somDeFlesta' }))
+    expect(a!.titel).not.toBe(NEUTRAL_ARBETSSTIL.titel)
+  })
+
+  it('neutral rubrik när arketypen skulle säga emot resultatet', () => {
+    const a = arbetsstilFor({ scores: SCORES as never, facet_scores: facetter() as never }, drag({ agreeableness: 'nagotMer', conscientiousness: 'nagotMindre', openness: 'somDeFlesta', extraversion: 'somDeFlesta', stability: 'somDeFlesta' }))
+    expect(a!.titel).toBe(NEUTRAL_ARBETSSTIL.titel)
+    expect(a!.text).toBe(NEUTRAL_ARBETSSTIL.text)
+    expect(a!.spektra.length).toBeGreaterThan(0)
   })
 })
