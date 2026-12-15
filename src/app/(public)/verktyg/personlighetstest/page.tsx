@@ -161,6 +161,8 @@ const FAQ = [
   {
     q: 'Vad är min färg och mitt djur?',
     a: 'En förenklad bild av två av dina fem personlighetsdrag: hur utåtriktad du är och hur rak eller omtänksam du är mot andra. De räknas fram ur snabbtestet och syns med ett gratiskonto.',
+    // T7 (plan-artiklar-personlighet P8), tidigarelagd av ägaren 2026-12-15: länk efter svaret; svaret och schemat orörda.
+    lank: { text: 'Läs mer om färgerna och vad de betyder', href: '/artiklar/personlighet-farg' },
   },
 ]
 

@@ -422,6 +422,7 @@ P5 i bygget ändrar redan sidan (beslut-premium 5.1 till 5.4 och tilläggen I1, 
 
 - *(SERP 12-15)* T7b, i samma omgång: en ny FAQ sist, i `faq:` och som `<FAQItem>`, "Finns det ett gratis Big Five-test på svenska?". Tar "big five test svenska" (44 visningar på guiden i dag, position 42, fel sida) och "personlighetstest big five gratis" från autocomplete. Konkurrenterna på frågan: cv-mallen.se (120 påståenden, konto), logiktester.se och jobcannon.io (50), skadekompassen.se (20). Ingen befintlig text ändras.
 - T7: en mening direkt efter FAQ-svaret "Vad är min färg och mitt djur?" eller i raden om färg och djur från I1: "Läs mer om [färgerna och vad de betyder](/artiklar/personlighet-farg)." Ingen annan text ändras.
+- **2026-12-15, ägarens beslut:** T7 gjord nu i stället för i omgång 3, som `lank` efter FAQ-svaret "Vad är min färg och mitt djur?" ("Läs mer om färgerna och vad de betyder"). Svaret och FAQPage-schemat är orörda. Backningsregeln för sidan räknas från 2026-12-15, tillsammans med P5-ändringarna samma dag. T7b ligger kvar i omgång 3.
 
 Titeln prövas inte nu. Planen 2026-12-14 (4.9) gäller: avläsning 28 dagar efter tilläggen, och har huvudordet under 100 visningar i månaden prövas "Big Five" i titeln, med ägarens ja.
 
@@ -462,7 +463,7 @@ Gäller P6 till P9 (`feedback_testsidor_bara_tillagg`):
 | Hubben, färgsidorna | guiden | "personlighetstest vid rekrytering" | Med varje sida |
 | Guiden (T3) | hubben | "personlighet och färg" | Omgång 1 |
 | Rekryterarinsikten (T5) | hubben | "färgerna ur Big Five" | Omgång 2 |
-| Verktyget (T7) | hubben | "färgerna och vad de betyder" | Omgång 3 |
+| Verktyget (T7) | hubben | "färgerna och vad de betyder" | **Gjord 2026-12-15** (ägarens beslut, tidigarelagd från omgång 3) |
 | arbetspsykologiska-tester (T8) | hubben | "färgtester" | Omgång 4 |
 
 Ankarregel: "personlighetstest" och "gratis personlighetstest" pekar bara på verktyget. Ord med "färg" pekar bara på hubben eller en färgsida. Inget ankare med DISC, Erikson eller "officiell".
@@ -495,10 +496,11 @@ Tillväxtplanen säger sex till tio nya sidor i månaden på Opus 5.5, för alla
 |---|---|---|---|
 | Kod 0 | Registrera `Fargkort`, `Djur` och axeldiagrammet i `mdx-klient.tsx`; artikelmallen oförändrad i övrigt | Personlighetsfunktionen live | Samma deploy som våg 1 |
 | Våg 1 | P1 hubben, P2 röd, P3 grön, P5 blå *(fil b, 12-15: blå 480 är större än gul 390)*. Indexeringsbegäran för alla fyra (ägaren, Search Console) och IndexNow | Funktionen live och prodkontrollerad | Senast 2026-12-22 |
+| **Tidigarelagt 2026-12-15** | Ur SEO-genomgången (`docs/qa/seo-genomgang-rekryteringstester-2026-12.md`), ägarens beslut: guidens fyra länkar med ankaret "gratis personlighetstest" pekar på /verktyg/personlighetstest i stället för hubben, och "Alvas personlighetstest" länkar till /artiklar/alva-labs-personlighetstest. Bara länkmål och en ny länk, ingen text. T1 till T4 ligger kvar i omgång 1 | Backningsregeln från 2026-12-15 | Gjort 2026-12-15 |
 | Omgång 1 | P6 guiden (T1 till T4) | 14 dagar efter att funktionen gått live, eftersom guiden bäddar in snabbtestet som P2 bytte | Cirka 2027-01-05 |
 | Våg 2 | P4 gul, hubben och de andra färgsidorna får sina länkar till gul | Inget fel i våg 1:s indexering | 2027-01-07 |
 | Omgång 2 | P7 rekryterarinsikten (T5, T6) | Omgång 1 inte backad | 2027-01-12 |
-| Omgång 3 | P8 verktyget (T7) | P5-fönstret avläst, omgång 2 inte backad | 2027-01-19 |
+| Omgång 3 | P8 verktyget (T7b; T7 gjord 2026-12-15, se P8) | P5-fönstret avläst, omgång 2 inte backad | 2027-01-19 |
 | Omgång 4 | P9 arbetspsykologiska-tester (T8) | Omgång 3 inte backad | 2027-01-26 |
 | Våg 3 (villkorad) | Fördelningen i hubben (4.3 punkt 3). Eventuellt "DISC och Big Five" som förklarande artikel | Normen bär; Keyword Planner visar volym för "disc test" | Tidigast mars 2027 |
 
