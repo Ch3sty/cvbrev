@@ -1,13 +1,14 @@
 {
- "alt": "Figurserie med en pil som vrids och en tom ruta sist, bredvid fyra steg för att hitta regeln",
+ "alt": "Figurserie där en pil vrids mot en tom ruta, bredvid tre steg ur metoden",
  "fyll": {
   "etikett": "Logiskt test med figurer",
-  "fraga": "Hur hittar man regeln i en figurserie?",
-  "svar": "En egenskap i taget, och säg regeln först.",
-  "grepp": [
-   "Riktning, antal, läge eller fyllning",
-   "Växer stegen, räkna skillnaden",
-   "Hänger grannarna inte ihop, jämför varannan"
-  ]
+  "huvud": {
+   "typ": "serie",
+   "uppgift": "figurer-u1"
+  },
+  "vanster": {
+   "typ": "bockar",
+   "rader": ["Välj en egenskap", "Jämför grannarna", "Säg regeln innan du tittar"]
+  }
  }
 }

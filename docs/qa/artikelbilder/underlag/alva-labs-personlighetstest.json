@@ -1,13 +1,16 @@
 {
- "alt": "Påstående i Alva Labs personlighetstest med femgradig skala, bredvid tre råd inför testet",
+ "alt": "Påstående på femgradig skala i samma format som Alva Labs personlighetstest, med tre råd",
  "fyll": {
-  "etikett": "Alva Labs personlighetstest",
-  "fraga": "Hur svarar man på Alvas personlighetstest?",
-  "svar": "Ärligt, och med första instinkten.",
-  "grepp": [
-   "Femgradig skala, adaptivt",
-   "12 till 15 minuter enligt Alva",
-   "Du får samma rapport som rekryteraren"
-  ]
+  "etikett": "Så förbereder du dig",
+  "huvud": {
+   "typ": "fraga",
+   "chip": "PÅSTÅENDE",
+   "uppgiftText": "Jag behåller lugnet när planen spricker i sista stund.",
+   "skala": true
+  },
+  "vanster": {
+   "typ": "bockar",
+   "rader": ["Vänj dig vid formatet", "Tänk på dig själv på jobbet", "Ta första instinkten"]
+  }
  }
 }

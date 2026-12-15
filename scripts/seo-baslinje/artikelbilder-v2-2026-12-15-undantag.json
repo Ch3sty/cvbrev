@@ -1,0 +1,26 @@
+{
+ "_om": "Artikelbilderna \"På bordet\" (docs/design/koncept-artikelbilder-2026-11-14.md, avsnitt 6). Bara og:image, bildens adress i JSON-LD, första bildens src och alt, och robots med max-image-preview:large får ändras. Skrivs av scripts/artikelbild/byt-artiklar.mjs.",
+ "BILD_BYTT": [
+  {
+   "path": "/artiklar/alva-labs-personlighetstest",
+   "gammal": "/images/artiklar/personlighetstest-jobb-guide-v2.webp",
+   "ny": "/images/artiklar/alva-labs-personlighetstest-v2.webp",
+   "datum": "2026-12-15",
+   "skal": "Artikelbilden \"På bordet\" (ägarbeslut 2026-11-15, alla bilder i ett svep). Första CustomImage pekar på den nya bilden med ny alt."
+  },
+  {
+   "path": "/artiklar/jobbansokan",
+   "gammal": "/images/artiklar/personligt-brev-jobbansokan-v2.webp",
+   "ny": "/images/artiklar/jobbansokan-v2.webp",
+   "datum": "2026-12-15",
+   "skal": "Artikelbilden \"På bordet\" (ägarbeslut 2026-11-15, alla bilder i ett svep). Första CustomImage pekar på den nya bilden med ny alt."
+  },
+  {
+   "path": "/artiklar/logiskt-test-figurer",
+   "gammal": "/images/artiklar/logiktest-exempel-med-losningar-v2.webp",
+   "ny": "/images/artiklar/logiskt-test-figurer-v2.webp",
+   "datum": "2026-12-15",
+   "skal": "Artikelbilden \"På bordet\" (ägarbeslut 2026-11-15, alla bilder i ett svep). Första CustomImage pekar på den nya bilden med ny alt."
+  }
+ ]
+}

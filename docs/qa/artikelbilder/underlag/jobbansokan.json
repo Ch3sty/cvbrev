@@ -1,13 +1,13 @@
 {
- "alt": "Jobbansökan i sex steg, från annonsen till uppföljningen, med CV och personligt brev",
+ "alt": "Jobbansökan steg för steg från annonsen till referenserna, bredvid tre råd för ansökan",
  "fyll": {
   "etikett": "Jobbansökan",
-  "fraga": "Vad ska en jobbansökan innehålla?",
-  "svar": "CV, personligt brev och rätt väg in.",
-  "grepp": [
-   "Läs annonsen som en kravlista",
-   "Ett bevis per krav i brevet",
-   "PDF med ditt namn i filnamnet"
-  ]
+  "huvud": {
+   "variant": "steg",
+   "chip": "Steg för steg",
+   "steg": ["Läs annonsen som en kravlista", "Anpassa CV:t", "Skriv det personliga brevet", "Skicka ansökan rätt", "Ha referenserna redo"],
+   "orange": 1
+  },
+  "grepp": ["Ett konkret exempel per krav", "Högst en A4-sida", "PDF med ditt namn i filnamnet"]
  }
 }

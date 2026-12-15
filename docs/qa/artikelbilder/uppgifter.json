@@ -6,6 +6,11 @@
  "bild-m-07": "matrislogik-test-guide",
  "bild-m-08": "arbetspsykologiska-tester",
  "bild-s-01": "aon-cut-e-test",
+ "figurer-u1": "logiskt-test-figurer",
+ "figurer-u2": "logiskt-test-figurer",
+ "figurer-u3": "logiskt-test-figurer",
+ "figurer-u4": "logiskt-test-figurer",
+ "figurer-u5": "logiskt-test-figurer",
  "logik-u18": "logiktest-exempel-med-losningar",
  "logik-u4": "logiktest-exempel-med-losningar",
  "logik-u5": "logiktest-exempel-med-losningar",
@@ -17,6 +22,9 @@
  "matrigma-e1": "matrigma-test",
  "matrigma-e2": "matrigma-test",
  "matrigma-e3": "matrigma-test",
+ "matrislogik-u1": "matrislogik-test-guide",
+ "matrislogik-u2": "matrislogik-test-guide",
+ "matrislogik-u3": "matrislogik-test-guide",
  "of-art-01": "ordforstaelse-test",
  "of-art-03": "ordforstaelse-test",
  "of-art-06": "ordforstaelse-test",
@@ -27,6 +35,7 @@
  "of-art-16": "ordforstaelse-test",
  "of-art-iprov-ant": "i-prov",
  "of-art-iprov-syn": "i-prov",
+ "of-art-p1": "ordforstaelse-test",
  "rotation-u1": "rotation-test-guide",
  "sp-art-iprov-ihop": "i-prov",
  "sp-art-iprov-klipp": "i-prov",
@@ -54,5 +63,6 @@
  "ts-art-fam-summa": "talserier",
  "ts-art-fam-varvad": "talserier",
  "ts-art-fam-vaxelvis": "talserier",
- "ts-art-iprov": "i-prov"
+ "ts-art-iprov": "i-prov",
+ "ts-art-p1": "talserier"
 }
