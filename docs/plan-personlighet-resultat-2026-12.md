@@ -591,3 +591,9 @@ Allt i ett: migreringen (redan körd i P1), koden, publika sidans ändringar och
 **Löst av mig i specen** (utöver besluten): skalfaktorn för korta skalor (3.1), provnormen ur v2-sessionerna (3.1), urvalet av de 30 med hänsyn till sidans exempel (4.1), att v1 fryses vid första visning i stället för en engångskörning (2.3), en aktiv delningslänk per konto (2.1), statuskoder 404 och 410 för G7, att PDF-knappen bara finns efter 120 för Premium, att de känsliga delarna hålls utanför "det som skiljer dig" och frågorna, mätpunkten för beslut 3 i databasen.
 
 **Kvar till ägaren:** inget som hindrar bygget. Policymeningen är godkänd och är det enda som läggs i policyn. Skulle grinden i 3.1 kräva `prior-2026-12b` rapporteras det i slutrapporten, eftersom det betyder att jämförelsen i dag lutar mer på våra egna svar än texten i Om testet antyder.
+
+---
+
+## Logg
+
+- **2026-12-15, P1 (Opus 5.5):** motorn, innehållsimporten, grund-v2, rutterna, cronens månadsnorm, testConfig och kontoraderingens räkning byggda och committade på grenen. tsc grönt, berörda vitest grönt (15 filer i personlighet och personalityTest, plus konto, publikt, tester, plans och session). Kalibreringen körd: grinden föll på färgen (gul 67 %), prior-2026-12b för grund-v1 och grund-v2 med eget medel för Utåtriktning (67,4) och Vänlighet (75,9); därefter uppfylld. Migreringen `20261216090000_personlighet_resultat` körd i prod via MCP `apply_migration` ca 15:35 UTC, strikt additiv, 71 sessioner orörda. Detaljer och avvikelser: `docs/qa/personlighet-paket-1.md`, `docs/qa/personlighet-migreringar-2026-12.md`, `docs/qa/personlighet-kalibrering-2026-12.md`.
