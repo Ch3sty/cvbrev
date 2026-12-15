@@ -5,7 +5,7 @@
  * tankstreck; Big Five bara i Om testet; sidnumren räknas.
  */
 import { describe, expect, it } from 'vitest'
-import { jamforLayout, jamforSvg, rapportHtml, rapportSidorHtml } from '../mall'
+import { fargTathet, jamforLayout, jamforSvg, rapportHtml, rapportSidorHtml } from '../mall'
 import { saraRapportIndata } from '../exempel'
 import { AVSNITT, avsnittSida, delaFragor, delaYrken } from '../sidor'
 import { rapportJamforelse } from '../data'
@@ -171,4 +171,18 @@ describe('jämförelsekurvan: etiketterna krockar aldrig', () => {
       expect(svg).toContain('DE FLESTA JOBBSÖKARE')
     })
   }
+})
+
+describe('färgsidans täthet', () => {
+  const t = (n: number) => 'x'.repeat(n)
+  it('kort text: vanlig sida (Saras exempel)', () => {
+    expect(fargTathet([t(199), null, t(92), null, t(35), t(41)])).toBe('')
+  })
+  it('lång beskrivning, raden om gränsen och tre rader som inte syns i färgen: tätast', () => {
+    expect(fargTathet([t(292), t(138), t(109), null, t(35), t(41)])).toBe('farg-tatast')
+    expect(fargTathet([t(257), t(136), t(110), null, t(30), t(51)])).toBe('farg-tatast')
+  })
+  it('mittemellan med avslut: tät', () => {
+    expect(fargTathet([t(179), null, t(83), t(104), t(43), t(60)])).toBe('farg-tat')
+  })
 })

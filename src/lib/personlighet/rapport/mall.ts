@@ -392,6 +392,23 @@ function delarSida(ram: Ram): string {
   return sida(ram, inne, { avsnitt: 'skiljer', klass: 'p5' })
 }
 
+/**
+ * Färgsidans täthet. Texten ändras aldrig; blir den lång (lång beskrivning,
+ * raden om gränsen, avslutet, många rader i Det färgen inte visar) krymper
+ * sidan det som inte är text: färgkortets luft och djur, och färgplanet.
+ * Uppskattningen räknar rader i cqw per textblock (kalibrerad mot
+ * scripts/personlighet/rapport-sidor.ts); ett steg för tät, ett för tätast.
+ */
+export function fargTathet([beskrivning, naraRad, visarInte, avslut, iJobbet, baksidan]: ReadonlyArray<string | null | undefined>): string {
+  const rader = (t: string | null | undefined, perRad: number) => (t ? Math.ceil(t.length / perRad) : 0)
+  // Ingressen över hela bredden, de små raderna över hela bredden, rutorna i halva.
+  const hojd =
+    rader(beskrivning, 58) * 3.62 +
+    (rader(naraRad, 115) + rader(avslut, 115)) * 2.5 +
+    (rader(visarInte, 34) + rader(iJobbet, 34) + rader(baksidan, 34)) * 2.56
+  return hojd > 40 ? 'farg-tatast' : hojd > 34 ? 'farg-tat' : ''
+}
+
 function fargSida(ram: Ram): string {
   const f = ram.data.vy.farg
   const ton = FARG_TON[f.nyckel]
@@ -402,7 +419,7 @@ function fargSida(ram: Ram): string {
   const inne = `${kicker('farg')}<div class="rp-fargtopp" style="background:${ton.mjuk}"><div><span class="rp-etikett" style="color:${ton.ink}">Din färg</span><span class="ft-farg" style="color:${ton.ink}">${esc(f.rubrik)}</span><span class="ft-typ" style="color:${ton.ink}">${esc(f.typnamn)}</span><span class="ft-djur">Ditt djur: <b>${esc(f.djur)}</b></span></div><span class="ft-bild">${DJUR_SVG[f.nyckel]}</span></div><p class="ingress">${esc(f.beskrivning)}</p>${inslag}<div class="rp-tva"><div><span class="rp-etikett">Var du ligger</span>${fargplanSvg(f.zE, f.zA, f.band)}<p class="rp-liten">${esc(COPY.farg.alla.axlar)}</p></div><div class="rp-stack"><div class="rp-ruta" style="background:${ton.mjuk}"><h6 style="color:${ton.ink}">I jobbet</h6><p>${esc(f.iJobbet)}</p></div><div class="rp-ruta"><h6>Baksidan</h6><p>${esc(f.baksidan)}</p></div>${
     visarInte ? `<div class="rp-ruta"><h6>Det färgen inte visar</h6><p>${esc(visarInte)}</p></div>` : ''
   }</div></div>${avslut}<p class="rp-liten">${esc(COPY.farg.arlig)}</p>`
-  return sida(ram, inne, { avsnitt: 'farg' })
+  return sida(ram, inne, { avsnitt: 'farg', klass: fargTathet([f.beskrivning, f.naraRad, visarInte, f.avslut, f.iJobbet, f.baksidan]) })
 }
 
 function rekrytSida(ram: Ram): string {
@@ -618,6 +635,15 @@ export const RAPPORT_CSS = `
 .rpt .ft-typ{font-family:var(--sans);font-weight:600;font-size:3cqw}
 .rpt .ft-djur{font-size:1.8cqw;color:#1A1A1F}
 .rpt .ft-bild svg{width:22cqw;height:22cqw}
+.rpt .farg-tat .rp-fargtopp,.rpt .farg-tatast .rp-fargtopp{grid-template-columns:1fr 15cqw;padding:1.8cqw 4cqw}
+.rpt .farg-tat .ft-bild svg{width:15cqw;height:15cqw}
+.rpt .farg-tat .ft-farg{font-size:6cqw}
+.rpt .farg-tat .rp-tva svg[viewBox="0 0 220 224"]{width:86%}
+.rpt .farg-tatast .rp-fargtopp{grid-template-columns:1fr 12cqw;padding:1.4cqw 3.4cqw}
+.rpt .farg-tatast .ft-bild svg{width:12cqw;height:12cqw}
+.rpt .farg-tatast .ft-farg{font-size:5.2cqw}
+.rpt .farg-tatast .rp-tva svg[viewBox="0 0 220 224"]{width:74%}
+.rpt .farg-tatast .rp-inre{gap:1.6cqw}
 .rpt .rp-tva svg[viewBox="0 0 220 224"]{width:100%;height:auto;margin-top:1cqw}
 .rpt .rp-rad{display:grid;grid-template-columns:22cqw 1fr;gap:2.4cqw;padding:1.1cqw 0;border-bottom:.15cqw solid #EFEDE8}
 .rpt .rp-rad:last-child{border-bottom:0}
