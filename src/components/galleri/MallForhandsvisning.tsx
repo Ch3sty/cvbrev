@@ -9,7 +9,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { SmaIkon } from './GalleriIkon'
-import { MALL_BILD, anvandMallHref, type MallKortData } from './MallKort'
+import { MALL_BILD_STOR, anvandMallHref, type MallKortData } from './MallKort'
 import type { DokTyp } from './data'
 import './galleri.css'
 
@@ -67,7 +67,7 @@ export function MallForhandsvisning({
   }
   const gratis = m?.niva === 'gratis'
   const annan: DokTyp = fram === 'cv' ? 'brev' : 'cv'
-  const bild = m ? MALL_BILD[visa](m.id) : null
+  const bild = m ? MALL_BILD_STOR[visa](m.id) : null
 
   return (
     <dialog
@@ -104,6 +104,8 @@ export function MallForhandsvisning({
               <img
                 key={bild.src}
                 src={bild.src}
+                srcSet={bild.srcSet}
+                sizes={bild.srcSet ? '(min-width: 900px) 420px, calc(100vw - 120px)' : undefined}
                 alt={`${visa === 'cv' ? 'CV-mall' : 'Personligt brev mall'} ${m.namn}`}
                 width={bild.w}
                 height={bild.h}

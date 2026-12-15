@@ -32,6 +32,20 @@ export const MALL_BILD = {
   brev: (id: string) => ({ src: `/mallar/brev/${id}.webp`, w: 480, h: 679 }),
 }
 
+/**
+ * Förhandsvisningens stora bild: CV:t har en egen 900 × 1273 (scripts/mallbilder.ts
+ * --xl) för skärpa på 2x och 3x. Laddas bara när dialogen öppnas, så LCP påverkas inte.
+ */
+export const MALL_BILD_STOR = {
+  cv: (id: string) => ({
+    src: `/mallar/v2/${id}-xl.webp`,
+    srcSet: `/mallar/v2/${id}-stor.webp 300w, /mallar/v2/${id}-xl.webp 900w`,
+    w: 900,
+    h: 1273,
+  }),
+  brev: (id: string) => ({ src: `/mallar/brev/${id}.webp`, srcSet: undefined as string | undefined, w: 480, h: 679 }),
+}
+
 /** Vad gratis betyder, per dokument (ägarens beslut 2026-12-14 för brevet). */
 export const GRATIS_RAD: Record<DokTyp, string> = {
   cv: 'Gratis nedladdning, PDF eller Word',

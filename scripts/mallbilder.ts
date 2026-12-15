@@ -5,6 +5,9 @@
  * sparas som webp i två storlekar:
  *   public/mallar/v2/<id>-liten.webp  112 x 158
  *   public/mallar/v2/<id>-stor.webp   300 x 424
+ * och, med --xl, bara den stora förhandsvisningen (gallerisystemet, 2026-12-15):
+ *   public/mallar/v2/<id>-xl.webp     900 x 1273
+ * --xl skriver inte om -liten och -stor.
  *
  * Testet i src/lib/cv/mallar/__tests__/mallbilder.test.ts fäller om en mall
  * i katalogen saknar bild. Kör efter varje ändring i en definition:
@@ -17,6 +20,9 @@ import { NORMALT_CV } from '../src/lib/cv/word/__tests__/fixtures'
 
 const i = process.argv.indexOf('--mall')
 const BARA = i > 0 ? process.argv[i + 1] : undefined
+/** Bara förhandsvisningens storlek, så att miniatyrerna ligger kvar orörda. */
+const XL = process.argv.includes('--xl')
+const STORLEKAR = XL ? ([['xl', 900, 1273]] as const) : ([['liten', 112, 158], ['stor', 300, 424]] as const)
 const UT = path.resolve('public/mallar/v2')
 
 /** En neutral silhuett i fotoplatsen, samma i alla miniatyrer. */
@@ -42,11 +48,11 @@ async function main() {
     await sida.setContent(baddaInTypsnitt(renderDefHtml(cv, def, {})), { waitUntil: 'load', timeout: 60000 })
     await sida.evaluate('document.fonts.ready')
     const png = await sida.screenshot({ clip: { x: 0, y: 0, width: 794, height: 1123 }, type: 'png' })
-    for (const [namn, b, h] of [['liten', 112, 158], ['stor', 300, 424]] as const) {
+    for (const [namn, b, h] of STORLEKAR) {
       await sharp(png).resize(b, h, { fit: 'cover', position: 'top' }).webp({ quality: namn === 'liten' ? 80 : 82 }).toFile(path.join(UT, `${def.id}-${namn}.webp`))
     }
     const kb = (f: string) => Math.round(fs.statSync(path.join(UT, f)).size / 1024)
-    console.log(`${def.id}: liten ${kb(`${def.id}-liten.webp`)} kB, stor ${kb(`${def.id}-stor.webp`)} kB`)
+    console.log(STORLEKAR.map(([namn]) => `${def.id}: ${namn} ${kb(`${def.id}-${namn}.webp`)} kB`).join(', '))
   }
   await browser.close()
 }
