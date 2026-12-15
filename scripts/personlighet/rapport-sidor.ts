@@ -64,6 +64,29 @@ const FALL: Array<{ namn: string; inn: RapportIndata }> = [
     },
   },
   {
+    // Ägarens fall 2026-12-15: tre drag tätt ihop längst till vänster i jämförelsekurvan.
+    namn: 'tre-tatt-till-vanster',
+    inn: {
+      resultat: profil(
+        { agreeableness: -2.3, extraversion: 0.2, conscientiousness: -1.9, openness: -2.1, stability: 0.3 },
+        Object.fromEntries(ALLA_DELAR.map((d) => [d, 0])) as Record<Facet, number>
+      ),
+      profil: { namn: 'Kim Testsson', datum: '2026-12-15T08:00:00.000Z' },
+      arbetsstil: null,
+    },
+  },
+  {
+    namn: 'tre-tatt-till-hoger',
+    inn: {
+      resultat: profil(
+        { agreeableness: 2.4, extraversion: -0.1, conscientiousness: 2.6, openness: 0.2, stability: 2.5 },
+        Object.fromEntries(ALLA_DELAR.map((d) => [d, 0])) as Record<Facet, number>
+      ),
+      profil: { namn: 'Kim Testsson', datum: '2026-12-15T08:00:00.000Z' },
+      arbetsstil: null,
+    },
+  },
+  {
     namn: 'mittemellan-utan-namn',
     inn: {
       resultat: profil(

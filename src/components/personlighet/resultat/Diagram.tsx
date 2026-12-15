@@ -145,15 +145,17 @@ export function Fargplan({ zE, zA, band }: { zE: number; zA: number; band: numbe
 export function JamforFigur() {
   const R = COPY.rekryterare
   return (
-    <svg className="pers-jamfor" viewBox="0 0 340 120" role="img" aria-label={R.bildAria}>
+    <svg className="pers-jamfor" viewBox="0 0 340 140" role="img" aria-label={R.bildAria}>
       <path d="M10 100 C80 100 110 20 170 20 C230 20 260 100 330 100 Z" fill="var(--pers-kurva)" />
       <line x1="10" y1="100" x2="330" y2="100" stroke="var(--kant-stark)" strokeWidth="2" />
       <circle cx="248" cy="100" r="9" fill="#E07A2F" stroke="var(--papper)" strokeWidth="3" />
       <text x="248" y="80" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--ink-1)">
         {R.du}
       </text>
-      <text x="170" y="62" textAnchor="middle" fontSize="12" fill="var(--ton-ink)">
-        {R.jobbsokare}
+      {/* Klammern under mittfältet med etiketten i kortens eyebrow-stil, i stället för en text som flyter i ytan. */}
+      <path d="M122 110V115H218V110M170 115V119" fill="none" stroke="var(--ton-ink)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <text x="170" y="134" textAnchor="middle" fontSize="11" fontWeight="700" letterSpacing="1.2" fill="var(--ton-ink)">
+        {R.jobbsokare.toLocaleUpperCase('sv-SE')}
       </text>
     </svg>
   )

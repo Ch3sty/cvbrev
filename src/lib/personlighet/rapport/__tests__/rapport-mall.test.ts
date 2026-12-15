@@ -5,7 +5,7 @@
  * tankstreck; Big Five bara i Om testet; sidnumren räknas.
  */
 import { describe, expect, it } from 'vitest'
-import { rapportHtml, rapportSidorHtml } from '../mall'
+import { jamforLayout, jamforSvg, rapportHtml, rapportSidorHtml } from '../mall'
 import { saraRapportIndata } from '../exempel'
 import { AVSNITT, avsnittSida, delaFragor, delaYrken } from '../sidor'
 import { rapportJamforelse } from '../data'
@@ -133,4 +133,42 @@ describe('filnamnet', () => {
   it('bär datumet i svensk tid, aldrig namnet', () => {
     expect(rapportFilnamn('2026-12-14T23:30:00.000Z')).toBe('Personlighetsrapport-2026-12-15.pdf')
   })
+})
+
+describe('jämförelsekurvan: etiketterna krockar aldrig', () => {
+  const P = (ord: string, z: number, tydligt = false) => ({ ord, z, tydligt })
+  const PROFILER = {
+    'tre tätt ihop längst till vänster (ägarens exempel)': [P('Rak', -2.3, true), P('Praktisk', -2.1, true), P('Flexibel', -1.9)],
+    'tre tätt ihop längst till höger': [P('Omtänksam', 2.5, true), P('Eftertänksam', 2.4, true), P('Strukturerad', 2.6, true)],
+    'två i mitten på samma punkt och en ute': [P('Lugn', 0.6), P('Nyfiken', 0.6), P('Utåtriktad', -2)],
+    'spridda': [P('Rak', -1.5), P('Strukturerad', 0.9), P('Nyfiken', 2)],
+    'en enda': [P('Omtänksam', 1.2, true)],
+  }
+  for (const [namn, punkter] of Object.entries(PROFILER)) {
+    it(namn, () => {
+      const l = jamforLayout(punkter)
+      // Punkterna: hela, inom axeln och i samma ordning som z.
+      const xs = l.punkter.map((p) => p.x)
+      for (let i = 1; i < xs.length; i++) expect(xs[i] - xs[i - 1]).toBeGreaterThanOrEqual(14)
+      for (const x of xs) expect(x).toBeGreaterThanOrEqual(10)
+      for (const x of xs) expect(x).toBeLessThanOrEqual(410)
+      // Etiketterna: inom ramen och inga överlapp på samma rad.
+      for (const e of l.etiketter) {
+        expect(e.x - e.bredd / 2).toBeGreaterThanOrEqual(10 - 0.01)
+        expect(e.x + e.bredd / 2).toBeLessThanOrEqual(410 + 0.01)
+      }
+      for (let i = 0; i < l.etiketter.length; i++)
+        for (let j = i + 1; j < l.etiketter.length; j++) {
+          const a = l.etiketter[i]
+          const b = l.etiketter[j]
+          if (a.y !== b.y) continue
+          expect(Math.abs(a.x - b.x)).toBeGreaterThanOrEqual(a.bredd / 2 + b.bredd / 2)
+        }
+      // Varje etikett har sin ledlinje till rätt punkt.
+      l.etiketter.forEach((e, i) => expect(e.tillX).toBe(l.punkter[i].x))
+      const svg = jamforSvg(punkter)
+      for (const p of punkter) expect(svg).toContain(`>${p.ord}<`)
+      expect(svg).toContain('DE FLESTA JOBBSÖKARE')
+    })
+  }
 })

@@ -108,23 +108,127 @@ export function fargplanSvg(zE: number, zA: number, band: number): string {
   return `<svg viewBox="0 0 220 224" role="img" aria-label="${esc(COPY.farg.planAria)}"><rect x="10" y="10" width="100" height="100" fill="#D5EEDF"/><rect x="110" y="10" width="100" height="100" fill="#FBEFCB"/><rect x="10" y="110" width="100" height="100" fill="#DAE5F6"/><rect x="110" y="110" width="100" height="100" fill="#FADCD5"/><g font-family="Rapport Sans, sans-serif" font-weight="600" font-size="11"><text x="18" y="26" fill="#1E5C3D">Grön</text><text x="202" y="26" fill="#7A5608" text-anchor="end">Gul</text><text x="18" y="202" fill="#23447A">Blå</text><text x="202" y="202" fill="#8E2B1A" text-anchor="end">Röd</text></g><path d="M10 110H210M110 10V210" stroke="#C9C6BF" stroke-width="1.2"/><circle cx="110" cy="110" r="20" fill="#fff" fill-opacity=".6" stroke="#8A8994" stroke-dasharray="3 3"/><circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="${(band * k).toFixed(1)}" fill="rgba(224,122,47,.28)"/><circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="6" fill="#E07A2F" stroke="#fff" stroke-width="2"/><g font-family="Rapport Sans, sans-serif" font-size="8" fill="#6E6E78"><text x="110" y="7" text-anchor="middle">${esc(A.upp)}</text><text x="110" y="221" text-anchor="middle">${esc(A.ner)}</text></g></svg>`
 }
 
-/** Jämförelsekurvan (skissens sida 8): de som sticker ut som punkter mot hur jobbsökare brukar svara. */
-export function jamforSvg(punkter: ReadonlyArray<{ ord: string; z: number; tydligt: boolean }>): string {
-  const x = (z: number) => 210 + kl(z, 2.2) * 87
-  const sorterade = [...punkter].sort((a, b) => a.z - b.z)
-  let forraX = -999
-  let hog = false
-  const ritade = sorterade
-    .map((p) => {
-      const px = x(p.z)
-      // Punkter nära varandra får etiketten på olika höjd.
-      hog = px - forraX < 70 ? !hog : false
-      forraX = px
-      const ty = hog ? 94 : 112
-      return `<circle cx="${px.toFixed(1)}" cy="130" r="7" fill="${p.tydligt ? '#B4561B' : '#E07A2F'}" stroke="#fff" stroke-width="2"/><text x="${px.toFixed(1)}" y="${ty}" text-anchor="middle">${esc(p.ord)}</text>`
+/* Jämförelsekurvans mått. Etiketterna står i en rad strax ovanför punkterna,
+   punkterna på axeln och klammern med "de flesta jobbsökare" under mittfältet. */
+const JF = {
+  bredd: 420,
+  hojd: 166,
+  vanster: 10,
+  hoger: 410,
+  /** Etikettradens baslinje; räcker inte en rad staplas fler uppåt. */
+  etikettY: 88,
+  radSteg: 16,
+  /** Axeln och kurvans topp. */
+  axel: 130,
+  topp: 20,
+  /** Punkternas radie. */
+  r: 7,
+  /** Uppskattad teckenbredd för Rapport Sans 10/600 (med marginal). */
+  tecken: 6.2,
+  lucka: 10,
+} as const
+
+const jfX = (z: number) => 210 + kl(z, 2.2) * 87
+
+export interface JamforLayout {
+  punkter: Array<{ ord: string; tydligt: boolean; x: number; y: number }>
+  etiketter: Array<{ ord: string; x: number; y: number; bredd: number; tillX: number; tillY: number }>
+  rader: number
+}
+
+/**
+ * Placeringen i jämförelsekurvan, ren och testbar. Punkter som hamnar på
+ * varandra staplas uppåt (en punkt per nivå), så att varje punkt syns.
+ * Etiketterna står i x-ordning i en rad ovanför kurvan och knuffas isär tills
+ * ingen överlappar; en tunn ledlinje går från etiketten till dess punkt. Får
+ * de inte plats i en rad delas de på fler rader, varannan etikett per rad.
+ */
+export function jamforLayout(indata: ReadonlyArray<{ ord: string; z: number; tydligt: boolean }>): JamforLayout {
+  const sorterade = [...indata].sort((a, b) => a.z - b.z)
+  // Punkterna på axeln, i ordning. Punkter som skulle överlappa flyttas isär
+  // precis så mycket att varje punkt syns hel (högst några pixlar, ordningen
+  // står kvar), först åt höger och sedan tillbaka från högerkanten.
+  const xs = sorterade.map((p) => jfX(p.z))
+  const steg = JF.r * 2 + 2
+  for (let i = 1; i < xs.length; i++) if (xs[i] < xs[i - 1] + steg) xs[i] = xs[i - 1] + steg
+  const maxX = JF.hoger - JF.r
+  for (let i = xs.length - 1; i >= 0; i--) {
+    const max = i === xs.length - 1 ? maxX : xs[i + 1] - steg
+    if (xs[i] > max) xs[i] = max
+  }
+  const punkter = sorterade.map((p, i) => ({ ord: p.ord, tydligt: p.tydligt, x: xs[i], y: JF.axel as number }))
+
+  const bredder = punkter.map((p) => p.ord.length * JF.tecken)
+  const tillgangligt = JF.hoger - JF.vanster
+  let rader = 1
+  while (rader < punkter.length) {
+    const storsta = Math.max(...Array.from({ length: rader }, (_, r) => bredder.filter((_, i) => i % rader === r).reduce((s, b) => s + b + JF.lucka, 0)))
+    if (storsta <= tillgangligt) break
+    rader++
+  }
+
+  const etiketter: JamforLayout['etiketter'] = new Array(punkter.length)
+  for (let rad = 0; rad < rader; rad++) {
+    const index = punkter.map((_, i) => i).filter((i) => i % rader === rad)
+    // Etiketter som skulle överlappa slås ihop till en grupp som packas tätt
+    // och centreras över sina punkter, så att varje etikett står så nära sin
+    // punkt som går. Gruppen hålls inom ramen.
+    type Grupp = { forsta: number; antal: number; bredd: number; onskat: number; start: number }
+    const placera = (g: Grupp) => {
+      const start = g.onskat / g.antal - g.bredd / 2
+      g.start = Math.min(JF.hoger - g.bredd, Math.max(JF.vanster, start))
+    }
+    const grupper: Grupp[] = []
+    index.forEach((i, k) => {
+      const g: Grupp = { forsta: k, antal: 1, bredd: bredder[i], onskat: punkter[i].x, start: 0 }
+      placera(g)
+      grupper.push(g)
+      // Slå ihop bakåt så länge den nya gruppen krockar med den före.
+      while (grupper.length > 1) {
+        const b = grupper[grupper.length - 1]
+        const a = grupper[grupper.length - 2]
+        if (a.start + a.bredd + JF.lucka <= b.start) break
+        a.antal += b.antal
+        a.bredd += JF.lucka + b.bredd
+        a.onskat += b.onskat
+        grupper.pop()
+        placera(a)
+      }
     })
+    const mitt: number[] = new Array(index.length)
+    for (const g of grupper) {
+      let x = g.start
+      for (let k = g.forsta; k < g.forsta + g.antal; k++) {
+        const b = bredder[index[k]]
+        mitt[k] = x + b / 2
+        x += b + JF.lucka
+      }
+    }
+    index.forEach((i, k) => {
+      const y = JF.etikettY - rad * JF.radSteg
+      etiketter[i] = { ord: punkter[i].ord, x: mitt[k], y, bredd: bredder[i], tillX: punkter[i].x, tillY: punkter[i].y - JF.r - 1 }
+    })
+  }
+  return { punkter, etiketter, rader }
+}
+
+/** Jämförelsekurvan (skissens sida 8): de som sticker ut som punkter mot hur jobbsökare brukar svara. */
+export function jamforSvg(indata: ReadonlyArray<{ ord: string; z: number; tydligt: boolean }>): string {
+  const { punkter, etiketter, rader } = jamforLayout(indata)
+  // Ledlinjen: rakt ned till den nedersta etikettradens nivå, snett mot punkten och sista biten lodrätt.
+  const linjeStart = JF.etikettY + 4
+  const linjer = etiketter
+    .map((e) => `<path d="M${e.x.toFixed(1)} ${(e.y + 4).toFixed(1)}V${linjeStart}L${e.tillX.toFixed(1)} ${(e.tillY - 12).toFixed(1)}V${e.tillY.toFixed(1)}"/>`)
     .join('')
-  return `<svg viewBox="0 0 420 150" role="img" aria-label="Dina tydligaste personlighetsdrag mot hur jobbsökare brukar svara"><path d="M10 130 C100 130 140 20 210 20 C280 20 320 130 410 130 Z" fill="#EEF0F9"/><path d="M10 130H410" stroke="#C9C6BF" stroke-width="1.5"/><path d="M150 130V40M270 130V40" stroke="#fff" stroke-width="2"/><text x="210" y="70" text-anchor="middle" font-family="Rapport Sans, sans-serif" font-size="10" fill="#3B4790">de flesta jobbsökare</text><g font-family="Rapport Sans, sans-serif" font-size="10" font-weight="600" fill="#14141A">${ritade}</g></svg>`
+  const text = etiketter.map((e) => `<text x="${e.x.toFixed(1)}" y="${e.y}" text-anchor="middle">${esc(e.ord)}</text>`).join('')
+  const prickar = punkter
+    .map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y}" r="${JF.r}" fill="${p.tydligt ? '#B4561B' : '#E07A2F'}" stroke="#fff" stroke-width="2"/>`)
+    .join('')
+  const { axel: A, topp: T, vanster: V, hoger: H } = JF
+  const kurva = `M${V} ${A} C100 ${A} 140 ${T} 210 ${T} C280 ${T} 320 ${A} ${H} ${A} Z`
+  // Klammern under mittfältet med etiketten i rapportens kicker-stil.
+  const klammer = `<path d="M150 ${A + 9}V${A + 14}H270V${A + 9}M210 ${A + 14}V${A + 18}" fill="none" stroke="#3B4790" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="210" y="${A + 33}" text-anchor="middle" font-family="Rapport Sans, sans-serif" font-size="8.5" font-weight="600" letter-spacing="1.3" fill="#3B4790">${esc('de flesta jobbsökare'.toLocaleUpperCase('sv-SE'))}</text>`
+  return `<svg viewBox="0 0 ${JF.bredd} ${JF.hojd}" role="img" aria-label="Dina tydligaste personlighetsdrag mot hur jobbsökare brukar svara"><path d="${kurva}" fill="#EEF0F9"/><path d="M150 ${A}V${T + 26}M270 ${A}V${T + 26}" stroke="#fff" stroke-width="2"/><path d="M${V} ${A}H${H}" stroke="#C9C6BF" stroke-width="1.5"/>${klammer}<g fill="none" stroke="#8A8994" stroke-width=".8">${linjer}</g>${prickar}<g font-family="Rapport Sans, sans-serif" font-size="10" font-weight="600" fill="#14141A">${text}</g></svg>`
 }
 
 /** En dels läge som tre prickar (skissens sida 5). */
