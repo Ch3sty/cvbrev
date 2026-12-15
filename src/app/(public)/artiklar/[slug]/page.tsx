@@ -310,6 +310,12 @@ function injectClusterCta(content: string, verktyg: InlineVerktyg): string {
         return content;
     }
 
+    // Personlighetsartiklarna bäddar in personlighetsprovet: testklustrets
+    // matriskort ("Prova fem uppgifter") ska inte stå ovanför snabbtestet.
+    if (harPersonlighetsprov(content)) {
+        return content;
+    }
+
     // Artikeln har en egen handling direkt efter snabbsvaret eller i texten:
     // visaren CV och brev i samma mall, eller arket Logga sökt tjänst. Då
     // injiceras inget inline-kort (saas-lead och SEO 2026-11-22, byggordern I).
