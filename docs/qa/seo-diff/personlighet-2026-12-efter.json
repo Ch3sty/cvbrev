@@ -1,0 +1,702 @@
+[
+  {
+    "path": "/verktyg/personlighetstest",
+    "status": 200,
+    "h1": [
+      "Personlighetstest, gratis och utan konto"
+    ],
+    "title": "Personlighetstest gratis: vad rekryteraren läser ut av dig",
+    "description": "Tjugo påståenden på femfaktormodellen, samma modell som MAP och de flesta svenska rekryteringstest. Din profil direkt, med en rad per faktor.",
+    "canonical": "https://www.jobbcoach.ai/verktyg/personlighetstest",
+    "ogImage": "https://www.jobbcoach.ai/verktyg/personlighetstest/opengraph-image-putrxx?4b7e5e32de47285e",
+    "robots": "index, follow",
+    "rubriker": [
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Exempel på påståenden i testet"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Så fungerar det"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Svara på tjugo påståenden"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Se profilen direkt"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Spara den med ett gratiskonto"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Gör hela testet"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Bygger på femfaktormodellen (Big Five)"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "De fem faktorerna och vad rekryteraren ser i dem"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Samvetsgrannhet"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Utåtriktning"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Stabilitet"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Vänlighet"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Öppenhet"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Frågor rekryteraren lär ställa"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Vad resultatet säger om dig"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "I hela testet får du också"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "I det fördjupade testet"
+      },
+      {
+        "tag": "h2",
+        "id": "exempelresultat-rubrik",
+        "text": "Så kan resultatet se ut efter snabbtestet"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Femtio påståenden, gratis i kontot"
+      },
+      {
+        "tag": "h2",
+        "id": "exempelrapport-rubrik",
+        "text": "Så ser rapporten från det fördjupade testet ut"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Det här sparas, och det här ser ingen annan"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Personlighetstestet du får i en rekrytering"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "MAP från Assessio"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Alva Labs"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Aon och cut-e"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Vanliga frågor om personlighetstestet"
+      }
+    ],
+    "lankar": [
+      "#faktorerna",
+      "#provet",
+      "#provet",
+      "#provet",
+      "#provet",
+      "/",
+      "/artiklar/alva-labs-personlighetstest",
+      "/artiklar/aon-cut-e-test",
+      "/artiklar/map-test-personlighetstest",
+      "/artiklar/personlighetstest-jobb-guide",
+      "/artiklar/personlighetstest-jobb-guide",
+      "/funktioner",
+      "/integritetspolicy#cookies",
+      "/personlighet/exempelrapport?fran=publik_sida",
+      "/verktyg/rekryteringstester"
+    ],
+    "ramLankar": [
+      "/",
+      "/anvandarvillkor",
+      "/artiklar",
+      "/cv-exempel",
+      "/cv-mallar",
+      "/cv-mallar#yrken",
+      "/exempel",
+      "/for-rekryterare",
+      "/for-rekryterare/insikter",
+      "/funktioner",
+      "/hjalpcenter",
+      "/integritetspolicy",
+      "/integritetspolicy#cookies",
+      "/jobbkartan",
+      "/kontakt",
+      "/om-oss",
+      "/personligt-brev-exempel",
+      "/priser",
+      "/rakna-ut",
+      "/verktyg/bli-upptackt",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/linkedin-optimering",
+      "/verktyg/personlighetstest",
+      "/verktyg/personligt-brev",
+      "/verktyg/rekryteringstester",
+      "/verktyg/skapa-cv",
+      "/verktyg/sokta-tjanster"
+    ],
+    "jsonLd": [
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/\",\"name\":\"Hem\",\"position\":1},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/funktioner\",\"name\":\"Verktyg\",\"position\":2},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/verktyg/personlighetstest\",\"name\":\"Personlighetstest\",\"position\":3}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Provet med tjugo påståenden kräver inget konto. Med ett gratiskonto sparar du profilen och får hela tolkningen, och hela testet med femtio påståenden ingår också gratis.\"},\"name\":\"Är personlighetstestet gratis?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Femfaktormodellen, även kallad Big Five. Det är samma modell som MAP från Assessio och de flesta personlighetstest i svensk rekrytering bygger på. Faktorerna är samvetsgrannhet, utåtriktning, stabilitet, vänlighet och öppenhet.\"},\"name\":\"Vilken modell bygger testet på?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tjugo påståenden ger en riktning, inte ett exakt tal. Därför visar vi bandord i stället för poäng. Vill du ha en profil du kan lita på gör du hela testet med femtio påståenden i kontot.\"},\"name\":\"Räcker tjugo påståenden för en profil?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Hälften av påståendena är formulerade åt andra hållet, så att \\\"stämmer inte\\\" ger högt värde på faktorn. Det är så ett test ser om du svarar konsekvent. Efter att du skapat ett konto ser du vilka tio som var omvända och hur konsekvent du svarade.\"},\"name\":\"Vad är omvända påståenden?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Du kan vänja dig vid formatet, och det är värt det. Svaren ska däremot vara ärliga: de flesta test har en indikator som flaggar tillrättalagda svar, och den som svarar sig in i fel roll hamnar på en arbetsplats där hen trivs sämre.\"},\"name\":\"Kan jag öva inför ett skarpt personlighetstest?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Grundtestet med femtio påståenden är gratis. Med Premium, 149 kr i månaden, ingår det fördjupade testet med 120 påståenden och 30 delfaktorer, och intervjuprovet utan tak.\"},\"name\":\"Vad ingår om jag betalar?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Provet med tjugo påståenden tar två till tre minuter. Hela testet med femtio påståenden tar högst 6 minuter för de flesta, och det fördjupade testet med 120 påståenden ungefär 12.\"},\"name\":\"Hur lång tid tar personlighetstestet?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ingenting. Resultatet är ditt. Rekryterarens eget test, till exempel MAP, gör du i rekryteringen. Vårt test visar hur en rekryterare brukar läsa en sådan profil, så att du vet vad du kan få frågor om.\"},\"name\":\"Vad ser rekryteraren av mitt resultat?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Provets tjugo påståenden är skrivna för arbetslivet. Hela testet och det fördjupade testet bygger på International Personality Item Pool (IPIP), en fri samling påståenden för femfaktormodellen som forskare får använda, översatt till svenska.\"},\"name\":\"Varifrån kommer påståendena?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Provet utan konto kan du göra tre gånger per dygn. Hela testet går att göra om i kontot, och tidigare resultat sparas. Profilen rör sig långsamt, så det är mest värt att göra om inför en ny rekrytering.\"},\"name\":\"Kan jag göra testet flera gånger?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Provet har tjugo påståenden och visar ett bandord och en rad per faktor. Hela testet har femtio påståenden och visar fem nivåer per faktor, från tydligt mindre till tydligt mer än de flesta, med styrkor, det att vara medveten om, hur faktorn märks i arbetslivet, profilen mot sex kravprofiler och intervjutips för din profil.\"},\"name\":\"Vad är skillnaden mellan provet och hela testet?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tjugo räcker för en första bild. Med femtio i ett gratiskonto får du ett resultat du kan lita på, och Personlighetstest Fördjupat med 120 ger det säkraste och utförligaste svaret. Svaren från snabbtestet följer med, så du börjar aldrig om.\"},\"name\":\"Hur många påståenden behöver jag svara på?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"En förenklad bild av två av dina fem personlighetsdrag: hur utåtriktad du är och hur rak eller omtänksam du är mot andra. De räknas fram ur snabbtestet och syns med ett gratiskonto.\"},\"name\":\"Vad är min färg och mitt djur?\"}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"WebApplication\",\"applicationCategory\":\"BusinessApplication\",\"description\":\"Tjugo påståenden på femfaktormodellen, samma modell som MAP och de flesta svenska rekryteringstest. Din profil direkt, med en rad per faktor.\",\"inLanguage\":\"sv\",\"isAccessibleForFree\":true,\"name\":\"Jobbcoach.ai Personlighetstest\",\"offers\":{\"@type\":\"Offer\",\"description\":\"Gratis, utan konto\",\"price\":\"0\",\"priceCurrency\":\"SEK\"},\"operatingSystem\":\"Web browser\",\"url\":\"https://www.jobbcoach.ai/verktyg/personlighetstest\"}"
+    ],
+    "forstaBild": {
+      "src": "/personlighet/exempelrapport-omslag.webp",
+      "alt": "Exempelrapportens omslag för Sara, påhittad: Personlighetsrapport, omtänksam, eftertänksam och strukturerad."
+    },
+    "bilder": [
+      {
+        "src": "/personlighet/exempelrapport-omslag.webp",
+        "alt": "Exempelrapportens omslag för Sara, påhittad: Personlighetsrapport, omtänksam, eftertänksam och strukturerad."
+      },
+      {
+        "src": "/personlighet/exempelrapport-sammanfattning.webp",
+        "alt": "Exempelrapportens sammanfattning: Saras fem personlighetsdrag, hennes färg och exemplen hon bör ha redo."
+      },
+      {
+        "src": "/personlighet/exempelrapport-fragor.webp",
+        "alt": "En sida med frågor Saras profil sannolikt väcker, varför de kommer och vad rekryteraren lyssnar efter."
+      },
+      {
+        "src": "/personlighet/exempelrapport-yrken.webp",
+        "alt": "En sida med yrkesområden där Saras profil är en styrka, med skäl och underlag."
+      }
+    ],
+    "faq": [
+      "Är personlighetstestet gratis?",
+      "Vilken modell bygger testet på?",
+      "Räcker tjugo påståenden för en profil?",
+      "Vad är omvända påståenden?",
+      "Kan jag öva inför ett skarpt personlighetstest?",
+      "Vad ingår om jag betalar?",
+      "Hur lång tid tar personlighetstestet?",
+      "Vad ser rekryteraren av mitt resultat?",
+      "Varifrån kommer påståendena?",
+      "Kan jag göra testet flera gånger?",
+      "Vad är skillnaden mellan provet och hela testet?",
+      "Hur många påståenden behöver jag svara på?",
+      "Vad är min färg och mitt djur?",
+      "ld: Är personlighetstestet gratis?",
+      "ld: Vilken modell bygger testet på?",
+      "ld: Räcker tjugo påståenden för en profil?",
+      "ld: Vad är omvända påståenden?",
+      "ld: Kan jag öva inför ett skarpt personlighetstest?",
+      "ld: Vad ingår om jag betalar?",
+      "ld: Hur lång tid tar personlighetstestet?",
+      "ld: Vad ser rekryteraren av mitt resultat?",
+      "ld: Varifrån kommer påståendena?",
+      "ld: Kan jag göra testet flera gånger?",
+      "ld: Vad är skillnaden mellan provet och hela testet?",
+      "ld: Hur många påståenden behöver jag svara på?",
+      "ld: Vad är min färg och mitt djur?"
+    ],
+    "ord": 2454
+  },
+  {
+    "path": "/artiklar/map-test-personlighetstest",
+    "status": 200,
+    "h1": [
+      "MAP-test: så fungerar Assessios personlighetstest och så svarar du"
+    ],
+    "title": "MAP-test: Assessios personlighetstest med exempel",
+    "description": "MAP-testet från Assessio har 200 påståenden och ingen tidsgräns. Se vad de fem faktorerna mäter, exempel på påståenden och vad arbetsgivaren ser efteråt.",
+    "canonical": "https://www.jobbcoach.ai/artiklar/map-test-personlighetstest",
+    "ogImage": "https://www.jobbcoach.ai/images/artiklar/map-test-personlighetstest-v2-og.jpg",
+    "robots": "index, follow, max-image-preview:large",
+    "rubriker": [
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Helena Andersson"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Snabbsvar: vad är MAP-testet?"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-map-mater-fem-faktorer-och-25-delskalor",
+        "text": "Vad MAP mäter: fem faktorer och 25 delskalor"
+      },
+      {
+        "tag": "h2",
+        "id": "map-och-map-essence-tva-versioner",
+        "text": "MAP och MAP Essence: två versioner"
+      },
+      {
+        "tag": "h2",
+        "id": "exempel-pa-pastaenden-i-map-stil",
+        "text": "Exempel på påståenden i MAP-stil"
+      },
+      {
+        "tag": "h2",
+        "id": "hur-svarar-man-pa-map-testet",
+        "text": "Hur svarar man på MAP-testet?"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-arbetsgivaren-ser-och-vad-du-far-tillbaka",
+        "text": "Vad arbetsgivaren ser, och vad du får tillbaka"
+      },
+      {
+        "tag": "h2",
+        "id": "gar-det-att-gora-map-testet-gratis",
+        "text": "Går det att göra MAP-testet gratis?"
+      },
+      {
+        "tag": "h2",
+        "id": "vanliga-missforstand-om-map",
+        "text": "Vanliga missförstånd om MAP"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Vanliga Frågor (FAQ)"
+      }
+    ],
+    "lankar": [
+      "#exempel-pa-pastaenden-i-map-stil",
+      "#exempel-pa-pastaenden-i-map-stil",
+      "#gar-det-att-gora-map-testet-gratis",
+      "#gar-det-att-gora-map-testet-gratis",
+      "#hur-svarar-man-pa-map-testet",
+      "#hur-svarar-man-pa-map-testet",
+      "#map-och-map-essence-tva-versioner",
+      "#map-och-map-essence-tva-versioner",
+      "#vad-arbetsgivaren-ser-och-vad-du-far-tillbaka",
+      "#vad-arbetsgivaren-ser-och-vad-du-far-tillbaka",
+      "#vad-map-mater-fem-faktorer-och-25-delskalor",
+      "#vad-map-mater-fem-faktorer-och-25-delskalor",
+      "#vad-map-mater-fem-faktorer-och-25-delskalor",
+      "#vanliga-missforstand-om-map",
+      "#vanliga-missforstand-om-map",
+      "/",
+      "/artiklar",
+      "/artiklar",
+      "/artiklar/alva-labs-logiktest",
+      "/artiklar/beskriva-sig-sjalv-intervju-egenskaper",
+      "/artiklar/bild-i-cv-ja-eller-nej",
+      "/artiklar/deduktivt-induktivt-test",
+      "/artiklar/hur-ska-ett-cv-se-ut",
+      "/artiklar/kompetensbaserad-intervju-star-metoden",
+      "/artiklar/logiska-tester",
+      "/artiklar/matrigma-test",
+      "/artiklar/personlighetstest-jobb-guide",
+      "/artiklar/personlighetstest-jobb-guide",
+      "/artiklar/personligt-brev-pa-engelska",
+      "/artiklar/skriva-personligt-brev-guide",
+      "/artiklar/styrkor-svagheter-intervju",
+      "/artiklar?tag=assessio personlighetstest",
+      "/artiklar?tag=femfaktormodellen",
+      "/artiklar?tag=map personlighetstest",
+      "/artiklar?tag=map test",
+      "/artiklar?tag=map test exempel",
+      "/artiklar?tag=map test gratis",
+      "/artiklar?tag=personlighetstest map",
+      "/cv-mallar",
+      "/integritetspolicy#cookies",
+      "/priser",
+      "/priser",
+      "/skapa-brev/start",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbmatchning",
+      "/verktyg/personlighetstest",
+      "/verktyg/personlighetstest",
+      "/verktyg/rekryteringstester",
+      "/verktyg/rekryteringstester",
+      "/verktyg/rekryteringstester",
+      "/verktyg/rekryteringstester/prova",
+      "/verktyg/rekryteringstester/prova",
+      "/verktyg/rekryteringstester/prova",
+      "/verktyg/rekryteringstester/prova"
+    ],
+    "ramLankar": [
+      "/",
+      "/anvandarvillkor",
+      "/artiklar",
+      "/cv-exempel",
+      "/cv-mallar",
+      "/cv-mallar#yrken",
+      "/exempel",
+      "/for-rekryterare",
+      "/for-rekryterare/insikter",
+      "/funktioner",
+      "/hjalpcenter",
+      "/integritetspolicy",
+      "/integritetspolicy#cookies",
+      "/jobbkartan",
+      "/kontakt",
+      "/om-oss",
+      "/personligt-brev-exempel",
+      "/priser",
+      "/rakna-ut",
+      "/verktyg/bli-upptackt",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/linkedin-optimering",
+      "/verktyg/personlighetstest",
+      "/verktyg/personligt-brev",
+      "/verktyg/rekryteringstester",
+      "/verktyg/skapa-cv",
+      "/verktyg/sokta-tjanster"
+    ],
+    "jsonLd": [
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"articleSection\":\"Career Advice\",\"author\":{\"@id\":\"https://www.jobbcoach.ai/authors/helena\",\"@type\":\"Person\",\"description\":\"Certifierad karriärcoach med mångårig erfarenhet från ledande rekryteringsföretag. Specialiserar sig på att vägleda kandidater genom komplexa karriärövergångar och strategisk positionering på arbetsmarknaden.\",\"image\":{\"@type\":\"ImageObject\",\"height\":200,\"url\":\"https://www.jobbcoach.ai/images/jobbcoach/Helena.webp\",\"width\":200},\"jobTitle\":\"Senior Karriärcoach\",\"knowsAbout\":[\"Karriärstrategi\",\"Meritdokumentation\",\"Intervjumetodik\",\"Professionell utveckling\"],\"name\":\"Helena Andersson\",\"url\":\"https://www.jobbcoach.ai/artiklar/map-test-personlighetstest\",\"worksFor\":{\"@type\":\"Organization\",\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"],\"url\":\"https://www.jobbcoach.ai\"}},\"datePublished\":\"2026-09-23T00:00:00.000Z\",\"description\":\"MAP-testet från Assessio har 200 påståenden och ingen tidsgräns. Se vad de fem faktorerna mäter, exempel på påståenden och vad arbetsgivaren ser efteråt.\",\"hasPart\":[{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/map-test-personlighetstest\"},\"name\":\"Vad MAP mäter: fem faktorer och 25 delskalor\",\"url\":\"https://www.jobbcoach.ai/artiklar/map-test-personlighetstest#vad-map-mater-fem-faktorer-och-25-delskalor\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/map-test-personlighetstest\"},\"name\":\"MAP och MAP Essence: två versioner\",\"url\":\"https://www.jobbcoach.ai/artiklar/map-test-personlighetstest#map-och-map-essence-tva-versioner\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/map-test-personlighetstest\"},\"name\":\"Exempel på påståenden i MAP-stil\",\"url\":\"https://www.jobbcoach.ai/artiklar/map-test-personlighetstest#exempel-pa-pastaenden-i-map-stil\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/map-test-personlighetstest\"},\"name\":\"Hur svarar man på MAP-testet?\",\"url\":\"https://www.jobbcoach.ai/artiklar/map-test-personlighetstest#hur-svarar-man-pa-map-testet\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/map-test-personlighetstest\"},\"name\":\"Vad arbetsgivaren ser, och vad du får tillbaka\",\"url\":\"https://www.jobbcoach.ai/artiklar/map-test-personlighetstest#vad-arbetsgivaren-ser-och-vad-du-far-tillbaka\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/map-test-personlighetstest\"},\"name\":\"Går det att göra MAP-testet gratis?\",\"url\":\"https://www.jobbcoach.ai/artiklar/map-test-personlighetstest#gar-det-att-gora-map-testet-gratis\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/map-test-personlighetstest\"},\"name\":\"Vanliga missförstånd om MAP\",\"url\":\"https://www.jobbcoach.ai/artiklar/map-test-personlighetstest#vanliga-missforstand-om-map\"}],\"headline\":\"MAP-test: så fungerar Assessios personlighetstest och så svarar du\",\"image\":{\"@type\":\"ImageObject\",\"height\":1024,\"url\":\"https://www.jobbcoach.ai/images/artiklar/map-test-personlighetstest-v2.webp\",\"width\":1536},\"inLanguage\":\"sv-SE\",\"keywords\":\"map test, personlighetstest map, map personlighetstest, map test gratis, map test exempel, assessio personlighetstest, femfaktormodellen\",\"mainEntityOfPage\":{\"@id\":\"https://www.jobbcoach.ai/artiklar/map-test-personlighetstest\",\"@type\":\"WebPage\"},\"publisher\":{\"@type\":\"Organization\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://www.jobbcoach.ai/images/logo-cvbrev-600x60.png\"},\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"]},\"speakable\":{\"@type\":\"SpeakableSpecification\",\"cssSelector\":[\"h1\",\"h2\",\".article-content\"]},\"url\":\"https://www.jobbcoach.ai/artiklar/map-test-personlighetstest\",\"wordCount\":2128}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai\",\"name\":\"Hem\",\"position\":1},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar\",\"name\":\"Artiklar\",\"position\":2},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar/map-test-personlighetstest\",\"name\":\"MAP-test: så fungerar Assessios personlighetstest och så svarar du\",\"position\":3}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"MAP är ett personlighetstest från svenska Assessio som används vid rekrytering och utveckling av personal. Det bygger på femfaktormodellen och mäter fem huvudskalor med totalt 25 delskalor. Du tar ställning till påståenden om hur väl de stämmer in på dig, och resultatet jämförs med en normgrupp och med en kravprofil för rollen.\"},\"name\":\"Vad är MAP-testet?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Hela MAP har ingen tidsgräns. Assessios hjälpcenter anger att det tar cirka 20 till 40 minuter, och i Assessios egen genomgång av testet består det av 200 påståenden. Den kortare varianten MAP Essence har 55 påståenden, tar enligt Assessio oftast under tio minuter och används ofta tidigt i urval med många sökande.\"},\"name\":\"Hur lång tid tar MAP-testet?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Du kan försöka svara som du tror att arbetsgivaren vill, men det lönar sig sällan. Assessio skriver att det inte finns någon fördel med att vara oärlig eller fundera för mycket på hur du förväntas svara. Rätt profil beror på rollen, och en tillrättalagd profil gör intervjun och de första månaderna svårare, eftersom du förväntas vara den personen.\"},\"name\":\"Kan man fuska på MAP-testet?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Själva MAP går inte att göra fritt, det skickas ut av arbetsgivare som har licens hos Assessio. Du kan däremot öva på formatet gratis med ett annat personlighetstest som bygger på samma femfaktormodell, till exempel det hos oss, så att du vet hur påståendena känns innan det skarpa testet.\"},\"name\":\"Går det att göra MAP-testet gratis?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Arbetsgivaren ser din profil på de fem faktorerna och, beroende på rapport, delskalorna. Resultatet jämförs med en normgrupp och matchas mot en kravprofil för rollen. Du får själv automatisk återkoppling efter testet. Assessio skriver att resultatet inte kan återanvändas hos en annan arbetsgivare, av dataskyddsskäl enligt GDPR.\"},\"name\":\"Vad ser arbetsgivaren av mitt MAP-resultat?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"MAP Essence är en kortare version som bygger på ett urval av frågorna i MAP. Den har 55 påståenden, tar oftast under tio minuter och mäter fem dimensioner: utåtriktning, social stil, samvetsgrannhet, stabilitet och öppenhet. Arbetsgivaren kan lägga på algoritmer för integritet och serviceförmåga. Den används ofta i handel, lager, sälj och produktion.\"},\"name\":\"Vad är skillnaden mellan MAP och MAP Essence?\"}]}"
+    ],
+    "forstaBild": {
+      "src": "/images/jobbcoach/Helena.webp",
+      "alt": "Helena Andersson - Senior Karriärcoach"
+    },
+    "bilder": [
+      {
+        "src": "/images/jobbcoach/Helena.webp",
+        "alt": "Helena Andersson - Senior Karriärcoach"
+      },
+      {
+        "src": "/images/artiklar/map-test-personlighetstest-v2.webp",
+        "alt": "Påstående i ett personlighetstest med skala 1 till 5, bredvid hur MAP-testet görs"
+      },
+      {
+        "src": "/images/jobbcoach/Helena.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/personlighetstest-jobb-guide-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/alva-labs-logiktest-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/deduktivt-induktivt-test-v2.webp",
+        "alt": ""
+      }
+    ],
+    "faq": [
+      "Innehåll i guiden",
+      "Vad är MAP-testet?",
+      "Hur lång tid tar MAP-testet?",
+      "Kan man fuska på MAP-testet?",
+      "Går det att göra MAP-testet gratis?",
+      "Vad ser arbetsgivaren av mitt MAP-resultat?",
+      "Vad är skillnaden mellan MAP och MAP Essence?",
+      "ld: Vad är MAP-testet?",
+      "ld: Hur lång tid tar MAP-testet?",
+      "ld: Kan man fuska på MAP-testet?",
+      "ld: Går det att göra MAP-testet gratis?",
+      "ld: Vad ser arbetsgivaren av mitt MAP-resultat?",
+      "ld: Vad är skillnaden mellan MAP och MAP Essence?"
+    ],
+    "ord": 2373
+  },
+  {
+    "path": "/artiklar/personlighetstest-jobb-guide",
+    "status": 200,
+    "h1": [
+      "Personlighetstest vid rekrytering: så fungerar de och varför du ska svara ärligt"
+    ],
+    "title": "Personlighetstest vid rekrytering: 10 exempel och Big Five",
+    "description": "Personlighetstest vid rekrytering mäter passning, inte rätt eller fel. Se tio exempelpåståenden, hur de tolkas i Big Five och varför ärliga svar lönar sig.",
+    "canonical": "https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide",
+    "ogImage": "https://www.jobbcoach.ai/images/artiklar/personlighetstest-jobb-guide-v2-og.jpg",
+    "robots": "index, follow, max-image-preview:large",
+    "rubriker": [
+      {
+        "tag": "h3",
+        "id": "",
+        "text": "Linda Eriksson"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Snabbsvar: hur funkar ett personlighetstest vid jobbansökan?"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-ett-personlighetstest-mater",
+        "text": "Vad ett personlighetstest mäter"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-de-fem-dimensionerna-betyder-for-olika-roller",
+        "text": "Vad de fem dimensionerna betyder för olika roller"
+      },
+      {
+        "tag": "h2",
+        "id": "exempel-pa-fragor-i-ett-personlighetstest-vid-rekrytering",
+        "text": "Exempel på frågor i ett personlighetstest vid rekrytering"
+      },
+      {
+        "tag": "h3",
+        "id": "sa-tolkas-svaren",
+        "text": "Så tolkas svaren"
+      },
+      {
+        "tag": "h2",
+        "id": "vanliga-personlighetstest-i-svensk-rekrytering",
+        "text": "Vanliga personlighetstest i svensk rekrytering"
+      },
+      {
+        "tag": "h2",
+        "id": "big-five-mot-typtester-en-viktig-skillnad",
+        "text": "Big Five mot typtester: en viktig skillnad"
+      },
+      {
+        "tag": "h2",
+        "id": "varfor-du-ska-svara-arligt",
+        "text": "Varför du ska svara ärligt"
+      },
+      {
+        "tag": "h2",
+        "id": "hur-ska-man-svara-pa-ett-personlighetstest",
+        "text": "Hur ska man svara på ett personlighetstest?"
+      },
+      {
+        "tag": "h2",
+        "id": "hur-mycket-sager-ett-personlighetstest-egentligen",
+        "text": "Hur mycket säger ett personlighetstest egentligen?"
+      },
+      {
+        "tag": "h2",
+        "id": "sa-forbereder-du-dig-pa-ratt-satt",
+        "text": "Så förbereder du dig på rätt sätt"
+      },
+      {
+        "tag": "h2",
+        "id": "vanliga-missuppfattningar",
+        "text": "Vanliga missuppfattningar"
+      },
+      {
+        "tag": "h2",
+        "id": "testet-ar-en-pusselbit",
+        "text": "Testet är en pusselbit"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Vanliga Frågor (FAQ)"
+      }
+    ],
+    "lankar": [
+      "#big-five-mot-typtester-en-viktig-skillnad",
+      "#big-five-mot-typtester-en-viktig-skillnad",
+      "#exempel-pa-fragor-i-ett-personlighetstest-vid-rekrytering",
+      "#exempel-pa-fragor-i-ett-personlighetstest-vid-rekrytering",
+      "#hur-mycket-sager-ett-personlighetstest-egentligen",
+      "#hur-mycket-sager-ett-personlighetstest-egentligen",
+      "#hur-ska-man-svara-pa-ett-personlighetstest",
+      "#hur-ska-man-svara-pa-ett-personlighetstest",
+      "#sa-forbereder-du-dig-pa-ratt-satt",
+      "#sa-forbereder-du-dig-pa-ratt-satt",
+      "#testet-ar-en-pusselbit",
+      "#testet-ar-en-pusselbit",
+      "#vad-de-fem-dimensionerna-betyder-for-olika-roller",
+      "#vad-de-fem-dimensionerna-betyder-for-olika-roller",
+      "#vad-ett-personlighetstest-mater",
+      "#vad-ett-personlighetstest-mater",
+      "#vad-ett-personlighetstest-mater",
+      "#vanliga-missuppfattningar",
+      "#vanliga-missuppfattningar",
+      "#vanliga-personlighetstest-i-svensk-rekrytering",
+      "#vanliga-personlighetstest-i-svensk-rekrytering",
+      "#varfor-du-ska-svara-arligt",
+      "#varfor-du-ska-svara-arligt",
+      "/",
+      "/artiklar",
+      "/artiklar",
+      "/artiklar/alva-labs-logiktest",
+      "/artiklar/alva-labs-personlighetstest",
+      "/artiklar/arbetsintervju-guide",
+      "/artiklar/arbetspsykologiska-tester",
+      "/artiklar/arbetspsykologiska-tester",
+      "/artiklar/bild-i-cv-ja-eller-nej",
+      "/artiklar/hur-ska-ett-cv-se-ut",
+      "/artiklar/kompetensbaserad-intervju-star-metoden",
+      "/artiklar/kompetensbaserad-intervju-star-metoden",
+      "/artiklar/logiska-tester",
+      "/artiklar/map-test-personlighetstest",
+      "/artiklar/map-test-personlighetstest",
+      "/artiklar/map-test-personlighetstest",
+      "/artiklar/map-test-personlighetstest",
+      "/artiklar/nervos-infor-intervju-tips",
+      "/artiklar/personligt-brev-pa-engelska",
+      "/artiklar/skriva-personligt-brev-guide",
+      "/artiklar/styrkor-svagheter-intervju",
+      "/artiklar?tag=big five test",
+      "/artiklar?tag=disc test jobb",
+      "/artiklar?tag=femfaktormodellen",
+      "/artiklar?tag=personlighetstest",
+      "/artiklar?tag=personlighetstest gratis",
+      "/artiklar?tag=personlighetstest jobb",
+      "/artiklar?tag=personlighetstest rekrytering",
+      "/artiklar?tag=personlighetstest rekrytering exempel",
+      "/artiklar?tag=personlighetstester",
+      "/cv-mallar",
+      "/integritetspolicy#cookies",
+      "/priser",
+      "/priser",
+      "/skapa-brev/start",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbmatchning",
+      "/verktyg/personlighetstest",
+      "/verktyg/personlighetstest",
+      "/verktyg/personlighetstest",
+      "/verktyg/rekryteringstester",
+      "/verktyg/rekryteringstester",
+      "/verktyg/rekryteringstester",
+      "/verktyg/rekryteringstester",
+      "/verktyg/rekryteringstester",
+      "/verktyg/rekryteringstester",
+      "/verktyg/rekryteringstester",
+      "/verktyg/rekryteringstester",
+      "/verktyg/rekryteringstester",
+      "/verktyg/rekryteringstester/prova",
+      "/verktyg/rekryteringstester/prova",
+      "/verktyg/rekryteringstester/prova"
+    ],
+    "ramLankar": [
+      "/",
+      "/anvandarvillkor",
+      "/artiklar",
+      "/cv-exempel",
+      "/cv-mallar",
+      "/cv-mallar#yrken",
+      "/exempel",
+      "/for-rekryterare",
+      "/for-rekryterare/insikter",
+      "/funktioner",
+      "/hjalpcenter",
+      "/integritetspolicy",
+      "/integritetspolicy#cookies",
+      "/jobbkartan",
+      "/kontakt",
+      "/om-oss",
+      "/personligt-brev-exempel",
+      "/priser",
+      "/rakna-ut",
+      "/verktyg/bli-upptackt",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/linkedin-optimering",
+      "/verktyg/personlighetstest",
+      "/verktyg/personligt-brev",
+      "/verktyg/rekryteringstester",
+      "/verktyg/skapa-cv",
+      "/verktyg/sokta-tjanster"
+    ],
+    "jsonLd": [
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"articleSection\":\"Career Advice\",\"author\":{\"@id\":\"https://www.jobbcoach.ai/authors/linda\",\"@type\":\"Person\",\"description\":\"Senior rekryteringskonsult med omfattande erfarenhet från executive search och talangförvärv. Inriktad på kompetensbaserad rekrytering och strategisk employer branding inom den svenska marknaden.\",\"image\":{\"@type\":\"ImageObject\",\"height\":200,\"url\":\"https://www.jobbcoach.ai/images/jobbcoach/Linda.webp\",\"width\":200},\"jobTitle\":\"Chefsrekryterare & Employer Branding Expert\",\"knowsAbout\":[\"Executive Search\",\"Kompetensbaserad rekrytering\",\"Förhandlingsstrategier\",\"Employer Branding\"],\"name\":\"Linda Eriksson\",\"url\":\"https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide\",\"worksFor\":{\"@type\":\"Organization\",\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"],\"url\":\"https://www.jobbcoach.ai\"}},\"datePublished\":\"2026-06-17T00:00:00.000Z\",\"description\":\"Personlighetstest vid rekrytering mäter passning, inte rätt eller fel. Se tio exempelpåståenden, hur de tolkas i Big Five och varför ärliga svar lönar sig.\",\"hasPart\":[{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide\"},\"name\":\"Vad ett personlighetstest mäter\",\"url\":\"https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide#vad-ett-personlighetstest-mater\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide\"},\"name\":\"Vad de fem dimensionerna betyder för olika roller\",\"url\":\"https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide#vad-de-fem-dimensionerna-betyder-for-olika-roller\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide\"},\"name\":\"Exempel på frågor i ett personlighetstest vid rekrytering\",\"url\":\"https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide#exempel-pa-fragor-i-ett-personlighetstest-vid-rekrytering\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide\"},\"name\":\"Vanliga personlighetstest i svensk rekrytering\",\"url\":\"https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide#vanliga-personlighetstest-i-svensk-rekrytering\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide\"},\"name\":\"Big Five mot typtester: en viktig skillnad\",\"url\":\"https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide#big-five-mot-typtester-en-viktig-skillnad\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide\"},\"name\":\"Varför du ska svara ärligt\",\"url\":\"https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide#varfor-du-ska-svara-arligt\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide\"},\"name\":\"Hur ska man svara på ett personlighetstest?\",\"url\":\"https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide#hur-ska-man-svara-pa-ett-personlighetstest\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide\"},\"name\":\"Hur mycket säger ett personlighetstest egentligen?\",\"url\":\"https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide#hur-mycket-sager-ett-personlighetstest-egentligen\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide\"},\"name\":\"Så förbereder du dig på rätt sätt\",\"url\":\"https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide#sa-forbereder-du-dig-pa-ratt-satt\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide\"},\"name\":\"Vanliga missuppfattningar\",\"url\":\"https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide#vanliga-missuppfattningar\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide\"},\"name\":\"Testet är en pusselbit\",\"url\":\"https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide#testet-ar-en-pusselbit\"}],\"headline\":\"Personlighetstest vid rekrytering: så fungerar de och varför du ska svara ärligt\",\"image\":{\"@type\":\"ImageObject\",\"height\":1024,\"url\":\"https://www.jobbcoach.ai/images/artiklar/personlighetstest-jobb-guide-v2.webp\",\"width\":1536},\"inLanguage\":\"sv-SE\",\"keywords\":\"personlighetstest jobb, personlighetstest rekrytering, personlighetstest rekrytering exempel, personlighetstester, personlighetstest, big five test, femfaktormodellen, disc test jobb, personlighetstest gratis\",\"mainEntityOfPage\":{\"@id\":\"https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide\",\"@type\":\"WebPage\"},\"publisher\":{\"@type\":\"Organization\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://www.jobbcoach.ai/images/logo-cvbrev-600x60.png\"},\"name\":\"jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\"]},\"speakable\":{\"@type\":\"SpeakableSpecification\",\"cssSelector\":[\"h1\",\"h2\",\".article-content\"]},\"url\":\"https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide\",\"wordCount\":3836}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai\",\"name\":\"Hem\",\"position\":1},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar\",\"name\":\"Artiklar\",\"position\":2},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar/personlighetstest-jobb-guide\",\"name\":\"Personlighetstest vid rekrytering: så fungerar de och varför du ska svara ärligt\",\"position\":3}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"De seriösa testerna bygger på femfaktormodellen, även kallad Big Five, som enligt Akavia är den vetenskapligt accepterade standarden. Den mäter fem dimensioner: öppenhet, samvetsgrannhet, extraversion, tillmötesgående och neuroticism. Testet bedömer hur mycket eller lite du har av varje egenskap, för att se hur du sannolikt fungerar i rollen och i företagskulturen. Det finns inga rätt eller fel svar, bara grader av passning.\"},\"name\":\"Vad mäter ett personlighetstest vid rekrytering?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Du tar ställning till korta påståenden om hur du brukar vara, till exempel 'Jag dubbelkollar siffrorna innan jag skickar iväg en rapport', och markerar hur väl de stämmer på en skala från stämmer inte alls till stämmer helt. Ofta är ungefär hälften av påståendena omvända, och samma egenskap mäts med flera formuleringar så att testet kan se om du svarar konsekvent.\"},\"name\":\"Hur ser frågorna ut i ett personlighetstest?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Du bör låta bli, och det är svårare än det låter. Akavia påpekar att personlighetstester ofta har en inbyggd indikator som upptäcker inkonsekventa eller överdrivet enhetliga svar. Försöker du svara som den perfekta kandidaten blir mönstret oftast misstänkt och resultatet flaggas som otillförlitligt, vilket är värre än ett ärligt men icke-optimalt svar. Dessutom vinner du i bästa fall en roll som inte passar dig.\"},\"name\":\"Kan man fuska på ett personlighetstest?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Femfaktormodellen mäter egenskaper på en skala och har starkt vetenskapligt stöd. Typtester som DISC och MBTI placerar dig i en kategori eller bokstavskombination. Akavia citerar professor Magnus Lindwall: om resultatet blir en typ har det inte särskilt mycket med vetenskap att göra. Typtester kan kännas underhållande men skapar en illusion av kunskap som saknar vetenskaplig grund. Lita mest på test som ger dig grader, inte en etikett.\"},\"name\":\"Vad är skillnaden mellan Big Five och DISC eller MBTI?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Undersök testtypen i förväg och läs in dig på rollen så att du förstår vilka egenskaper som är relevanta. Akavia rekommenderar att man övar på motsvarande test online, undviker att vara hungrig eller överkoffeinerad, och frågar rekryteraren hur resultatet används. Men förbered dig för att svara ärligt och konsekvent, inte för att gissa rätt svar. Det finns inget facit att plugga in.\"},\"name\":\"Hur förbereder man sig för ett personlighetstest?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Väl utformade test är ofta mer objektiva än en intervju, eftersom alla bedöms på samma sätt, och Akavia skriver att valideringen i personlighetstest ofta är bättre än i intervjuer. De mest pålitliga testerna är certifierade av DNV och bygger på femfaktormodellen. Men testet bör inte stå ensamt: Akavia rekommenderar att resultatet används som grund för ett samtal, och skriver att det blir ännu bättre om man också tar in arbetsprov.\"},\"name\":\"Är personlighetstest rättvist?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Inte i betydelsen att svara fel, eftersom det inte finns några rätta svar. Alva Labs skriver att höga värden på en skala inte är bättre än låga, och Assessio att rekryteraren letar efter beteenden som fungerar i just den rollen. Det som kan hända är att din profil passar rollen sämre än någon annans, eller att svar som ser tillrättalagda ut flaggas som opålitliga. Det första handlar om passning, inte om hur bra du är. Det andra undviker du genom att svara ärligt.\"},\"name\":\"Kan man misslyckas på ett personlighetstest?\"}]}"
+    ],
+    "forstaBild": {
+      "src": "/images/jobbcoach/Linda.webp",
+      "alt": "Linda Eriksson - Chefsrekryterare & Employer Branding Expert"
+    },
+    "bilder": [
+      {
+        "src": "/images/jobbcoach/Linda.webp",
+        "alt": "Linda Eriksson - Chefsrekryterare & Employer Branding Expert"
+      },
+      {
+        "src": "/images/artiklar/personlighetstest-jobb-guide-v2.webp",
+        "alt": "Påstående i ett personlighetstest för jobb med skala 1 till 5, bredvid vad testet mäter"
+      },
+      {
+        "src": "/images/jobbcoach/Linda.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/alva-labs-personlighetstest-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/arbetspsykologiska-tester-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/map-test-personlighetstest-v2.webp",
+        "alt": ""
+      }
+    ],
+    "faq": [
+      "Innehåll i guiden",
+      "Vad mäter ett personlighetstest vid rekrytering?",
+      "Hur ser frågorna ut i ett personlighetstest?",
+      "Kan man fuska på ett personlighetstest?",
+      "Vad är skillnaden mellan Big Five och DISC eller MBTI?",
+      "Hur förbereder man sig för ett personlighetstest?",
+      "Är personlighetstest rättvist?",
+      "Kan man misslyckas på ett personlighetstest?",
+      "ld: Vad mäter ett personlighetstest vid rekrytering?",
+      "ld: Hur ser frågorna ut i ett personlighetstest?",
+      "ld: Kan man fuska på ett personlighetstest?",
+      "ld: Vad är skillnaden mellan Big Five och DISC eller MBTI?",
+      "ld: Hur förbereder man sig för ett personlighetstest?",
+      "ld: Är personlighetstest rättvist?",
+      "ld: Kan man misslyckas på ett personlighetstest?"
+    ],
+    "ord": 4039
+  }
+]
