@@ -1,6 +1,6 @@
 /**
  * En liten Supabase-dubbel för tester av personlighetsflödet: tabeller som
- * arrayer, filtren eq, is, not(…, 'is', null), order, limit, range och
+ * arrayer, filtren eq, in, is, not(…, 'is', null), order, limit, range och
  * single/maybeSingle, samt insert och update. Inget annat.
  */
 
@@ -44,6 +44,7 @@ export function fejkDb(tabeller: Record<string, Rad[]>) {
       insert: (p: Rad) => ((op = 'insert'), (payload = p), b),
       update: (p: Rad) => ((op = 'update'), (payload = p), b),
       eq: (k: string, v: unknown) => (filter.push((r) => r[k] === v), b),
+      in: (k: string, v: unknown[]) => (filter.push((r) => v.includes(r[k])), b),
       is: (k: string, v: unknown) => (filter.push((r) => (r[k] ?? null) === v), b),
       not: (k: string, _op: string, v: unknown) => (filter.push((r) => (r[k] ?? null) !== v), b),
       order: (k: string, o?: { ascending?: boolean }) => ((ordning = { k, asc: o?.ascending !== false }), b),

@@ -33,7 +33,12 @@ import { useDashboardData } from '@/contexts/DashboardDataContext'
 import { scopeHasFeature } from '@/lib/access/features'
 import { capture } from '@/lib/analytics/events'
 import type { PersonlighetStartlage } from '@/lib/personalityTest/sparade.server'
-import PersonalityProfileCard from './PersonalityProfileCard'
+import { Svar3 } from '@/components/personlighet/kort/PersonlighetsKort'
+import H4bBild from '@/components/personlighet/kort/H4bBild'
+import { IkonPdf, LofteIllustration } from '@/components/personlighet/resultat/Bilder'
+import { EXEMPEL_RAPPORT_HREF } from '@/components/personlighet/kort/lankar'
+import { minuterOrd } from '@/components/tester-v4/tester/copy'
+import { paketKort } from '@/lib/plans/plans'
 import { PERSONLIGHET_START as C } from './personlighet-start-copy'
 import { testPaths, type TestConfig } from '@/app/dashboard/tester/testConfig'
 
@@ -176,21 +181,77 @@ export default function PersonalityHubPage({
     felRad ?? kvarRad
   )
 
+  // H4b: Fördjupat låst. Väggen utan regler med skissens bild, löftena i det
+  // lyfta kortet. PaywallCard i ett omslag, så att knappen står i kortet och
+  // inte delas ut i en fot (skissen H4b).
+  const h4b = !grund && last
+  const yrken = startlage?.yrken ?? null
+  const H = C.h4b
+  const h4bKort = h4b ? (
+    <div>
+      <PaywallCard
+        variant="testniva"
+        utseende="personlighet"
+        testTyp="personlighet"
+        feature={kravs ?? undefined}
+        scope={scope}
+        track={track}
+        plats="personlighet_start"
+        matYta="personlighet_start"
+        matning={{ test_kind: 'personlighet', lage: 'personlighet' }}
+        personlighet={{
+          loften: (
+            <ul className="pers-h4b-loften" data-loften="">
+              <li>
+                <LofteIllustration bild="fraga" />
+                <div>
+                  <b>{H.lofte1.titel}</b>
+                  <span>{H.lofte1.text}</span>
+                </div>
+              </li>
+              {yrken?.visa ? (
+                <li>
+                  <LofteIllustration bild="yrken" />
+                  <div>
+                    <b>{H.lofte2(yrken.antal)}</b>
+                  </div>
+                </li>
+              ) : null}
+              <li>
+                <LofteIllustration bild="rapport" />
+                <div>
+                  <b>{H.lofte5.titel}</b>
+                  <span>{H.lofte5.text}</span>
+                </div>
+              </li>
+            </ul>
+          ),
+          knapp: H.knapp,
+          ingar: H.ingar,
+          exempel: { href: EXEMPEL_RAPPORT_HREF, text: H.exempel, ikon: <IkonPdf /> },
+        }}
+      />
+    </div>
+  ) : null
+
   return (
     <Startskarm
       inline
       topprad={<Topprad />}
       bas={{ test_kind: 'personlighet', lage: 'personlighet', niva: config.level, format: null }}
-      eyebrow={b3 ? C.b3.eyebrow : grund ? C.eyebrow : 'Personlighet'}
-      rubrik={b3 ? C.b3.rubrik : config.title}
-      formatrad={b3 ? C.b3.under : null}
+      eyebrow={b3 ? C.b3.eyebrow : grund ? C.eyebrow : h4b ? H.eyebrow(paketKort()) : C.eyebrowFordjupat}
+      rubrik={b3 ? C.b3.rubrik : h4b ? H.rubrik : config.title}
+      formatrad={b3 ? C.b3.under : h4b ? H.ingress(config.totalQuestions, minuterOrd(config.minutes), paketKort()) : null}
       scen="personlighet"
+      vaggBild={h4b ? <H4bBild /> : undefined}
       rita={!pagaende && !last}
-      regler={regler}
+      regler={h4b ? null : regler}
       sparrad={sparrad}
       fortsattTillganglig={Boolean(pagaende) || Boolean(franSnabbtest)}
       sparr={
-        last ? (
+        h4b ? (
+          h4bKort
+        ) : last ? (
           <PaywallCard variant="testniva" testTyp="personlighet" feature={kravs ?? undefined} scope={scope} track={track} plats="testniva" matning={{ test_kind: 'personlighet', lage: 'personlighet' }} />
         ) : null
       }
@@ -208,11 +269,10 @@ export default function PersonalityHubPage({
         <div className="w-full max-w-3xl space-y-4 pb-8">
           {last ? (
             <p className="text-sm text-ink-2">
-              Du kan börja med{' '}
               <Link href={testPaths.hub('personlighet-grund')} className="font-medium text-ink-1 underline underline-offset-4">
-                grundtestet
+                {H.grund}
               </Link>{' '}
-              gratis.
+              {H.grundRad}
             </p>
           ) : null}
           {gammalt ? (
@@ -229,15 +289,19 @@ export default function PersonalityHubPage({
               </div>
             </section>
           ) : null}
-          {!last && !franSnabbtest && senaste?.scores ? (
-            <PersonalityProfileCard
-              scores={senaste.scores}
-              lastCompletedAt={senaste.completed_at}
-              attempts={forsok.length}
-              resultsHref={testPaths.results(config.slug, senaste.id)}
-            />
+          {!last && !franSnabbtest && senaste ? (
+            <section className="pers-pk" aria-labelledby="pers-senaste" data-senaste-profil="">
+              <div className="pers-pk-namn">
+                <b id="pers-senaste">{C.senaste}</b>
+                <span>{svensktDatum(senaste.completed_at)}</span>
+              </div>
+              {startlage?.svar ? <Svar3 svar={startlage.svar} /> : null}
+              <Link href={testPaths.results(config.slug, senaste.id)} className="pers-knapp-vit">
+                {C.seProfil}
+              </Link>
+            </section>
           ) : null}
-          {franSnabbtest ? null : (
+          {franSnabbtest || h4b ? null : (
             <section className="rounded-xl border border-kant bg-papper p-4 sm:p-5">
               <h2 className="text-kort text-ink-1">Så läser du din profil</h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-2">{config.levelBlurb}</p>

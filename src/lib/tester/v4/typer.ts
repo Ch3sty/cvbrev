@@ -10,6 +10,7 @@
 
 import type { Dag } from '@/lib/traning/datum';
 import type { Deltyp, MittTest } from '@/lib/traning/mittTest';
+import type { PersonlighetKort } from '@/lib/personlighet/kort';
 
 export type { Dag } from '@/lib/traning/datum';
 
@@ -253,7 +254,8 @@ export interface TesterV4Data {
   gratis: Gratislage;
   dagsmal: DagsmalLage;
   fortsatt: Fortsatt | null;
-  personlighet: { gjord: boolean; href: string };
+  /** P4 (docs/plan-personlighet-resultat-2026-12.md): kortet i tre lägen, bara det gratiskontot redan ser. */
+  personlighet: { gjord: boolean; href: string; kort: PersonlighetKort };
   /** För Betalvagg. */
   paket: Paketinfo;
   /**

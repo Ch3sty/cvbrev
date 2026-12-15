@@ -111,11 +111,15 @@ export const HEM_V4 = {
     tranatIgar: 'Tränat i går',
     nivakoll: (dag: string) => `Nivåkoll ${dag}`,
     nivatest: (dag: string) => `Nivåtest ${dag}`,
-    personlighet: 'Personlighet',
+    personlighet: 'Personlighets­test',
     personlighetRad: 'Inga rätta svar, ingen nivå',
     personlighetKort: 'Ingen nivå',
-    personlighetGor: 'Gör profilen',
-    personlighetGjord: 'Se profilen',
+    personlighetGor: 'Gör snabbtestet',
+    personlighetGjord: 'Se din profil',
+    /** P4: personlighetens läge i rutan, samma lägen som kortet på testsidan. */
+    personlighetProv: { kort: '20 av 50', rad: 'Snabbtestet klart, 20 av 50' },
+    personlighetPagar: (b: number, a: number) => ({ kort: `${b} av ${a}`, rad: `Påbörjat, ${b} av ${a}` }),
+    personlighetFortsatt: 'Fortsätt',
   },
   /** Ingångskortet Din utveckling. */
   ingangUtv: {

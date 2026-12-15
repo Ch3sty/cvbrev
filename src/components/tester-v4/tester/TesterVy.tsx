@@ -34,7 +34,8 @@ import { LasProvider } from './LasKontext'
 import TypMenyPanel from './TypMenyPanel'
 import { TESTER } from './copy'
 import SattAttOva from '@/components/tester-v4/omgang3/SattAttOva'
-import TypKort3, { PersonlighetKort3 } from '@/components/tester-v4/omgang3/TypKort3'
+import TypKort3 from '@/components/tester-v4/omgang3/TypKort3'
+import PersonlighetsKort from '@/components/personlighet/kort/PersonlighetsKort'
 import { Lucka, Matare3, matareEtikett, TypBrade, VantarChip } from '@/components/tester-v4/omgang3/delar'
 import { kvarTillProvet, tal1, ZON_TEXT, zonFor } from '@/components/tester-v4/omgang3/matt'
 
@@ -260,10 +261,15 @@ export default function TesterVy({
               <p className="t3-sektion-not hidden xl:block">Det mörkare fältet i mätaren är provens nivå.</p>
             </div>
             <div className="t3-typer">
-              {utanforPlan.map((k) => (
+              {/* Personlighetskortet (P4, skissen H1 och H5): hela raden, efter
+                  rutnätets första rad på telefonen och sist från 768 px. */}
+              {utanforPlan.slice(0, 2).map((k) => (
                 <TypKort3 key={k.id} kort={k} planNamn={plan?.namn ?? null} vald={oppen === k.id} onOppna={oppna} />
               ))}
-              <PersonlighetKort3 gjord={data.personlighet.gjord} href={data.personlighet.href} />
+              <PersonlighetsKort kort={data.personlighet.kort} premium={data.gratis.premium} />
+              {utanforPlan.slice(2).map((k) => (
+                <TypKort3 key={k.id} kort={k} planNamn={plan?.namn ?? null} vald={oppen === k.id} onOppna={oppna} />
+              ))}
             </div>
           </section>
           <GratisRad gratis={data.gratis} />

@@ -27,6 +27,8 @@ import { foreslagetOvningsprov } from './bana';
 import { dagsmalLage } from './dagsmal';
 import { byggGratislage } from './gratis';
 import { planensOvningsprovHref } from './hintar';
+import { lasPersonlighetKort } from '@/lib/personlighet/kort.server';
+import { KORT_NY } from '@/lib/personlighet/kort';
 import { byggTesterV4, byggUtvecklingV4, type ModellIn, type TypUnderlag } from './modell';
 import { svagasteMonster, tempoForSessioner, tempoRakning, MONSTER_DAGAR } from './monster';
 import { byggPunkter, klassa, PUNKT_TEST_TYPER, type NivapunktRad, type SessionRad } from './punkter';
@@ -135,12 +137,6 @@ async function lasSteg2Nivatest(admin: Klient, userId: string): Promise<SessionR
   return (data ?? []) as SessionRad[];
 }
 
-async function lasPersonlighet(admin: Klient, userId: string): Promise<boolean> {
-  const { data, error } = await admin.from('personality_test_sessions').select('id').eq('user_id', userId).not('completed_at', 'is', null).limit(1);
-  if (error) throw error;
-  return (data ?? []).length > 0;
-}
-
 /** PlanV4 ur motorns plan. Null utan plan eller med bara personlighet. */
 export function planV4(status: Traningsstatus | null, idag: Dag): PlanV4 | null {
   const p = status?.plan;
@@ -197,7 +193,7 @@ export const hamtaUnderlagV4 = cache(async (userId: string): Promise<{ modell: M
     sakert(lasSessioner(admin, userId), [] as SessionRad[], 'sessioner'),
     sakert(lasSvar(admin, userId), [] as SessionRad[], 'svar'),
     sakert(hamtaSummering(userId), null, 'summering'),
-    sakert(lasPersonlighet(admin, userId), false, 'personlighet'),
+    sakert(lasPersonlighetKort(admin, userId), { kort: KORT_NY, gjord: false }, 'personlighet'),
     sakert(kampanjForVisning(userId, kampanjNu()), { kampanj: null, behorig: null }, 'kampanj'),
     sakert(lasSteg2Nivatest(admin, userId), [] as SessionRad[], 'steg2-nivåtest'),
   ]);
@@ -269,7 +265,7 @@ export const hamtaUnderlagV4 = cache(async (userId: string): Promise<{ modell: M
       gratis,
       dagsmal: dagsmalLage({ mal: plan?.dagsmal ?? null, slutforda: slutforda.map((s) => s.completed_at!), idag, provdatum: plan?.provdatum ?? null }),
       aktivaDagar: [...new Set(slutforda.map((s) => dagSthlm(s.completed_at!)))],
-      personlighet: { gjord: personlighet },
+      personlighet: { gjord: personlighet.gjord, kort: personlighet.kort },
       paket: { scope: (paket?.scope as string | null) ?? null, track: (paket?.track as string | null) ?? null, planKey: (paket?.planKey as string | null) ?? null },
       // Fylls av hamtaUtvecklingV4 ur motordatan; Hem och Tester behöver dem inte.
       matrisMonster: null,

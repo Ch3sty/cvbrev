@@ -4,6 +4,7 @@
 // (skissens tal), så att vyerna ser exakt samma form i förhandsvisningen
 // som i produktion. Ren.
 
+import type { PersonlighetKort } from '@/lib/personlighet/kort';
 import { dagarMellan, laggTill, type Dag } from '@/lib/traning/datum';
 import { DELTYP_NAMN } from '@/lib/traning/mittTest';
 import { byggBana } from './bana';
@@ -58,7 +59,8 @@ export interface ModellIn {
   dagsmal: DagsmalLage;
   /** Dagar med minst en slutförd session, för banan. */
   aktivaDagar: readonly Dag[];
-  personlighet: { gjord: boolean };
+  /** P4: kortet i tre lägen (src/lib/personlighet/kort.server.ts). Utan kort: läget inget gjort. */
+  personlighet: { gjord: boolean; kort?: PersonlighetKort };
   paket: Paketinfo;
   matrisMonster: UtvecklingV4Data['matrisMonster'];
   /** Jobbsöket omgång 2 (9 B): förs vidare orört till TesterV4Data. */
@@ -236,7 +238,7 @@ export function byggTesterV4(inp: ModellIn): TesterV4Data {
     gratis: g,
     dagsmal: inp.dagsmal,
     fortsatt,
-    personlighet: { gjord: inp.personlighet.gjord, href: PERSONLIGHET_HREF },
+    personlighet: { gjord: inp.personlighet.gjord, href: PERSONLIGHET_HREF, kort: inp.personlighet.kort ?? { lage: 'ny', gammalt: false } },
     paket: inp.paket,
     kurva: kurvaFor(inp),
     aktivaDagar: [...new Set(inp.aktivaDagar)].filter((d) => d >= laggTill(inp.idag, -13) && d <= inp.idag).sort(),

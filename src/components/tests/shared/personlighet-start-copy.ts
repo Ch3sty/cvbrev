@@ -7,6 +7,8 @@
 export const PERSONLIGHET_START = {
   /** H4: eyebrow säger vilket steg man är på. */
   eyebrow: 'Personlighetstest · steg 2 av 3',
+  /** Fördjupat upplåst: tredje steget. */
+  eyebrowFordjupat: 'Personlighetstest Fördjupat · steg 3 av 3',
   /** B3: direkt efter kontot, när knappen lovade färgen. */
   b3: {
     eyebrow: 'Ditt konto är klart',
@@ -49,4 +51,25 @@ export const PERSONLIGHET_START = {
     text: (datum: string) =>
       `Ditt snabbtest är från ${datum}. Svar som är äldre än 90 dagar räknar vi inte med, så personlighetstestet börjar från början. Resultatet från snabbtestet ligger kvar.`,
   },
+  /**
+   * H4b: Personlighetstest Fördjupat, låst. PaywallCard med löfte 1, 2 och 5
+   * (skissen H4b v7, facit H4b; skissen gäller där de skiljer sig). Paketnamn
+   * och pris ur PLANS, talen ur testConfig och innehållet.
+   */
+  h4b: {
+    eyebrow: (premium: string) => `Personlighetstest Fördjupat · ${premium}`,
+    rubrik: 'Gå förberedd till intervjun',
+    ingress: (antal: number, minuter: string, premium: string) => `${antal} påståenden, ungefär ${minuter} minuter, i ${premium}. När du svarat klart ser du:`,
+    lofte1: { titel: 'Vilka frågor du kan få, och vad rekryteraren vill höra.', text: 'Tio till tretton frågor för din profil, med exempel att ha redo.' },
+    lofte2: (antal: number) => `Var din profil är en styrka, i alla ${antal} yrkesområden hos Arbetsförmedlingen.`,
+    lofte5: { titel: 'En detaljerad rapport om dig.', text: 'Hur du jobbar bäst, var din profil är stark och frågorna med exempel, att spara och läsa igen.' },
+    knapp: 'Gör det fördjupade testet',
+    ingar: (paketMedPris: string) => `Ingår i ${paketMedPris}`,
+    exempel: 'Se ett exempel på rapporten',
+    grund: 'Personlighetstest',
+    grundRad: 'med 50 påståenden ingår i ditt konto.',
+  },
+  /** Läget klar: den senaste profilen i tre korta svar (samma som kortet H3). */
+  senaste: 'Din senaste profil',
+  seProfil: 'Se din profil',
 } as const

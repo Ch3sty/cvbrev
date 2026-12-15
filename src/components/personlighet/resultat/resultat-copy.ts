@@ -23,7 +23,7 @@ export const TESTER_HREF = '/dashboard/tester'
 export const GRUND_HREF = '/dashboard/tester/personlighet-grund'
 export const FORDJUPAT_HREF = '/dashboard/tester/personlighet-avancerad'
 /** Exempelrapporten: publika sidans ankare tills P5:s visning finns (samma som snabbtestet). */
-export const EXEMPEL_RAPPORT_HREF = '/verktyg/personlighetstest#resultatet'
+export { EXEMPEL_RAPPORT_HREF } from '@/components/personlighet/kort/lankar'
 /** Ankaret för Premiumkortet, dit C3b, C4b och nära gräns-raderna leder. */
 export const PREMIUMKORT_ID = 'fordjupat'
 export const FARG_ID = 'din-farg'

@@ -1,5 +1,5 @@
-import { afterEach, describe, expect, it } from 'vitest'
-import { cleanup, render } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { cleanup, fireEvent, render } from '@testing-library/react'
 import { HjalpProvider } from '@/components/hjalp'
 import TestKategori from '../components/TestKategori'
 import { TEST_GROUPS } from '../components/testCatalog'
@@ -105,5 +105,108 @@ describe('testkortets nivåsegment (skiss version 3)', () => {
     )
     expect(getByRole('heading', { level: 2 }).textContent).toBe('Läs tabellen och räkna under tid.')
     expect(container.querySelectorAll('button[aria-haspopup="dialog"]').length).toBe(1)
+  })
+})
+
+/* ------------------------------------------------------------------------
+   P4: personlighetskortet på testsidan i fyra lägen (skissen H1 till H5).
+   Inget gjort, hämtat prov, 50 klart och Premium med 120 klart. Kortet
+   länkar bara inom personlighetstestet (testerna ostört), visar inga tal av
+   100 och inget pris.
+   ------------------------------------------------------------------------ */
+
+const fangat = vi.hoisted(() => [] as unknown[][])
+vi.mock('@/lib/analytics/events', async (orig) => ({
+  ...(await orig<typeof import('@/lib/analytics/events')>()),
+  capture: (...a: unknown[]) => fangat.push(a),
+}))
+
+import PersonlighetsKort from '@/components/personlighet/kort/PersonlighetsKort'
+import { kortSvar, type PersonlighetKort } from '@/lib/personlighet/kort'
+import { sara } from '@/components/personlighet/resultat/__tests__/personer'
+
+const TILLATNA = /^(\/dashboard\/tester\/personlighet-(grund|avancerad)(\/|$)|\/verktyg\/personlighetstest#)/
+
+function kontrollera(container: HTMLElement) {
+  for (const a of container.querySelectorAll('a')) expect(a.getAttribute('href')).toMatch(TILLATNA)
+  expect(container.textContent).not.toMatch(/av 100|\d+ kr|—/)
+}
+
+const klar = (antal: 50 | 120, fordjupatKlar: boolean): PersonlighetKort => ({
+  lage: 'klar',
+  test: antal === 120 ? 'personlighet-avancerad' : 'personlighet-grund',
+  antal,
+  dag: '14 dec',
+  svar: kortSvar(sara(antal)),
+  resultatHref: `/dashboard/tester/personlighet-${antal === 120 ? 'avancerad' : 'grund'}/test/s1/results`,
+  fordjupat: { klar: fordjupatKlar, pagar: null },
+  yrken: { antal: 21, visa: true },
+})
+
+describe('personlighetskortet (P4)', () => {
+  it('H1, inget gjort: frågan, minitrappan och snabbtestet', () => {
+    const { container } = render(<PersonlighetsKort kort={{ lage: 'ny', gammalt: false }} premium={false} />)
+    const kort = container.querySelector('[data-pkort="ny"]')!
+    expect(kort.textContent).toContain('Personlighetstest · inga rätta svar')
+    expect(kort.textContent).toContain('Hur är du på jobbet, och vad ser en rekryterare?')
+    const steg = [...kort.querySelectorAll('[data-steg]')].map((s) => s.getAttribute('data-steg'))
+    expect(steg).toEqual(['nu', 'kommer', 'kommer'])
+    expect(kort.textContent).toContain('20 · 3 min')
+    expect(kort.textContent).toContain('50 · 6 min')
+    expect(kort.textContent).toContain('120 · Premium')
+    expect(kort.querySelector('a')!.getAttribute('href')).toBe('/verktyg/personlighetstest#provet')
+    expect(kort.textContent).toContain('Börja med snabbtestet')
+    kontrollera(container)
+  })
+
+  it('H2, prov hämtat: färgen troligen, 20 av 50 och fortsättningen på 21', () => {
+    const { container } = render(
+      <PersonlighetsKort kort={{ lage: 'fran_snabbtest', farg: 'gron', fargNamn: 'Grön, Lyssnaren', rubrik: 'Troligen omtänksam och eftertänksam', provDag: '12 dec' }} premium={false} />
+    )
+    const kort = container.querySelector('[data-pkort="fran_snabbtest"]')!
+    expect(kort.textContent).toContain('Personlighetstest · pågår')
+    expect(kort.textContent).toContain('Din färg, troligen')
+    expect(kort.textContent).toContain('Grön, Lyssnaren')
+    expect(kort.textContent).toContain('20 av 50')
+    expect(kort.textContent).toContain('ungefär fyra minuter kvar')
+    expect(kort.textContent).toContain('Klart 12 dec')
+    expect(kort.textContent).toContain('21 av 50')
+    const knapp = [...kort.querySelectorAll('a')].at(-1)!
+    expect(knapp.textContent).toContain('Fortsätt på påstående 21')
+    expect(knapp.getAttribute('href')).toBe('/dashboard/tester/personlighet-grund')
+    kontrollera(container)
+  })
+
+  it('H3, 50 klart utan Premium: tre svar, Se din profil, Fördjupat-raden mäts som personlighet_dashboard', () => {
+    fangat.length = 0
+    const { container } = render(<PersonlighetsKort kort={klar(50, false)} premium={false} />)
+    const kort = container.querySelector('[data-pkort="klar"]')!
+    expect(kort.textContent).toContain('Personlighetstest· klart 14 dec')
+    expect(kort.textContent).toContain('Om dig')
+    expect(kort.textContent).toContain('Omtänksam, eftertänksam och strukturerad')
+    expect(kort.textContent).toContain('Grön, Lyssnaren · golden retrievern')
+    expect(kort.textContent).toContain('Kan läsas som någon som håller ihop gruppen.')
+    expect(kort.textContent).toContain('Här är din profil en styrka')
+    expect(kort.querySelector('a.pers-knapp-vit')!.getAttribute('href')).toBe('/dashboard/tester/personlighet-grund/test/s1/results')
+    const rad = kort.querySelector<HTMLAnchorElement>('[data-prisyta="personlighet_dashboard"]')!
+    expect(rad.textContent).toContain('Med Personlighetstest Fördjupat ser du också')
+    expect(rad.textContent).toContain('alla 21 yrkesområden')
+    expect(rad.textContent).toContain('Premium')
+    expect(rad.getAttribute('href')).toBe('/dashboard/tester/personlighet-avancerad')
+    expect(rad.querySelectorAll('svg.pers-lf-ill')).toHaveLength(3)
+    fireEvent.click(rad)
+    expect(fangat.find((a) => a[0] === 'paywall_cta_clicked')?.[1]).toMatchObject({ surface: 'personlighet_dashboard', plats: 'personlighet_dashboard' })
+    kontrollera(container)
+  })
+
+  it('Premium med 120 klart: Personlighetstest Fördjupat, steg 3 klart, ingen Fördjupat-rad', () => {
+    const { container } = render(<PersonlighetsKort kort={klar(120, true)} premium />)
+    const kort = container.querySelector('[data-pkort="klar"]')!
+    expect(kort.textContent).toContain('Personlighetstest Fördjupat')
+    const steg = [...kort.querySelectorAll('[data-steg]')].map((s) => s.getAttribute('data-steg'))
+    expect(steg).toEqual(['klar', 'klar', 'klar'])
+    expect(kort.querySelector('.pers-pk-djupare')).toBeNull()
+    expect(kort.querySelector('[data-prisyta]')).toBeNull()
+    kontrollera(container)
   })
 })

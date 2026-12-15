@@ -17,6 +17,8 @@ import TypSymbol from '@/components/tester-v4/tester/TypSymbol'
 import { GRUND_GRATISRAD } from '@/lib/tester/v4/copy'
 import { TESTER_HREF, menyHref, omattMeta } from '@/lib/tester/v4/rutter'
 import { type NivaLage, type TesterV4Data, type TesttypKort } from '@/lib/tester/v4/typer'
+import { FORDJUPAT_HUB, GRUND_HUB, SNABBTEST_HREF } from '@/components/personlighet/kort/lankar'
+import type { PersonlighetKort } from '@/lib/personlighet/kort'
 import { HEM_V4, talOrd } from './copy'
 import { antalTesttyper, delarText, katalogStatus } from './hemData'
 import { KNAPP_MORK } from './UtvecklingIngang'
@@ -108,23 +110,47 @@ function KatalogKort({ t, data }: { t: TesttypKort; data: TesterV4Data }) {
   )
 }
 
-function PersonlighetKort({ gjord, href }: { gjord: boolean; href: string }) {
+/**
+ * Personlighetens ruta i minikatalogen: samma lägen som kortet på testsidan
+ * (P4), i rutans korta form. Inget gjort leder till snabbtestet, hämtat prov
+ * och påbörjat till startskärmen, klart till resultatet.
+ */
+function personlighetRuta(kort: PersonlighetKort): { href: string; kort: string; rad: string; gor: string } {
+  switch (kort.lage) {
+    case 'klar':
+      return { href: kort.resultatHref, kort: kort.svar.fargNamn.split(',')[0], rad: kort.svar.fargNamn, gor: T.personlighetGjord }
+    case 'fran_snabbtest':
+      return { href: GRUND_HUB, ...T.personlighetProv, gor: T.personlighetFortsatt }
+    case 'pagaende':
+      return {
+        href: kort.test === 'personlighet-avancerad' ? FORDJUPAT_HUB : GRUND_HUB,
+        ...T.personlighetPagar(kort.pagar.besvarade, kort.pagar.antal),
+        gor: T.personlighetFortsatt,
+      }
+    default:
+      return { href: SNABBTEST_HREF, kort: T.personlighetKort, rad: T.personlighetRad, gor: T.personlighetGor }
+  }
+}
+
+function PersonlighetRuta({ kort }: { kort: PersonlighetKort }) {
+  const r = personlighetRuta(kort)
   return (
     <Link
-      href={href}
+      href={r.href}
       className="flex min-h-[118px] min-w-0 flex-col items-center gap-1.5 rounded-xl border border-kant bg-papper px-2 pb-[9px] pt-2.5 text-center hover:border-kant-stark sm:min-h-[120px] sm:items-stretch sm:gap-2 sm:rounded-[14px] sm:p-3 sm:text-left"
       data-katalog="personlighet"
+      data-pkort={kort.lage}
     >
       <span className="flex flex-col items-center gap-1.5 sm:flex-row sm:gap-2.5">
         <TypSymbol typ="personlighet" size={32} />
         <b className="text-[12px] font-semibold leading-[15px] text-ink-1 sm:text-[13px] sm:leading-[17px]">{T.personlighet}</b>
       </span>
       <span className="text-[10.5px] leading-[13px] text-ink-3 sm:text-xs sm:leading-4">
-        <span className="sm:hidden">{T.personlighetKort}</span>
-        <span className="hidden sm:inline">{T.personlighetRad}</span>
+        <span className="sm:hidden">{r.kort}</span>
+        <span className="hidden sm:inline">{r.rad}</span>
       </span>
       <span className="mt-auto inline-flex items-center gap-1 text-[11px] font-semibold text-ink-2 sm:text-xs">
-        {gjord ? T.personlighetGjord : T.personlighetGor}
+        {r.gor}
         <IkonChev size={14} className="hidden sm:block" />
       </span>
     </Link>
@@ -159,7 +185,7 @@ export default function TesterIngang({ data }: { data: TesterV4Data }) {
         {synliga.map((t) => (
           <KatalogKort key={t.id} t={t} data={data} />
         ))}
-        <PersonlighetKort gjord={data.personlighet.gjord} href={data.personlighet.href} />
+        <PersonlighetRuta kort={data.personlighet.kort} />
       </div>
       <div className="mt-auto flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
         <Link href={TESTER_HREF} className={`${KNAPP_MORK} w-full sm:w-auto`}>

@@ -7,7 +7,6 @@
  * startarket med sätten att öva; ingen knapp i knappen.
  */
 
-import Link from 'next/link'
 import type { TestTypId, TesttypKort } from '@/lib/tester/v4/typer'
 import { omattMeta } from '@/lib/tester/v4/rutter'
 import { TESTER } from '@/components/tester-v4/tester/copy'
@@ -75,25 +74,5 @@ export default function TypKort3({ kort, planNamn, vald, onOppna }: { kort: Test
   )
 }
 
-export function PersonlighetKort3({ gjord, href }: { gjord: boolean; href: string }) {
-  return (
-    <Link href={href} className="t3-typ" data-testtyp="personlighet">
-      <span className="t3-typ-scen">
-        <TypScen typ="personlighet" />
-      </span>
-      <span className="t3-typ-kropp">
-        <span>
-          <span className="t3-typ-namn">Personlighet</span>
-          <small>Inga rätta svar, ingen nivå</small>
-        </span>
-        <span className="t3-typ-niv">
-          <span className="t3-typ-rad">{TESTER.personlighet.text.split('.')[0]}.</span>
-        </span>
-        <span className="t3-typ-gor">
-          {gjord ? TESTER.personlighet.knappGjord : TESTER.personlighet.knapp}
-          <Pil3 />
-        </span>
-      </span>
-    </Link>
-  )
-}
+/** Personlighetskortet i rutnätet är sedan P4 det breda kortet (skissen H1 till H5). */
+export { default as PersonlighetKort3 } from '@/components/personlighet/kort/PersonlighetsKort'

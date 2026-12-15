@@ -61,7 +61,16 @@ export interface StartskarmProps {
   scen: ScenId
   /** Rita in scenen (första visningen, inte vid Fortsätt eller betalväggen). */
   rita?: boolean
-  regler: [StartRegel, StartRegel | null, StartRegel]
+  /**
+   * Null: väggen har inga regler (Personlighetstest Fördjupat låst, skissen
+   * H4b, där löftena står i det lyfta kortet i stället).
+   */
+  regler: [StartRegel, StartRegel | null, StartRegel] | null
+  /**
+   * En egen bild under rubriken i stället för typens scen (H4b: kortet, frågan,
+   * rapporten och yrkesområdena). Dekorativ, med fasta mått.
+   */
+  vaggBild?: ReactNode
   /** Träna: kryssrutan i regel 2. */
   kryssruta?: { varde: boolean; onAndra: (v: boolean) => void } | null
   knapp?: StartKnapp | null
@@ -209,17 +218,21 @@ function Vaggen({ p, topp }: { p: StartskarmProps; topp: ReactNode }) {
     <>
       {topp}
       <div className="flex flex-col lg:flex-row-reverse lg:items-center lg:gap-10">
-        <div className="illu-vagg mx-auto mt-1 flex-shrink-0 lg:mx-0 lg:mt-0" aria-hidden="true">
-          <Scen rita={p.rita} className="h-24 w-auto lg:h-[120px] lg:w-[160px]" />
-        </div>
-        <div className="mt-4 min-w-0 flex-1 lg:mt-0">
+        {p.vaggBild ? null : (
+          <div className="illu-vagg mx-auto mt-1 flex-shrink-0 lg:mx-0 lg:mt-0" aria-hidden="true">
+            <Scen rita={p.rita} className="h-24 w-auto lg:h-[120px] lg:w-[160px]" />
+          </div>
+        )}
+        <div className={`${p.vaggBild ? '' : 'mt-4 '}min-w-0 flex-1 lg:mt-0`}>
           <p className="text-ey uppercase text-koppar-ljus">{p.eyebrow}</p>
           <h1 className="text-h1 mt-1 text-vagg-ink" data-start-rubrik>
             {p.rubrik}
           </h1>
           {p.formatrad ? <p className="mt-2 text-[15px] leading-[22px] text-vagg-mjuk">{p.formatrad}</p> : null}
+          {p.vaggBild ? <div aria-hidden="true">{p.vaggBild}</div> : null}
         </div>
       </div>
+      {p.regler ? (
       <ul aria-label={SESSION.start.reglerAria} className="mt-5 list-none overflow-hidden rounded-xl border border-vagg-kant bg-white/[.05] p-0" data-start-regler>
         {p.regler.map((r, i) => {
           const Ikon = IKON[i]
@@ -243,6 +256,7 @@ function Vaggen({ p, topp }: { p: StartskarmProps; topp: ReactNode }) {
           )
         })}
       </ul>
+      ) : null}
     </>
   )
 }

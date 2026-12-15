@@ -32,7 +32,8 @@ import { kvotRum, kvotRumFor } from '@/lib/analytics/kvotRum'
 import { vidRitad } from '@/hooks/useBetalvaggSynlig'
 import { getPaywallCopy, planForPaywall, PAKETRADER, VARIANT_FEATURE, type PaywallVariant } from './paywall-copy'
 import { scopeHasFeature, type Feature, type Scope } from '@/lib/access/features'
-import { SALD_PLAN, saljbarPlan, type PlanKey } from '@/lib/plans/plans'
+import { paketMedPris, paketNamn, SALD_PLAN, saljbarPlan, type PlanKey } from '@/lib/plans/plans'
+import { kampanjPrisPeriod } from '@/lib/kampanj/kampanj'
 import { kopstegHref, PRISER_HREF } from '@/lib/onboarding/steps'
 import { PREMIUM_HREF } from '@/lib/premium/premiumEntry'
 import { KNAPP_PRIMAR, KNAPPRAD, LANK } from '@/components/shell/knappar'
@@ -169,7 +170,7 @@ export interface PaywallCardProps {
    * `matning`, eller variant test-tak) får det nya, alla andra (CV, brev,
    * mallar) ritas som förut. 'kort' tvingar det tidigare kortet.
    */
-  utseende?: 'kort' | 'test' | 'cv'
+  utseende?: 'kort' | 'test' | 'cv' | 'personlighet'
   /** Hennes siffror i den nya spärren (dagens resultat, nivån, mönstret, provet). Saknas en faller raden bort. */
   sparrData?: SparrData | null
   /**
@@ -194,6 +195,15 @@ export interface PaywallCardProps {
    * kopian som syns. Utelämnad: vid monteringen som förut.
    */
   matNarRitad?: boolean
+  /**
+   * Personlighetstest Fördjupat låst (docs/plan-personlighet-resultat-2026-12.md
+   * P4, skissen H4b): löftena med Premiumkortets illustrationer i stället för
+   * rubrik och brödtext, knappen "Gör det fördjupade testet", raden "Ingår i
+   * {paketnamn}, {pris}" och länken till exempelrapporten. Samma köp, pris
+   * och mätning som kortet; bara innehållet byts. Gäller med utseende
+   * 'personlighet'.
+   */
+  personlighet?: { loften: React.ReactNode; knapp: string; ingar: (paketMedPris: string) => string; exempel: { href: string; text: string; ikon?: React.ReactNode } } | null
 }
 
 /** Sant när väggen ritas i omgång 3:s utseende för testflödet. */
@@ -231,6 +241,7 @@ function PaywallCard({
   cvSparr = null,
   matYta,
   matNarRitad = false,
+  personlighet = null,
 }: PaywallCardProps) {
   const [reminder, setReminder] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
   // Kortets yttersta element, för matNarRitad. Påverkar inte ritningen.
@@ -452,6 +463,37 @@ function PaywallCard({
         return prisLank
     }
   })()
+
+  // Personlighetstest Fördjupat låst (H4b): löftena, kopparknappen, raden
+  // med paketnamn och pris ur PLANS och länken till exempelrapporten.
+  if (utseende === 'personlighet' && personlighet) {
+    const plan = copy.plan ?? knappPlan
+    const pris = kampanj && !sparKund ? `${paketNamn(plan)}, ${kampanjPrisPeriod(kampanj)}` : paketMedPris(plan)
+    const kop = (
+      <button type="button" onClick={primarHandling} className={`${KNAPP_PRIMAR} w-full`} data-sparr-kop>
+        {personlighet.knapp}
+      </button>
+    )
+    if (del === 'fot') return kop
+    return (
+      <section
+        ref={rotRef}
+        className={`relative z-[2] grid gap-3.5 rounded-2xl border border-[color:var(--lyft-kant)] bg-papper p-4 shadow-lyft sm:p-5 ${className ?? ''}`}
+        aria-label={personlighet.knapp}
+        data-sparr="personlighet"
+      >
+        {personlighet.loften}
+        {kop}
+        <p className="pers-h4b-pris" data-sparr-pris>
+          {kampanjMarke(personlighet.ingar(pris))}
+        </p>
+        <Link href={personlighet.exempel.href} className="pers-h4b-lank" data-exempelrapport="personlighet_start">
+          {personlighet.exempel.ikon ?? null}
+          {personlighet.exempel.text}
+        </Link>
+      </section>
+    )
+  }
 
   // CV-rummet: spärrarna vid nedladdning med hennes CV i mallen.
   if (utseende === 'cv' && cvSparr && (variant === 'mall' || variant === 'cv-export-word' || variant === 'cv-export')) {

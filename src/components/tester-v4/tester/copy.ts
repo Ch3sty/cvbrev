@@ -7,7 +7,14 @@
 // Regler: inga talstreck, svenska facktermer, ordet "pass" används aldrig
 // utåt, nivån skrivs aldrig som löptext (den är nivåbandet).
 
+import { paketKort } from '@/lib/plans/plans'
 import { GRATISRAD, LAS_CHIP, MAT_DIG, META, TESTA_DIG, ingarI, ingarIDelar, inteI } from '@/lib/tester/v4/copy'
+
+/** "fyra", "tolv": minuter i löptext. */
+export function minuterOrd(n: number): string {
+  const ord = ['noll', 'en', 'två', 'tre', 'fyra', 'fem', 'sex', 'sju', 'åtta', 'nio', 'tio', 'elva', 'tolv']
+  return ord[n] ?? String(n)
+}
 
 export const TESTER = {
   vagg: {
@@ -44,6 +51,69 @@ export const TESTER = {
     text: 'Påståenden om dig. Inga rätta svar, ingen nivå.',
     knapp: 'Gör profilen',
     knappGjord: 'Se din profil',
+    /**
+     * P4: det breda kortet i tre lägen (skissen H1 till H5, facit H1 till
+     * H3; där de skiljer sig gäller skissen). Talen ur testConfig och
+     * testtal, aldrig fasta. Inga priser: Fördjupat säger bara Premium.
+     */
+    kort: {
+      namn: 'Personlighetstest',
+      namnFordjupat: 'Personlighetstest Fördjupat',
+      ey: 'Personlighetstest · inga rätta svar',
+      eyPagar: (namn: string) => `${namn} · pågår`,
+      klart: (dag: string | null) => (dag ? `· klart ${dag}` : '· klart'),
+      ny: {
+        rubrik: 'Hur är du på jobbet, och vad ser en rekryterare?',
+        text: 'Efter snabbtestet ser du direkt vad som utmärker dig. Svarar du på 30 till i ditt konto ser du också vad din personlighet säger i ett rekryteringstest och i vilka jobb din profil är en styrka.',
+        knapp: 'Börja med snabbtestet',
+        liten: 'Efter 20 påståenden ser du var du skiljer dig mest från andra jobbsökare. Svaren följer med när du fortsätter.',
+        gammalt: 'Ditt förra snabbtest är äldre än 90 dagar, så du börjar om från början.',
+      },
+      prov: {
+        rubrik: 'Du är nästan halvvägs',
+        text: 'Ditt snabbtest följde med. Svara på 30 till, så får du ett resultat du kan lita på, frågor du sannolikt får på intervjun och jobb där din profil är en styrka.',
+        fargEy: 'Din färg, troligen',
+      },
+      pagar: {
+        rubrik: 'Fortsätt där du slutade',
+        text: 'Dina svar är sparade. Svara klart, så får du ett resultat du kan lita på, frågor du sannolikt får på intervjun och jobb där din profil är en styrka.',
+        textFordjupat: 'Dina svar är sparade. Svara klart, så får du ditt fördjupade resultat.',
+      },
+      framsteg: (besvarade: number, antal: number) => `${besvarade} av ${antal}`,
+      framstegAria: (besvarade: number, antal: number) => `${besvarade} av ${antal} påståenden besvarade`,
+      minuterKvar: (min: number) => (min <= 1 ? 'ungefär en minut kvar' : `ungefär ${minuterOrd(min)} minuter kvar`),
+      fortsatt: (nasta: number) => `Fortsätt på påstående ${nasta}`,
+      trappa: {
+        snabbtest: 'Snabbtest',
+        grund: 'Personlighets­test',
+        fordjupat: 'Fördjupat',
+        rad: (antal: number, min: number) => `${antal} · ${min} min`,
+        premium: (antal: number) => `${antal} · ${paketKort()}`,
+        klart: 'Klart',
+        klartDag: (dag: string) => `Klart ${dag}`,
+        nu: (nasta: number, antal: number) => `${nasta} av ${antal}`,
+        aria: 'Tre steg: Snabbtest, Personlighetstest och Fördjupat',
+      },
+      svar: {
+        omDig: 'Om dig',
+        rekryterare: 'Så ser en rekryterare dig',
+        styrka: 'Här är din profil en styrka',
+        och: 'och',
+        ingenKrock: 'Inget av de sex yrkesområdena krockar med din profil.',
+        krock: (namn: string, fras: string) => `I ${namn} brukar rekryteraren fråga hur du ${fras}. Ha ett svar redo.`,
+        fargRad: (fargNamn: string, djur: string) => `${fargNamn} · ${djur}`,
+      },
+      seProfil: 'Se din profil',
+      fordjupat: {
+        rubrik: 'Med Personlighetstest Fördjupat ser du också',
+        text: (antalYrken: number, visaYrken: boolean) =>
+          visaYrken
+            ? `Tio till tretton frågor din profil väcker, alla ${antalYrken} yrkesområden och en detaljerad rapport om dig`
+            : 'Tio till tretton frågor din profil väcker och en detaljerad rapport om dig',
+        chip: paketKort(),
+        chipIngar: 'Ingår',
+      },
+    },
   },
   meny: {
     stang: 'Stäng',

@@ -27,7 +27,7 @@ const TOKEN = '11111111-2222-4333-8444-555555555555'
 const config = getTestConfig('personlighet-grund')!
 
 function lage(p: Partial<PersonlighetStartlage>): PersonlighetStartlage {
-  return { forsok: [], pagaende: null, last: false, lage: 'ny', snabbtest: null, ...p }
+  return { forsok: [], pagaende: null, last: false, lage: 'ny', snabbtest: null, svar: null, yrken: { antal: 21, visa: true }, ...p }
 }
 
 let fetchMock: ReturnType<typeof vi.fn>
@@ -87,5 +87,60 @@ describe('startskärmen, snabbtestet hämtat', () => {
     fireEvent.click(container.querySelector<HTMLButtonElement>('[data-starta]')!)
     await waitFor(() => expect(push).toHaveBeenCalled())
     expect(JSON.parse(String((fetchMock.mock.calls[0] as [string, RequestInit])[1].body))).toEqual({ testType: 'personlighet-grund' })
+  })
+})
+
+describe('startskärmen för Fördjupat, låst (P4, skissen H4b)', () => {
+  const fordjupat = getTestConfig('personlighet-avancerad')!
+
+  it('väggen utan regler, löftena 1, 2 och 5 med illustrationer, knappen, paketnamn och pris ur PLANS, exempelrapporten', () => {
+    const { container } = render(<PersonalityHubPage config={fordjupat} startlage={lage({ last: true, lage: 'last' })} />)
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Gå förberedd till intervjun')
+    expect(container.textContent).toContain('Personlighetstest Fördjupat · Premium')
+    expect(container.textContent).toContain('120 påståenden, ungefär tolv minuter, i Premium. När du svarat klart ser du:')
+    expect(container.querySelector('[data-start-regler]')).toBeNull()
+    expect(container.querySelector('svg.pers-h4b-bild')).not.toBeNull()
+    const loften = container.querySelectorAll('[data-loften] li')
+    expect(loften).toHaveLength(3)
+    expect(loften[1].textContent).toContain('i alla 21 yrkesområden hos Arbetsförmedlingen')
+    expect(container.querySelectorAll('[data-loften] svg.pers-lf-ill')).toHaveLength(3)
+    const kort = container.querySelector('[data-sparr="personlighet"]')!
+    expect(kort.querySelector('[data-sparr-kop]')!.textContent).toBe('Gör det fördjupade testet')
+    const pris = kort.querySelector('[data-sparr-pris]')!.textContent!
+    expect(pris).toMatch(/^Ingår i .+, \d+ kr/)
+    expect(kort.querySelector('[data-exempelrapport="personlighet_start"]')!.textContent).toBe('Se ett exempel på rapporten')
+    // Knappen står i kortet, ingen fot på mobilen.
+    expect(container.querySelector('[data-start-fot]')).toBeNull()
+    expect(capture).toHaveBeenCalledWith('paywall_shown', expect.objectContaining({ surface: 'personlighet_start' }))
+    expect(capture).toHaveBeenCalledWith('betalvagg_visad', expect.objectContaining({ plats: 'personlighet_start' }))
+    expect(capture).toHaveBeenCalledWith('personality_start_viewed', { lage: 'last', test: 'personlighet-avancerad' })
+  })
+
+  it('utan löftet om yrkesområden när färre än 15 har källa', () => {
+    const { container } = render(<PersonalityHubPage config={fordjupat} startlage={lage({ last: true, lage: 'last', yrken: { antal: 12, visa: false } })} />)
+    expect(container.querySelectorAll('[data-loften] li')).toHaveLength(2)
+    expect(container.textContent).not.toContain('yrkesområden hos Arbetsförmedlingen')
+  })
+})
+
+describe('startskärmen i läget klar (P4)', () => {
+  it('den senaste profilen i tre korta svar, utan tal av 100', async () => {
+    const { kortSvar } = await import('@/lib/personlighet/kort')
+    const { sara } = await import('@/components/personlighet/resultat/__tests__/personer')
+    const { container } = render(
+      <PersonalityHubPage
+        config={config}
+        startlage={lage({
+          lage: 'klar',
+          forsok: [{ id: 's1', scores: { openness: 55, conscientiousness: 70, extraversion: 30, agreeableness: 85, neuroticism: 45 }, completed_at: '2026-12-14T10:00:00Z' }],
+          svar: kortSvar(sara()),
+        })}
+      />
+    )
+    const sektion = container.querySelector('[data-senaste-profil]')!
+    expect(sektion.textContent).toContain('Omtänksam, eftertänksam och strukturerad')
+    expect(sektion.textContent).toContain('Grön, Lyssnaren · golden retrievern')
+    expect(sektion.querySelector('a')!.getAttribute('href')).toBe('/dashboard/tester/personlighet-grund/test/s1/results')
+    expect(sektion.textContent).not.toMatch(/\b(55|70|30|85|45)\b/)
   })
 })

@@ -13,15 +13,18 @@ vi.mock('next/navigation', () => ({
 afterEach(() => cleanup())
 
 describe('TesterVy, omgång 3 (skissens Main och Mobil-tester)', () => {
-  it('utan plan: dagens typ i panelen, Alla testtyper, Personlighet sist', () => {
+  it('utan plan: dagens typ i panelen, Alla testtyper, personlighetskortet efter första raden (P4, H1)', () => {
     const data = fixturTester('a', 'premium')
     const { container } = render(<TesterVy data={data} />)
     const panel = container.querySelector('[data-panel3]')!
     expect(panel.getAttribute('data-planpanel')).toBe(data.dagens.typ)
     expect(screen.getByRole('heading', { name: 'Alla testtyper' })).toBeTruthy()
+    const barn = [...container.querySelectorAll('.t3-typer > *')]
+    // Det breda kortet står efter rutnätets första rad (två kort på telefonen); CSS flyttar det sist från 768 px.
+    expect(barn[2]?.getAttribute('data-pkort')).toBe('ny')
     const kort = [...container.querySelectorAll('.t3-typer [data-testtyp]')].map((k) => k.getAttribute('data-testtyp'))
-    expect(kort.at(-1)).toBe('personlighet')
     expect(kort).not.toContain(data.dagens.typ)
+    expect(container.querySelectorAll('[data-pkort]')).toHaveLength(1)
   })
 
   it('Alva Logic: Det här prövar Alva Logic, Enda delen i provet, Fler testtyper', () => {

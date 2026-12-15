@@ -5650,3 +5650,111 @@ html[data-flow-active='true'] .cv3-remsa { display: none; }
   .pers-pk2-kop { grid-template-columns: 340px minmax(0, 1fr); align-items: center; padding: 6px 28px 26px; column-gap: 20px; }
   .pers-res .pers-pk2-pris, .pers-res .pers-pk2-fot { text-align: left; }
 }
+
+/* ------------------------------------------------------------------------
+   P4: personlighetskortet på testsidan (skissen H1 till H5) och
+   startskärmen för Fördjupat (H4b). Ritat av ur skissens .pkort, .minivag
+   (minitrappan, v7), .svar3, .pk-djupare2. Hela rutnätets bredd; efter
+   första raden på telefonen, sist från 768 px (H5).
+   ------------------------------------------------------------------------ */
+.pers-pk { grid-column: 1 / -1; background: var(--papper); border-radius: 20px; padding: 16px; display: grid; gap: 12px; box-shadow: 0 1px 2px rgba(20, 20, 40, .05), 0 14px 28px -16px rgba(20, 20, 40, .3); min-width: 0; color: var(--ink-1); }
+.pers-pk p, .pers-pk h3, .pers-pk ol { margin: 0; }
+@media (min-width: 768px) { .t3-typer > .pers-pk { order: 1; } }
+.pers-pk-topp { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: start; }
+.pers-pk-ey { font-size: 11.5px; line-height: 15px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); }
+.pers-pk-topp h3 { font: 800 20px/1.15 var(--font-sess-display); letter-spacing: -.015em; margin-top: 3px; text-wrap: balance; }
+.pers-pk-topp p:not(.pers-pk-ey) { font-size: 13.5px; line-height: 19px; color: var(--ink-2); margin-top: 4px; text-wrap: pretty; }
+.pers-pk-scen { width: 72px; height: 72px; border-radius: 18px; background: var(--ton); display: grid; place-items: center; flex: none; }
+.pers-pk-scen[data-farg="gron"] { background: var(--pers-gron-mjuk); }
+.pers-pk-scen[data-farg="gul"] { background: var(--pers-gul-mjuk); }
+.pers-pk-scen[data-farg="bla"] { background: var(--pers-bla-mjuk); }
+.pers-pk-scen[data-farg="rod"] { background: var(--pers-rod-mjuk); }
+.pers-pk-liten { font-size: 12.5px; line-height: 17px; color: var(--ink-3); }
+.pers-pk .pers-kop, .pers-pk .pers-knapp-vit { min-height: 44px; font-size: 14.5px; }
+
+/* Minitrappan: tre steg som stiger */
+.pers-pk-trappa { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; align-items: end; padding: 0; list-style: none; }
+.pers-pk-trappa li { position: relative; display: grid; gap: 2px; align-content: start; min-width: 0; padding: 8px; font-size: 11.5px; line-height: 14px; color: var(--ink-3); background: var(--papper-2); border-radius: 5px 5px 10px 10px; border-top: 5px solid rgba(59, 71, 144, .22); box-shadow: 4px 4px 0 var(--kant); }
+.pers-pk-trappa li:nth-child(1) { min-height: 50px; }
+.pers-pk-trappa li:nth-child(2) { min-height: 60px; }
+.pers-pk-trappa li:nth-child(3) { min-height: 70px; }
+.pers-pk-trappa b { font: 800 13.5px/1.15 var(--font-sess-display); color: var(--ink-1); hyphens: manual; overflow-wrap: anywhere; }
+.pers-pk-trappa li[data-steg="klar"] { background: var(--positiv-mjuk); color: var(--positiv); border-top-color: var(--positiv); }
+.pers-pk-trappa li[data-steg="klar"] b { color: var(--positiv); }
+.pers-pk-trappa li[data-steg="nu"] { background: var(--koppar-mjuk); border-top-color: var(--koppar); box-shadow: inset 0 0 0 2px var(--koppar), 4px 4px 0 var(--kant); }
+.pers-pk-trappa li[data-steg="nu"] b { color: var(--koppar-ink); }
+.pers-pk-trappa li[data-steg="nu"] { color: var(--koppar-ink); }
+
+/* H2: färgen troligen */
+.pers-pk-resultat { display: grid; gap: 2px; padding: 10px 12px; border-radius: 16px; background: var(--pers-gron-mjuk); --pk-ink: var(--pers-gron-ink); }
+.pers-pk-resultat[data-farg="gul"] { background: var(--pers-gul-mjuk); --pk-ink: var(--pers-gul-ink); }
+.pers-pk-resultat[data-farg="bla"] { background: var(--pers-bla-mjuk); --pk-ink: var(--pers-bla-ink); }
+.pers-pk-resultat[data-farg="rod"] { background: var(--pers-rod-mjuk); --pk-ink: var(--pers-rod-ink); }
+.pers-pk-resultat[data-farg="mittemellan"] { background: var(--pers-mitt-mjuk); --pk-ink: var(--pers-mitt-ink); }
+.pers-pk-resey { font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pk-ink); }
+.pers-pk-resultat b { font: 800 17px/1.15 var(--font-sess-display); color: var(--pk-ink); }
+.pers-pk-resultat > span:last-child:not(.pers-pk-resey) { font-size: 13px; line-height: 18px; color: var(--ink-1); }
+
+/* H3: resultatet i tre korta svar */
+.pers-pk-namn { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.pers-pk-namn b { font: 900 22px/1.1 var(--font-sess-display); letter-spacing: -.02em; color: var(--ink-1); }
+.pers-pk-namn span { font-size: 13px; font-weight: 600; color: var(--ink-3); }
+.pers-pk-svar3 { display: grid; gap: 8px; min-width: 0; }
+.pers-pk-svar { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 12px 10px 10px; border-radius: 16px; background: var(--papper-2); min-width: 0; }
+.pers-pk-svikon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--papper); box-shadow: 0 2px 0 var(--kant-stark); }
+.pers-pk-svar-farg { background: var(--pers-gron-mjuk); --pk-ink: var(--pers-gron-ink); }
+.pers-pk-svar-farg[data-farg="gul"] { background: var(--pers-gul-mjuk); --pk-ink: var(--pers-gul-ink); }
+.pers-pk-svar-farg[data-farg="bla"] { background: var(--pers-bla-mjuk); --pk-ink: var(--pers-bla-ink); }
+.pers-pk-svar-farg[data-farg="rod"] { background: var(--pers-rod-mjuk); --pk-ink: var(--pers-rod-ink); }
+.pers-pk-svar-farg[data-farg="mittemellan"] { background: var(--pers-mitt-mjuk); --pk-ink: var(--pers-mitt-ink); }
+.pers-pk-svey { display: block; font-size: 11px; line-height: 14px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.pers-pk-svar-farg .pers-pk-svey { color: var(--pk-ink); }
+.pers-pk-svar b { display: block; font: 800 16px/1.2 var(--font-sess-display); color: var(--ink-1); margin-top: 2px; text-wrap: balance; }
+.pers-pk-svsma { display: block; font-size: 13px; line-height: 18px; color: var(--ink-2); margin-top: 3px; }
+.pers-pk-svtext { display: block; font-size: 14px; line-height: 19px; color: var(--ink-1); margin-top: 3px; text-wrap: pretty; }
+.pers-pk-omr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 4px; font-size: 13px; color: var(--ink-2); }
+.pers-pk-o { display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 999px; background: var(--positiv-mjuk); color: var(--positiv); font-weight: 700; font-size: 13px; line-height: 17px; }
+
+/* Fördjupat-raden */
+.pers-pk-djupare { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 16px; background: linear-gradient(160deg, var(--vagg-2), var(--vagg-3)); color: var(--vagg-ink); text-decoration: none; }
+.pers-pk-treill { grid-column: 1 / -1; display: flex; gap: 2px; margin-bottom: -4px; }
+.pers-pk-treill .pers-lf-ill { width: 34px; height: 34px; }
+.pers-pk-djtext b { display: block; font-size: 14.5px; line-height: 19px; font-weight: 700; }
+.pers-pk-djtext small { display: block; font-size: 12.5px; line-height: 17px; color: var(--vagg-mjuk); margin-top: 2px; text-wrap: pretty; }
+.pers-pk-djupare:focus-visible, .pers-pk a:focus-visible { outline: 3px solid var(--sess-indigo); outline-offset: 2px; }
+
+/* Lägenas ordning: telefonen i en spalt, H5 från 1280 px */
+@media (min-width: 1280px) {
+  .pers-pk { padding: 22px; gap: 16px; }
+  .pers-pk-klar { grid-template-columns: minmax(0, 1fr) 380px auto; grid-template-areas: "namn trappa knapp" "svar svar svar" "djup djup djup"; align-items: center; column-gap: 12px; }
+  .pers-pk-klar > .pers-pk-namn { grid-area: namn; }
+  .pers-pk-klar > .pers-pk-namn b { font-size: 26px; }
+  .pers-pk-klar > .pers-pk-trappa { grid-area: trappa; }
+  .pers-pk-klar > .pers-pk-knapp { grid-area: knapp; width: auto; padding: 0 18px; }
+  .pers-pk-klar > .pers-pk-svar3 { grid-area: svar; grid-template-columns: 1.15fr 1fr 1fr; gap: 12px; }
+  .pers-pk-klar .pers-pk-svar { padding: 14px; align-items: start; }
+  .pers-pk-klar .pers-pk-svar-farg { grid-template-columns: 72px minmax(0, 1fr); }
+  .pers-pk-klar .pers-pk-svar-farg .pers-pk-svikon { width: 72px; height: 72px; }
+  .pers-pk-klar .pers-pk-svar-farg b { font-size: 18px; }
+  .pers-pk-klar .pers-pk-svar b { font-size: 17px; }
+  .pers-pk-klar > .pers-pk-djupare { grid-area: djup; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; }
+  .pers-pk-klar .pers-pk-treill { grid-column: auto; margin: 0; }
+  .pers-pk-klar .pers-pk-treill .pers-lf-ill { width: 44px; height: 44px; }
+  .pers-pk-ny, .pers-pk-prov { grid-template-columns: minmax(0, 1fr) 380px; column-gap: 24px; align-items: center; }
+  .pers-pk-ny > .pers-pk-topp, .pers-pk-prov > .pers-pk-topp { grid-row: span 2; align-self: start; }
+  .pers-pk-ny > .pers-pk-knapp, .pers-pk-prov > .pers-pk-knapp { grid-column: 2; }
+  .pers-pk-ny > .pers-pk-liten { grid-column: 1 / -1; }
+  .pers-pk-prov > .pers-pk-resultat, .pers-pk-prov > .pers-pk-framsteg { grid-column: 1; }
+  .pers-pk-prov > .pers-pk-trappa { grid-column: 2; grid-row: 1; }
+  .pers-pk-prov > .pers-pk-knapp { grid-row: 2; }
+}
+
+/* H4b: startskärmen för Fördjupat, låst (PaywallCard utseende personlighet) */
+.pers-h4b-bild { display: block; width: 100%; max-width: 420px; height: auto; margin-top: 12px; }
+.pers-h4b-loften { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.pers-h4b-loften li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: center; }
+.pers-h4b-loften .pers-lf-ill { width: 52px; height: 52px; }
+.pers-h4b-loften b { display: block; font: 700 15px/1.3 var(--font-sess-display); color: var(--ink-1); text-wrap: balance; }
+.pers-h4b-loften span { display: block; font-size: 13.5px; line-height: 19px; color: var(--ink-2); margin-top: 2px; text-wrap: pretty; }
+.pers-h4b-pris { text-align: center; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink-1); }
+.pers-h4b-lank { justify-self: center; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--ink-2); text-decoration: underline; text-underline-offset: 4px; }

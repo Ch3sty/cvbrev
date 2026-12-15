@@ -95,6 +95,40 @@ export function IkonKarta({ storlek = 18 }: P) {
   )
 }
 
+/** Exempelrapporten (skissens i-pdf, H4b). */
+export function IkonPdf({ storlek = 16 }: P) {
+  return (
+    <svg width={storlek} height={storlek} viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 2h8l5 5v15H6z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M14 2v5h5M9 13h6M9 17h6" stroke="currentColor" strokeWidth="2" />
+    </svg>
+  )
+}
+
+/** Så ser en rekryterare dig (skissens i-rekryt, kortet H3). */
+export function IkonRekryt({ storlek = 34 }: P) {
+  return (
+    <svg width={storlek} height={storlek} viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="4" y="5" width="17" height="22" rx="3" fill="#DFE3F6" />
+      <circle cx="12.5" cy="12" r="3.2" fill="#3B4790" />
+      <path d="M7.5 21c0-3 2.2-5 5-5s5 2 5 5z" fill="#3B4790" />
+      <circle cx="21" cy="19" r="6.5" fill="none" stroke="#E07A2F" strokeWidth="2.8" />
+      <path d="M25.8 23.8l3.6 3.6" stroke="#E07A2F" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+/** Här är din profil en styrka (skissens i-styrka, kortet H3). */
+export function IkonStyrka({ storlek = 34 }: P) {
+  return (
+    <svg width={storlek} height={storlek} viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="4" y="10" width="24" height="17" rx="4" fill="#2F7D5B" />
+      <path d="M12 10V7.5A2.5 2.5 0 0 1 14.5 5h3A2.5 2.5 0 0 1 20 7.5V10" fill="none" stroke="#2F7D5B" strokeWidth="2.6" />
+      <path d="M16 13.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#F6B73C" />
+    </svg>
+  )
+}
+
 /* ------------------------------------------------- personlighetsdragen */
 
 export function DragIkon({ faktor, storlek = 30 }: { faktor: Faktor } & P) {

@@ -16,7 +16,9 @@ import { avgorStartlage, type Startlage } from '@/lib/personlighet/startlage'
 import { hamtaNorm } from '@/lib/personlighet/norm.server'
 import { raknaProv } from '@/lib/personlighet/resultat'
 import { fargNyckel } from '@/lib/personlighet/farg'
-import type { Farg } from '@/lib/personlighet/typer'
+import type { Farg, PersonlighetResultat } from '@/lib/personlighet/typer'
+import { kortSvar, KORT_YRKEN, type KortSvar } from '@/lib/personlighet/kort'
+import { resultatFor } from '@/lib/personlighet/kort.server'
 import type { BigFiveScores, PersonalityTestType } from './types'
 
 /** Ett avslutat försök på startskärmen. */
@@ -47,6 +49,13 @@ export interface PersonlighetStartlage {
    * den får visas ("troligen", skissen B3). Poängen lämnar aldrig servern.
    */
   snabbtest: { token: string; created_at: string; farg?: Farg | 'mittemellan'; z?: number } | null
+  /**
+   * Läget klar (P4): den senaste profilen i tre korta svar, samma som
+   * kortet på testsidan (H3). Bara det gratiskontot redan ser i resultatet.
+   */
+  svar: KortSvar | null
+  /** H4b: antalet yrkesområden med källa och om löftet om dem visas (spec 3.10). */
+  yrken: { antal: number; visa: boolean }
 }
 
 type ProvRad = { token: string; created_at: string; scores: BigFiveScores | null }
@@ -98,7 +107,7 @@ export async function lasPersonlighetStart(
     const [res, scope, snabbtest] = await Promise.all([
       supabase
         .from('personality_test_sessions')
-        .select('id, scores, answers, completed_at, created_at')
+        .select('id, scores, answers, completed_at, created_at, resultat')
         .eq('user_id', user.id)
         .eq('test_type', testType)
         .order('created_at', { ascending: false })
@@ -107,7 +116,7 @@ export async function lasPersonlighetStart(
       testType === 'personlighet-grund' ? senasteProv(user.id) : Promise.resolve(null),
     ])
     if (res.error) return null
-    type Rad = { id: string; scores: BigFiveScores | null; answers: unknown; completed_at: string | null; created_at: string }
+    type Rad = { id: string; scores: BigFiveScores | null; answers: unknown; completed_at: string | null; created_at: string; resultat: PersonlighetResultat | null }
     const rader = (res.data ?? []) as Rad[]
     const forsok = rader
       .filter((r) => r.completed_at)
@@ -131,7 +140,10 @@ export async function lasPersonlighetStart(
           ...(lage === 'fran_snabbtest' ? await provFarg(snabbtest) : {}),
         }
       : null
-    return { forsok, pagaende, last, lage, snabbtest: prov }
+    // Den senaste profilen i tre korta svar (fryses vid behov, som resultatsidan).
+    const senasteKlar = forsok[0] ? rader.find((r) => r.id === forsok[0].id) ?? null : null
+    const resultat = senasteKlar && !last ? await resultatFor(testSkrivKlient() as never, senasteKlar).catch(() => null) : null
+    return { forsok, pagaende, last, lage, snabbtest: prov, svar: resultat ? kortSvar(resultat) : null, yrken: { ...KORT_YRKEN } }
   } catch (e) {
     // Next signalerar dynamisk rendering med ett fel; det får inte sväljas.
     unstable_rethrow(e)
