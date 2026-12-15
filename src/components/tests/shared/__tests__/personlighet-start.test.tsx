@@ -144,3 +144,22 @@ describe('startskärmen i läget klar (P4)', () => {
     expect(sektion.textContent).not.toMatch(/\b(55|70|30|85|45)\b/)
   })
 })
+
+describe('snabbtestet för inloggade (P6)', () => {
+  it('?snabbtest=1 utan påbörjat: snabbtestets startskärm, 20 påståenden och delresultatet efter 20', async () => {
+    render(<PersonalityHubPage config={config} startlage={lage({ lage: 'ny' })} snabbtest />)
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Personlighetstest Snabbtest')
+    expect(document.body.textContent).toContain('Personlighetstest Snabbtest · steg 1 av 3')
+    expect(document.body.textContent).toContain('20 påståenden, ungefär tre minuter.')
+    expect(document.body.textContent).toContain('Efter 20 ser du')
+    fireEvent.click(screen.getByRole('button', { name: 'Börja med snabbtestet' }))
+    await waitFor(() => expect(push).toHaveBeenCalledWith('/dashboard/tester/personlighet-grund/test/sess-1'))
+    const [, init] = fetchMock.mock.calls[0] as [string, RequestInit]
+    expect(JSON.parse(String(init.body))).toEqual({ testType: 'personlighet-grund' })
+  })
+
+  it('med ett påbörjat test gäller fortsättningen, inte snabbtestet', () => {
+    render(<PersonalityHubPage config={config} startlage={lage({ lage: 'pagaende', pagaende: { id: 'p1', kvar: 12 } as never })} snabbtest />)
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Personlighetstest')
+  })
+})

@@ -6,9 +6,13 @@
 import { testPaths } from '@/app/dashboard/tester/testConfig'
 import { exempelrapportHref } from '@/lib/personlighet/rapport/lankar'
 
-/** Snabbtestet för inloggade är det publika provet; svaret leder tillbaka till startskärmen (P2). */
-export const SNABBTEST_HREF = '/verktyg/personlighetstest#provet'
 export const GRUND_HUB = testPaths.hub('personlighet-grund')
+/**
+ * Snabbtestet för inloggade (P6): de första 20 påståendena i
+ * Personlighetstest version 2, i appens sessionsram. Startskärmen i
+ * snabbtestets läge; proxyn skriver om adressen till /app i appen.
+ */
+export const SNABBTEST_HREF = `${GRUND_HUB}?snabbtest=1`
 export const FORDJUPAT_HUB = testPaths.hub('personlighet-avancerad')
 
 /** Exempelrapporten (P5): visningen av Saras rapport. Varje yta lägger till sin egen ?fran för mätningen. */

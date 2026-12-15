@@ -69,6 +69,32 @@ export const PERSONLIGHET_START = {
     grund: 'Personlighetstest',
     grundRad: 'med 50 påståenden ingår i ditt konto.',
   },
+  /**
+   * Snabbtestet för inloggade (P6): de första 20 påståendena i
+   * Personlighetstest version 2, i appens sessionsram. Startskärmen när
+   * kortets "Börja med snabbtestet" leder hit (?snabbtest=1).
+   */
+  snabbtest: {
+    eyebrow: 'Personlighetstest Snabbtest · steg 1 av 3',
+    rubrik: 'Personlighetstest Snabbtest',
+    regel1: { titel: '20 påståenden, ungefär tre minuter.', text: 'Ett tryck per påstående. Du kan gå tillbaka och ändra.' },
+    regel3: {
+      titel: 'Efter 20 ser du',
+      text: 'Det som sticker ut hos dig, och din färg och ditt djur, troligen. Sedan fortsätter du på påstående 21, och dina svar följer med.',
+    },
+    knapp: 'Börja med snabbtestet',
+  },
+  /** Delresultatet efter påstående 20, i sessionsramen (skissen B3:s ord). */
+  delresultat: {
+    ey: 'Ditt snabbtest',
+    under: 'Ur dina 20 svar. När du svarat klart blir de säkra.',
+    stickerUtEy: 'Det som sticker ut, troligen',
+    inget: 'Inget personlighetsdrag sticker ut ännu. Med 30 påståenden till blir bilden säkrare.',
+    foljer: 'Dina 20 svar följer med. Du fortsätter på påstående 21 av 50.',
+    fel: 'Delresultatet gick inte att räkna fram just nu. Dina svar är sparade.',
+    laddar: 'Vi räknar fram ditt snabbtest.',
+    knapp: 'Fortsätt på påstående 21',
+  },
   /** Läget klar: den senaste profilen i tre korta svar (samma som kortet H3). */
   senaste: 'Din senaste profil',
   seProfil: 'Se din profil',

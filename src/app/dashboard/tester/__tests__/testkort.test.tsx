@@ -125,7 +125,7 @@ import PersonlighetsKort from '@/components/personlighet/kort/PersonlighetsKort'
 import { kortSvar, type PersonlighetKort } from '@/lib/personlighet/kort'
 import { sara } from '@/components/personlighet/resultat/__tests__/personer'
 
-const TILLATNA = /^(\/dashboard\/tester\/personlighet-(grund|avancerad)(\/|$)|\/verktyg\/personlighetstest#)/
+const TILLATNA = /^(\/dashboard\/tester\/personlighet-(grund|avancerad)(\/|\?|$)|\/verktyg\/personlighetstest#)/
 
 function kontrollera(container: HTMLElement) {
   for (const a of container.querySelectorAll('a')) expect(a.getAttribute('href')).toMatch(TILLATNA)
@@ -154,7 +154,7 @@ describe('personlighetskortet (P4)', () => {
     expect(kort.textContent).toContain('20 · 3 min')
     expect(kort.textContent).toContain('50 · 6 min')
     expect(kort.textContent).toContain('120 · Premium')
-    expect(kort.querySelector('a')!.getAttribute('href')).toBe('/verktyg/personlighetstest#provet')
+    expect(kort.querySelector('a')!.getAttribute('href')).toBe('/dashboard/tester/personlighet-grund?snabbtest=1')
     expect(kort.textContent).toContain('Börja med snabbtestet')
     kontrollera(container)
   })

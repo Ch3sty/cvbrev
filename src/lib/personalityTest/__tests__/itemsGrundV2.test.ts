@@ -43,6 +43,17 @@ describe('ordningen (spec 4.2)', () => {
     expect(blandaOrdningV2('a').map((i) => i.id)).not.toEqual(blandaOrdningV2('b').map((i) => i.id))
   })
 
+  it('utan hämtat prov: snabbtestets 20 först i en ordning seedad på sessionen (P6)', () => {
+    for (let n = 0; n < 20; n++) {
+      const id = `a1b2c3d4-0000-4000-8000-00000000${String(1000 + n)}`
+      const ordning = ordningForSession(id, null)
+      expect(ordning.slice(0, 20).map((i) => i.id)).toEqual(blandaOrdning(id))
+      expect(ordning.slice(20).every((i) => i.id.startsWith('g-'))).toBe(true)
+      expect(ordning.map((i) => i.id)).toEqual(ordningForSession(id, null).map((i) => i.id))
+      for (let i = 1; i < ordning.length; i++) expect(ordning[i].dimension).not.toBe(ordning[i - 1].dimension)
+    }
+  })
+
   it('från snabbtestet: provets 20 först i provets ordning, fortsättningen på index 20', () => {
     for (let n = 0; n < 20; n++) {
       const token = `f5ae063c-b3f4-4e16-b441-eed30f9a${String(1000 + n)}`

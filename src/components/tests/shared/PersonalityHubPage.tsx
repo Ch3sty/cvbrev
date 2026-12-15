@@ -65,11 +65,14 @@ export default function PersonalityHubPage({
   config,
   startlage,
   fran = null,
+  snabbtest: snabbtestBegart = false,
 }: {
   config: TestConfig
   startlage: PersonlighetStartlage | null
   /** Token ur ?fran= när kontot nyss skapats från snabbtestet (B3). */
   fran?: string | null
+  /** ?snabbtest=1 från kortets Börja med snabbtestet (P6): de 20 första i appens sessionsram. */
+  snabbtest?: boolean
 }) {
   const router = useRouter()
   const { summary } = useDashboardData()
@@ -91,6 +94,10 @@ export default function PersonalityHubPage({
   const franSnabbtest = grund && lage === 'fran_snabbtest' && snabbtest ? snabbtest : null
   const gammalt = grund && lage === 'snabbtest_gammal' && snabbtest ? snabbtest : null
   const b3 = Boolean(franSnabbtest?.farg && fran && fran === franSnabbtest.token)
+  // Snabbtestet för inloggade (P6): bara när inget är påbörjat eller klart och
+  // inget hämtat prov finns att fortsätta från.
+  const snabb = grund && snabbtestBegart && (lage === 'ny' || lage === 'snabbtest_gammal')
+  const S = C.snabbtest
 
   const visad = useRef(false)
   useEffect(() => {
@@ -137,6 +144,8 @@ export default function PersonalityHubPage({
   const sparrad = last ? 'premium' : 'none'
   const knappText = franSnabbtest
     ? C.fortsatt
+    : snabb
+      ? S.knapp
     : pagaende
       ? SESSION.start.fortsatt.personlighet
       : senaste
@@ -150,7 +159,9 @@ export default function PersonalityHubPage({
         : `Du har ${pagaende.kvar} påståenden kvar.`
       : null
 
-  const regler: [StartRegel, StartRegel, StartRegel] = grund
+  const regler: [StartRegel, StartRegel, StartRegel] = snabb
+    ? [S.regel1, C.regler.inget, S.regel3]
+    : grund
     ? [franSnabbtest ? C.regler.franSnabbtest : C.regler.ny(config.totalQuestions, config.minutes), C.regler.inget, C.regler.serDu]
     : [
         { titel: `${config.totalQuestions} påståenden, cirka ${config.minutes} minuter.`, text: 'Ett tryck per påstående. Du kan gå tillbaka och ändra.' },
@@ -239,8 +250,8 @@ export default function PersonalityHubPage({
       inline
       topprad={<Topprad />}
       bas={{ test_kind: 'personlighet', lage: 'personlighet', niva: config.level, format: null }}
-      eyebrow={b3 ? C.b3.eyebrow : grund ? C.eyebrow : h4b ? H.eyebrow(paketKort()) : C.eyebrowFordjupat}
-      rubrik={b3 ? C.b3.rubrik : h4b ? H.rubrik : config.title}
+      eyebrow={b3 ? C.b3.eyebrow : snabb ? S.eyebrow : grund ? C.eyebrow : h4b ? H.eyebrow(paketKort()) : C.eyebrowFordjupat}
+      rubrik={b3 ? C.b3.rubrik : snabb ? S.rubrik : h4b ? H.rubrik : config.title}
       formatrad={b3 ? C.b3.under : h4b ? H.ingress(config.totalQuestions, minuterOrd(config.minutes), paketKort()) : null}
       scen="personlighet"
       vaggBild={h4b ? <H4bBild /> : undefined}

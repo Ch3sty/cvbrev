@@ -118,7 +118,17 @@ export function blandaOrdningV2(seed: string, forbesvarade?: readonly string[] |
 
 const PER_V2 = new Map(ITEMS_GRUND_V2.map((i) => [i.id, i]))
 
-/** Sessionens påståenden i visningsordning. Med snabbtest: provets ordning först. */
+/**
+ * Sessionens påståenden i visningsordning. Snabbtestets 20 står alltid
+ * först, så att de 20 första påståendena i version 2 är snabbtestet (P6,
+ * samordnarens beslut efter P4: inloggade gör snabbtestet i appens
+ * sessionsram och ser ett delresultat efter 20). Med ett hämtat prov i
+ * provets ordning, annars i en ordning seedad på sessionen. Resten följer
+ * blandat, utan samma drag över skarven.
+ */
 export function ordningForSession(sessionId: string, snabbtestToken: string | null): PersonalityItem[] {
-  return blandaOrdningV2(sessionId, snabbtestToken ? blandaOrdning(snabbtestToken) : null)
+  return blandaOrdningV2(sessionId, blandaOrdning(snabbtestToken ?? sessionId))
 }
+
+/** Antalet påståenden i snabbtestet, de första i version 2. */
+export const SNABBTEST_ANTAL = 20

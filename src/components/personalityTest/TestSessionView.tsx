@@ -28,6 +28,9 @@ import type { ArkCell } from '@/components/session/Uppgiftsarket';
 import LikertScale from './LikertScale';
 import type { LikertValue, PersonalityItem, PersonalityTestType } from '@/lib/personalityTest/types';
 import { forstaObesvarade, nastaIndex, svarIOrdning } from '@/lib/personalityTest/aterupptag';
+import { capture } from '@/lib/analytics/events';
+import { PERSONLIGHET_START } from '@/components/tests/shared/personlighet-start-copy';
+import Delresultat, { type DelresultatLage } from './Delresultat';
 
 /** Undertiteln (skissens Test-personlighet, omgång 3): vad testet är, och att inget är rätt eller fel. */
 const UNDERTITEL: Record<PersonalityTestType, string> = {
@@ -86,11 +89,18 @@ interface TestSessionViewProps {
   resultsBasePath: string; // ex: '/dashboard/tester/personlighet-grund/test'
   /** Sparade svar, lästa på servern (sparade.server.ts). Utelämnade: vyn hämtar själv. */
   sparade?: { answers: unknown[]; completed: boolean } | null;
+  /**
+   * Snabbtestets delresultat (P6): antalet påståenden i snabbtestet, de
+   * första i Personlighetstest version 2. När det sista av dem besvaras visas
+   * delresultatet med Fortsätt på påstående 21. Utelämnat: inget delresultat
+   * (version 1, Fördjupat, och den som redan sett snabbtestet före kontot).
+   */
+  delresultatEfter?: number;
 }
 
 const VIDARE_MS = 250;
 
-export default function TestSessionView({ sessionId, testType, items, resultsBasePath, sparade: franServern = null }: TestSessionViewProps) {
+export default function TestSessionView({ sessionId, testType, items, resultsBasePath, sparade: franServern = null, delresultatEfter }: TestSessionViewProps) {
   const router = useRouter();
   const start = useMemo(() => {
     if (!franServern) return null;
@@ -111,6 +121,7 @@ export default function TestSessionView({ sessionId, testType, items, resultsBas
   const [lamnaInOppen, setLamnaInOppen] = useState(false);
   const [lamnar, setLamnar] = useState(false);
   const [lamnaFel, setLamnaFel] = useState(false);
+  const [del, setDel] = useState<DelresultatLage | null>(null);
   const ankom = useRef(Date.now());
   const sessionStart = useRef(Date.now());
   const via = useRef<'tap' | 'keyboard'>('tap');
@@ -192,6 +203,17 @@ export default function TestSessionView({ sessionId, testType, items, resultsBas
         return;
       }
       sessionHandelser.besvarad(bas, { session_id: sessionId, index: fran, elapsed_ms: Date.now() - ankom.current, via: via.current, vet_inte: false });
+      // Snabbtestets sista påstående besvarades nu för första gången: delresultatet.
+      const n = delresultatEfter ?? 0;
+      const snabbKlart = n > 0 && fran < n && forra === null && nya.slice(0, n).every((v) => v !== null) && !svar.slice(0, n).every((v) => v !== null);
+      if (snabbKlart) {
+        setTimeout(() => {
+          lasRef.current = false;
+          setLast(false);
+          void visaDelresultat();
+        }, VIDARE_MS);
+        return;
+      }
       // Ett tryck går vidare: till nästa obesvarade efter 250 ms. På sista
       // påståendet står vyn kvar med Lämna in.
       setTimeout(() => {
@@ -206,8 +228,35 @@ export default function TestSessionView({ sessionId, testType, items, resultsBas
         via.current = 'tap';
       }, VIDARE_MS);
     },
-    [idx, svar, items, laddat, sessionId, bas]
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [idx, svar, items, laddat, sessionId, bas, delresultatEfter]
   );
+
+  const visaDelresultat = async () => {
+    setDel({ steg: 'laddar' });
+    try {
+      const res = await fetch(`/api/personalityTest/delresultat?sessionId=${encodeURIComponent(sessionId)}`, { cache: 'no-store' });
+      const data = res.ok ? await res.json() : null;
+      if (!data?.delresultat) {
+        setDel({ steg: 'fel' });
+        return;
+      }
+      setDel({ steg: 'klar', data: data.delresultat });
+      capture('personality_result_viewed', { antal: 20, version: 'grund-v2' });
+    } catch {
+      setDel({ steg: 'fel' });
+    }
+  };
+
+  /** Fortsätt på påstående 21: första obesvarade efter snabbtestet. */
+  const fortsattEfterDel = () => {
+    const n = delresultatEfter ?? 20;
+    const till = nastaIndex(svar, n - 1);
+    setDel(null);
+    setIdx(till);
+    setBesokta((b) => new Set(b).add(till));
+    ankom.current = Date.now();
+  };
 
   const lamnaIn = async () => {
     setLamnar(true);
@@ -248,6 +297,39 @@ export default function TestSessionView({ sessionId, testType, items, resultsBas
         <p aria-busy="true" className="loading-thread rounded-xl border border-kant bg-papper p-4 text-sm text-ink-3">
           {SESSION.laddar.session}
         </p>
+      </SessionsRam>
+    );
+  }
+
+  if (del) {
+    const n = delresultatEfter ?? 20;
+    return (
+      <SessionsRam
+        lage="personlighet"
+        titel={titel}
+        undertitel={undertitel}
+        form="mellan"
+        scen="personlighet"
+        raknare={{ nr: n, antal: items.length }}
+        framsteg={besvarade / items.length}
+        nyckel="delresultat"
+        bekraftaAvbryt={false}
+        onAvbryt={() => {
+          avbrottVidLamning();
+          router.push('/dashboard/tester');
+        }}
+        bitar={personlighetsBitar(svar)}
+        klocka={
+          <span className="sess-kapsel font-sess-text" data-kapsel="raknare">
+            <b>{n}</b> av {items.length}
+          </span>
+        }
+        fot={{
+          vanster: { typ: 'tillbaka', onClick: () => { setDel(null); setIdx(n - 1); } },
+          primar: { text: PERSONLIGHET_START.delresultat.knapp, onClick: fortsattEfterDel, disabled: del.steg === 'laddar', data: 'fortsatt-21' },
+        }}
+      >
+        <Delresultat lage={del} />
       </SessionsRam>
     );
   }

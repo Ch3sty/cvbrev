@@ -24,5 +24,7 @@ export default async function Page({ searchParams }: { searchParams?: Promise<Re
     searchParams ?? Promise.resolve({} as Record<string, string | string[] | undefined>),
   ])
   const fran = typeof sp.fran === 'string' ? sp.fran : null
-  return <PersonalityHubPage config={config} startlage={startlage} fran={fran} />
+  // ?snabbtest=1: kortets Börja med snabbtestet (P6), de 20 första i sessionsramen.
+  const snabbtest = sp.snabbtest === '1'
+  return <PersonalityHubPage config={config} startlage={startlage} fran={fran} snabbtest={snabbtest} />
 }
