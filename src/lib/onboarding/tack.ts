@@ -274,6 +274,9 @@ const LAGE_NAMN: Record<TackLage, string> = {
  * med en egen etikett, och andra knappen blir förvalets huvudknapp. Är den
  * förvalets mål följer frågesträngen med under förvalets etikett.
  */
+const PERSONLIGHET_SIDA = /^\/dashboard\/tester\/personlighet-(grund|avancerad)(\/|$)/
+const FORDJUPAT_START = '/dashboard/tester/personlighet-avancerad'
+
 export function tackKnappar(lage: TackLage, opts: { harCv: boolean; fran?: string | null }): TackKnappar {
   const f = forval(lage, opts.harCv)
   const kryss = { href: KRYSS_HREF[lage], namn: `Till ${LAGE_NAMN[lage]}` }
@@ -283,6 +286,17 @@ export function tackKnappar(lage: TackLage, opts: { harCv: boolean; fran?: strin
   const p = sokvagUtanFraga(fran)
   // Jobbsöket utan CV: jobbmatchningen ber om ett CV, så förvalet står kvar.
   if (lage === 'jobb' && !opts.harCv && under(p, '/dashboard/jobbmatchning')) return ut
+  // Köpt från personlighetens resultat eller startskärm: huvudknappen går till
+  // det fördjupade testet, som köpet gällde (QA personlighet 2026-12-15).
+  if (lage === 'tester' && PERSONLIGHET_SIDA.test(p)) {
+    return {
+      ...ut,
+      primar: { text: 'Gör det fördjupade testet', href: FORDJUPAT_START, mal: FORDJUPAT_START },
+      sekundar: f.primar,
+      tillbaka: true,
+      tillbakaEtikett: true,
+    }
+  }
   if (p === sokvagUtanFraga(f.primar.href)) {
     return { ...ut, primar: { ...f.primar, href: fran }, tillbaka: true }
   }

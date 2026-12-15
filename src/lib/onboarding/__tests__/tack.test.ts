@@ -181,6 +181,13 @@ describe('tillbakaEtikett', () => {
 })
 
 describe('tackKnappar', () => {
+  it('köp ur personlighetens resultat leder till det fördjupade testet', () => {
+    const k = tackKnappar('tester', { harCv: false, fran: '/dashboard/tester/personlighet-grund/test/abc/results' })
+    expect(k.primar).toEqual({ text: 'Gör det fördjupade testet', href: '/dashboard/tester/personlighet-avancerad', mal: '/dashboard/tester/personlighet-avancerad' })
+    expect(k.tillbaka).toBe(true)
+    expect(tackKnappar('tester', { harCv: false, fran: '/dashboard/tester/personlighet-avancerad' }).primar.href).toBe('/dashboard/tester/personlighet-avancerad')
+  })
+
   it('förvalet utan sida, krysset till lägets rum med namn', () => {
     const k = tackKnappar('tester', { harCv: false })
     expect(k.primar).toMatchObject({ text: 'Öppna testerna', href: '/dashboard/tester' })

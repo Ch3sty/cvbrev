@@ -140,7 +140,8 @@ export default async function ValkommenPage({
   } catch {
     mitt = null
   }
-  const personlighet = mitt === 'personlighet'
+  // Köp ur personlighetens ytor (kalla personlighet_*) räknas som personlighet: inget om provets nivå.
+  const personlighet = mitt === 'personlighet' || Boolean(kalla?.startsWith('personlighet_'))
   const brickor = new Set(sparadeNycklar(steg))
   const harTestat = TEST_BRICKOR.some((b) => brickor.has(b)) || Boolean(plan?.mitt_test)
 
