@@ -380,8 +380,8 @@ function ProvNivaRad({ ratt, antal }: { ratt: number; antal: number }) {
       </ol>
       <p className="prov3-niva-not">
         {niva === 'Hög'
-          ? `${hog} rätt eller fler av ${antal} ger nivån hög. Nivåkollen i kontot mäter var du står på skalan 1 till 10.`
-          : `${hog} rätt av ${antal} ger nivån hög. Nivåkollen i kontot mäter var du står på skalan 1 till 10.`}
+          ? `Du hade ${ratt} av ${antal} rätt, och nivån räknas som hög från ${hog} rätt. Nivåkollen i kontot mäter var du står på skalan 1 till 10.`
+          : `Du hade ${ratt} av ${antal} rätt. Med ${hog} rätt eller fler blir nivån hög. Nivåkollen i kontot mäter var du står på skalan 1 till 10.`}
       </p>
     </div>
   )

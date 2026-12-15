@@ -320,3 +320,10 @@
 .prov3-niva-skala li { text-align: center; font-size: 12.5px; line-height: 1.2; padding: 7px 4px; border-radius: 10px; border: 2px solid var(--sess-kant, var(--kant)); color: var(--ink-3); background: var(--papper); }
 .prov3-niva-skala li[data-aktiv] { border-color: var(--ink-1); color: var(--ink-1); font-weight: 700; }
 .prov3-niva-not { margin: 0; font-size: 13px; line-height: 18px; color: var(--ink-3); max-width: 46ch; }
+
+/* Klicktestet 2026-12-15, F1: det lyfta kortet "Prova utan konto" drog sig upp
+   med negativ marginal över provet ovanför, och tog klicken på Svara på dator.
+   Efter provet står kortet i flödet, så sektionen växer med provet. Provets kort
+   ligger dessutom överst i lagren. */
+.rt-sida #prova .p3-lyft { margin-top: 24px; }
+.rt-sida #provet .p3-lyft { z-index: 3; }
