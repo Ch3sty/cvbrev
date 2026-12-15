@@ -3,9 +3,9 @@ import { GRUNDNIVAN_ALLA } from '@/lib/plans/gratis-copy'
 
 export const metadata: Metadata = {
   title:
-    'Rekryteringstester: öva logik, I-provet och mer gratis',
+    'Rekryteringstester och begåvningstest: öva gratis online',
   description:
-    // Ny description 2026-12-14 (SEO, avstämningen 1.4). Titeln byts först 14 dagar efter pushen.
+    // Titel och description enligt SEO-avstämningen 1.4. Titeln bytt 2026-12-15 på ägarens beslut.
     'Öva på rekryteringstester gratis: gör ett begåvningstest direkt på sidan utan konto och se nivå och andel rätt. Matris, verbalt, numeriskt med flera.',
   keywords: [
     'rekryteringstester',
