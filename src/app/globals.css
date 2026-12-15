@@ -5718,7 +5718,7 @@ html[data-flow-active='true'] .cv3-remsa { display: none; }
 .pers-pk-djupare { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 16px; background: linear-gradient(160deg, var(--vagg-2), var(--vagg-3)); color: var(--vagg-ink); text-decoration: none; }
 .pers-pk-treill { grid-column: 1 / -1; display: flex; gap: 2px; margin-bottom: -4px; }
 .pers-pk-treill .pers-lf-ill { width: 34px; height: 34px; }
-.pers-pk-djtext b { display: block; font-size: 14.5px; line-height: 19px; font-weight: 700; }
+.pers-pk-djtext b { display: block; font-size: 14.5px; line-height: 19px; font-weight: 700; color: var(--vagg-ink); }
 .pers-pk-djtext small { display: block; font-size: 12.5px; line-height: 17px; color: var(--vagg-mjuk); margin-top: 2px; text-wrap: pretty; }
 .pers-pk-djupare:focus-visible, .pers-pk a:focus-visible { outline: 3px solid var(--sess-indigo); outline-offset: 2px; }
 
