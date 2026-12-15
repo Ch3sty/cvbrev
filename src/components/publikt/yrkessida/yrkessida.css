@@ -114,3 +114,20 @@
   .ys-blad-fot { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--kant); }
 }
 @media (max-width: 899px) and (prefers-reduced-motion: reduce) { .ys-dock, .ys-dock[data-synlig] { transition: none; } }
+
+/* Knapparna med mallens namn har samma storlek oavsett namn, så att sidan
+   aldrig flyttar sig när mallen byts (klicktestet F2): texten bryts aldrig och
+   kortas med ellips, och i hjälten har knappen fast bredd på datorn och står
+   staplad över "Se mallarna" på telefonen. */
+#ys-hjalte-knapp, .ys-vald .p3-knapp, .ys-dock .p3-knapp, .ys-blad .p3-knapp {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; justify-content: center;
+}
+#ys-hjalte-knapp { display: inline-block; width: 21em; max-width: 100%; height: 56px; line-height: 56px; text-align: center; }
+@media (max-width: 899px) {
+  .p3-knapprad:has(#ys-hjalte-knapp) { flex-direction: column; align-items: stretch; flex-wrap: nowrap; }
+  #ys-hjalte-knapp { width: 100%; }
+  .p3-knapprad:has(#ys-hjalte-knapp) > .p3-lank { align-self: flex-start; }
+}
+.ys-vald .p3-knapp, .ys-dock .p3-knapp, .ys-blad .p3-knapp { display: block; height: 56px; line-height: 56px; text-align: center; }
+.ys-dock-text b, .ys-vald-rad { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ys-arlig { min-height: 3.9em; }

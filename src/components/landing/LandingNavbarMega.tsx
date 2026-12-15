@@ -15,7 +15,8 @@
 import Link from 'next/link'
 import { ANTAL_TESTTYPER } from '@/lib/tester/antal-testtyper'
 import { FREE_TEMPLATE_COUNT, TEMPLATE_COUNT } from '@/lib/cv/template-antal'
-import { BREV_GALLERI } from '@/app/(public)/exempel/components/galleri-data'
+// Antalet utan de sammanslagna yrkena, samma som hubbarna (SEO-svepet 2026-12).
+import { TOTAL_BREV_YRKEN } from '@/app/(public)/exempel/components/exempel-data'
 import { PLAN_BY_KEY, SALD_PLAN, paketMedPris } from '@/lib/plans/plans'
 import { storForst, talOrd } from '@/components/publikt/talord'
 import { Ikon } from '@/components/publikt/v3/Ikon'
@@ -30,7 +31,7 @@ const UNDER: Record<string, string> = {
   '/cv-mallar': `${TEMPLATE_COUNT} mallar, ${talOrd(FREE_TEMPLATE_COUNT)} gratis`,
   '/verktyg/linkedin-optimering': 'Rubrik och sammanfattning som hittas',
   '/verktyg/personligt-brev': 'Skrivet mot annonsens krav',
-  '/personligt-brev-exempel': `${BREV_GALLERI.length} yrken att utgå från`,
+  '/personligt-brev-exempel': `${TOTAL_BREV_YRKEN} yrken att utgå från`,
   '/verktyg/jobbmatchning': 'Annonser som passar ditt CV',
   '/verktyg/sokta-tjanster': 'Håll koll på dina sökta jobb',
   '/verktyg/jobbcoachen': 'Intervju, avtal och avslag',
