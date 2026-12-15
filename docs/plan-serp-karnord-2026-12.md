@@ -28,10 +28,10 @@ Fas 0 till 3 nedan gick live i ett svep 2026-12-15 (main 6628319f). Hubbens tite
 |---|---|---|
 | 15 dec | /verktyg/rekryteringstester, /personligt-brev-mallar, /artiklar/jobbansokan, /artiklar/alva-labs-personlighetstest, /artiklar/logiskt-test-figurer, /cv-mallar | Begärd |
 | 16 dec | /cv-exempel, /personligt-brev-exempel, /verktyg/personlighetstest, /artiklar/matrislogik-test-guide, /personligt-brev-exempel/barnskotare, /cv-exempel/saljare, /personligt-brev-exempel/student, /personligt-brev-exempel/aldreboende, /cv-exempel/butikssaljare, /cv-exempel/larare | Väntar |
-| 17 dec | /cv-exempel/underskoterska, /cv-exempel/barnskotare, /cv-exempel/ingenjor, /personligt-brev-exempel/butikssaljare | Väntar |
+| 17 dec | /artiklar/personlighet-farg, /artiklar/bla-personlighet, /artiklar/rod-personlighet, /artiklar/gron-personlighet, /artiklar/gul-personlighet, /cv-exempel/underskoterska, /cv-exempel/barnskotare, /cv-exempel/ingenjor, /personligt-brev-exempel/butikssaljare | Väntar |
 | När som helst | /sitemap.xml skickas in igen under Sajtkartor | Väntar |
 
-Yrkessidorna är valda efter flest visningar på 90 dagar i `docs/qa/seo-svep-2026-12/nollpunkt-gsc.json`, med visningarna för de sammanslagna /cv-mallar-sidorna inräknade. Övriga sidor hittas via sajtkartan.
+Färgsidorna (personlighet-farg och de fyra färgerna) är nya och gick live 2026-12-15 (df478543), se `docs/plan-artiklar-personlighet-2026-12.md`; de står först den 17 december eftersom de inte är indexerade alls. /personlighet/exempelrapport och delningssidorna är noindex och ska inte begäras. Yrkessidorna är valda efter flest visningar på 90 dagar i `docs/qa/seo-svep-2026-12/nollpunkt-gsc.json`, med visningarna för de sammanslagna /cv-mallar-sidorna inräknade. Övriga sidor hittas via sajtkartan.
 
 **Avläsningar:** logiska-tester 18 till 22 dec, svepet 29 dec och 12 jan, helheten 23 feb.
 
