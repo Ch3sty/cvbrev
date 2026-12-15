@@ -43,14 +43,30 @@ function arFarg(v: string | undefined): v is Farg {
 
 export interface FargkortArtikelProps {
   farg: string
-  /** Visa länken till färgens sida. Av på färgens egen sida. */
-  lank?: boolean
+  /**
+   * Visa länken till färgens sida. I MDX tar next-mdx-remote bort uttryck som
+   * lank={false}, så skriv lank="nej" där; strängen "false" räknas också.
+   */
+  lank?: boolean | string
+  /**
+   * Sidans slug, satt av artikelsidan. Kortet länkar aldrig till sidan det
+   * står på, oavsett lank.
+   */
+  aktuellSlug?: string
+}
+
+function visaLank(lank: boolean | string | undefined): boolean {
+  if (lank === undefined || lank === true) return true
+  if (lank === false) return false
+  return !['false', 'nej', 'av'].includes(lank.trim().toLowerCase())
 }
 
 /** Ett färgkort: djuret, färgen med typnamnet, djuret i ord och kortraden. */
-export function FargkortArtikel({ farg, lank = true }: FargkortArtikelProps) {
+export function FargkortArtikel({ farg, lank, aktuellSlug }: FargkortArtikelProps) {
   if (!arFarg(farg)) return null
   const t = FARGER[farg]
+  const egenSida = aktuellSlug !== undefined && FARGSIDA[farg] === `/artiklar/${aktuellSlug}`
+  const medLank = visaLank(lank) && !egenSida
   return (
     <div
       className="not-prose flex h-full flex-col gap-3 rounded-2xl p-4 sm:flex-row sm:items-start"
@@ -69,7 +85,7 @@ export function FargkortArtikel({ farg, lank = true }: FargkortArtikelProps) {
         <p className="m-0 mt-2 text-sm text-slate-700">
           <span className="font-semibold">I jobbet:</span> {t.iJobbet}
         </p>
-        {lank ? (
+        {medLank ? (
           <p className="m-0 mt-3 text-sm font-semibold">
             <Link href={FARGSIDA[farg]} style={{ color: INK[farg] }} className="underline underline-offset-2">
               {t.namn.toLowerCase()} personlighet

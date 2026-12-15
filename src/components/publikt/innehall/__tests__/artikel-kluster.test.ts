@@ -6,7 +6,16 @@
 import fs from 'fs'
 import path from 'path'
 import { describe, expect, it } from 'vitest'
-import { PROVA_HREF, artikelProvTyp, hjalteKnapp } from '../artikel-kluster'
+import {
+  PERSONLIGHET_ANKARE,
+  PERSONLIGHET_HREF,
+  PROVA_HREF,
+  arPersonlighetsArtikel,
+  artikelProvTyp,
+  harPersonlighetsprov,
+  hjalteKnapp,
+} from '../artikel-kluster'
+import { getCtaVariantForTags } from '@/lib/cta/clusters'
 
 describe('hjalteKnapp', () => {
   it('matris och artiklar utan prov: oförändrad adress och text', () => {
@@ -33,5 +42,49 @@ describe('hjalteKnapp', () => {
     expect(artikelProvTyp(mdx)).toBe('spatial')
     expect(artikelProvTyp('<ArtikelProv typ="iprov" ersatterProvkort />')).toBe('iprov')
     expect(artikelProvTyp('Ingen komponent här')).toBeNull()
+  })
+})
+
+describe('personlighetsartiklarna', () => {
+  const las = (slug: string) => {
+    const fil = fs.readFileSync(path.join(process.cwd(), `content/artiklar/${slug}.mdx`), 'utf8')
+    const tags = (fil.match(/^tags: (\[.*\])$/m)?.[1] ?? '[]')
+    return { mdx: fil, tags: JSON.parse(tags) as string[] }
+  }
+
+  const MED_PROV = [
+    'personlighet-farg',
+    'bla-personlighet',
+    'rod-personlighet',
+    'gron-personlighet',
+    'gul-personlighet',
+    'map-test-personlighetstest',
+    'alva-labs-personlighetstest',
+    'personlighetstest-jobb-guide',
+  ]
+
+  for (const slug of MED_PROV) {
+    it(`${slug}: testklustret, men hjälten går till snabbtestet på sidan`, () => {
+      const { mdx, tags } = las(slug)
+      expect(getCtaVariantForTags(tags)).toBe('test')
+      expect(arPersonlighetsArtikel(tags, mdx)).toBe(true)
+      expect(hjalteKnapp('test', 'test', artikelProvTyp(mdx), { harProv: harPersonlighetsprov(mdx) })).toEqual({
+        text: 'Gör snabbtestet gratis',
+        href: `#${PERSONLIGHET_ANKARE}`,
+      })
+    })
+  }
+
+  it('utan inbäddat prov: testsidan för personlighetstestet', () => {
+    expect(arPersonlighetsArtikel(['personlighetstest', 'big five'], 'Ingen komponent')).toBe(true)
+    expect(hjalteKnapp('test', 'test', null, { harProv: false })).toEqual({ text: 'Gör snabbtestet gratis', href: PERSONLIGHET_HREF })
+  })
+
+  it('översikten över alla tester och logikartiklarna behåller logikprovet', () => {
+    const a = las('arbetspsykologiska-tester')
+    expect(arPersonlighetsArtikel(a.tags, a.mdx)).toBe(false)
+    const r = las('rotation-test-guide')
+    expect(arPersonlighetsArtikel(r.tags, r.mdx)).toBe(false)
+    expect(hjalteKnapp('test', 'test', 'matris', null)).toEqual({ text: 'Prova fem uppgifter gratis', href: PROVA_HREF })
   })
 })

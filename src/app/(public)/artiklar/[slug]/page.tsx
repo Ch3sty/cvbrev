@@ -48,7 +48,7 @@ import {
 } from '@/components/artiklar/mdx-klient';
 import type { IntervjuprovProps } from '@/components/artiklar/intervjuprov/Intervjuprov';
 import type { PersonlighetsprovProps } from '@/components/artiklar/personlighetsprov/Personlighetsprov';
-import { FargkortArtikel, FargerOversikt, FargKarta } from '@/components/artiklar/FargerArtikel';
+import { FargkortArtikel, FargerOversikt, FargKarta, type FargkortArtikelProps } from '@/components/artiklar/FargerArtikel';
 import FAQContainer from '@/components/mdx/FAQContainer';
 import FAQItem from '@/components/mdx/FAQItem';
 
@@ -79,7 +79,7 @@ import AiExponeringTabell from '@/components/artiklar/AiExponeringTabell';
 import { MatrisUppgift, MatrisFacit } from '@/components/artiklar/MatrisUppgift';
 // Talserier, spatial förmåga och ordförråd som lösta uppgifter (SEO-planen 2026-11-10).
 import { TalserieUppgift, SpatialUppgift, SpatialFacit, OrdUppgift } from '@/components/artiklar/Steg2Uppgift';
-import { KLUSTER_ETIKETT, artikelProvTyp, hjalteKnapp } from '@/components/publikt/innehall/artikel-kluster';
+import { KLUSTER_ETIKETT, arPersonlighetsArtikel, artikelProvTyp, harPersonlighetsprov, hjalteKnapp, PERSONLIGHET_ANKARE, personlighetHjalte } from '@/components/publikt/innehall/artikel-kluster';
 import MallMiniatyrer from '@/components/cv/MallMiniatyrer';
 import { CvMallVisning } from '@/components/artiklar/MallVisningar';
 // Brevets mallvisare (byggspecen våg 2, 2026-11-21): serverrenderad, första vyn utan JavaScript.
@@ -449,6 +449,14 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     // sidokortet leder till Sökta tjänster, och gratiskortet visas inte.
     const jobbSkal = JOBB_SKAL_SLUGAR.has(slug) ? JOBB_KORT_SLUGAR[slug] : undefined;
     const jobbSkalKort = jobbSkal ? JOBB_KORT[jobbSkal] : undefined;
+    // Personlighetsartiklarna ligger i testklustret genom taggen
+    // "personlighetstest", men hjälten och mobilknappen leder till
+    // personlighetsprovets snabbtest, inte till logikprovet.
+    const personlighet =
+        cluster === 'test' && arPersonlighetsArtikel(post.frontmatter.tags, post.content)
+            ? { harProv: harPersonlighetsprov(post.content) }
+            : null;
+    const personlighetKnapp = personlighet ? personlighetHjalte(personlighet.harProv) : undefined;
 
     // Injicera båda komponenter i innehållet - UTAN att modifiera headings.
     // CV-showcasen bara för cv-klustret, inte för alla cv-taggade artiklar.
@@ -497,9 +505,17 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         // följer med till eventen och till signup_started:s source_page.
         Intervjuprov: (p: IntervjuprovProps) => <Intervjuprov {...p} slug={slug} />,
         // Personlighetsprovet (docs/design/rod-trad-prov-spec-2026-09-24.md).
-        Personlighetsprov: (p: PersonlighetsprovProps) => <Personlighetsprov {...p} slug={slug} />,
+        // Ankaret är målet för hjälteknappen "Gör snabbtestet gratis".
+        Personlighetsprov: (p: PersonlighetsprovProps) => (
+            <div id={PERSONLIGHET_ANKARE} className="scroll-mt-24">
+                <Personlighetsprov {...p} slug={slug} />
+            </div>
+        ),
         // Färgerna i artiklarna om personlighet och färg (docs/plan-artiklar-personlighet-2026-12.md, kod 0).
-        FargkortArtikel: FargkortArtikel,
+        // Färgkortet länkar aldrig till sidan det står på. MDX tar bort
+        // uttryck som lank={false} (next-mdx-remote 6, blockJS), så sidans
+        // slug avgör i stället.
+        FargkortArtikel: (p: FargkortArtikelProps) => <FargkortArtikel {...p} aktuellSlug={slug} />,
         FargerOversikt: FargerOversikt,
         FargKarta: FargKarta,
         // Lägg till konverteringskomponenter som kan användas i MDX
@@ -673,10 +689,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 paket={paket}
                 relaterade={relaterade}
                 // Testklustret: provet i artikelns egen typ (byggordern L).
-                primar={jobbSkalKort ? { text: jobbSkalKort.knapp, href: jobbSkalKort.href } : hjalteKnapp(cluster, verktyg, artikelProvTyp(post.content))}
+                primar={jobbSkalKort ? { text: jobbSkalKort.knapp, href: jobbSkalKort.href } : hjalteKnapp(cluster, verktyg, artikelProvTyp(post.content), personlighet)}
                 bild={hjalteBild}
                 slut={paket && paket !== 'gratis' ? <SlutKort paket={paket} cluster={cluster} slug={slug} /> : null}
-                sticky={<StickyMobileCTA cluster={cluster} slug={slug} label={jobbSkalKort?.knapp} href={jobbSkalKort?.href} />}
+                sticky={<StickyMobileCTA cluster={cluster} slug={slug} label={jobbSkalKort?.knapp ?? personlighetKnapp?.text} href={jobbSkalKort?.href ?? personlighetKnapp?.href} />}
                 sido={jobbSkal ? <SidoJobbKort variant={jobbSkal} cluster={cluster} slug={slug} /> : undefined}
             >
                 <MDXRemote source={contentWithBannerAndCV} components={components} />
