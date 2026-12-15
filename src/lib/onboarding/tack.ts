@@ -61,6 +61,12 @@ const BETALVAGG_KLASS: Record<BetalvaggPlats, TackLage | 'tvetydig' | 'utan'> = 
   historik: 'tester',
   // Bara mätning sedan 2026-12-04 (texten efter gratispasset har ingen knapp än).
   efter_pass: 'tester',
+  // Personlighetstest Fördjupat (docs/plan-personlighet-resultat-2026-12.md 6.7).
+  personlighet_resultat_fragor: 'tester',
+  personlighet_resultat_jobb: 'tester',
+  personlighet_resultat_kort: 'tester',
+  personlighet_dashboard: 'tester',
+  personlighet_start: 'tester',
   analys: 'cv',
   cv_export: 'cv',
   cv_export_word: 'cv',

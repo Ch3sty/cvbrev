@@ -17,7 +17,7 @@ import { hamtaNorm } from '@/lib/personlighet/norm.server'
 import { raknaProv } from '@/lib/personlighet/resultat'
 import { fargNyckel } from '@/lib/personlighet/farg'
 import type { Farg } from '@/lib/personlighet/typer'
-import type { BigFiveScores, FacetScores, PersonalityTestType } from './types'
+import type { BigFiveScores, PersonalityTestType } from './types'
 
 /** Ett avslutat försök på startskärmen. */
 export interface PersonlighetForsok {
@@ -136,35 +136,6 @@ export async function lasPersonlighetStart(
     // Next signalerar dynamisk rendering med ett fel; det får inte sväljas.
     unstable_rethrow(e)
     console.error('[personlighet] startläget:', e)
-    return null
-  }
-}
-
-/** Resultatet för en session, med facetterna (avancerad). Null när det inte finns. */
-export interface PersonlighetResultat {
-  id: string
-  scores: BigFiveScores | null
-  facet_scores: FacetScores | null
-  completed_at: string | null
-  time_spent: number | null
-}
-
-export async function lasPersonlighetResultat(sessionId: string, testType: PersonalityTestType): Promise<PersonlighetResultat | null> {
-  try {
-    const user = await hamtaVerifieradAnvandare()
-    if (!user) return null
-    const supabase = createServerClient({ cookies: await cookies() })
-    const { data, error } = await supabase
-      .from('personality_test_sessions')
-      .select('id, scores, facet_scores, completed_at, time_spent')
-      .eq('id', sessionId)
-      .eq('user_id', user.id)
-      .eq('test_type', testType)
-      .maybeSingle()
-    if (error || !data) return null
-    return data as PersonlighetResultat
-  } catch (e) {
-    unstable_rethrow(e)
     return null
   }
 }

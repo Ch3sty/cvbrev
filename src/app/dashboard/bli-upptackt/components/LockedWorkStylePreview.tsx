@@ -16,7 +16,7 @@ const LOCKED_SECTIONS: Array<{ title: string; lines: number[] }> = [
   { title: 'Så drivs du', lines: [88, 64, 52] },
   { title: 'Du kommer till din rätt när', lines: [80, 74] },
   { title: 'Din energibudget', lines: [90, 66] },
-  { title: 'Intervjuträning', lines: [84, 76, 58] },
+  { title: 'Du behöver för att prestera', lines: [84, 76, 58] },
 ];
 
 export default function LockedWorkStylePreview() {

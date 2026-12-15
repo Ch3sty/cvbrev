@@ -448,7 +448,7 @@ export default function Personlighetsprov({ slug, sida = false }: Personlighetsp
               </ul>
               <p className="pers-arlig">
                 <IkonInfo />
-                <span>{COPY.resultat.bandet}</span>
+                <span>{COPY.resultat.bandet(resultat.jamforelse ?? 'svenska')}</span>
               </p>
             </div>
           </aside>

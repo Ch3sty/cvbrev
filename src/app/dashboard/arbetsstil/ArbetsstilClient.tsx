@@ -8,7 +8,6 @@ import { getTestConfig } from '@/app/dashboard/tester/testConfig'
 // Talen i kortet ur TEST_CONFIGS (copywriterns våg 4 punkt 7), aldrig fasta.
 const GRUND = getTestConfig('personlighet-grund')
 const FORDJUPAT = getTestConfig('personlighet-avancerad')
-import dynamic from 'next/dynamic';
 import Link from 'next/link';
 
 import SectionCard from '../bli-upptackt/components/SectionCard';
@@ -18,22 +17,18 @@ import type { ArbetsstilData } from './getArbetsstilData';
 
 /**
  * Din arbetsstil: kandidatens privata rapport i du-form ur samma motor som
- * rekryterarens rapport. Energibudgeten och intervjuträningen är alltid
- * privata och delas aldrig. Grundtestare ser en låst förhandsvisning som
- * konverterar till det fördjupade testet.
+ * rekryterarens rapport. Energibudgeten är alltid privat och delas aldrig.
+ * Grundtestare ser en låst förhandsvisning som konverterar till det
+ * fördjupade testet.
+ *
+ * Intervjuträningen (InterviewPractice, STAR-fälten) visas inte längre
+ * sedan personlighetstestets nya resultat (docs/plan-personlighet-
+ * resultat-2026-12.md P3): arbetsstilen och frågorna står i resultatet som
+ * förberedelse, utan övningar. Komponenten ligger kvar i components/.
  *
  * All data kommer färdig som props från page.tsx, som läste den på servern.
  * Inga fetchanrop, ingen laddningsvy: första HTML innehåller rapporten.
  */
-
-/**
- * Intervjuträningen ligger sist på sidan, långt under första vyn, och drar in
- * ett helt STAR-formulär med localStorage-läsning. Den laddas därför först när
- * den scrollas fram. Höjden reserveras nedan så inget hoppar när den landar.
- */
-const InterviewPractice = dynamic(() => import('./components/InterviewPractice'), {
-  loading: () => <div className="min-h-[320px]" aria-hidden="true" />,
-});
 
 export default function ArbetsstilClient({ data }: { data: ArbetsstilData }) {
   const { done, hasAdvancedTest, ownReport, workStyle } = data;
@@ -235,20 +230,6 @@ export default function ArbetsstilClient({ data }: { data: ArbetsstilData }) {
                     </li>
                   ))}
                 </ul>
-              </SectionCard>
-            )}
-
-            {/* Intervjuträning: samma frågor rekryteraren får */}
-            {ownReport.interviewPrep.length > 0 && (
-              <SectionCard
-                title="Intervjuträning"
-                sub="Det här är exakt frågorna en rekryterare får som intervjuguide för din profil. Öva med STAR-mallen så äger du samtalet innan det börjar."
-                delay={0.32}
-                headerExtra={
-                  <span className="text-meta text-ink-3">Med facit</span>
-                }
-              >
-                <InterviewPractice questions={ownReport.interviewPrep} />
               </SectionCard>
             )}
           </>

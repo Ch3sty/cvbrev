@@ -11,6 +11,8 @@
  * talstreck, inga tal av 100. Big Five nämns inte här.
  */
 
+import { provJamforelse, type JamforelseKalla } from '@/lib/personlighet/jamforelse'
+
 export const ANTAL = 20
 
 export const COPY = {
@@ -51,12 +53,13 @@ export const COPY = {
     dragUnder: 'Inget läge är bättre än ett annat.',
     stickerUt: 'Sticker ut',
     /**
-     * Jämförelsen ska vara sann (samordnarens avgörande 2026-12-15): normen
-     * bygger på svenska svar på ett liknande test, justerade för jobbsökare,
-     * och vägs månad för månad samman med våra egna användares svar.
+     * Jämförelsen ska vara sann (samordnarens avgörande 2026-12-15): meningen
+     * väljs ur provnormens version (src/lib/personlighet/jamforelse.ts).
+     * Priorn bygger bara på svenska svar; våra användares svar nämns först
+     * när månadsnormen finns.
      */
-    bandet:
-      'Det orange bandet visar var du troligen ligger. Med 20 påståenden är det brett, därför står det "troligen". Vi jämför med hur jobbsökare brukar svara: svenska svar på ett liknande test och våra egna användares svar.',
+    bandet: (k: JamforelseKalla) =>
+      `Det orange bandet visar var du troligen ligger. Med 20 påståenden är det brett, därför står det "troligen". ${provJamforelse(k)}`,
     matare: (namn: string) => `${namn}: ditt läge jämfört med hur jobbsökare brukar svara`,
   },
   /** B2: förhandsvisningen efter de fem personlighetsdragen. */

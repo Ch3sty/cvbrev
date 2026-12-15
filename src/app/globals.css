@@ -5270,3 +5270,383 @@ html[data-flow-active='true'] .cv3-remsa { display: none; }
 /* Startskärmen (H4, B3): den grå rutan och korten under */
 .pers-gra-ruta { border-radius: 14px; background: var(--papper-2); padding: 14px 16px; }
 .pers-gra-ey { margin: 0; font-size: 11.5px; line-height: 15px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+
+/* ------------------------------------------------------------------------
+   P3: resultatet efter 50 och 120 påståenden (skissen A4, A5, C, D, E).
+   Ritat av ur skiss-personlighet-resultat-2026-12-15.html. Allt under
+   .pers-res, så att snabbtestets kort (P2) inte påverkas.
+   ------------------------------------------------------------------------ */
+:root {
+  --pers-rod: #D4553E; --pers-gul: #E9B330; --pers-gron: #3B9467; --pers-bla: #3F6DB5;
+  --pers-ts-ljus-1: #FFF6E3; --pers-ts-ljus-2: #FDE7C4; --pers-ts-ljus-ink: #8A5A0E;
+  --pers-prick-lugn: #8E99DF;
+  --pers-not: #FFF6D8; --pers-not-ink: #5A4410; --pers-not-kant: #EBD48A;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):has([data-rum]) {
+    --pers-ts-ljus-1: #3A2E17; --pers-ts-ljus-2: #2E2614; --pers-ts-ljus-ink: #F4CF8A;
+    --pers-prick-lugn: #8C97DA; --pers-not: #2B2512; --pers-not-ink: #F1DC9A; --pers-not-kant: #5C4D1E;
+  }
+}
+:root[data-theme="dark"]:has([data-rum]) {
+  --pers-ts-ljus-1: #3A2E17; --pers-ts-ljus-2: #2E2614; --pers-ts-ljus-ink: #F4CF8A;
+  --pers-prick-lugn: #8C97DA; --pers-not: #2B2512; --pers-not-ink: #F1DC9A; --pers-not-kant: #5C4D1E;
+}
+
+/* Ramen: vägg, golv och spalter */
+.pers-res { color: var(--ink-1); }
+.pers-res p, .pers-res h1, .pers-res h2, .pers-res h3, .pers-res ul { margin: 0; }
+.pers-res ul { padding: 0; list-style: none; }
+.pers-res-inre { width: 100%; max-width: 1080px; margin-inline: auto; padding-inline: 16px; }
+@media (min-width: 1024px) { .pers-res-inre { padding-inline: 40px; } }
+.pers-res-vagg { background: var(--vagg); color: var(--vagg-ink); padding-bottom: 46px; }
+.pers-vagg-topp { display: flex; align-items: center; gap: 10px; padding: 14px 0 18px; }
+.pers-vagg-namn { font: 700 15px/20px var(--font-sess-display); color: var(--vagg-ink); }
+.pers-vagg-under { font-size: 12px; line-height: 16px; color: var(--vagg-mjuk); }
+.pers-stang { margin-left: auto; flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; border: 1.5px solid rgba(255, 255, 255, .2); color: var(--vagg-ink); }
+.pers-res .pers-vagg-ey { font-size: 11.5px; line-height: 15px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--koppar-ljus); margin-top: 6px; }
+.pers-res .pers-vagg-h1 { font: 800 30px/1.06 var(--font-sess-display); letter-spacing: -.025em; margin-top: 8px; text-wrap: balance; color: var(--vagg-ink); }
+.pers-res .pers-vagg-text { color: var(--vagg-mjuk); font-size: 14.5px; line-height: 21px; margin-top: 8px; text-wrap: pretty; }
+.pers-topp-grid { display: grid; gap: 24px; }
+.pers-topp-farg-desk { display: none; }
+.pers-res .pers-farg-bytt { margin-top: 8px; font-size: 13.5px; line-height: 19px; font-weight: 600; color: var(--ink-2); }
+.pers-res .pers-farg-bytt-vagg { color: var(--vagg-mjuk); }
+.pers-res-golv { padding-bottom: 32px; }
+.pers-res-stack { display: grid; gap: 14px; }
+.pers-golv-forst { margin-top: -30px; position: relative; z-index: 2; }
+.pers-spalt { display: grid; gap: 14px; width: 100%; max-width: 760px; margin-inline: auto; min-width: 0; }
+.pers-desk-grid { display: grid; gap: 14px; align-items: start; }
+@media (min-width: 1024px) {
+  .pers-res-vagg { padding-bottom: 56px; }
+  .pers-vagg-topp { padding-top: 22px; }
+  .pers-topp-grid { grid-template-columns: minmax(0, 1fr) 420px; gap: 40px; align-items: end; }
+  .pers-topp-farg-desk { display: block; }
+  .pers-topp-farg-mob { display: none; }
+  .pers-golv-forst:has(.pers-topp-farg-mob) { display: none; }
+  .pers-res .pers-vagg-h1 { font-size: 48px; max-width: 16ch; }
+  .pers-res .pers-vagg-text { font-size: 17px; line-height: 25px; }
+  .pers-desk-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 18px; }
+  .pers-golv-forst:has(.pers-topp-farg-mob) + .pers-desk-grid { margin-top: -30px; position: relative; z-index: 2; }
+  .pers-res-stack { gap: 18px; }
+}
+
+/* Korten */
+.pers-res .pers-kort { display: grid; gap: 12px; min-width: 0; border-radius: 20px; background: var(--papper); border: 1.5px solid var(--kant); padding: 18px; }
+.pers-res .pers-kort-lyft { box-shadow: 0 1px 2px rgba(20, 20, 40, .05), 0 12px 26px -14px rgba(20, 20, 40, .25); border-color: transparent; }
+.pers-res .pers-kort-ey { font-size: 11.5px; line-height: 15px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--koppar-ink); }
+.pers-res .pers-kort-ey-tyst { color: var(--ink-3); }
+.pers-res .pers-kort-ey-mitt { margin-top: 6px; }
+.pers-kort-h { font: 800 20px/1.15 var(--font-sess-display); letter-spacing: -.015em; text-wrap: balance; color: var(--ink-1); }
+.pers-text { color: var(--ink-2); font-size: 14.5px; line-height: 21px; text-wrap: pretty; }
+.pers-text b { color: var(--ink-1); }
+.pers-text-ink { color: var(--ink-1); font-size: 14px; line-height: 20px; }
+.pers-res .pers-liten { margin: 0; font-size: 13px; line-height: 18px; color: var(--ink-3); }
+.pers-res .pers-liten-upp { margin-top: -6px; }
+.pers-res .pers-kort-vidare { background: var(--papper-2); border-color: transparent; }
+.pers-tillbaka { display: flex; justify-content: center; }
+.pers-lank { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; font-size: 14.5px; line-height: 20px; color: var(--ink-1); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; width: fit-content; }
+.pers-lank-liten { font-weight: 600; font-size: 14px; text-decoration-thickness: 1px; text-decoration-color: var(--kant-stark); }
+.pers-chip-ton, .pers-chip-positiv, .pers-chip-glas { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 12.5px; line-height: 16px; font-weight: 700; width: fit-content; }
+.pers-chip-ton { background: var(--ton); color: var(--ton-ink); }
+.pers-chip-positiv { background: var(--positiv-mjuk); color: var(--positiv); }
+.pers-chip-glas { background: rgba(255, 255, 255, .1); color: var(--vagg-ink); border: 1.5px solid rgba(255, 255, 255, .18); }
+.pers-res .pers-chip { width: fit-content; }
+.pers-kop { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 22px; border-radius: 14px; font-weight: 700; font-size: 16px; line-height: 20px; color: #1A1206; background: linear-gradient(180deg, #EC8B41, #E07A2F); box-shadow: 0 4px 0 #A8491A; text-decoration: none; width: 100%; text-align: center; }
+.pers-kop:active { transform: translateY(2px); box-shadow: 0 2px 0 #A8491A; }
+.pers-knapp-vit { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 14px; font-weight: 700; font-size: 14.5px; line-height: 18px; color: var(--ink-1); background: var(--papper); border: 2px solid var(--kant-stark); box-shadow: 0 4px 0 var(--kant-stark); text-decoration: none; width: 100%; text-align: center; }
+.pers-ruta { border-radius: 14px; padding: 12px; background: var(--ton); font-size: 13.5px; line-height: 19px; color: var(--ink-2); }
+.pers-ruta b { display: block; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ton-ink); margin-bottom: 4px; }
+.pers-lista { display: grid; gap: 10px; }
+.pers-lista li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; font-size: 14.5px; line-height: 21px; color: var(--ink-2); }
+.pers-lista li svg { margin-top: 2px; color: var(--ton-ink); }
+.pers-lista li b { color: var(--ink-1); }
+.pers-info-rad { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 18px; color: var(--ink-3); }
+.pers-info-rad svg { flex: none; margin-top: 1px; }
+
+/* Färgkortet i toppen och mittemellanraden */
+.pers-fargrad { display: flex; align-items: center; gap: 10px; padding: 4px 14px; border-radius: 16px; background: var(--papper); border: 1.5px solid var(--kant); font-size: 14px; line-height: 20px; box-shadow: 0 1px 2px rgba(20, 20, 40, .05), 0 12px 26px -14px rgba(20, 20, 40, .25); }
+.pers-fargrad b { font-weight: 700; color: var(--ink-1); }
+.pers-fr-mer { margin-left: auto; min-height: 44px; display: inline-flex; align-items: center; font-size: 13px; color: var(--ink-3); text-decoration: underline; text-underline-offset: 3px; }
+.pers-prick4 { display: grid; grid-template-columns: 8px 8px; gap: 2px; flex: none; }
+.pers-prick4 i { width: 8px; height: 8px; border-radius: 2px; display: block; }
+
+/* De tre som sticker ut */
+.pers-tre { display: grid; gap: 10px; }
+.pers-utstick { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px; border-radius: 16px; background: var(--ton); }
+.pers-utstick-ikon { width: 52px; height: 52px; border-radius: 14px; background: var(--papper); display: grid; place-items: center; box-shadow: 0 3px 0 var(--kant-stark); }
+.pers-utstick b { font: 800 19px/1.1 var(--font-sess-display); color: var(--ink-1); display: block; }
+.pers-utstick span { font-size: 13px; line-height: 18px; color: var(--ink-2); }
+.pers-niva5 { display: inline-flex; gap: 3px; vertical-align: middle; margin-left: 6px; }
+.pers-niva5 i { width: 14px; height: 6px; border-radius: 3px; background: var(--kant-stark); display: block; }
+.pers-niva5 i.pa { background: var(--koppar); }
+
+/* Dina fem personlighetsdrag */
+.pers-res .pers-draglista { margin: 0; }
+.pers-res .pers-drag { padding: 12px 0; }
+.pers-res .pers-drag:first-child { padding-top: 4px; }
+.pers-drag-det > summary { list-style: none; cursor: pointer; display: grid; gap: 4px; border-radius: 12px; }
+.pers-drag-det > summary::-webkit-details-marker { display: none; }
+.pers-drag-det > summary:focus-visible { outline: 3px solid var(--koppar-ink); outline-offset: 4px; }
+.pers-drag-hoger { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.pers-drag-pil { color: var(--ink-3); transition: transform .2s; }
+.pers-drag-det[open] .pers-drag-pil { transform: rotate(180deg); }
+.pers-res .pers-drag-niva { display: block; }
+.pers-drag-oppnat { display: grid; gap: 12px; margin-top: 12px; }
+.pers-sakrare { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; line-height: 16px; font-weight: 700; color: var(--koppar-ink); text-decoration: none; margin-top: 6px; min-height: 32px; width: fit-content; }
+.pers-sakrare svg { flex: none; }
+.pers-res .pers-avgjort { margin-top: 6px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-2); }
+.pers-tecken { display: flex; gap: 6px 14px; align-items: center; flex-wrap: wrap; padding-top: 8px; border-top: 1.5px solid var(--kant); }
+.pers-tecken span { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; line-height: 18px; color: var(--ink-3); }
+
+/* Ljus och skugga (C2, E1) */
+.pers-scen { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 14px 12px 12px; border-radius: 18px; background: var(--ton); }
+.pers-sc-ey { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--ton-ink); }
+.pers-res .pers-scen p { color: var(--ink-1); font-size: 14.5px; line-height: 21px; margin-top: 2px; }
+.pers-tvasidor { position: relative; display: grid; border-radius: 20px; overflow: hidden; isolation: isolate; }
+.pers-ts { display: grid; grid-template-columns: minmax(0, 1fr) 78px; gap: 12px; align-items: center; padding: 16px 14px 20px 18px; min-height: 108px; position: relative; }
+.pers-ts + .pers-ts { padding: 22px 14px 16px 18px; }
+.pers-ts.pers-ts-utan { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+.pers-ts-bild { width: 78px; height: 78px; }
+.pers-ts-ey { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+.pers-ts-ey i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+.pers-res .pers-ts p { font: 700 17px/1.22 var(--font-sess-display); letter-spacing: -.01em; margin-top: 4px; text-wrap: balance; }
+.pers-ts-ljus { background: linear-gradient(160deg, var(--pers-ts-ljus-1), var(--pers-ts-ljus-2)); }
+.pers-ts-ljus .pers-ts-ey { color: var(--pers-ts-ljus-ink); }
+.pers-ts-ljus .pers-ts-ey i { background: #E9A23B; }
+.pers-res .pers-ts-ljus p { color: var(--ink-1); }
+.pers-ts-skugga { background: linear-gradient(200deg, var(--vagg-2), var(--vagg-3)); color: var(--vagg-ink); }
+.pers-ts-skugga .pers-ts-ey { color: var(--vagg-mjuk); }
+.pers-ts-skugga .pers-ts-ey i { background: var(--vagg-mjuk); }
+.pers-res .pers-ts-skugga p { color: var(--vagg-ink); }
+.pers-ts-vag { position: absolute; left: 0; right: 0; top: -14px; height: 18px; z-index: 2; pointer-events: none; }
+.pers-ts-vag svg { width: 100%; height: 18px; display: block; }
+.pers-ts-ljus.pers-ts-papper { background: var(--papper); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pers-ts-ljus.pers-ts-papper { background: linear-gradient(160deg, var(--pers-ts-ljus-1), var(--pers-ts-ljus-2)); } }
+:root[data-theme="dark"] .pers-ts-ljus.pers-ts-papper { background: linear-gradient(160deg, var(--pers-ts-ljus-1), var(--pers-ts-ljus-2)); }
+
+/* Rekryteraren (C2) */
+.pers-jamfor { display: block; width: 100%; height: auto; max-width: 420px; }
+
+/* Frågorna (C3, C3b) */
+.pers-fraga { border-radius: 16px; border: 1.5px solid var(--kant); padding: 14px; display: grid; gap: 10px; }
+.pers-fraga q { font: 700 17px/1.25 var(--font-sess-display); quotes: "\201D" "\201D"; color: var(--ink-1); }
+.pers-fr-etikett { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--koppar-ink); }
+.pers-lyssna { font-size: 13px; line-height: 18px; color: var(--ink-2); display: grid; gap: 4px; }
+.pers-lyssna b { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.pers-mer-fragor { display: grid; gap: 12px; padding: 16px; border-radius: 18px; background: var(--ton); }
+.pers-mf-ey { font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ton-ink); }
+.pers-mf-h { font: 800 19px/1.15 var(--font-sess-display); letter-spacing: -.015em; color: var(--ink-1); text-wrap: balance; }
+.pers-stapel { position: relative; padding: 14px 10px 18px 4px; }
+.pers-sk { position: relative; border: 1.5px solid var(--kant); background: var(--papper); border-radius: 14px; padding: 12px 14px; display: grid; gap: 8px; box-shadow: 0 1px 2px rgba(20, 20, 40, .06), 0 14px 24px -14px rgba(20, 20, 40, .35); }
+.pers-sk-bak { position: absolute; left: 22px; right: 0; top: 0; height: 60px; opacity: .55; transform: rotate(2.5deg); box-shadow: none; }
+.pers-sk-mitt { transform: rotate(-1.2deg); z-index: 1; }
+.pers-sk-fram { margin: -18px 0 0 18px; transform: rotate(1.4deg); z-index: 2; }
+.pers-sk-chip { width: fit-content; font-size: 11px; line-height: 15px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--ton); color: var(--ton-ink); }
+.pers-res .pers-glimt-forsta span { font-size: 15.5px; }
+
+/* Så svarade du */
+.pers-stil { display: grid; gap: 12px; }
+.pers-stil-rad { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; }
+.pers-s-namn { font-weight: 700; font-size: 14px; line-height: 19px; }
+.pers-s-text { grid-column: 1 / -1; font-size: 13px; line-height: 18px; color: var(--ink-3); }
+.pers-s-text-grid { display: grid; gap: 6px; }
+.pers-s-text-grid svg { display: block; width: 100%; height: auto; max-width: 360px; }
+
+/* Jobben (C4, C4b) */
+.pers-forklaring { display: grid; gap: 6px; padding: 10px 12px; border-radius: 12px; background: var(--papper-2); font-size: 13px; line-height: 18px; color: var(--ink-2); }
+.pers-forklaring span { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.pers-forklaring i { width: 10px; height: 10px; border-radius: 3px; display: block; }
+.pers-krav2 { display: grid; }
+.pers-krav2 li { display: grid; gap: 6px; padding: 12px 0; border-bottom: 1.5px solid var(--kant); }
+.pers-krav2 li:last-child { border-bottom: 0; }
+.pers-k-namn { font-weight: 700; font-size: 15px; line-height: 20px; }
+.pers-k-tung { font-size: 13px; line-height: 18px; color: var(--ink-3); }
+.pers-k-skal { font-size: 13px; line-height: 18px; color: var(--ink-2); }
+.pers-visa-alla > summary { list-style: none; cursor: pointer; }
+.pers-visa-alla > summary::-webkit-details-marker { display: none; }
+.pers-visa-alla[open] > summary { display: none; }
+.pers-visa-pil { flex: none; }
+.pers-forts { display: grid; gap: 10px; padding: 14px; border-radius: 18px; background: var(--ton); }
+.pers-forts .pers-fh-jobb { background: var(--papper); border-radius: 12px; padding: 0 12px; }
+
+/* Om testet */
+.pers-om-rad { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; font-size: 14.5px; line-height: 21px; color: var(--ink-1); font-weight: 600; }
+.pers-om-rad svg { color: var(--ton-ink); }
+.pers-om-det { display: flex; flex-direction: column-reverse; gap: 10px; }
+.pers-om-det > summary { list-style: none; cursor: pointer; }
+.pers-om-det > summary::-webkit-details-marker { display: none; }
+.pers-las-mer { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; font-size: 14px; color: var(--ink-1); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; width: fit-content; }
+.pers-las-mer svg { transition: transform .2s; }
+.pers-om-det[open] .pers-las-mer svg { transform: rotate(180deg); }
+.pers-las-oppen { display: none; }
+.pers-om-det[open] .pers-las-stangd { display: none; }
+.pers-om-det[open] .pers-las-oppen { display: inline; }
+.pers-res .pers-om-lista { display: grid; gap: 10px; padding-left: 30px; list-style: disc; }
+.pers-om-lista li { font-size: 14.5px; line-height: 21px; color: var(--ink-2); }
+
+/* Färgen (E1 till E4) */
+.pers-farg-avsnitt { display: grid; gap: 14px; scroll-margin-top: 16px; }
+.pers-lagre { display: flex; align-items: center; gap: 10px; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+.pers-lagre::before, .pers-lagre::after { content: ""; flex: 1; height: 0; border-top: 1.5px dashed var(--kant-stark); }
+.pers-avsnitt { font: 800 22px/1.15 var(--font-sess-display); letter-spacing: -.015em; color: var(--ink-1); padding: 4px 4px 0; }
+.pers-farg-grid { display: grid; gap: 14px; align-items: start; }
+.pers-farg-kol { display: grid; gap: 14px; min-width: 0; }
+.pers-fargkort { --fk-mjuk: var(--pers-gron-mjuk); --fk-ink: var(--pers-gron-ink); --fk-farg: var(--pers-gron); border-radius: 20px; padding: 20px; display: grid; gap: 12px; position: relative; overflow: hidden; background: var(--fk-mjuk); min-width: 0; }
+.pers-fargkort[data-farg="gul"] { --fk-mjuk: var(--pers-gul-mjuk); --fk-ink: var(--pers-gul-ink); --fk-farg: var(--pers-gul); }
+.pers-fargkort[data-farg="bla"] { --fk-mjuk: var(--pers-bla-mjuk); --fk-ink: var(--pers-bla-ink); --fk-farg: var(--pers-bla); }
+.pers-fargkort[data-farg="rod"] { --fk-mjuk: var(--pers-rod-mjuk); --fk-ink: var(--pers-rod-ink); --fk-farg: var(--pers-rod); }
+.pers-fargkort[data-farg="mittemellan"] { --fk-mjuk: var(--papper); --fk-ink: var(--ink-1); --fk-farg: var(--ink-3); border: 1.5px solid var(--kant); }
+.pers-fk-topp { display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: 10px; align-items: center; }
+.pers-fk-ey { font-size: 11.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--fk-ink); }
+.pers-fargkort[data-farg="mittemellan"] .pers-fk-ey { color: var(--ton-ink); }
+.pers-res .pers-fk-h { font: 900 34px/1 var(--font-sess-display); letter-spacing: -.03em; color: var(--fk-ink); margin-top: 2px; }
+.pers-res .pers-fk-typ { font: 800 19px/1.2 var(--font-sess-display); color: var(--fk-ink); margin-top: 4px; }
+.pers-fargkort[data-farg="mittemellan"] .pers-fk-typ { color: var(--ink-2); }
+.pers-fk-djur { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 4px 10px 4px 8px; border-radius: 999px; background: var(--papper); font-size: 13px; font-weight: 700; color: var(--ink-1); width: fit-content; white-space: nowrap; }
+.pers-fargkort[data-farg="mittemellan"] .pers-fk-djur { background: var(--papper-2); }
+.pers-fk-djur small { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+.pers-res .pers-fk-inslag { margin-top: 8px; display: flex; gap: 6px; align-items: center; font-weight: 700; font-size: 13.5px; line-height: 18px; }
+.pers-fk-inslag span { width: 14px; height: 14px; border-radius: 4px; display: inline-block; flex: none; }
+.pers-fk-inslag[data-inslag="rod"] { color: var(--pers-rod-ink); } .pers-fk-inslag[data-inslag="rod"] span { background: var(--pers-rod); }
+.pers-fk-inslag[data-inslag="gul"] { color: var(--pers-gul-ink); } .pers-fk-inslag[data-inslag="gul"] span { background: var(--pers-gul); }
+.pers-fk-inslag[data-inslag="gron"] { color: var(--pers-gron-ink); } .pers-fk-inslag[data-inslag="gron"] span { background: var(--pers-gron); }
+.pers-fk-inslag[data-inslag="bla"] { color: var(--pers-bla-ink); } .pers-fk-inslag[data-inslag="bla"] span { background: var(--pers-bla); }
+.pers-fk-text { color: var(--ink-1); font-size: 14.5px; line-height: 21px; }
+.pers-ts-ljus .pers-ts-ey.pers-ts-ey-farg { color: var(--fk-ink); }
+.pers-ts-ljus .pers-ts-ey.pers-ts-ey-farg i { background: var(--fk-farg); }
+.pers-plan { display: block; width: 100%; height: auto; max-width: 340px; margin-inline: auto; }
+.pers-res .pers-arlig { background: var(--papper); border: 1.5px solid var(--kant); margin: 0; }
+.pers-ovriga { display: grid; gap: 8px; }
+.pers-ovriga li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 14px; line-height: 19px; padding: 10px 12px; border-radius: 12px; background: var(--papper-2); }
+.pers-ovriga li b { font-weight: 700; }
+.pers-ovriga li span { font-size: 13px; color: var(--ink-2); font-weight: 600; text-align: right; }
+.pers-fyrfarg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pers-ff { border-radius: 16px; padding: 12px; display: grid; gap: 6px; align-content: start; }
+.pers-ff b { font: 800 16px/1.1 var(--font-sess-display); }
+.pers-ff em { font-style: normal; font-size: 12.5px; font-weight: 700; color: var(--ink-1); }
+.pers-ff span { font-size: 12.5px; line-height: 17px; color: var(--ink-2); }
+.pers-ff[data-farg="rod"] { background: var(--pers-rod-mjuk); } .pers-ff[data-farg="rod"] b { color: var(--pers-rod-ink); }
+.pers-ff[data-farg="gul"] { background: var(--pers-gul-mjuk); } .pers-ff[data-farg="gul"] b { color: var(--pers-gul-ink); }
+.pers-ff[data-farg="gron"] { background: var(--pers-gron-mjuk); } .pers-ff[data-farg="gron"] b { color: var(--pers-gron-ink); }
+.pers-ff[data-farg="bla"] { background: var(--pers-bla-mjuk); } .pers-ff[data-farg="bla"] b { color: var(--pers-bla-ink); }
+.pers-ff-ar[data-farg="rod"] { outline: 3px solid var(--pers-rod); outline-offset: -3px; }
+.pers-ff-ar[data-farg="gul"] { outline: 3px solid var(--pers-gul); outline-offset: -3px; }
+.pers-ff-ar[data-farg="gron"] { outline: 3px solid var(--pers-gron); outline-offset: -3px; }
+.pers-ff-ar[data-farg="bla"] { outline: 3px solid var(--pers-bla); outline-offset: -3px; }
+@media (min-width: 1024px) {
+  .pers-farg-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; }
+  .pers-fyrfarg { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Det som skiljer dig (D1) */
+.pers-skiljer { display: grid; gap: 14px; width: 100%; max-width: 760px; margin-inline: auto; }
+.pers-skiljer-huvud { display: grid; gap: 8px; padding: 8px 4px 0; }
+.pers-avsnitt-h { font: 800 24px/1.12 var(--font-sess-display); letter-spacing: -.02em; color: var(--ink-1); text-wrap: balance; }
+.pers-mr-exempel { display: inline-flex; align-items: center; gap: 6px; width: fit-content; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--pers-not); color: var(--pers-not-ink); border: 1px solid var(--pers-not-kant); }
+.pers-sk-kort { display: grid; gap: 6px; padding: 18px 18px 14px; border-radius: 20px; background: var(--papper); border: 1.5px solid var(--kant); min-width: 0; color: var(--ink-1); }
+.pers-sk-kort.pers-kort-lyft { box-shadow: 0 1px 2px rgba(20, 20, 40, .05), 0 12px 26px -14px rgba(20, 20, 40, .25); border-color: transparent; }
+.pers-sk-kort .pers-mr-exempel { margin-bottom: 6px; }
+.pers-sk-kort h3 { font: 800 20px/1.18 var(--font-sess-display); letter-spacing: -.015em; color: var(--ink-1); text-wrap: balance; }
+.pers-sk-kort > p { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.pers-sk-kort .pers-skillnad { margin-top: 12px; }
+.pers-sk-kort-lofte { padding: 4px 2px 2px; border: 0; }
+.pers-sk-kort-lofte h3 { font-size: 17px; }
+.pers-skillnad { display: grid; gap: 2px; min-width: 0; }
+.pers-skillnad svg { display: block; width: 100%; height: auto; }
+.pers-sk-etik { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: end; }
+.pers-sk-et { display: grid; gap: 2px; min-width: 0; }
+.pers-sk-et-h { text-align: right; justify-items: end; }
+.pers-sk-et small { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--ink-3); line-height: 1.3; }
+.pers-sk-et b { font-size: 14px; font-weight: 700; color: var(--ink-1); line-height: 1.25; text-wrap: balance; }
+.pers-sk-mark { display: block; width: 12px; height: 12px; border-radius: 50%; flex: none; box-sizing: border-box; }
+.pers-sk-mark-drag { background: #E07A2F; }
+.pers-sk-mark-del { background: var(--papper); border: 2.5px solid #E07A2F; }
+.pers-sk-skala { display: grid; grid-template-columns: 1fr auto 1fr; gap: 4px; font-size: 12px; font-weight: 600; color: var(--ink-3); margin-top: -2px; }
+.pers-sk-skala span:nth-child(2) { text-align: center; }
+.pers-sk-skala span:last-child { text-align: right; }
+
+/* Delarna (D1, D2) */
+.pers-delf { display: grid; gap: 8px; }
+.pers-delf li { display: grid; grid-template-columns: minmax(0, 1fr) 156px; gap: 10px; align-items: center; font-size: 14px; line-height: 19px; }
+.pers-df-namn { font-weight: 600; }
+.pers-df-namn small { display: block; font-weight: 400; font-size: 12px; line-height: 16px; color: var(--ink-3); }
+.pers-tre-niva { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; height: 22px; }
+.pers-tre-niva::before { content: ""; position: absolute; left: calc(100% / 6 - 8px); right: calc(100% / 6 - 8px); top: 50%; height: 8px; margin-top: -4px; border-radius: 4px; background: var(--pers-kurva); }
+.pers-tre-niva i { position: relative; justify-self: center; display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--papper); }
+.pers-tre-niva i.pa { width: 18px; height: 18px; background: var(--pers-prick-lugn); border: 3px solid var(--papper); box-sizing: border-box; }
+.pers-tre-niva i.pa.mot { background: #E07A2F; }
+.pers-tre-niva-etik { display: grid; grid-template-columns: minmax(0, 1fr) 156px; column-gap: 10px; font-size: 12px; line-height: 1.2; color: var(--ink-3); }
+.pers-tre-niva-etik > span:last-child { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+.pers-ovriga-det { display: grid; gap: 8px; }
+.pers-ovriga-det details { border-radius: 12px; background: var(--papper-2); }
+.pers-ovriga-det summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 44px; padding: 10px 12px; font-size: 14px; }
+.pers-ovriga-det summary::-webkit-details-marker { display: none; }
+.pers-ovriga-det summary b { font-weight: 700; }
+.pers-ovriga-det summary span { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--ink-2); font-weight: 600; }
+.pers-ovriga-det details[open] .pers-visa-pil { transform: rotate(180deg); }
+.pers-ovriga-inne { display: grid; gap: 10px; padding: 4px 12px 14px; }
+
+/* Arbetsstilen (D3) */
+.pers-arbetsstil { display: grid; gap: 14px; }
+.pers-res .pers-kort-vagg { background: var(--vagg); border-color: transparent; color: var(--vagg-ink); }
+.pers-res .pers-kort-vagg .pers-kort-ey { color: var(--koppar-ljus); }
+.pers-res .pers-kort-vagg p { color: var(--vagg-mjuk); font-size: 14.5px; line-height: 21px; }
+.pers-arketyp { font: 800 26px/1.1 var(--font-sess-display); letter-spacing: -.02em; color: var(--vagg-ink); }
+.pers-spektrum { display: grid; gap: 6px; }
+.pers-sp-skala { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
+.pers-sp-skala i { height: 10px; border-radius: 4px; background: var(--papper-2); border: 1px solid var(--kant); display: block; }
+.pers-sp-skala i.pa { background: var(--koppar); border-color: var(--koppar); }
+.pers-sp-poler { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; line-height: 17px; color: var(--ink-2); font-weight: 600; }
+.pers-sp-poler span:last-child { text-align: right; }
+.pers-energi { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 14px; line-height: 20px; color: var(--ink-2); }
+.pers-batteri { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--positiv-mjuk); color: var(--positiv); }
+
+/* Premiumkortet (C6, C7) */
+.pers-pk2-ram { scroll-margin-top: 16px; }
+.pers-pk2 { background: linear-gradient(170deg, var(--vagg-2), var(--vagg-3) 62%); color: var(--vagg-ink); border-radius: 20px; overflow: hidden; display: grid; }
+.pers-pk2-topp { padding: 20px 20px 4px; display: grid; gap: 8px; position: relative; }
+.pers-res .pers-pk2-topp h2 { font: 900 30px/1.02 var(--font-sess-display); letter-spacing: -.03em; text-wrap: balance; color: var(--vagg-ink); }
+.pers-res .pers-pk2-topp p { color: var(--vagg-mjuk); font-size: 14.5px; line-height: 21px; text-wrap: pretty; }
+.pers-pk2-hero { display: block; width: 100%; height: auto; margin-top: 6px; }
+.pers-res .pers-lf-rubrik { padding: 10px 20px 0; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--koppar-ljus); }
+.pers-loften { display: grid; gap: 12px; padding: 10px 12px 14px; }
+.pers-lofte { background: rgba(255, 255, 255, .06); border: 1.5px solid rgba(255, 255, 255, .12); border-radius: 18px; padding: 14px; display: grid; gap: 12px; min-width: 0; }
+.pers-lf-topp { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 6px 14px; align-items: center; }
+.pers-lf-ill { width: 64px; height: 64px; }
+.pers-lf-topp b { display: block; font: 800 17.5px/1.2 var(--font-sess-display); color: var(--vagg-ink); letter-spacing: -.01em; text-wrap: balance; }
+.pers-lf-topp > span { grid-column: 1 / -1; display: block; font-size: 13.5px; line-height: 19px; color: var(--vagg-mjuk); text-wrap: pretty; }
+.pers-lf-vy { background: var(--papper); color: var(--ink-1); border-radius: 14px; padding: 12px; display: grid; gap: 8px; min-width: 0; position: relative; }
+.pers-lf-etikett { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ton-ink); }
+.pers-sudd-fraga { display: grid; gap: 6px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--kant); background: var(--papper); }
+.pers-sudd-fraga + .pers-sudd-fraga { transform: translateX(10px); }
+.pers-sf-chip { width: 132px; height: 18px; border-radius: 999px; background: var(--ton); display: block; }
+.pers-rp-visar { display: grid; gap: 7px; }
+.pers-rp-visar li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 7px; font-size: 13px; line-height: 1.35; color: var(--ink-1); }
+.pers-rp-visar li svg { margin-top: 2px; color: var(--positiv); }
+.pers-pr-pdf { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; align-items: center; }
+.pers-mini-pdf { position: relative; height: 136px; }
+.pers-mini-a4 { position: absolute; width: 86px; aspect-ratio: 210 / 297; background: #fff; border-radius: 3px; padding: 7px 7px 6px; display: flex; flex-direction: column; gap: 3.5px; box-shadow: 0 2px 0 rgba(0, 0, 0, .08), 0 12px 20px -10px rgba(0, 0, 0, .55); overflow: hidden; }
+.pers-mini-bak { background: #1B2246; left: 0; top: 8px; transform: rotate(-7deg); }
+.pers-mini-fram { left: 18px; top: 2px; transform: rotate(3deg); }
+.pers-ma-ey { height: 3px; width: 38%; background: #E07A2F; border-radius: 2px; display: block; }
+.pers-ma-h { font: 800 7.5px/1.05 var(--font-sess-display); color: #1A1A1F; }
+.pers-mini-bak .pers-ma-h { color: #F5F6FC; font-size: 7px; margin-top: 14px; }
+.pers-ma-l { height: 2.5px; background: #DAD7D0; border-radius: 2px; display: block; }
+.pers-ma-box { background: #EEF0F9; border-radius: 3px; padding: 3px; display: grid; gap: 2px; }
+.pers-ma-box .pers-ma-l { background: #C3C9E8; }
+.pers-pk2-kop { padding: 4px 16px 18px; display: grid; gap: 10px; }
+.pers-pk2-text { display: grid; gap: 4px; }
+.pers-res .pers-pk2-pris { text-align: center; font-size: 14px; line-height: 20px; color: var(--vagg-ink); font-weight: 600; }
+.pers-res .pers-pk2-fot { text-align: center; font-size: 12.5px; line-height: 18px; color: var(--vagg-mjuk); text-wrap: balance; }
+.pers-lofte .pers-spannbild { gap: 8px; }
+@media (min-width: 1024px) {
+  .pers-pk2-topp { grid-template-columns: minmax(0, 1fr) 420px; align-items: center; padding: 28px 28px 8px; column-gap: 28px; }
+  .pers-pk2-topp > :not(.pers-pk2-hero) { grid-column: 1; }
+  .pers-res .pers-pk2-topp h2 { font-size: 40px; }
+  .pers-pk2-hero { grid-column: 2; grid-row: 1 / span 4; margin: 0; }
+  .pers-res .pers-lf-rubrik { padding: 6px 28px 0; }
+  .pers-loften { padding: 8px 24px 18px; }
+  .pers-lofte { grid-template-columns: minmax(0, 1fr) 380px; align-items: center; gap: 24px; padding: 16px 18px; }
+  .pers-pk2-kop { grid-template-columns: 340px minmax(0, 1fr); align-items: center; padding: 6px 28px 26px; column-gap: 20px; }
+  .pers-res .pers-pk2-pris, .pers-res .pers-pk2-fot { text-align: left; }
+}

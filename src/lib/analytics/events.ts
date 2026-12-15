@@ -75,6 +75,17 @@ export type BetalvaggPlats =
    * 'saljkort' på den här platsen har tryck och köp (betalvagg:efter_pass).
    */
   | 'efter_pass'
+  /**
+   * Personlighetstestets resultat och ingångar till Personlighetstest
+   * Fördjupat (docs/plan-personlighet-resultat-2026-12.md 6.7): de suddade
+   * frågorna (C3b), de suddade yrkesområdena (C4b), Premiumkortet (C6),
+   * dashboardkortet (P4) och den låsta startskärmen (P4).
+   */
+  | 'personlighet_resultat_fragor'
+  | 'personlighet_resultat_jobb'
+  | 'personlighet_resultat_kort'
+  | 'personlighet_dashboard'
+  | 'personlighet_start'
 
 /**
  * Rummet en vägg med plats kvot står i (2026-12-04). Platsen kvot används av
@@ -344,7 +355,7 @@ export interface AnalyticsEvents {
      * renderas inte av PaywallCard och bor därför inte i paywall-copy.ts,
      * men de ska mätas i samma par som resten (docs/plan-paket-och-onboarding.md).
      */
-    variant: PaywallVariant | 'onboarding_paket' | 'fel-spar'
+    variant: PaywallVariant | 'onboarding_paket' | 'fel-spar' | 'personlighet'
     /** Sidan eller routen kortet visades på. */
     surface: string
     plan?: PlanKey
@@ -365,7 +376,7 @@ export interface AnalyticsEvents {
     test_kind?: string
   } & Partial<TesterV4Kontext>
   paywall_cta_clicked: {
-    variant: PaywallVariant | 'onboarding_paket' | 'fel-spar'
+    variant: PaywallVariant | 'onboarding_paket' | 'fel-spar' | 'personlighet'
     surface: string
     plan?: PlanKey
     /** Ink-knappen eller textlänken under den. */

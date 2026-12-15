@@ -15,6 +15,7 @@
 import type { BigFiveScores } from '@/lib/personalityTest/types'
 import { BAND } from './band'
 import { valjFragor } from './fragor'
+import { jamforelseKalla, type JamforelseKalla } from './jamforelse'
 import { NIVAER } from './innehall'
 import type { Norm } from './norm'
 import { raknaProv } from './resultat'
@@ -49,6 +50,8 @@ export interface ProvSvar {
   fraga: { borjan: string; antalOrd: number } | null
   /** Tre yrkesområden utan bedömning. */
   yrken: string[]
+  /** Vad jämförelsen bygger på, ur provnormens version (jamforelse.ts). */
+  jamforelse: JamforelseKalla
 }
 
 const SIDA: Record<NivaProv, 'mindre' | 'somDeFlesta' | 'mer'> = {
@@ -102,6 +105,7 @@ export function provSvar(r: ProvResultat): ProvSvar {
     fargDold: true,
     fraga: fraga && fraga.last ? { borjan: fraga.borjan, antalOrd: fraga.antalOrd } : null,
     yrken: suddadeYrkesnamn({ drag: drag5 }),
+    jamforelse: jamforelseKalla(r.normVersion),
   }
 }
 
