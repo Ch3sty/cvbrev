@@ -306,11 +306,7 @@ export const COPY = {
     knapp: 'Spara rapporten som PDF',
   },
 
-  dela: {
-    ey: 'Dela ditt resultat',
-    text: 'Välj några ord ur profilen, eller din färg och ditt djur. Inget namn syns.',
-    knapp: 'Dela ditt resultat',
-  },
+  // Dela ditt resultat (C6): texterna bor i delning/delning-copy.ts (P6).
   vidare: {
     ey: 'Vidare',
     lank: 'Personlighet ändras långsamt. Gör om testet om ungefär ett år.',

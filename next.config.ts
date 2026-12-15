@@ -228,6 +228,9 @@ const nextConfig: NextConfig = {
     // Delningsbilden för Räkna ut läser Schibsted Grotesk från disk (TTF).
     // Webbsidans woff2 i samma mapp bakas in av next/font och behövs inte här.
     '/api/og/rakna-ut/[slug]': ['./src/assets/fonts/**/*.ttf'],
+    // Personlighetsdelningens bilder (P6): länkens bild och Spara bild, samma typsnitt.
+    '/api/og/personlighet/[token]': ['./src/assets/fonts/**/*.ttf'],
+    '/api/personlighet/delning/bild': ['./src/assets/fonts/**/*.ttf'],
     // Sidornas delningsbilder (opengraph-image.tsx via ogBild) läser samma
     // typsnitt. Nyckeln träffar varje rutt som heter opengraph-image, också
     // de som ritas vid anrop (per yrke och per bransch).
@@ -609,6 +612,14 @@ const nextConfig: NextConfig = {
       // Exempelrapporten (P5): publik men noindex, både i metadata och som header.
       {
         source: '/personlighet/exempelrapport',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
+      // Delade personlighetsresultat (P6): noindex i metadata och som header.
+      // Ingen spärr i robots.txt (då kan sökmotorn inte läsa noindex), inte i
+      // sajtkartan. Sidan är dynamisk (force-dynamic), så en borttagen länk
+      // slår igenom direkt och inget ligger i dygnscachen.
+      {
+        source: '/personlighet/delat/:token',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
       },
     ]

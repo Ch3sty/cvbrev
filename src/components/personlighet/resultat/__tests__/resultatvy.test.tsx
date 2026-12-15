@@ -238,3 +238,21 @@ describe('texterna', () => {
     expect(vy50().drag[0].namn).toBe(NIVAER.agreeableness.namn)
   })
 })
+
+describe('Dela (P6)', () => {
+  it('utan delningens data ritas varken kortet eller färgkortets knapp', () => {
+    const { container } = render(<ResultatVy vy={vy50()} />)
+    expect(container.querySelector('[data-dela]')).toBeNull()
+    expect(container.querySelector('[data-dela-farg]')).toBeNull()
+  })
+
+  it('med data: kortet C6 och knappen i färgkortet, inga ord eller nivåer i knapparna', async () => {
+    const { delningsFarg, fargInnehall, ordVal } = await import('@/lib/personlighet/delning')
+    const r = sara()
+    const v = { ...vy50(r), delning: { sessionId: '11111111-2222-4333-8444-555555555555', ord: ordVal(r), farg: fargInnehall(delningsFarg(r))! } }
+    const { container } = render(<ResultatVy vy={v} />)
+    expect(container.querySelector('[data-dela]')?.textContent).toContain('Dela ditt resultat')
+    expect(container.querySelectorAll('[data-dela-farg]').length).toBeGreaterThan(0)
+    expect(container.querySelector('[data-dela-farg]')?.getAttribute('aria-label')).toBe('Dela din färg och ditt djur')
+  })
+})

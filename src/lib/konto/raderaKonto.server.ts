@@ -31,9 +31,9 @@
 //     "mejlloggen tas bort" sann).
 //     Sedan beslut-mejl-och-radering 2c (2026-11-22) också: inbjudningar som
 //     kontot skickat (guest_invitations.inviter_id), improved_cvs, rekryterarnas
-//     anteckningar, projekt och delningslänkar om kontot som kandidat, och
-//     api_metrics. I admin_actions nollas metadata och beskrivning där kontot
-//     är målet. email_events tas bort på alla adresser kontot haft: inloggningens,
+//     anteckningar, projekt och delningslänkar om kontot som kandidat,
+//     api_metrics och personlighetsdelningarna (personality_shares, P6).
+//     I admin_actions nollas metadata och beskrivning där kontot är målet. email_events tas bort på alla adresser kontot haft: inloggningens,
 //     profilens, kontaktadressen och varje mottagare i email_log.
 //  4. Auth-användaren tas bort. Raderingen kaskaderar via foreign keys till
 //     profiles, premium_grants, app_enheter och resten, som admins radering i
@@ -146,6 +146,9 @@ const LOSA_RADER: ReadonlyArray<{ tabell: string; kolumn: string }> = [
   { tabell: 'recruiter_project_candidates', kolumn: 'candidate_user_id' },
   { tabell: 'recruiter_share_links', kolumn: 'candidate_user_id' },
   { tabell: 'api_metrics', kolumn: 'user_id' },
+  // Personlighetsdelningarna (P6): tas bort här, inte bara genom cascade, så
+  // att länken visar G7 även om deleteUser skulle misslyckas efteråt.
+  { tabell: 'personality_shares', kolumn: 'user_id' },
 ]
 
 /**
@@ -281,6 +284,11 @@ export async function raderaKonto(
     return { ok: false, fel: 'radering', detalj }
   }
 
+  // Delningslänkarna räknas före raderingen (de tas bort bland de lösa
+  // raderna nedan och annars med kontot genom cascade). Antalet loggas, aldrig id:n.
+  const delningar = await raknaDelningar(admin, userId)
+  if (delningar) console.info(`[raderaKonto] ${delningar} personlighetsdelningar tas bort med kontot`)
+
   try {
     await rensaLosaRader(admin, userId, epost)
   } catch (e) {
@@ -289,9 +297,6 @@ export async function raderaKonto(
     return { ok: false, fel: 'radering', detalj }
   }
 
-  // Delningslänkarna går med kontot (cascade). Antalet loggas, aldrig id:n.
-  const delningar = await raknaDelningar(admin, userId)
-  if (delningar) console.info(`[raderaKonto] ${delningar} personlighetsdelningar tas bort med kontot`)
 
   const { error } = await admin.auth.admin.deleteUser(userId)
   if (error) {

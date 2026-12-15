@@ -63,7 +63,7 @@ const RUBRIKER = [
 ];
 
 export default function PrivacyPolicyPage() {
-  const lastUpdatedDate = "2026-11-22"; // *** UPPDATERA detta datum när policyn ändras ***
+  const lastUpdatedDate = "2026-12-15"; // *** UPPDATERA detta datum när policyn ändras ***
 
   return (
     <PubliktSida>
@@ -179,6 +179,8 @@ export default function PrivacyPolicyPage() {
               <strong>Med ditt samtycke:</strong> För andra ändamål endast om vi har ditt uttryckliga samtycke.
             </li>
           </ul>
+          {/* Godkänd av ägaren 2026-12-15, ordagrant (personlighetstestets delning). */}
+          <p>Delar du ditt resultat sparar vi bara det du valt att visa, tills du tar bort länken eller ditt konto.</p>
         </section>
 
         {/* Bli upptäckt. Lydelserna godkända av ägaren 2026-11-22, ordagrant. */}

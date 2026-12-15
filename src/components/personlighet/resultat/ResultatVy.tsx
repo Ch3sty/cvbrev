@@ -85,7 +85,7 @@ export default function ResultatVy({ vy }: { vy: ResultatVyData }) {
             {vy.premiumkort ? <Premiumkort kort={vy.premiumkort} /> : null}
             <div className="pers-spalt">
               {vy.rapportHref ? <Rapport href={vy.rapportHref} /> : null}
-              <Dela />
+              <Dela delning={vy.delning} />
               <section className="pers-kort pers-kort-vidare" aria-labelledby="pers-vidare-ey">
                 <p className="pers-kort-ey pers-kort-ey-tyst" id="pers-vidare-ey">
                   {V.ey}

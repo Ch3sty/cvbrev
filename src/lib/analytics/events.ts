@@ -839,6 +839,16 @@ export interface AnalyticsEvents {
   report_example_pages: { surface: 'publik_sida' | 'snabbtest_resultat' | 'premiumkort' | 'personlighet_start' | 'direkt'; pages_viewed: number }
   /** Rapporten som PDF hämtades efter Personlighetstest Fördjupat (P5). Inga egenskaper om personen. */
   report_downloaded: Record<string, never>
+  /**
+   * Delningen av personlighetsresultatet (P6). Bara vad som delats som typ,
+   * aldrig orden, färgen eller vem som öppnat länken.
+   */
+  share_created: { kind: 'words' | 'color' }
+  share_revoked: { kind: 'words' | 'color' | null }
+  share_image_saved: { kind: 'words' | 'color'; format: '4x5' | 'link' | '9x16' }
+  /** Sidan mottagaren landar på; borttagen för G7. */
+  share_page_viewed: { kind: 'words' | 'color' | 'borttagen' }
+  share_cta_clicked: { kind: 'words' | 'color' | 'borttagen' }
 }
 
 /** Det betalvagg_visad och betalvagg_i_bild bär. */

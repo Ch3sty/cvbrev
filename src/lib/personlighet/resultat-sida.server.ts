@@ -24,6 +24,7 @@ import { kortDag } from '@/components/personlighet/resultat/resultat-copy'
 import { arbetsstilFor } from './arbetsstil'
 import { rapportHref } from './rapport/lankar'
 import { lasOchFrys } from './resultat.server'
+import { delningsFarg, fargInnehall, ordVal } from './delning'
 
 /** D3: Din arbetsstil. Ren funktion i arbetsstil.ts, så att rapporten använder samma. */
 export { arbetsstilFor }
@@ -48,8 +49,11 @@ export async function lasResultatSida(sessionId: string, testType: PersonalityTe
       arbetsstil: fullt ? arbetsstilFor(las.rad) : null,
       dag: kortDag(las.rad.completed_at),
     })
+    // Delningen (P6): bara polorden att välja bland och färgen, aldrig nivåer eller tal.
+    const farg = fargInnehall(delningsFarg(las.resultat))
+    const medDelning = farg ? { ...vy, delning: { sessionId, ord: ordVal(las.resultat), farg } } : vy
     // PDF-knappen bara efter 120 för Premium (spec P3/P5); rutten kontrollerar behörigheten igen.
-    return fullt && testType === 'personlighet-avancerad' ? { ...vy, rapportHref: rapportHref(sessionId) } : vy
+    return fullt && testType === 'personlighet-avancerad' ? { ...medDelning, rapportHref: rapportHref(sessionId) } : medDelning
   } catch (e) {
     unstable_rethrow(e)
     console.error('[personlighet] resultatsidan:', e)

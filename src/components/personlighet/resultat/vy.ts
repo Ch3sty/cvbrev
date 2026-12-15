@@ -25,6 +25,8 @@ import { allaYrken, gratisYrken, suddadeYrkesnamn, type YrkeUtfall } from '@/lib
 import { LIKA_ORDNING, type Facet, type Farg, type FargTyp, type Faktor, type Niva3, type Niva5, type NivaStil, type PersonlighetResultat, type Riktning } from '@/lib/personlighet/typer'
 import { COPY, delNamn, polordFor, sidaAv } from './resultat-copy'
 
+import type { DelatInnehall, OrdVal } from '@/lib/personlighet/delning'
+
 export type Behorighet = 'gratis' | 'premium'
 
 export interface VyDrag {
@@ -180,6 +182,14 @@ export interface ResultatVyData {
   matning: { version: string; fargTyp: FargTyp; naraGrans: number }
   /** Bara Premium efter 120: rapporten som PDF (P5). Sätts av resultatsidan, som vet sessionen. */
   rapportHref?: string
+  /** Delningen (P6): personens polord att välja bland och färgen. Sätts av resultatsidan, som vet sessionen. */
+  delning?: VyDelning
+}
+
+export interface VyDelning {
+  sessionId: string
+  ord: OrdVal[]
+  farg: DelatInnehall
 }
 
 /** Det arbetsstilen behöver, redan härlett ur workStyle.ts (inga råpoäng). */

@@ -242,6 +242,7 @@ describe('lösa rader', () => {
       `delete recruiter_project_candidates.candidate_user_id=${U1}`,
       `delete recruiter_share_links.candidate_user_id=${U1}`,
       `delete api_metrics.user_id=${U1}`,
+      `delete personality_shares.user_id=${U1}`,
       `update audit_logs.user_id=${U1} ip_address,metadata,new_values,old_values,user_agent`,
       `update admin_actions.target_user_id=${U1} description,metadata`,
       'deleteUser',

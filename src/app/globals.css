@@ -5757,3 +5757,69 @@ html[data-flow-active='true'] .cv3-remsa { display: none; }
 .pers-h4b-loften span { display: block; font-size: 13.5px; line-height: 19px; color: var(--ink-2); margin-top: 2px; text-wrap: pretty; }
 .pers-h4b-pris { text-align: center; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink-1); }
 .pers-h4b-lank { justify-self: center; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--ink-2); text-decoration: underline; text-underline-offset: 4px; }
+
+/* P6: delningen. Färgkortets knapp, dialogen (G1, G1b, G6), förhandsbilden
+   (skissens .ig i cqw) och sidan mottagaren landar på (G4, G7). */
+.pers-ft-dela { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: var(--papper); color: var(--ft-ink); box-shadow: 0 3px 0 rgba(20, 20, 40, .18); border: 0; cursor: pointer; }
+.pers-ft-dela:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(20, 20, 40, .18); }
+.pers-dela { display: grid; gap: 14px; padding: 18px 18px 22px; color: var(--ink-1); }
+.pers-dela-h { margin: 0; font: 800 22px/1.15 var(--font-sess-display); letter-spacing: -.015em; color: var(--ink-1); }
+.pers-dela-laddar { margin: 0; min-height: 120px; color: var(--ink-3); font-size: 14px; }
+.pers-dela-flikar { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--papper-2); }
+.pers-dela-flikar button { display: grid; place-items: center; min-height: 44px; border-radius: 10px; font-weight: 700; font-size: 14px; line-height: 18px; color: var(--ink-3); background: transparent; border: 0; padding: 4px 8px; text-align: center; cursor: pointer; }
+.pers-dela-flikar button.pa { background: var(--papper); color: var(--ink-1); box-shadow: 0 2px 0 var(--kant-stark); }
+.pers-dela-flikar button:disabled { opacity: .5; cursor: default; }
+.pers-dela-ord { border: 0; margin: 0; padding: 0; min-width: 0; }
+.pers-dela-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pers-dela-chips button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; font-weight: 700; font-size: 14px; color: var(--ink-2); background: var(--papper); border: 1.5px solid var(--kant-stark); cursor: pointer; }
+.pers-dela-chips button.pa { color: #fff; background: #3B4790; border-color: #3B4790; }
+.pers-dela-chips button:disabled { opacity: .45; cursor: default; }
+.pers-dela-hjalp { margin: 8px 0 0; font-size: 13px; line-height: 18px; color: var(--ink-3); }
+.pers-dela-forhand { display: flex; justify-content: center; }
+.pers-dela-knappar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pers-dela-knappar .pers-kop, .pers-dela .pers-kop { min-height: 48px; }
+.pers-dela button:disabled { opacity: .6; }
+.pers-dela-rad { margin: 0; text-align: center; font-size: 13px; line-height: 18px; color: var(--ink-3); text-wrap: balance; }
+.pers-dela-fel { margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-1); border: 1.5px solid var(--kant); border-radius: 12px; padding: 10px 12px; background: var(--papper); }
+.pers-dela-klar { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; align-items: center; }
+.pers-dela-klar-ikon { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: var(--positiv-mjuk, #DDF1E4); color: var(--positiv, #1E7A46); }
+.pers-dela-lank { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--kant-stark); font-size: 13.5px; color: var(--ink-2); background: var(--papper-2); min-width: 0; }
+.pers-dela-lank svg { flex: none; color: var(--ink-3); }
+.pers-dela-lank span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.pers-dela-fara { color: #B23A26; }
+.pers-dela-tabort { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 14px; font-weight: 700; font-size: 16px; color: #fff; background: #B23A26; box-shadow: 0 4px 0 #7A2214; border: 0; cursor: pointer; }
+.pers-dela-tabort:active { transform: translateY(2px); box-shadow: 0 2px 0 #7A2214; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pers-dela-fara { color: #F3A495; } }
+:root[data-theme="dark"] .pers-dela-fara { color: #F3A495; }
+
+.pers-ig { width: 100%; max-width: 200px; aspect-ratio: 1080 / 1350; container-type: inline-size; border-radius: 10px; overflow: hidden; position: relative; background: #1B2246; color: #F5F6FC; box-shadow: 0 18px 30px -18px rgba(10, 12, 30, .5); font-family: var(--font-sess-display); }
+.pers-ig-inre { position: absolute; inset: 0; padding: 9cqw 8cqw; display: flex; flex-direction: column; gap: 3cqw; }
+.pers-ig-ey { font-size: 3.6cqw; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #F4B98A; }
+.pers-ig-ord { font-weight: 800; font-size: 12.5cqw; line-height: 1; letter-spacing: -.03em; }
+.pers-ig-ord span { display: block; }
+.pers-ig-ord span:nth-child(2) { color: #F4B98A; }
+.pers-ig-kulle { width: 100%; height: auto; margin-top: 4cqw; }
+.pers-ig-fot { margin-top: auto; display: flex; justify-content: space-between; align-items: end; font-size: 3.2cqw; line-height: 1.25; color: #AEB4DA; font-weight: 500; }
+.pers-ig-fot b { color: #F5F6FC; font-size: 4.4cqw; font-weight: 800; }
+.pers-ig-farg { --ig-bg: #E7F4EC; --ig-text: #12301F; --ig-namn: #1E5C3D; --ig-typ: #2F7D55; --ig-under: #3B6E52; background: var(--ig-bg); color: var(--ig-text); }
+.pers-ig-farg[data-farg="rod"] { --ig-bg: #FBEAE5; --ig-text: #3A140C; --ig-namn: #8E2B1A; --ig-typ: #B4432F; --ig-under: #8A4A3E; }
+.pers-ig-farg[data-farg="gul"] { --ig-bg: #FCF4DC; --ig-text: #33240A; --ig-namn: #7A5608; --ig-typ: #99700F; --ig-under: #7D6528; }
+.pers-ig-farg[data-farg="bla"] { --ig-bg: #E7EEF9; --ig-text: #10213F; --ig-namn: #23447A; --ig-typ: #3F6DB5; --ig-under: #4A6390; }
+.pers-ig-farg[data-farg="mittemellan"] { --ig-bg: #F1EFF6; --ig-text: #1C1C24; --ig-namn: #3C3C46; --ig-typ: #5B5B6B; --ig-under: #5B5B6B; }
+.pers-ig-farg .pers-ig-ey, .pers-ig-farg .pers-ig-ord span:first-child { color: var(--ig-namn); }
+.pers-ig-farg .pers-ig-ord .pers-ig-typ { color: var(--ig-typ); font-size: 11cqw; }
+.pers-ig-farg .pers-ig-djur { font-weight: 800; font-size: 5cqw; color: var(--ig-under); }
+.pers-ig-farg .pers-ig-figur { width: 42cqw; height: auto; margin: 0 auto; }
+.pers-ig-farg .pers-ig-fot { color: var(--ig-under); }
+.pers-ig-farg .pers-ig-fot b { color: var(--ig-text); }
+
+.pers-delat { min-height: 70vh; }
+.pers-delat-vagg { max-width: 640px; padding-top: 28px; }
+.pers-delat-golv { max-width: 640px; margin-top: -26px; }
+.pers-res .pers-delat-h1 { display: grid; margin-top: 10px; font: 800 36px/1.05 var(--font-sess-display); letter-spacing: -.025em; color: var(--vagg-ink); text-wrap: balance; }
+.pers-res .pers-delat-h1-liten { font-size: 28px; }
+.pers-delat-farg { margin-top: 14px; color: var(--ink-1); }
+.pers-delat-tom { display: block; margin: 4px 0 10px; }
+.pers-res .pers-delat-url { text-align: center; }
+.pers-res .pers-delat-fot { padding: 0 6px; }
+@media (min-width: 768px) { .pers-res .pers-delat-h1 { font-size: 48px; } .pers-delat-vagg { padding-top: 48px; } }

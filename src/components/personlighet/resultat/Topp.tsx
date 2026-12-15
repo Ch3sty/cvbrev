@@ -4,11 +4,13 @@
  * rubriken (mittemellan: bara en liten rad), och de tre där du skiljer dig
  * mest. På desktop står färgkortet till höger om rubriken.
  *
- * Serverkomponent. Dela-knappen i färgkortet kommer med P6:s dialog.
+ * Serverkomponent. Dela-knappen i färgkortet öppnar delningsdialogen med
+ * färg och djur förvalt (P6).
  */
 
 import Link from 'next/link'
 import Fargkort from '../Fargkort'
+import { DelaFargKnapp } from '../delning/DelaKnappar'
 import { DragIkon, IkonX } from './Bilder'
 import { COPY, FARG_ID, TESTER_HREF } from './resultat-copy'
 import type { ResultatVyData } from './vy'
@@ -38,7 +40,7 @@ export function Vagg({ vy }: { vy: ResultatVyData }) {
           </div>
           {farg.nyckel !== 'mittemellan' ? (
             <div className="pers-topp-farg pers-topp-farg-desk">
-              <Fargkort farg={farg.nyckel} ey={T.fargEy} stor andas />
+              <Fargkort farg={farg.nyckel} ey={T.fargEy} stor andas hoger={vy.delning ? <DelaFargKnapp delning={vy.delning} /> : undefined} />
               {farg.byttRad ? <p className="pers-farg-bytt pers-farg-bytt-vagg">{farg.byttRad}</p> : null}
             </div>
           ) : null}
@@ -71,7 +73,7 @@ export function ToppGolv({ vy }: { vy: ResultatVyData }) {
         </div>
       ) : (
         <div className="pers-topp-farg-mob">
-          <Fargkort farg={farg.nyckel} ey={T.fargEy} andas />
+          <Fargkort farg={farg.nyckel} ey={T.fargEy} andas hoger={vy.delning ? <DelaFargKnapp delning={vy.delning} /> : undefined} />
           {farg.byttRad ? <p className="pers-farg-bytt">{farg.byttRad}</p> : null}
         </div>
       )}

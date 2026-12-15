@@ -20,6 +20,7 @@ import { updateSession, type EfterInloggning } from '@/lib/supabase/middleware'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { intervjuSvarFinns } from '@/lib/intervju/rad'
 import { smakprovFinns } from '@/lib/personlighet/smakprov-rad'
+import { delningStatus } from '@/lib/personlighet/delning-rad'
 import { provFinns } from '@/lib/tests/prov-rad'
 import { adminAuthMiddleware } from '@/middleware/admin-auth'
 import {
@@ -105,6 +106,10 @@ export async function proxy(request: NextRequest) {
     request.headers.set(SOK_HEADER, request.nextUrl.search)
   }
 
+  // Delade personlighetsresultat (P6): ingen session att förnya och ingen
+  // attributionscookie, så svaret bär aldrig Set-Cookie.
+  if (DELAT_SIDA.test(request.nextUrl.pathname)) return delatSvar(request)
+
   // Appens sidor (docs/plan-app.md) nås bara från appskalet.
   const appen = arAppen(request.headers.get('user-agent'))
   if (!appen && arAppSida(request.nextUrl.pathname)) {
@@ -138,6 +143,38 @@ function tillAppen(request: NextRequest, response: NextResponse): NextResponse {
   const omskriven = NextResponse.rewrite(url, { request: { headers: request.headers } })
   for (const cookie of response.cookies.getAll()) omskriven.cookies.set(cookie)
   return omskriven
+}
+
+/**
+ * /personlighet/delat/[token] (P6, G4 och G7). Sidan visar samma vy för en
+ * borttagen och en okänd länk; statusen sätts här: 410 för borttagen, 404
+ * för okänd. RSC-hämtningar får ingen HTML-status och går rakt igenom.
+ * Alltid noindex och ingen cache, så att borttagningen slår igenom direkt.
+ */
+const DELAT_SIDA = /^\/personlighet\/delat\/([^/]+)\/?$/
+
+async function delatSvar(request: NextRequest): Promise<NextResponse> {
+  const markera = (res: NextResponse) => {
+    res.headers.set('X-Robots-Tag', 'noindex')
+    res.headers.set('Cache-Control', 'private, no-store, max-age=0')
+    return res
+  }
+  if (request.headers.get('sec-fetch-dest') === 'empty' || request.headers.has('rsc')) return markera(NextResponse.next())
+  const traff = DELAT_SIDA.exec(request.nextUrl.pathname)
+  let token = ''
+  try {
+    token = decodeURIComponent(traff?.[1] ?? '')
+  } catch {
+    token = ''
+  }
+  let status: 'aktiv' | 'borttagen' | 'saknas' = 'aktiv'
+  try {
+    status = await delningStatus(getSupabaseAdmin() as unknown as SupabaseClient<any>, token)
+  } catch {
+    status = 'aktiv'
+  }
+  if (status === 'aktiv') return markera(NextResponse.next())
+  return markera(NextResponse.rewrite(request.nextUrl, { status: status === 'borttagen' ? 410 : 404 }))
 }
 
 /**
