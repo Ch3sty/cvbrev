@@ -270,7 +270,8 @@
    förut vann öns rubrikregel och gav ljus text på vitt papper). */
 .p3-kort, .p3-lyft, .p3-svav, .p3-traff, .p3-annons, .p3-ark, .p3-papper, .p3-tram, .p3-lankbricka { color: var(--ink-1); }
 :is(.p3-kort, .p3-lyft, .p3-svav, .p3-traff, .p3-papper, .p3-lankbricka) :is(.p3-h1, .p3-h2, .p3-h3) { color: var(--ink-1); }
-:is(.p3-kort, .p3-lyft, .p3-svav, .p3-traff, .p3-papper) :is(p, .p3-varde, .p3-text) { color: var(--ink-2); }
+/* Personlighetsprovet har egna färger, också på mörka väggar (QA personlighet 2026-12-15). */
+:is(.p3-kort, .p3-lyft, .p3-svav, .p3-traff, .p3-papper) :is(p, .p3-varde, .p3-text):where(:not(.pp-ram.pers *)) { color: var(--ink-2); }
 :is(.p3-kort, .p3-lyft, .p3-svav, .p3-traff, .p3-papper) :is(.p3-varde, .p3-text) :is(b, strong) { color: var(--ink-1); }
 :is(.p3-kort, .p3-lyft, .p3-papper) .p3-ey { color: var(--koppar-ink); }
 :is(.p3-kort, .p3-lyft, .p3-papper) .p3-liten { color: var(--ink-3); }
