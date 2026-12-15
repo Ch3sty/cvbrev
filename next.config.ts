@@ -192,6 +192,8 @@ const nextConfig: NextConfig = {
     // CV-PDF:en bäddar in mallarnas typsnitt från disk (src/lib/cv/mallar/typsnitt-inbaddning.ts),
     // så att lambdan ger samma PDF som lokalt och aldrig hämtar typsnitt över nätet.
     '/api/cv/generate-formatted': ['./node_modules/@sparticuz/chromium/**/*', './public/fonts/cv/**/*'],
+    // Personlighetsrapporten (P5): samma kedja, rapportens typsnitt läses från disk (rapport/typsnitt.server.ts).
+    '/api/personlighet/rapport/*': ['./node_modules/@sparticuz/chromium/**/*', './public/fonts/rapport/**/*'],
     // pdf.js laddar sin arbetsfil (pdf.worker.mjs) med en dynamisk import som
     // spårningen inte ser; utan den faller sidbilderna.
     '/api/jobbcoachen/upload': ['./node_modules/@napi-rs/canvas/**/*', './node_modules/pdfjs-dist/legacy/build/**/*'],
@@ -603,6 +605,11 @@ const nextConfig: NextConfig = {
       {
         source: '/videos/:path*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      // Exempelrapporten (P5): publik men noindex, både i metadata och som header.
+      {
+        source: '/personlighet/exempelrapport',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
       },
     ]
   },

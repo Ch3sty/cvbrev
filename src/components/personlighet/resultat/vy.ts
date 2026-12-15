@@ -55,11 +55,15 @@ export interface VyTre {
 }
 
 export interface VyFraga {
+  /** Personlighetsdraget frågan hör till (rapportens grupper). */
+  faktor: Faktor
   varfor: string
   text: string
   lyssnarEfter: string
   /** Bara Premium. */
   exempelRedo?: string
+  /** Bara Premium (rapportens "Varför frågan kommer"): frågebankens förklaring. */
+  forklaring?: string
   skiljer?: boolean
 }
 
@@ -76,6 +80,10 @@ export interface VyYrke {
   chip: string
   /** Bara Premium efter 120. */
   skal?: string
+  /** Bara Premium efter 120 (rapporten): källan för kraven, ur innehållet. */
+  kalla?: string
+  /** Bara Premium efter 120 (rapportens fem rutor): krav som möts (g), inte möts (o) eller inget krav (null). */
+  rutor?: Record<Faktor, 'g' | 'o' | null>
 }
 
 export interface VySkillnad {
@@ -170,6 +178,8 @@ export interface ResultatVyData {
   delar: VyDelarDrag[] | null
   arbetsstil: VyArbetsstil | null
   matning: { version: string; fargTyp: FargTyp; naraGrans: number }
+  /** Bara Premium efter 120: rapporten som PDF (P5). Sätts av resultatsidan, som vet sessionen. */
+  rapportHref?: string
 }
 
 /** Det arbetsstilen behöver, redan härlett ur workStyle.ts (inga råpoäng). */
@@ -267,10 +277,11 @@ function fragaVy(v: FragaVisning, r: PersonlighetResultat, premium: boolean): Vy
   }
   if (v.last) return { varfor, borjan: v.borjan, antalOrd: v.antalOrd }
   return {
+    faktor: v.faktor,
     varfor,
     text: v.fraga.text,
     lyssnarEfter: v.fraga.lyssnarEfter,
-    ...(premium ? { exempelRedo: v.fraga.exempelRedo } : {}),
+    ...(premium ? { exempelRedo: v.fraga.exempelRedo, forklaring: v.fraga.varfor } : {}),
     ...(v.del ? { skiljer: true } : {}),
   }
 }
@@ -289,6 +300,12 @@ function yrkeVy(u: YrkeUtfall, r: PersonlighetResultat, medSkal: boolean): VyYrk
   const chip = u.typ === 'styrka' ? COPY.jobb.styrka : COPY.jobb.svarRedo(u.svarRedoFras ?? '')
   const ut: VyYrke = { namn: u.omrade.namn, bruka: COPY.jobb.bruka(u.omrade.bruka), typ: u.typ, chip }
   if (!medSkal) return ut
+  ut.kalla = u.omrade.kalla
+  const rutor = { conscientiousness: null, extraversion: null, stability: null, agreeableness: null, openness: null } as Record<Faktor, 'g' | 'o' | null>
+  for (const k of u.uppfyllda) rutor[k.faktor] = 'g'
+  // Ett delkrav som inte möts färgar sitt personlighetsdrag orange, så att rutan stämmer med utfallet.
+  for (const k of u.ouppfyllda) rutor[k.faktor ?? faktorForDel(k.del)] = 'o'
+  ut.rutor = rutor
   if (u.typ === 'styrka') {
     // De tyngsta kraven först: tydligt mer, sedan hög nivå. Högst två, och
     // som de flesta lyfts bara fram när inget annat finns.

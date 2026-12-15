@@ -18,36 +18,15 @@ import { hamtaVerifieradAnvandare } from '@/lib/supabase/verifierad-anvandare'
 import { getUserScope } from '@/lib/supabase/premiumAccess'
 import { scopeHasFeature } from '@/lib/access/features'
 import { testSkrivKlient } from '@/lib/tests/skrivKlient'
-import { deriveCandidateOwnReport, deriveWorkStyle } from '@/lib/recruiter/workStyle'
 import type { PersonalityTestType } from '@/lib/personalityTest/types'
-import { byggResultatVy, type ArbetsstilIndata, type ResultatVyData } from '@/components/personlighet/resultat/vy'
+import { byggResultatVy, type ResultatVyData } from '@/components/personlighet/resultat/vy'
 import { kortDag } from '@/components/personlighet/resultat/resultat-copy'
-import { lasOchFrys, type SessionForResultat } from './resultat.server'
+import { arbetsstilFor } from './arbetsstil'
+import { rapportHref } from './rapport/lankar'
+import { lasOchFrys } from './resultat.server'
 
-/** D3: Din arbetsstil ur samma härledning som /dashboard/arbetsstil, utan övningar och utan råpoäng. */
-export function arbetsstilFor(rad: Pick<SessionForResultat, 'scores' | 'facet_scores'>): ArbetsstilIndata | null {
-  if (!rad.scores) return null
-  const domains = {
-    openness: rad.scores.openness,
-    conscientiousness: rad.scores.conscientiousness,
-    extraversion: rad.scores.extraversion,
-    agreeableness: rad.scores.agreeableness,
-    neuroticism: rad.scores.neuroticism,
-  }
-  const facets = (rad.facet_scores ?? null) as Record<string, number> | null
-  const eget = deriveCandidateOwnReport(domains, facets)
-  if (eget) {
-    const arbete = eget.work.spectra.find((s) => s.key === 'c2_orderliness') ?? eget.work.spectra[0] ?? null
-    const samarbete = eget.collaboration.spectrum
-    const spektra = [arbete, samarbete]
-      .filter((s): s is NonNullable<typeof s> => s !== null && s !== undefined)
-      .map((s) => ({ vanster: s.leftLabel, hoger: s.rightLabel, band: s.band }))
-    return { titel: eget.archetype.title, text: eget.archetype.description, spektra, energi: eget.energyBudget }
-  }
-  const stil = deriveWorkStyle(domains, facets)
-  if (!stil) return null
-  return { titel: stil.archetype.title, text: stil.archetype.description, spektra: [], energi: [] }
-}
+/** D3: Din arbetsstil. Ren funktion i arbetsstil.ts, så att rapporten använder samma. */
+export { arbetsstilFor }
 
 export async function lasResultatSida(sessionId: string, testType: PersonalityTestType): Promise<ResultatVyData | null> {
   try {
@@ -61,7 +40,7 @@ export async function lasResultatSida(sessionId: string, testType: PersonalityTe
     if (!las) return null
     const premium = scopeHasFeature(scope, 'tests_above_base')
     const fullt = las.resultat.antal === 120 && premium
-    return byggResultatVy({
+    const vy = byggResultatVy({
       resultat: las.resultat,
       testType,
       completedAt: las.rad.completed_at,
@@ -69,6 +48,8 @@ export async function lasResultatSida(sessionId: string, testType: PersonalityTe
       arbetsstil: fullt ? arbetsstilFor(las.rad) : null,
       dag: kortDag(las.rad.completed_at),
     })
+    // PDF-knappen bara efter 120 för Premium (spec P3/P5); rutten kontrollerar behörigheten igen.
+    return fullt && testType === 'personlighet-avancerad' ? { ...vy, rapportHref: rapportHref(sessionId) } : vy
   } catch (e) {
     unstable_rethrow(e)
     console.error('[personlighet] resultatsidan:', e)

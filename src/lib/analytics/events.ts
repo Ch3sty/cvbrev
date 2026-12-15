@@ -833,6 +833,12 @@ export interface AnalyticsEvents {
     lage: 'ny' | 'fran_snabbtest' | 'snabbtest_gammal' | 'pagaende' | 'klar' | 'last'
     test: 'personlighet-grund' | 'personlighet-avancerad'
   }
+  /** Exempelrapporten (Sara) öppnades, med ytan den öppnades från (P5). */
+  report_example_opened: { surface: 'publik_sida' | 'snabbtest_resultat' | 'premiumkort' | 'personlighet_start' | 'direkt' }
+  /** Exempelrapporten stängdes: hur många olika sidor som visades (P5). */
+  report_example_pages: { surface: 'publik_sida' | 'snabbtest_resultat' | 'premiumkort' | 'personlighet_start' | 'direkt'; pages_viewed: number }
+  /** Rapporten som PDF hämtades efter Personlighetstest Fördjupat (P5). Inga egenskaper om personen. */
+  report_downloaded: Record<string, never>
 }
 
 /** Det betalvagg_visad och betalvagg_i_bild bär. */

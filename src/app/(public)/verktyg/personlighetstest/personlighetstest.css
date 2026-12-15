@@ -168,3 +168,35 @@
 @media (max-width: 520px) {
   .pt-skalrad li { font-size: 11px; padding: 8px 2px; }
 }
+/* ---------- P5, personlighetstestets nya resultat (skissen I1 till I3) ---------- */
+/* Det här får du: färg och djur, en generisk silhuett (ingen färg före kontot). */
+.pt-efter i.pt-silhuett { overflow: hidden; padding: 0; }
+.pt-efter i.pt-silhuett svg { width: 26px; height: 26px; }
+/* Exempelresultatet efter snabbtestet. */
+.pt-exres { display: grid; gap: 10px; max-width: 560px; }
+.pt-exres-rubrik { font-family: var(--disp); font-weight: 800; font-size: 20px; line-height: 1.18; letter-spacing: -.015em; color: var(--ink-1); text-wrap: balance; }
+/* Trappan: raden över, banden i stegen, plattformsformen (I2, bara formen). */
+.pt-trapprad { margin-top: 18px; font-family: var(--disp); font-weight: 800; font-size: 18px; line-height: 1.25; color: var(--vagg-ink); max-width: 46ch; }
+.pt-band { margin-top: 12px; border-radius: 12px; padding: 8px 10px; background: var(--papper); }
+.pt-band .pers-matare { display: block; width: 100%; height: auto; }
+.pt-steg { border-top-width: 6px; box-shadow: 6px 6px 0 rgba(0, 0, 0, .22); }
+.pt-trappa-not { margin-top: 14px; font-size: 13.5px; color: var(--vagg-mjuk); }
+@media (min-width: 1000px) {
+  .pt-trapprad { font-size: 20px; }
+  .pt-trappa { align-items: start; }
+  .pt-trappa > .pt-steg:nth-child(1) { margin-top: 56px; }
+  .pt-trappa > .pt-steg:nth-child(2) { margin-top: 28px; }
+}
+.pt-stegvis { margin-top: 18px; display: grid; gap: 10px; color: var(--ink-2); }
+.pt-stegvis-rader { display: grid; gap: 16px; }
+.pt-villkor { font-weight: 700; color: var(--ink-1); font-size: 15px; }
+.pt-tillkommer { list-style: none; margin: 8px 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.pt-tillkommer li { font-size: 13.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--ton); color: var(--ton-ink); }
+.pt-liten { font-size: 13.5px; color: var(--ink-3); }
+@media (min-width: 1000px) { .pt-stegvis-rader { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+/* Exempelrapporten: fyra uppslag, två per rad på telefon, fyra på desktop. */
+.pt-uppslag { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 8px 0 18px; }
+.pt-uppslag figure { margin: 0; display: grid; gap: 6px; }
+.pt-uppslag img { display: block; width: 100%; height: auto; aspect-ratio: 210 / 297; border-radius: 4px; border: 1px solid var(--kant); box-shadow: 0 14px 26px -18px rgba(10, 12, 30, .55); background: #fff; }
+.pt-uppslag figcaption { font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+@media (min-width: 1000px) { .pt-uppslag { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } }

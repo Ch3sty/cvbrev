@@ -25,7 +25,16 @@ import { GRUNDTEST_HREF } from '@/lib/intervju/lankar'
 import { SALD_PLAN, paketKort, prisPeriod } from '@/lib/plans/plans'
 import { ANTAL_PASTAENDEN } from '@/lib/personlighet/smakprov-pastaenden'
 import { MedKampanjPris } from '@/components/kampanj/Kampanj'
-import { TESTTAL } from '@/components/publikt/testtal'
+import { PERSONLIGHET_PROV_MINUTER, TESTTAL } from '@/components/publikt/testtal'
+import Djur from '@/components/personlighet/Djur'
+import FargkortSuddat from '@/components/personlighet/FargkortSuddat'
+import PersMatare from '@/components/personlighet/Matare'
+import { BAND } from '@/lib/personlighet/band'
+import { ANTAL_YRKESOMRADEN, NIVAER } from '@/lib/personlighet/innehall'
+import { jamforelseKalla, provJamforelse } from '@/lib/personlighet/jamforelse'
+import { priorVersion } from '@/lib/personlighet/norm'
+import { exempelrapportHref } from '@/lib/personlighet/rapport/lankar'
+import { EXEMPEL_BILD_MATT, EXEMPEL_BILDER } from '@/lib/personlighet/rapport/exempelbilder'
 import type { BigFiveScores } from '@/lib/personalityTest/types'
 import { bandFor, DIMENSION_FACETER, DIMENSION_META, DIMENSION_TEXTS, FACET_META } from '@/lib/personalityTest/insights'
 import { ITEMS_GRUND } from '@/lib/personalityTest/itemsGrund'
@@ -55,6 +64,18 @@ import './personlighetstest.css'
 const URL = 'https://www.jobbcoach.ai/verktyg/personlighetstest'
 const T = TESTTAL
 const PRIS = prisPeriod(SALD_PLAN)
+
+/** Snabbtestets tid i ord (beslut-premium 5.1: TESTTAL och PERSONLIGHET_PROV_MINUTER är den enda sanningen). */
+const TAL_ORD = ['noll', 'en', 'två', 'tre', 'fyra', 'fem', 'sex', 'sju', 'åtta', 'nio', 'tio']
+const PROV_MIN_ORD = TAL_ORD[PERSONLIGHET_PROV_MINUTER] ?? String(PERSONLIGHET_PROV_MINUTER)
+const versal = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+
+/** Tillägg P5 (skissen I1): Saras exempel efter snabbtestet, Vänlighet troligen mer omtänksam. */
+const SARA_PROV_Z = 1.1
+/** Snabbtestets jämförelse, sann för provnormens version (src/lib/personlighet/jamforelse.ts). */
+const PROV_JAMFORELSE = provJamforelse(jamforelseKalla(priorVersion('prov')))
+/** Trappans band: samma personlighetsdrag hos samma person efter 20, 50 och 120 (skissen I1, I2). */
+const TRAPPANS_Z = -0.2
 
 const STEG = [
   {
@@ -130,7 +151,16 @@ const FAQ = [
   },
   {
     q: 'Vad är skillnaden mellan provet och hela testet?',
-    a: 'Provet har tjugo påståenden och visar ett bandord och en rad per faktor. Hela testet har femtio påståenden och visar ett tal av 100 per faktor, med styrkor, det att vara medveten om, hur faktorn märks i arbetslivet, profilen mot sex kravprofiler och intervjutips för din profil.',
+    a: 'Provet har tjugo påståenden och visar ett bandord och en rad per faktor. Hela testet har femtio påståenden och visar fem nivåer per faktor, från tydligt mindre till tydligt mer än de flesta, med styrkor, det att vara medveten om, hur faktorn märks i arbetslivet, profilen mot sex kravprofiler och intervjutips för din profil.',
+  },
+  // Tillägg P5 (skissen I1): två frågor sist, i FAQPage-schemat genom samma lista.
+  {
+    q: 'Hur många påståenden behöver jag svara på?',
+    a: 'Tjugo räcker för en första bild. Med femtio i ett gratiskonto får du ett resultat du kan lita på, och Personlighetstest Fördjupat med 120 ger det säkraste och utförligaste svaret. Svaren från snabbtestet följer med, så du börjar aldrig om.',
+  },
+  {
+    q: 'Vad är min färg och mitt djur?',
+    a: 'En förenklad bild av två av dina fem personlighetsdrag: hur utåtriktad du är och hur rak eller omtänksam du är mot andra. De räknas fram ur snabbtestet och syns med ett gratiskonto.',
   },
 ]
 
@@ -275,7 +305,7 @@ export default function PersonlighetstestSida() {
           varde={
             <>
               Tjugo påståenden på samma modell som MAP och de flesta test i svensk rekrytering. Du får din profil direkt och en rad per
-              faktor om hur en rekryterare läser den. <b>Inget konto, ungefär två minuter.</b>
+              faktor om hur en rekryterare läser den. <b>Inget konto, ungefär {PROV_MIN_ORD} minuter.</b>
             </>
           }
           knappar={
@@ -288,7 +318,7 @@ export default function PersonlighetstestSida() {
           }
           brickor={[
             { tal: String(ANTAL_PASTAENDEN), text: 'påståenden' },
-            { tal: '2 min', text: 'ungefär' },
+            { tal: `${PERSONLIGHET_PROV_MINUTER} min`, text: 'ungefär' },
             { tal: String(FAKTORER.length), text: 'faktorer i profilen' },
           ]}
           bild={
@@ -370,6 +400,15 @@ export default function PersonlighetstestSida() {
                   </i>
                   <div>
                     Vad du kan säga på intervjun<span>Med ett gratiskonto.</span>
+                  </div>
+                </li>
+                {/* Tillägg P5 (skissen I1): färg och djur, samma villkor som raderna ovan. */}
+                <li className="pt-nyrad">
+                  <i className="pt-las pt-silhuett">
+                    <Djur farg="mittemellan" storlek={26} className="pers-silhuett" />
+                  </i>
+                  <div>
+                    Din färg och ditt djur<span>Räknas fram ur dina svar och syns när du skapar ett gratiskonto.</span>
                   </div>
                 </li>
               </ul>
@@ -556,7 +595,7 @@ export default function PersonlighetstestSida() {
                   Där profilen och kravprofilen skiljer sig kommer frågan. Vi skriver ut vilka frågor din profil brukar ge och hur du kan svara,
                   faktor för faktor.
                 </p>
-                <p>Med det fördjupade testet i Premium får du också frågorna rekryteraren har i sin intervjuguide, att öva på i förväg.</p>
+                <p>Med det fördjupade testet i Premium får du också fler frågor din profil sannolikt väcker, och vad rekryteraren lyssnar efter.</p>
                 <div className="p3-knapprad">
                   <Knapp href="#provet" variant="vit">
                     Gör provet utan konto
@@ -621,7 +660,7 @@ export default function PersonlighetstestSida() {
             <div className="p3-kort">
               <h3 className="p3-h3">I hela testet får du också</h3>
               <p>
-                Hela testet med femtio påståenden visar ett tal av 100 per faktor. Varje faktor får ett kort med en rubrik och en beskrivning, dina
+                Hela testet med femtio påståenden visar fem nivåer per faktor, från tydligt mindre till tydligt mer än de flesta. Varje faktor får ett kort med en rubrik och en beskrivning, dina
                 styrkor, det att vara medveten om och hur faktorn märks i arbetslivet. Du ser också profilen mot sex kravprofiler och får
                 intervjutips för just din profil.
               </p>
@@ -651,6 +690,37 @@ export default function PersonlighetstestSida() {
           </div>
         </Sektion>
 
+        {/* Tillägg P5 (skissen I1): så kan resultatet se ut efter snabbtestet, Saras påhittade exempel. */}
+        <Sektion id="exempelresultat">
+          <SektionHuvud
+            etikett="Exempel"
+            rubrik="Så kan resultatet se ut efter snabbtestet"
+            rubrikId="exempelresultat-rubrik"
+            varde="Så ser resultatet ut för Sara, ett påhittat exempel, efter 20 påståenden."
+          />
+          <div className="pers-kort pt-exres">
+            <p className="pers-kort-ey">Det här utmärker Sara, troligen</p>
+            <p className="pt-exres-rubrik">Troligen omtänksam, eftertänksam och strukturerad</p>
+            <div className="pers-drag">
+              <div className="pers-drag-topp">
+                <span className="pers-drag-namn">
+                  {NIVAER.agreeableness.namn}
+                  <small className="pers-drag-under">{NIVAER.agreeableness.undertext}</small>
+                </span>
+              </div>
+              <p className="pers-drag-niva">{NIVAER.agreeableness.troligen.mer.rubrik}</p>
+              <PersMatare z={SARA_PROV_Z} band={BAND.prov} prov etikett="Exempel: Saras läge i Vänlighet jämfört med hur jobbsökare brukar svara" />
+              <div className="pers-poler" aria-hidden="true">
+                <span>{NIVAER.agreeableness.polord.mindre}</span>
+                <span>{NIVAER.agreeableness.polord.mer}</span>
+              </div>
+            </div>
+            <FargkortSuddat ey="Din färg och ditt djur" klar="är framräknade" />
+            <p className="pers-liten">Färgen och djuret räknas fram ur samma svar. De syns när du sparar provet med ett gratiskonto.</p>
+            <p className="pers-liten">{PROV_JAMFORELSE}</p>
+          </div>
+        </Sektion>
+
         {/* Hela testet: tre steg i en trappa */}
         <Sektion>
           <div className="p3-vagg pt-femtio">
@@ -659,6 +729,8 @@ export default function PersonlighetstestSida() {
               rubrik="Femtio påståenden, gratis i kontot"
               varde="Provet ger en riktning. Hela testet ger profilen rekryteraren faktiskt jämför med, och den sparas inför intervjun."
             />
+            {/* Tillägg P5 (skissen I1, I2): raden över trappan och ett band i varje steg. */}
+            <p className="pt-trapprad">Ju fler påståenden du svarar på, desto säkrare och utförligare blir resultatet.</p>
             <div className="pt-trappa">
               <div className="pt-steg">
                 <p className="pt-tal">
@@ -666,9 +738,12 @@ export default function PersonlighetstestSida() {
                   <small>påståenden</small>
                 </p>
                 <p className="pt-steg-namn">
-                  Provet <Chip typ="vagg">Utan konto</Chip>
+                  Snabbtest <Chip typ="vagg">Utan konto</Chip>
                 </p>
-                <p>Två minuter. Profilen direkt, med en rad per faktor om hur rekryteraren läser den.</p>
+                <p>{versal(PROV_MIN_ORD)} minuter. Profilen direkt, med en rad per faktor om hur rekryteraren läser den.</p>
+                <div className="pt-band">
+                  <PersMatare z={TRAPPANS_Z} band={BAND.prov} liten etikett="Bandet efter snabbtestet, 20 påståenden" />
+                </div>
               </div>
               <div className="pt-steg pt-mitt">
                 <p className="pt-tal">
@@ -676,9 +751,12 @@ export default function PersonlighetstestSida() {
                   <small>påståenden</small>
                 </p>
                 <p className="pt-steg-namn">
-                  Hela testet <Chip typ="gratis">Gratis i kontot</Chip>
+                  Personlighetstest <Chip typ="gratis">Gratis i kontot</Chip>
                 </p>
-                <p>{T.personlighetGrund.minuter} minuter. Profilen du kan ta med dig till intervjun.</p>
+                <p>{T.personlighetGrund.minuter} minuter. Profilen sparas i ditt konto, så du kan läsa den igen.</p>
+                <div className="pt-band">
+                  <PersMatare z={TRAPPANS_Z} band={BAND.grund} liten etikett="Bandet efter personlighetstestet, 50 påståenden" />
+                </div>
                 <Bocklista paPapper punkter={['Profilen mot sex kravprofiler', 'Styrkorna och det att vara medveten om', 'Det du kan säga på intervjun']} />
                 <Knapprad>
                   <Knapp href="/register?borja=tester">Skapa konto gratis</Knapp>
@@ -691,15 +769,83 @@ export default function PersonlighetstestSida() {
                   <small>påståenden</small>
                 </p>
                 <p className="pt-steg-namn">
-                  Fördjupade testet <Chip typ="premium">Premium</Chip>
+                  Fördjupat <Chip typ="premium">Premium</Chip>
                 </p>
                 <p>
-                  {T.personlighetFordjupad.minuter} minuter, 30 delfaktorer. Din arbetsstil och frågorna i rekryterarens intervjuguide. Ingår i{' '}
+                  {T.personlighetFordjupad.minuter} minuter, 30 delfaktorer. Din arbetsstil och fler frågor din profil väcker. Ingår i{' '}
                   {paketKort()}, <MedKampanjPris text={PRIS} />.
                 </p>
+                <div className="pt-band">
+                  <PersMatare z={TRAPPANS_Z} band={BAND.fordjupat} liten etikett="Bandet efter det fördjupade testet, 120 påståenden" />
+                </div>
+              </div>
+            </div>
+            <p className="pt-trappa-not">Samma personlighetsdrag hos samma person. Det orange bandet visar var hen troligen ligger.</p>
+            {/* Tillägg P5 (skissen I1, v7): vad du ser i varje steg. */}
+            <div className="p3-kort pt-stegvis">
+              <p className="p3-ey">Vad du ser i varje steg</p>
+              <div className="pt-stegvis-rader">
+                <div>
+                  <p className="pt-villkor">Efter snabbtestet ser du direkt</p>
+                  <ul className="pt-tillkommer">
+                    <li>Var du skiljer dig mest</li>
+                    <li>En första bild av alla fem personlighetsdrag</li>
+                  </ul>
+                  <p className="pt-liten">Färg och djur räknas fram och syns när du skapar ett gratiskonto.</p>
+                </div>
+                <div>
+                  <p className="pt-villkor">När du svarat på 30 till, med ett gratiskonto, ser du också</p>
+                  <ul className="pt-tillkommer">
+                    <li>Ett resultat du kan lita på</li>
+                    <li>Färg och djur</li>
+                    <li>Tre frågor du sannolikt får</li>
+                    <li>Jobb där profilen är en styrka</li>
+                  </ul>
+                  <p className="pt-liten">Svaren följer med, så du börjar aldrig om.</p>
+                </div>
+                <div>
+                  <p className="pt-villkor">Med det fördjupade testet (Premium) ser du också</p>
+                  <ul className="pt-tillkommer">
+                    <li>Alla frågor din profil väcker</li>
+                    <li>Alla {ANTAL_YRKESOMRADEN} yrkesområden</li>
+                    <li>Det som skiljer dig från andra</li>
+                    <li>En detaljerad rapport om dig</li>
+                  </ul>
+                  <p className="pt-liten">{T.personlighetFordjupad.fragor} påståenden ger det säkraste svaret.</p>
+                </div>
               </div>
             </div>
           </div>
+        </Sektion>
+
+        {/* Tillägg P5 (skissen I3): exempelrapporten direkt efter trappan. Fyra uppslag ur samma mall som PDF:en, bläddringen på egen noindex-sida. */}
+        <Sektion id="exempelrapport">
+          <SektionHuvud
+            etikett="Exempel"
+            rubrik="Så ser rapporten från det fördjupade testet ut"
+            rubrikId="exempelrapport-rubrik"
+            varde="Bläddra i rapporten för Sara, en påhittad jobbsökare. Den är gjord på samma sätt som rapporten du får efter Personlighetstest Fördjupat: frågorna hennes profil väcker, yrkesområdena där hon står stark och vad en rekryterare ser."
+          />
+          <div className="pt-uppslag">
+            {EXEMPEL_BILDER.map((b) => (
+              <figure key={b.fil}>
+                <img
+                  src={`/personlighet/${b.fil}`}
+                  alt={b.alt}
+                  width={EXEMPEL_BILD_MATT.bredd}
+                  height={EXEMPEL_BILD_MATT.hojd}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>{b.text}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <Knapprad>
+            <Knapp href={exempelrapportHref('publik_sida')} variant="vit">
+              Bläddra i hela exemplet
+            </Knapp>
+          </Knapprad>
         </Sektion>
 
         {/* Tillägg 2026-12-14, plan 4.5. Lydelsen godkänd av ägaren 2026-12-14. Bli upptäckt kontrollerad:

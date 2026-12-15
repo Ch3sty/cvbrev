@@ -22,8 +22,8 @@ import type { Faktor, Niva5 } from '@/lib/personlighet/typer'
 export const TESTER_HREF = '/dashboard/tester'
 export const GRUND_HREF = '/dashboard/tester/personlighet-grund'
 export const FORDJUPAT_HREF = '/dashboard/tester/personlighet-avancerad'
-/** Exempelrapporten: publika sidans ankare tills P5:s visning finns (samma som snabbtestet). */
-export { EXEMPEL_RAPPORT_HREF } from '@/components/personlighet/kort/lankar'
+/** Exempelrapporten (P5): visningen av Saras rapport. */
+export { EXEMPEL_RAPPORT_HREF, EXEMPEL_RAPPORT_PREMIUMKORT_HREF } from '@/components/personlighet/kort/lankar'
 /** Ankaret för Premiumkortet, dit C3b, C4b och nära gräns-raderna leder. */
 export const PREMIUMKORT_ID = 'fordjupat'
 export const FARG_ID = 'din-farg'
@@ -297,6 +297,13 @@ export const COPY = {
     knapp: 'Gör det fördjupade testet',
     pris: (paketMedPris: string) => `Ingår i ${paketMedPris}`,
     fot: '120 påståenden. Varje personlighetsdrag delat i sex mindre egenskaper, din arbetsstil och rapporten ingår.',
+  },
+
+  /** P5: rapporten som PDF, bara Premium efter 120. */
+  rapport: {
+    ey: 'Din rapport',
+    text: 'Allt från det fördjupade testet samlat i en rapport, att spara och läsa igen inför intervjun.',
+    knapp: 'Spara rapporten som PDF',
   },
 
   dela: {

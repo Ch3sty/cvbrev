@@ -125,7 +125,8 @@ describe('snabbtestets resultat på verktygssidan', () => {
     const glimt = sparr.querySelector<HTMLElement>('[data-prov-fraga] .pers-glimt-forsta span')!
     expect(glimt.textContent!.replace('”', '').split(/\s+/).length).toBeLessThanOrEqual(4)
     expect([...sparr.querySelectorAll('[data-prov-yrken] li')]).toHaveLength(3)
-    expect(sparr.querySelector('a[data-exempelrapport]')?.getAttribute('href')).toContain('/verktyg/personlighetstest#')
+    // P5: länken öppnar exempelrapportens visning, med ytan för mätningen.
+    expect(sparr.querySelector('a[data-exempelrapport]')?.getAttribute('href')).toBe('/personlighet/exempelrapport?fran=snabbtest_resultat')
 
     // Inget som hör till kontot står publikt.
     const sidtext = container.textContent ?? ''
@@ -144,7 +145,8 @@ describe('snabbtestets resultat på verktygssidan', () => {
     expect(container.querySelectorAll('h1')).toHaveLength(1)
     const ingresser = [...container.querySelectorAll('p')].filter((p) => p.textContent?.includes(INGRESS))
     expect(ingresser).toHaveLength(1)
-    expect(ingresser[0].textContent).toContain('Inget konto, ungefär två minuter.')
+    // P5, beslut-premium 5.1: tre minuter.
+    expect(ingresser[0].textContent).toContain('Inget konto, ungefär tre minuter.')
     expect(provet.querySelectorAll('h1, h2, h3, h4, h5, h6')).toHaveLength(0)
 
     // Det fasta arket på telefonen bär samma väg till kontot.

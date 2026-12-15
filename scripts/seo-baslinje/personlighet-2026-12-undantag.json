@@ -1,0 +1,25 @@
+{
+  "_om": "Personlighetstestets nya resultat, P5 (docs/plan-personlighet-resultat-2026-12.md avsnitt P5 och 7.5, beslut-premium-personlighet-2026-12-15.md avsnitt 5.1 till 5.4, skissen I1 till I3). /verktyg/personlighetstest ändras bara med de beslutade ersättningarna och tilläggen: tiden tre minuter i hjälten och faktaraden, Tre minuter i trappan, trappans stegrubriker Snabbtest, Personlighetstest och Fördjupat, bisatsen om ett tal av 100 blir fem nivåer (i I hela testet får du också och i FAQ-svaret, därmed FAQPage), meningen om rekryterarens intervjuguide på två ställen, trappans andra steg 'Profilen sparas i ditt konto, så du kan läsa den igen.' (skissens förslag under I2, beställt i uppdraget för P5). Tillägg: raden om färg och djur i Det här får du, exempelresultatet efter snabbtestet, raden och banden i trappan med Vad du ser i varje steg, exempelrapporten direkt efter trappan och två FAQ-rader sist. H1, title, description och canonical orörda. Inga rubriker, FAQ-frågor eller länkar borta. Baslinje: docs/qa/seo-diff/personlighet-2026-12-fore-live.json, tagen mot live 2026-12-15. Läses av scripts/seo-diff-artiklar.ts.",
+  "LD_UNDANTAG": [
+    {
+      "path": "/verktyg/personlighetstest",
+      "datum": "2026-12-15",
+      "skal": "FAQPage: svaret på 'Vad är skillnaden mellan provet och hela testet?' får bisatsen 'visar fem nivåer per faktor, från tydligt mindre till tydligt mer än de flesta' i stället för 'visar ett tal av 100 per faktor' (beslut 5.2), och två frågor läggs till sist: 'Hur många påståenden behöver jag svara på?' och 'Vad är min färg och mitt djur?' (skissen I1). Övriga svar ordagrant.",
+      "andrade": ["FAQPage"]
+    }
+  ],
+  "RUBRIK_NY": [
+    {
+      "path": "/verktyg/personlighetstest",
+      "rubrik": "h2#exempelresultat-rubrik Så kan resultatet se ut efter snabbtestet",
+      "datum": "2026-12-15",
+      "skal": "Tillägg I1: exempelresultatet efter snabbtestet, efter avsnittet Vad resultatet säger om dig."
+    },
+    {
+      "path": "/verktyg/personlighetstest",
+      "rubrik": "h2#exempelrapport-rubrik Så ser rapporten från det fördjupade testet ut",
+      "datum": "2026-12-15",
+      "skal": "Tillägg I3: exempelrapporten med fyra uppslag direkt efter trappan."
+    }
+  ]
+}

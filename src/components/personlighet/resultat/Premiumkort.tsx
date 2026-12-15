@@ -31,7 +31,7 @@ import Matare from '../Matare'
 import { IkonBock, IkonInfo, IkonPil, LofteIllustration, PremiumHjalte } from './Bilder'
 import { Skillnad } from './Diagram'
 import { PrisYta } from './Matning'
-import { COPY, EXEMPEL_RAPPORT_HREF, FORDJUPAT_HREF, PREMIUMKORT_ID } from './resultat-copy'
+import { COPY, EXEMPEL_RAPPORT_PREMIUMKORT_HREF, FORDJUPAT_HREF, PREMIUMKORT_ID } from './resultat-copy'
 import type { VyLastFraga, VyPremiumkort } from './vy'
 
 const PLATS = 'personlighet_resultat_kort' as const
@@ -182,7 +182,7 @@ export default function Premiumkort({ kort }: { kort: VyPremiumkort }) {
                   <span className="pers-ma-l" style={{ width: '70%' }} />
                 </div>
               </div>
-              <Link href={EXEMPEL_RAPPORT_HREF} className="pers-lank" data-exempelrapport="premiumkort">
+              <Link href={EXEMPEL_RAPPORT_PREMIUMKORT_HREF} className="pers-lank" data-exempelrapport="premiumkort">
                 {P.lofte5.exempel}
               </Link>
             </div>

@@ -24,6 +24,7 @@ import Fragor from './Fragor'
 import { ResultatVisad } from './Matning'
 import OmTestet from './OmTestet'
 import Premiumkort from './Premiumkort'
+import Rapport from './Rapport'
 import Rekryterare from './Rekryterare'
 import SaSvaradeDu from './SaSvaradeDu'
 import Skiljer from './Skiljer'
@@ -83,6 +84,7 @@ export default function ResultatVy({ vy }: { vy: ResultatVyData }) {
             </div>
             {vy.premiumkort ? <Premiumkort kort={vy.premiumkort} /> : null}
             <div className="pers-spalt">
+              {vy.rapportHref ? <Rapport href={vy.rapportHref} /> : null}
               <Dela />
               <section className="pers-kort pers-kort-vidare" aria-labelledby="pers-vidare-ey">
                 <p className="pers-kort-ey pers-kort-ey-tyst" id="pers-vidare-ey">

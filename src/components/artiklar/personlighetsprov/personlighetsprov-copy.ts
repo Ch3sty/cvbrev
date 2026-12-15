@@ -107,10 +107,9 @@ export const COPY = {
 
 /**
  * Exempelrapporten öppnas från snabbtestets resultat (skissen B2, surface
- * snabbtest_resultat). Fram till visningen i P5 finns: publika sidans
- * avsnitt om resultatet.
+ * snabbtest_resultat): visningen av Saras rapport (P5).
  */
-export const EXEMPEL_HREF = '/verktyg/personlighetstest#resultatet'
+export const EXEMPEL_HREF = '/personlighet/exempelrapport?fran=snabbtest_resultat'
 
 /** Sidan /verktyg/personlighetstest. */
 export const SIDA = {
