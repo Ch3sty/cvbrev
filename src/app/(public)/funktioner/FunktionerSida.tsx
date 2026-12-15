@@ -400,7 +400,8 @@ export default function FunktionerSida() {
         >
           <Niv
             gratis={`${gratisDel(tester.sub)} Personlighetstestet med ${GRATIS_PASTAENDEN} påståenden.`}
-            premium="Avancerad nivå och expertnivå, övningsprov mot klockan, det fördjupade personlighetstestet och hela din testhistorik."
+            // Tillägg 2026-12-15 (SEO-genomgången): vad det fördjupade personlighetstestet ger, ur beslut-premium-personlighet avsnitt 2.
+            premium="Avancerad nivå och expertnivå, övningsprov mot klockan, hela din testhistorik och det fördjupade personlighetstestet, med alla frågor din profil väcker och en detaljerad rapport om dig."
           />
           <p>{dela(testText)[1]}</p>
           <StegLista steg={tester.steg} />

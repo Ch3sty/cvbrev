@@ -97,9 +97,10 @@ const TESTER: ComparisonGroup = {
     },
     {
       label: 'Personlighetstestet',
-      sub: 'profilen, kravprofilerna och frågorna rekryteraren lär ställa',
-      free: g('Grundtestet', `${TESTTAL.personlighetGrund.fragor} påståenden`),
-      premium: ja('Fördjupade testet', `${TESTTAL.personlighetFordjupad.fragor} påståenden, 30 delfaktorer, din arbetsstil`),
+      // Rättat 2026-12-15 (SEO-genomgången): Premiums värde med löftena i beslut-premium-personlighet avsnitt 2, inte funktionsnamnen.
+      sub: 'profilen, färg och djur, yrkesområdena och frågorna din profil väcker',
+      free: g('Grundtestet', `${TESTTAL.personlighetGrund.fragor} påståenden, sex yrkesområden och tre frågor`),
+      premium: ja('Fördjupade testet', `${TESTTAL.personlighetFordjupad.fragor} påståenden, alla frågor din profil väcker, alla yrkesområden och rapporten`),
     },
     {
       label: 'Förklaring efter varje fråga',

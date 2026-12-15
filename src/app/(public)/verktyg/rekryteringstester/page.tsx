@@ -51,7 +51,9 @@ import { MedKampanjPris } from '@/components/kampanj/Kampanj'
 import MattLank from '@/components/publikt/MattLank'
 import ProvUtfall from '@/components/artiklar/ProvUtfall'
 import ArtikelProv from '@/components/artiklar/prov/ArtikelProv'
-import { TESTTAL } from '@/components/publikt/testtal'
+import { PERSONLIGHET_PROV_MINUTER, TESTTAL } from '@/components/publikt/testtal'
+import { talOrd } from '@/components/publikt/talord'
+import { ANTAL_YRKESOMRADEN } from '@/lib/personlighet/innehall'
 import { ANTAL_TESTTYPER, GRATIS_TESTRAD_PROV, GRUNDNIVAN_ALLA_DAG, TESTTYPER_ORD } from '@/lib/plans/gratis-copy'
 import Bankbredd from '@/components/publikt/Bankbredd'
 import Produktfilm from '@/components/publikt/Produktfilm'
@@ -1171,33 +1173,39 @@ export default function RekryteringstesterSida() {
                   {/* Tillägg 2026-12-14, plan personlighetstest länk 12. */}
                   Börja med vårt <TextLank href="/verktyg/personlighetstest">personlighetstest</TextLank>, tjugo påståenden utan konto.
                 </p>
+                {/* Rättat 2026-12-15 (SEO-genomgången, beslut-premium 5.1, 5.3 och 5.4): stegnamnen som i appen, snabbtestets
+                    tid ur PERSONLIGHET_PROV_MINUTER, och Fördjupat med Premiums löften i stället för intervjuguiden. */}
                 <ul className="rt-tretest" aria-label="Tre nivåer av personlighetstestet">
                   <li>
                     <b>{T.personlighetProv}</b>
                     <div>
-                      <strong>Provet, utan konto</strong>
-                      Påståenden på två minuter. Profilen direkt, med en rad per dimension om hur rekryteraren läser den.
+                      <strong>Snabbtest, utan konto</strong>
+                      Påståenden på ungefär {talOrd(PERSONLIGHET_PROV_MINUTER)} minuter. Profilen direkt, med en rad per dimension om hur
+                      rekryteraren läser den.
                     </div>
                   </li>
                   <li>
                     <b>{T.personlighetGrund.fragor}</b>
                     <div>
-                      <strong>Hela testet, gratis med konto</strong>
+                      <strong>Personlighetstest, gratis med konto</strong>
                       Påståenden på {T.personlighetGrund.minuter} minuter. Kravprofilerna, styrkorna och det du kan säga på intervjun.
+                      Dessutom <TextLank href="/artiklar/personlighet-farg">din färg och ditt djur</TextLank>.
                     </div>
                   </li>
                   <li>
                     <b>{T.personlighetFordjupad.fragor}</b>
                     <div>
-                      <strong>Fördjupade testet, i {PREMIUM}</strong>
-                      Påståenden på {T.personlighetFordjupad.minuter} minuter, 30 delfaktorer. Din arbetsstil och frågorna rekryteraren får
-                      som intervjuguide, att öva på.
+                      <strong>Fördjupat, i {PREMIUM}</strong>
+                      Påståenden på {T.personlighetFordjupad.minuter} minuter. Alla frågor din profil väcker, var den är en styrka i{' '}
+                      {ANTAL_YRKESOMRADEN} yrkesområden och en detaljerad rapport om dig.
                     </div>
                   </li>
                 </ul>
                 <div className="p3-knapprad">
                   <Knapp href="/verktyg/personlighetstest">Gör provet utan konto</Knapp>
-                  <span className="p3-liten">Tjugo påståenden, två minuter. Hela testet gratis med konto.</span>
+                  <span className="p3-liten">
+                    Tjugo påståenden, ungefär {talOrd(PERSONLIGHET_PROV_MINUTER)} minuter. Hela testet gratis med konto.
+                  </span>
                 </div>
               </div>
               <div className="p3-o-bild">

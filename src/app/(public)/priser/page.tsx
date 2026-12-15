@@ -83,6 +83,7 @@ import { FREE_TIER_JOB_LIMIT, JOB_MATCHES_PER_RUN } from '@/lib/jobmatching/free
 import { FREE_LETTERS_PER_ACCOUNT } from '@/lib/quota/quotaService'
 import { KATEGORIER as POANG_DELAR } from '@/lib/cv/poang/modell'
 import { BANK_VISAT, bankTal } from '@/lib/tester/bankbredd'
+import { ANTAL_YRKESOMRADEN, FRAGOR } from '@/lib/personlighet/innehall'
 import './priser.css'
 
 // Samma 24 timmar som resten av (public). Sidan har ingen besökarspecifik data:
@@ -401,11 +402,15 @@ export default function PriserSida() {
             bild={
               <>
                 <Testram />
-                {/* Kortet efter personlighetstestet (nytt-innehall.md, priser). Frågan finns i produkten: smakprov-tolkning.ts. */}
+                {/* Kortet efter personlighetstestet (nytt-innehall.md, priser). Rättat 2026-12-15 (SEO-genomgången): frågan läses
+                    ur frågebanken som resultatet visar (innehall/fragor.data.ts), och resultatet ger vad rekryteraren lyssnar efter. */}
                 <Kort className="pr-intervjukort">
                   <p className="p3-ey">Efter personlighetstestet</p>
                   <p className="pr-intervjukort-rubrik">Frågor rekryteraren lär ställa</p>
-                  <p>&quot;När kostade strukturen dig flexibilitet?&quot; Du får frågorna som din profil brukar väcka, med förslag på hur du svarar.</p>
+                  <p>
+                    &quot;{FRAGOR.drag.conscientiousness.mer[0].text}&quot; Du får frågorna din profil sannolikt väcker, varför de kommer
+                    och vad rekryteraren lyssnar efter.
+                  </p>
                   <p className="pr-intervjukort-under">Exempel, utifrån hög samvetsgrannhet</p>
                 </Kort>
               </>
@@ -423,7 +428,8 @@ export default function PriserSida() {
                 { rubrik: 'Kör övningsprovet när du är redo', text: 'Automatisk inlämning, resultat direkt.' },
                 {
                   rubrik: 'Personlighetstestet',
-                  text: 'Profilen, kravprofilerna och frågorna rekryteraren lär ställa. Det fördjupade testet ger 30 delfaktorer och din arbetsstil.',
+                  // Rättat 2026-12-15 (SEO-genomgången): Premiums löften ur beslut-premium-personlighet avsnitt 2.
+                  text: `Profilen, din färg och ditt djur, tre frågor din profil väcker och sex yrkesområden. Det fördjupade testet ger alla frågor din profil väcker, var den är en styrka i ${ANTAL_YRKESOMRADEN} yrkesområden, det som skiljer dig från andra med samma resultat och en detaljerad rapport om dig.`,
                 },
                 { rubrik: 'Följ kurvan', text: 'Session för session.' },
               ]}
