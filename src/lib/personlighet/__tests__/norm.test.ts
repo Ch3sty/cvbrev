@@ -18,11 +18,11 @@ describe('blandningen (spec 3.1)', () => {
     const prior = priorNorm('grund-v2')
     const egen = { n: 200, drag: Object.fromEntries(F.map((f) => [f, { m: 80, sd: 10 }])) as never }
     const n = blandaNorm(prior, egen, 'grund-v2-2027-01')
-    expect(n.drag.agreeableness.m).toBeCloseTo((68.7 + 80) / 2)
+    expect(n.drag.agreeableness.m).toBeCloseTo((75.9 + 80) / 2)
     expect(n.drag.agreeableness.sd).toBeCloseTo((prior.drag.agreeableness.sd + 10) / 2)
     expect(n.version).toBe('grund-v2-2027-01')
     expect(n.nEgen).toBe(200)
-    expect(blandaNorm(prior, { ...egen, n: 0 }, 'x').drag.agreeableness.m).toBeCloseTo(68.7)
+    expect(blandaNorm(prior, { ...egen, n: 0 }, 'x').drag.agreeableness.m).toBeCloseTo(75.9)
   })
 })
 
@@ -76,5 +76,17 @@ describe('hjälparna', () => {
     expect(normUrParams({ norm_version: 'x', test_version: 'grund-v2', params: { drag: {} }, n_egen: 1 })).toBeNull()
     const p = priorNorm('grund-v2')
     expect(normUrParams({ norm_version: 'x', test_version: 'grund-v2', params: { drag: p.drag }, n_egen: 5 })?.nEgen).toBe(5)
+  })
+})
+
+describe('prior-2026-12b (kalibreringen 2026-12-15)', () => {
+  it('eget medel för Utåtriktning och Vänlighet bara i personlighetstestet', () => {
+    expect(priorNorm('grund-v2').version).toBe('prior-2026-12b')
+    expect(priorNorm('grund-v1').drag.extraversion.m).toBe(67.4)
+    expect(priorNorm('grund-v2').drag.agreeableness.m).toBe(75.9)
+    expect(priorNorm('grund-v2').drag.conscientiousness.m).toBe(71.0)
+    expect(priorNorm('prov').version).toBe('prior-2026-12a')
+    expect(priorNorm('prov').drag.extraversion.m).toBe(59.4)
+    expect(priorNorm('avancerad-v1').drag.agreeableness.m).toBe(68.7)
   })
 })

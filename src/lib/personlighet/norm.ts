@@ -24,12 +24,24 @@ export interface Norm {
 
 /**
  * Versionen på priorn. 'prior-2026-12a' är Kajonius 2017 med
- * sökandejusteringen. Faller kalibreringsgrinden (3.1) byts medlet för de
- * drag som faller mot vårt eget v1-medel i PRIOR_B_MEDEL och versionen blir
- * 'prior-2026-12b'.
+ * sökandejusteringen. Kalibreringsgrinden (3.1) föll 2026-12-15 på färgen:
+ * gul 67 procent av 42 (docs/qa/personlighet-kalibrering-2026-12.md). Medlet
+ * för de två drag som ensamma avgör färgen, Utåtriktning och Vänlighet, är
+ * därför vårt eget v1-medel på v2:s 30 g-påståenden. SD står kvar.
+ *
+ * Bytet gäller bara personlighetstestet (grund-v1 och grund-v2), där medlen
+ * är mätta. Snabbtestet (andra påståenden) och Fördjupat (IPIP-NEO-120 som
+ * Kajonius) behåller a.
  */
-export const PRIOR_B_MEDEL: Partial<Record<Faktor, number>> = {}
-export const NORM_PRIOR_VERSION = Object.keys(PRIOR_B_MEDEL).length > 0 ? 'prior-2026-12b' : 'prior-2026-12a'
+export const PRIOR_B_MEDEL: Partial<Record<Faktor, number>> = { extraversion: 67.4, agreeableness: 75.9 }
+const PRIOR_B_VERSIONER: ReadonlySet<TestVersion> = new Set<TestVersion>(['grund-v1', 'grund-v2'])
+
+export function priorVersion(testVersion: TestVersion): string {
+  return PRIOR_B_VERSIONER.has(testVersion) && Object.keys(PRIOR_B_MEDEL).length > 0 ? 'prior-2026-12b' : 'prior-2026-12a'
+}
+
+/** Personlighetstestets prior, versionen som resultaten efter 50 bär tills egen norm finns. */
+export const NORM_PRIOR_VERSION = priorVersion('grund-v2')
 
 /** Vikten på priorn i blandningen: M = (200·Mp + n·Me) / (200 + n). */
 export const PRIOR_VIKT = 200
@@ -142,11 +154,13 @@ function avrunda(v: number): number {
 /** Priorn för en testversion, med skalfaktorn på SD. */
 export function priorNorm(testVersion: TestVersion): Norm {
   const drag = {} as Record<Faktor, NormParam>
+  const b = PRIOR_B_VERSIONER.has(testVersion)
   for (const f of Object.keys(PRIOR_DRAG) as Faktor[]) {
-    drag[f] = { m: PRIOR_B_MEDEL[f] ?? PRIOR_DRAG[f].m, sd: PRIOR_DRAG[f].sd * skalfaktor(f, testVersion) }
+    const m = (b ? PRIOR_B_MEDEL[f] : undefined) ?? PRIOR_DRAG[f].m
+    drag[f] = { m, sd: PRIOR_DRAG[f].sd * skalfaktor(f, testVersion) }
   }
   return {
-    version: NORM_PRIOR_VERSION,
+    version: priorVersion(testVersion),
     testVersion,
     drag,
     delar: testVersion === 'avancerad-v1' ? { ...PRIOR_DELAR } : {},
