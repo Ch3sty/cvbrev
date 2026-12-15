@@ -1,7 +1,8 @@
 -- Brevets gratis nedladdning (ägarens beslut 2026-12-14, docs/analys-nedladdning-kvot-2026-12-14.md
 -- och docs/seo-avstamning-2026-12-14.md avsnitt 5.7 punkt 4).
 --
--- INTE TILLÄMPAD. Kräver ägarens ja innan den körs mot produktion.
+-- Tillämpad i produktion 2026-12-15 med ägarens ja, via Supabase-MCP. MCP:n nekar
+-- drop-satser, så triggern skapas med create or replace trigger.
 --
 -- Regeln: brevet får samma regel som CV:t, en gratis nedladdning per konto i
 -- gratismallarna Linne och Björk, som PDF eller Word. Räknaren är en kolumn
@@ -68,7 +69,6 @@ $$;
 comment on function public.profiles_skydda_brevexport() is
   'Avvisar ändringar av profiles.free_letter_exports_used från anon/authenticated utom för admin. Se 20261214120000_brev_gratis_nedladdning.sql.';
 
-drop trigger if exists profiles_skydda_brevexport on public.profiles;
-create trigger profiles_skydda_brevexport
+create or replace trigger profiles_skydda_brevexport
   before insert or update on public.profiles
   for each row execute function public.profiles_skydda_brevexport();
