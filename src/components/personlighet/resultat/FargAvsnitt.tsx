@@ -12,7 +12,7 @@
 import Djur from '../Djur'
 import { FARGER } from '@/lib/personlighet/innehall'
 import type { Farg } from '@/lib/personlighet/typer'
-import { IkonInfo, IkonLins, LjusSkuggaBild, TsVag, harBildparFarg } from './Bilder'
+import { IkonInfo, IkonLins, LjusSkuggaBild, TsVag } from './Bilder'
 import { Fargplan } from './Diagram'
 import { COPY, FARG_ID, PREMIUMKORT_ID } from './resultat-copy'
 import type { ResultatVyData } from './vy'
@@ -22,7 +22,6 @@ const FYRA: Farg[] = ['gron', 'gul', 'bla', 'rod']
 export default function FargAvsnitt({ vy }: { vy: ResultatVyData }) {
   const F = COPY.farg
   const f = vy.farg
-  const bild = harBildparFarg(f.nyckel)
   return (
     <section className="pers-farg-avsnitt" id={FARG_ID} aria-labelledby="pers-farg-h" data-farg-avsnitt={f.nyckel}>
       <p className="pers-lagre">{F.lagre}</p>
@@ -51,7 +50,7 @@ export default function FargAvsnitt({ vy }: { vy: ResultatVyData }) {
           </div>
           <p className="pers-fk-text">{f.beskrivning}</p>
           <div className="pers-tvasidor">
-            <div className={`pers-ts pers-ts-ljus pers-ts-papper ${bild ? '' : 'pers-ts-utan'}`.trim()}>
+            <div className="pers-ts pers-ts-ljus pers-ts-papper">
               <div>
                 <span className="pers-ts-ey pers-ts-ey-farg">
                   <i />
@@ -61,7 +60,7 @@ export default function FargAvsnitt({ vy }: { vy: ResultatVyData }) {
               </div>
               <LjusSkuggaBild farg={f.nyckel} sida={0} />
             </div>
-            <div className={`pers-ts pers-ts-skugga ${bild ? '' : 'pers-ts-utan'}`.trim()}>
+            <div className="pers-ts pers-ts-skugga">
               <TsVag />
               <div>
                 <span className="pers-ts-ey">

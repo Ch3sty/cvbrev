@@ -5,12 +5,15 @@
  * hjältebild). Inte nyritade, inte förenklade. Ren svg, serverrenderbar,
  * med fasta mått så att inget flyttar sig (CLS 0).
  *
- * Skissen har ritat bildparet för ljus och skugga till Vänlighet och till
- * grön. Övriga personlighetsdrag och färger visar halvorna utan bild tills
- * bildparen är ritade (docs/qa/personlighet-paket-3.md).
+ * Skissen har ritat bildparet för ljus och skugga till Vänlighet (omtänksam
+ * sida) och till grön. Övriga personlighetsdrag på var sida och övriga färger
+ * är ritade i samma formspråk i LjusSkugga.tsx (P4). Varje personlighetsdrag
+ * har ett par per sida, eftersom styrkan och baksidan är olika texter åt
+ * olika håll.
  */
 
 import type { Farg, Faktor } from '@/lib/personlighet/typer'
+import { NYA_PAR_DRAG, NYA_PAR_FARG, type Bildpar, type Sida } from './LjusSkugga'
 
 type P = { storlek?: number; className?: string }
 
@@ -256,22 +259,19 @@ function TsFlagga() {
 }
 
 /** Bildparet för ljus och skugga, där skissen har ritat det. */
-const LJUS_SKUGGA_DRAG: Partial<Record<Faktor, [() => React.ReactElement, () => React.ReactElement]>> = {
-  agreeableness: [TsGrupp, TsVanta],
+/** Bildparet för ljus och skugga per personlighetsdrag och sida: alla femton. */
+export const LJUS_SKUGGA_DRAG: Record<Faktor, Record<Sida, Bildpar>> = {
+  ...NYA_PAR_DRAG,
+  agreeableness: { ...NYA_PAR_DRAG.agreeableness, mer: [TsGrupp, TsVanta] },
 }
-const LJUS_SKUGGA_FARG: Partial<Record<Farg | 'mittemellan', [() => React.ReactElement, () => React.ReactElement]>> = {
+/** Bildparet per färg och för mittemellan: alla fem. */
+export const LJUS_SKUGGA_FARG: Record<Farg | 'mittemellan', Bildpar> = {
+  ...NYA_PAR_FARG,
   gron: [TsLanda, TsFlagga],
 }
 
-export function harBildparDrag(f: Faktor): boolean {
-  return Boolean(LJUS_SKUGGA_DRAG[f])
-}
-export function harBildparFarg(f: Farg | 'mittemellan'): boolean {
-  return Boolean(LJUS_SKUGGA_FARG[f])
-}
-
-export function LjusSkuggaBild({ drag, farg, sida }: { drag?: Faktor; farg?: Farg | 'mittemellan'; sida: 0 | 1 }) {
-  const par = drag ? LJUS_SKUGGA_DRAG[drag] : farg ? LJUS_SKUGGA_FARG[farg] : undefined
+export function LjusSkuggaBild({ drag, dragSida, farg, sida }: { drag?: Faktor; dragSida?: Sida; farg?: Farg | 'mittemellan'; sida: 0 | 1 }) {
+  const par = drag && dragSida ? LJUS_SKUGGA_DRAG[drag][dragSida] : farg ? LJUS_SKUGGA_FARG[farg] : undefined
   if (!par) return null
   const Bild = par[sida]
   return (

@@ -1,16 +1,15 @@
 /**
  * Ett personlighetsdrag öppnat (skissen C2): I jobbet som en scen, styrkan
  * och baksidan som samma personlighetsdrag i ljus och skugga, och raden om
- * den andra sidan. Bildparet står där skissen har ritat det.
+ * den andra sidan. Bildparet följer personlighetsdraget och sidan (P4).
  */
 
-import { LjusSkuggaBild, ScenMote, TsVag, harBildparDrag } from './Bilder'
+import { LjusSkuggaBild, ScenMote, TsVag } from './Bilder'
 import { COPY } from './resultat-copy'
 import type { VyDrag } from './vy'
 
 export default function DragOppnat({ d }: { d: VyDrag }) {
   const D = COPY.drag
-  const bild = harBildparDrag(d.faktor)
   return (
     <div className="pers-drag-oppnat">
       <div className="pers-scen">
@@ -21,7 +20,7 @@ export default function DragOppnat({ d }: { d: VyDrag }) {
         </div>
       </div>
       <div className="pers-tvasidor">
-        <div className={`pers-ts pers-ts-ljus ${bild ? '' : 'pers-ts-utan'}`.trim()}>
+        <div className="pers-ts pers-ts-ljus">
           <div>
             <span className="pers-ts-ey">
               <i />
@@ -29,9 +28,9 @@ export default function DragOppnat({ d }: { d: VyDrag }) {
             </span>
             <p>{d.styrkan}</p>
           </div>
-          <LjusSkuggaBild drag={d.faktor} sida={0} />
+          <LjusSkuggaBild drag={d.faktor} dragSida={d.sida} sida={0} />
         </div>
-        <div className={`pers-ts pers-ts-skugga ${bild ? '' : 'pers-ts-utan'}`.trim()}>
+        <div className="pers-ts pers-ts-skugga">
           <TsVag />
           <div>
             <span className="pers-ts-ey">
@@ -40,7 +39,7 @@ export default function DragOppnat({ d }: { d: VyDrag }) {
             </span>
             <p>{d.baksidan}</p>
           </div>
-          <LjusSkuggaBild drag={d.faktor} sida={1} />
+          <LjusSkuggaBild drag={d.faktor} dragSida={d.sida} sida={1} />
         </div>
       </div>
       {d.andraSidan ? <p className="pers-liten">{d.andraSidan}</p> : null}

@@ -37,6 +37,8 @@ export interface VyDrag {
   polord: { mindre: string; mer: string }
   stickerUt: boolean
   nara: boolean
+  /** Sidan personen ligger åt, för bildparet i ljus och skugga. */
+  sida: 'mindre' | 'somDeFlesta' | 'mer'
   avgjort: string | null
   iJobbet: string
   styrkan: string
@@ -399,6 +401,7 @@ export function byggResultatVy(inn: ByggIndata): ResultatVyData {
       polord: n.polord,
       stickerUt: r.stickerUt.includes(f),
       nara: antal === 50 && r.narGrans.includes(f),
+      sida: s,
       avgjort: antal === 120 && avgjortNiva ? COPY.drag.avgjort(COPY.nivaOrd(f, avgjortNiva)) : null,
       iJobbet: t.iJobbet,
       styrkan: t.styrkan,
