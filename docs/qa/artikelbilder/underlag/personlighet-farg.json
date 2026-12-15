@@ -1,0 +1,20 @@
+{
+ "alt": "De fyra färgerna röd, gul, grön och blå med typnamn, ur ett personlighetstest",
+ "fyll": {
+  "etikett": "Färgerna i jobbet",
+  "huvud": {
+   "typ": "farger",
+   "chip": "DE FYRA FÄRGERNA",
+   "farger": [
+    { "typ": "rod", "namn": "Röd", "typnamn": "Pådrivaren" },
+    { "typ": "gul", "namn": "Gul", "typnamn": "Kontaktskaparen" },
+    { "typ": "gron", "namn": "Grön", "typnamn": "Lyssnaren" },
+    { "typ": "bla", "namn": "Blå", "typnamn": "Iakttagaren" }
+   ]
+  },
+  "vanster": {
+   "typ": "bockar",
+   "rader": ["Fältet du hamnar i ger färgen", "Nära mitten blir det mittemellan", "Nära en axel blir det två färger"]
+  }
+ }
+}

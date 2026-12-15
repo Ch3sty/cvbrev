@@ -48,6 +48,7 @@ import {
 } from '@/components/artiklar/mdx-klient';
 import type { IntervjuprovProps } from '@/components/artiklar/intervjuprov/Intervjuprov';
 import type { PersonlighetsprovProps } from '@/components/artiklar/personlighetsprov/Personlighetsprov';
+import { FargkortArtikel, FargerOversikt, FargKarta } from '@/components/artiklar/FargerArtikel';
 import FAQContainer from '@/components/mdx/FAQContainer';
 import FAQItem from '@/components/mdx/FAQItem';
 
@@ -497,6 +498,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         Intervjuprov: (p: IntervjuprovProps) => <Intervjuprov {...p} slug={slug} />,
         // Personlighetsprovet (docs/design/rod-trad-prov-spec-2026-09-24.md).
         Personlighetsprov: (p: PersonlighetsprovProps) => <Personlighetsprov {...p} slug={slug} />,
+        // Färgerna i artiklarna om personlighet och färg (docs/plan-artiklar-personlighet-2026-12.md, kod 0).
+        FargkortArtikel: FargkortArtikel,
+        FargerOversikt: FargerOversikt,
+        FargKarta: FargKarta,
         // Lägg till konverteringskomponenter som kan användas i MDX
         // Aliaset bevaras för äldre MDX som skriver ut komponenten själv.
         BroadConversionBanner: () => <InlineKort cluster={cluster} verktyg={verktyg} slug={slug} />,

@@ -1,0 +1,21 @@
+{
+ "alt": "Blå, Iakttagaren, markerad bland de fyra färgerna ur ett personlighetstest",
+ "fyll": {
+  "etikett": "Blå i jobbet",
+  "huvud": {
+   "typ": "farger",
+   "chip": "DIN FÄRG",
+   "markera": "bla",
+   "farger": [
+    { "typ": "rod", "namn": "Röd", "typnamn": "Pådrivaren" },
+    { "typ": "gul", "namn": "Gul", "typnamn": "Kontaktskaparen" },
+    { "typ": "gron", "namn": "Grön", "typnamn": "Lyssnaren" },
+    { "typ": "bla", "namn": "Blå", "typnamn": "Iakttagaren" }
+   ]
+  },
+  "vanster": {
+   "typ": "bockar",
+   "rader": ["Eftertänksam och rak", "Du lyssnar först", "Du bildar dig en egen uppfattning"]
+  }
+ }
+}

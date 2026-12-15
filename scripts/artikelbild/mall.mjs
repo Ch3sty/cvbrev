@@ -268,6 +268,35 @@ function fragaKort(ctx, f, rum) {
   return arkBakom(HX, HY, 600, h, rum) + kort({ x: HX, y: HY, w: 600, h, rum, inner: s, huvud: true });
 }
 /** Resultatskalan (stanine och liknande): staplar med andel, de vanligaste stegen i orange. */
+/**
+ * Färgerna ur personlighetstestet (artiklarna om personlighet och färg,
+ * docs/plan-artiklar-personlighet-2026-12.md): fyra rader med färgens prick,
+ * namn och typnamn, som färgkorten i artikeln. typ är färgens nyckel (rod,
+ * gul, gron, bla). markera ger den färgens rad orange ram, annars ingen.
+ */
+const FARGPRICK = { rod: '#C04A35', gul: '#D9A21B', gron: '#3E9B6A', bla: '#3F6FB5' };
+function fargerKort(ctx, f, rum) {
+  const lista = f.farger ?? [];
+  if (lista.length !== 4) ctx.fel.push(`färgkortet tar fyra färger (${lista.length})`);
+  const W = 600, rh = 84;
+  let s = chip(ctx, t(f.chip), rum);
+  let y = 116;
+  lista.forEach((r) => {
+    if (!FARGPRICK[r.typ]) ctx.fel.push(`okänd färg ${r.typ}`);
+    const a = f.markera === r.typ;
+    const namn = t(r.namn), typnamn = t(r.typnamn);
+    const bredd = ctx.mat(namn, 28, 800, DISPLAY) + 16 + ctx.mat(typnamn, 28, 500);
+    if (118 + bredd > W - 40 - MARGINAL) ctx.fel.push(`färgraden "${namn} ${typnamn}" ryms inte`);
+    const inner = `<circle cx="80" cy="${y + rh / 2}" r="22" fill="${FARGPRICK[r.typ] ?? F.kantStark}"/>`
+      + `<text x="118" y="${y + rh / 2 + 10}" font-family="${DISPLAY}" font-size="28" font-weight="800" fill="${F.ink}">${esc(namn)}</text>`
+      + `<text x="${Math.ceil(118 + ctx.mat(namn, 28, 800, DISPLAY) + 16)}" y="${y + rh / 2 + 10}" font-family="${BROD}" font-size="28" font-weight="500" fill="${F.ink2}">${esc(typnamn)}</text>`;
+    s += ruta(40, y, W - 80, rh, `rx="20" fill="${a ? F.kopparMjuk : F.insankt}" stroke="${a ? F.koppar : 'none'}" stroke-width="${a ? 4 : 0}"`, inner);
+    y += rh + 12;
+  });
+  const hh = Math.max(440, y + 28);
+  return arkBakom(HX, HY, W, hh, rum) + kort({ x: HX, y: HY, w: W, h: hh, rum, inner: s, huvud: true });
+}
+
 function skalaKort(ctx, f, rum) {
   const n = f.staplar.length, max = Math.max(...f.staplar);
   const bw = Math.floor((520 - (n - 1) * 10) / n), base = 420;
@@ -633,6 +662,7 @@ export const MALLAR = {
     let huvud = '';
     if (h.typ === 'fraga') huvud = fragaKort(ctx, h, rum);
     else if (h.typ === 'skala') huvud = skalaKort(ctx, h, rum);
+    else if (h.typ === 'farger') huvud = fargerKort(ctx, h, rum);
     else {
       const u = ctx.uppgift(h.uppgift);
       if (!u) ctx.fel.push(`okänd uppgift ${h.uppgift}`);
