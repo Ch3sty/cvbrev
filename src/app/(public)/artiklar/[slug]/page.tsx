@@ -79,7 +79,7 @@ import AiExponeringTabell from '@/components/artiklar/AiExponeringTabell';
 import { MatrisUppgift, MatrisFacit } from '@/components/artiklar/MatrisUppgift';
 // Talserier, spatial förmåga och ordförråd som lösta uppgifter (SEO-planen 2026-11-10).
 import { TalserieUppgift, SpatialUppgift, SpatialFacit, OrdUppgift } from '@/components/artiklar/Steg2Uppgift';
-import { KLUSTER_ETIKETT, arPersonlighetsArtikel, artikelProvTyp, harPersonlighetsprov, hjalteKnapp, PERSONLIGHET_ANKARE, personlighetHjalte } from '@/components/publikt/innehall/artikel-kluster';
+import { KLUSTER_ETIKETT, arPersonlighetsArtikel, artikelProvTyp, harPersonlighetsprov, hjalteKnapp, PERSONLIGHET_ANKARE, provHjalte } from '@/components/publikt/innehall/artikel-kluster';
 import MallMiniatyrer from '@/components/cv/MallMiniatyrer';
 import { CvMallVisning } from '@/components/artiklar/MallVisningar';
 // Brevets mallvisare (byggspecen våg 2, 2026-11-21): serverrenderad, första vyn utan JavaScript.
@@ -413,7 +413,13 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         cluster === 'test' && arPersonlighetsArtikel(post.frontmatter.tags, post.content)
             ? { harProv: harPersonlighetsprov(post.content) }
             : null;
-    const personlighetKnapp = personlighet ? personlighetHjalte(personlighet.harProv) : undefined;
+    // Hjälteknappen, och mobilens fasta rad med samma text och mål: i
+    // testklustret provet i artikelns egen typ (I-provet har sex uppgifter,
+    // de andra fem) eller personlighetsprovet, i intervjuklustret provet som
+    // fasta raden alltid lett till, i artikelns provtyp.
+    const provTyp = artikelProvTyp(post.content);
+    const primar = jobbSkalKort ? { text: jobbSkalKort.knapp, href: jobbSkalKort.href } : hjalteKnapp(cluster, verktyg, provTyp, personlighet);
+    const stickyKnapp = jobbSkalKort || cluster === 'test' ? (primar ?? undefined) : cluster === 'interview' ? provHjalte(provTyp) : undefined;
 
     // Injicera båda komponenter i innehållet - UTAN att modifiera headings.
     // CV-showcasen bara för cv-klustret, inte för alla cv-taggade artiklar.
@@ -648,10 +654,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 paket={paket}
                 relaterade={relaterade}
                 // Testklustret: provet i artikelns egen typ (byggordern L).
-                primar={jobbSkalKort ? { text: jobbSkalKort.knapp, href: jobbSkalKort.href } : hjalteKnapp(cluster, verktyg, artikelProvTyp(post.content), personlighet)}
+                primar={primar}
                 bild={hjalteBild}
                 slut={paket && paket !== 'gratis' ? <SlutKort paket={paket} cluster={cluster} slug={slug} /> : null}
-                sticky={<StickyMobileCTA cluster={cluster} slug={slug} label={jobbSkalKort?.knapp ?? personlighetKnapp?.text} href={jobbSkalKort?.href ?? personlighetKnapp?.href} />}
+                sticky={<StickyMobileCTA cluster={cluster} slug={slug} label={stickyKnapp?.text} href={stickyKnapp?.href} />}
                 sido={jobbSkal ? <SidoJobbKort variant={jobbSkal} cluster={cluster} slug={slug} /> : undefined}
             >
                 <MDXRemote source={contentWithBannerAndCV} components={components} />

@@ -214,7 +214,7 @@ function TalserieUppgift({ u, vald, facit, efterFel, onValj, last, facitData }: 
   const Rubrik = useRubrikTagg()
   const fel = facit != null && vald != null && vald !== facit
   return (
-    <div className="flex flex-1 flex-col gap-3.5 lg:gap-5" data-steg2-uppgift="talserie" data-brade-layout="tal" data-fyll-hojd={par ? '' : undefined}>
+    <div className="sess-tal-uppgift flex flex-1 flex-col gap-3.5 lg:gap-5" data-steg2-uppgift="talserie" data-brade-layout="tal" data-fyll-hojd={par ? '' : undefined}>
       <div className="lg:order-first">
         <Rubrik tabIndex={-1} data-uppgift-rubrik className="text-fraga text-ink-1 outline-none">
           {par ? 'Vilka två tal kommer härnäst, i ordning?' : 'Vilket tal kommer härnäst?'}

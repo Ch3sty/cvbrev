@@ -2796,6 +2796,40 @@ html {
   .sess-tal-svar[data-par] > .sess-kloss > .sess-topp > .sess-pill { display: inline-flex; order: 3; margin-left: auto; }
   .sess-tal-svar:not([data-par]) > .sess-kloss { padding: 7px 7px 10px; }
 }
+/* Svaren följer uppgiftens bredd, inte skärmens: i artikelns provruta är
+   uppgiften smalare än i sessionen, och fem klossar i rad rymmer inte talen
+   där. Samma mönster som figurrutorna (container query, .serie-kolumn):
+   tre och två klossar, den andra raden centrerad, när fem inte ryms. */
+.sess-tal-uppgift { container: taluppgift / inline-size; }
+/* En lucka: fem i rad från 360 px, annars tre och två (provrutan på telefon). */
+@container taluppgift (max-width: 359.98px) {
+  .sess-tal-svar:not([data-par]) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .sess-tal-svar:not([data-par]) > * { grid-column: span 2; }
+  .sess-tal-svar:not([data-par]) > :nth-child(4):nth-last-child(2) { grid-column: 2 / span 2; }
+}
+/* Två luckor på dator: talparen ("−105 och −172") behöver drygt 180 px per
+   kloss, alltså fem i rad först från 960 px, annars tre och två. Telefonen
+   har raderna ovan. */
+@media (min-width: 1024px) {
+  @container taluppgift (max-width: 959.98px) {
+    .sess-tal-svar[data-par] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .sess-tal-svar[data-par] > * { grid-column: span 2; }
+    .sess-tal-svar[data-par] > :nth-child(4):nth-last-child(2) { grid-column: 2 / span 2; }
+  }
+}
+@media (max-width: 1023.98px) {
+  /* Telefonen, två luckor, smal provruta (320 px): raderna får mindre luft
+     på sidorna så att det längsta talparet ryms. */
+  @container taluppgift (max-width: 259.98px) {
+    .sess-tal-svar[data-par] > .sess-kloss { gap: 10px; padding-left: 12px; padding-right: 12px; }
+    .sess-tal-svar:not([data-par]) > .sess-kloss .font-sess-display > span { font-size: 21px; }
+  }
+  /* Brädets två rader om fyra: talen krymper med uppgiftens bredd så att de
+     håller sig inne i brickorna (brickan är (bredden − 76 px) / 4). */
+  .sess-talbrade[data-tva] .sess-talruta:not([data-lucka="tom"]) { font-size: clamp(13px, calc((100cqi - 92px) / 7.44), 26px); }
+  .sess-talbrade[data-tva] .sess-talruta[data-tecken="4"]:not([data-lucka="tom"]) { font-size: clamp(12px, calc((100cqi - 92px) / 9.92), 22px); }
+  .sess-talbrade[data-tva] .sess-talruta[data-tecken="5"]:not([data-lucka="tom"]) { font-size: clamp(11px, calc((100cqi - 92px) / 12.4), 18px); }
+}
 .sess-tal-och { font: 500 14px/20px var(--font-sess-text, inherit); color: var(--ink-3); margin: 0 4px; }
 @media (min-width: 1024px) { .sess-tal-och { font-size: 15px; } }
 
