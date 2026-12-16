@@ -1,0 +1,11 @@
+{
+  "_om": "Ny artikel /artiklar/krav-for-att-bli-polis 2026-12-16 och ett rent tillägg på /artiklar/i-prov: rutan Nytt från 1 januari 2027 mellan stycket om spärr- och giltighetstider och Hur många klarar testet?, med länk till den nya artikeln, och en källänk till Polisens nyhet 14 december 2026 i källraden. Ägarens ja till tillägget på i-prov. Inget befintligt tecken ändrat, updated orörd. Baslinje: docs/qa/seo-diff/krav-polis-2026-12-16-fore-live.json, tagen mot live 2026-12-16. Läses av scripts/seo-diff-artiklar.ts.",
+  "LD_UNDANTAG": [
+    {
+      "path": "/artiklar/i-prov",
+      "datum": "2026-12-16",
+      "skal": "BlogPosting: wordCount växer med rutans och källänkens ord. Inget annat fält i blocket ändras; FAQPage, HowTo och BreadcrumbList orörda.",
+      "andrade": ["BlogPosting"]
+    }
+  ]
+}

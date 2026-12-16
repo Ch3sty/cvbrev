@@ -1,0 +1,9 @@
+{
+ "slug": "krav-for-att-bli-polis",
+ "mall": "tester",
+ "kluster": "test",
+ "kB": 32,
+ "minstaMarginal": 33,
+ "tightast": "Kontrollera behörigheten",
+ "uppgift": null
+}

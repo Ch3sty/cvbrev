@@ -38,13 +38,14 @@ globalThis.ResizeObserver ??= class {
 const TOKEN = '11111111-2222-4333-8444-555555555555'
 const FACIT = /correctAnswer|correctAnswerId|"rattVisat"|"regel"|"rule"|"explanation"|"forklaring"|"losning"|"misstag"/
 
-/** De 16 artiklarna med provet 2026-11-20. En artikel som tappar provet fäller testet. */
+/** De 16 artiklarna med provet 2026-11-20, plus krav-for-att-bli-polis 2026-12-16. En artikel som tappar provet fäller testet. */
 const ARTIKLAR: ReadonlyArray<[string, ProvTyp]> = [
   ['alva-labs-logiktest', 'matris'],
   ['aon-cut-e-test', 'figurserie'],
   ['cubiks-logiks-test', 'numerisk'],
   ['deduktivt-induktivt-test', 'deduktiv'],
   ['i-prov', 'iprov'],
+  ['krav-for-att-bli-polis', 'iprov'],
   ['logiktest-exempel-med-losningar', 'matris'],
   ['logiktest-tips', 'matris'],
   ['logiska-tester', 'matris'],
@@ -132,7 +133,7 @@ afterEach(() => {
 })
 
 describe('artiklarna med provet', () => {
-  it('de 16 artiklarna har kvar <ArtikelProv> med samma typ', () => {
+  it('artiklarna har kvar <ArtikelProv> med samma typ', () => {
     for (const [slug, typ] of ARTIKLAR) {
       const mdx = fs.readFileSync(path.join(process.cwd(), 'content/artiklar', `${slug}.mdx`), 'utf8')
       expect(mdx, slug).toMatch(new RegExp(`<ArtikelProv[^>]*typ="${typ}"`))
@@ -185,6 +186,7 @@ describe.each<[string, ProvTyp]>([
   ['logiska-tester', 'matris'],
   ['talserier', 'talserie'],
   ['i-prov', 'iprov'],
+  ['krav-for-att-bli-polis', 'iprov'],
 ])('flödet i artikeln, %s (%s)', (slug, typ) => {
   it('start, svar, rättning, spärr: kropparna, händelserna, token och länken', async () => {
     const start = startSvar(typ, slug)

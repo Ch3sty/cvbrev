@@ -1,0 +1,321 @@
+[
+  {
+    "path": "/artiklar/krav-for-att-bli-polis",
+    "status": 200,
+    "h1": [
+      "Krav för att bli polis 2027: de nya antagningskraven och allt annat som krävs"
+    ],
+    "title": "Krav för att bli polis 2027: nya antagningskrav",
+    "description": "Nytt 2027: högst fem prövningar, 18 månaders giltighet och en åldersgräns på 59 år. Här är alla krav för att bli polis, från betygen till fystestet.",
+    "canonical": "https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis",
+    "ogImage": "https://www.jobbcoach.ai/images/artiklar/krav-for-att-bli-polis-v2-og.jpg",
+    "robots": "index, follow, max-image-preview:large",
+    "rubriker": [
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Snabbsvar: vad krävs för att bli polis 2027?"
+      },
+      {
+        "tag": "h2",
+        "id": "nytt-fran-1-januari-2027-vad-andras-i-kraven",
+        "text": "Nytt från 1 januari 2027: vad ändras i kraven?"
+      },
+      {
+        "tag": "h2",
+        "id": "hogst-fem-provningar-vad-raknas-som-ett-forsok",
+        "text": "Högst fem prövningar: vad räknas som ett försök?"
+      },
+      {
+        "tag": "h3",
+        "id": "raknas-provningar-du-gjort-fore-2027",
+        "text": "Räknas prövningar du gjort före 2027?"
+      },
+      {
+        "tag": "h3",
+        "id": "om-du-blir-godkand-men-inte-far-en-plats",
+        "text": "Om du blir godkänd men inte får en plats"
+      },
+      {
+        "tag": "h2",
+        "id": "hur-lange-galler-en-godkand-provning",
+        "text": "Hur länge gäller en godkänd prövning?"
+      },
+      {
+        "tag": "h2",
+        "id": "sparrtider-hur-lange-maste-du-vanta-efter-ett-underkant-moment",
+        "text": "Spärrtider: hur länge måste du vänta efter ett underkänt moment?"
+      },
+      {
+        "tag": "h3",
+        "id": "galler-18-manader-ocksa-i-provet",
+        "text": "Gäller 18 månader också I-provet?"
+      },
+      {
+        "tag": "h3",
+        "id": "varfor-manga-tror-att-det-ar-18-manader",
+        "text": "Varför många tror att det är 18 månader"
+      },
+      {
+        "tag": "h2",
+        "id": "aldersgrans-18-till-59-ar",
+        "text": "Åldersgräns: 18 till 59 år"
+      },
+      {
+        "tag": "h2",
+        "id": "lakemedelslistan-sa-tar-du-fram-den",
+        "text": "Läkemedelslistan: så tar du fram den"
+      },
+      {
+        "tag": "h2",
+        "id": "vilka-sjukdomar-kan-tillatas-fran-2027",
+        "text": "Vilka sjukdomar kan tillåtas från 2027?"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-bedomer-psykologen-fran-2027",
+        "text": "Vad bedömer psykologen från 2027?"
+      },
+      {
+        "tag": "h3",
+        "id": "kan-man-forbereda-sig",
+        "text": "Kan man förbereda sig?"
+      },
+      {
+        "tag": "h2",
+        "id": "tva-fria-resor-till-provningen-sedan-betalar-du-sjalv",
+        "text": "Två fria resor till prövningen, sedan betalar du själv"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-utreds-till-juni-2027",
+        "text": "Vad utreds till juni 2027?"
+      },
+      {
+        "tag": "h2",
+        "id": "vilken-behorighet-kravs-for-polisutbildningen",
+        "text": "Vilken behörighet krävs för polisutbildningen?"
+      },
+      {
+        "tag": "h3",
+        "id": "spelar-betygen-nagon-roll",
+        "text": "Spelar betygen någon roll?"
+      },
+      {
+        "tag": "h3",
+        "id": "medborgarskap-alder-och-korkort",
+        "text": "Medborgarskap, ålder och körkort"
+      },
+      {
+        "tag": "h2",
+        "id": "sa-gar-provningen-till-hos-plikt-och-provningsverket",
+        "text": "Så går prövningen till hos Plikt- och prövningsverket"
+      },
+      {
+        "tag": "h3",
+        "id": "vilket-resultat-kravs-pa-det-teoretiska-testet",
+        "text": "Vilket resultat krävs på det teoretiska testet?"
+      },
+      {
+        "tag": "h3",
+        "id": "personlighetstestet",
+        "text": "Personlighetstestet"
+      },
+      {
+        "tag": "h3",
+        "id": "om-du-inte-blir-godkand",
+        "text": "Om du inte blir godkänd"
+      },
+      {
+        "tag": "h2",
+        "id": "fysiska-krav-och-fystest-cykeltest-styrketest-och-simtest",
+        "text": "Fysiska krav och fystest: cykeltest, styrketest och simtest"
+      },
+      {
+        "tag": "h3",
+        "id": "finns-det-ett-beep-test-eller-loptest",
+        "text": "Finns det ett beep test eller löptest?"
+      },
+      {
+        "tag": "h3",
+        "id": "finns-det-krav-pa-langd",
+        "text": "Finns det krav på längd?"
+      },
+      {
+        "tag": "h2",
+        "id": "medicinska-krav-och-halsa",
+        "text": "Medicinska krav och hälsa"
+      },
+      {
+        "tag": "h2",
+        "id": "betald-polisutbildning-fran-2027",
+        "text": "Betald polisutbildning från 2027"
+      },
+      {
+        "tag": "h2",
+        "id": "sa-forbereder-du-dig-nar-varje-provning-raknas",
+        "text": "Så förbereder du dig när varje prövning räknas"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Vanliga Frågor (FAQ)"
+      }
+    ],
+    "lankar": [
+      "#aldersgrans-18-till-59-ar",
+      "#aldersgrans-18-till-59-ar",
+      "#betald-polisutbildning-fran-2027",
+      "#betald-polisutbildning-fran-2027",
+      "#fysiska-krav-och-fystest-cykeltest-styrketest-och-simtest",
+      "#fysiska-krav-och-fystest-cykeltest-styrketest-och-simtest",
+      "#hogst-fem-provningar-vad-raknas-som-ett-forsok",
+      "#hogst-fem-provningar-vad-raknas-som-ett-forsok",
+      "#hur-lange-galler-en-godkand-provning",
+      "#hur-lange-galler-en-godkand-provning",
+      "#lakemedelslistan-sa-tar-du-fram-den",
+      "#lakemedelslistan-sa-tar-du-fram-den",
+      "#medicinska-krav-och-halsa",
+      "#medicinska-krav-och-halsa",
+      "#nytt-fran-1-januari-2027-vad-andras-i-kraven",
+      "#nytt-fran-1-januari-2027-vad-andras-i-kraven",
+      "#nytt-fran-1-januari-2027-vad-andras-i-kraven",
+      "#sa-forbereder-du-dig-nar-varje-provning-raknas",
+      "#sa-forbereder-du-dig-nar-varje-provning-raknas",
+      "#sa-gar-provningen-till-hos-plikt-och-provningsverket",
+      "#sa-gar-provningen-till-hos-plikt-och-provningsverket",
+      "#sparrtider-hur-lange-maste-du-vanta-efter-ett-underkant-moment",
+      "#sparrtider-hur-lange-maste-du-vanta-efter-ett-underkant-moment",
+      "#tva-fria-resor-till-provningen-sedan-betalar-du-sjalv",
+      "#tva-fria-resor-till-provningen-sedan-betalar-du-sjalv",
+      "#vad-bedomer-psykologen-fran-2027",
+      "#vad-bedomer-psykologen-fran-2027",
+      "#vad-utreds-till-juni-2027",
+      "#vad-utreds-till-juni-2027",
+      "#vilka-sjukdomar-kan-tillatas-fran-2027",
+      "#vilka-sjukdomar-kan-tillatas-fran-2027",
+      "#vilken-behorighet-kravs-for-polisutbildningen",
+      "#vilken-behorighet-kravs-for-polisutbildningen",
+      "/",
+      "/artiklar",
+      "/artiklar",
+      "/artiklar/bakgrundskontroll-vid-anstallning",
+      "/artiklar/bild-i-cv-ja-eller-nej",
+      "/artiklar/bla-personlighet",
+      "/artiklar/hur-ska-ett-cv-se-ut",
+      "/artiklar/i-prov",
+      "/artiklar/i-prov",
+      "/artiklar/i-prov",
+      "/artiklar/kompetensbaserad-intervju-star-metoden",
+      "/artiklar/ordforstaelse-test",
+      "/artiklar/personlighet-farg",
+      "/artiklar/personlighetstest-jobb-guide",
+      "/artiklar/personligt-brev-pa-engelska",
+      "/artiklar/rod-personlighet",
+      "/artiklar/skriva-personligt-brev-guide",
+      "/artiklar/stanine-testresultat",
+      "/artiklar/styrkor-svagheter-intervju",
+      "/artiklar/tester-hos-myndigheter",
+      "/artiklar?tag=antagning polis 2027",
+      "/artiklar?tag=antagningskrav polis",
+      "/artiklar?tag=krav för att bli polis",
+      "/artiklar?tag=krav polis 2027",
+      "/artiklar?tag=max fem prövningar polis",
+      "/artiklar?tag=nya krav polisutbildningen 2027",
+      "/artiklar?tag=nya regler polis 2027",
+      "/artiklar?tag=polis behörighetskrav",
+      "/artiklar?tag=polis fystest krav",
+      "/artiklar?tag=polishögskolan krav",
+      "/artiklar?tag=polisutbildning krav",
+      "/artiklar?tag=polisutbildningen 2027",
+      "/artiklar?tag=spärrtid polis",
+      "/cv-mallar",
+      "/integritetspolicy#cookies",
+      "/priser",
+      "/priser",
+      "/redaktionen",
+      "/redaktionen",
+      "/skapa-brev/start",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbmatchning",
+      "/verktyg/rekryteringstester",
+      "/verktyg/rekryteringstester/prova?typ=iprov"
+    ],
+    "ramLankar": [
+      "/",
+      "/anvandarvillkor",
+      "/artiklar",
+      "/cv-exempel",
+      "/cv-mallar",
+      "/cv-mallar#yrken",
+      "/exempel",
+      "/for-rekryterare",
+      "/for-rekryterare/insikter",
+      "/funktioner",
+      "/hjalpcenter",
+      "/integritetspolicy",
+      "/integritetspolicy#cookies",
+      "/jobbkartan",
+      "/kontakt",
+      "/om-oss",
+      "/personligt-brev-exempel",
+      "/priser",
+      "/rakna-ut",
+      "/redaktionen",
+      "/verktyg/bli-upptackt",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/linkedin-optimering",
+      "/verktyg/personlighetstest",
+      "/verktyg/personligt-brev",
+      "/verktyg/rekryteringstester",
+      "/verktyg/skapa-cv",
+      "/verktyg/sokta-tjanster"
+    ],
+    "jsonLd": [
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"articleSection\":\"Career Advice\",\"author\":{\"@id\":\"https://www.jobbcoach.ai/#organization\",\"@type\":\"Organization\",\"name\":\"Jobbcoach.ai\",\"url\":\"https://www.jobbcoach.ai/redaktionen\"},\"datePublished\":\"2026-12-16T00:00:00.000Z\",\"description\":\"Nytt 2027: högst fem prövningar, 18 månaders giltighet och en åldersgräns på 59 år. Här är alla krav för att bli polis, från betygen till fystestet.\",\"hasPart\":[{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis\"},\"name\":\"Nytt från 1 januari 2027: vad ändras i kraven?\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis#nytt-fran-1-januari-2027-vad-andras-i-kraven\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis\"},\"name\":\"Högst fem prövningar: vad räknas som ett försök?\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis#hogst-fem-provningar-vad-raknas-som-ett-forsok\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis\"},\"name\":\"Hur länge gäller en godkänd prövning?\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis#hur-lange-galler-en-godkand-provning\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis\"},\"name\":\"Spärrtider: hur länge måste du vänta efter ett underkänt moment?\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis#sparrtider-hur-lange-maste-du-vanta-efter-ett-underkant-moment\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis\"},\"name\":\"Åldersgräns: 18 till 59 år\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis#aldersgrans-18-till-59-ar\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis\"},\"name\":\"Läkemedelslistan: så tar du fram den\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis#lakemedelslistan-sa-tar-du-fram-den\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis\"},\"name\":\"Vilka sjukdomar kan tillåtas från 2027?\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis#vilka-sjukdomar-kan-tillatas-fran-2027\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis\"},\"name\":\"Vad bedömer psykologen från 2027?\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis#vad-bedomer-psykologen-fran-2027\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis\"},\"name\":\"Två fria resor till prövningen, sedan betalar du själv\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis#tva-fria-resor-till-provningen-sedan-betalar-du-sjalv\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis\"},\"name\":\"Vad utreds till juni 2027?\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis#vad-utreds-till-juni-2027\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis\"},\"name\":\"Vilken behörighet krävs för polisutbildningen?\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis#vilken-behorighet-kravs-for-polisutbildningen\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis\"},\"name\":\"Så går prövningen till hos Plikt- och prövningsverket\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis#sa-gar-provningen-till-hos-plikt-och-provningsverket\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis\"},\"name\":\"Fysiska krav och fystest: cykeltest, styrketest och simtest\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis#fysiska-krav-och-fystest-cykeltest-styrketest-och-simtest\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis\"},\"name\":\"Medicinska krav och hälsa\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis#medicinska-krav-och-halsa\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis\"},\"name\":\"Betald polisutbildning från 2027\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis#betald-polisutbildning-fran-2027\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis\"},\"name\":\"Så förbereder du dig när varje prövning räknas\",\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis#sa-forbereder-du-dig-nar-varje-provning-raknas\"}],\"headline\":\"Krav för att bli polis 2027: de nya antagningskraven och allt annat som krävs\",\"image\":{\"@type\":\"ImageObject\",\"height\":1024,\"url\":\"https://www.jobbcoach.ai/images/artiklar/krav-for-att-bli-polis-v2.webp\",\"width\":1536},\"inLanguage\":\"sv-SE\",\"keywords\":\"krav för att bli polis, krav polis 2027, polisutbildningen 2027, antagning polis 2027, nya regler polis 2027, polisutbildning krav, antagningskrav polis, polishögskolan krav, nya krav polisutbildningen 2027, polis fystest krav, polis behörighetskrav, spärrtid polis, max fem prövningar polis\",\"mainEntityOfPage\":{\"@id\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis\",\"@type\":\"WebPage\"},\"publisher\":{\"@id\":\"https://www.jobbcoach.ai/#organization\",\"@type\":\"Organization\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://www.jobbcoach.ai/logo.png\"},\"name\":\"Jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\",\"https://www.youtube.com/@jobbcoach\"],\"url\":\"https://www.jobbcoach.ai\"},\"speakable\":{\"@type\":\"SpeakableSpecification\",\"cssSelector\":[\"h1\",\"h2\",\".article-content\"]},\"url\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis\",\"wordCount\":3834}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai\",\"name\":\"Hem\",\"position\":1},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar\",\"name\":\"Artiklar\",\"position\":2},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis\",\"name\":\"Krav för att bli polis 2027: de nya antagningskraven och allt annat som krävs\",\"position\":3}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Du ska vara svensk medborgare, minst 18 år och myndig, och från 1 januari 2027 högst 59 år när du söker. Du behöver grundläggande behörighet och godkänt i svenska 3, engelska 6 och samhällskunskap 1b. Du ska klara alla moment i prövningen hos Plikt- och prövningsverket, kunna simma och ha B-körkort när utbildningen börjar.\"},\"name\":\"Vad krävs för att bli polis?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Högst fem gånger från 1 januari 2027. Ett försök räknas om du uteblir utan att avboka, kommer utan simintyg, blir underkänd eller blir godkänd men tackar nej till platsen. Polisen har inte skrivit hur prövningar före 2027 räknas.\"},\"name\":\"Hur många gånger får man pröva till polisutbildningen?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"I 18 månader för prövningar från 1 januari 2027, tidigare 24 månader. Godkända resultat från före årsskiftet gäller fortfarande 24 månader. Utbildningsstarten måste ligga inom giltighetstiden.\"},\"name\":\"Hur länge gäller en godkänd polisprövning?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Det beror på momentet. Underkänd psykologbedömning ger 18 månader från 2027. Enligt Polisens sida om spärrtider är det 12 månader för begåvningstest och personlighetstest, 3 månader för de fysiska testerna och 24 månader för drogtest. Syn, hörsel och läkarbedömning har ingen spärrtid.\"},\"name\":\"Hur lång är spärrtiden om man inte klarar polisens tester?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Vissa har lättats och andra har skärpts. Kravet på fullgott färgseende togs bort i januari 2026, och från 2027 kan vissa sjukdomar som välbehandlad reumatism komma att tillåtas. Samtidigt införs högst fem prövningar, en övre åldersgräns på 59 år och kortare giltighet för godkänd prövning.\"},\"name\":\"Har kraven för att bli polis sänkts?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Det teoretiska provet är detsamma, I-provet. Kraven skiljer sig: polisen kräver minst 4 på den niogradiga skalan, värnplikten 3, enligt Polistidningen. Spärr- och giltighetstiderna skiljer sig också. Vid mönstring på egen ansökan är spärrtiden 18 månader och giltigheten 36 månader.\"},\"name\":\"Är polisens prov samma som på mönstringen?\"}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"HowTo\",\"description\":\"Polisen kräver från 1 januari 2027 en utskriven lista över läkemedel du hämtat ut de senaste fem åren. Så tar du fram den i Läkemedelskollen.\",\"mainEntityOfPage\":{\"@id\":\"https://www.jobbcoach.ai/artiklar/krav-for-att-bli-polis\",\"@type\":\"WebPage\"},\"name\":\"Så hämtar du läkemedelslistan till polisprövningen\",\"step\":[{\"@type\":\"HowToStep\",\"name\":\"Logga in på Läkemedelskollen\",\"position\":1,\"text\":\"Gå till Läkemedelskollen hos E-hälsomyndigheten och logga in med e-legitimation, till exempel BankID eller Freja eID.\"},{\"@type\":\"HowToStep\",\"name\":\"Gå till Recept och högkostnadsskydd\",\"position\":2,\"text\":\"Välj Recept och högkostnadsskydd och sedan Dokument.\"},{\"@type\":\"HowToStep\",\"name\":\"Välj Uthämtade läkemedel\",\"position\":3,\"text\":\"Välj Uthämtade läkemedel, inte Aktuella recept.\"},{\"@type\":\"HowToStep\",\"name\":\"Välj de senaste fem åren\",\"position\":4,\"text\":\"Välj perioden De senaste 5 åren.\"},{\"@type\":\"HowToStep\",\"name\":\"Spara som PDF och skriv ut\",\"position\":5,\"text\":\"Spara listan som PDF och skriv ut den. Har du inte hämtat ut något tar du med en tom lista.\"}]}"
+    ],
+    "forstaBild": {
+      "src": "/images/artiklar/krav-for-att-bli-polis-v2.webp",
+      "alt": "Högst fem prövningar från 1 januari 2027, bredvid en checklista med simintyg och läkemedelslista"
+    },
+    "bilder": [
+      {
+        "src": "/images/artiklar/krav-for-att-bli-polis-v2.webp",
+        "alt": "Högst fem prövningar från 1 januari 2027, bredvid en checklista med simintyg och läkemedelslista"
+      },
+      {
+        "src": "/images/artiklar/bla-personlighet-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/rod-personlighet-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/personlighet-farg-v2.webp",
+        "alt": ""
+      }
+    ],
+    "faq": [
+      "Innehåll i guiden",
+      "Vad krävs för att bli polis?",
+      "Hur många gånger får man pröva till polisutbildningen?",
+      "Hur länge gäller en godkänd polisprövning?",
+      "Hur lång är spärrtiden om man inte klarar polisens tester?",
+      "Har kraven för att bli polis sänkts?",
+      "Är polisens prov samma som på mönstringen?",
+      "ld: Vad krävs för att bli polis?",
+      "ld: Hur många gånger får man pröva till polisutbildningen?",
+      "ld: Hur länge gäller en godkänd polisprövning?",
+      "ld: Hur lång är spärrtiden om man inte klarar polisens tester?",
+      "ld: Har kraven för att bli polis sänkts?",
+      "ld: Är polisens prov samma som på mönstringen?"
+    ],
+    "ord": 3931
+  }
+]

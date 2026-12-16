@@ -1,0 +1,8 @@
+{
+ "alt": "Högst fem prövningar från 1 januari 2027, bredvid en checklista med simintyg och läkemedelslista",
+ "fyll": {
+  "etikett": "Bli polis 2027",
+  "huvud": { "typ": "fraga", "chip": "FRÅN 1 JANUARI 2027", "uppgiftText": "Du får pröva högst fem gånger", "skala": true },
+  "vanster": { "typ": "bockar", "rader": ["Ta simintyget", "Skriv ut läkemedelslistan", "Kontrollera behörigheten"] }
+ }
+}
