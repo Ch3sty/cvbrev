@@ -141,6 +141,54 @@ const YOUTUBE_KORTLANKAR = [
     destination: `/verktyg/rekryteringstester/prova?typ=iprov&${YT_UTM}&utm_campaign=iprov&utm_content=kommentar`,
     permanent: false,
   },
+  // Jobbintervjufilmen (personlighetstestet på intervjun).
+  {
+    source: '/yt/personlighet-intervju',
+    destination: `/verktyg/personlighetstest?${YT_UTM}&utm_campaign=personlighet-intervju&utm_content=beskrivning`,
+    permanent: false,
+  },
+  {
+    source: '/yt/personlighet-intervju-guide',
+    destination: `/artiklar/personlighetstest-jobb-guide?${YT_UTM}&utm_campaign=personlighet-intervju&utm_content=beskrivning`,
+    permanent: false,
+  },
+  {
+    source: '/yt/personlighet-intervju-ova',
+    destination: `/verktyg/personlighetstest?${YT_UTM}&utm_campaign=personlighet-intervju&utm_content=kommentar`,
+    permanent: false,
+  },
+  // Färgfilmen.
+  {
+    source: '/yt/farg',
+    destination: `/verktyg/personlighetstest?${YT_UTM}&utm_campaign=farg&utm_content=beskrivning`,
+    permanent: false,
+  },
+  {
+    source: '/yt/farg-guide',
+    destination: `/artiklar/personlighet-farg?${YT_UTM}&utm_campaign=farg&utm_content=beskrivning`,
+    permanent: false,
+  },
+  {
+    source: '/yt/farg-ova',
+    destination: `/verktyg/personlighetstest?${YT_UTM}&utm_campaign=farg&utm_content=kommentar`,
+    permanent: false,
+  },
+  // Filmen om testet och rapporten.
+  {
+    source: '/yt/testet',
+    destination: `/verktyg/personlighetstest?${YT_UTM}&utm_campaign=yt-l8&utm_content=beskrivning`,
+    permanent: false,
+  },
+  {
+    source: '/yt/testet-guide',
+    destination: `/personlighet/exempelrapport?${YT_UTM}&utm_campaign=yt-l8&utm_content=beskrivning`,
+    permanent: false,
+  },
+  {
+    source: '/yt/testet-ova',
+    destination: `/verktyg/personlighetstest?${YT_UTM}&utm_campaign=yt-l8&utm_content=kommentar`,
+    permanent: false,
+  },
 ]
 
 const nextConfig: NextConfig = {

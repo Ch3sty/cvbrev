@@ -24,7 +24,9 @@ describe('korta adresser för YouTube', () => {
     for (const kalla of ['/yt/matrigma', '/yt/matrigma-guide', '/yt/matrigma-ova', '/yt/alva', '/yt/alva-guide', '/yt/alva-ova', '/yt/logiktest', '/yt/logiktest-guide', '/yt/logiktest-ova',
       '/yt/nivaer', '/yt/nivaer-guide', '/yt/nivaer-ova', '/yt/matrigma10', '/yt/matrigma10-guide', '/yt/matrigma10-ova',
       '/yt/personlighet', '/yt/personlighet-guide', '/yt/personlighet-ova', '/yt/map', '/yt/map-guide', '/yt/map-ova',
-      '/yt/iprov', '/yt/iprov-guide', '/yt/iprov-ova']) {
+      '/yt/iprov', '/yt/iprov-guide', '/yt/iprov-ova',
+      '/yt/personlighet-intervju', '/yt/personlighet-intervju-guide', '/yt/personlighet-intervju-ova',
+      '/yt/farg', '/yt/farg-guide', '/yt/farg-ova', '/yt/testet', '/yt/testet-guide', '/yt/testet-ova']) {
       expect(lista.filter((r) => r.source === kalla), kalla).toHaveLength(1)
     }
   })
