@@ -189,6 +189,12 @@ const YOUTUBE_KORTLANKAR = [
     destination: `/verktyg/personlighetstest?${YT_UTM}&utm_campaign=yt-l8&utm_content=kommentar`,
     permanent: false,
   },
+  // Shorten om blå (färgfilmen): artikeln om varför blå inte betyder noggrann.
+  {
+    source: '/yt/bla',
+    destination: `/artiklar/bla-personlighet?${YT_UTM}&utm_campaign=farg&utm_content=beskrivning`,
+    permanent: false,
+  },
 ]
 
 const nextConfig: NextConfig = {
