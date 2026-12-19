@@ -195,6 +195,38 @@ const YOUTUBE_KORTLANKAR = [
     destination: `/artiklar/bla-personlighet?${YT_UTM}&utm_campaign=farg&utm_content=beskrivning`,
     permanent: false,
   },
+  // Polisfilmen (krav för att bli polis 2027).
+  {
+    source: '/yt/polis',
+    destination: `/verktyg/rekryteringstester/prova?typ=iprov&${YT_UTM}&utm_campaign=polis&utm_content=beskrivning`,
+    permanent: false,
+  },
+  {
+    source: '/yt/polis-guide',
+    destination: `/artiklar/krav-for-att-bli-polis?${YT_UTM}&utm_campaign=polis&utm_content=beskrivning`,
+    permanent: false,
+  },
+  {
+    source: '/yt/polis-ova',
+    destination: `/verktyg/rekryteringstester/prova?typ=iprov&${YT_UTM}&utm_campaign=polis&utm_content=kommentar`,
+    permanent: false,
+  },
+  // AI-filmen (kommer AI ta ditt jobb?): tabellen över alla yrken.
+  {
+    source: '/yt/ai',
+    destination: `/artiklar/sakra-yrken-ai?${YT_UTM}&utm_campaign=ai-jobben&utm_content=beskrivning`,
+    permanent: false,
+  },
+  {
+    source: '/yt/ai-guide',
+    destination: `/artiklar/kommer-ai-ta-mitt-jobb?${YT_UTM}&utm_campaign=ai-jobben&utm_content=beskrivning`,
+    permanent: false,
+  },
+  {
+    source: '/yt/ai-ova',
+    destination: `/artiklar/sakra-yrken-ai?${YT_UTM}&utm_campaign=ai-jobben&utm_content=kommentar`,
+    permanent: false,
+  },
 ]
 
 const nextConfig: NextConfig = {
