@@ -251,6 +251,22 @@ Studien om **yrken** och unga 22 till 25 år i Sverige kommer från **Örebro un
   - Förbehåll: "pre-trend tests reject for all age groups, and pre-period magnitudes are comparable to the average post-ChatGPT coefficient" (s. 8)
 - **Ej verifierat:** Online-appendixet och eventuella senare versioner på ai-econlab.com och i Ratio WP 388. Den svenskspråkiga sammanfattningen på oru.se är inte läst.
 
+### Lodefalk m.fl.: Same Storm, Different Boats, reviderad version (artiklarna citerar den sedan 2026-12-20)
+- **Titel:** Same Storm, Different Boats: Generative AI and the Age Gradient Within Firms (ny undertitel; första versionen hette "...in Hiring")
+- **Datum/version:** "This version: 30 September 2026." "Preprint submitted to Economics Letters", omskickad efter granskning (R1). Ej publicerad i tidskriften. Senaste versionen anges finnas på ai-econlab.com/research.
+- **URL:** https://github.com/Magnus-L/canaries-sweden/raw/main/paper/main.pdf (länkad från magnuslodefalk.com som den reviderade versionen; appendix: .../paper/appendix.pdf). Läst i original 2026-12-20.
+- **Vad den mäter:** 4,9 miljoner annonser i Platsbanken (jan 2020 till juni 2026) och SCB:s arbetsgivardeklarationer på individnivå (alla anställda). Arbetsgivarens exponering sätts från yrkena hos dess anställda 31 till 69 år i 2019 års yrkesregister (DAIOE, högsta kvartilen). Utfallet är kvoten mellan unga och äldre kollegor (31 till 69) hos samma arbetsgivare, Poisson. Rubrikskattningen jämför januari 2024 till juni 2025 med december 2022 till december 2023. 104 217 arbetsgivare.
+- **Nyckelfynd:**
+  - "From 2023 to 2024–25, the young-to-older employment ratio at ages 22 to 25 fell 3.9 per cent more at exposed employers, with separations rising and no significant change in hiring." (sammanfattningen; Tabell 1: −0,040, SE 0,010)
+  - 26 till 30 år: också 3,9 procent (−0,040), men läses mot en stigande förtrend (s. 10).
+  - Unga kvinnor −0,077 (7,4 procent), unga män −0,006 (ingen säkerställd förändring). "Among the young, women's ratio fell 7.4 per cent and men's did not detectably change."
+  - Avgångarna bland de yngsta +3,0 procent, "imprecisely once clustered by industry"; anställningarna ingen signifikant förändring (s. 11). Över hälften av anställda under 25 hade tidsbegränsad anställning 2023; att en sådan inte förlängs registreras som avgång.
+  - Äldre vinner, mer med åldern, 8,9 procent för 65 till 69 (s. 8).
+  - Annonserna: "Job advertisements cannot separate monetary tightening from generative AI"; inom arbetsgivare faller annonser i exponerade yrken cirka 15 procent efter ChatGPT (s. 6 till 7, 12).
+  - Tidpunkt: kvoten steg under räntehöjningarnas första månader, vände nedåt först efter ChatGPT och låg kvar under mer än ett år av sänkta räntor; "Timing alone does not exclude delayed monetary or other demand effects" (s. 10, 12).
+  - Förbehåll: skattningarna beskriver sammansättningen hos befintliga arbetsgivare, inte total sysselsättning; dessa står för 92 procent av sysselsättningen (s. 12).
+- **Ersätter:** siffrorna ovan ur första versionen (5,5, 4,9, 1,3 procent, "dubbelt så stor för unga kvinnor", "reshapes hiring composition", annonsraset följer räntan). Används inte längre i artiklarna.
+
 ### IFN: Exponering mot generativ AI i Sverige
 - **Fullständig titel:** Exponering mot generativ AI i Sverige – en kartläggning
 - **Utgivare:** Ekonomisk Debatt nr 6 2024, årgång 52. Författarna är verksamma vid IFN (Institutet för Näringslivsforskning), som publicerar PDF:en. IFN är ett privat forskningsinstitut som finansieras främst av näringslivsnära stiftelser. Det är ingen intresseorganisation, men finansieringen bör anges vid behov.
