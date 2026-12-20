@@ -30,8 +30,8 @@ Vi har gjort tvärtom. Vi har tagit alla 429 yrken i den svenska yrkesklassifice
 Det viktigaste först: att ett yrke är exponerat för AI betyder inte att det försvinner. Drygt hälften av de högt exponerade yrkena har vuxit.
 
 <div className="my-6 border-l-4 border-orange-400 bg-orange-50 px-5 py-4 text-sm text-slate-700">
-<p className="mb-1"><strong>Uppdaterad december 2026.</strong> Källäget gäller 10 december 2026.</p>
-<p className="mb-0">Källor: SCB:s yrkesregister (anställda 2024), ILO Working Paper 140 (maj 2025), Arbetsförmedlingens analys 2020:5 och Arbetsförmedlingens yrkesbarometer december 2026 (omgång 2026-2). Alla står med länk längst ner.</p>
+<p className="mb-1"><strong>Uppdaterad december 2026.</strong> Källäget gäller 20 december 2026.</p>
+<p className="mb-0">Källor: SCB:s yrkesregister (anställda 2024), ILO Working Paper 140 (maj 2025), Arbetsförmedlingens analys 2020:5, Arbetsförmedlingens yrkesbarometer december 2026 (omgång 2026-2) och, som jämförelse, indexet DAIOE från Örebro universitet (version 1.1.0, oktober 2026). Alla står med länk längst ner.</p>
 </div>
 
 <div className="my-8 bg-slate-50 border border-slate-200 rounded-lg p-6">
@@ -50,6 +50,8 @@ ILO är tydlig med vad siffrorna inte säger. Måtten visar exponering och "not 
 Två AI-bolag har gjort egna mätningar, och båda är egen part eftersom de säljer tekniken de mäter. Microsofts forskare har räknat på hur tillämpbar AI är i olika yrken utifrån 200 000 samtal med Bing Copilot, och varnar uttryckligen för att läsa resultatet som en lista över jobb som försvinner. Anthropic, som gör AI-assistenten Claude, ser att ungefär hälften av användningen handlar om att hjälpa människor i arbetet och hälften om att göra hela uppgifter åt dem. Siffrorna över tid finns i vår genomgång av [vad forskningen har mätt](/artiklar/ai-och-jobben-forskningen).
 
 Andra index ger delvis andra placeringar. Stockholms Handelskammare använder i rapporten Vår intelligenta huvudstad från december 2026 indexet DAIOE från Örebro universitet. Det jämför vilka förmågor ett yrke kräver med vad AI klarar och rangordnar yrkena från 0 till 100. Där får grundskollärare 78 och affärs- och företagsjurister 82, medan ILO ger båda låg exponering. En sådan rangordning visar var ett yrke ligger jämfört med andra, inte hur stor del av uppgifterna AI kan utföra. Om de mest exponerade yrkena är indexen överens: utvecklare, statistiker, finansanalytiker och nationalekonomer ligger högt i båda.
+
+Därför visar tabellen nedan båda måtten. DAIOE står som percentil, och ILO-värdet har fått en percentil bredvid sig, räknad på samma sätt över de svenska yrkena. Då kan du jämföra rakt av: grundskollärare har percentil 43 hos ILO och 78 hos DAIOE, butikssäljare inom dagligvaror 74 hos ILO och 43 hos DAIOE. Över alla 420 yrken som finns i båda är rangordningarna ändå nära varandra, med en rangkorrelation på 0,82. Skiljer måtten 30 percentilenheter eller mer står det på yrkets rad.
 
 Exponering säger alltså var förändringen kan komma. Hur stor den blir avgör arbetsgivarna, genom hur de använder tekniken.
 
@@ -377,7 +379,7 @@ Det som har hänt sedan dess syns delvis i Arbetsförmedlingens senaste yrkesbar
 
 ## Hur läser du ditt eget yrke i tabellen?
 
-Börja med fältet, men stanna inte där. Fyra saker är värda att titta på.
+Börja med fältet, men stanna inte där. Fem saker är värda att titta på.
 
 **ILO-värdet och nivån.** Värdet är medelvärdet av yrkets uppgifter, mellan 0 och 1. Från ungefär 0,4 och uppåt räknar vi yrket som högt exponerat. Exakt var gränsen går beror på hur mycket uppgifterna i yrket skiljer sig åt. Står det ett spann, till exempel 0,14 till 0,25, motsvarar det svenska yrket flera internationella yrkeskoder. ILO säger inget om hur många svenskar som gör vilken sorts arbete inom yrket, så vi visar spannet i stället för att hitta på ett medelvärde.
 
@@ -386,6 +388,8 @@ Börja med fältet, men stanna inte där. Fyra saker är värda att titta på.
 **Yrkesbarometern.** Arbetsförmedlingen bedömer möjligheterna till arbete nu, i tre steg från små till stora, och om efterfrågan på arbetskraft väntas öka, vara oförändrad eller minska på fem års sikt. Det är en bedömning av efterfrågan, inte av hur lätt det är att få jobb om fem år. Barometern har egna yrkesnamn och täcker 210 av de 429 yrkena i vår tabell. Det är de stora yrkena, där nästan fyra av fem anställda arbetar. I barometerns egen indelning har Arbetsförmedlingen bedömt 220 av 455 yrken.
 
 **Om AF och ILO är oense.** Då vet du att yrket påverkas på olika sätt av maskiner och av generativ AI, och att det lönar sig att läsa båda kolumnerna.
+
+**Percentilerna.** ILO-värdet är en andel av uppgifterna, percentilen visar var yrket ligger bland alla svenska yrken. Percentil 78 betyder att ungefär 78 procent av yrkena har lägre exponering. DAIOE-kolumnen bygger på förmågor i stället för uppgifter. Står det stor skillnad på raden lönar det sig att läsa vad de två måtten tittar på: ILO frågar om AI kan göra dina uppgifter, DAIOE om AI klarar de förmågor ditt yrke kräver.
 
 Läs sedan ditt eget jobb mot yrket. Två personer med samma yrkeskod kan ha väldigt olika arbetsdagar. En controller som mest sammanställer rapporter har en annan exponering än en som mest förhandlar budget med chefer. Skriv upp dina vanligaste uppgifter och fråga dig vilka av dem som består av text, siffror och kod som går att lämna över, och vilka som kräver att du är på plats, fattar beslut eller har ansvar för människor. Hur du gör den bedömningen steg för steg visar vi i [Kommer AI ta mitt jobb?](/artiklar/kommer-ai-ta-mitt-jobb)
 
@@ -421,7 +425,7 @@ Hur du hittar ett yrke som passar dina intressen och styrkor går vi igenom i gu
 
 <div className="my-8 bg-slate-50 border border-slate-200 rounded-lg p-6">
 <h2 className="font-bold text-lg mb-2 mt-0">Så har vi räknat</h2>
-<p className="text-sm text-slate-700 mb-5">Tabellen bygger på fyra öppna källor. Så här använder vi dem.</p>
+<p className="text-sm text-slate-700 mb-5">Tabellen bygger på fem öppna källor. Så här använder vi dem.</p>
 <dl className="text-sm text-slate-700 m-0 space-y-4">
 <div>
 <dt className="font-semibold text-slate-900">Antal anställda (SCB, 2020 till 2024)</dt>
@@ -431,6 +435,11 @@ Hur du hittar ett yrke som passar dina intressen och styrkor går vi igenom i gu
 <dt className="font-semibold text-slate-900">AI-exponering (ILO, 2025)</dt>
 <dd className="m-0 mt-1 pl-0">ILO bedömer hur stor del av ett yrkes arbetsuppgifter som generativ AI skulle kunna utföra. Vi har översatt ILO:s internationella yrkeskoder till svenska yrken med SCB:s nyckel. Motsvarar ett svenskt yrke flera internationella visar vi ett spann.</dd>
 <dd className="m-0 mt-2 pl-0">Hög exponering: alla yrkets koder ligger i gradient 2 till 4. Låg: alla ligger i gradient 1 eller lägre. Annars är yrket blandat.</dd>
+<dd className="m-0 mt-2 pl-0">Percentilen är vår: yrkena rangordnade efter ILO-värdet, från 0 till 100, där varje yrke räknas en gång och ett spann räknas på mitten.</dd>
+</div>
+<div>
+<dt className="font-semibold text-slate-900">AI-exponering som jämförelse (DAIOE, Örebro universitet, 2025)</dt>
+<dd className="m-0 mt-1 pl-0">DAIOE jämför de förmågor ett yrke kräver med hur långt AI har kommit på samma förmågor. Vi visar DAIOE:s egen percentil för generativ AI 2025, samma siffra som Stockholms Handelskammare använder. Hög, låg och fälten bygger fortfarande på ILO.</dd>
 </div>
 <div>
 <dt className="font-semibold text-slate-900">Automatisering (Arbetsförmedlingen, 2020)</dt>
@@ -450,6 +459,7 @@ Hur du hittar ett yrke som passar dina intressen och styrkor går vi igenom i gu
 <p className="m-0"><strong>Arbetsförmedlingen 2020:</strong> analys 2020:5, bilaga 1, 43 yrkesgrupper på tvåsiffrig SSYK. Värdet gäller gruppen.</p>
 <p className="m-0"><strong>Yrkesbarometern:</strong> omgång 2026-2 från december 2026, nationell bedömning.</p>
 <p className="m-0"><strong>Licens för ILO-datan:</strong> Gmyrek, P., Berg, J., Kamiński, K., Konopczyński, F., Ładna, A., Nafradi, B., Rosłaniec, K. och Troszyński, M. (2025), <a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">Generative AI and Jobs: A Refined Global Index of Occupational Exposure</a>, ILO Working Paper 140, Genève: ILO, DOI 10.54394/HETP0387. Licens <a href="https://creativecommons.org/licenses/by/4.0/deed.sv">CC BY 4.0</a>. Bearbetning: översatt från ISCO-08 till SSYK 2012 och indelad i fält av jobbcoach.ai. Bearbetningen är inte granskad eller godkänd av ILO. SCB:s och Arbetsförmedlingens öppna data används med angivande av källa.</p>
+<p className="m-0"><strong>Licens för DAIOE-datan:</strong> Engberg, E., Görg, H., Hellsten, M., Javed, F., Lodefalk, M., Längkvist, M., Monteiro, N., Kyvik Nordås, H., Pulito, G., Schroeder, S. och Tang, A. (2026), <a href="https://doi.org/10.5281/zenodo.22551410">DAIOE: Dynamic AI Occupational Exposure</a> [data set], version 1.1.0, AI-Econ Lab, Örebro universitet, DOI 10.5281/zenodo.22551410. Licens <a href="https://creativecommons.org/licenses/by/4.0/deed.sv">CC BY 4.0</a>. Bearbetning: kolumnerna för generativ AI år 2025 (vintage 2025, pctl_rank_g2gen) utvalda och avrundade till heltal av jobbcoach.ai. DAIOE saknar värde för 6 yrken. ILO-percentilen räknar vi själva, 100 gånger rangen delat med de 423 yrkena med ILO-värde, och lika värden får medelrangen.</p>
 </div>
 </details>
 </div>
@@ -484,4 +494,4 @@ Hur du hittar ett yrke som passar dina intressen och styrkor går vi igenom i gu
 
 ---
 
-*Källor: [SCB, yrkesregistret med yrkesstatistik, Statistikdatabasen](https://www.statistikdatabasen.scb.se), SCB:s nyckel mellan SSYK 2012 och ISCO-08 (version 2016-09-05), [ILO Working Paper 140: Generative AI and Jobs, A Refined Global Index of Occupational Exposure (2025)](https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure), [Arbetsförmedlingen: Automatiseringen på den svenska arbetsmarknaden, analys 2020:5](https://arbetsformedlingen.se/statistik/yrkes--och-kompetensanalyser/automatiseringen-pa-den-svenska-arbetsmarknaden), [Arbetsförmedlingens yrkesbarometer, december 2026](https://arbetsformedlingen.se/statistik/yrkes--och-kompetensanalyser/yrkesbarometer), [Arbetsförmedlingen: Hitta yrken](https://arbetsformedlingen.se/for-arbetssokande/vilket-yrke-passar-dig/hitta-yrken), [Tillväxtanalys: Strukturomvandlingen och AI, rapport 2026:17](https://www.tillvaxtanalys.se/publikationer/rapport/rapportserien/strukturomvandligenochai.129145.html), [Lodefalk m.fl.: Same Storm, Different Boats, Örebro universitet (reviderad version september 2026)](https://github.com/Magnus-L/canaries-sweden/raw/main/paper/main.pdf), [Microsoft Research: Working with AI, Measuring the Applicability of Generative AI to Occupations (egen part)](https://arxiv.org/abs/2507.07935), [Anthropic Economic Index, februari 2025 (egen part)](https://www.anthropic.com/research/the-anthropic-economic-index) och [Anthropic Economic Index, januari 2026 (egen part)](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report).*
+*Källor: [SCB, yrkesregistret med yrkesstatistik, Statistikdatabasen](https://www.statistikdatabasen.scb.se), SCB:s nyckel mellan SSYK 2012 och ISCO-08 (version 2016-09-05), [ILO Working Paper 140: Generative AI and Jobs, A Refined Global Index of Occupational Exposure (2025)](https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure), [Arbetsförmedlingen: Automatiseringen på den svenska arbetsmarknaden, analys 2020:5](https://arbetsformedlingen.se/statistik/yrkes--och-kompetensanalyser/automatiseringen-pa-den-svenska-arbetsmarknaden), [Arbetsförmedlingens yrkesbarometer, december 2026](https://arbetsformedlingen.se/statistik/yrkes--och-kompetensanalyser/yrkesbarometer), [DAIOE: Dynamic AI Occupational Exposure, version 1.1.0, Örebro universitet (2026)](https://doi.org/10.5281/zenodo.22551410), [Stockholms Handelskammare: Vår intelligenta huvudstad (december 2026)](https://stockholmshandelskammare.se/rapporter/var-intelligenta-huvudstad/), [Arbetsförmedlingen: Hitta yrken](https://arbetsformedlingen.se/for-arbetssokande/vilket-yrke-passar-dig/hitta-yrken), [Tillväxtanalys: Strukturomvandlingen och AI, rapport 2026:17](https://www.tillvaxtanalys.se/publikationer/rapport/rapportserien/strukturomvandligenochai.129145.html), [Lodefalk m.fl.: Same Storm, Different Boats, Örebro universitet (reviderad version september 2026)](https://github.com/Magnus-L/canaries-sweden/raw/main/paper/main.pdf), [Microsoft Research: Working with AI, Measuring the Applicability of Generative AI to Occupations (egen part)](https://arxiv.org/abs/2507.07935), [Anthropic Economic Index, februari 2025 (egen part)](https://www.anthropic.com/research/the-anthropic-economic-index) och [Anthropic Economic Index, januari 2026 (egen part)](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report).*

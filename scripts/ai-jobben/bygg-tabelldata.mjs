@@ -21,6 +21,8 @@
  *   lo, hi  ILO:s medelvärde gånger 100, lägsta och högsta (lika när yrket har ett värde)
  *   gl, gh  ILO:s nivå 0 till 5 (0 ej exponerat, 1 minimal, 2 till 5 = gradient 1 till 4), lägsta och högsta
  *   u   1 = någon ISCO-kod saknar värde hos ILO (ofullständigt)
+ *   ip  ILO som percentil 0 till 100 bland yrkena med ILO-värde, mitten av spannet (se METOD.md)
+ *   dp  DAIOE 2025, generativ AI, DAIOE:s egen percentil 0 till 100 (pctl_rank_g2gen, avrundad)
  *   af  AF 2020 för yrkesgruppen: l lägre, m måttlig, h högre
  *   jm  yrkesbarometerns möjligheter till arbete nu, t.ex. "medelstora till stora"
  *   p   yrkesbarometerns efterfrågan på fem års sikt, t.ex. "öka"
@@ -64,7 +66,7 @@ const CV_EXEMPEL = {
   '4112': 'loneadministrator',
   '4117': 'vardadministrator',
   '4119': 'kontorsassistent',
-  '4222': 'kundtjanst',
+  '4222': 'kundtjanstmedarbetare',
   '4322': 'lagerarbetare',
   '5120': 'kock',
   '5152': 'fastighetsskotare',
@@ -82,7 +84,7 @@ const CV_EXEMPEL = {
   '7411': 'elektriker',
   '7612': 'konditor',
   '8344': 'truckforare',
-  '9111': 'stadare',
+  '9111': 'lokalvardare',
   '9412': 'koksbitrade',
   '9413': 'barista',
   '9622': 'vaktmastare',
@@ -117,8 +119,11 @@ const yrken = d.yrken.map((y) => {
     const [gl, gh] = ilo.nivaSpann ?? [ilo.niva, ilo.niva]
     if (lo == null || hi == null || gl == null || gh == null) throw new Error(`ILO-värde saknas för ${y.ssyk}`)
     Object.assign(r, { lo: r100(lo), hi: r100(hi), gl, gh })
+    if (ilo.percentil == null) throw new Error(`ILO-percentil saknas för ${y.ssyk}, kör bygg-exponering.mjs`)
+    r.ip = Math.round(ilo.percentil)
     if (ilo.ofullstandig) r.u = 1
   }
+  if (y.daioe) r.dp = Math.round(y.daioe.percentil)
   if (y.af2020) r.af = AF[y.af2020]
   const yb = y.yrkesbarometer
   if (yb && yb.jobbmojligheter?.length) {

@@ -16,6 +16,10 @@ export interface AiYrke {
   e?: 'h' | 'l' | 'b'
   lo?: number
   hi?: number
+  /** ILO som percentil 0 till 100 bland yrkena med ILO-värde (METOD.md). */
+  ip?: number
+  /** DAIOE 2025, generativ AI, DAIOE:s egen percentil 0 till 100. */
+  dp?: number
   gl?: number
   gh?: number
   u?: 1
@@ -114,6 +118,24 @@ export function jobbkartanHref(ssyk: string, kvartal: number): string {
 
 /** Mitten av ILO-spannet, bara för sorteringen. */
 export const iloSortering = (y: AiYrke) => (y.lo == null || y.hi == null ? -1 : (y.lo + y.hi) / 2)
+
+/** "Percentil 78", eller null när måttet saknar yrket. */
+export const percentilText = (p: number | undefined) => (p == null ? null : `Percentil ${p}`)
+
+/**
+ * DAIOE-percentilen minus ILO-percentilen, null om något av måtten saknas. Positivt: DAIOE
+ * rangordnar yrket högre än ILO (lärare, ingenjörer); negativt: ILO högre (butik, post).
+ */
+export const skillnadIloDaioe = (y: AiYrke) => (y.ip == null || y.dp == null ? null : y.dp - y.ip)
+
+/** Från så många percentilenheter markeras raden som "stor skillnad mellan måtten". */
+export const STOR_SKILLNAD = 30
+
+export function skillnadText(y: AiYrke): string | null {
+  const s = skillnadIloDaioe(y)
+  if (s == null || Math.abs(s) < STOR_SKILLNAD) return null
+  return s > 0 ? 'Stor skillnad: DAIOE rangordnar högre' : 'Stor skillnad: ILO rangordnar högre'
+}
 
 /** Sökningen ligger i src/lib/yrkesSok.ts, delad med Jobbkartan. */
 export { matcharSok, sokStam } from '@/lib/yrkesSok'

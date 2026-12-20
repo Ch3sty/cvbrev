@@ -123,3 +123,20 @@ för att vår ILO-översättning håller.
 3. **En mening i kommer-ai-ta-mitt-jobb** om att jurister är högt exponerade i IMF:s och Feltens mått men lågt i ILO:s.
 4. **Länsfilter** i tabellen: Stockholmsandelen går redan att räkna ur Jobbkartans data, och rapporten visar att
    Stockholm-vinkeln får press.
+
+## Beslut om förslagen (SEO-agenten, 2026-12-20, på ägarens mandat)
+
+1. **Meningen i kommer-ai-ta-mitt-jobb: ja.** Ett stycke efter IMF-exemplet förklarar att IMF:s mått är
+   förmågebaserat och att ILO ger affärsjurister 0,37, och länkar till tabellen. Inget togs bort.
+2. **DAIOE som kolumn: ja.** Licensen är CC BY 4.0 för datan (LICENSE-DATA i Zenodo-arkivet, kod MIT),
+   och datan finns öppet per SSYK 2012. Kolumnen visar `pctl_rank_g2gen` för 2025, samma tal som
+   Handelskammaren. Rader där percentilerna skiljer 30 enheter eller mer (43 yrken) markeras. Två nya
+   sorteringar: högst enligt DAIOE, störst skillnad.
+3. **ILO som percentil: ja, ihop med 2.** Utan den går DAIOE-kolumnen inte att jämföra med ILO.
+   Receptet står i METOD.md. Klassen hög/låg/blandad och fälten är oförändrade.
+4. **Länsfilter: nej.** Exponeringen är densamma i alla län; filtret skulle bara byta antalet
+   anställda. Sökvolymen på länsvinkeln är försumbar, och Stockholmssiffrorna står redan i löptext i
+   ai-och-jobben-forskningen. Jobbkartan är rätt ställe för län. Kan prövas igen om serien klarar
+   stoppregeln (cirka 10 mars 2027).
+
+Rangkorrelationen ILO mot DAIOE över alla 420 yrken med båda är 0,82 (0,77 över de 20 yrkena ovan).

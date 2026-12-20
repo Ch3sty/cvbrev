@@ -1,6 +1,6 @@
 # Sammandrag för skribenten: säkra yrken och AI
 
-Genererat av `scripts/ai-jobben/bygg-exponering.mjs` 2026-12-10. Ändra inte för hand, kör skriptet igen.
+Genererat av `scripts/ai-jobben/bygg-exponering.mjs` 2026-12-20. Ändra inte för hand, kör skriptet igen.
 Metoden står i METOD.md. Alla tal gäller 429 yrken (SSYK 2012, fyrsiffrig nivå) och 4 949 062 anställda 2024.
 
 ## Reglerna
@@ -178,6 +178,40 @@ Utanför fälten: 29 blandade yrken, 135 stabila (inom ±5 %), 6 utan ILO-data.
 | 2121 | Matematiker och aktuarier | 791 | lägre | 0,56, gradient 3, betydande |
 | 2112 | Meteorologer | 168 | lägre | 0,54, gradient 3, betydande |
 
+## ILO och DAIOE som percentiler
+
+ILO-percentilen är vår (se METOD.md), DAIOE-percentilen är DAIOE:s egen (pctl_rank_g2gen, 2025). 420 yrken har båda. Spearmans rangkorrelation: 0,82.
+
+### DAIOE högre än ILO, de tio största skillnaderna (minst 5 000 anställda)
+
+| SSYK | Yrke | Anställda 2024 | ILO-percentil | DAIOE-percentil | ILO 2025 |
+|---|---|---:|---:|---:|---|
+| 2142 | Civilingenjörsyrken inom bygg och anläggning | 15 698 | 52 | 92 | 0,3, ej exponerat |
+| 5312 | Elevassistenter m.fl. | 42 696 | 35 | 74 | 0,24, ej exponerat |
+| 2149 | Övriga civilingenjörsyrken | 34 472 | 52 | 88 | 0,3, ej exponerat |
+| 2341 | Grundskollärare | 118 963 | 43 | 78 | 0,26, ej exponerat |
+| 2343 | Förskollärare | 64 669 | 29 | 64 | 0,21, ej exponerat |
+| 2342 | Fritidspedagoger | 18 169 | 29 | 63 | 0,21, ej exponerat |
+| 5141 | Frisörer | 8 983 | 17 | 50 | 0,17, ej exponerat |
+| 2273 | Arbetsterapeuter | 9 276 | 27 | 58 | 0,2, ej exponerat |
+| 7111 | Träarbetare, snickare m.fl. | 52 904 | 6 | 37 | 0,13–0,14, ej exponerat |
+| 2144 | Civilingenjörsyrken inom maskinteknik | 20 643 | 57 | 85 | 0,32, ej exponerat |
+
+### ILO högre än DAIOE, de tio största skillnaderna (minst 5 000 anställda)
+
+| SSYK | Yrke | Anställda 2024 | ILO-percentil | DAIOE-percentil | ILO 2025 |
+|---|---|---:|---:|---:|---|
+| 9621 | Reklamutdelare och tidningsdistributörer | 5 708 | 70 | 8 | 0,37, gradient 1, låg |
+| 4420 | Brevbärare och postterminalarbetare | 13 116 | 80 | 23 | 0,41, gradient 2, måttlig |
+| 8129 | Övriga maskin- och processoperatörer vid stål- och metallverk | 11 051 | 43 | 3 | 0,26, ej exponerat |
+| 8213 | Montörer, metall-, gummi- och plastprodukter | 16 320 | 57 | 18 | 0,32, minimal exponering |
+| 5230 | Kassapersonal m.fl. | 15 571 | 87 | 53 | 0,35–0,58, gradient 1, låg till gradient 3, betydande |
+| 8219 | Övriga montörer | 15 613 | 57 | 23 | 0,32, minimal exponering |
+| 4321 | Arbetsledare inom lager och terminal | 7 062 | 70 | 37 | 0,37, minimal exponering |
+| 1732 | Chefer inom handel, nivå 2 | 8 002 | 78 | 45 | 0,36–0,44, minimal exponering till gradient 2, måttlig |
+| 8172 | Processoperatörer, papper | 5 301 | 47 | 15 | 0,28, minimal exponering |
+| 5221 | Säljande butikschefer och avdelningschefer i butik | 14 971 | 78 | 45 | 0,36–0,44, minimal exponering till gradient 2, måttlig |
+
 ## Täckning
 
 | Fält | Antal yrken |
@@ -187,6 +221,7 @@ Utanför fälten: 29 blandade yrken, 135 stabila (inom ±5 %), 6 utan ILO-data.
 | ILO, spann över flera ISCO-koder | 128 |
 | ILO, värde men någon ISCO-kod saknas hos ILO | 11 |
 | ILO saknas helt | 6 |
+| DAIOE 2025 | 423 |
 | AF 2020 (via yrkesgruppen) | 426 |
 | Yrkesbarometern 2026-2, bedömd | 210 |
 | Alla fyra källorna | 210 |

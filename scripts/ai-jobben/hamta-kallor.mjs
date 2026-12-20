@@ -10,6 +10,12 @@
  *                                  (fyrsiffernivå), version 2016-09-05. Originalfilen sparas bredvid.
  *   af-yrkesbarometer-nationell.json Arbetsförmedlingens yrkesbarometer, senaste omgången, bara de
  *                                  nationella raderna (lan = "00"). CC0.
+ *   daioe-v1.1.0-ssyk2012-2025.csv DAIOE v1.1.0 (AI-Econ Lab, Örebro universitet, Zenodo), vintage 2025,
+ *                                  SSYK 2012, år 2025: generativ AI (daioe_g2gen) och dess percentil
+ *                                  (pctl_rank_g2gen), samma kolumn som Stockholms Handelskammare använde. CC BY 4.0.
+ *
+ * Ett eller flera steg i taget: node scripts/ai-jobben/hamta-kallor.mjs daioe
+ * (steg: ilo, scb, yb, daioe). Utan argument körs alla.
  *
  * AF Analys 2020:5 (bilaga 1, automatiseringsgrad per SSYK-2-grupp) finns bara som tabell i en pdf
  * och ligger handavskriven i af-2020-5-bilaga1-ssyk2.csv. Den hämtas inte här; se README.md.
@@ -25,13 +31,20 @@ const UT = path.join(ROT, 'data/ai-jobben/kallor')
 const require = createRequire(import.meta.url)
 const { unzipSync, strFromU8 } = require('fflate')
 fs.mkdirSync(UT, { recursive: true })
+const VALDA = process.argv.slice(2)
+const kor = (steg) => VALDA.length === 0 || VALDA.includes(steg)
 
 const ILO = 'https://webapps.ilo.org/static/english/intserv/working-papers/wp140/index.html'
 const SCB = 'https://www.scb.se/contentassets/0c0089cc085a45d49c1dc83923ad933a/webb_nyckel_ssyk2012_isco-08_20160905.xlsx'
 const YB = 'https://data.arbetsformedlingen.se/prognoser/yrkesbarometer.json'
+/** DAIOE v1.1.0 på Zenodo, doi 10.5281/zenodo.22551410. Data CC BY 4.0, kod MIT. */
+const DAIOE = 'https://zenodo.org/api/records/22551410/files/daioe-v1.1.0-scores.zip/content'
+const DAIOE_FIL = 'daioe-v1.1.0-scores/vintage-2025/daioe_ssyk2012.tsv'
+const DAIOE_AR = 2025
 
-async function hamta(url, typ = 'text') {
-  const r = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0' } })
+/** Zenodo svarar 403 på en webbläsarlik user-agent utan resten av webbläsarens huvuden, därför egen agent där. */
+async function hamta(url, typ = 'text', agent = 'Mozilla/5.0') {
+  const r = await fetch(url, { headers: { 'user-agent': agent } })
   if (!r.ok) throw new Error(`${url}: ${r.status}`)
   return typ === 'buf' ? Buffer.from(await r.arrayBuffer()) : typ === 'json' ? r.json() : r.text()
 }
@@ -40,7 +53,7 @@ const skrivCsv = (fil, rader) => fs.writeFileSync(path.join(UT, fil), rader.map(
 const avkoda = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#160;/g, ' ').replace(/&amp;/g, '&')
 
 // 1. ILO tabell A1
-{
+if (kor('ilo')) {
   const t = await hamta(ILO)
   const i = t.indexOf('Table A1. ISCO-08 occupations by exposure gradient')
   if (i < 0) throw new Error('ILO: hittar inte tabell A1')
@@ -54,7 +67,7 @@ const avkoda = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&qu
 }
 
 // 2. SCB:s nyckel SSYK 2012 - ISCO-08
-{
+if (kor('scb')) {
   const buf = await hamta(SCB, 'buf')
   fs.writeFileSync(path.join(UT, 'scb-nyckel-ssyk2012-isco08-20160905.xlsx'), buf)
   const z = unzipSync(new Uint8Array(buf))
@@ -83,7 +96,7 @@ const avkoda = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&qu
 }
 
 // 3. Yrkesbarometern, nationella rader
-{
+if (kor('yb')) {
   const d = await hamta(YB, 'json')
   const nat = d.filter((r) => r.lan === '00').map((r) => ({
     yb_id: r.yb_id, yb_yrke: r.yb_yrke, ssyk: r.ssyk, antal_ssyk: r.antal_ssyk, del_av_ssyk: r.del_av_ssyk,
@@ -92,4 +105,25 @@ const avkoda = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&qu
   const omg = [...new Set(nat.map((r) => r.omgang))]
   fs.writeFileSync(path.join(UT, 'af-yrkesbarometer-nationell.json'), JSON.stringify({ kalla: YB, hamtad: new Date().toISOString().slice(0, 10), omgang: omg, rader: nat }, null, 1))
   console.log(`Yrkesbarometern ${omg.join(', ')}: ${nat.length} YB-yrken, ${nat.filter((r) => r.jobbmojligheter).length} bedömda`)
+}
+
+// 4. DAIOE, generativ AI per SSYK 2012, senaste året i vintage 2025
+if (kor('daioe')) {
+  const buf = await hamta(DAIOE, 'buf', 'node-fetch kallhamtning')
+  const z = unzipSync(new Uint8Array(buf), { filter: (f) => f.name === DAIOE_FIL })
+  if (!z[DAIOE_FIL]) throw new Error(`DAIOE: ${DAIOE_FIL} saknas i arkivet`)
+  const [huvud, ...rader] = strFromU8(z[DAIOE_FIL]).trim().split(/\r?\n/).map((l) => l.split('\t'))
+  const ix = (n) => {
+    const i = huvud.indexOf(n)
+    if (i < 0) throw new Error(`DAIOE: kolumnen ${n} saknas`)
+    return i
+  }
+  const [iK, iAr, iV, iP] = [ix('ssyk2012_4'), ix('year'), ix('daioe_g2gen'), ix('pctl_rank_g2gen')]
+  const ut = rader
+    .filter((r) => Math.round(+r[iAr]) === DAIOE_AR && r[iV] !== '' && r[iP] !== '')
+    .map((r) => [String(Math.round(+r[iK])).padStart(4, '0'), (+r[iV]).toFixed(4), (+r[iP]).toFixed(2)])
+    .sort((a, b) => a[0].localeCompare(b[0]))
+  if (ut.length < 400) throw new Error(`DAIOE: bara ${ut.length} SSYK-koder för ${DAIOE_AR}`)
+  skrivCsv('daioe-v1.1.0-ssyk2012-2025.csv', [['ssyk2012', 'daioe_g2gen', 'pctl_rank_g2gen'], ...ut])
+  console.log(`DAIOE ${DAIOE_AR}: ${ut.length} SSYK-koder`)
 }

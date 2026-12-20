@@ -1,6 +1,7 @@
 /**
  * Tabellen "Sök ditt yrke" i /artiklar/sakra-yrken-ai: alla 429 yrken med anställda, utveckling,
- * AI-exponering enligt ILO 2025, AF 2020 och yrkesbarometern. Metoden står i data/ai-jobben/METOD.md.
+ * AI-exponering enligt ILO 2025 (med percentil) och DAIOE 2025, AF 2020 och yrkesbarometern. Metoden står i
+ * data/ai-jobben/METOD.md.
  *
  * Serverkomponent. Den läser den bantade filen (public/ai-jobben/yrken.json, byggd av
  * scripts/ai-jobben/bygg-tabelldata.mjs) vid bygget och skickar bara de STEG största yrkena,

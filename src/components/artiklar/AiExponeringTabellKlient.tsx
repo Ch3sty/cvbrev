@@ -30,6 +30,9 @@ import {
   iloVarde,
   jobbkartanHref,
   matcharSok,
+  percentilText,
+  skillnadIloDaioe,
+  skillnadText,
   type AiData,
   type AiYrke,
   type Falt,
@@ -46,12 +49,14 @@ export interface AiExponeringTabellKlientProps {
   barometer: string
 }
 
-type Sortering = 'anstallda' | 'vaxande' | 'krympande' | 'exp-hog' | 'exp-lag' | 'namn'
+type Sortering = 'anstallda' | 'vaxande' | 'krympande' | 'exp-hog' | 'exp-lag' | 'daioe-hog' | 'skillnad' | 'namn'
 
 const SORTERINGAR: { v: Sortering; text: string }[] = [
   { v: 'anstallda', text: 'Flest anställda' },
   { v: 'exp-hog', text: 'Högst AI-exponering' },
   { v: 'exp-lag', text: 'Lägst AI-exponering' },
+  { v: 'daioe-hog', text: 'Högst enligt DAIOE' },
+  { v: 'skillnad', text: 'Störst skillnad ILO och DAIOE' },
   { v: 'vaxande', text: 'Mest växande' },
   { v: 'krympande', text: 'Mest krympande' },
   { v: 'namn', text: 'Yrke A till Ö' },
@@ -69,6 +74,9 @@ const jamfor: Record<Sortering, (a: AiYrke, b: AiYrke) => number> = {
     if (x < 0 || y < 0) return y - x
     return x - y || b.a - a.a
   },
+  // Yrken utan DAIOE-värde (-1) hamnar sist.
+  'daioe-hog': (a, b) => (b.dp ?? -1) - (a.dp ?? -1) || b.a - a.a,
+  skillnad: (a, b) => Math.abs(skillnadIloDaioe(b) ?? -1) - Math.abs(skillnadIloDaioe(a) ?? -1) || b.a - a.a,
   namn: (a, b) => a.n.localeCompare(b.n, 'sv'),
 }
 
@@ -221,8 +229,8 @@ export default function AiExponeringTabellKlient(props: AiExponeringTabellKlient
 
       <table className="block w-full border-collapse text-left text-sm md:table">
         <caption className="sr-only">
-          Svenska yrken med antal anställda {ar}, utveckling, AI-exponering enligt ILO 2025, automatiseringsgrad enligt
-          Arbetsförmedlingen 2020 och yrkesbarometern {barometer}
+          Svenska yrken med antal anställda {ar}, utveckling, AI-exponering enligt ILO 2025 med percentil, AI-exponering
+          enligt DAIOE 2025 som percentil, automatiseringsgrad enligt Arbetsförmedlingen 2020 och yrkesbarometern {barometer}
         </caption>
         <thead className="hidden md:table-header-group">
           <tr className="border-b border-kant-stark text-xs uppercase tracking-wide text-ink-3">
@@ -230,6 +238,7 @@ export default function AiExponeringTabellKlient(props: AiExponeringTabellKlient
             <th scope="col" className="py-2 pr-3 text-right font-semibold">Anställda {ar}</th>
             <th scope="col" className="py-2 pr-3 text-right font-semibold">Utveckling</th>
             <th scope="col" className="py-2 pr-3 font-semibold">AI-exponering, ILO</th>
+            <th scope="col" className="py-2 pr-3 font-semibold">AI-exponering, DAIOE</th>
             <th scope="col" className="py-2 pr-3 font-semibold">AF 2020</th>
             <th scope="col" className="py-2 font-semibold">Yrkesbarometern</th>
           </tr>
@@ -290,6 +299,16 @@ function Matare({ y }: { y: AiYrke }) {
   )
 }
 
+/** Percentilen 0 till 100 som en stapel från vänster, samma mått som ILO-mätaren. */
+function PercentilMatare({ p }: { p: number }) {
+  const bredd = Math.max(2, Math.min(100, p))
+  return (
+    <span className="relative mt-1 block h-1.5 w-24 rounded-full bg-insunken" aria-hidden="true">
+      <span className="absolute left-0 top-0 h-1.5 rounded-full bg-ink-3" style={{ width: `${bredd}%` }} />
+    </span>
+  )
+}
+
 function FaltEtikett({ t }: { t: Falt }) {
   const hog = t === 'hv' || t === 'hk'
   return (
@@ -312,6 +331,9 @@ function Rad({ y, kvartal, ar }: { y: AiYrke; kvartal: number; ar: string }) {
   const niva = iloNiva(y)
   const af = afText(y)
   const yb = barometerText(y)
+  const ip = percentilText(y.ip)
+  const dp = percentilText(y.dp)
+  const skillnad = skillnadText(y)
   return (
     <tr className="mb-3 grid grid-cols-2 gap-x-4 gap-y-3 rounded-xl border border-kant p-3 md:mb-0 md:table-row md:rounded-none md:border-0 md:p-0">
       <th scope="row" className={cell + ' col-span-2 text-left font-normal'}>
@@ -346,6 +368,7 @@ function Rad({ y, kvartal, ar }: { y: AiYrke; kvartal: number; ar: string }) {
             <span className="tabular-nums text-ink-1">{varde}</span>
             <Matare y={y} />
             <span className="mt-1 block text-xs text-ink-2">{niva}</span>
+            {ip ? <span className="block text-xs tabular-nums text-ink-2">{ip}</span> : null}
             {y.u ? <span className="block text-xs text-ink-3">ofullständigt underlag</span> : null}
           </>
         ) : (
@@ -353,6 +376,18 @@ function Rad({ y, kvartal, ar }: { y: AiYrke; kvartal: number; ar: string }) {
         )}
       </td>
       <td className={cell}>
+        <span className={etikett}>AI-exponering, DAIOE</span>
+        {dp ? (
+          <>
+            <span className="tabular-nums text-ink-1">{dp}</span>
+            <PercentilMatare p={y.dp ?? 0} />
+            {skillnad ? <span className="mt-1 block text-xs font-medium text-accent-ink">{skillnad}</span> : null}
+          </>
+        ) : (
+          <span className="text-ink-3">DAIOE saknar värde</span>
+        )}
+      </td>
+      <td className={cell + ' col-span-2 md:col-span-1'}>
         <span className={etikett}>AF 2020</span>
         <span className="text-ink-1">{af ?? 'Ingen bedömning'}</span>
         {y.o ? (
