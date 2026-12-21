@@ -73,6 +73,7 @@ import { MedKampanjPris } from '@/components/kampanj/Kampanj';
 import Signatur from '@/components/publikt/innehall/Signatur';
 import Granskning, { kallradLankar } from '@/components/publikt/innehall/Granskning';
 import ArtikelFilm from '@/components/artiklar/ArtikelFilm';
+import remarkTabellram from '@/lib/artiklar/remarkTabellram';
 import ProvUtfall from '@/components/artiklar/ProvUtfall';
 // Sök ditt yrke i artikeln om säkra yrken och AI (serien AI och jobben, 2027-01).
 import AiExponeringTabell from '@/components/artiklar/AiExponeringTabell';
@@ -672,7 +673,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 sticky={<StickyMobileCTA cluster={cluster} slug={slug} label={stickyKnapp?.text} href={stickyKnapp?.href} />}
                 sido={jobbSkal ? <SidoJobbKort variant={jobbSkal} cluster={cluster} slug={slug} /> : undefined}
             >
-                <MDXRemote source={contentWithBannerAndCV} components={components} />
+                {/* Varje tabell får ramen runt sig, så att den fyller ramen (2026-12-21). */}
+                <MDXRemote source={contentWithBannerAndCV} components={components} options={{ mdxOptions: { remarkPlugins: [remarkTabellram] } }} />
 
                 {/* Jobbsökets kort efter texten (publikt omgång 3, SEO-beskedet avsnitt 20):
                     läggs till i artiklarna om matchning och uppföljning, ersätter inget kort. */}

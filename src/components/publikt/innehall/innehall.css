@@ -375,12 +375,18 @@
   line-height: 1.45;
   border-collapse: separate;
   border-spacing: 0;
-  max-width: none;
+  /* En tabell utan ram-div (rutnäten i uppgifterna, tabeller med full bredd
+     får diven av remarkTabellram) ska inte rita en ram bredare än sig själv:
+     ramen följer innehållet och skrollar bara när innehållet är bredare än
+     spalten (2026-12-21). */
+  width: fit-content;
+  max-width: 100%;
   -webkit-overflow-scrolling: touch;
 }
 .pub-sida .artikel-prose div.overflow-x-auto > table:not(.not-prose *) {
   display: table;
   width: 100%;
+  max-width: none;
   border: 0;
   border-radius: 0;
   margin: 0;
