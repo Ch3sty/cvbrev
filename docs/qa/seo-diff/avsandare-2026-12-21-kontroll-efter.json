@@ -1,0 +1,599 @@
+[
+  {
+    "path": "/artiklar/i-prov",
+    "status": 200,
+    "h1": [
+      "I-provet: de sex deltesterna, kraven för polis och värnplikt, och så övar du fram till ditt provdatum"
+    ],
+    "title": "I-provet (I-prov 2025): deltester, krav och lösta uppgifter",
+    "description": "I-provet (I-prov 2025) förklarat: de sex deltesterna i provets ordning, polisens krav på minst 4, vad som ändrades från UNIQ och en löst uppgift per deltest.",
+    "canonical": "https://www.jobbcoach.ai/artiklar/i-prov",
+    "ogImage": "https://www.jobbcoach.ai/images/artiklar/i-prov-v2-og.jpg",
+    "robots": "index, follow, max-image-preview:large",
+    "rubriker": [
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Snabbsvar: vad är I-provet?"
+      },
+      {
+        "tag": "h2",
+        "id": "de-sex-deltesterna-i-i-provet",
+        "text": "De sex deltesterna i I-provet"
+      },
+      {
+        "tag": "h3",
+        "id": "1-synonymer",
+        "text": "1. Synonymer"
+      },
+      {
+        "tag": "h3",
+        "id": "2-pappersvikning",
+        "text": "2. Pappersvikning"
+      },
+      {
+        "tag": "h3",
+        "id": "3-talserier",
+        "text": "3. Talserier"
+      },
+      {
+        "tag": "h3",
+        "id": "4-motsatsord",
+        "text": "4. Motsatsord"
+      },
+      {
+        "tag": "h3",
+        "id": "5-tarningar",
+        "text": "5. Tärningar"
+      },
+      {
+        "tag": "h3",
+        "id": "6-pappersvikning-med-klipp",
+        "text": "6. Pappersvikning med klipp"
+      },
+      {
+        "tag": "h2",
+        "id": "monstringens-tester-var-kommer-i-provet-in",
+        "text": "Mönstringens tester: var kommer I-provet in?"
+      },
+      {
+        "tag": "h2",
+        "id": "sa-ser-polisens-provning-ut",
+        "text": "Så ser polisens prövning ut"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-kravs-pa-i-provet",
+        "text": "Vad krävs på I-provet?"
+      },
+      {
+        "tag": "h2",
+        "id": "ar-i-provet-ett-iq-test",
+        "text": "Är I-provet ett IQ-test?"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-andrades-fran-uniq-och-det-gamla-monstringsprovet",
+        "text": "Vad ändrades från UNIQ och det gamla mönstringsprovet?"
+      },
+      {
+        "tag": "h2",
+        "id": "sa-ovar-du-infor-i-provet-pa-fyra-veckor",
+        "text": "Så övar du inför I-provet på fyra veckor"
+      },
+      {
+        "tag": "h2",
+        "id": "varfor-ett-ovningsprov-inte-kan-ge-dig-en-stanine",
+        "text": "Varför ett övningsprov inte kan ge dig en stanine"
+      },
+      {
+        "tag": "h2",
+        "id": "resultat-och-rattigheter",
+        "text": "Resultat och rättigheter"
+      },
+      {
+        "tag": "h2",
+        "id": "borja-med-datumet",
+        "text": "Börja med datumet"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Vanliga Frågor (FAQ)"
+      }
+    ],
+    "lankar": [
+      "#ar-i-provet-ett-iq-test",
+      "#ar-i-provet-ett-iq-test",
+      "#borja-med-datumet",
+      "#borja-med-datumet",
+      "#de-sex-deltesterna-i-i-provet",
+      "#de-sex-deltesterna-i-i-provet",
+      "#de-sex-deltesterna-i-i-provet",
+      "#monstringens-tester-var-kommer-i-provet-in",
+      "#monstringens-tester-var-kommer-i-provet-in",
+      "#resultat-och-rattigheter",
+      "#resultat-och-rattigheter",
+      "#sa-ovar-du-infor-i-provet-pa-fyra-veckor",
+      "#sa-ovar-du-infor-i-provet-pa-fyra-veckor",
+      "#sa-ser-polisens-provning-ut",
+      "#sa-ser-polisens-provning-ut",
+      "#vad-andrades-fran-uniq-och-det-gamla-monstringsprovet",
+      "#vad-andrades-fran-uniq-och-det-gamla-monstringsprovet",
+      "#vad-kravs-pa-i-provet",
+      "#vad-kravs-pa-i-provet",
+      "#varfor-ett-ovningsprov-inte-kan-ge-dig-en-stanine",
+      "#varfor-ett-ovningsprov-inte-kan-ge-dig-en-stanine",
+      "/",
+      "/artiklar",
+      "/artiklar",
+      "/artiklar/bild-i-cv-ja-eller-nej",
+      "/artiklar/hur-ska-ett-cv-se-ut",
+      "/artiklar/kompetensbaserad-intervju-star-metoden",
+      "/artiklar/krav-for-att-bli-polis",
+      "/artiklar/ordforstaelse-test",
+      "/artiklar/ordforstaelse-test",
+      "/artiklar/ordforstaelse-test",
+      "/artiklar/personligt-brev-pa-engelska",
+      "/artiklar/rotation-test-guide",
+      "/artiklar/skriva-personligt-brev-guide",
+      "/artiklar/stanine-testresultat",
+      "/artiklar/stanine-testresultat",
+      "/artiklar/styrkor-svagheter-intervju",
+      "/artiklar/talserier",
+      "/artiklar/talserier",
+      "/artiklar/tester-hos-myndigheter",
+      "/artiklar?tag=i-prov",
+      "/artiklar?tag=i-prov 2025",
+      "/artiklar?tag=i-prov polis",
+      "/artiklar?tag=i-prov övning",
+      "/artiklar?tag=i-provet",
+      "/artiklar?tag=iq test polis",
+      "/artiklar?tag=mönstring test",
+      "/artiklar?tag=ordförståelse test polis",
+      "/artiklar?tag=pliktverket test",
+      "/artiklar?tag=uniq test polis",
+      "/artiklar?tag=värnplikt test",
+      "/cv-mallar",
+      "/integritetspolicy#cookies",
+      "/priser",
+      "/priser",
+      "/redaktionen",
+      "/redaktionen",
+      "/skapa-brev/start",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbmatchning",
+      "/verktyg/rekryteringstester",
+      "/verktyg/rekryteringstester",
+      "/verktyg/rekryteringstester",
+      "/verktyg/rekryteringstester/prova?typ=iprov",
+      "/verktyg/rekryteringstester/prova?typ=iprov&mitt_test=iprov&fran=i-prov"
+    ],
+    "ramLankar": [
+      "/",
+      "/anvandarvillkor",
+      "/artiklar",
+      "/cv-exempel",
+      "/cv-mallar",
+      "/cv-mallar#yrken",
+      "/exempel",
+      "/for-rekryterare",
+      "/for-rekryterare/insikter",
+      "/funktioner",
+      "/hjalpcenter",
+      "/integritetspolicy",
+      "/integritetspolicy#cookies",
+      "/jobbkartan",
+      "/kontakt",
+      "/om-oss",
+      "/personligt-brev-exempel",
+      "/priser",
+      "/rakna-ut",
+      "/redaktionen",
+      "/verktyg/bli-upptackt",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/linkedin-optimering",
+      "/verktyg/personlighetstest",
+      "/verktyg/personligt-brev",
+      "/verktyg/rekryteringstester",
+      "/verktyg/skapa-cv",
+      "/verktyg/sokta-tjanster"
+    ],
+    "jsonLd": [
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"articleSection\":\"Career Advice\",\"author\":{\"@id\":\"https://www.jobbcoach.ai/#organization\",\"@type\":\"Organization\",\"name\":\"Jobbcoach.ai\",\"url\":\"https://www.jobbcoach.ai/redaktionen\"},\"datePublished\":\"2026-11-10T00:00:00.000Z\",\"description\":\"I-provet (I-prov 2025) förklarat: de sex deltesterna i provets ordning, polisens krav på minst 4, vad som ändrades från UNIQ och en löst uppgift per deltest.\",\"hasPart\":[{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/i-prov\"},\"name\":\"De sex deltesterna i I-provet\",\"url\":\"https://www.jobbcoach.ai/artiklar/i-prov#de-sex-deltesterna-i-i-provet\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/i-prov\"},\"name\":\"Mönstringens tester: var kommer I-provet in?\",\"url\":\"https://www.jobbcoach.ai/artiklar/i-prov#monstringens-tester-var-kommer-i-provet-in\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/i-prov\"},\"name\":\"Så ser polisens prövning ut\",\"url\":\"https://www.jobbcoach.ai/artiklar/i-prov#sa-ser-polisens-provning-ut\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/i-prov\"},\"name\":\"Vad krävs på I-provet?\",\"url\":\"https://www.jobbcoach.ai/artiklar/i-prov#vad-kravs-pa-i-provet\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/i-prov\"},\"name\":\"Är I-provet ett IQ-test?\",\"url\":\"https://www.jobbcoach.ai/artiklar/i-prov#ar-i-provet-ett-iq-test\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/i-prov\"},\"name\":\"Vad ändrades från UNIQ och det gamla mönstringsprovet?\",\"url\":\"https://www.jobbcoach.ai/artiklar/i-prov#vad-andrades-fran-uniq-och-det-gamla-monstringsprovet\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/i-prov\"},\"name\":\"Så övar du inför I-provet på fyra veckor\",\"url\":\"https://www.jobbcoach.ai/artiklar/i-prov#sa-ovar-du-infor-i-provet-pa-fyra-veckor\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/i-prov\"},\"name\":\"Varför ett övningsprov inte kan ge dig en stanine\",\"url\":\"https://www.jobbcoach.ai/artiklar/i-prov#varfor-ett-ovningsprov-inte-kan-ge-dig-en-stanine\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/i-prov\"},\"name\":\"Resultat och rättigheter\",\"url\":\"https://www.jobbcoach.ai/artiklar/i-prov#resultat-och-rattigheter\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/i-prov\"},\"name\":\"Börja med datumet\",\"url\":\"https://www.jobbcoach.ai/artiklar/i-prov#borja-med-datumet\"}],\"headline\":\"I-provet: de sex deltesterna, kraven för polis och värnplikt, och så övar du fram till ditt provdatum\",\"image\":{\"@type\":\"ImageObject\",\"height\":1024,\"url\":\"https://www.jobbcoach.ai/images/artiklar/i-prov-v2.webp\",\"width\":1536},\"inLanguage\":\"sv-SE\",\"keywords\":\"i-prov, i-provet, i-prov 2025, i-prov polis, mönstring test, värnplikt test, pliktverket test, uniq test polis, ordförståelse test polis, i-prov övning, iq test polis\",\"mainEntityOfPage\":{\"@id\":\"https://www.jobbcoach.ai/artiklar/i-prov\",\"@type\":\"WebPage\"},\"publisher\":{\"@id\":\"https://www.jobbcoach.ai/#organization\",\"@type\":\"Organization\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://www.jobbcoach.ai/logo.png\"},\"name\":\"Jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\",\"https://www.youtube.com/@jobbcoach\"],\"url\":\"https://www.jobbcoach.ai\"},\"speakable\":{\"@type\":\"SpeakableSpecification\",\"cssSelector\":[\"h1\",\"h2\",\".article-content\"]},\"url\":\"https://www.jobbcoach.ai/artiklar/i-prov\",\"wordCount\":4504}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai\",\"name\":\"Hem\",\"position\":1},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar\",\"name\":\"Artiklar\",\"position\":2},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar/i-prov\",\"name\":\"I-provet: de sex deltesterna, kraven för polis och värnplikt, och så övar du fram till ditt provdatum\",\"position\":3}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"I-provet är det teoretiska prov som Plikt- och prövningsverket använder sedan den 5 maj 2025 för att mäta generell problemlösningsförmåga. Det görs vid mönstringen och i prövningen till bland annat polisutbildningen och officersprogrammet, och Plikt- och prövningsverket använder det också i prövningar för andra myndigheter. Provet ersatte både det gamla mönstringsprovet och polisens UNIQ 2.0, och innehållet har tagits fram tillsammans med forskare från Försvarshögskolan.\"},\"name\":\"Vad är I-provet?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sex deltester: synonymer, pappersvikning, talserier, motsatsord, tärningar och pappersvikning med klipp. Ordningen kommer från Försvarshögskolans manual, som taktisk.se refererar. Två deltester prövar ordförståelse, ett prövar logiskt tänkande med tal och tre prövar rumsuppfattning. Plikt- och prövningsverket beskriver själva innehållet som ordförståelse, logiskt tänkande och rumsuppfattning.\"},\"name\":\"Vilka deltester ingår i I-provet, och i vilken ordning?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Cirka 70 minuter för hela provet enligt Försvarshögskolans manual, som taktisk.se refererar. Plikt- och prövningsverket publicerar varken antal uppgifter eller tid per deltest, så exakta siffror finns inte att få. Det gamla mönstringsprovet tog enligt samma källa cirka 80 minuter och polisens UNIQ cirka 90 minuter enligt Kvalitetsmagasinet.\"},\"name\":\"Hur lång tid tar I-provet?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Polismyndigheten har bestämt att den som söker till polisutbildningen måste få minst en fyra på I-provets niogradiga skala, enligt Polistidningen. Samma tidning anger 3 för värnplikt och 6 för officersprogrammet. Skalan är normerad mot verkliga provtagare och bara Plikt- och prövningsverket kan räkna om ett resultat till den, så inget övningsprov kan säga var du ligger på skalan.\"},\"name\":\"Vad krävs på I-provet för att bli polis?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Plikt- och prövningsverket har två övningsuppgifter per deltest på sidan Testa I-provet, och hos oss är grundnivån i synonymer och motsatsord, talserier och spatial förmåga gratis med konto, med genomgång av varje uppgift efteråt. Hela övningsprovet i I-provets ordning, med tid per deltest, ingår i Premium. Våra uppgifter är egna, byggda för samma sex deltester i samma ordning, inte hämtade från provet.\"},\"name\":\"Kan man öva på I-provet gratis?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Den som mönstrar går igenom sina resultat i inskrivningssamtalet i slutet av dagen. Den som söker till polisutbildningen och inte går vidare får veta vilket moment det gällde, men enligt Plikt- och prövningsverket ingen djupare information. Vill du ta del av dina handlingar i efterhand kan du begära ut dem från Centrala läkarhandlingsarkivet hos Plikt- och prövningsverket.\"},\"name\":\"Får man veta sitt resultat på I-provet?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Det närmaste är Plikt- och prövningsverkets sida Testa I-provet, med två övningsuppgifter i vart och ett av I-provets sex deltester. Mer än så publiceras inte, och myndigheten skriver att prövningens innehåll inte ska komma till allmän kännedom. Allmänna IQ-test på nätet mäter liknande förmågor men sällan i I-provets format. Vårt smakprov har en uppgift per deltest i provets ordning och är gratis utan konto.\"},\"name\":\"Finns det ett gratis IQ-test för polisen?\"}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"HowTo\",\"description\":\"En plan som räknar baklänges från provdatumet: först grundnivån i varje deltest, sedan de svagaste deltesten, sedan tempot och sist hela provet i provets ordning.\",\"mainEntityOfPage\":{\"@id\":\"https://www.jobbcoach.ai/artiklar/i-prov\",\"@type\":\"WebPage\"},\"name\":\"Så övar du inför I-provet på fyra veckor\",\"step\":[{\"@type\":\"HowToStep\",\"name\":\"Vecka 1: gör grundnivån i varje deltest och se var du tappar\",\"position\":1,\"text\":\"Börja med Plikt- och prövningsverkets två övningsuppgifter per deltest, så att du känner igen formatet. Gör sedan grundnivån i synonymer och motsatsord, talserier och spatial förmåga, utan att stressa, och skriv ned i vilka deltester du tappar flest rätt.\"},{\"@type\":\"HowToStep\",\"name\":\"Vecka 2: öva de svagaste deltesten varje dag\",\"position\":2,\"text\":\"Lägg ett pass om dagen på de två deltester som gick sämst. Läs regeln eller tekniken efter varje uppgift, inte facit ensamt. För talserier är det differensraden, för pappersvikning att följa varje hål genom lagren, för ord att stryka motsatsen först.\"},{\"@type\":\"HowToStep\",\"name\":\"Vecka 3: träna tempot deltest för deltest\",\"position\":3,\"text\":\"Öva nu med klocka. Gå upp till avancerad nivå, som ingår i Premium, i det du behärskar och håll kvar grundnivån där det fortfarande är ostadigt. Målet är att veta hur många uppgifter du hinner per deltest, så att du kan släppa en svår uppgift i tid på provdagen.\"},{\"@type\":\"HowToStep\",\"name\":\"Vecka 4: gör halva och hela provet i provets ordning, och vila sista dagen\",\"position\":4,\"text\":\"Gör det halva övningsprovet i början av veckan och det hela några dagar före provet, båda i I-provets ordning med tid per deltest. Gå igenom varje deltest efteråt. Dagen före provet övar du inte alls, utan sover och äter ordentligt.\"}]}"
+    ],
+    "forstaBild": {
+      "src": "/images/artiklar/i-prov-v2.webp",
+      "alt": "Pappersvikning steg för steg att öva på inför I-provet, bredvid deltester, tid och skala"
+    },
+    "bilder": [
+      {
+        "src": "/images/artiklar/i-prov-v2.webp",
+        "alt": "Pappersvikning steg för steg att öva på inför I-provet, bredvid deltester, tid och skala"
+      },
+      {
+        "src": "/images/artiklar/ordforstaelse-test-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/stanine-testresultat-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/talserier-v2.webp",
+        "alt": ""
+      }
+    ],
+    "faq": [
+      "Innehåll i guiden",
+      "Visa lösning",
+      "Visa lösning",
+      "Visa lösning",
+      "Visa lösning",
+      "Visa lösning",
+      "Visa lösning",
+      "Vad är I-provet?",
+      "Vilka deltester ingår i I-provet, och i vilken ordning?",
+      "Hur lång tid tar I-provet?",
+      "Vad krävs på I-provet för att bli polis?",
+      "Kan man öva på I-provet gratis?",
+      "Får man veta sitt resultat på I-provet?",
+      "Finns det ett gratis IQ-test för polisen?",
+      "ld: Vad är I-provet?",
+      "ld: Vilka deltester ingår i I-provet, och i vilken ordning?",
+      "ld: Hur lång tid tar I-provet?",
+      "ld: Vad krävs på I-provet för att bli polis?",
+      "ld: Kan man öva på I-provet gratis?",
+      "ld: Får man veta sitt resultat på I-provet?",
+      "ld: Finns det ett gratis IQ-test för polisen?"
+    ],
+    "ord": 4847
+  },
+  {
+    "path": "/artiklar/arbetspsykologiska-tester",
+    "status": 200,
+    "h1": [
+      "Arbetspsykologiska tester vid rekrytering: exempel på uppgifter i alla testtyper och så förbereder du dig"
+    ],
+    "title": "Arbetspsykologiska tester: exempel på alla testtyper",
+    "description": "Arbetspsykologiska tester med exempel på uppgifter i logik, numeriskt, verbalt, personlighet och SJT. Så övar du, verktygen som används och dina rättigheter.",
+    "canonical": "https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester",
+    "ogImage": "https://www.jobbcoach.ai/images/artiklar/arbetspsykologiska-tester-v2-og.jpg",
+    "robots": "index, follow, max-image-preview:large",
+    "rubriker": [
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Snabbsvar: vad är arbetspsykologiska tester?"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-ar-ett-arbetspsykologiskt-test",
+        "text": "Vad är ett arbetspsykologiskt test?"
+      },
+      {
+        "tag": "h2",
+        "id": "vilka-typer-av-arbetspsykologiska-tester-finns",
+        "text": "Vilka typer av arbetspsykologiska tester finns?"
+      },
+      {
+        "tag": "h2",
+        "id": "exempel-pa-arbetspsykologiska-tester-uppgift-for-uppgift",
+        "text": "Exempel på arbetspsykologiska tester, uppgift för uppgift"
+      },
+      {
+        "tag": "h3",
+        "id": "logiktest-med-matriser-induktiv-logik",
+        "text": "Logiktest med matriser (induktiv logik)"
+      },
+      {
+        "tag": "h3",
+        "id": "deduktiv-logik",
+        "text": "Deduktiv logik"
+      },
+      {
+        "tag": "h3",
+        "id": "numeriskt-test",
+        "text": "Numeriskt test"
+      },
+      {
+        "tag": "h3",
+        "id": "verbalt-test",
+        "text": "Verbalt test"
+      },
+      {
+        "tag": "h3",
+        "id": "spatialt-test",
+        "text": "Spatialt test"
+      },
+      {
+        "tag": "h3",
+        "id": "talserier",
+        "text": "Talserier"
+      },
+      {
+        "tag": "h3",
+        "id": "ordforstaelse",
+        "text": "Ordförståelse"
+      },
+      {
+        "tag": "h3",
+        "id": "personlighetstest",
+        "text": "Personlighetstest"
+      },
+      {
+        "tag": "h3",
+        "id": "situationsbedomning-sjt",
+        "text": "Situationsbedömning (SJT)"
+      },
+      {
+        "tag": "h3",
+        "id": "arbetsprov",
+        "text": "Arbetsprov"
+      },
+      {
+        "tag": "h2",
+        "id": "ett-svarare-exempel-numeriskt-test-med-tabell",
+        "text": "Ett svårare exempel: numeriskt test med tabell"
+      },
+      {
+        "tag": "h2",
+        "id": "vilka-verktyg-anvands-for-arbetspsykologiska-tester-vid-rekrytering",
+        "text": "Vilka verktyg används för arbetspsykologiska tester vid rekrytering?"
+      },
+      {
+        "tag": "h2",
+        "id": "nar-i-processen-kommer-testerna",
+        "text": "När i processen kommer testerna?"
+      },
+      {
+        "tag": "h2",
+        "id": "fungerar-testerna",
+        "text": "Fungerar testerna?"
+      },
+      {
+        "tag": "h2",
+        "id": "sa-tolkas-ditt-resultat",
+        "text": "Så tolkas ditt resultat"
+      },
+      {
+        "tag": "h2",
+        "id": "sa-forbereder-du-dig-infor-arbetspsykologiska-tester",
+        "text": "Så förbereder du dig inför arbetspsykologiska tester"
+      },
+      {
+        "tag": "h2",
+        "id": "vem-tolkar-testerna-och-hur-vet-du-att-testet-haller",
+        "text": "Vem tolkar testerna, och hur vet du att testet håller?"
+      },
+      {
+        "tag": "h2",
+        "id": "vad-far-testerna-anvandas-till",
+        "text": "Vad får testerna användas till?"
+      },
+      {
+        "tag": "h2",
+        "id": "dina-rattigheter-aterkoppling-och-ditt-resultat",
+        "text": "Dina rättigheter: återkoppling och ditt resultat"
+      },
+      {
+        "tag": "h2",
+        "id": "kan-man-vagra-att-gora-ett-arbetspsykologiskt-test",
+        "text": "Kan man vägra att göra ett arbetspsykologiskt test?"
+      },
+      {
+        "tag": "h2",
+        "id": "testerna-ar-en-del-av-helheten",
+        "text": "Testerna är en del av helheten"
+      },
+      {
+        "tag": "h2",
+        "id": "",
+        "text": "Vanliga Frågor (FAQ)"
+      }
+    ],
+    "lankar": [
+      "#dina-rattigheter-aterkoppling-och-ditt-resultat",
+      "#dina-rattigheter-aterkoppling-och-ditt-resultat",
+      "#ett-svarare-exempel-numeriskt-test-med-tabell",
+      "#ett-svarare-exempel-numeriskt-test-med-tabell",
+      "#exempel-pa-arbetspsykologiska-tester-uppgift-for-uppgift",
+      "#exempel-pa-arbetspsykologiska-tester-uppgift-for-uppgift",
+      "#fungerar-testerna",
+      "#fungerar-testerna",
+      "#kan-man-vagra-att-gora-ett-arbetspsykologiskt-test",
+      "#kan-man-vagra-att-gora-ett-arbetspsykologiskt-test",
+      "#nar-i-processen-kommer-testerna",
+      "#nar-i-processen-kommer-testerna",
+      "#sa-forbereder-du-dig-infor-arbetspsykologiska-tester",
+      "#sa-forbereder-du-dig-infor-arbetspsykologiska-tester",
+      "#sa-tolkas-ditt-resultat",
+      "#sa-tolkas-ditt-resultat",
+      "#testerna-ar-en-del-av-helheten",
+      "#testerna-ar-en-del-av-helheten",
+      "#vad-ar-ett-arbetspsykologiskt-test",
+      "#vad-ar-ett-arbetspsykologiskt-test",
+      "#vad-ar-ett-arbetspsykologiskt-test",
+      "#vad-far-testerna-anvandas-till",
+      "#vad-far-testerna-anvandas-till",
+      "#vem-tolkar-testerna-och-hur-vet-du-att-testet-haller",
+      "#vem-tolkar-testerna-och-hur-vet-du-att-testet-haller",
+      "#vilka-typer-av-arbetspsykologiska-tester-finns",
+      "#vilka-typer-av-arbetspsykologiska-tester-finns",
+      "#vilka-verktyg-anvands-for-arbetspsykologiska-tester-vid-rekrytering",
+      "#vilka-verktyg-anvands-for-arbetspsykologiska-tester-vid-rekrytering",
+      "/",
+      "/artiklar",
+      "/artiklar",
+      "/artiklar/alva-labs-logiktest",
+      "/artiklar/alva-labs-logiktest",
+      "/artiklar/alva-labs-logiktest",
+      "/artiklar/alva-labs-personlighetstest",
+      "/artiklar/alva-labs-personlighetstest",
+      "/artiklar/aon-cut-e-test",
+      "/artiklar/aon-cut-e-test",
+      "/artiklar/aon-cut-e-test",
+      "/artiklar/aon-cut-e-test",
+      "/artiklar/arbetsintervju-guide",
+      "/artiklar/bakgrundskontroll-vid-anstallning",
+      "/artiklar/bild-i-cv-ja-eller-nej",
+      "/artiklar/deduktivt-induktivt-test",
+      "/artiklar/deduktivt-induktivt-test",
+      "/artiklar/deduktivt-induktivt-test",
+      "/artiklar/hur-ska-ett-cv-se-ut",
+      "/artiklar/i-prov",
+      "/artiklar/kompetensbaserad-intervju-star-metoden",
+      "/artiklar/kompetensbaserad-intervju-star-metoden",
+      "/artiklar/logiktest-exempel-med-losningar",
+      "/artiklar/logiktest-exempel-med-losningar",
+      "/artiklar/logiska-tester",
+      "/artiklar/logiska-tester",
+      "/artiklar/logiska-tester",
+      "/artiklar/map-test-personlighetstest",
+      "/artiklar/map-test-personlighetstest",
+      "/artiklar/map-test-personlighetstest",
+      "/artiklar/matrigma-test",
+      "/artiklar/matrigma-test",
+      "/artiklar/matrigma-test",
+      "/artiklar/matrislogik-test-guide",
+      "/artiklar/matrislogik-test-guide",
+      "/artiklar/matrislogik-test-guide",
+      "/artiklar/numeriskt-test-guide",
+      "/artiklar/numeriskt-test-guide",
+      "/artiklar/numeriskt-test-guide",
+      "/artiklar/ordforstaelse-test",
+      "/artiklar/ordforstaelse-test",
+      "/artiklar/personlighetstest-jobb-guide",
+      "/artiklar/personlighetstest-jobb-guide",
+      "/artiklar/personlighetstest-jobb-guide",
+      "/artiklar/personligt-brev-pa-engelska",
+      "/artiklar/referenser-cv",
+      "/artiklar/rotation-test-guide",
+      "/artiklar/rotation-test-guide",
+      "/artiklar/rotation-test-guide",
+      "/artiklar/skriva-personligt-brev-guide",
+      "/artiklar/strukturerad-intervju",
+      "/artiklar/styrkor-svagheter-intervju",
+      "/artiklar/talserier",
+      "/artiklar/talserier",
+      "/artiklar/verbalt-test-guide",
+      "/artiklar/verbalt-test-guide",
+      "/artiklar/verbalt-test-guide",
+      "/artiklar/verifierade-testresultat-vs-cv",
+      "/artiklar?tag=arbetspsykologiska tester",
+      "/artiklar?tag=arbetspsykologiska tester exempel",
+      "/artiklar?tag=arbetspsykologiskt test",
+      "/artiklar?tag=begåvningstest",
+      "/artiklar?tag=intelligenstest rekrytering",
+      "/artiklar?tag=personlighetstest rekrytering",
+      "/artiklar?tag=rekryteringstest",
+      "/artiklar?tag=situationsbedömningstest",
+      "/artiklar?tag=tester vid rekrytering",
+      "/cv-mallar",
+      "/integritetspolicy#cookies",
+      "/priser",
+      "/priser",
+      "/redaktionen",
+      "/redaktionen",
+      "/skapa-brev/start",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/personlighetstest",
+      "/verktyg/rekryteringstester",
+      "/verktyg/rekryteringstester",
+      "/verktyg/rekryteringstester",
+      "/verktyg/rekryteringstester",
+      "/verktyg/rekryteringstester/prova",
+      "/verktyg/rekryteringstester/prova",
+      "/verktyg/rekryteringstester/prova",
+      "/verktyg/rekryteringstester/prova",
+      "/verktyg/rekryteringstester/prova"
+    ],
+    "ramLankar": [
+      "/",
+      "/anvandarvillkor",
+      "/artiklar",
+      "/cv-exempel",
+      "/cv-mallar",
+      "/cv-mallar#yrken",
+      "/exempel",
+      "/for-rekryterare",
+      "/for-rekryterare/insikter",
+      "/funktioner",
+      "/hjalpcenter",
+      "/integritetspolicy",
+      "/integritetspolicy#cookies",
+      "/jobbkartan",
+      "/kontakt",
+      "/om-oss",
+      "/personligt-brev-exempel",
+      "/priser",
+      "/rakna-ut",
+      "/redaktionen",
+      "/verktyg/bli-upptackt",
+      "/verktyg/cv-analys",
+      "/verktyg/jobbcoachen",
+      "/verktyg/jobbmatchning",
+      "/verktyg/linkedin-optimering",
+      "/verktyg/personlighetstest",
+      "/verktyg/personligt-brev",
+      "/verktyg/rekryteringstester",
+      "/verktyg/skapa-cv",
+      "/verktyg/sokta-tjanster"
+    ],
+    "jsonLd": [
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"articleSection\":\"Career Advice\",\"author\":{\"@id\":\"https://www.jobbcoach.ai/#organization\",\"@type\":\"Organization\",\"name\":\"Jobbcoach.ai\",\"url\":\"https://www.jobbcoach.ai/redaktionen\"},\"datePublished\":\"2026-11-08T00:00:00.000Z\",\"description\":\"Arbetspsykologiska tester med exempel på uppgifter i logik, numeriskt, verbalt, personlighet och SJT. Så övar du, verktygen som används och dina rättigheter.\",\"hasPart\":[{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester\"},\"name\":\"Vad är ett arbetspsykologiskt test?\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester#vad-ar-ett-arbetspsykologiskt-test\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester\"},\"name\":\"Vilka typer av arbetspsykologiska tester finns?\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester#vilka-typer-av-arbetspsykologiska-tester-finns\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester\"},\"name\":\"Exempel på arbetspsykologiska tester, uppgift för uppgift\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester#exempel-pa-arbetspsykologiska-tester-uppgift-for-uppgift\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester\"},\"name\":\"Ett svårare exempel: numeriskt test med tabell\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester#ett-svarare-exempel-numeriskt-test-med-tabell\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester\"},\"name\":\"Vilka verktyg används för arbetspsykologiska tester vid rekrytering?\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester#vilka-verktyg-anvands-for-arbetspsykologiska-tester-vid-rekrytering\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester\"},\"name\":\"När i processen kommer testerna?\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester#nar-i-processen-kommer-testerna\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester\"},\"name\":\"Fungerar testerna?\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester#fungerar-testerna\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester\"},\"name\":\"Så tolkas ditt resultat\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester#sa-tolkas-ditt-resultat\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester\"},\"name\":\"Så förbereder du dig inför arbetspsykologiska tester\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester#sa-forbereder-du-dig-infor-arbetspsykologiska-tester\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester\"},\"name\":\"Vem tolkar testerna, och hur vet du att testet håller?\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester#vem-tolkar-testerna-och-hur-vet-du-att-testet-haller\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester\"},\"name\":\"Vad får testerna användas till?\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester#vad-far-testerna-anvandas-till\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester\"},\"name\":\"Dina rättigheter: återkoppling och ditt resultat\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester#dina-rattigheter-aterkoppling-och-ditt-resultat\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester\"},\"name\":\"Kan man vägra att göra ett arbetspsykologiskt test?\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester#kan-man-vagra-att-gora-ett-arbetspsykologiskt-test\"},{\"@type\":\"WebPageElement\",\"isPartOf\":{\"@type\":\"Article\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester\"},\"name\":\"Testerna är en del av helheten\",\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester#testerna-ar-en-del-av-helheten\"}],\"headline\":\"Arbetspsykologiska tester vid rekrytering: exempel på uppgifter i alla testtyper och så förbereder du dig\",\"image\":{\"@type\":\"ImageObject\",\"height\":1024,\"url\":\"https://www.jobbcoach.ai/images/artiklar/arbetspsykologiska-tester-v2.webp\",\"width\":1536},\"inLanguage\":\"sv-SE\",\"keywords\":\"arbetspsykologiska tester, arbetspsykologiska tester exempel, arbetspsykologiskt test, tester vid rekrytering, rekryteringstest, begåvningstest, intelligenstest rekrytering, personlighetstest rekrytering, situationsbedömningstest\",\"mainEntityOfPage\":{\"@id\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester\",\"@type\":\"WebPage\"},\"publisher\":{\"@id\":\"https://www.jobbcoach.ai/#organization\",\"@type\":\"Organization\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://www.jobbcoach.ai/logo.png\"},\"name\":\"Jobbcoach.ai\",\"sameAs\":[\"https://www.facebook.com/jobbcoachai\",\"https://www.instagram.com/jobbcoach.ai\",\"https://www.youtube.com/@jobbcoach\"],\"url\":\"https://www.jobbcoach.ai\"},\"speakable\":{\"@type\":\"SpeakableSpecification\",\"cssSelector\":[\"h1\",\"h2\",\".article-content\"]},\"url\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester\",\"wordCount\":5807}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai\",\"name\":\"Hem\",\"position\":1},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar\",\"name\":\"Artiklar\",\"position\":2},{\"@type\":\"ListItem\",\"item\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester\",\"name\":\"Arbetspsykologiska tester vid rekrytering: exempel på uppgifter i alla testtyper och så förbereder du dig\",\"position\":3}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Personlighetstest och begåvningstest är de två stora grupperna. I Publikts granskning av statliga myndigheter var personlighetstest vanligast, följt av kognitiva eller logiska test. Bland begåvningstesten möter du oftast matristest som Matrigma eller Alva Labs logiktest, ibland kompletterade med numeriska och verbala test. Situationsbedömningstest och arbetsprov är vanligare i vissa yrken, till exempel kundtjänst, handläggning och chefsroller.\"},\"name\":\"Vilka arbetspsykologiska tester är vanligast vid rekrytering?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"I praktiken mäter de samma sak: generell kognitiv förmåga, alltså hur snabbt du ser mönster, drar slutsatser och löser nya problem. Skillnaden är syftet. Ett begåvningstest vid rekrytering är byggt och normerat för arbetslivet, och resultatet jämförs med en normgrupp av yrkesverksamma. Det ger ingen IQ-siffra, utan en placering på en standardskala som stenskala, C-skala eller T-värde, eller i percentil. Matrigma redovisas till exempel på C-skalan 0 till 10 och Aon rekommenderar T-värdet.\"},\"name\":\"Är ett begåvningstest samma sak som ett intelligenstest?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Begåvningstesten går att öva inför. Du höjer inte din underliggande förmåga, men du lär dig formatet, regeltyperna och tempot, så att resultatet speglar vad du kan i stället för hur ovan du var. Personlighetstest ska du inte öva på att svara rätt på, eftersom det inte finns något rätt svar. Där räcker det att förstå formatet och svara ärligt och konsekvent.\"},\"name\":\"Kan man öva inför arbetspsykologiska tester?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ingen lag tvingar arbetsgivaren att hålla ett återkopplingssamtal, men seriösa arbetsgivare och testleverantörer erbjuder det, och vissa system visar rapporten direkt efter testet. Däremot har du alltid rätt att få ut dina personuppgifter enligt GDPR, och det inkluderar testresultatet. Begär ett registerutdrag skriftligt hos arbetsgivaren, som ska svara inom en månad och utan kostnad.\"},\"name\":\"Har jag rätt att få återkoppling på mitt testresultat?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja, ingen kan tvinga dig. Men arbetsgivaren bestämmer hur urvalet går till, och säger du nej till ett test som alla kandidater gör går du i praktiken ur processen. Ett bättre alternativ är att ställa frågor: hur resultatet används, vem som tolkar det och hur länge det sparas. Har du en funktionsnedsättning som påverkar testet kan du be om anpassning innan du börjar.\"},\"name\":\"Kan man vägra att göra ett arbetspsykologiskt test?\"},{\"@type\":\"Question\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Inte utan ditt samtycke. Integritetsskyddsmyndigheten skriver att arbetsgivaren behöver den sökandes samtycke för att spara uppgifter till framtida rekryteringar. Arbetsförmedlingen beslutade 2022 att sökande som invänt mot att ett gammalt testresultat återanvändes hade rätt att göra ett nytt test. Fråga alltid om ditt resultat ska sparas och hur länge.\"},\"name\":\"Får arbetsgivaren återanvända mitt gamla testresultat?\"}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"HowTo\",\"mainEntityOfPage\":{\"@id\":\"https://www.jobbcoach.ai/artiklar/arbetspsykologiska-tester\",\"@type\":\"WebPage\"},\"name\":\"Så förbereder du dig inför arbetspsykologiska tester\",\"step\":[{\"@type\":\"HowToStep\",\"name\":\"Ta reda på vilka tester som väntar\",\"position\":1,\"text\":\"Läs inbjudan noga. Den nämner ofta leverantören och testtypen, till exempel Matrigma, MAP eller Alva Labs. Saknas uppgiften, fråga rekryteraren vilka tester som ingår och hur resultatet används.\"},{\"@type\":\"HowToStep\",\"name\":\"Lär dig formatet för varje testtyp\",\"position\":2,\"text\":\"Gör några exempeluppgifter i lugn takt för varje testtyp du ska göra: matriser, tabeller, textpåståenden eller situationsfrågor. Målet är att känna igen uppgiftstyperna, inte att vara snabb.\"},{\"@type\":\"HowToStep\",\"name\":\"Träna begåvningstesten mot klockan\",\"position\":3,\"text\":\"När formatet sitter, öva med samma tidsgräns som i det skarpa testet. Bestäm i förväg hur du gör när en uppgift låser sig: stryk tydligt felaktiga alternativ, gissa och gå vidare.\"},{\"@type\":\"HowToStep\",\"name\":\"Läs igenom personlighetstestets påståenden en gång\",\"position\":4,\"text\":\"Läs några exempelpåståenden så att du förstår svarsskalan. Planera att svara ärligt och utifrån hur du är på jobbet, inte hur du tror att arbetsgivaren vill att du ska vara.\"},{\"@type\":\"HowToStep\",\"name\":\"Gör testet utvilad och ostörd\",\"position\":5,\"text\":\"Välj en tid när du är pigg, sitt vid en dator, stäng av notiser och läs instruktionerna långsamt. Behöver du anpassning, be om den innan du börjar.\"}]}"
+    ],
+    "forstaBild": {
+      "src": "/images/artiklar/arbetspsykologiska-tester-v2.webp",
+      "alt": "Matrisuppgift med tom ruta bredvid tre typer av arbetspsykologiska tester vid rekrytering"
+    },
+    "bilder": [
+      {
+        "src": "/images/artiklar/arbetspsykologiska-tester-v2.webp",
+        "alt": "Matrisuppgift med tom ruta bredvid tre typer av arbetspsykologiska tester vid rekrytering"
+      },
+      {
+        "src": "/videos/tester-v3-169-affisch.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/alva-labs-personlighetstest-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/aon-cut-e-test-v2.webp",
+        "alt": ""
+      },
+      {
+        "src": "/images/artiklar/verifierade-testresultat-vs-cv-v2.webp",
+        "alt": ""
+      }
+    ],
+    "faq": [
+      "Innehåll i guiden",
+      "Vilka arbetspsykologiska tester är vanligast vid rekrytering?",
+      "Är ett begåvningstest samma sak som ett intelligenstest?",
+      "Kan man öva inför arbetspsykologiska tester?",
+      "Har jag rätt att få återkoppling på mitt testresultat?",
+      "Kan man vägra att göra ett arbetspsykologiskt test?",
+      "Får arbetsgivaren återanvända mitt gamla testresultat?",
+      "ld: Vilka arbetspsykologiska tester är vanligast vid rekrytering?",
+      "ld: Är ett begåvningstest samma sak som ett intelligenstest?",
+      "ld: Kan man öva inför arbetspsykologiska tester?",
+      "ld: Har jag rätt att få återkoppling på mitt testresultat?",
+      "ld: Kan man vägra att göra ett arbetspsykologiskt test?",
+      "ld: Får arbetsgivaren återanvända mitt gamla testresultat?"
+    ],
+    "ord": 5747
+  }
+]

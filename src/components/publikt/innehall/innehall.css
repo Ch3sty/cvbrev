@@ -488,6 +488,26 @@
   .ib-datum-gr { grid-column: 1 / -1; }
 }
 
+/* Granskningsrutan under avsändarkortet (SEO-läget 2026-12-21): vad
+   granskningen byggde på, tillagda källor och länkkontrollen. Inga rubriker. */
+.ib-granskning { margin: -14px 0 28px; padding: 20px 26px 18px; border-radius: 22px; background: var(--papper); border: 2px solid var(--kant-stark); max-width: 68ch; }
+.ib-granskning p { margin: 0; }
+.ib-granskning-h { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16.5px; color: var(--ink-1); line-height: 1.4; }
+.ib-granskning-h i { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 9px; background: var(--koppar-mjuk); color: var(--koppar-ink); }
+.ib-granskning-text { margin-top: 10px !important; font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
+.ib-granskning-under { margin-top: 16px !important; padding-top: 14px; border-top: 1px solid var(--kant-stark); font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.ib-kallor { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 12px; }
+.ib-kallor li { display: grid; gap: 2px; margin: 0; padding: 0; }
+.ib-kallor li::before { content: none; }
+.ib-kalla-typ { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--koppar-ink); }
+.ib-kallor a { font-weight: 700; color: var(--ink-1); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.ib-kalla-stod { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.ib-granskning-fot { margin-top: 16px !important; padding-top: 14px; border-top: 1px solid var(--kant-stark); font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.ib-granskning-fot a { font-weight: 700; color: var(--rum-ink, var(--ton-ink, var(--ink-1))); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 600px) {
+  .ib-granskning { padding: 18px 18px 16px; border-radius: 20px; }
+}
+
 /* Ämnen */
 .ib-amnen { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--kant); }
 .ib-chips { display: flex; flex-wrap: wrap; gap: 8px; }

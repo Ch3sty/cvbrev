@@ -71,6 +71,7 @@ import ArtikelProv from '@/components/artiklar/prov/ArtikelProv';
 import { SALD_PLAN as PREMIUM_PLAN, prisPeriod as premiumPris } from '@/lib/plans/plans';
 import { MedKampanjPris } from '@/components/kampanj/Kampanj';
 import Signatur from '@/components/publikt/innehall/Signatur';
+import Granskning, { kallradLankar } from '@/components/publikt/innehall/Granskning';
 import ArtikelFilm from '@/components/artiklar/ArtikelFilm';
 import ProvUtfall from '@/components/artiklar/ProvUtfall';
 // Sök ditt yrke i artikeln om säkra yrken och AI (serien AI och jobben, 2027-01).
@@ -454,15 +455,26 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         CustomImage: CustomImage,
         Link: Link,
         ArtikelSignatur: () => (
-            <Signatur
-                publicerad={post.frontmatter.date}
-                publiceradText={datumText(post.frontmatter.date)}
-                uppdaterad={post.frontmatter.updated}
-                uppdateradText={post.frontmatter.updated ? datumText(post.frontmatter.updated) : undefined}
-                granskad={granskad}
-                granskadText={datumText(granskad)}
-                rattelser={artikelRattelser.map((r) => ({ ...r, datumText: datumText(r.datum) }))}
-            />
+            <>
+                <Signatur
+                    publicerad={post.frontmatter.date}
+                    publiceradText={datumText(post.frontmatter.date)}
+                    uppdaterad={post.frontmatter.updated}
+                    uppdateradText={post.frontmatter.updated ? datumText(post.frontmatter.updated) : undefined}
+                    granskad={granskad}
+                    granskadText={datumText(granskad)}
+                    rattelser={artikelRattelser.map((r) => ({ ...r, datumText: datumText(r.datum) }))}
+                />
+                {/* Granskningsrutan (SEO-läget 2026-12-21): bara när frontmatter har granskning. */}
+                {post.frontmatter.granskning ? (
+                    <Granskning
+                        granskning={post.frontmatter.granskning}
+                        granskad={granskad}
+                        granskadText={datumText(granskad)}
+                        antalIKallraden={kallradLankar(post.content)}
+                    />
+                ) : null}
+            </>
         ),
         UppsagningstidRaknare: UppsagningstidRaknare,
         LoneforhandlingsKalkylator: LoneforhandlingsKalkylator,

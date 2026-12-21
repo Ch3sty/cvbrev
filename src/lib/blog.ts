@@ -38,6 +38,12 @@ export type Frontmatter = {
   granskad?: string;
   /** Sakfel som rättats, en rad per rättelse i avsändarkortet (policyn, Uppdateringar och rättelser). */
   rattelser?: { datum: string; text: string }[];
+  /** Granskningsrutan under avsändarkortet (SEO-läget 2026-12-21): vad granskningen byggde på och tillagda källor. */
+  granskning?: {
+    text: string;
+    provUtfall?: boolean;
+    kallor?: { typ: string; namn: string; url: string; stod: string }[];
+  };
   faq?: FaqItemData[]; // <-- FAQ-fältet är nu inkluderat
   howto?: HowToData; // <-- HowTo-schema för artiklar med stegguider
 };
