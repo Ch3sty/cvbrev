@@ -7,7 +7,8 @@
  * Visas bara när frontmatter har granskning. Allt läses ur frontmatter och,
  * för artiklar med vårt matrisprov, ur src/data/prov-utfall.json, så att
  * siffran följer datablocket när det räknas om. Inga rubrikelement, så att
- * rubrikträdet och innehållsförteckningen är oförändrade. Ingen JSON-LD.
+ * rubrikträdet och innehållsförteckningen är oförändrade. Källorna går också
+ * in i BlogPosting som citation (src/lib/artiklar/artikelSchema.ts).
  *
  * Inga personer, titlar eller meriter: avsändaren är redaktionen
  * (src/lib/seo/granskare.ts).

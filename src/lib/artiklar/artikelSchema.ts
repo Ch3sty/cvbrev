@@ -37,6 +37,12 @@ export function artikelSchema(
     keywords: post.frontmatter.tags?.join(', '),
   }
 
+  // Källorna som lades till vid redaktionens granskning (frontmatter
+  // granskning.kallor, SEO-läget 2026-12-21) som citation. Bara artiklar med
+  // granskning får fältet; övriga artiklars schema är oförändrat.
+  const citation = granskningCitation(post.frontmatter.granskning?.kallor)
+  if (citation.length > 0) schema.citation = citation
+
   if (headings && headings.length > 0) {
     schema.hasPart = headings.map((heading) => ({
       '@type': 'WebPageElement',
@@ -54,4 +60,22 @@ export function artikelSchema(
   }
   if (schema.image && !schema.image.url) delete schema.image
   return schema
+}
+
+/**
+ * Granskningskällorna som schema.org CreativeWork. Namnen i frontmatter skrivs
+ * "Utgivare: Titel"; då blir utgivaren publisher och resten name. Saknas
+ * prefixet står hela namnet som name, utan publisher.
+ */
+export function granskningCitation(
+  kallor: { namn: string; url: string }[] | undefined
+): Record<string, unknown>[] {
+  return (kallor ?? [])
+    .filter((k) => k && typeof k.namn === 'string' && k.namn.trim() !== '' && typeof k.url === 'string' && /^https?:\/\//.test(k.url))
+    .map((k) => {
+      const m = /^([^:]{2,60}):\s+(.+)$/.exec(k.namn.trim())
+      return m
+        ? { '@type': 'CreativeWork', name: m[2].trim(), url: k.url, publisher: { '@type': 'Organization', name: m[1].trim() } }
+        : { '@type': 'CreativeWork', name: k.namn.trim(), url: k.url }
+    })
 }

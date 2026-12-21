@@ -1,0 +1,40 @@
+{
+ "_om": "citation i BlogPosting på de fem artiklarna med granskningsruta (2026-12-21). Bara fältet citation får tillkomma i BlogPosting, inget annat. Läses av LD_FALT_TILLAGT i scripts/seo-diff-artiklar.ts.",
+ "LD_FALT_TILLAGT": [
+  {
+   "path": "/artiklar/matrigma-test",
+   "typ": "BlogPosting",
+   "falt": "citation",
+   "datum": "2026-12-21",
+   "skal": "Ägarens godkända undantag 2026-12-21: granskningskällorna i frontmatter granskning.kallor (granskningsrutan, commit 567fc578) läggs i BlogPosting som citation, en lista med schema.org CreativeWork (name, url, publisher som Organization). citation är en egenskap på CreativeWork och ärvs av BlogPosting (schema.org/citation, värde CreativeWork eller Text). Bara fältet citation får tillkomma; resten av BlogPosting och alla andra block ska vara oförändrade."
+  },
+  {
+   "path": "/artiklar/alva-labs-logiktest",
+   "typ": "BlogPosting",
+   "falt": "citation",
+   "datum": "2026-12-21",
+   "skal": "Ägarens godkända undantag 2026-12-21: granskningskällorna i frontmatter granskning.kallor (granskningsrutan, commit 567fc578) läggs i BlogPosting som citation, en lista med schema.org CreativeWork (name, url, publisher som Organization). citation är en egenskap på CreativeWork och ärvs av BlogPosting (schema.org/citation, värde CreativeWork eller Text). Bara fältet citation får tillkomma; resten av BlogPosting och alla andra block ska vara oförändrade."
+  },
+  {
+   "path": "/artiklar/aon-cut-e-test",
+   "typ": "BlogPosting",
+   "falt": "citation",
+   "datum": "2026-12-21",
+   "skal": "Ägarens godkända undantag 2026-12-21: granskningskällorna i frontmatter granskning.kallor (granskningsrutan, commit 567fc578) läggs i BlogPosting som citation, en lista med schema.org CreativeWork (name, url, publisher som Organization). citation är en egenskap på CreativeWork och ärvs av BlogPosting (schema.org/citation, värde CreativeWork eller Text). Bara fältet citation får tillkomma; resten av BlogPosting och alla andra block ska vara oförändrade."
+  },
+  {
+   "path": "/artiklar/map-test-personlighetstest",
+   "typ": "BlogPosting",
+   "falt": "citation",
+   "datum": "2026-12-21",
+   "skal": "Ägarens godkända undantag 2026-12-21: granskningskällorna i frontmatter granskning.kallor (granskningsrutan, commit 567fc578) läggs i BlogPosting som citation, en lista med schema.org CreativeWork (name, url, publisher som Organization). citation är en egenskap på CreativeWork och ärvs av BlogPosting (schema.org/citation, värde CreativeWork eller Text). Bara fältet citation får tillkomma; resten av BlogPosting och alla andra block ska vara oförändrade."
+  },
+  {
+   "path": "/artiklar/logiska-tester",
+   "typ": "BlogPosting",
+   "falt": "citation",
+   "datum": "2026-12-21",
+   "skal": "Ägarens godkända undantag 2026-12-21: granskningskällorna i frontmatter granskning.kallor (granskningsrutan, commit 567fc578) läggs i BlogPosting som citation, en lista med schema.org CreativeWork (name, url, publisher som Organization). citation är en egenskap på CreativeWork och ärvs av BlogPosting (schema.org/citation, värde CreativeWork eller Text). Bara fältet citation får tillkomma; resten av BlogPosting och alla andra block ska vara oförändrade."
+  }
+ ]
+}

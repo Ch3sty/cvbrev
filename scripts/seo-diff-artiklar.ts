@@ -370,6 +370,17 @@ const FORFATTARE_BYTT: Array<{ path: string; gammal: string; ny: string; datum: 
  */
 const STATUS_BYTT: Array<{ path: string; fore: number; efter: number; mal: string; datum: string; skal: string }> = [];
 
+/**
+ * Ett enda fält som får tillkomma i JSON-LD-block av en viss typ (2026-12-21:
+ * citation i BlogPosting på artiklarna med granskningsruta). Fältet får inte
+ * finnas i något före-block av samma typ, och tas bort ur efter-blocken innan
+ * jämförelsen, så att allt annat i blocket måste vara byte-identiskt. Gäller
+ * före de breda LD_UNDANTAG-typerna. citation måste vara en lista med
+ * CreativeWork som har name och https-adress. Nyckeln LD_FALT_TILLAGT i
+ * *-undantag.json.
+ */
+const LD_FALT_TILLAGT: Array<{ path: string; typ: string; falt: string; datum: string; skal: string }> = [];
+
 /** Är src artikelbilden i version n för sidans egen slug? */
 function arArtikelbildV(sida: string, src: string | undefined): boolean {
   if (!src) return false;
@@ -433,6 +444,7 @@ function lasUndantagsfiler() {
     lagg(OG_BILD_BYTT, 'OG_BILD_BYTT')
     lagg(FORFATTARE_BYTT, 'FORFATTARE_BYTT')
     lagg(STATUS_BYTT, 'STATUS_BYTT')
+    lagg(LD_FALT_TILLAGT, 'LD_FALT_TILLAGT')
     lagg(HARD_SIDOR, 'HARD_SIDOR')
   }
 }
@@ -1043,7 +1055,44 @@ function jamfor(foreRa: Avtryck[], efterRa: Avtryck[]): { rapport: string; fel: 
           ldFore = ldFore.map((b) => (b === fb ? b.replace(/"wordCount":\d+/, `"wordCount":${wc(eb)}`) : b));
         }
       }
-      const dj = multisetSkillnad(ldFore, e.jsonLd);
+      // Ett tillagt fält (LD_FALT_TILLAGT) tas bort ur efter-blocken före jämförelsen.
+      let ldEfter = e.jsonLd;
+      const faltTillagt = LD_FALT_TILLAGT.filter((u) => u.path === f.path);
+      if (faltTillagt.length) {
+        const tolka = (b: string): Record<string, unknown> | null => {
+          try {
+            const d = JSON.parse(b);
+            return d && typeof d === 'object' && !Array.isArray(d) ? d : null;
+          } catch {
+            return null;
+          }
+        };
+        ldEfter = e.jsonLd.map((b) => {
+          const d = tolka(b);
+          if (!d) return b;
+          let andrad = false;
+          for (const u of faltTillagt) {
+            if (d['@type'] !== u.typ || !(u.falt in d)) continue;
+            if (ldFore.some((fb) => { const x = tolka(fb); return !!x && x['@type'] === u.typ && u.falt in x; })) {
+              brott(`JSON-LD: ${u.typ}.${u.falt} fanns redan före, undantaget ${u.datum} gäller bara tillägg`);
+              continue;
+            }
+            const v = d[u.falt];
+            if (u.falt === 'citation') {
+              const poster = Array.isArray(v) ? (v as Array<Record<string, unknown>>) : [];
+              const fel = !poster.length || poster.some((c) => !c || c['@type'] !== 'CreativeWork' || typeof c.name !== 'string' || !c.name || typeof c.url !== 'string' || !/^https:\/\//.test(c.url));
+              if (fel) brott(`JSON-LD: ${u.typ}.citation är inte en lista med CreativeWork (name, https-url): ${JSON.stringify(v).slice(0, 300)}`);
+              else info(`JSON-LD: ${u.typ}.citation tillagt (${u.datum}), ${poster.length} CreativeWork: ${poster.map((c) => c.url).join(', ')}`);
+            } else {
+              info(`JSON-LD: ${u.typ}.${u.falt} tillagt (${u.datum})`);
+            }
+            delete d[u.falt];
+            andrad = true;
+          }
+          return andrad ? JSON.stringify(stabil(d)) : b;
+        });
+      }
+      const dj = multisetSkillnad(ldFore, ldEfter);
       const und = ldUndantag(f.path);
       const typ = (block: string) => {
         try {
@@ -1133,6 +1182,9 @@ function jamfor(foreRa: Avtryck[], efterRa: Avtryck[]): { rapport: string; fel: 
     if (omtagen) rader.push(`- baslinjen omtagen ${omtagen.datum}: ${omtagen.skal}`);
     const ldUnd = ldUndantag(f.path);
     if (ldUnd) rader.push(`- tillåten JSON-LD-skillnad ${ldUnd.datum}: ${ldUnd.skal}`);
+    for (const u of LD_FALT_TILLAGT.filter((x) => x.path === f.path)) {
+      rader.push(`- tillåtet tillagt JSON-LD-fält ${u.typ}.${u.falt} ${u.datum}: ${u.skal}`);
+    }
     rader.push(sidrader.length ? sidrader.join('\n') : '- oförändrad');
     rader.push('');
   }
