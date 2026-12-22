@@ -1,0 +1,9 @@
+{
+ "slug": "matrigma-exempel-med-facit",
+ "mall": "tester",
+ "kluster": "test",
+ "kB": 37,
+ "minstaMarginal": 33,
+ "tightast": "Fällan i varje uppgift",
+ "uppgift": "matrigma-f7"
+}

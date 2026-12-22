@@ -1,0 +1,18 @@
+{
+ "alt": "Matrisuppgift med cirklar, romber och kvadrater och tom ruta, en av tio övningsuppgifter med facit",
+ "fyll": {
+  "etikett": "Övningsark",
+  "huvud": {
+   "typ": "matris",
+   "uppgift": "matrigma-f7"
+  },
+  "vanster": {
+   "typ": "bockar",
+   "rader": [
+    "En regel i taget",
+    "Två regler samtidigt",
+    "Fällan i varje uppgift"
+   ]
+  }
+ }
+}

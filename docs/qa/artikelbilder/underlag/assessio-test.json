@@ -1,0 +1,18 @@
+{
+ "alt": "Matrisuppgift i samma format som Matrigma, bredvid tiderna för Assessios två test",
+ "fyll": {
+  "etikett": "Utskicket",
+  "huvud": {
+   "typ": "matris",
+   "uppgift": "assessio-e1"
+  },
+  "vanster": {
+   "typ": "bockar",
+   "rader": [
+    "12 minuter, tidsgräns per uppgift",
+    "Ingen tidsgräns, cirka 20 till 40 minuter",
+    "Svara utifrån hur du är på jobbet"
+   ]
+  }
+ }
+}

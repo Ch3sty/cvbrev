@@ -1,0 +1,19 @@
+{
+ "alt": "Påstående i ett personlighetstest med tvångsval, bredvid hur ADEPT-15 görs",
+ "fyll": {
+  "etikett": "Personlighetstest",
+  "huvud": {
+   "typ": "fraga",
+   "chip": "PÅSTÅENDE",
+   "uppgiftText": "Jag planerar arbetet noga innan jag sätter igång."
+  },
+  "vanster": {
+   "typ": "bockar",
+   "rader": [
+    "Cirka 25 minuter",
+    "Det finns inga rätta svar",
+    "Svara utifrån hur du är på jobbet"
+   ]
+  }
+ }
+}

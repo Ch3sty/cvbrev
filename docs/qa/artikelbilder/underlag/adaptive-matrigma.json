@@ -1,0 +1,18 @@
+{
+ "alt": "Matrisuppgift i adaptive Matrigma-stil med åtta cirklar och tom ruta, bredvid hur testet anpassar sig",
+ "fyll": {
+  "etikett": "Adaptivt test",
+  "huvud": {
+   "typ": "matris",
+   "uppgift": "adaptiv-e1"
+  },
+  "vanster": {
+   "typ": "bockar",
+   "rader": [
+    "Upp till 12 minuter",
+    "Svårare efter rätt, lättare efter fel",
+    "C-skalan går från 0 till 10"
+   ]
+  }
+ }
+}

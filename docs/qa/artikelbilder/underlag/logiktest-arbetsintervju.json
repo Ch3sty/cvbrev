@@ -1,0 +1,19 @@
+{
+ "alt": "Frågor att ställa till rekryteraren om logiktestet, bredvid när testet brukar komma i processen",
+ "fyll": {
+  "etikett": "Test på plats",
+  "huvud": {
+   "typ": "fraga",
+   "chip": "DIN FRÅGA",
+   "uppgiftText": "Hur vägs resultatet in?"
+  },
+  "vanster": {
+   "typ": "bockar",
+   "rader": [
+    "Görs det hemma eller på plats?",
+    "Får jag återkoppling på resultatet?",
+    "Kan jag få en anpassning?"
+   ]
+  }
+ }
+}
