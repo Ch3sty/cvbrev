@@ -13,6 +13,7 @@ import type { PostMeta } from '@/lib/blog'
 import { getCtaVariantForTags } from '@/lib/cta/clusters'
 import { KLUSTER_ETIKETT } from '@/components/publikt/innehall/artikel-kluster'
 import Smula from '@/components/publikt/innehall/Smula'
+import { TESTTYP_INFO, type Testtyp } from '@/lib/artiklar/testtyp'
 
 function bildSrc(src?: string): string | null {
   if (!src || typeof src !== 'string' || !src.trim()) return null
@@ -27,11 +28,16 @@ export function ArkivHjalte({
   antal,
   kategorier,
   aktiv,
+  testtyper,
+  aktivTesttyp,
   bunt,
 }: {
   antal: number
   kategorier: { tag: string; count: number }[]
   aktiv?: string
+  /** Testtyperna med antal artiklar, i fast ordning (frontmatter testtyp). */
+  testtyper: { typ: Testtyp; count: number }[]
+  aktivTesttyp?: Testtyp
   /** Tre artikelbilder i solfjäder (dator). */
   bunt: string[]
 }) {
@@ -70,8 +76,16 @@ export function ArkivHjalte({
             ))}
           </div>
         </div>
+        {testtyper.length ? (
+          <nav className="ib-filter ib-situation" aria-label="Rekryteringstester efter typ">
+            <span>Rekryteringstester</span>
+            {testtyper.map((t) =>
+              pill(`/artiklar?testtyp=${t.typ}`, TESTTYP_INFO[t.typ].namn, t.count, aktivTesttyp === t.typ, t.typ)
+            )}
+          </nav>
+        ) : null}
         <nav className="ib-filter" aria-label="Filtrera efter ämne">
-          {pill('/artiklar', 'Alla artiklar', antal, !aktiv, '')}
+          {pill('/artiklar', 'Alla artiklar', antal, !aktiv && !aktivTesttyp, '')}
           {kategorier
             .filter((k) => k.tag?.trim())
             .map((k) =>
@@ -89,8 +103,31 @@ export function ArkivHjalte({
   )
 }
 
+/** Ingressen ovanför listan när en testtyp är vald: vad typen rymmer och provet. */
+export function TesttypIngress({ typ }: { typ: Testtyp }) {
+  const info = TESTTYP_INFO[typ]
+  return (
+    <div className="ib-testtyp-ingress">
+      <p className="ib-testtyp-namn">{info.namn}</p>
+      <p>{info.ingress}</p>
+      <Link href={info.lank.href}>{info.lank.text}</Link>
+    </div>
+  )
+}
+
 /** Arkivets kort: bild, kategori, h2 med länk, ingress, ämnen och datum. */
-export function ArkivKort({ post, stor = false, prioritet = false }: { post: PostMeta; stor?: boolean; prioritet?: boolean }) {
+export function ArkivKort({
+  post,
+  stor = false,
+  prioritet = false,
+  testtyp,
+}: {
+  post: PostMeta
+  stor?: boolean
+  prioritet?: boolean
+  /** Testartiklarnas etikett ovanför rubriken blir typen i stället för klustret. */
+  testtyp?: Testtyp
+}) {
   const src = bildSrc(post.image)
   const minuter = Math.max(1, Math.ceil((post.wordCount || 0) / 200))
   let datum: string | null = null
@@ -124,7 +161,7 @@ export function ArkivKort({ post, stor = false, prioritet = false }: { post: Pos
           ) : null}
         </Link>
         <div>
-          <small>{KLUSTER_ETIKETT[getCtaVariantForTags(post.tags)]}</small>
+          <small>{testtyp ? TESTTYP_INFO[testtyp].namn : KLUSTER_ETIKETT[getCtaVariantForTags(post.tags)]}</small>
           <h2 className="ib-kort-h2">
             <Link href={`/artiklar/${post.slug}`}>{post.title}</Link>
           </h2>
@@ -155,17 +192,20 @@ export function ArkivSidor({
   totalt,
   perSida,
   tag,
+  testtyp,
 }: {
   sida: number
   sidor: number
   totalt: number
   perSida: number
   tag?: string
+  testtyp?: Testtyp
 }) {
   if (sidor <= 1) return null
   const href = (n: number) => {
     const p = new URLSearchParams()
     if (tag) p.set('tag', tag)
+    if (testtyp) p.set('testtyp', testtyp)
     if (n > 1) p.set('page', String(n))
     const qs = p.toString()
     return qs ? `/artiklar?${qs}` : '/artiklar'

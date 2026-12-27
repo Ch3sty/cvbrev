@@ -6,7 +6,8 @@ import { generateTagsData } from '@/components/artiklar/ModernCategoriesServer';
 // serverkomponenter, gallerilayouten kvar med gratiskortet inblandat bland
 // artikelkorten och Premium i bläck efter pagineringen.
 import { TomLista } from '@/components/artiklar/lista/ArtikelLista';
-import { ArkivHjalte, ArkivKort, ArkivSidor } from '@/components/artiklar/lista/Arkiv';
+import { ArkivHjalte, ArkivKort, ArkivSidor, TesttypIngress } from '@/components/artiklar/lista/Arkiv';
+import { TESTTYPER, TESTTYP_INFO, arTesttyp, testtypPerSlug } from '@/lib/artiklar/testtyp';
 import PubliktSida from '@/components/publikt/PubliktSida';
 import { Sida } from '@/components/publikt/v3';
 import { GratisKort, ListaSlutKort } from '@/components/artiklar/reklam/ArtikelReklam';
@@ -17,6 +18,7 @@ const SITE_URL = 'https://www.jobbcoach.ai';
 
 type ResolvedSearchParams = {
   tag?: string | string[] | undefined;
+  testtyp?: string | string[] | undefined;
   page?: string | string[] | undefined;
 };
 
@@ -29,18 +31,22 @@ export async function generateMetadata({
   const resolved = await searchParams;
   const tag = typeof resolved?.tag === 'string' ? resolved.tag : undefined;
   const page = typeof resolved?.page === 'string' ? resolved.page : undefined;
+  // Testtypen (2026-12-27) följer samma mönster som tag: egen canonical, noindex.
+  const testtyp = arTesttyp(resolved?.testtyp) ? resolved.testtyp : undefined;
+  const amne = tag ?? (testtyp ? TESTTYP_INFO[testtyp].namn.toLowerCase() : undefined);
 
-  const baseTitle = tag
-    ? `Artiklar om ${tag} | jobbcoach.ai`
+  const baseTitle = amne
+    ? `Artiklar om ${amne} | jobbcoach.ai`
     : 'Artiklar och karriärtips | jobbcoach.ai';
-  const description = tag
-    ? `Läs våra senaste artiklar om ${tag}. Tips, guider och insikter för att lyckas med din jobbsökning.`
+  const description = amne
+    ? `Läs våra senaste artiklar om ${amne}. Tips, guider och insikter för att lyckas med din jobbsökning.`
     : 'Lär dig skriva bättre CV, personliga brev och ansökningar. Vi guidar dig genom moderna jobbsökningsprocesser.';
 
   // Canonical: alltid till bas-URL utan page-parameter (page=1 är default).
   // Om en tag finns, behåll tag i canonical så Google indexerar filter-vyer.
   const canonicalParams = new URLSearchParams();
   if (tag) canonicalParams.set('tag', tag);
+  if (testtyp) canonicalParams.set('testtyp', testtyp);
   if (page && page !== '1') canonicalParams.set('page', page);
   const canonicalQs = canonicalParams.toString();
   const canonicalUrl = canonicalQs
@@ -50,7 +56,7 @@ export async function generateMetadata({
   // Filtrerade vyer (tag eller sida >1) noindexas: de är tunna dubbletter som
   // Google annars flaggar som "duplicate without user-selected canonical" och
   // som kannibaliserar artiklarna. follow:true behålls så länkkraft flödar vidare.
-  const isFiltered = Boolean(tag) || (Boolean(page) && page !== '1');
+  const isFiltered = Boolean(tag) || Boolean(testtyp) || (Boolean(page) && page !== '1');
 
   return {
     title: baseTitle,
@@ -74,8 +80,8 @@ export async function generateMetadata({
       title: baseTitle,
       description,
     },
-    keywords: tag
-      ? `${tag}, jobbsökning, CV-tips, karriärtips, jobbcoach`
+    keywords: amne
+      ? `${amne}, jobbsökning, CV-tips, karriärtips, jobbcoach`
       : 'CV-tips, personligt brev, jobbsökning, karriär, ansökan',
   };
 }
@@ -95,16 +101,22 @@ export default async function ArticlesIndexPage({
   // === DATA-FETCHING ===
   const allPosts = getAllPostsMeta();
   const tagsData = generateTagsData();
+  const typPerSlug = testtypPerSlug();
+  const testtyper = TESTTYPER.map((typ) => ({
+    typ,
+    count: Object.values(typPerSlug).filter((t) => t === typ).length,
+  })).filter((t) => t.count > 0);
 
   // === FILTER ===
   const tagFilter =
     typeof resolvedParams?.tag === 'string' ? resolvedParams.tag : undefined;
+  const testtypFilter = arTesttyp(resolvedParams?.testtyp) ? resolvedParams.testtyp : undefined;
   const pageParam =
     typeof resolvedParams?.page === 'string' ? resolvedParams.page : '1';
   const page = parseInt(pageParam, 10);
   const currentPage = isNaN(page) || page < 1 ? 1 : page;
 
-  const filteredPosts = tagFilter
+  const filteredPosts = (tagFilter
     ? allPosts.filter(
         (post) =>
           post.tags &&
@@ -113,7 +125,14 @@ export default async function ArticlesIndexPage({
             (t) => typeof t === 'string' && t.toLowerCase() === tagFilter.toLowerCase()
           )
       )
-    : allPosts;
+    : allPosts
+  ).filter((post) => !testtypFilter || typPerSlug[post.slug] === testtypFilter);
+  const filterNamn = tagFilter ?? (testtypFilter ? TESTTYP_INFO[testtypFilter].namn : undefined);
+  const filterQs = tagFilter
+    ? `?tag=${encodeURIComponent(tagFilter)}`
+    : testtypFilter
+      ? `?testtyp=${testtypFilter}`
+      : '';
 
   // === PAGINATION ===
   const totalPosts = filteredPosts.length;
@@ -124,13 +143,13 @@ export default async function ArticlesIndexPage({
   const paginatedPosts = filteredPosts.slice(startIndex, endIndex);
 
   // === FEATURED + REGULAR-DELNING ===
-  const showFeatured = !tagFilter && validCurrentPage === 1 && paginatedPosts.length > 0;
+  const showFeatured = !filterNamn && validCurrentPage === 1 && paginatedPosts.length > 0;
   const featuredPost = showFeatured ? paginatedPosts[0] : null;
   const regularPosts = showFeatured ? paginatedPosts.slice(1) : paginatedPosts;
 
   // Gratiskortet en gång i rutnätet, efter fjärde kortet räknat med det stora,
   // bara i den ofiltrerade listan.
-  const showInlineCTA = !tagFilter && regularPosts.length >= 6;
+  const showInlineCTA = !filterNamn && regularPosts.length >= 6;
   const inlineCTAIndex = 3;
 
   // === SEO: SCHEMA MARKUP ===
@@ -150,13 +169,13 @@ export default async function ArticlesIndexPage({
         name: 'Artiklar',
         item: `${SITE_URL}/artiklar`,
       },
-      ...(tagFilter
+      ...(filterNamn
         ? [
             {
               '@type': 'ListItem',
               position: 3,
-              name: tagFilter,
-              item: `${SITE_URL}/artiklar?tag=${encodeURIComponent(tagFilter)}`,
+              name: filterNamn,
+              item: `${SITE_URL}/artiklar${filterQs}`,
             },
           ]
         : []),
@@ -166,13 +185,13 @@ export default async function ArticlesIndexPage({
   const collectionSchema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: tagFilter
-      ? `Artiklar om ${tagFilter}`
+    name: filterNamn
+      ? `Artiklar om ${filterNamn}`
       : 'Karriärbiblioteket — alla artiklar',
-    description: tagFilter
-      ? `Samling av artiklar om ${tagFilter}.`
+    description: filterNamn
+      ? `Samling av artiklar om ${filterNamn}.`
       : 'Vår samling av karriärguider, CV-tips och artiklar för att lyckas med jobbsökningen.',
-    url: `${SITE_URL}/artiklar${tagFilter ? `?tag=${encodeURIComponent(tagFilter)}` : ''}`,
+    url: `${SITE_URL}/artiklar${filterQs}`,
     inLanguage: 'sv-SE',
     isPartOf: { '@type': 'WebSite', name: 'jobbcoach.ai', url: SITE_URL },
     mainEntity: {
@@ -205,16 +224,26 @@ export default async function ArticlesIndexPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
       />
 
-      <ArkivHjalte antal={allPosts.length} kategorier={tagsData} aktiv={tagFilter} bunt={bunt} />
+      <ArkivHjalte
+        antal={allPosts.length}
+        kategorier={tagsData}
+        aktiv={tagFilter}
+        testtyper={testtyper}
+        aktivTesttyp={testtypFilter}
+        bunt={bunt}
+      />
 
       <section className="pub-sek pub-yta-mark ib-arkiv-lista">
         <div className="pub-wrap">
+          {testtypFilter ? <TesttypIngress typ={testtypFilter} /> : null}
           {filteredPosts.length === 0 ? (
             <TomLista tag={tagFilter} populara={tagsData.slice(0, 4).map((t) => t.tag)} />
           ) : (
             <>
               <ul className="ib-rel">
-                {featuredPost ? <ArkivKort post={featuredPost} stor prioritet /> : null}
+                {featuredPost ? (
+                  <ArkivKort post={featuredPost} stor prioritet testtyp={typPerSlug[featuredPost.slug]} />
+                ) : null}
                 {regularPosts.map((post, idx) => (
                   <Fragment key={post.slug}>
                     {showInlineCTA && idx === inlineCTAIndex ? (
@@ -222,7 +251,11 @@ export default async function ArticlesIndexPage({
                         <GratisKort cluster="lista" position="inline" />
                       </li>
                     ) : null}
-                    <ArkivKort post={post} prioritet={!featuredPost && idx === 0} />
+                    <ArkivKort
+                      post={post}
+                      prioritet={!featuredPost && idx === 0}
+                      testtyp={typPerSlug[post.slug]}
+                    />
                   </Fragment>
                 ))}
               </ul>
@@ -234,6 +267,7 @@ export default async function ArticlesIndexPage({
                   totalt={totalPosts}
                   perSida={ITEMS_PER_PAGE}
                   tag={tagFilter}
+                  testtyp={testtypFilter}
                 />
               ) : null}
             </>

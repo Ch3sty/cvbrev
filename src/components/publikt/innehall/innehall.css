@@ -689,6 +689,11 @@
 .ib-situation + .ib-filter { margin-top: 12px; }
 .ib-galleri-ingress { max-width: 72ch; margin: -8px 0 24px; }
 .ib-arkiv-lista { padding-top: clamp(32px, 4vw, 56px); }
+/* Ingressen över listan när en testtyp är vald (2026-12-27). */
+.ib-testtyp-ingress { max-width: 68ch; margin: 0 0 28px; }
+.ib-testtyp-ingress .ib-testtyp-namn { font-family: var(--display); font-weight: 800; font-size: clamp(22px, 3vw, 28px); letter-spacing: -0.02em; line-height: 1.15; color: var(--ink-1); }
+.ib-testtyp-ingress p + p { margin-top: 8px; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+.ib-testtyp-ingress a { display: inline-flex; min-height: 44px; align-items: center; margin-top: 4px; font-weight: 600; color: var(--ink-1); text-decoration: underline; text-underline-offset: 3px; }
 .ib-arkiv-gratis { grid-column: 1 / -1; }
 .ib-sidor { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-top: 36px; font-size: 14px; color: var(--ink-3); }
 .ib-sidor div { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
