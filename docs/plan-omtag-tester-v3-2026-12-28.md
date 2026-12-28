@@ -615,6 +615,8 @@ Efter släppet ändras inget i omtagets sidor förrän nästa kärnuppdatering �
 
 ## Ändringslogg
 
+**Avsteg från frysregeln (2026-12-29):** länktillägg i samma fönster som släppet, godkända av ägaren och A, B och C 2026-12-29. Ur docs/rapporter/internlankning-omtag-2026-12-29.md: B1 (hubbens guidekort heter "Personlighetstest vid rekrytering" och bär inte verktygets ord), P1 (SHL-kortet länkar till shl-test), F1 till F5, F7 (hubbkortet "Logiktest exempel med lösningar") och F8. F6 är struken. Länkarna ligger på ord som redan stod på sidorna, ingen brödtext är ändrad och updated står kvar. Dessutom rättades två gamla småfel: hopplänken i personligt-brev-utbildning och länken utan www i vad-ar-en-jobbcoach.
+
 **Faktakontrollen (2026-12-28):** Aon-rubriken om scales lst byttes mot switchChallenge och gapChallenge, och MapTQ ströks. Se docs/rapporter/omtag-v3-c-faktakontroll-2026-12-28.md.
 
 **Tillägg efter teknisk granskning och testansvarig (2026-12-28):**
