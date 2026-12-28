@@ -4,6 +4,7 @@
  * frontmatter vinner, faktagranskningens dag gäller bara sidor med underlag
  * och aldrig före publiceringen, annars publiceringsdagen. Aldrig byggdagen.
  */
+import { OMDIRIGERINGAR_OMTAG_V3 } from '@/lib/seo/redirects-omtag-v3'
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import fs from 'fs'
 import path from 'path'
@@ -76,6 +77,8 @@ describe('faktagranskningens underlag', () => {
       .readdirSync(mapp)
       .filter((f) => f.endsWith('.md'))
       .map((f) => f.replace(/\.md$/, ''))
+      // Sidor som slagits ihop med 301 i omtaget v3 har underlaget kvar men är borta ur listan (plan 4.1).
+      .filter((s) => !OMDIRIGERINGAR_OMTAG_V3.some((r) => r.source === `/artiklar/${s}`))
       .sort()
     expect([...FAKTAGRANSKADE].sort()).toEqual(filer)
   })

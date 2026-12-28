@@ -38,7 +38,7 @@ globalThis.ResizeObserver ??= class {
 const TOKEN = '11111111-2222-4333-8444-555555555555'
 const FACIT = /correctAnswer|correctAnswerId|"rattVisat"|"regel"|"rule"|"explanation"|"forklaring"|"losning"|"misstag"/
 
-/** De 16 artiklarna med provet 2026-11-20, plus krav-for-att-bli-polis 2026-12-16. En artikel som tappar provet fäller testet. */
+/** De 16 artiklarna med provet 2026-11-20, plus krav-for-att-bli-polis 2026-12-16, minus logiktest-tips (301 i omtaget 2026-12-28) och tester-hos-myndigheter (skiss a7: inget prov på sidan). En artikel som tappar provet fäller testet. */
 const ARTIKLAR: ReadonlyArray<[string, ProvTyp]> = [
   ['alva-labs-logiktest', 'matris'],
   ['aon-cut-e-test', 'figurserie'],
@@ -47,7 +47,6 @@ const ARTIKLAR: ReadonlyArray<[string, ProvTyp]> = [
   ['i-prov', 'iprov'],
   ['krav-for-att-bli-polis', 'iprov'],
   ['logiktest-exempel-med-losningar', 'matris'],
-  ['logiktest-tips', 'matris'],
   ['logiska-tester', 'matris'],
   ['matrigma-test', 'matris'],
   ['numeriskt-test-guide', 'numerisk'],
@@ -55,7 +54,6 @@ const ARTIKLAR: ReadonlyArray<[string, ProvTyp]> = [
   ['rotation-test-guide', 'spatial'],
   ['stanine-testresultat', 'iprov'],
   ['talserier', 'talserie'],
-  ['tester-hos-myndigheter', 'matris'],
   ['verbalt-test-guide', 'verbal'],
 ]
 

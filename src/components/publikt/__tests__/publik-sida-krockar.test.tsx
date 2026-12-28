@@ -113,9 +113,12 @@ describe('publika sidan: de beslutade ersättningarna', () => {
 describe('publika sidan: det som rankar står kvar', () => {
   it('H1 och alla befintliga FAQ-frågor finns kvar, i texten och i schemat', () => {
     const { container, faq } = sida()
-    expect(container.querySelector('h1')?.textContent).toBe('Personlighetstest, gratis och utan konto')
+    // Omtaget v3 (plan 5.3, ägarbeslut 4): ord tillagda i H1, två FAQ-frågor tillagda efter modellfrågan.
+    expect(container.querySelector('h1')?.textContent).toBe('Personlighetstest enligt Big Five, gratis och utan konto')
     const namn = faq.mainEntity.map((q) => q.name)
-    expect(namn.slice(0, GAMLA_FRAGOR.length)).toEqual(GAMLA_FRAGOR)
+    const tillagda = ['Är Big Five samma sak som femfaktormodellen?', 'Vad står OCEAN för?']
+    expect(namn.filter((n) => !tillagda.includes(n)).slice(0, GAMLA_FRAGOR.length)).toEqual(GAMLA_FRAGOR)
+    for (const t of tillagda) expect(namn).toContain(t)
   })
 
   it('befintliga rubriker står kvar', () => {

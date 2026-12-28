@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skiss v3: /artiklar/verbalt-test-guide</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="a-stil.css">
+<style>/* B:s uppgiftskort och resultat, klasser som saknas i a-stil.css */
+.svar{margin-top:20px;font-size:18.5px;line-height:1.55;color:#fff;max-width:62ch}
+.kalla{margin-top:10px;font-size:13.5px;color:var(--vagg-mjuk)}
+.liten{font-size:13.5px;color:var(--ink-3)}
+.provyta{display:grid;gap:12px}
+.alttext{display:grid;gap:8px}
+.alttext button{display:flex;gap:10px;align-items:center;text-align:left;background:var(--papper);border:2px solid var(--kant);border-radius:10px;padding:9px 12px;font:inherit;color:var(--ink-1);cursor:pointer}
+.alttext button span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--papper-2);font:700 13px Inter,sans-serif;flex:none}
+.alttext button.vald{border-color:var(--koppar);box-shadow:0 0 0 3px var(--koppar-mjuk)}
+.alt.fyra{grid-template-columns:repeat(4,1fr)}
+.serie{font:800 22px/1.3 var(--display);letter-spacing:.02em;margin:4px 0 12px}
+.uppg{border:1px solid var(--kant);border-radius:16px;background:var(--papper);padding:16px 18px;margin:14px 0;box-shadow:var(--lyft)}
+.uppghuvud{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:8px}
+.lasning .uppghuvud h3{margin:0;font-size:18px}
+.niva{font:700 11.5px Inter,sans-serif;padding:3px 9px;border-radius:999px}
+.niva.latt{background:var(--positiv-mjuk);color:var(--positiv)}
+.niva.medel{background:#FBEBD0;color:#8A4A05}
+.niva.svar{background:var(--fel-mjuk);color:var(--fel)}
+.typ{font-size:12.5px;color:var(--ink-3)}
+.textruta{background:var(--papper-2);border-left:4px solid var(--ton-ink);border-radius:0 10px 10px 0;padding:12px 16px;margin:10px 0 16px;color:var(--ink-2)}
+details.losning .inne{margin-top:8px}
+details.losning .inne p{margin:0 0 8px}
+.regel{font-size:14px;font-style:italic;color:var(--ink-3)}
+.resultat .etikett{font:700 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--vagg-mjuk)}
+.resultat .genomg{list-style:none;padding:0;margin:4px 0;display:grid;gap:6px}
+.resultat .genomg li{display:flex;gap:10px;align-items:center;font-size:14.5px;padding:7px 10px;border-radius:9px;background:rgba(255,255,255,.08);margin:0}
+.resultat .r{color:#8FD3A0;font-weight:800}
+.resultat .f{color:#F4A39A;font-weight:800}
+.resultat .liten{color:var(--vagg-mjuk)}
+.resultat .uppmaning{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--vagg-kant);padding-top:12px;margin-top:4px}
+.resultat .uppmaning p{margin:0;max-width:46ch;color:#fff}
+.uppmaning{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--koppar-mjuk);border-radius:14px;padding:14px 16px;margin:18px 0}
+.uppmaning p{margin:0;max-width:46ch}
+.tvakol{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.platsfigur{border:1px dashed #B88A00;background:#FFF8DD;border-radius:12px;padding:16px;text-align:center;color:#6B5000;font-weight:600;margin:8px 0}
+</style></head>
+<body>
+<section class="gra"><div class="wrap">
+  <div class="rubrik"><span class="etik">Skiss, syns inte på sajten</span><strong>b5-verbalt-test-guide</strong><a href="index.html">Till sidkartan</a><button type="button" class="knapp-not">Dölj anteckningar</button></div>
+  <dl><dt>Adress</dt><dd>/artiklar/verbalt-test-guide</dd><dt>Sidtyp</dt><dd>Testtyp (mall: omtag)</dd><dt>Syfte</dt><dd>Ägare av "verbalt test" och "verbalt resonemang". Provet, formatet sant, falskt, går ej att avgöra, och D10.</dd><dt>301 och gamla sidor</dt><dd>Inga. Adressen behålls och tar inte emot någon 301.</dd><dt>title</dt><dd>Verbalt resonemang: testexempel med svar, öva gratis <span class="tn">52 tecken</span></dd><dt>description</dt><dd>Verbalt test vid rekrytering: gör fem uppgifter gratis utan konto, lär dig skillnaden mellan sant, falskt och går ej att avgöra och undvik den vanligaste fällan. <span class="tn">161 tecken</span></dd><dt>Huvudord med volym</dt><dd>verbalt test, verbala tester, verbalt resonemang, cirka 900 svenska (mätt C)</dd><dt>Längdspann</dt><dd>1 000 till 1 600 ord löptext.</dd><dt>Ändras mot i dag</dt><dd>title oförändrad. Mejlscen, artikelbild, "Strategin", "Så tränar du", "Vanliga misstag", "Testet är ett steg på vägen" och länklistan stryks. Tidstabellen behåller bara rader med leverantörens egen källa. D10 läggs till.</dd><dt>Uppmaning 1</dt><dd>I provets resultat: nivåkoll i verbalt med gratis konto.</dd><dt>Uppmaning 2</dt><dd>Efter sista sakavsnittet: Premium, <span class="gul">[pris och kampanjmärkning enligt prisreglerna vid publicering]</span>.</dd></dl>
+  <div class="forklaring"><span class="gul">Gult</span> räknas fram med skript <span class="rod">Rött</span> verifieras mot källa <span class="ny">Ny</span> nytt <span class="orord">Orörd</span> står kvar som i dag</div>
+</div></section>
+<div class="nav"><span class="logo">jobbcoach<i>.ai</i></span><span>CV</span><span>Personligt brev</span><span>Tester</span><span>Jobb</span><span>Artiklar</span></div>
+<header class="hjalte"><section class="blk"><div class="in">
+  <nav class="smula"><a href="#">Hem</a> / <a href="#">Artiklar</a> / <a href="#">Rekryteringstester</a> / Verbalt test</nav>
+  <span class="kick">Testtyp</span>
+  <h1>Verbalt resonemang: sant, falskt eller går ej att avgöra</h1>
+  <p class="svar"><b>Ett verbalt test mäter om du kan skilja på vad en text faktiskt säger och vad du själv antar.</b> Du läser ett kort stycke och bedömer påståenden som sant, falskt eller går ej att avgöra. Språket är sakligt och orden enkla. Svårigheten är tidspressen och att påståendena låter rimliga utan att texten stödjer dem.</p>
+  <p class="kalla">Källor: Akavia om jobbtest, SHL:s faktablad för Verify Verbal Reasoning (<a href="https://service.shl.com/docs/Verify_Verbal_Reasoning_Fact_Sheet.pdf">service.shl.com/docs/Verify_Verbal_Reasoning_Fact_Sheet.pdf</a>). Uppgifterna är våra egna.</p>
+  <div class="forf"><b>Redaktionen på jobbcoach.ai</b><span class="bricka"><i>&#10003;</i>Granskad [datum vid publicering]</span></div>
+</div>
+<aside class="not"><h4>Svar först</h4><p><b>Till för:</b> "verbalt test", "verbala tester gratis", "verbalt resonemang". Första meningen är definitionen.</p><p><b>Ersätter:</b> mejlscenen ("Du läser ett stycke om...") och artikelbilden.</p></aside>
+</section></header>
+<main class="lasning">
+<section class="blk"><div class="in">
+<h2>Fem verbala uppgifter, gratis och utan konto</h2>
+  <div class="prov">
+    <div class="prov-topp"><span>Verbalt resonemang, uppgift 1 av 5</span><span class="tid">&#9201; 0:38</span></div>
+    <div class="prog"><i style="width:20%"></i></div>
+    <div class="provyta"><div class="textruta">Kommunen införde sopsortering i fyra fraktioner i april. Hushållen får hämtning varannan vecka. Enligt kommunen har mängden restavfall minskat sedan starten.</div><p class="prov-fraga">Påstående: "Hushållen får hämtning varje vecka."</p><div class="alttext"><button type="button" class="vald"><span>A</span>Sant</button><button type="button"><span>B</span>Falskt</button><button type="button"><span>C</span>Går ej att avgöra</button></div></div>
+    <div class="prov-fot"><span>Inget konto, ingen e-post</span><span class="kn" style="padding:9px 16px;font-size:14px">Svara</span></div>
+  </div>
+  <div class="resultat">
+    <span class="etikett">Så ser resultatet ut efter femte uppgiften</span>
+    <span class="stor">4 av 5 rätt</span>
+    <ul class="genomg"><li><span class="r">&#10003;</span> Uppgift 1: texten säger varannan vecka</li><li><span class="r">&#10003;</span> Uppgift 2: motsägs direkt</li><li><span class="f">&#10007;</span> Uppgift 3: "många" är inte "alla"</li><li><span class="r">&#10003;</span> Uppgift 4: följer av texten</li><li><span class="r">&#10003;</span> Uppgift 5: åsikt, inte fakta</li></ul>
+    <div class="uppmaning"><p>Se var du ligger i verbalt. Nivåkollen är gratis med konto.</p><a class="kn" href="#">Gör nivåkollen gratis</a></div>
+  </div>
+  <div class="data">
+    <div class="tvakol"><div><p class="siffra">84 %</p><p class="liten">rätt svar på våra verbala uppgifter, inloggade</p></div><div><p class="siffra">20 s</p><p class="liten">mediantid per uppgift</p></div></div>
+    <p class="citat">På jobbcoach.ai svarar inloggade användare rätt på 84 procent av de verbala uppgifterna, med en mediantid på 20 sekunder per uppgift (<span class="gul">[antal]</span> avslutade test från <span class="gul">[antal]</span> personer, <span class="gul">[period]</span>).</p>
+    <p class="metod">Alla verbala varianter och nivåer. De som övar hos oss är jobbsökande som valt att öva, inget normurval, och många har gjort flera test. Siffrorna gäller våra uppgifter, inte SHL:s eller någon annan leverantörs test.</p>
+  </div>
+</div><aside class="not"><h4>Provet och egen data</h4><p><b>Provet:</b> ArtikelProv typ=verbal, finns. Uppgiften i skissen är ny och står bara här. Apptexten ligger nu som fast exempel under nästa rubrik, utanför provrutan (testansvarig fynd 7).</p><p><b>D10 (mätt):</b> 84 % rätt, median 20 s, cirka 50 avslutade test. Exakt antal test, personer och period räknas av skriptet, och femregeln prövas före publicering. Gratisprovet (17 prov) visas inte.</p><p><b>Uppmaning 1 av 2.</b></p></aside></section>
+<section class="blk"><div class="in">
+<h2>Sant, falskt och går ej att avgöra</h2>
+  <div class="textruta">Företaget lanserade sin nya app i mars. Under första kvartalet laddades den ned över 50 000 gånger. Ledningen uppgav att mottagandet överträffat förväntningarna.</div>
+  <p>De flesta verbala test bygger på den här tredelade bedömningen, och hela testet står och faller med skillnaden mellan de tre.</p>
+  <div class="tabwrap"><table><thead><tr><th>Svar</th><th>Betyder</th><th>Exempel ur texten om appen</th></tr></thead><tbody>
+    <tr><td>Sant</td><td>Påståendet följer av texten</td><td>"Appen laddades ned fler än 40 000 gånger under första kvartalet." Texten säger över 50 000.</td></tr>
+    <tr><td>Falskt</td><td>Texten motsäger påståendet</td><td>"Appen laddades ned färre än 50 000 gånger." Texten säger över 50 000.</td></tr>
+    <tr><td>Går ej att avgöra</td><td>Texten varken bekräftar eller motsäger</td><td>"Appen var den mest framgångsrika lanseringen." Texten säger inget om tidigare lanseringar.</td></tr>
+  </tbody></table></div>
+  <p>Den tredje raden är den lärorika. "Överträffat förväntningarna" är inte samma sak som "mest framgångsrika någonsin", hur nära det än känns.</p>
+</div><aside class="not"><h4>Formatet</h4><p>Dagens "Den klassiska modellen" och "Ett exempel med alla tre svaren" i en tabell.</p></aside></section>
+<section class="blk"><div class="in">
+<h2>Den vanligaste fällan: din egen kunskap</h2>
+  <p>Nästan alla fel på verbala test har samma källa. Du läser ett påstående, känner igen det som rimligt och svarar sant, trots att texten inte sa det. Testet är byggt för att utnyttja just den reflexen. Fråga dig hela tiden: står det här i texten, eller är det jag som fyller i?</p>
+  <p>Två saker till avslöjar många fällor. Starka ord som alla, alltid, aldrig, bäst och enbart är ofta starkare än texten. Och en åsikt i texten gör inte påståendet sant: att chefen tycker att metoden är effektiv betyder bara att chefen tycker det.</p>
+  <div class="uppg"><div class="uppghuvud"><h3>Starka ord</h3><span class="niva medel">Medel</span><span class="typ">Alla mot många</span></div><div class="textruta">Många av företagets anställda arbetar hemifrån två dagar i veckan.</div><p>Påstående: "Alla anställda arbetar hemifrån minst en dag i veckan."</p><div class="alttext"><button type="button"><span>A</span>Sant</button><button type="button"><span>B</span>Falskt</button><button type="button"><span>C</span>Går ej att avgöra</button></div><details class="losning"><summary>Visa lösning</summary><div class="inne"><p><b>Rätt svar: C.</b> "Många" säger inget om resten. Texten motsäger inte påståendet, men stödjer det inte heller.</p><p class="regel">Fällan: B, falskt, kräver att texten aktivt säger emot.</p></div></details></div>
+  <div class="uppg"><div class="uppghuvud"><h3>Åsikt och fakta</h3><span class="niva svar">Svår</span><span class="typ">Vem säger vad</span></div><div class="textruta">Enligt HR-chefen har den nya introduktionen gjort att nyanställda kommer in i arbetet snabbare. Introduktionen infördes i januari.</div><p>Påstående: "Mätningar visar att nyanställda kommer in i arbetet snabbare sedan januari."</p><div class="alttext"><button type="button"><span>A</span>Sant</button><button type="button"><span>B</span>Falskt</button><button type="button"><span>C</span>Går ej att avgöra</button></div><details class="losning"><summary>Visa lösning</summary><div class="inne"><p><b>Rätt svar: C.</b> Texten återger HR-chefens bedömning. Den säger inget om några mätningar, så påståendet går utöver texten. Det som är sant är att HR-chefen anser att introduktionen har gjort skillnad.</p></div></details></div>
+</div><aside class="not"><h4>Fällan och uppgifter</h4><p>Dagens fälla och strategi, kortade. Två uppgifter skrivna för sidan, inte ur banken, med lösning bakom knapp. "Åsikt och fakta" är omskriven efter testansvarigs fynd 4 så att bara "går ej att avgöra" håller. Hur SHL:s instruktion behandlar åsikter i texten står i C:s faktakontroll (docs/rapporter/omtag-v3-c-faktakontroll-2026-12-28.md).</p></aside></section>
+<section class="blk"><div class="in">
+<h2>Verbala test hos leverantörerna</h2>
+  <div class="tabwrap"><table><thead><tr><th>Leverantör</th><th>Test</th><th>Tid och antal</th><th>Källa</th></tr></thead><tbody>
+    <tr><td>SHL</td><td>Verify Verbal Reasoning</td><td>Högst 30 frågor på 19 minuter, sant, falskt eller kan inte avgöra (faktablad 2018)</td><td>SHL, faktablad (<a href="https://service.shl.com/docs/Verify_Verbal_Reasoning_Fact_Sheet.pdf">service.shl.com/docs/Verify_Verbal_Reasoning_Fact_Sheet.pdf</a>)</td></tr>
+    <tr><td>Aon, tidigare cut-e</td><td>scales verbal</td><td>49 uppgifter på 12 minuter</td><td>Aon, Prepare for your online assessment (<a href="https://www.aon.com/en/capabilities/talent-and-rewards/prepare-for-your-online-assessment">www.aon.com/en/capabilities/talent-and-rewards/prepare-for-your-online-assessment</a>)</td></tr>
+    <tr><td>Talogy, tidigare Cubiks</td><td>Logiks, verbal del</td><td>Intermediate: 24 frågor på 4 minuter. Advanced: 12 frågor på 8 minuter i det generella testet, 36 frågor på 25 minuter i det verbala</td><td>Talogy, Intermediate (<a href="https://practicetests.cubiks.com/se/kapacitetstest/intermediate">practicetests.cubiks.com/se/kapacitetstest/intermediate</a>); Talogy, Advanced (<a href="https://practicetests.cubiks.com/se/kapacitetstest/advanced">practicetests.cubiks.com/se/kapacitetstest/advanced</a>)</td></tr>
+  </tbody></table></div>
+  <p class="tabkalla">Bara leverantörens egna uppgifter. Raderna från förberedelsesajter (JobTestPrep, Practice4me, TestHQ, Aptitudetests.org) stryks.</p>
+</div><aside class="not"><h4>Leverantörerna</h4><p><b>Belagt av C 28 dec</b> (omtag-v3-c-faktakontroll). Bara rader med leverantörens egen källa står kvar.</p><p>Kenexa, Talent Q och Saville stryks om ingen egen källa finns.</p></aside></section>
+<section class="blk"><div class="in">
+<h2>Vanliga frågor</h2>
+  <div class="faq"><details open><summary>Vad är skillnaden mellan falskt och går ej att avgöra?</summary><p>Falskt kräver att texten aktivt säger emot påståendet. Saknas informationen är svaret går ej att avgöra.</p></details><details><summary>Jag har inte svenska som modersmål. Vad gör jag?</summary><p>Fråga rekryteraren om testet finns på fler språk. Träna läshastighet med bibehållen förståelse, och läs små ord som inte, endast och kan extra noga.</p></details><details><summary>Mäter verbala test ordförråd?</summary><p>Nej, det gör ordförståelsetest. Verbalt resonemang mäter om du drar rätt slutsats av en text. Ordtest finns på <a href="#">ordförståelse test</a>.</p></details></div>
+  <h3>Källor</h3><ul class="kallor"><li>Akavia: Jobbtest, så förbereder du dig</li><li>SHL: Verify Verbal Reasoning Fact Sheet (<a href="https://service.shl.com/docs/Verify_Verbal_Reasoning_Fact_Sheet.pdf">service.shl.com/docs/Verify_Verbal_Reasoning_Fact_Sheet.pdf</a>)</li><li>Aon: Prepare for your online assessment (<a href="https://www.aon.com/en/capabilities/talent-and-rewards/prepare-for-your-online-assessment">www.aon.com/en/capabilities/talent-and-rewards/prepare-for-your-online-assessment</a>)</li><li>Talogy: Logiks (<a href="https://practicetests.cubiks.com/se/kapacitetstest/advanced">practicetests.cubiks.com/se/kapacitetstest/advanced</a>)</li><li>Egen data: jobbcoach.ai, inloggade verbala test</li></ul>
+  <div class="slut"><h3>Träna bort fällan med klocka</h3><p>Grundnivån i verbalt är gratis med konto. Avancerad nivå och expertnivå ingår i Premium, <span class="gul">[pris och kampanjmärkning enligt prisreglerna vid publicering]</span>.</p><a class="kn" href="#">Börja öva gratis</a></div>
+</div><aside class="not"><h4>Frågor, källor, uppmaning 2</h4><p><b>Uppmaning 2 av 2.</b></p></aside></section>
+</main>
+<div class="fot">Skiss v3, 28 december 2026. Inget här är publicerat.</div>
+<script>
+document.querySelector('.knapp-not').addEventListener('click',function(){
+  document.body.classList.toggle('utan-not');
+  this.textContent=document.body.classList.contains('utan-not')?'Visa anteckningar':'Dölj anteckningar';
+});
+document.querySelectorAll('.alt,.alttext').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('label,button');if(!b)return;g.querySelectorAll('label,button').forEach(function(x){x.classList.remove('vald')});b.classList.add('vald');});});
+</script>
+</body></html>

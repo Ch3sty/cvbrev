@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import { OMDIRIGERINGAR_SVEP_A } from "./src/lib/seo/redirects-svep-a";
 import { OMDIRIGERINGAR_SVEP_B } from "./src/lib/seo/redirects-svep-b";
 import { OMDIRIGERINGAR_SVEP_C } from "./src/lib/seo/redirects-svep-c";
+import { OMDIRIGERINGAR_OMTAG_V3 } from "./src/lib/seo/redirects-omtag-v3";
 
 // Korta adresser till länkarna i YouTube-filmernas beskrivningar och fästa
 // kommentarer: jobbcoach.ai/yt/<namn>. De långa adresserna med utm-märkning
@@ -230,6 +231,16 @@ const YOUTUBE_KORTLANKAR = [
 ]
 
 const nextConfig: NextConfig = {
+  // Metadata i head för sökrobotar (teknisk SEO 2026-12-28, punkt 1,
+  // docs/rapporter/teknisk-seo-gemensam-2026-12-28.md). Next strömmar
+  // metadata i body på sidor som läser searchParams, och Google godtar
+  // rel=canonical bara i head. Inställningen ERSÄTTER Nexts standardlista,
+  // så hela listan står här: Googlebot plus HTML_LIMITED_BOT_UA_RE ordagrant
+  // ur node_modules/next/dist/shared/lib/router/utils/html-bots.js i Next
+  // 16.0.7. Skriven som literal, importeras inte från Nexts interna sökväg.
+  // Kontrollera listan mot filen vid varje uppgradering av Next.
+  htmlLimitedBots: /Googlebot|[\w-]+-Google|Google-[\w-]+|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight/i,
+
   // Byggkatalogen går att flytta med NEXT_DIST_DIR. Utan den ligger bygget i
   // .next, precis som förut, och Vercel rör aldrig variabeln. Den finns för
   // att en QA-körning ska kunna bygga i .next-qa utan att slå sönder
@@ -398,6 +409,8 @@ const nextConfig: NextConfig = {
       ...OMDIRIGERINGAR_SVEP_A,
       ...OMDIRIGERINGAR_SVEP_B,
       ...OMDIRIGERINGAR_SVEP_C,
+      // Omtaget av testklustret v3 (docs/plan-omtag-tester-v3-2026-12-28.md, avsnitt 4): sex 301:or.
+      ...OMDIRIGERINGAR_OMTAG_V3,
       // Gästinbjudningarna och den kortkrävande provperioden är borttagna
       // (ägarens beslut 2026-09-22). Adresserna levde i mejl och externa
       // länkar, så de pekas om till prissidan i stället för att ge 404.

@@ -79,7 +79,6 @@ export const FAKTAGRANSKADE: ReadonlySet<string> = new Set([
   'ledarskapsformagor-cv',
   'ljuga-i-cv',
   'logiktest-exempel-med-losningar',
-  'logiktest-tips',
   'logiska-tester',
   'loneansprak-intervju',
   'loneforhandling',

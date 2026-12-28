@@ -97,7 +97,11 @@ describe('artiklarnas schema', () => {
       expect(publisher['@type']).toBe('Organization')
       expect(author['@id']).toBe(ORGANISATION_ID)
       expect(publisher['@id']).toBe(ORGANISATION_ID)
-      expect(author.url).toBe(`${SAJT_URL}/redaktionen`)
+      // Teknisk SEO 2026-12-28, punkt 2: author är en ren referens till noden, publisher bär url och publishingPrinciples.
+      expect(author.url).toBeUndefined()
+      expect(publisher.url).toBe(SAJT_URL)
+      expect(publisher.publishingPrinciples).toBe(`${SAJT_URL}/redaktionen`)
+      expect((publisher.logo as Record<string, unknown>).url).toBe(`${SAJT_URL}/icon.png`)
       expect(JSON.stringify(schema)).not.toContain('"Person"')
     })
   }

@@ -106,6 +106,8 @@ export const PROV3 = {
       const vantar = `${lista} väntar i kontot, förklarad på samma sätt.`
       return variant === 'en' ? vantar : `Den första ser du här ovanför. ${vantar}`
     },
+    /** Omtagets uppmaning 1 på leverantörssidorna (plan v3, 3.2). */
+    provdatumRubrik: 'Spara resultatet och lägg in ditt provdatum',
     knapp: 'Skapa konto gratis',
     knappKort: 'Skapa konto',
     google: 'Fortsätt med Google',

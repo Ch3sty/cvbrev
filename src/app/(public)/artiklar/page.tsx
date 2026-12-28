@@ -53,13 +53,21 @@ export async function generateMetadata({
     ? `${SITE_URL}/artiklar?${canonicalQs}`
     : `${SITE_URL}/artiklar`;
 
-  // Filtrerade vyer (tag eller sida >1) noindexas: de är tunna dubbletter som
+  // Filtrerade vyer (tag eller testtyp) noindexas: de är tunna dubbletter som
   // Google annars flaggar som "duplicate without user-selected canonical" och
   // som kannibaliserar artiklarna. follow:true behålls så länkkraft flödar vidare.
-  const isFiltered = Boolean(tag) || Boolean(testtyp) || (Boolean(page) && page !== '1');
+  // Arkivets sidor 2 och framåt kan indexeras, med egen canonical (teknisk SEO
+  // 2026-12-28, punkt 7). En sida utanför arkivet (page=99) får noindex.
+  const sidnr = page ? Number(page) : 1;
+  const antalSidor = Math.max(1, Math.ceil(getAllPostsMeta().length / ITEMS_PER_PAGE));
+  const ogiltigSida = Boolean(page) && (!Number.isInteger(sidnr) || sidnr < 1 || sidnr > antalSidor || String(sidnr) !== page);
+  const isFiltered = Boolean(tag) || Boolean(testtyp) || ogiltigSida;
+
+  // Sidorna 2 och framåt får sidnumret i title, så att de inte delar title med sida 1.
+  const sidTitle = !isFiltered && sidnr > 1 ? baseTitle.replace(' | jobbcoach.ai', `, sida ${sidnr} | jobbcoach.ai`) : baseTitle;
 
   return {
-    title: baseTitle,
+    title: sidTitle,
     description,
     robots: isFiltered
       ? { index: false, follow: true }

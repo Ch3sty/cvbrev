@@ -1,293 +1,351 @@
 ---
-title: "Matrislogik och abstrakt resonemang: regeltyper, lösta matriser och metod"
-seoTitle: "Matrislogik: abstrakt resonemang och progressiva matriser"
+title: "Matrislogik och Ravens matriser: så fungerar matristest, och reglerna flest missar"
+seoTitle: "Matrislogik och Ravens matriser: regeltyper och lösta test"
 date: "2026-06-17"
-updated: "2026-12-14"
-description: "Matrislogik och abstrakt resonemang förklarat: så är progressiva matriser uppbyggda, regeltyperna med ritade exempel och tre lösta matristest steg för steg."
-author: "Teamet på jobbcoach.ai"
+updated: "2026-12-28"
+granskad: "2026-12-28"
+description: "Matrislogik och Ravens progressiva matriser: regeltyperna med ritade exempel, lösta matristest och vilka regler flest missar på våra egna uppgifter."
+author: "Redaktionen på jobbcoach.ai"
 image: "/images/artiklar/matrislogik-test-guide-v2.webp"
 imageAlt: "Matrislogik med former kring en linje i ett rutnät, bredvid tre råd för testet"
-tags: ["matrislogik", "abstrakt resonemang", "abstrakt resonemang test", "matristest", "progressiva matriser", "abstrakt logik test", "iq test jobb"]
+tags: ["matrislogik", "ravens matriser", "matristest", "abstrakt resonemang", "progressiva matriser", "matriser test", "mönsterigenkänning test"]
 testtyp: logiktest
+mall: omtag
 faq:
-  - question: "Vad är matrislogik?"
-    answer: "Matrislogik är ett test av abstrakt resonemang där du ser ett rutnät av figurer, oftast 3x3, där en ruta är tom. Din uppgift är att räkna ut vilken figur som ska fylla tomrummet utifrån de mönster som styr de övriga rutorna. Akavia beskriver logiska tester som att de bedömer din förmåga att se mönster och dra slutsatser utifrån symboler eller figurer. Det är en av de vanligaste varianterna av logiskt test vid rekrytering."
   - question: "Kan man öva upp sig på matrislogik?"
-    answer: "Ja. Din grundläggande mönsterförmåga ändras inte dramatiskt över en helg, men nästan alla höjer sitt resultat genom att lära sig känna igen de vanligaste regeltyperna och genom att vänja sig vid tidspressen. Akavia konstaterar att logiska tester är värdefulla att öva på just för att du blir mentalt förberedd och förstår hur uppgifterna är uppbyggda. Den största vinsten är att slippa tappa poäng på sådant du kunnat lösa om du inte blivit stressad eller överraskad."
-  - question: "Hur lång tid har man på sig?"
-    answer: "Det varierar, men matristester är nästan alltid tidsbegränsade, ofta med runt en minut per uppgift. Akavia skriver att färdighetstester bland annat bedömer antal rätta svar, antal genomförda uppgifter, prioritering och effektivitet under tidspress. Det betyder att tempo spelar roll, men inte på bekostnad av för många slarvfel. Hur lång tid ett visst test ger står i inbjudan från arbetsgivaren eller hos leverantören."
-  - question: "Är matrislogik samma sak som IQ-test?"
-    answer: "De är besläktade. Akavia skriver att logiska tester påminner om IQ-tester, och båda mäter abstrakt problemlösning oberoende av språk och förkunskaper. Skillnaden är syftet: ett rekryteringstest används för att förutsäga hur du skulle prestera i en specifik roll, inte för att sätta en IQ-siffra på dig."
-  - question: "Var kan jag öva på matriser?"
-    answer: "Mensa Sverige har ett provtest på nätet med 24 matriser på tio minuter, och hos oss kan du göra fem matriser direkt på sidan utan konto. Med ett gratiskonto gör du ett grundnivåtest om dagen under samma tidspress som ett skarpt test, och träning på din nivå, avancerad nivå och expertnivå ingår i Premium. Det viktigaste är att du övar på just matriser och inte bara logik i allmänhet, eftersom formatet är specifikt."
-  - question: "Vad är progressiva matriser?"
-    answer: "Progressiva matriser är formatet där figurer i ett rutnät följer regler och en ruta är tom. Namnet kommer från John C. Ravens test från 1930-talet, där uppgifterna blir svårare, alltså progressiva, ju längre in man kommer. Dagens matristest i rekrytering bygger på samma princip."
+    answer: "Ja, i den meningen att du lär dig känna igen reglerna och hinner fler uppgifter. Det du kan påverka mest är tempot och hur ofta du går i fällorna."
+  - question: "Är matrislogik samma sak som ett IQ-test?"
+    answer: "Formatet är detsamma som i många IQ-test, men ett rekryteringstest jämför dig med en normgrupp för att förutsäga hur du klarar ett arbete. Resultatet anges på en standardiserad skala, som stanine eller C-skalan, inte som en IQ-poäng."
+  - question: "Varför är det alltid rutan längst ned till höger som är tom?"
+    answer: "Det är formatets grund: åtta rutor ger regeln, den nionde testar om du hittat den. I svårare uppgifter kan regeln gå i läsordning genom alla nio rutor."
 ---
 
-<CustomImage src="/images/artiklar/matrislogik-test-guide-v2.webp" alt="Matrislogik med former kring en linje i ett rutnät, bredvid tre råd för testet" priority={true} />
+**Ett matristest visar ett rutnät med nio rutor där en är tom, och du väljer vilken av sex figurer som fattas.** Figurerna följer regler: antal, vridning, spegling, en av varje eller två rutor som läggs ihop. Rekryteringstest med matriser ger oftast runt en minut per uppgift. Formatet heter progressiva matriser och går tillbaka på John C. Ravens test från 1930-talet. Ett matristest kallas också abstrakt resonemang.
 
-<div className="my-8 bg-slate-50 border border-slate-200 rounded-lg p-6"><h2 className="font-bold text-lg mb-3 mt-0">Snabbsvar: hur klarar man ett matrislogik-test?</h2><p className="text-sm text-slate-700 mb-0">Lär dig de vanligaste regeltyperna (antal, rotation, position, fyllning, en av varje och kombinationer) så att du känner igen mönstret snabbt. Läs av svarsalternativen, lös en egenskap i taget och kontrollera ditt svar mot både raden och kolumnen. Och öva med klocka, för de flesta matristest ger dig runt en minut per uppgift.</p></div>
+Källor: Alva Labs hjälpcenter om formatet, Assessio om Matrigma och Akavia om logiska tester. Siffrorna längre ned är våra egna.
 
-Du sitter framför ett rutnät med nio rutor. Åtta är fyllda med figurer som cirklar, trianglar och fyrkanter i olika antal och färger. Den nionde är tom, och du har ungefär en minut på dig att räkna ut vilken av sex svarsalternativ som hör hemma där. Det här är matrislogik, eller abstrakt resonemang som det också kallas, ett av de vanligaste begåvningstesten vid svensk rekrytering, och det går att förbereda sig för.
+## Fem matriser att lösa, utan konto
 
-Den här guiden visar hur matriserna är uppbyggda, vilka regler som styr mönstren, och exakt hur du tränar för att prestera närmare din faktiska förmåga när det gäller.
+Akavia beskriver logiska tester som att de bedömer din förmåga att se mönster och dra slutsatser utifrån symboler eller figurer. Att uppgifterna är abstrakta, utan ord och siffror, är hela poängen. Testet ska mäta problemlösning oberoende av modersmål, utbildning och yrkesspråk. Därför går det inte att plugga till sig, men formatet och tempot går att vänja sig vid.
 
-## Vad matrislogik egentligen mäter
+Provet har samma format som Matrigma och Alva Labs logiktest: rutnät, en tom ruta, sex alternativ. Du svarar direkt på sidan och ser efteråt vilka du fick rätt på.
 
-Akavia beskriver logiska tester som att de bedömer din förmåga att se mönster och dra slutsatser utifrån symboler eller figurer. Just det att uppgifterna är abstrakta, alltså inte bygger på ord eller siffror, är hela poängen. Testet ska mäta ren problemlösning oberoende av ditt modersmål, din utbildning eller hur väl du råkar kunna ämnet.
+<ArtikelProv typ="matris" />
 
-Det är också därför arbetsgivare litar på det. Ett matristest är svårt att plugga sig till på samma sätt som man pluggar fakta, vilket gör det till en relativt rättvis mätare. Men det betyder inte att förberedelse är meningslös, tvärtom. Skillnaden ligger i vad du förbereder: inte fakta, utan mönsterigenkänning och tempo.
+## Var flest tappar: våra matrisuppgifter i siffror [#sa-gick-det-pa-provet]
 
-Akavia liknar logiska tester vid IQ-tester, och släktskapet är verkligt. Båda mäter abstrakt resonemang. Skillnaden är att rekryteringstestet finns för att förutsäga hur du klarar en specifik roll, inte för att ge dig en siffra att skryta med.
+Vi sparar hur det går på varje uppgift i våra inloggade matristest. Därför kan vi visa vilka regler som är svårast, hur lång tid uppgifterna tar och vilket fel folk oftast gör. Siffrorna gäller våra egna uppgifter, inte något leverantörstest. Mediantiden betyder att hälften av svaren gick fortare och hälften långsammare, och den gäller alla nivåer tillsammans, från grundnivån till expertnivån.
 
-## Progressiva matriser: formatet bakom testen
+<figure className="not-prose my-6 rounded-xl border border-slate-200 bg-white p-4">
+<p className="text-3xl font-bold text-slate-900">24 s</p>
+<p className="text-sm text-slate-600">mediantid per matrisuppgift, alla nivåer</p>
+<figcaption className="mt-3 text-[15px] leading-6 text-slate-800">En matrisuppgift tar 24 sekunder i median på jobbcoach.ai, mätt på 5 976 svar i 491 avslutade matristest från 201 inloggade användare mellan 19 oktober 2025 och 27 december 2026.</figcaption>
+<p className="mt-2 text-[13px] leading-5 text-slate-600">Så räknar vi: svar i avslutade matristest av inloggade användare, alla nivåer, 19 oktober 2025 till 27 december 2026. Ägarens och testkontonas svar är borttagna, och de fem mest aktiva användarna står för 95 av de 491 testen. De som övar hos oss är jobbsökande som valt att öva, inte ett normurval, och många har gjort flera test. Siffran säger inget om tidsgränsen i Matrigma, Alva Labs eller något annat leverantörstest.</p>
+</figure>
 
-Formatet kallas progressiva matriser. Namnet kommer från John C. Ravens test från 1930-talet, där figurerna står i ett rutnät, en ruta är tom och uppgifterna blir svårare ju längre in man kommer. Dagens matristest i rekrytering bygger på samma princip, och därför känner du igen formatet oavsett vem som har gjort testet.
-
-I Sverige möter du matriser hos flera testleverantörer, bland dem Assessio, Alva Labs och Aon. Upplägget är detsamma: ett rutnät, ett tomrum, sex eller fler alternativ och en regel att hitta. Tränar du på matriser som format är du förberedd oavsett vems logotyp som sitter i hörnet. Assessios test har en egen genomgång i guiden om [Matrigma](/artiklar/matrigma-test).
-
-Matriserna kallas ofta abstrakt resonemang, eftersom de inte bygger på ord eller siffror. Matrisen är den vanligaste formen, men samma regler styr figurserier, där figurerna står på en rad. Dem går vi igenom i guiden om [logiskt test med figurer](/artiklar/logiskt-test-figurer).
-
-## Så är en matris uppbyggd
-
-Den klassiska formen är ett 3x3-rutnät. Åtta rutor innehåller figurer, den nionde (oftast längst ner till höger) är tom, och du väljer rätt figur bland flera alternativ.
-
-Mönstren löper på tre håll, och det är här tränings-vinsten finns. Du letar efter regeln som styr **raderna** (vänster till höger), regeln som styr **kolumnerna** (uppifrån och ner), och ibland en regel som löper **diagonalt**. När du hittat regeln stämmer ditt svar mot alla riktningar samtidigt.
-
-Felet de flesta gör under tidspress är att fastna vid första bästa regel som verkar stämma på en rad, utan att kontrollera mot kolumnerna. Då väljer man ett alternativ som är "nästan rätt", och nästan rätt ger noll poäng.
-
-## De vanligaste regeltyperna
-
-Nästan alla matriser bygger på en handfull återkommande regler. Leverantörer och övningsmaterial kallar dem lite olika saker, men i praktiken handlar det om samma sju mönster. Lär dig känna igen dem, så löser du de flesta uppgifter snabbare.
+### Andel rätt per regel
 
 <div className="overflow-x-auto my-6">
 <table className="w-full text-sm border-collapse">
+<caption className="sr-only">Andel rätt och mediantid per regel i jobbcoach.ai:s matrisuppgifter, 22 juni till 27 december 2026</caption>
 <thead>
-<tr className="border-b border-slate-300">
-<th className="text-left py-2 pr-4 font-bold">Regeltyp</th>
-<th className="text-left py-2 pr-4 font-bold">Vad du letar efter</th>
-<th className="text-left py-2 font-bold">Exempel</th>
+<tr className="border-b-2 border-slate-300 text-left">
+<th className="py-2 pr-4 font-semibold">Regel</th>
+<th className="py-2 pr-4 font-semibold">Vad som händer</th>
+<th className="py-2 pr-4 font-semibold">Andel rätt</th>
+<th className="py-2 pr-4 font-semibold">Mediantid</th>
+<th className="py-2 pr-4 font-semibold">Svar</th>
+<th className="py-2 pr-4 font-semibold">Test</th>
+<th className="py-2 font-semibold">Personer</th>
 </tr>
 </thead>
 <tbody>
 <tr className="border-b border-slate-200">
-<td className="py-2 pr-4 font-semibold align-top">Antal</td>
-<td className="py-2 pr-4 align-top">Figurerna blir fler eller färre längs raden eller kolumnen.</td>
-<td className="py-2 align-top">Tre prickar, två prickar, en prick.</td>
+<td className="py-2 pr-4 align-top font-semibold">Två rutor läggs ihop</td>
+<td className="py-2 pr-4 align-top">Den tredje rutan bildas av de två första: allt, bara det gemensamma eller bara det som skiljer.</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">47 %</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">59 s</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">726</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">295</td>
+<td className="py-2 align-top whitespace-nowrap">142</td>
 </tr>
 <tr className="border-b border-slate-200">
-<td className="py-2 pr-4 font-semibold align-top">Rotation</td>
-<td className="py-2 pr-4 align-top">Samma figur vrids ett bestämt antal grader per steg.</td>
-<td className="py-2 align-top">En pil pekar uppåt, sedan snett, sedan åt sidan.</td>
+<td className="py-2 pr-4 align-top font-semibold">Figuren speglas</td>
+<td className="py-2 pr-4 align-top">Rutan speglas i en linje, ibland två gånger i rad.</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">50 %</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">56 s</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">269</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">150</td>
+<td className="py-2 align-top whitespace-nowrap">89</td>
 </tr>
 <tr className="border-b border-slate-200">
-<td className="py-2 pr-4 font-semibold align-top">Position</td>
-<td className="py-2 pr-4 align-top">Ett element flyttar sig systematiskt i rutan.</td>
-<td className="py-2 align-top">En punkt vandrar runt hörnen, ett i taget.</td>
+<td className="py-2 pr-4 align-top font-semibold">Vrider sig och byter utseende</td>
+<td className="py-2 pr-4 align-top">Figuren vrider sig och byter samtidigt fyllning, längd eller spets.</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">65 %</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">31 s</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">290</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">181</td>
+<td className="py-2 align-top whitespace-nowrap">107</td>
 </tr>
 <tr className="border-b border-slate-200">
-<td className="py-2 pr-4 font-semibold align-top">Färg och fyllning</td>
-<td className="py-2 pr-4 align-top">Figurer växlar mellan ifyllda, tomma och skuggade.</td>
-<td className="py-2 align-top">Svart, vit, grå, och så om igen.</td>
+<td className="py-2 pr-4 align-top font-semibold">Antalet ökar eller minskar</td>
+<td className="py-2 pr-4 align-top">Antalet växer, minskar eller läggs ihop från ruta till ruta.</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">69 %</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">34 s</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">206</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">140</td>
+<td className="py-2 align-top whitespace-nowrap">94</td>
 </tr>
 <tr className="border-b border-slate-200">
-<td className="py-2 pr-4 font-semibold align-top">Addition och subtraktion</td>
-<td className="py-2 pr-4 align-top">Två rutor kombineras till den tredje, eller en del försvinner.</td>
-<td className="py-2 align-top">Ruta ett plus ruta två lägger ihop sina linjer i ruta tre.</td>
+<td className="py-2 pr-4 align-top font-semibold">Två saker rör sig samtidigt</td>
+<td className="py-2 pr-4 align-top">Två delar flyttar sig var för sig, och du måste följa båda.</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">71 %</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">46 s</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">306</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">175</td>
+<td className="py-2 align-top whitespace-nowrap">91</td>
 </tr>
 <tr className="border-b border-slate-200">
-<td className="py-2 pr-4 font-semibold align-top">Storlek</td>
-<td className="py-2 pr-4 align-top">Figurer växer eller krymper stegvis.</td>
-<td className="py-2 align-top">Liten triangel, mellanstor, stor.</td>
+<td className="py-2 pr-4 align-top font-semibold">Figuren vrider sig</td>
+<td className="py-2 pr-4 align-top">Figuren vrider sig lika mycket för varje ruta.</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">78 %</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">23 s</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">621</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">279</td>
+<td className="py-2 align-top whitespace-nowrap">153</td>
 </tr>
 <tr className="border-b border-slate-200">
-<td className="py-2 pr-4 font-semibold align-top">Form</td>
-<td className="py-2 pr-4 align-top">Själva figuren byts ut i en bestämd ordning.</td>
-<td className="py-2 align-top">Cirkel, kvadrat, triangel som upprepas radvis.</td>
+<td className="py-2 pr-4 align-top font-semibold">Hela mönstret vrider sig</td>
+<td className="py-2 pr-4 align-top">Ett mönster av flera delar vrider sig som en helhet.</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">83 %</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">27 s</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">633</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">254</td>
+<td className="py-2 align-top whitespace-nowrap">130</td>
+</tr>
+<tr className="border-b border-slate-200">
+<td className="py-2 pr-4 align-top font-semibold">Figuren flyttar sig runt kanten</td>
+<td className="py-2 pr-4 align-top">En markering flyttar sig steg för steg mellan fasta platser.</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">84 %</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">19 s</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">557</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">251</td>
+<td className="py-2 align-top whitespace-nowrap">152</td>
+</tr>
+<tr className="border-b border-slate-200">
+<td className="py-2 pr-4 align-top font-semibold">Form och antal, en gång var per rad</td>
+<td className="py-2 pr-4 align-top">Två eller tre saker, som form och antal, varieras var för sig i raderna och kolumnerna.</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">86 %</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">21 s</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">546</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">302</td>
+<td className="py-2 align-top whitespace-nowrap">151</td>
+</tr>
+<tr className="border-b border-slate-200">
+<td className="py-2 pr-4 align-top font-semibold">Varje antal en gång per rad</td>
+<td className="py-2 pr-4 align-top">Varje antal finns en gång i varje rad och en gång i varje kolumn.</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">87 %</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">17 s</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">360</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">222</td>
+<td className="py-2 align-top whitespace-nowrap">138</td>
 </tr>
 <tr>
-<td className="py-2 pr-4 font-semibold align-top">En av varje</td>
-<td className="py-2 pr-4 align-top">Varje rad och kolumn har samma uppsättning, i olika ordning.</td>
-<td className="py-2 align-top">En cirkel, en kvadrat och en triangel i varje rad.</td>
+<td className="py-2 pr-4 align-top font-semibold">Varje form en gång per rad</td>
+<td className="py-2 pr-4 align-top">Varje form, fyllning eller symbol finns en gång i varje rad och kolumn.</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">94 %</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">14 s</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">824</td>
+<td className="py-2 pr-4 align-top whitespace-nowrap">288</td>
+<td className="py-2 align-top whitespace-nowrap">154</td>
 </tr>
 </tbody>
 </table>
 </div>
 
-**Antal** är ofta den enklaste regeln att se och den du bör kolla först. Räkna helt enkelt elementen i varje ruta och leta efter en jämn ökning eller minskning.
+Överlagring är den regel flest missar på jobbcoach.ai: 47 procent rätt på 726 svar från 142 personer, med en mediantid på 59 sekunder. Det är också den regel som tar längst tid. Lättast är regeln där varje form finns en gång per rad, med 94 procent rätt och 14 sekunder i median.
 
-**Rotation** lurar många eftersom hjärnan har svårt att hålla isär medurs och moturs under stress. Bestäm tidigt åt vilket håll och hur många grader varje steg innebär, så blir den sista rutan självklar.
+Så räknar vi: andel rätt och mediantid per uppgift i våra egna matrisuppgifter, alla nivåer, 5 338 svar från inloggade användare, 22 juni till 27 december 2026. Ett test innehåller uppgifter från flera regler, så samma test kan räknas i flera rader. Varje regel har minst 30 avslutade test, och de fem mest aktiva användarna står för högst 32 procent av testen i någon rad. Ägarens och testkontonas svar är borttagna. De som övar hos oss är självvalda jobbsökande, inget normurval, och siffrorna säger inget om Matrigma, Alva Labs eller något annat leverantörstest.
 
-**Position och rörelse** handlar om var ett element befinner sig, inte hur det ser ut. Här är knepet att följa ett enda element genom de åtta fyllda rutorna och se vart det är på väg.
+### Fällan i speglingen och vridningen
 
-**Färg, fyllning och storlek** är de regler som testkonstruktörerna gärna använder som en andra, dold regel ovanpå en första. Du har löst antalet, känner dig nöjd, och missar att figurerna samtidigt bytte fyllning.
+När någon svarar fel väljer de ofta samma felaktiga alternativ. Tydligast är det i speglingen. Det vanligaste felet på speglingsuppgifterna är att vrida figuren i stället för att spegla den: 39 procent av de 129 felsvaren, från 41 test och 34 personer. Näst vanligast är att spegla i fel linje, och de två felen står tillsammans för två tredjedelar av alla fel i regeln. Kontrollera därför alltid om figuren har bytt sida, inte bara om den har vridits.
 
-**Addition och subtraktion** är den klurigaste familjen. Tänk på de två första rutorna i en rad som pusselbitar som tillsammans bildar den tredje, ofta genom att deras linjer läggs ovanpå varandra eller tar ut varandra.
+I uppgifterna där hela mönstret vrider sig är de flesta fel ett steg för långt eller åt fel håll. För övriga regler är felen för spridda för att ett enskilt alternativ ska sticka ut, så där visar vi inga siffror.
 
-**En av varje** är den regel som syns minst när man letar efter förändring, eftersom inget växer eller vrids. Fråga dig i stället vad som redan finns i raden och kolumnen, och vad som saknas.
-
-I svårare matriser kombineras flera av de här reglerna samtidigt, till exempel att en figur både roterar och byter färg medan antalet ökar. Knepet är att isolera en egenskap i taget: bestäm först vad som händer med antalet, sedan med rotationen, sedan med färgen. Att försöka se hela mönstret på en gång är där hjärnan kör fast.
+Så räknar vi: vilket felaktigt alternativ som valdes, grupperat efter vilket misstag alternativet bygger på, i jobbcoach.ai:s egna matrisuppgifter från inloggade användare, 22 juni till 27 december 2026. Svar där tiden gick ut utan att något alternativ valdes räknas inte. Självvalda jobbsökande, inget normurval.
 
 ## Tre matriser, lösta steg för steg
 
-Försök själv först. Lösningen fäller du ut under varje uppgift.
+Den klassiska matrisen är ett rutnät med tre gånger tre rutor. Åtta är fyllda, den nionde är tom, och regeln går i raderna från vänster till höger och i kolumnerna uppifrån och ned. När du har hittat regeln ska ditt svar stämma i båda riktningarna samtidigt.
+
+Nästan alla matriser bygger på en handfull återkommande regler:
+
+- **Antal.** Figurerna blir fler eller färre längs raden.
+- **Vridning.** Samma figur vrids lika mycket för varje steg.
+- **Läge.** Ett element flyttar sig systematiskt i rutan.
+- **Fyllning och storlek.** Figurer växlar mellan ifyllda och tomma, eller växer och krymper.
+- **En av varje.** Varje rad och kolumn har samma uppsättning, i olika ordning.
+- **Rutor som läggs ihop.** Den tredje rutan bildas av de två första, med allt, bara det gemensamma eller bara det som skiljer.
+
+I svårare matriser verkar två regler samtidigt, till exempel att en figur vrids medan antalet ökar. Antal är oftast lättast att se och den regel du bör kolla först. Fyllning och storlek används gärna som en andra, dold regel ovanpå den första, och en av varje är svårast att upptäcka eftersom inget växer eller vrids. Där frågar du dig i stället vad som redan finns i raden, och vad som saknas.
+
+Försök själv först. Lösningen ligger under varje uppgift, och varje matris visar en regel i praktiken.
 
 ### Matris 1: en av varje, med antal
 
+*Regel: varje antal en gång per rad.*
+
 <MatrisUppgift id="matrislogik-u1" />
 
-<details className="my-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
-<summary className="cursor-pointer font-semibold">Visa lösning</summary>
+<VisaLosning>
 
 **Rätt svar: B.**
 
 <MatrisFacit id="matrislogik-u1" />
 
-Räkna strecken. Rad ett har fyra, tre och två. Rad två har tre, två och fyra. Inget växer jämnt, men varje rad har en figur med två, en med tre och en med fyra streck. Rad tre har två och fyra, så det som saknas är tre. Kontrollera mot kolumnen: tredje kolumnen har två och fyra, och saknar också tre. Strecken sitter alltid på samma platser, så svaret är tre streck mot tolv, tre och sex.
+Räkna strecken. Rad ett har fyra, tre och två. Rad två har tre, två och fyra. Inget växer jämnt, men varje rad har en figur med två, en med tre och en med fyra streck. Rad tre har två och fyra, så det som saknas är tre. Kontrollera mot kolumnen: tredje kolumnen har två och fyra och saknar också tre. Strecken sitter alltid på samma platser, så svaret är tre streck mot tolv, tre och sex.
 
 A och C har ett antal som redan finns i raden. D och E har fem och ett streck, som inte finns någonstans i matrisen. F har tre streck men på andra platser.
 
-</details>
+</VisaLosning>
 
 ### Matris 2: grundformerna
 
+*Regel: varje form en gång per rad.*
+
 <MatrisUppgift id="matrislogik-u2" />
 
-<details className="my-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
-<summary className="cursor-pointer font-semibold">Visa lösning</summary>
+<VisaLosning>
 
 **Rätt svar: D.**
 
 <MatrisFacit id="matrislogik-u2" />
 
-Samma regel med former: varje rad och kolumn har en kvadrat, en triangel och en cirkel. Rad tre har cirkel och kvadrat, så triangeln saknas, och tredje kolumnen bekräftar det. Alla figurer är ofyllda och har en prick, så det följer med.
+Varje rad och kolumn har en kvadrat, en triangel och en cirkel. Rad tre har cirkel och kvadrat, så triangeln saknas, och tredje kolumnen bekräftar det. Alla figurer är ofyllda och har en prick, så det följer med.
 
-A och B finns redan i raden. C är en romb, som inte finns i matrisen. E har plustecken i stället för prick, och F är fylld. Det är typiska alternativ: rätt form, men en andra egenskap bryter.
+A och B finns redan i raden. C är en romb, som inte finns i matrisen. E har plustecken i stället för prick, och F är fylld. Rätt form, men en andra egenskap bryter. Så är de flesta felalternativ byggda.
 
-</details>
+</VisaLosning>
 
 ### Matris 3: två regler i läsordning
 
+*Regel: två saker rör sig samtidigt.*
+
 <MatrisUppgift id="matrislogik-u3" />
 
-<details className="my-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
-<summary className="cursor-pointer font-semibold">Visa lösning</summary>
+<VisaLosning>
 
 **Rätt svar: F.**
 
 <MatrisFacit id="matrislogik-u3" />
 
-Två saker ändras. Följ först **sidan**: läs rutorna i läsordning, rad för rad, så växlar kvadraten mellan ovanför och under linjen varje gång. Den åttonde rutan är under, så den nionde ska vara ovanför. Följ sedan **läget**: i varje rad flyttar kvadraten ett steg åt höger, och kommer den till kanten börjar den om från vänster. Rad tre går vänster, mitten, alltså höger härnäst.
+Två saker ändras. Följ först **sidan**: läs rutorna i läsordning, rad för rad, så växlar kvadraten mellan ovanför och under linjen varje gång. Den åttonde rutan är under, så den nionde ska vara ovanför. Följ sedan **läget**: i varje rad flyttar kvadraten ett steg åt höger, och når den kanten börjar den om från vänster. Rad tre går vänster, mitten, alltså höger härnäst.
 
-Svaret är kvadraten till höger, ovanför linjen. A har inte flyttat, B har flyttat åt fel håll, C och D har inte bytt sida, och E har en cirkel som inte finns någon annanstans.
+A har inte flyttat, B har flyttat åt fel håll, C och D har inte bytt sida, och E har en cirkel som inte finns någon annanstans.
 
-</details>
+</VisaLosning>
 
-Vill du testa om du klarar samma resonemang under tidspress kan du [öva på liknande uppgifter gratis](/verktyg/rekryteringstester) och se ditt resultat direkt.
+Fler lösta uppgifter, också i andra format än matriser, finns i [logiktest exempel med facit](/artiklar/logiktest-exempel-med-losningar). Tio egna matriser med facit finns i [Matrigma-exempel med facit](/artiklar/matrigma-test#matrigma-exempel-med-facit).
 
-Fler matriser och figurserier med lösning steg för steg finns i [logiktest med exempel och lösningar](/artiklar/logiktest-exempel-med-losningar).
+## Ravens progressiva matriser: formatet bakom testen [#progressiva-matriser-formatet-bakom-testen]
 
-## Strategin som höjer ditt resultat
+Matristestet har en upphovsman. Den brittiske psykologen John C. Raven gav ut sina progressiva matriser 1938, och namnet beskriver idén: uppgifterna blir svårare, progressivt, ju längre in i testet du kommer. Varje uppgift är ett mönster där en del saknas, och du väljer den bit som fullbordar det.
 
-Den bästa strategin är att läsa av svarsalternativen, lösa en regel i taget och alltid kontrollera mot två riktningar. Tempo och precision drar åt olika håll, och matristestet är byggt för att tvinga fram en balans, ofta med runt en minut per uppgift. Här är arbetssättet som fungerar.
+Ravens test, som det ofta kallas, säljs i dag av Pearson i flera former. Standard Progressive Matrices (SPM och SPM Plus) anger Pearson för åldern 6 år och uppåt. Till sortimentet hör också Advanced Progressive Matrices (APM) och Coloured Progressive Matrices (CPM).
 
-**Skanna svarsalternativen först.** De är ofta utformade för att lura. Två alternativ kan skilja sig bara på en detalj, som färgen på en enda figur. När du vet vad alternativen varierar på vet du vad du ska leta efter i mönstret.
+Dagens matristest i rekrytering, som Matrigma och Alva Labs logiktest, bygger på samma princip: ett rutnät, en tom ruta och regler som går i rader och kolumner. De är inte Ravens test, och våra uppgifter är det inte heller. Vi har byggt våra matriser själva, och siffrorna ovan gäller dem. Den som letar efter ett test i Ravens matriser för att öva inför en rekrytering tränar alltså på formatet, inte på ett bestämt test. Det är också det goda beskedet. Eftersom principen är densamma känner du igen uppgifterna oavsett vems logotyp som sitter i hörnet, och det du lär dig på en sorts matriser följer med till nästa.
 
-**Ta en egenskap i taget.** Antal, sedan rotation, sedan färg, sedan position. Eliminera alternativ för varje regel du löser. Ofta återstår bara ett alternativ innan du ens kollat alla regler.
+## Vilka test använder matriser? [#vem-moter-matrislogik-och-nar]
 
-**Gissa kvalificerat på det du fastnar på.** Eftersom testet sällan straffar fel svar hårdare än uteblivna svar, och eftersom du sällan hinner med allt, är det oftast bättre att eliminera de omöjliga alternativen och gissa bland resten än att lägga två minuter på en enda fråga. Akavia skriver att färdighetstester bland annat bedömer både antal rätta svar och antal genomförda uppgifter.
+Matriser är ett test i mönsterigenkänning utan ord och siffror, och därför finns de hos flera leverantörer. På engelska kallas formatet ofta abstract reasoning, eller bara abstract test.
 
-**Håll tempot jämnt.** Fastnar du mer än cirka en minut på en fråga, markera ett kvalificerat svar och gå vidare. En obesvarad fråga i slutet är dyrare än en snabb gissning i mitten.
+<div className="overflow-x-auto my-6">
+<table className="w-full text-sm border-collapse">
+<thead>
+<tr className="border-b-2 border-slate-300 text-left">
+<th className="py-2 pr-4 font-semibold">Test</th>
+<th className="py-2 pr-4 font-semibold">Leverantör</th>
+<th className="py-2 pr-4 font-semibold">Matriser i testet</th>
+<th className="py-2 font-semibold">Källa</th>
+</tr>
+</thead>
+<tbody>
+<tr className="border-b border-slate-200">
+<td className="py-2 pr-4 align-top"><a href="/artiklar/matrigma-test">Matrigma</a></td>
+<td className="py-2 pr-4 align-top">Assessio</td>
+<td className="py-2 pr-4 align-top">Hela testet är matriser, i en klassisk och en adaptiv version</td>
+<td className="py-2 align-top"><a href="https://helpcenter2.assessio.com/matrigma">Assessio</a></td>
+</tr>
+<tr className="border-b border-slate-200">
+<td className="py-2 pr-4 align-top"><a href="/artiklar/alva-labs-logiktest">Alva Labs logiktest</a></td>
+<td className="py-2 pr-4 align-top">Alva Labs</td>
+<td className="py-2 pr-4 align-top">3x3-rutnät, sex alternativ, mönster i rader och kolumner, aldrig diagonalt</td>
+<td className="py-2 align-top"><a href="https://help.alvalabs.io/en/articles/3135413-how-alva-s-logic-test-work">Alva Labs hjälpcenter</a></td>
+</tr>
+<tr className="border-b border-slate-200">
+<td className="py-2 pr-4 align-top"><a href="/artiklar/aon-cut-e-test">Aon-test</a></td>
+<td className="py-2 pr-4 align-top">Aon</td>
+<td className="py-2 pr-4 align-top">Matriser förekommer bland Aons logiktest</td>
+<td className="py-2 align-top"><a href="https://www.aon.com/en/capabilities/talent-and-rewards/prepare-for-your-online-assessment">Aon</a></td>
+</tr>
+<tr>
+<td className="py-2 pr-4 align-top">Mensa Sveriges provtest</td>
+<td className="py-2 pr-4 align-top">Mensa Sverige</td>
+<td className="py-2 pr-4 align-top">24 matriser på tio minuter</td>
+<td className="py-2 align-top"><a href="https://mensa.se/intelligenstest/provtest/">Mensa Sverige</a></td>
+</tr>
+</tbody>
+</table>
+</div>
 
-## Så tränar du inför testet
+Det du lär dig här gäller alla fyra. Det som skiljer testen åt är tempot. Adaptive Matrigma tar 12 minuter och anpassar svårigheten efter dina svar, medan den klassiska versionen tar 40 minuter. Alvas logiktest har 20 uppgifter med högst två minuter per uppgift. Mensas provtest ger 24 matriser på tio minuter, alltså runt 25 sekunder per matris. Mer om tid, antal uppgifter och skala står på respektive testsida.
 
-Förberedelsen ska efterlikna det skarpa läget, annars bygger du en falsk trygghet.
+Manpower skriver att logiska tester är särskilt värdefulla vid tjänster där analytisk förmåga och problemlösning är viktiga, till exempel inom ekonomi, teknik, IT och ledarskap, och nämner även traineeprogram. Testet kommer ofta tidigt i processen, före intervjun, eftersom det är ett snabbt sätt att gallra i en stor grupp sökande.
 
-<Traningsfilm />
+## Tekniken som gäller just matriser [#strategin-som-hojer-ditt-resultat]
 
-**Öva på rätt format.** Ska du göra ett matristest, träna på matriser, inte på numeriska eller verbala uppgifter. Akavia är tydlig med att värdet i att öva ligger i att förstå hur just den testtypen är uppbyggd. Mönsterkänsla från en testtyp överförs bara delvis till en annan.
+**Läs alternativen först.** Två alternativ skiljer sig ofta på en enda detalj, som fyllningen i en figur. När du vet vad alternativen varierar på vet du vad du ska leta efter i mönstret.
 
-**Träna med timer.** Det här är det som de flesta hoppar över och sedan ångrar. Tidspressen är en del av testet, och Akavia påminner om att det är normalt att känna sig stressad och att alla kandidater har samma villkor. Att lösa matriser i lugn och ro säger ingenting om hur du presterar med klockan tickande.
+**En egenskap i taget.** Antal, sedan vridning, sedan fyllning, sedan läge. Stryk alternativ för varje regel du löst. Ofta är bara ett kvar innan du kollat alla.
 
-**Gå igenom dina fel.** Den verkliga inlärningen sker när du förstår varför du valde fel. Var det en regel du missade, eller stressade du fram ett svar? Mönstret i dina misstag säger dig vad du ska träna mer på.
+**Kontrollera mot kolumnen.** En regel som stämmer på en rad men inte i kolumnen är fel regel. Det är så "nästan rätt"-alternativen fångar den som har bråttom.
 
-**Välj rätt tillfälle.** Du har oftast några dagar på dig att genomföra ett skarpt test. Akavias råd gäller även här: avsätt gott om tid, sitt ostört, stäng av notiser och välj den tid på dygnet då du är som skarpast.
+**När två rutor läggs ihop, pröva tre varianter.** Allt följer med, bara det gemensamma blir kvar, eller bara det som skiljer. Pröva alla tre på första raden innan du väljer. Det är regeln som tar längst tid hos oss, och den du tjänar mest på att känna igen.
 
-<ArtikelProv typ="matris" />
+**Håll tempot jämnt.** Fastnar du mer än ungefär en minut, välj det alternativ du tror mest på och gå vidare. Akavia skriver att färdighetstester bland annat bedömer både antal rätta svar och antal genomförda uppgifter. En obesvarad uppgift i slutet kostar mer än en snabb gissning i mitten.
 
-Fler matriser utan konto finns hos Mensa Sverige, vars provtest har 24 matriser på tio minuter och ger ett ungefärligt resultat direkt.
+### Öva matriser med klocka, varje dag
 
-Tio egna matriser med lösning och utpekad fälla finns i [Matrigma-exempel med facit](/artiklar/matrigma-exempel-med-facit).
+Mönsterkänsla från en testtyp följer bara delvis med till en annan. Ska du göra ett matristest, öva på matriser och inte på logik i allmänhet. Börja utan klocka tills du känner igen reglerna ovan, och lägg sedan på tiden. Att lösa matriser i lugn och ro säger lite om hur det går när klockan tickar.
 
-Vill du träna under realistiska förhållanden har vi byggt ett [verktyg för rekryteringstester](/verktyg/rekryteringstester) där du börjar öva på matrislogik gratis med ett grundnivåtest om dagen, med samma tidspress som ett skarpt test. Träning på din nivå, avancerad nivå och expertnivå ingår i Premium. Du ser ditt resultat direkt och kan repetera tills formatet sitter i ryggmärgen.
+Gå igenom varje fel efteråt. Var det en regel du missade, eller stressade du fram ett svar? Mönstret i dina misstag visar vad du ska öva mer på. Några matriser om dagen gör mer än många matriser kvällen före.
 
-## Så gick det på provet
-
-<ProvUtfall />
-
-## Vanliga misstag
-
-**Att jaga första regeln.** Du ser att antalet ökar på första raden och väljer direkt. Men kolumnerna följde en annan regel, och ditt svar var nästan rätt. Kontrollera alltid mot minst två riktningar.
-
-**Att inte titta på alternativen.** Mönstret kan kännas tvetydigt tills du ser att bara ett alternativ ens är möjligt. Alternativen är en del av ledtråden.
-
-**Att fastna.** En enda klurig fråga kan äta upp tid för tre lätta längre fram. Disciplinen att gå vidare är ofta värd fler poäng än ihärdigheten att lösa.
-
-**Att aldrig ha tränat med klocka.** Du kan vara grym på matriser i soffan och ändå underprestera när tidspressen slår till. Träna alltid med timer.
-
-## Vem möter matrislogik, och när?
-
-Matristester dyker upp i ett brett spann av rekryteringar, och de är vanligast hos större arbetsgivare som rekryterar många och behöver ett objektivt första filter. Manpower skriver att logiska tester är särskilt värdefulla vid tjänster där analytisk förmåga och problemlösning är viktiga, till exempel inom ekonomi, teknik, IT och ledarskap, och nämner även traineeprogram. I praktiken möter du matrislogik oftast hos konsultbolag, banker, myndigheter, teknikföretag och i de stora trainee-programmen, ibland direkt efter den första ansökan och före intervjun.
-
-Att formatet känns frånkopplat från jobbet är själva poängen. En ekonomiassistent, en systemutvecklare och en blivande chef ska kunna bedömas på samma abstrakta problemlösning, oberoende av yrkesspråk och förkunskaper. Just därför hamnar testet tidigt i processen: det är ett snabbt, billigt och språkoberoende sätt att gallra i en stor sökandeskara.
-
-Det betyder att matristestet ofta är det som avgör om du över huvud taget får träffa en människa. Just därför är det värt att ta på allvar trots att det känns abstrakt och frånkopplat från själva jobbet. Ett starkt resultat här är biljetten vidare, ett svagt kan stoppa en annars stark ansökan innan någon läst ditt CV ordentligt.
-
-Du får i regel besked i förväg om att ett test ingår, och oftast några dagar på dig att genomföra det. Använd den tiden till att träna på rätt format, inte till att oroa dig. En kandidat som sett hundra matriser innan den skarpa går in lugnare och presterar närmare sin verkliga förmåga än en som möter formatet för första gången under press.
-
-## Testet är ett steg, inte hela resan
-
-Hur viktigt matristestet än känns är det sällan ensamt avgörande. En seriös arbetsgivare väger samman testresultat, intervju och erfarenhet. Ett starkt resultat öppnar dörrar, men du bedöms på helheten.
-
-Vill du förstå hur matrislogik passar in bland de andra testtyperna, läs vår [översikt över rekryteringstester](/verktyg/rekryteringstester). Möter du flera testdelar samtidigt har vi separata guider till [numeriska test](/artiklar/numeriskt-test-guide), [verbala test](/artiklar/verbalt-test-guide) och [rotationstest](/artiklar/rotation-test-guide). Ska du snart på intervju efter testet har vi också en [guide till arbetsintervjun](/artiklar/arbetsintervju-guide) och konkreta tips för att [hantera nervositeten](/artiklar/nervos-infor-intervju-tips).
-
-Och vill du gå in i testet med formatet i fingerspetsarna, [träna på matrislogik gratis](/verktyg/rekryteringstester) först.
-
-**Mer om rekryteringstester:**
-- [Logiska tester vid rekrytering: alla testtyper och hur du övar](/artiklar/logiska-tester)
-- [Rekryteringstester: öva gratis på alla testtyper](/verktyg/rekryteringstester)
-- [Prova ett rekryteringstest utan konto](/verktyg/rekryteringstester/prova)
-
----
-
-*Källor: [Akavia: Jobbtest – så förbereder du dig](https://www.akavia.se/rad-och-stod/soka-jobb/anstallningsintervju/jobbtest/), [Assessio: For candidates and students](https://assessio.com/candidates-students/), [Assessio hjälpcenter: Matrigma](https://helpcenter2.assessio.com/matrigma), [Matrigma Technical Manual 2017](https://helpcenter2.assessio.com/hubfs/Matrigma_TechManual-2017-1.pdf) och [Manpower: Logiktest vid rekrytering](https://www.manpower.se/sv/blogg/arbetsgivare/vanliga-logiska-tester-vid-rekrytering) och [Mensa Sverige: Provtest](https://mensa.se/intelligenstest/provtest/), läst 2026-12-14.*
-
-{ /* ---------- FAQ-SEKTION START (Visuell del) ---------- */ }
 <FAQContainer>
 
-  <FAQItem question="Vad är matrislogik?">
-    Matrislogik är ett test av abstrakt resonemang där du ser ett rutnät av figurer, oftast 3x3, där en ruta är tom. Din uppgift är att räkna ut vilken figur som ska fylla tomrummet utifrån de mönster som styr de övriga rutorna. Akavia beskriver logiska tester som att de bedömer din förmåga att se mönster och dra slutsatser utifrån symboler eller figurer. Det är en av de vanligaste varianterna av logiskt test vid rekrytering.
-  </FAQItem>
-
   <FAQItem question="Kan man öva upp sig på matrislogik?">
-    Ja. Din grundläggande mönsterförmåga ändras inte dramatiskt över en helg, men nästan alla höjer sitt resultat genom att lära sig känna igen de vanligaste regeltyperna och genom att vänja sig vid tidspressen. Akavia konstaterar att logiska tester är värdefulla att öva på just för att du blir mentalt förberedd och förstår hur uppgifterna är uppbyggda. Den största vinsten är att slippa tappa poäng på sådant du kunnat lösa om du inte blivit stressad eller överraskad.
+    Ja, i den meningen att du lär dig känna igen reglerna och hinner fler uppgifter. Det du kan påverka mest är tempot och hur ofta du går i fällorna.
   </FAQItem>
 
-  <FAQItem question="Hur lång tid har man på sig?">
-    Det varierar, men matristester är nästan alltid tidsbegränsade, ofta med runt en minut per uppgift. Akavia skriver att färdighetstester bland annat bedömer antal rätta svar, antal genomförda uppgifter, prioritering och effektivitet under tidspress. Det betyder att tempo spelar roll, men inte på bekostnad av för många slarvfel. Hur lång tid ett visst test ger står i inbjudan från arbetsgivaren eller hos leverantören.
+  <FAQItem question="Är matrislogik samma sak som ett IQ-test?">
+    Formatet är detsamma som i många IQ-test, men ett rekryteringstest jämför dig med en normgrupp för att förutsäga hur du klarar ett arbete. Resultatet anges på en standardiserad skala, som stanine eller C-skalan, inte som en IQ-poäng. Hur skalan läses förklarar vi i <a href="/artiklar/stanine-testresultat">stanine och testresultat</a>.
   </FAQItem>
 
-  <FAQItem question="Är matrislogik samma sak som IQ-test?">
-    De är besläktade. Akavia skriver att logiska tester påminner om IQ-tester, och båda mäter abstrakt problemlösning oberoende av språk och förkunskaper. Skillnaden är syftet: ett rekryteringstest används för att förutsäga hur du skulle prestera i en specifik roll, inte för att sätta en IQ-siffra på dig.
-  </FAQItem>
-
-  <FAQItem question="Var kan jag öva på matriser?">
-    Mensa Sverige har ett provtest på nätet med 24 matriser på tio minuter, och hos oss kan du göra fem matriser direkt på sidan utan konto. Med ett gratiskonto gör du ett grundnivåtest om dagen under samma tidspress som ett skarpt test, och träning på din nivå, avancerad nivå och expertnivå ingår i Premium. Det viktigaste är att du övar på just matriser och inte bara logik i allmänhet, eftersom formatet är specifikt.
-  </FAQItem>
-
-  <FAQItem question="Vad är progressiva matriser?">
-    Progressiva matriser är formatet där figurer i ett rutnät följer regler och en ruta är tom. Namnet kommer från John C. Ravens test från 1930-talet, där uppgifterna blir svårare, alltså progressiva, ju längre in man kommer. Dagens matristest i rekrytering bygger på samma princip.
+  <FAQItem question="Varför är det alltid rutan längst ned till höger som är tom?">
+    Det är formatets grund: åtta rutor ger regeln, den nionde testar om du hittat den. I svårare uppgifter kan regeln gå i läsordning genom alla nio rutor, som i matris 3 ovan.
   </FAQItem>
 
 </FAQContainer>
-{/* ---------- FAQ-SEKTION SLUT ---------- */}
+
+### Källor
+
+- Alva Labs hjälpcenter: [How Alva's logic test works](https://help.alvalabs.io/en/articles/3135413-how-alva-s-logic-test-work)
+- Assessio: [Matrigma, hjälpcenter](https://helpcenter2.assessio.com/matrigma)
+- Akavia: [Jobbtest, så förbereder du dig](https://www.akavia.se/rad-och-stod/soka-jobb/anstallningsintervju/jobbtest/)
+- Aon: [Prepare for your online assessment](https://www.aon.com/en/capabilities/talent-and-rewards/prepare-for-your-online-assessment)
+- Mensa Sverige: [Provtest](https://mensa.se/intelligenstest/provtest/)
+- Assessio: [For candidates and students](https://assessio.com/candidates-students/)
+- Manpower: [Logiktest vid rekrytering](https://www.manpower.se/sv/blogg/arbetsgivare/vanliga-logiska-tester-vid-rekrytering)
+- Lancaster University: [Raven's Progressive Matrices](https://www.lancaster.ac.uk/fas/psych/glossary/raven-s_progressive_matrices/)
+- Pearson: [Raven's Standard Progressive Matrices (SPM och SPM Plus)](https://www.pearsonassessments.com/store/usassessments/en/p/raven-s-standard-progressive-matrices-spm-and-raven-s-standard-progressive-matrices-plus/100000504)
+- Egen data: jobbcoach.ai, inloggade matristest 19 oktober 2025 till 27 december 2026 (mediantid) och 22 juni till 27 december 2026 (andel rätt och fel per regel)

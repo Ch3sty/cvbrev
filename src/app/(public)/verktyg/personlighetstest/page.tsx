@@ -133,6 +133,15 @@ const FAQ = [
     q: 'Vilken modell bygger testet på?',
     a: 'Femfaktormodellen, även kallad Big Five. Det är samma modell som MAP från Assessio och de flesta personlighetstest i svensk rekrytering bygger på. Faktorerna är samvetsgrannhet, utåtriktning, stabilitet, vänlighet och öppenhet.',
   },
+  // Tillägg, omtaget v3 (plan 5.3 punkt 3, skiss a3): efter modellfrågan, så att de står ihop.
+  {
+    q: 'Är Big Five samma sak som femfaktormodellen?',
+    a: 'Ja. Big Five är det engelska namnet och femfaktormodellen det svenska. Båda syftar på samma fem faktorer: öppenhet, samvetsgrannhet, utåtriktning, vänlighet och känslomässig stabilitet.',
+  },
+  {
+    q: 'Vad står OCEAN för?',
+    a: 'Det är begynnelsebokstäverna i de engelska namnen på de fem faktorerna: Openness (öppenhet), Conscientiousness (samvetsgrannhet), Extraversion (utåtriktning), Agreeableness (vänlighet) och Neuroticism, som vi visar vänd som känslomässig stabilitet.',
+  },
   {
     q: 'Räcker tjugo påståenden för en profil?',
     // F12
@@ -1342,6 +1351,17 @@ export default function PersonlighetstestSida() {
                 rekrytering är hur profilen möter det rollen kräver.
               </p>
             </div>
+            {/* Tillägg, omtaget v3 (plan 5.3, skiss a3): H3 ovanför listan som redan fanns. */}
+            <div className="pt-staplad">
+              <h3 className="p3-h3">Femfaktormodellen: de fem faktorerna</h3>
+              <p className="p3-text">
+                Modellen kallas ofta{' '}
+                <a href="https://openpress.usask.ca/introductiontopsychology/?p=867" rel="noopener" target="_blank">
+                  OCEAN
+                </a>
+                , efter begynnelsebokstäverna i de engelska namnen.
+              </p>
+            </div>
             <ul className="pt-fem">
               {BIG_FIVE.map((f) => (
                 <li key={f.namn}>
@@ -1371,12 +1391,32 @@ export default function PersonlighetstestSida() {
                 <IpipBild />
               </div>
               <div className="pt-staplad">
+                {/* Tillägg, omtaget v3 (plan 5.3, skiss a3). */}
+                <h3 className="p3-h3">Big Five-test på svenska: därför IPIP</h3>
+                <p className="p3-text">
+                  Ett Big Five-test på svenska behöver påståenden som mäter samma sak som i forskningen. Därför har vi inte skrivit egna påståenden till
+                  hela testet. Vi har översatt påståenden ur International Personality Item Pool (IPIP), en samling för femfaktormodellen som forskare får
+                  använda fritt. Översättningen är vår egen, och provets tjugo påståenden är skrivna för arbetslivet.
+                </p>
                 <p className="p3-text">
                   Påståendena i hela testet och i det fördjupade testet kommer från{' '}
                   <a href="https://ipip.ori.org/" rel="noopener" target="_blank">
                     International Personality Item Pool (IPIP)
                   </a>
                   , en samling påståenden för femfaktormodellen som är fri att använda för forskning, översatt till svenska av oss.
+                </p>
+                {/* Tillägg, omtaget v3 (plan 5.3 punkt 4, belagt 28 dec). */}
+                <p className="p3-text">
+                  <b>NEO-PI och HEXACO.</b>{' '}
+                  <a href="https://www.parinc.com/products/NEO-PI-3" rel="noopener" target="_blank">
+                    NEO-PI-3
+                  </a>{' '}
+                  är Paul Costa och Robert McCraes test på femfaktormodellen. Det ges ut av förlaget PAR och mäter de fem domänerna med 30 underskalor.{' '}
+                  <a href="https://hexaco.org/" rel="noopener" target="_blank">
+                    HEXACO
+                  </a>
+                  , som Kibeom Lee och Michael Ashton har tagit fram, har sex dimensioner: de fem bekanta och en sjätte, ärlighet och ödmjukhet. Vårt test
+                  håller sig till de fem.
                 </p>
                 <p className="p3-text">
                   Vill du läsa mer om modellen finns den i <Link href="/artiklar/personlighetstest-jobb-guide">guiden om personlighetstest vid rekrytering</Link>.

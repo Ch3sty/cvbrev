@@ -34,7 +34,7 @@ export const BANK_PER_TYP: Readonly<Record<BankTyp, number>> = {
   matris: 499,
   figurer: 386,
   deduktiv: 354,
-  talserier: 505,
+  talserier: 504,
   spatial: 576,
   ordforrad: 557,
   verbalt: 368,

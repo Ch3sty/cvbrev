@@ -53,6 +53,7 @@ import { KATEGORIER } from '@/lib/cv/poang/modell'
 import { NO_RESPONSE_NUDGE_DAYS } from '@/lib/applications/status'
 import { BREV_GRATIS_NAMN, BREV_MALL_ANTAL } from '../brevmallar'
 import { SOCIALA_KONTON } from '@/lib/sociala-konton'
+import { LOGO_URL, ORGANISATION_ID, PUBLICERINGSPRINCIPER_URL, SAJT_URL } from '@/lib/seo/granskare'
 import { KampanjVarianter } from '@/components/kampanj/Kampanj'
 // Den fasta knappraden (pub-botten) är stylad i publikt.css.
 import '../publikt.css'
@@ -156,11 +157,13 @@ function startSchema() {
     '@context': 'https://schema.org',
     '@graph': [
       {
+        // Samma nod som i granskare.ts (teknisk SEO 2026-12-28, punkt 2).
         '@type': 'Organization',
-        '@id': 'https://www.jobbcoach.ai/#organization',
+        '@id': ORGANISATION_ID,
         name: 'Jobbcoach.ai',
-        url: 'https://www.jobbcoach.ai',
-        logo: 'https://www.jobbcoach.ai/icon.png',
+        url: SAJT_URL,
+        logo: LOGO_URL,
+        publishingPrinciples: PUBLICERINGSPRINCIPER_URL,
         email: 'info@jobbcoach.ai',
         sameAs: SOCIALA_KONTON,
       },

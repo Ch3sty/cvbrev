@@ -58,7 +58,7 @@ describe('personlighetsartiklarna', () => {
     'rod-personlighet',
     'gron-personlighet',
     'gul-personlighet',
-    'map-test-personlighetstest',
+    // map-test-personlighetstest: provblocket ersatt av exempelpåståenden och länk till personlighetstestet (plan v3 5.13).
     'alva-labs-personlighetstest',
     'personlighetstest-jobb-guide',
   ]

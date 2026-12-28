@@ -40,6 +40,7 @@ export default function ArtikelProv({
   visaNiva = false,
   sourcePage,
   text,
+  uppmaning,
 }: {
   typ: string
   slug: string
@@ -47,6 +48,8 @@ export default function ArtikelProv({
   visaNiva?: boolean
   sourcePage?: string
   text?: string
+  /** Omtagets uppmaning 1 på leverantörssidorna (plan v3, 3.2). */
+  uppmaning?: 'provdatum'
 }) {
   if (!arProvTyp(typ)) return null
   let innehall: React.ReactNode = null
@@ -54,11 +57,11 @@ export default function ArtikelProv({
     const seed = artikelSeedMatris(slug)
     const q = questionsForToken(seed, BANK_VERSION)[0]
     if (!q) return null
-    innehall = <MatrisProv slug={slug} forsta={toPublicQuestion(q, seed, true)} visaNiva={visaNiva} sourcePage={sourcePage} />
+    innehall = <MatrisProv slug={slug} forsta={toPublicQuestion(q, seed, true)} visaNiva={visaNiva} sourcePage={sourcePage} uppmaning={uppmaning} />
   } else {
     const a = artikelUppgift(typ, slug)
     if (!a) return null
-    innehall = <TypProv typ={typ} slug={slug} forsta={a.uppgift} underlag={a.underlag} visaNiva={visaNiva} sourcePage={sourcePage} />
+    innehall = <TypProv typ={typ} slug={slug} forsta={a.uppgift} underlag={a.underlag} visaNiva={visaNiva} sourcePage={sourcePage} uppmaning={uppmaning} />
   }
   return (
     <aside

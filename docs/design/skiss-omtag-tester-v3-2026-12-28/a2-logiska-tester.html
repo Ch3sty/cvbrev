@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<title>Skiss a2: /artiklar/logiska-tester (v3)</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="a-stil.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="c" viewBox="0 0 60 60"><circle cx="30" cy="30" r="22" fill="none" stroke="#1B2246" stroke-width="3"/></symbol>
+    <symbol id="s" viewBox="0 0 60 60"><rect x="9" y="9" width="42" height="42" rx="2" fill="none" stroke="#1B2246" stroke-width="3"/></symbol>
+    <symbol id="t" viewBox="0 0 60 60"><polygon points="30,7 53,51 7,51" fill="none" stroke="#1B2246" stroke-width="3" stroke-linejoin="round"/></symbol>
+    <symbol id="d1" viewBox="0 0 60 60"><circle cx="30" cy="35" r="3.6" fill="#E07A2F"/></symbol>
+    <symbol id="d2" viewBox="0 0 60 60"><circle cx="23" cy="35" r="3.6" fill="#E07A2F"/><circle cx="37" cy="35" r="3.6" fill="#E07A2F"/></symbol>
+    <symbol id="d3" viewBox="0 0 60 60"><circle cx="20" cy="36" r="3.6" fill="#E07A2F"/><circle cx="30" cy="36" r="3.6" fill="#E07A2F"/><circle cx="40" cy="36" r="3.6" fill="#E07A2F"/></symbol>
+    <symbol id="d4" viewBox="0 0 60 60"><circle cx="23" cy="29" r="3.6" fill="#E07A2F"/><circle cx="37" cy="29" r="3.6" fill="#E07A2F"/><circle cx="23" cy="41" r="3.6" fill="#E07A2F"/><circle cx="37" cy="41" r="3.6" fill="#E07A2F"/></symbol>
+  </defs>
+</svg>
+
+<!-- Skissrutan: syns inte på sajten -->
+<section class="gra"><div class="wrap">
+  <div class="rubrik"><span class="etik">Skiss, syns inte på sajten</span><strong>a2. Logiktestnavet</strong><a href="index.html">Till sidkartan</a><button type="button" class="knapp-not">Dölj anteckningar</button></div>
+  <dl>
+    <dt>Adress</dt><dd><code>/artiklar/logiska-tester</code>, samma adress som i dag</dd>
+    <dt>Sidtyp och steg</dt><dd>Nav (logiktest). Omskriven med <code>mall: omtag</code>. <b>Försteget 13 jan</b></dd>
+    <dt>Syfte</dt><dd>Äga "logiktest" och "logiska tester": provet för den som vill öva, svaret för den som vill förstå, och de allmänna råden en gång på sajten</dd>
+    <dt>Tar emot via 301</dt><dd><code>logiktest-tips</code> (H2 "Logiskt tänkande" och "Inför logiktestet") och <code>logiktest-arbetsintervju</code> (H2 "Logiktest vid rekrytering"). MDX-filerna tas bort i samma commit</dd>
+    <dt>title</dt><dd>Logiktest: öva gratis på logiska tester vid rekrytering <span class="tn">55 tecken</span></dd>
+    <dt>description</dt><dd>Logiktest vid rekrytering: gör fem uppgifter gratis utan konto, se testtyperna och leverantörerna, skillnaden mot IQ-test och hur du tränar logiskt tänkande. <span class="tn">157 tecken</span></dd>
+    <dt>Huvudord (volym/mån)</dt><dd>logiktest 880, logiska tester 260, logik test 260, logiktest gratis 210, logiktest övning 210, logiskt tänkande 210, logiska tester gratis 170, logiskt tänkande test 110, logiska tester vid rekrytering 110, problemlösningstest 50</dd>
+    <dt>Längd</dt><dd>1 800 till 2 500 ord löptext (uppgifter, lösningar och tabeller räknas inte). Skissen ligger på cirka 2 000</dd>
+    <dt>Ändras mot i dag</dt><dd>Ny titel och H1 med "Logiktest" först. Provet blir första H2. D1 på v3 ensam. Nya avsnitt om logiskt tänkande och rekryteringen (från de två 301-sidorna). Bort: "Öva gratis hos oss", "Gratis logiktest: här kan du öva", "Övningsguider per testtyp", ProvUtfall och Premium-raden före första H2</dd>
+    <dt>Uppmaning 1</dt><dd>I provets resultat: spara resultatet och gör Nivåkollen med gratiskonto</dd>
+    <dt>Uppmaning 2</dt><dd>Efter sista sakavsnittet: Träningspaketet med pris ur PLANS och kampanjmärkning enligt reglerna</dd>
+    <dt>Schema</dt><dd>BlogPosting, BreadcrumbList och FAQPage ur frontmatter, som i dag. Inga nya typer</dd>
+  </dl>
+  <div class="forklaring"><span class="gul">Gult</span> räknas fram med granskat skript före publicering <span class="rod">Rött</span> verifieras mot källan före publicering <span class="ny">Ny</span> nytt avsnitt <span class="andrad">Ändrad</span> finns i dag, skrivs om</div>
+</div></section>
+
+<div class="nav"><span class="logo">jobbcoach<i>.ai</i></span><span>CV</span><span>Personligt brev</span><span>Tester</span><span>Jobb</span><span>Artiklar</span></div>
+
+<header class="hjalte">
+  <div class="blk">
+    <div class="in">
+      <nav class="smula"><a href="#">Hem</a> / <a href="#">Artiklar</a> / <a href="#">Rekryteringstester</a> / Logiktest</nav>
+      <span class="kick">Logiktest</span>
+      <h1>Logiktest: så fungerar logiska tester vid rekrytering, och så övar du gratis</h1>
+      <p class="svar">Ett logiktest mäter hur du hittar regler i mönster och drar slutsatser ur sådant du aldrig sett förut. Du behöver inga förkunskaper. Vid rekrytering görs testet oftast hemma vid datorn, tar mellan 12 och 40 minuter och jämför dig med en normgrupp. Vanligast i Sverige är matristest som Matrigma och Alva Labs, och längre ned kan du göra fem uppgifter direkt.</p>
+      <div class="forf"><b>Redaktionen på jobbcoach.ai</b><span class="bricka"><i>&#10003;</i>Granskad [datum vid publicering]</span><span>9 min läsning</span></div>
+    </div>
+    <aside class="not"><h4>Svar först</h4>
+      <p><b>Till för:</b> "logiktest" (880) och "logiska tester" (260). Båda orden står i första stycket, "logiktest" först.</p>
+      <p><b>AI ska kunna citera:</b> hela stycket. Det står på egna ben, med tid, plats och de vanligaste testen.</p>
+      <p><b>Bort:</b> Snabbsvar-rutan och Premium-raden med pris före första rubriken.</p>
+    </aside>
+  </div>
+</header>
+
+<main class="lasning">
+
+<section class="blk">
+  <div class="in">
+    <h2>Gör ett logiktest gratis: fem uppgifter utan konto <span class="andrad">Ändrad</span></h2>
+    <p>Fem matrisuppgifter av samma slag som i Matrigma och Alva Labs. Hitta regeln och välj figuren som fattas. Klockan visar bara hur lång tid du tar. Det finns ingen tidsgräns.</p>
+    <div class="prov">
+      <div class="prov-topp"><span>Uppgift 1 av 5</span><span class="tid">&#9201; 0:38</span></div>
+      <div class="prog"><i></i></div>
+      <p class="prov-fraga">Vilken figur ska stå i rutan med frågetecknet?</p>
+<svg class="matris" width="214" height="214" viewBox="0 0 214 214" role="img" aria-label="Rutnät tre gånger tre med cirklar, kvadrater och trianglar med en till tre prickar. Rutan längst ned till höger saknas."><rect x="2" y="2" width="70" height="70" fill="#fff" stroke="#D5DAF0" stroke-width="2"/><use href="#c" x="7" y="7" width="60" height="60"/><use href="#d1" x="7" y="7" width="60" height="60"/><rect x="72" y="2" width="70" height="70" fill="#fff" stroke="#D5DAF0" stroke-width="2"/><use href="#s" x="77" y="7" width="60" height="60"/><use href="#d2" x="77" y="7" width="60" height="60"/><rect x="142" y="2" width="70" height="70" fill="#fff" stroke="#D5DAF0" stroke-width="2"/><use href="#t" x="147" y="7" width="60" height="60"/><use href="#d3" x="147" y="7" width="60" height="60"/><rect x="2" y="72" width="70" height="70" fill="#fff" stroke="#D5DAF0" stroke-width="2"/><use href="#s" x="7" y="77" width="60" height="60"/><use href="#d1" x="7" y="77" width="60" height="60"/><rect x="72" y="72" width="70" height="70" fill="#fff" stroke="#D5DAF0" stroke-width="2"/><use href="#t" x="77" y="77" width="60" height="60"/><use href="#d2" x="77" y="77" width="60" height="60"/><rect x="142" y="72" width="70" height="70" fill="#fff" stroke="#D5DAF0" stroke-width="2"/><use href="#c" x="147" y="77" width="60" height="60"/><use href="#d3" x="147" y="77" width="60" height="60"/><rect x="2" y="142" width="70" height="70" fill="#fff" stroke="#D5DAF0" stroke-width="2"/><use href="#t" x="7" y="147" width="60" height="60"/><use href="#d1" x="7" y="147" width="60" height="60"/><rect x="72" y="142" width="70" height="70" fill="#fff" stroke="#D5DAF0" stroke-width="2"/><use href="#c" x="77" y="147" width="60" height="60"/><use href="#d2" x="77" y="147" width="60" height="60"/><rect x="142" y="142" width="70" height="70" fill="#fff" stroke="#D5DAF0" stroke-width="2"/><text x="177" y="188" text-anchor="middle" font-family="Schibsted Grotesk,Inter,sans-serif" font-size="34" font-weight="800" fill="#E07A2F">?</text></svg>
+<div class="alt"><label><svg width="48" height="48" viewBox="0 0 60 60" aria-hidden="true"><use href="#s" width="60" height="60"/><use href="#d3" width="60" height="60"/></svg>A</label><label><svg width="48" height="48" viewBox="0 0 60 60" aria-hidden="true"><use href="#s" width="60" height="60"/><use href="#d2" width="60" height="60"/></svg>B</label><label><svg width="48" height="48" viewBox="0 0 60 60" aria-hidden="true"><use href="#c" width="60" height="60"/><use href="#d3" width="60" height="60"/></svg>C</label><label><svg width="48" height="48" viewBox="0 0 60 60" aria-hidden="true"><use href="#t" width="60" height="60"/><use href="#d3" width="60" height="60"/></svg>D</label><label><svg width="48" height="48" viewBox="0 0 60 60" aria-hidden="true"><use href="#s" width="60" height="60"/><use href="#d4" width="60" height="60"/></svg>E</label><label><svg width="48" height="48" viewBox="0 0 60 60" aria-hidden="true"><use href="#s" width="60" height="60"/><use href="#d1" width="60" height="60"/></svg>F</label></div>
+      <div class="prov-fot"><span>Inget konto, ingen e-post. Du ser rätt och fel efter provet</span><span class="kn" style="padding:9px 16px;font-size:14px">Svara</span></div>
+    </div>
+    <div class="resultat">
+      <small>Så ser resultatet ut efter femte uppgiften</small>
+      <span class="stor">4 av 5 rätt</span>
+      <span>Du fick fler rätt än <span class="gul">43,4</span> procent av dem som gjort provet. Under resultatet går vi igenom uppgiften du missade.</span>
+      <span><a class="kn" href="#" style="margin-top:6px">Spara resultatet och gör Nivåkollen gratis</a></span>
+      <small>Med ett gratiskonto ser du vilken nivå du ligger på i alla åtta testtyper.</small>
+    </div>
+  </div>
+  <aside class="not"><h4>Provet, uppmaning 1</h4>
+    <p><b>Till för:</b> öva och gratis, cirka 930 i månaden. "logiktest övning" har 1 123 GSC-visningar på sidan (mätt).</p>
+    <p><b>Bygger på:</b> dagens ProvaFlow med fem matrisuppgifter (finns). Provets uppgifter ritas ur den rättade banken med artikelns fasta frö (uppgift 1 är i dag v7g-v3-vrid-15), så provet visas <b>utan facit</b>, som på b1. Provet visar rätt och fel efter svaret. Facit utan konto gäller bara sidans egna exempeluppgifter längre ned (testansvarig, fynd 1).</p>
+    <p><b>Konvertering 1 av 2:</b> i resultatet, efter värdet. Inget pris. Jämförelsen räknas ur D1 (0 till 3 rätt = 495 av 1 140).</p>
+  </aside>
+</section>
+
+<section class="blk">
+  <div class="in">
+    <h2>Så gick det på provet: fördelningen av rätt svar <span class="andrad">Ändrad</span></h2>
+    <p>Vi sparar hur många rätt varje gratisprov fick, utan konto, IP-adress eller något annat som pekar ut en person. Så här fördelar sig resultaten på provet ovan.</p>
+    <div class="data">
+      <div class="staplar">
+        <div class="stapel"><span class="gul">3,7 %</span><i style="height:12%"></i></div>
+        <div class="stapel"><span class="gul">4,3 %</span><i style="height:14%"></i></div>
+        <div class="stapel"><span class="gul">15,1 %</span><i style="height:48%"></i></div>
+        <div class="stapel"><span class="gul">20,4 %</span><i style="height:65%"></i></div>
+        <div class="stapel"><span class="gul">31,3 %</span><i style="height:100%"></i></div>
+        <div class="stapel topp"><span class="gul">25,3 %</span><i style="height:81%"></i></div>
+      </div>
+      <div class="etiketter"><span>0 rätt<br>42 prov</span><span>1 rätt<br>49</span><span>2 rätt<br>172</span><span>3 rätt<br>232</span><span>4 rätt<br>357</span><span>5 rätt<br>288</span></div>
+      <p class="citat">Av <span class="gul">1 140</span> gratisprov i matrislogik på jobbcoach.ai fick <span class="gul">25,3</span> procent alla fem rätt (14 oktober till 28 december 2026). I snitt löste man <span class="gul">3,47</span> av 5.</p>
+      <p class="metod">Metod: alla avslutade gratisprov utan konto i matrislogik, frågebankens version 3, 14 okt till 28 dec 2026 (n = 1 140 prov). Gratisprovet sparar inget konto och ingen IP-adress, så samma person kan ha gjort provet flera gånger. Ägarens konto och våra testkonton är borträknade. De som gör provet har själva valt det och är inget normurval. Siffrorna gäller våra uppgifter, inte Matrigma, Alva Labs eller något annat testföretags test.</p>
+    </div>
+  </div>
+  <aside class="not"><h4>D1, enda platsen på sajten</h4>
+    <p><b>Till för:</b> originell information som ingen konkurrent har (Google: egen analys är en kvalitetssignal).</p>
+    <p><b>Data:</b> 1 140 prov i v3, fördelningen 42, 49, 172, 232, 357, 288 (mätt, B). Alla tal räknas om med skriptet före publicering, därför gula.</p>
+    <p><b>Ersätter:</b> ProvUtfall, som i dag står här, på hubben och på tre artiklar.</p>
+  </aside>
+</section>
+
+<section class="blk">
+  <div class="in">
+    <h2>Typerna av logiska tester och vem som använder dem <span class="andrad">Ändrad</span></h2>
+    <p>En handfull testföretag står för de flesta logiktest som svenska arbetsgivare skickar ut. Testen skiljer sig mer i format och tempo än i vad de mäter, så det lönar sig att veta vilket du ska göra.</p>
+    <div class="tabwrap"><table>
+      <thead><tr><th>Test</th><th>Testtyp</th><th>Format och tid</th><th>Resultatet</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#">Matrigma</a> (Assessio)</td><td><a href="#">Matriser</a></td><td>Adaptiv: 12 minuter. Klassisk: 40 minuter, används mer sällan</td><td>C-skala 0 till 10, 5 är medel</td></tr>
+        <tr><td><a href="#">Alva Labs logiktest</a></td><td><a href="#">Matriser</a></td><td>Adaptivt, 20 uppgifter, två minuter per uppgift, högst 40 minuter</td><td>1 till 10</td></tr>
+        <tr><td><a href="#">SHL-test</a> (Verify)</td><td>Induktiv, <a href="#">numerisk</a> och <a href="#">deduktiv</a></td><td>Induktivt och numeriskt: 18 minuter, högst 15 respektive 10 frågor. Deduktivt: 20 minuter, högst 18 frågor</td><td>Se <a href="#">SHL-test</a></td></tr>
+        <tr><td><a href="#">Aon-testet</a> (tidigare cut-e)</td><td>Deduktiv, induktiv, numerisk och verbal, i korta moduler</td><td>5 till 12 minuter per modul, minuspoäng för fel svar</td><td>Se <a href="#">Aon-testet</a></td></tr>
+        <tr><td><a href="#">Cubiks</a> (Talogy Logiks)</td><td><a href="#">Verbalt</a>, numeriskt och abstrakt</td><td>Intermediate: 50 frågor på 12 minuter. Advanced: 30 frågor på 20 minuter</td><td>Se <a href="#">Cubiks</a></td></tr>
+        <tr><td><a href="#">I-provet</a> (Plikt- och prövningsverket)</td><td><a href="#">Talserier</a>, <a href="#">ordförståelse</a>, <a href="#">spatial förmåga</a></td><td>Sex kategorier</td><td>Niogradig skala</td></tr>
+      </tbody>
+    </table></div>
+    <p class="tabkalla">Källor: <a href="https://assessio.com/candidates-students/">Assessio</a>, <a href="https://help.alvalabs.io/en/articles/3135413-how-does-alva-s-logic-test-work">Alva Labs hjälpcenter</a>, SHL:s faktablad för <a href="https://www.shl.com/assets/documents/rebranded-assets/product-factsheet-verify-interactive-inductive.pdf">induktivt</a>, <a href="https://www.shl.com/assets/documents/rebranded-assets/product-factsheet-verify-interactive-numerical-reasoning.pdf">numeriskt</a> och <a href="https://www.shl.com/assets/documents/rebranded-assets/product-factsheet-verify-deductive-reasoning.pdf">deduktivt</a>, <a href="https://www.aon.com/en/capabilities/talent-and-rewards/prepare-for-your-online-assessment">Aon</a>, Talogy (<a href="https://practicetests.cubiks.com/se/kapacitetstest/intermediate">Intermediate</a>, <a href="https://practicetests.cubiks.com/se/kapacitetstest/advanced">Advanced</a>), Plikt- och prövningsverket (<a href="https://www.pliktverket.se/gemensam/testa-i-provet">Testa I-provet</a>) och <a href="https://polistidningen.se/2025/04/nytt-intelligenstest-i-polisprovningen/">Polistidningen april 2025</a> (skalan). Kontrollerade 28 dec 2026.</p>
+    <p>Testtypen säger mer om hur du ska öva än namnet på testet. Varje typ har en egen sida med ett eget prov:</p>
+    <div class="chips"><a href="#">Matrislogik</a><a href="#">Logiskt test med figurer</a><a href="#">Deduktiv och induktiv slutledning</a><a href="#">Numeriskt test</a><a href="#">Verbalt resonemang</a><a href="#">Talserier</a><a href="#">Ordförståelse</a><a href="#">Spatial förmåga</a></div>
+    <p>Vill du se tjugo lösta uppgifter i sju typer på en gång finns de i <a href="#">logiktest exempel</a>.</p>
+  </div>
+  <aside class="not"><h4>Tabellen och typankarna</h4>
+    <p><b>Till för:</b> "logiska tester", "logiskt test" (90) och navets uppgift att leda vidare med ägarens ord som ankare (ankarregeln 3.4).</p>
+    <p><b>SHL-test:</b> länkas, eftersom shl-test går live i samma släpp 19 jan (ägarens besked). I försteget 13 jan står SHL utan länk.</p>
+    <p><b>Ankarregeln:</b> "logiktest" står aldrig som länk härifrån, sidan äger ordet själv.</p>
+  </aside>
+</section>
+
+<section class="blk">
+  <div class="in">
+    <h2>Logiktest, begåvningstest och IQ-test: vad skiljer dem? <span class="andrad">Ändrad</span></h2>
+    <p>I inbjudan kan det stå logiktest, logiskt test, <a href="#">begåvningstest</a>, kognitivt test eller färdighetstest. För dig betyder orden i stort sett samma sak: ett tidsbegränsat prov där du resonerar kring mönster, regler och slutsatser. Assessio kallar sitt eget test, Matrigma, för ett problemlösningstest. Fackförbundet Akavia skriver att testen påminner om IQ-test.</p>
+    <p>Påminner om, men är inte. Ett fullständigt intelligenstest görs av en legitimerad psykolog och ger en profil över flera förmågor. Ett logiktest vid rekrytering är kortare, görs oftast hemma och jämför dig med en normgrupp ur arbetslivet. Det är ett urvalsverktyg, inget utlåtande om vem du är.</p>
+    <p>Varför använder arbetsgivare det alls? För att det säger något om hur snabbt du lär dig nytt. I Schmidt och Hunters metaanalys från 1998 fick test av generell kognitiv förmåga en validitet på 0,51, bland de högsta av alla urvalsmetoder. Sackett och kollegor räknade om underlaget 2022 med försiktigare korrigeringar och landade på 0,31. Strukturerade intervjuer hamnade då högst, på 0,42. Testet väger alltså tungt, men det fungerar bäst tillsammans med en bra intervju.</p>
+  </div>
+  <aside class="not"><h4>Begreppen</h4>
+    <p><b>Till för:</b> sakfrågan om IQ och begåvning. "begåvningstest" (320) ägs av hubben och länkas dit med ordet (ankarregeln). Mätt: på "begåvningstest gratis" delar hubben och den här sidan redan visningarna.</p>
+    <p><b>Problemlösningstest</b> (50) står i texten. Det landar i dag på tre egna sidor (mätt).</p>
+    <p><b>Belagt 28 dec:</b> 0,51 (Schmidt och Hunter), 0,31 och 0,42 (Sackett med flera) står i Sackett, Zhang, Berry och Lievens 2023, IOP 16(3), doi 10.1017/iop.2023.24. Originalens sammanfattningar är låsta hos APA.</p>
+  </aside>
+</section>
+
+<section class="blk">
+  <div class="in">
+    <h2 id="logiskt-tankande">Logiskt tänkande: vad testet mäter och om det går att träna <span class="ny">Ny</span></h2>
+    <p>Logiskt tänkande är förmågan att gå från det du vet till det som måste följa, utan att fylla i luckorna med gissningar. Ett logiktest mäter det på två sätt. Ibland får du reglerna och ska dra slutsatsen, det kallas deduktivt. Ibland får du bara exemplen och ska hitta regeln själv, det kallas induktivt. Matriser och talföljder är induktiva, slutledningar med "alla" och "några" är deduktiva.</p>
+    <p>Här är tre korta uppgifter. Lös dem innan du öppnar lösningen.</p>
+    <div class="uppgift">
+      <p><b>1. Vilket tal kommer härnäst?</b> 81, 27, 9, 3, ?</p>
+      <details class="losning"><summary>Visa lösning</summary><p style="margin-top:8px"><b>1.</b> Varje tal är det förra delat med 3. 3 delat med 3 är 1.</p></details>
+    </div>
+    <div class="uppgift">
+      <p><b>2. Vad följer med säkerhet?</b> Alla som gick kursen har fått ett intyg. Omar har inget intyg.</p>
+      <details class="losning"><summary>Visa lösning</summary><p style="margin-top:8px"><b>Omar gick inte kursen.</b> Om han hade gjort det skulle han ha ett intyg. Att alla som gick kursen har intyg säger däremot ingenting om vilka andra som har ett.</p></details>
+    </div>
+    <div class="uppgift">
+      <p><b>3. Sant, falskt eller går inte att avgöra?</b> Alla blommor i rabatten är tulpaner. Några tulpaner är röda. Alltså är några blommor i rabatten röda.</p>
+      <details class="losning"><summary>Visa lösning</summary><p style="margin-top:8px"><b>Går inte att avgöra.</b> De röda tulpanerna kan stå någon annanstans. Det här är en vanlig fälla i deduktiva test: slutsatsen låter rimlig, men den följer inte av det som står.</p></details>
+    </div>
+    <h3>Vad forskningen säger om övning</h3>
+    <p>Kan man öva upp sitt resultat? Lite, och det räcker ofta. Hausknecht och kollegor gick 2007 igenom 50 studier med sammanlagt 134 436 deltagare. När samma person gjorde ett kognitivt test en gång till steg resultatet i snitt med 0,26 standardavvikelser, mest när övningen hade vägledning. Scharfen, Peters och Holling fann 2018 att vinsten i stort sett tar slut efter tredje försöket. Det är förtrogenheten med formatet som växer, inte förmågan. Därför ger övning i rätt format mer än allmän hjärngympa.</p>
+  </div>
+  <aside class="not"><h4>301-villkoret: logiktest-tips</h4>
+    <p><b>Till för:</b> "logiskt tänkande" (210), "logiskt tänkande test" (110), "logiskt tänkande test gratis" (50, 778 GSC-visningar). Ordet landar i dag på logiktest-tips (mätt).</p>
+    <p><b>H2 i övre halvan med stabilt id</b> <code>#logiskt-tankande</code>, enligt plan v3 avsnitt 4.</p>
+    <p><b>Uppgifterna är våra egna</b>, skrivna för sidan och utanför de rättade bankerna. Inga hjärnträningsråd utan källa.</p>
+    <p><b>Forskningen:</b> flyttad från logiktest-tips, samma källor.</p>
+  </aside>
+</section>
+
+<section class="blk">
+  <div class="in">
+    <h2 id="logiktest-vid-rekrytering">Logiktest vid rekrytering: när det kommer och hur det går till <span class="ny">Ny</span></h2>
+    <p>Testet kommer ofta tidigt eller mitt i processen. En del arbetsgivare lägger det före intervjun för att gallra en stor hög ansökningar, andra efter för att välja mellan de sista två eller tre. Ordningen säger inget om hur det går för dig.</p>
+    <ol>
+      <li><b>Inbjudan kommer per mejl</b> med en länk, testets namn och ett sista datum, ofta några dagar fram. Där står också om det är logiktest, personlighetstest eller båda.</li>
+      <li><b>Du gör testet hemma</b> vid en dator, när det passar dig inom tidsfristen.</li>
+      <li><b>Instruktionen och exempeluppgifterna kommer först</b>, utan klocka. Sedan börjar tiden gå.</li>
+      <li><b>Resultatet går till rekryteraren</b>, oftast som en placering mot en normgrupp och inte som antal rätt.</li>
+          </ol>
+    <h3>Testet på plats och omtest</h3>
+    <p>Görs testet i samband med intervjun sitter du vid arbetsgivarens dator och kan inte välja tid eller miljö. Fråga när du blir kallad hur länge testet tar och om det finns exempeluppgifter att titta på innan. Söker du hos en ny arbetsgivare gör du oftast testet igen. Assessio skriver till exempel att resultat inte återanvänds mellan företag.</p>
+    <h3>Frågor du kan ställa om resultatet</h3>
+    <ul>
+      <li>Vilket test var det, och vilken normgrupp jämförs jag med?</li>
+      <li>Vilken nivå kräver tjänsten, och hur vägs testet mot intervjun?</li>
+      <li>Vem har tolkat resultatet, och är hen certifierad testanvändare?</li>
+      <li>Hur länge sparas resultatet?</li>
+    </ul>
+    <p>Arbetsgivaren ser var du hamnar jämfört med andra som gjort samma test. Det finns ingen gräns för godkänt i själva testet, utan arbetsgivaren bestämmer vilken nivå tjänsten kräver. Skalorna förklaras på sidan om <a href="#">stanine</a>. Resultatet är en personuppgift som du kan begära ut, och har du dyslexi eller en annan funktionsnedsättning som påverkar testet, säg det innan du börjar och be om anpassning.</p>
+  </div>
+  <aside class="not"><h4>301-villkoret: logiktest-arbetsintervju</h4>
+    <p><b>Till för:</b> "logiktest rekrytering" (50, 816 GSC-visningar), "logiska tester vid rekrytering" (110), "logiktest arbetsintervju" (20, 274 GSC-visningar).</p>
+    <p><b>H2 med stabilt id</b> <code>#logiktest-vid-rekrytering</code>.</p>
+    <p><b>Bort från arbetsintervju-sidan:</b> sex frågor blir fyra, "Om det gick sämre än du hoppats" stryks (allmänt).</p>
+  </aside>
+</section>
+
+<section class="blk">
+  <div class="in">
+    <h2 id="infor-provet">Inför logiktestet: veckan före och testdagen</h2>
+    <p>Det här är våra råd inför alla sorters logiktest. Övriga sidor om test länkar hit i stället för att upprepa dem.</p>
+    <h3>Veckan före</h3>
+    <ul>
+      <li><b>Dag 1 och 2: regeltyperna utan klocka.</b> Säg regeln högt innan du tittar på alternativen.</li>
+      <li><b>Dag 3 till 5: lägg på klockan.</b> Samma tid per uppgift som i ditt test. Nu tränar du på att släppa en uppgift i tid.</li>
+      <li><b>Dag 6: ett helt prov</b> med samma antal uppgifter och samma tid som det riktiga. Gå igenom varje fel.</li>
+      <li><b>Dag 7: vila.</b> Bestäm när och var du gör testet.</li>
+    </ul>
+    <h3>På testdagen</h3>
+    <ul>
+      <li>Välj en stund när du är pigg, inte sent på kvällen eller mellan två möten.</li>
+      <li>Sitt ostört och lägg telefonen i ett annat rum. Använd en dator om du kan, figurerna blir små på mobilen.</li>
+      <li>Läs instruktionen och gör exempeluppgifterna. De räknas oftast inte, men de visar formatet.</li>
+      <li>Lämna inget tomt, om testet inte drar av poäng för fel svar. Med sex alternativ har en ren gissning ungefär 17 procents chans.</li>
+    </ul>
+    <h3>Om du har dyslexi eller svenska som andraspråk</h3>
+    <p>Matristest bygger på figurer och påverkas minst av språket. Verbala test påverkas mest. Säg till innan testet om du behöver anpassning, till exempel längre tid. Efteråt är det för sent.</p>
+  </div>
+  <aside class="not"><h4>Allmänna råd, en gång på sajten</h4>
+    <p><b>Till för:</b> "tips inför logiktest" (cirka 40) och alla sidor som i dag upprepar samma råd.</p>
+    <p><b>Står kvar från logiktest-tips:</b> veckoplanen och testdagen. Fusk och personlighetstestet stryks här (fusk står i FAQ).</p>
+  </aside>
+</section>
+
+<section class="blk">
+  <div class="in">
+    <h2>Vanliga frågor</h2>
+    <div class="faq">
+      <details open><summary>Hur många rätt behöver man på ett logiktest?</summary><p>Det finns inget fast antal. Resultatet jämförs med en normgrupp, och arbetsgivaren bestämmer vilken nivå tjänsten kräver.</p></details>
+      <details><summary>Är ett problemlösningstest samma sak som ett logiktest?</summary><p>I praktiken ja. Assessio kallar Matrigma ett problemlösningstest, och andra testföretag säger logiktest eller begåvningstest om samma typ av uppgifter.</p></details>
+      <details><summary>Går det att fuska på ett logiktest?</summary><p>Det lönar sig inte. Testet ska visa vad du klarar på egen hand, och samma förmåga prövas igen på intervjun och i jobbet. Öva hellre på formatet.</p></details>
+      <details><summary>Vad händer om jag inte hinner alla uppgifter?</summary><p>En obesvarad uppgift ger noll poäng. Gissa hellre än att lämna tomt, om testet inte drar av för fel svar.</p></details>
+    </div>
+    <h3>Källor</h3>
+    <ul class="kallor">
+      <li>Akavia, om logiska test vid rekrytering</li>
+      <li>Assessio, Alva Labs, SHL, Aon, Talogy och Plikt- och prövningsverket, egna sidor för kandidater (tabellen)</li>
+      <li>Schmidt och Hunter (1998), Psychological Bulletin 124(2), <a href="https://doi.org/10.1037/0033-2909.124.2.262">doi.org/10.1037/0033-2909.124.2.262</a>; Sackett, Zhang, Berry och Lievens (2022), Journal of Applied Psychology, <a href="https://doi.org/10.1037/apl0000994">doi.org/10.1037/apl0000994</a>; samma författare (2023), Industrial and Organizational Psychology 16(3), <a href="https://doi.org/10.1017/iop.2023.24">doi.org/10.1017/iop.2023.24</a>, där 0,51, 0,31 och 0,42 står</li>
+      <li>Hausknecht med flera (2007), Journal of Applied Psychology; Scharfen, Peters och Holling (2018), Intelligence</li>
+      <li>Integritetsskyddsmyndigheten, ta del av dina personuppgifter</li>
+    </ul>
+    <div class="slut">
+      <h3>Träna i samma format som ditt test</h3>
+      <p>Med Träningspaketet gör du hela testen på tid i alla åtta typer, på din nivå och med genomgång av varje uppgift. <span class="gul">[pris ur PLANS, kampanj märkt enligt reglerna]</span></p>
+      <a class="kn" href="#">Se Träningspaketet</a>
+    </div>
+  </div>
+  <aside class="not"><h4>Frågor, källor, uppmaning 2</h4>
+    <p><b>FAQ:</b> fyra frågor som inte besvaras ovan, bland annat problemlösningstest (50) och fusk.</p>
+    <p><b>Konvertering 2 av 2:</b> slutrutan med pris, det enda priset på sidan.</p>
+    <p><b>Bort:</b> länklistan "Övningsguider per testtyp" och "Mer om rekryteringstester".</p>
+  </aside>
+</section>
+
+</main>
+<div class="fot">jobbcoach.ai · Skiss v3 för omtaget av testklustret, 2026-12-28. Inte publicerad.</div>
+<script>
+document.querySelector('.knapp-not').addEventListener('click',function(){document.body.classList.toggle('utan-not');this.textContent=document.body.classList.contains('utan-not')?'Visa anteckningar':'Dölj anteckningar';});
+</script>
+</body>
+</html>

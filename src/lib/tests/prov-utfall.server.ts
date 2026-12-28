@@ -16,6 +16,17 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 
+const SLUG = /^[a-z0-9-]{1,100}$/
+
+/**
+ * D18: prov_utfall.meta för ett prov. {"artikel": slug} när provet startades
+ * från en artikel eller verktygssida (anon_test_sessions.meta.artikel), annars {}.
+ */
+export function utfallMeta(meta: Record<string, unknown> | null | undefined): { artikel?: string } {
+  const a = meta?.artikel
+  return typeof a === 'string' && SLUG.test(a) ? { artikel: a } : {}
+}
+
 export async function sparaProvUtfall(admin: SupabaseClient<any>, token: string): Promise<void> {
   try {
     const { error } = await admin.rpc('spara_prov_utfall', { p_token: token })
@@ -56,9 +67,13 @@ export async function sparaProvUtfallTyp(admin: SupabaseClient<any>, token: stri
 
     const totalt = Array.isArray(r.questions) && r.questions.length > 0 ? r.questions.length : 5
     const skapad = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockholm' }).format(new Date(r.created_at))
-    const { error } = await admin
-      .from('prov_utfall')
-      .insert({ skapad, testtyp: `${testKind}-prova`, ratt: r.score, totalt, version: 'v1', test_kind: testKind })
+    // D18 (plan v3, avsnitt 6): sidan provet startades från, bara slugen.
+    const nyRad = { skapad, testtyp: `${testKind}-prova`, ratt: r.score, totalt, version: 'v1', test_kind: testKind }
+    const artikel = utfallMeta(r.meta)
+    let { error } = await admin.from('prov_utfall').insert({ ...nyRad, meta: artikel })
+    // Kolumnen meta kommer med migreringen 20261228120000. Saknas den ännu
+    // sparas utfallet utan sidan, så att inget utfall tappas.
+    if (error && /meta/i.test(error.message)) ({ error } = await admin.from('prov_utfall').insert(nyRad))
     if (error) {
       console.error('[prov-utfall] Kunde inte spara utfallet:', error.message)
       return

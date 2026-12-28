@@ -13,7 +13,26 @@
 import { Download, ExternalLink, Newspaper } from 'lucide-react'
 import { Sida, Hjalte, Lyft, Sektion, Kort, Rutnat, Knapp, O } from '@/components/publikt/v3'
 import { PLAN_BY_KEY, SALD_PLAN } from '@/lib/plans/plans'
+import type { Metadata } from 'next'
 import './press.css'
+
+/**
+ * Egen title, description och canonical (teknisk SEO 2026-12-28, punkt 4):
+ * sidan hade startsidans title och ingen canonical.
+ */
+export const metadata: Metadata = {
+  title: 'Pressrum | Jobbcoach.ai',
+  description: 'Pressrummet för Jobbcoach.ai: snabbfakta om tjänsten, logotyper att ladda ned, pressmeddelanden och kontakt för journalister.',
+  alternates: { canonical: 'https://www.jobbcoach.ai/press' },
+  openGraph: {
+    type: 'website',
+    locale: 'sv_SE',
+    siteName: 'Jobbcoach.ai',
+    url: 'https://www.jobbcoach.ai/press',
+    title: 'Pressrum | Jobbcoach.ai',
+    description: 'Pressrummet för Jobbcoach.ai: snabbfakta om tjänsten, logotyper att ladda ned, pressmeddelanden och kontakt för journalister.',
+  },
+}
 
 const FAKTA = [
   { rubrik: 'Grundat', text: '2024' },

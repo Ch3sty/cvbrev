@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skiss v3: /artiklar/numeriskt-test-guide</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="a-stil.css">
+<style>/* B:s uppgiftskort och resultat, klasser som saknas i a-stil.css */
+.svar{margin-top:20px;font-size:18.5px;line-height:1.55;color:#fff;max-width:62ch}
+.kalla{margin-top:10px;font-size:13.5px;color:var(--vagg-mjuk)}
+.liten{font-size:13.5px;color:var(--ink-3)}
+.provyta{display:grid;gap:12px}
+.alttext{display:grid;gap:8px}
+.alttext button{display:flex;gap:10px;align-items:center;text-align:left;background:var(--papper);border:2px solid var(--kant);border-radius:10px;padding:9px 12px;font:inherit;color:var(--ink-1);cursor:pointer}
+.alttext button span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--papper-2);font:700 13px Inter,sans-serif;flex:none}
+.alttext button.vald{border-color:var(--koppar);box-shadow:0 0 0 3px var(--koppar-mjuk)}
+.alt.fyra{grid-template-columns:repeat(4,1fr)}
+.serie{font:800 22px/1.3 var(--display);letter-spacing:.02em;margin:4px 0 12px}
+.uppg{border:1px solid var(--kant);border-radius:16px;background:var(--papper);padding:16px 18px;margin:14px 0;box-shadow:var(--lyft)}
+.uppghuvud{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:8px}
+.lasning .uppghuvud h3{margin:0;font-size:18px}
+.niva{font:700 11.5px Inter,sans-serif;padding:3px 9px;border-radius:999px}
+.niva.latt{background:var(--positiv-mjuk);color:var(--positiv)}
+.niva.medel{background:#FBEBD0;color:#8A4A05}
+.niva.svar{background:var(--fel-mjuk);color:var(--fel)}
+.typ{font-size:12.5px;color:var(--ink-3)}
+.textruta{background:var(--papper-2);border-left:4px solid var(--ton-ink);border-radius:0 10px 10px 0;padding:12px 16px;margin:10px 0 16px;color:var(--ink-2)}
+details.losning .inne{margin-top:8px}
+details.losning .inne p{margin:0 0 8px}
+.regel{font-size:14px;font-style:italic;color:var(--ink-3)}
+.resultat .etikett{font:700 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--vagg-mjuk)}
+.resultat .genomg{list-style:none;padding:0;margin:4px 0;display:grid;gap:6px}
+.resultat .genomg li{display:flex;gap:10px;align-items:center;font-size:14.5px;padding:7px 10px;border-radius:9px;background:rgba(255,255,255,.08);margin:0}
+.resultat .r{color:#8FD3A0;font-weight:800}
+.resultat .f{color:#F4A39A;font-weight:800}
+.resultat .liten{color:var(--vagg-mjuk)}
+.resultat .uppmaning{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--vagg-kant);padding-top:12px;margin-top:4px}
+.resultat .uppmaning p{margin:0;max-width:46ch;color:#fff}
+.uppmaning{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--koppar-mjuk);border-radius:14px;padding:14px 16px;margin:18px 0}
+.uppmaning p{margin:0;max-width:46ch}
+.tvakol{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.platsfigur{border:1px dashed #B88A00;background:#FFF8DD;border-radius:12px;padding:16px;text-align:center;color:#6B5000;font-weight:600;margin:8px 0}
+</style></head>
+<body>
+<section class="gra"><div class="wrap">
+  <div class="rubrik"><span class="etik">Skiss, syns inte på sajten</span><strong>b4-numeriskt-test-guide</strong><a href="index.html">Till sidkartan</a><button type="button" class="knapp-not">Dölj anteckningar</button></div>
+  <dl><dt>Adress</dt><dd>/artiklar/numeriskt-test-guide</dd><dt>Sidtyp</dt><dd>Testtyp (mall: omtag)</dd><dt>Syfte</dt><dd>Ägare av "numeriskt test". Provet, uppgiftstyperna med lösta exempel och leverantörerna.</dd><dt>301 och gamla sidor</dt><dd>Inga. Adressen behålls och tar inte emot någon 301.</dd><dt>title</dt><dd>Numeriskt test: exempel med lösning och öva gratis <span class="tn">50 tecken</span></dd><dt>description</dt><dd>Numeriskt test vid rekrytering: gör fem uppgifter gratis utan konto, se de vanligaste uppgiftstyperna lösta steg för steg och var fällorna sitter. <span class="tn">146 tecken</span></dd><dt>Huvudord med volym</dt><dd>numeriskt test och numeriska tester 390 svenska (mätt C)</dd><dt>Längdspann</dt><dd>1 000 till 1 600 ord löptext.</dd><dt>Ändras mot i dag</dt><dd>title oförändrad. Mejlscen, artikelbild, "Strategin", "Mental matte" (kortas till en ruta), "Så tränar du", "Vanliga misstag", "Testet är en del av helheten" och länklistan stryks. Exemplen får svarsalternativ och lösning bakom knapp. Sekundärkällan Practice Aptitude Tests ersätts.</dd><dt>Uppmaning 1</dt><dd>I provets resultat: nivåkoll i numeriskt med gratis konto.</dd><dt>Uppmaning 2</dt><dd>Efter sista sakavsnittet: Premium, <span class="gul">[pris och kampanjmärkning enligt prisreglerna vid publicering]</span>.</dd></dl>
+  <div class="forklaring"><span class="gul">Gult</span> räknas fram med skript <span class="rod">Rött</span> verifieras mot källa <span class="ny">Ny</span> nytt <span class="orord">Orörd</span> står kvar som i dag</div>
+</div></section>
+<div class="nav"><span class="logo">jobbcoach<i>.ai</i></span><span>CV</span><span>Personligt brev</span><span>Tester</span><span>Jobb</span><span>Artiklar</span></div>
+<header class="hjalte"><section class="blk"><div class="in">
+  <nav class="smula"><a href="#">Hem</a> / <a href="#">Artiklar</a> / <a href="#">Rekryteringstester</a> / Numeriskt test</nav>
+  <span class="kick">Testtyp</span>
+  <h1>Numeriskt test: så tolkar du tabeller och diagram under tidspress</h1>
+  <p class="svar"><b>Ett numeriskt test mäter hur snabbt och säkert du hittar rätt siffror i tabeller och diagram och räknar med dem.</b> Matematiken är enkel: procentuell förändring, andel, förhållande och medelvärde. Svårigheten är tidspressen och svarsalternativen, som är byggda för att fånga vanliga felräkningar. Testet är vanligast för roller inom ekonomi, analys, inköp och ledning.</p>
+  <p class="kalla">Källor: Akavia om jobbtest, Aon och SHL om sina numeriska test. Uppgifterna är våra egna.</p>
+  <div class="forf"><b>Redaktionen på jobbcoach.ai</b><span class="bricka"><i>&#10003;</i>Granskad [datum vid publicering]</span></div>
+</div>
+<aside class="not"><h4>Svar först</h4><p><b>Till för:</b> "numeriskt test", "numeriska tester gratis". Första meningen är definitionen.</p><p><b>Ersätter:</b> mejlscenen ("En tabell med försäljningssiffror...") och artikelbilden.</p></aside>
+</section></header>
+<main class="lasning">
+<section class="blk"><div class="in">
+<h2>Fem numeriska uppgifter, gratis och utan konto</h2>
+  <p>Tabeller, procent och förhållanden, i samma format som i numeriska rekryteringstest. Du ser rätt och fel direkt.</p>
+  <div class="prov">
+    <div class="prov-topp"><span>Numeriskt test, uppgift 1 av 5</span><span class="tid">&#9201; 0:38</span></div>
+    <div class="prog"><i style="width:20%"></i></div>
+    <div class="provyta"><p class="prov-fraga">Butik Väst sålde för 160 000 kr i januari och 200 000 kr i mars. Med hur många procent ökade försäljningen?</p><div class="alttext"><button type="button" class="vald"><span>A</span>20 %</button><button type="button"><span>B</span>25 %</button><button type="button"><span>C</span>60 %</button><button type="button"><span>D</span>125 %</button></div></div>
+    <div class="prov-fot"><span>Inget konto, ingen e-post</span><span class="kn" style="padding:9px 16px;font-size:14px">Svara</span></div>
+  </div>
+  <div class="resultat">
+    <span class="etikett">Så ser resultatet ut efter femte uppgiften</span>
+    <span class="stor">4 av 5 rätt</span>
+    <ul class="genomg"><li><span class="r">&#10003;</span> Uppgift 1: procentuell förändring</li><li><span class="r">&#10003;</span> Uppgift 2: andel av helhet</li><li><span class="f">&#10007;</span> Uppgift 3: enheten stod i tusental</li><li><span class="r">&#10003;</span> Uppgift 4: förhållande</li><li><span class="r">&#10003;</span> Uppgift 5: medelvärde</li></ul>
+    <div class="uppmaning"><p>Se var du ligger i numeriskt. Nivåkollen är gratis med konto, med genomgång av varje uppgift.</p><a class="kn" href="#">Gör nivåkollen gratis</a></div>
+  </div>
+</div><aside class="not"><h4>Provet</h4><p><b>Provet:</b> ArtikelProv typ=numerisk, finns. Uppgiften i skissen är ny (talen 240 000 och 300 000 står redan på b7 och c4, testansvarig).</p><p><b>Ingen egen data:</b> 21 gratisprov (för litet) och inloggade svar saknar uppgifts-id (kräver bygge, mätt). Avsnittet utgår utan ersättningssiffra.</p><p><b>Uppmaning 1 av 2.</b></p></aside></section>
+<section class="blk"><div class="in">
+<h2>De fem räkneoperationerna som återkommer</h2>
+  <p>Nästan varje uppgift bygger på en av en handfull operationer. Känner du igen dem vet du direkt vad frågan kräver.</p>
+  <div class="tabwrap"><table><thead><tr><th>Operation</th><th>Så räknar du</th><th>Vanligaste felet</th></tr></thead><tbody>
+    <tr><td>Procentuell förändring</td><td>(nytt minus gammalt) delat med gammalt</td><td>Att dela med det nya värdet</td></tr>
+    <tr><td>Andel av helhet</td><td>Delen delat med summan</td><td>Att glömma att summera raderna först</td></tr>
+    <tr><td>Förhållande</td><td>Dividera och förenkla, 180 mot 120 blir 3:2</td><td>Att vända på ordningen</td></tr>
+    <tr><td>Medelvärde</td><td>Summan delat med antalet värden</td><td>Att dela med fel antal när ett värde saknas</td></tr>
+    <tr><td>Diagramavläsning</td><td>Läs mot axeln och dess skala</td><td>Att missa att ett steg är 50, inte 10</td></tr>
+  </tbody></table></div>
+  <div class="uppg"><div class="uppghuvud"><h3>Procentuell förändring</h3><span class="niva latt">Lätt</span><span class="typ">Förändring</span></div><p>Försäljningen gick från 80 till 100. Hur stor var ökningen i procent?</p><div class="alttext"><button type="button"><span>A</span>20 %</button><button type="button"><span>B</span>25 %</button><button type="button"><span>C</span>80 %</button><button type="button"><span>D</span>125 %</button></div><details class="losning"><summary>Visa lösning</summary><div class="inne"><p><b>Rätt svar: B, 25 %.</b> Skillnaden 20 delat med ursprungsvärdet 80 är 0,25.</p><p class="regel">Fällan: A, 20 %, får den som delar med det nya värdet.</p></div></details></div>
+  <div class="uppg"><div class="uppghuvud"><h3>Andel av helhet</h3><span class="niva medel">Medel</span><span class="typ">Andel</span></div><p>Region Nord sålde för 150, Syd för 250 och Väst för 200 (tusental kronor). Hur stor andel av den totala försäljningen stod Nord för?</p><div class="alttext"><button type="button"><span>A</span>15 %</button><button type="button"><span>B</span>25 %</button><button type="button"><span>C</span>37,5 %</button><button type="button"><span>D</span>60 %</button></div><details class="losning"><summary>Visa lösning</summary><div class="inne"><p><b>Rätt svar: B, 25 %.</b> Summan är 600. 150 delat med 600 är en fjärdedel.</p><p class="regel">Fällan: C får den som glömmer Väst i summan och delar 150 med 400. D får den som delar Nord med Syd.</p></div></details></div>
+  <div class="uppg"><div class="uppghuvud"><h3>Flera steg</h3><span class="niva svar">Svår</span><span class="typ">Andel och förändring</span></div><p>Ett företag hade 400 anställda, varav 25 % i produktion. Året efter var de 500 anställda, varav 30 % i produktion. Hur många fler arbetar i produktion året efter?</p><div class="alttext"><button type="button"><span>A</span>25</button><button type="button"><span>B</span>50</button><button type="button"><span>C</span>100</button><button type="button"><span>D</span>150</button></div><details class="losning"><summary>Visa lösning</summary><div class="inne"><p><b>Rätt svar: B, 50.</b> Första året 0,25 gånger 400 är 100. Andra året 0,30 gånger 500 är 150. Skillnaden är 50.</p><p class="regel">Fällan: att räkna med fem procentenheter på 500 (25) i stället för att räkna ut båda åren.</p></div></details></div>
+</div><aside class="not"><h4>Uppgiftstyperna</h4><p>Tabellen och exemplen finns i dag i löptext. Nu med svarsalternativ och lösning bakom knapp. Den tredje uppgiften är ny och skriven för sidan, inte ur banken.</p></aside></section>
+<section class="blk"><div class="in">
+<h2>Var fällorna sitter: rad, enhet och alternativ</h2>
+  <p>Numeriska test straffar sällan dålig matematik. De straffar slarv.</p>
+  <p><b>Fel rad eller kolumn.</b> Tabellerna är täta, och grannraden ligger nära. Sätt markören på exakt rätt cell innan du räknar.</p>
+  <p><b>Missade enheter.</b> En kolumn kan stå i tusental, en annan i procent. "45" i en tusentalskolumn är 45 000, och det felaktiga svaret finns med bland alternativen för den som missar rubriken.</p>
+  <p><b>Alternativ som matchar fel räkning.</b> Att din uträkning landar på ett alternativ betyder inte att den är rätt. Gör ett överslag först: om svaret bör ligga runt en fjärdedel kan du stryka 5 och 80 procent direkt.</p>
+  <div class="textruta"><b>Tre genvägar i huvudet.</b> Tio procent är kommat ett steg åt vänster. Förenkla innan du dividerar: 15 av 60 är en fjärdedel. Avrunda för överslaget: 297 av 1 980 är ungefär 300 av 2 000, alltså 15 procent.</div>
+</div><aside class="not"><h4>Fällorna</h4><p>Dagens "Var fällorna sitter", "Strategin" och "Mental matte" slås ihop till ett avsnitt om det som är specifikt för typen.</p></aside></section>
+<section class="blk"><div class="in">
+<h2>Numeriska test hos leverantörerna</h2>
+  <div class="tabwrap"><table><thead><tr><th>Leverantör</th><th>Test</th><th>Format</th><th>Källa</th></tr></thead><tbody>
+    <tr><td>Aon, tidigare cut-e</td><td>scales numerical</td><td>37 uppgifter på 12 minuter</td><td>Aon, Prepare for your online assessment (<a href="https://www.aon.com/en/capabilities/talent-and-rewards/prepare-for-your-online-assessment">www.aon.com/en/capabilities/talent-and-rewards/prepare-for-your-online-assessment</a>)</td></tr>
+    <tr><td>SHL</td><td>Verify Numerical Reasoning</td><td>Verify Interactive numeriskt: högst 10 frågor på 18 minuter</td><td>SHL, faktablad (<a href="https://www.shl.com/assets/documents/rebranded-assets/product-factsheet-verify-interactive-numerical-reasoning.pdf">www.shl.com/assets/documents/rebranded-assets/product-factsheet-verify-interactive-numerical-reasoning.pdf</a>)</td></tr>
+    <tr><td>Talogy, tidigare Cubiks</td><td>Logiks, numerisk del</td><td>Intermediate: 16 frågor på 4 minuter. Advanced: 8 frågor på 8 minuter i det generella testet, 20 frågor på 25 minuter i det numeriska</td><td>Talogy, Intermediate (<a href="https://practicetests.cubiks.com/se/kapacitetstest/intermediate">practicetests.cubiks.com/se/kapacitetstest/intermediate</a>); Talogy, Advanced (<a href="https://practicetests.cubiks.com/se/kapacitetstest/advanced">practicetests.cubiks.com/se/kapacitetstest/advanced</a>)</td></tr>
+  </tbody></table></div>
+  <p>Hur modulerna hos Aon fungerar står på <a href="#">Aon-testet</a>, och SHL:s deltest på <a href="#">SHL-test</a>.</p>
+</div><aside class="not"><h4>Leverantörerna</h4><p><b>Belagt av C 28 dec</b> (omtag-v3-c-faktakontroll). Struket: "sant, falskt eller kan inte avgöras" och "kortare version 6 minuter" för scales numerical, som inte står i Aons material för kandidater.</p></aside></section>
+<section class="blk"><div class="in">
+<h2>Vanliga frågor</h2>
+  <div class="faq"><details open><summary>Vilken matematik behöver jag kunna?</summary><p>Procent, andelar, förhållanden och medelvärde. Ingen algebra eller formler utöver det. Det som avgör är att läsa rätt och hinna.</p></details><details><summary>Får man använda miniräknare?</summary><p>Oftast ja, och det står i inbjudan. Använd den för hela uträkningen i ett svep, men gör överslaget i huvudet.</p></details><details><summary>Vilka jobb har numeriska test?</summary><p>Ekonomi, controlling, inköp, analys, konsultverksamhet, traineeprogram och många chefsroller.</p></details></div>
+  <h3>Källor</h3><ul class="kallor"><li>Akavia: Jobbtest, så förbereder du dig</li><li>Aon: Prepare for your online assessment (<a href="https://www.aon.com/en/capabilities/talent-and-rewards/prepare-for-your-online-assessment">www.aon.com/en/capabilities/talent-and-rewards/prepare-for-your-online-assessment</a>)</li><li>SHL: Verify Interactive Numerical Reasoning, faktablad (<a href="https://www.shl.com/assets/documents/rebranded-assets/product-factsheet-verify-interactive-numerical-reasoning.pdf">www.shl.com/assets/documents/rebranded-assets/product-factsheet-verify-interactive-numerical-reasoning.pdf</a>)</li><li>Talogy: Logiks Intermediate (<a href="https://practicetests.cubiks.com/se/kapacitetstest/intermediate">practicetests.cubiks.com/se/kapacitetstest/intermediate</a>); Advanced (<a href="https://practicetests.cubiks.com/se/kapacitetstest/advanced">practicetests.cubiks.com/se/kapacitetstest/advanced</a>)</li></ul>
+  <div class="slut"><h3>Räkna med klocka, varje dag</h3><p>Grundnivån i numeriskt är gratis med konto. Avancerad nivå och expertnivå ingår i Premium, <span class="gul">[pris och kampanjmärkning enligt prisreglerna vid publicering]</span>.</p><a class="kn" href="#">Börja öva gratis</a></div>
+</div><aside class="not"><h4>Frågor, källor, uppmaning 2</h4><p><b>Uppmaning 2 av 2.</b> Practice Aptitude Tests stryks som källa.</p></aside></section>
+</main>
+<div class="fot">Skiss v3, 28 december 2026. Inget här är publicerat.</div>
+<script>
+document.querySelector('.knapp-not').addEventListener('click',function(){
+  document.body.classList.toggle('utan-not');
+  this.textContent=document.body.classList.contains('utan-not')?'Visa anteckningar':'Dölj anteckningar';
+});
+document.querySelectorAll('.alt,.alttext').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('label,button');if(!b)return;g.querySelectorAll('label,button').forEach(function(x){x.classList.remove('vald')});b.classList.add('vald');});});
+</script>
+</body></html>

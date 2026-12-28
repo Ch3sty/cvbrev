@@ -17,8 +17,9 @@ describe('granskningsrutan (SEO-läget 2026-12-21)', () => {
     it(`${slug} har granskning, datum och källor med fullständiga adresser`, () => {
       const fil = fs.readFileSync(path.join(process.cwd(), 'content/artiklar', `${slug}.mdx`), 'utf8')
       const { data, content } = matter(fil)
-      expect(data.granskad).toBe('2026-12-21')
-      expect(data.updated).toBe('2026-12-21')
+      // Omtaget v3 (2026-12-28) granskar och ändrar sidorna igen: datumen får vara senare.
+      expect(String(data.granskad) >= '2026-12-21').toBe(true)
+      expect(String(data.updated) >= String(data.granskad) || String(data.updated) >= '2026-12-21').toBe(true)
       expect(typeof data.granskning?.text).toBe('string')
       expect(data.granskning.text).not.toMatch(/—/)
       expect(data.granskning.kallor.length).toBeGreaterThanOrEqual(3)
@@ -33,13 +34,15 @@ describe('granskningsrutan (SEO-läget 2026-12-21)', () => {
 })
 
 describe('robots.txt', () => {
-  it('spärrar startflödena men inte verktygssidan för CV', () => {
-    const regel = robots().rules
-    const r = Array.isArray(regel) ? regel[0] : regel
-    const spärrat = ([] as string[]).concat(r.disallow ?? [])
-    expect(spärrat).toContain('/verktyg/skapa-cv/start')
-    expect(spärrat).toContain('/skapa-brev/start')
-    // Prefixmatchning: ingen spärr får träffa /verktyg/skapa-cv själv.
-    expect(spärrat.some((s) => '/verktyg/skapa-cv'.startsWith(s))).toBe(false)
+  // Teknisk SEO 2026-12-28, punkt 5: ingen disallow, startflödena har noindex
+  // och noindex fungerar bara om sidan får crawlas.
+  it('spärrar ingenting och listar båda sajtkartorna', () => {
+    const { rules, sitemap } = robots()
+    const r = Array.isArray(rules) ? rules[0] : rules
+    expect(([] as string[]).concat(r.disallow ?? [])).toEqual([])
+    expect(([] as string[]).concat(sitemap ?? [])).toEqual([
+      'https://www.jobbcoach.ai/sitemap.xml',
+      'https://www.jobbcoach.ai/sitemap-omdirigeringar.xml',
+    ])
   })
 })

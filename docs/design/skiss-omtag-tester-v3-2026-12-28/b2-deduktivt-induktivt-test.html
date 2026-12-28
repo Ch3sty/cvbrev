@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skiss v3: /artiklar/deduktivt-induktivt-test</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="a-stil.css">
+<style>/* B:s uppgiftskort och resultat, klasser som saknas i a-stil.css */
+.svar{margin-top:20px;font-size:18.5px;line-height:1.55;color:#fff;max-width:62ch}
+.kalla{margin-top:10px;font-size:13.5px;color:var(--vagg-mjuk)}
+.liten{font-size:13.5px;color:var(--ink-3)}
+.provyta{display:grid;gap:12px}
+.alttext{display:grid;gap:8px}
+.alttext button{display:flex;gap:10px;align-items:center;text-align:left;background:var(--papper);border:2px solid var(--kant);border-radius:10px;padding:9px 12px;font:inherit;color:var(--ink-1);cursor:pointer}
+.alttext button span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--papper-2);font:700 13px Inter,sans-serif;flex:none}
+.alttext button.vald{border-color:var(--koppar);box-shadow:0 0 0 3px var(--koppar-mjuk)}
+.alt.fyra{grid-template-columns:repeat(4,1fr)}
+.serie{font:800 22px/1.3 var(--display);letter-spacing:.02em;margin:4px 0 12px}
+.uppg{border:1px solid var(--kant);border-radius:16px;background:var(--papper);padding:16px 18px;margin:14px 0;box-shadow:var(--lyft)}
+.uppghuvud{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:8px}
+.lasning .uppghuvud h3{margin:0;font-size:18px}
+.niva{font:700 11.5px Inter,sans-serif;padding:3px 9px;border-radius:999px}
+.niva.latt{background:var(--positiv-mjuk);color:var(--positiv)}
+.niva.medel{background:#FBEBD0;color:#8A4A05}
+.niva.svar{background:var(--fel-mjuk);color:var(--fel)}
+.typ{font-size:12.5px;color:var(--ink-3)}
+.textruta{background:var(--papper-2);border-left:4px solid var(--ton-ink);border-radius:0 10px 10px 0;padding:12px 16px;margin:10px 0 16px;color:var(--ink-2)}
+details.losning .inne{margin-top:8px}
+details.losning .inne p{margin:0 0 8px}
+.regel{font-size:14px;font-style:italic;color:var(--ink-3)}
+.resultat .etikett{font:700 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--vagg-mjuk)}
+.resultat .genomg{list-style:none;padding:0;margin:4px 0;display:grid;gap:6px}
+.resultat .genomg li{display:flex;gap:10px;align-items:center;font-size:14.5px;padding:7px 10px;border-radius:9px;background:rgba(255,255,255,.08);margin:0}
+.resultat .r{color:#8FD3A0;font-weight:800}
+.resultat .f{color:#F4A39A;font-weight:800}
+.resultat .liten{color:var(--vagg-mjuk)}
+.resultat .uppmaning{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--vagg-kant);padding-top:12px;margin-top:4px}
+.resultat .uppmaning p{margin:0;max-width:46ch;color:#fff}
+.uppmaning{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--koppar-mjuk);border-radius:14px;padding:14px 16px;margin:18px 0}
+.uppmaning p{margin:0;max-width:46ch}
+.tvakol{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.platsfigur{border:1px dashed #B88A00;background:#FFF8DD;border-radius:12px;padding:16px;text-align:center;color:#6B5000;font-weight:600;margin:8px 0}
+</style></head>
+<body>
+<section class="gra"><div class="wrap">
+  <div class="rubrik"><span class="etik">Skiss, syns inte på sajten</span><strong>b2-deduktivt-induktivt-test</strong><a href="index.html">Till sidkartan</a><button type="button" class="knapp-not">Dölj anteckningar</button></div>
+  <dl><dt>Adress</dt><dd>/artiklar/deduktivt-induktivt-test</dd><dt>Sidtyp</dt><dd>Testtyp (mall: omtag)</dd><dt>Syfte</dt><dd>Definitionen först för "deduktiv" och "induktiv", och ny ägare av "syllogismer". Provet i deduktiv slutledning.</dd><dt>301 och gamla sidor</dt><dd>Inga. Adressen behålls och tar inte emot någon 301.</dd><dt>title</dt><dd>Deduktiv och induktiv: skillnaden, test och lösta exempel <span class="tn">57 tecken</span></dd><dt>description</dt><dd>Deduktiv och induktiv slutledning förklarad: skillnaden, syllogismer, fem deduktiva format med lösning och ett gratis test med fem uppgifter utan konto. <span class="tn">152 tecken</span></dd><dt>Huvudord med volym</dt><dd>deduktiv 1 300, syllogismer 720, induktiv 590, deduktiv slutledningsförmåga 390, induktiv slutledningsförmåga 260, slutledningsförmåga 170</dd><dt>Längdspann</dt><dd>1 500 till 2 000 ord löptext.</dd><dt>Ändras mot i dag</dt><dd>Svaret först blir en ren definition. De två syllogismavsnitten slås ihop till en H2 med ordet och flyttas upp. TypProvKort, snabbsvarsruta, mejlscen, "Så övar du" och "Vanliga misstag" stryks. SHL utan länk tills shl-test finns (19 jan, samma släpp).</dd><dt>Uppmaning 1</dt><dd>I provets resultat: nivåkoll i deduktiv slutledning med gratis konto.</dd><dt>Uppmaning 2</dt><dd>Efter sista sakavsnittet: Premium, alla tre nivåer och SHL-provläget, <span class="gul">[pris och kampanjmärkning enligt prisreglerna vid publicering]</span>.</dd></dl>
+  <div class="forklaring"><span class="gul">Gult</span> räknas fram med skript <span class="rod">Rött</span> verifieras mot källa <span class="ny">Ny</span> nytt <span class="orord">Orörd</span> står kvar som i dag</div>
+</div></section>
+<div class="nav"><span class="logo">jobbcoach<i>.ai</i></span><span>CV</span><span>Personligt brev</span><span>Tester</span><span>Jobb</span><span>Artiklar</span></div>
+<header class="hjalte"><section class="blk"><div class="in">
+  <nav class="smula"><a href="#">Hem</a> / <a href="#">Artiklar</a> / <a href="#">Rekryteringstester</a> / Deduktivt och induktivt</nav>
+  <span class="kick">Testtyp</span>
+  <h1>Deduktivt och induktivt: skillnaden, syllogismer och test med lösningar</h1>
+  <p class="svar"><b>Deduktiv slutledning går från regel till slutsats: om alla A är B och X är ett A, då är X ett B.</b> Induktiv slutledning går åt andra hållet, från exempel till regel: du ser en talföljd eller figurserie och hittar mönstret. I rekryteringstest betyder deduktivt att du ska avgöra vad som måste vara sant utifrån givna villkor. Induktivt betyder matriser, figurserier och talföljder.</p>
+  <p class="kalla">Källor: SHL:s faktablad för Verify, Aon om sina moduler. Uppgifterna är våra egna.</p>
+  <div class="forf"><b>Redaktionen på jobbcoach.ai</b><span class="bricka"><i>&#10003;</i>Granskad [datum vid publicering]</span></div>
+</div>
+<aside class="not"><h4>Svar först</h4><p><b>Till för:</b> definitionssökningarna, 3 110 av sidans 4 480 (mätt, C). Första meningen är en ren definition som går att citera fristående.</p><p><b>Ersätter:</b> mejlscenen, snabbsvarsrutan och TypProvKort ovanför första rubriken.</p></aside>
+</section></header>
+<main class="lasning">
+<section class="blk"><div class="in">
+<h2>Deduktiv slutledning: reglerna är givna</h2>
+  <p>En deduktiv uppgift ger dig allt du behöver. Du får några påståenden eller villkor, och frågan är vad som följer av dem. Inte vad som är troligt eller rimligt. Vad som måste vara sant.</p>
+  <p>En deduktiv uppgift liknar att läsa ett avtal eller en kravspecifikation och förstå exakt vad det säger, och vad det inte säger.</p>
+</div><aside class="not"><h4>Deduktiv slutledning</h4><p><b>Volym:</b> deduktiv slutledningsförmåga 390 (11,3 → 21,0, mätt C).</p><p>Text ur dagens artikel, kortad. SHL-citatet om Verify G+ är struket: C hittade det inte i SHL:s faktablad.</p></aside></section>
+<section class="blk"><div class="in">
+<h2>Induktiv slutledning: du hittar regeln</h2>
+  <p>Induktiv slutledning gör tvärtom. Du får exempel och ska hitta regeln bakom: en serie figurer, en matris med en tom ruta eller en talföljd. Uppgifterna är oftast helt utan ord, och därför används de gärna när kandidaterna har olika modersmål.</p>
+  <div class="tabwrap"><table><thead><tr><th></th><th>Deduktiv</th><th>Induktiv</th></tr></thead><tbody>
+    <tr><td>Du får</td><td>Regler, villkor, påståenden</td><td>Exempel, figurer, tal</td></tr>
+    <tr><td>Du ska</td><td>Avgöra vad som måste följa</td><td>Hitta regeln och använda den</td></tr>
+    <tr><td>Typiskt format</td><td>Syllogismer, ordningsuppgifter, sant eller falskt</td><td>Matriser, figurserier, talföljder</td></tr>
+    <tr><td>Vanligaste fällan</td><td>Att svara med det som är rimligt</td><td>Att nöja sig med första regeln</td></tr>
+  </tbody></table></div>
+  <p>Den induktiva sidan har egna sidor: <a href="#">matrislogik</a>, <a href="#">logiskt test med figurer</a> och <a href="#">talserier</a>.</p>
+</div><aside class="not"><h4>Induktiv slutledning</h4><p><b>Volym:</b> induktiv slutledningsförmåga 260 (7,2 → 16,0), induktiv 590 utan visningar (mätt C).</p><p>Tabellen finns i dag och behålls. De tre induktiva uppgifterna flyttas till typsidorna (typankare).</p></aside></section>
+<section class="blk"><div class="in">
+<h2>Fem deduktiva uppgifter, gratis och utan konto</h2>
+  <p>Villkorskedjor, syllogismer och ordningsuppgifter, samma format som i deduktiva rekryteringstest. Du ser resultatet och en genomgång direkt.</p>
+  <div class="prov">
+    <div class="prov-topp"><span>Deduktiv slutledning, uppgift 2 av 5</span><span class="tid">&#9201; 0:38</span></div>
+    <div class="prog"><i style="width:40%"></i></div>
+    <div class="provyta"><p class="prov-fraga">Alla som arbetar i kassan har gått kassautbildningen. Maja har gått kassautbildningen. Vilket påstående stämmer?</p><div class="alttext"><button type="button" class="vald"><span>A</span>Maja arbetar i kassan</button><button type="button"><span>B</span>Maja arbetar inte i kassan</button><button type="button"><span>C</span>Det går inte att avgöra</button><button type="button"><span>D</span>Alla som gått utbildningen arbetar i kassan</button></div></div>
+    <div class="prov-fot"><span>Inget konto, ingen e-post</span><span class="kn" style="padding:9px 16px;font-size:14px">Svara</span></div>
+  </div>
+  <div class="resultat">
+    <span class="etikett">Så ser resultatet ut efter femte uppgiften</span>
+    <span class="stor">3 av 5 rätt</span>
+    <ul class="genomg"><li><span class="r">&#10003;</span> Uppgift 1: villkorskedja</li><li><span class="f">&#10007;</span> Uppgift 2: regeln går inte att vända</li><li><span class="r">&#10003;</span> Uppgift 3: alla, några och ingen</li><li><span class="f">&#10007;</span> Uppgift 4: ordningsuppgift</li><li><span class="r">&#10003;</span> Uppgift 5: det som inte kan stämma</li></ul>
+    <div class="uppmaning"><p>Se var du ligger i deduktiv slutledning. Nivåkollen är gratis med konto, med genomgång av varje uppgift.</p><a class="kn" href="#">Gör nivåkollen gratis</a></div>
+  </div>
+  <div class="data">
+    <div class="tvakol"><div><p class="siffra">3,07 av 5</p><p class="liten">rätt i snitt på provet ovan</p></div><div><p class="siffra">64 s</p><p class="liten">mediantid per deduktiv uppgift, inloggade</p></div></div>
+    <p class="citat">Provet ovan har gjorts 30 gånger på jobbcoach.ai mellan 13 november och 18 december 2026, med i snitt 3,07 rätt av 5. En deduktiv uppgift tar 64 sekunder i median för inloggade användare (34 avslutade test).</p>
+    <p class="metod">Litet underlag. Gratisprovet sparas utan konto och IP, så n är prov och samma person kan ha gjort provet flera gånger. Mediantiden gäller <span class="gul">[antal personer]</span> inloggade användare och alla nivåer. De som övar hos oss är jobbsökande som valt att öva, inget normurval. Siffrorna gäller våra uppgifter, inte SHL:s eller Aons test.</p>
+  </div>
+</div><aside class="not"><h4>Provet och egen data</h4><p><b>Provet:</b> ArtikelProv typ=deduktiv, finns. Uppgiften i skissen är ny för skissen och visar formatet; i bygget kommer provets uppgifter ur deduktivbanken och visas med rätt och fel, utan facit. Truckkortsuppgiften byttes, eftersom den står på a4, c4 och c5 (testansvarig).</p><p><b>D8b (mätt):</b> 30 prov, snitt 3,07, 13 nov till 18 dec. <b>D12 (mätt):</b> 64 s, 34 avslutade test. Båda märkta "litet underlag" enligt planen. Personer räknas av skriptet, femregeln prövas.</p><p>Undertyp per uppgift (syllogism mot villkor) visas inte: 33 test från cirka 20 personer (mätt).</p><p><b>Uppmaning 1 av 2.</b></p></aside></section>
+<section class="blk"><div class="in">
+<h2>Syllogismer: alla, några och inga</h2>
+  <p>En syllogism är en slutledning från två premisser till en slutsats, där orden alla, några och inga avgör vad som följer. "Alla" går att kedja. "Några" betyder minst en, kanske alla. "Inga" stänger en dörr helt. Frågan i testet är ofta vänd: vilket påstående kan inte vara sant?</p>
+  <div class="uppg"><div class="uppghuvud"><h3>Syllogism 1</h3><span class="niva latt">Lätt</span><span class="typ">Alla och några</span></div><p>Alla projektledare på företaget har gått ledarskapsutbildningen. En del av dem som gått utbildningen arbetar i Göteborg. Stina är projektledare. Vilket påstående måste vara sant?</p><div class="alttext"><button type="button"><span>A</span>Stina arbetar i Göteborg</button><button type="button"><span>B</span>Stina har gått ledarskapsutbildningen</button><button type="button"><span>C</span>Alla i Göteborg är projektledare</button><button type="button"><span>D</span>Inget av dem</button></div><details class="losning"><summary>Visa lösning</summary><div class="inne"><p><b>Rätt svar: B.</b> Stina är projektledare, och alla projektledare har gått utbildningen. Att hon arbetar i Göteborg kan vara sant, men det följer inte. "En del av dem" säger ingenting om just Stina.</p><p class="regel">Fällan: A låter rimligt men är inte nödvändigt.</p></div></details></div>
+  <div class="uppg"><div class="uppghuvud"><h3>Syllogism 2</h3><span class="niva medel">Medel</span><span class="typ">Alla i två led</span></div><p>Alla på kundtjänst har gått bemötandekursen. Alla som gått bemötandekursen har behörighet i ärendesystemet. Vilket kan inte vara sant?</p><div class="alttext"><button type="button"><span>A</span>Någon på kundtjänst saknar behörighet</button><button type="button"><span>B</span>Några med behörighet arbetar inte på kundtjänst</button><button type="button"><span>C</span>Alla med behörighet arbetar på kundtjänst</button><button type="button"><span>D</span>Alla på kundtjänst har behörighet</button></div><details class="losning"><summary>Visa lösning</summary><div class="inne"><p><b>Rätt svar: A.</b> Varje person på kundtjänst har gått kursen, och alla som gått kursen har behörighet. Då har alla på kundtjänst behörighet. B och C kan vara sanna, för villkoren säger inget om dem som inte är på kundtjänst.</p></div></details></div>
+  <div class="uppg"><div class="uppghuvud"><h3>Syllogism 3</h3><span class="niva svar">Svår</span><span class="typ">Inga och några</span></div><p>Inga av vikarierna på skolan har fast tjänst. Några av dem som arbetar på skolans matteavdelning är vikarier. Vilken slutsats följer med säkerhet?</p><div class="alttext"><button type="button"><span>A</span>Ingen på matteavdelningen har fast tjänst</button><button type="button"><span>B</span>Några på matteavdelningen har inte fast tjänst</button><button type="button"><span>C</span>Några med fast tjänst arbetar på matteavdelningen</button><button type="button"><span>D</span>Alla vikarier arbetar på matteavdelningen</button></div><details class="losning"><summary>Visa lösning</summary><div class="inne"><ol><li>Börja med "några": minst en person på matteavdelningen är vikarie. Kalla henne K.</li><li>Använd "inga": ingen vikarie har fast tjänst, alltså inte K.</li><li>K arbetar på matteavdelningen och saknar fast tjänst. Det är B.</li></ol><p>Pröva A och C med ett motexempel: ett avdelning med K och en lärare med fast tjänst. Premisserna stämmer, A blir falskt och C sant. Med bara K blir det tvärtom. Det som kan bli både sant och falskt följer inte.</p><p class="regel">Fällan: "inga" smittar av sig på hela slutsatsen. Det gäller bara vikarierna.</p></div></details></div>
+</div><aside class="not"><h4>Syllogismer (nytt H2, befintlig text)</h4><p><b>Volym (mätt, C):</b> syllogismer 720, noll visningar i dag.</p><p><b>Finns:</b> de tre uppgifterna står i dag i "Tre deduktiva uppgifter", "Alla, några och ingen" och "Syllogism: inga och några". De slås ihop här, med definitionen i första meningen. Inget nytt utöver definitionen.</p><p>Uppgifterna är våra egna och ligger inte i någon provbank (artikeln säger det, testansvarig bekräftar). Lösningen i HTML bakom knappen (ägarbeslut 1).</p></aside></section>
+<section class="blk"><div class="in">
+<h2>Fem format i deduktiva test</h2>
+  <p>Utöver syllogismen återkommer fem format hos leverantörerna. Här är ett löst exempel på var och en. Uppgifterna är våra egna.</p>
+  <div class="uppg"><div class="uppghuvud"><h3>Villkorskedja</h3><span class="niva medel">Medel</span><span class="typ">Om och så</span></div><p>Om ett ärende gäller garanti, skickas det till teknikavdelningen. Om ett ärende skickas till teknikavdelningen, får kunden svar inom fem dagar. Kunden i ärende 114 fick inte svar inom fem dagar. Vad måste vara sant?</p><div class="alttext"><button type="button"><span>A</span>Ärende 114 gällde garanti</button><button type="button"><span>B</span>Ärende 114 skickades till teknikavdelningen</button><button type="button"><span>C</span>Ärende 114 gällde inte garanti</button><button type="button"><span>D</span>Det går inte att avgöra</button></div><details class="losning"><summary>Visa lösning</summary><div class="inne"><p><b>Rätt svar: C.</b> När kedjans sista led inte inträffar faller hela kedjan bakåt. Inget svar inom fem dagar betyder att ärendet inte gick till teknikavdelningen, och då gällde det inte garanti.</p><p class="regel">Fällan: D lockar den som lärt sig att en regel inte får läsas baklänges. Ett nej går att följa bakåt.</p></div></details></div>
+  <div class="uppg"><div class="uppghuvud"><h3>Ordningsuppgift</h3><span class="niva latt">Lätt</span><span class="typ">Placering</span></div><p>Fyra möten ska läggas efter varandra: kundmötet, budgetmötet, planeringsmötet och uppföljningen. Kundmötet ligger först. Budgetmötet ligger någon gång före planeringsmötet. Uppföljningen ligger direkt efter planeringsmötet. Vilket möte ligger sist?</p><div class="alttext"><button type="button"><span>A</span>Kundmötet</button><button type="button"><span>B</span>Budgetmötet</button><button type="button"><span>C</span>Planeringsmötet</button><button type="button"><span>D</span>Uppföljningen</button></div><details class="losning"><summary>Visa lösning</summary><div class="inne"><p><b>Rätt svar: D, uppföljningen.</b> Kundmötet tar plats ett. Budget före planering, och uppföljningen direkt efter planering, ger kund, budget, planering, uppföljning. Fyll i de fasta villkoren först.</p></div></details></div>
+  <div class="uppg"><div class="uppghuvud"><h3>Sanningssägare och lögnare</h3><span class="niva svar">Svår</span><span class="typ">Anta och pröva</span></div><p>Sara säger: "Tom är lögnare." Tom säger: "Sara och jag är av samma sort." Vera säger: "Sara är sanningssägare." Vem är lögnare?</p><div class="alttext"><button type="button"><span>A</span>Sara</button><button type="button"><span>B</span>Tom</button><button type="button"><span>C</span>Vera</button><button type="button"><span>D</span>Sara och Vera</button></div><details class="losning"><summary>Visa lösning</summary><div class="inne"><p><b>Rätt svar: B.</b> Anta att Tom talar sanning: då är båda sanningssägare, men då är Saras "Tom är lögnare" sant, vilket krockar. Tom ljuger alltså, Sara är sanningssägare och Vera talar också sanning.</p></div></details></div>
+  <div class="uppg"><div class="uppghuvud"><h3>Tabellpussel</h3><span class="niva svar">Svår</span><span class="typ">Rita rutnätet</span></div><p>Alma, Bea och Carl arbetar på ekonomi, lager och reception, en var, och kör var sin bil: blå, grön eller röd. Den som kör den blå arbetar på ekonomi. Den i receptionen kör den gröna. Carl kör den röda. Bea arbetar inte i receptionen. Var arbetar Alma?</p><div class="alttext"><button type="button"><span>A</span>Ekonomi</button><button type="button"><span>B</span>Lager</button><button type="button"><span>C</span>Reception</button></div><details class="losning"><summary>Visa lösning</summary><div class="inne"><p><b>Rätt svar: C.</b> Ekonomi har den blå, receptionen den gröna, då har lagret den röda och Carl är på lagret. Bea är inte i receptionen, så hon är på ekonomi. Kvar blir Alma i receptionen.</p></div></details></div>
+  <div class="uppg"><div class="uppghuvud"><h3>Det som inte kan stämma</h3><span class="niva medel">Medel</span><span class="typ">Vänd fråga</span></div><p>Fyra pärmar, gul, grå, röd och svart, står på plats 1 till 4. Den gula står bredvid den grå. Den röda står till vänster om den gula. Den gula står inte på plats 4. Vilket kan inte vara sant?</p><div class="alttext"><button type="button"><span>A</span>Den röda står på plats 1</button><button type="button"><span>B</span>Den grå står på plats 4</button><button type="button"><span>C</span>Den svarta står på plats 1</button><button type="button"><span>D</span>Den röda står på plats 4</button></div><details class="losning"><summary>Visa lösning</summary><div class="inne"><p><b>Rätt svar: D.</b> Den röda ska stå till vänster om den gula och kan därför aldrig stå längst till höger. Leta efter det alternativ som krockar direkt med ett villkor i stället för att lösa hela pusslet.</p></div></details></div>
+</div><aside class="not"><h4>Fem format</h4><p>Finns i dag med samma uppgifter. Nu med svarsalternativ och lösning bakom knapp.</p><p>Uppgifterna är egna och "finns inte i testet" enligt artikeln.</p></aside></section>
+<section class="blk"><div class="in">
+<h2>Vilka leverantörer använder deduktiva test?</h2>
+  <div class="tabwrap"><table><thead><tr><th>Leverantör</th><th>Test</th><th>Deduktivt eller induktivt</th><th>Källa</th></tr></thead><tbody>
+    <tr><td>SHL</td><td>Verify deduktivt: 20 minuter, högst 18 frågor, flerval och adaptivt. Verify Interactive induktivt: 18 minuter, högst 15 frågor</td><td>Båda</td><td>SHL, faktablad deduktivt (<a href="https://www.shl.com/assets/documents/rebranded-assets/product-factsheet-verify-deductive-reasoning.pdf">www.shl.com/assets/documents/rebranded-assets/product-factsheet-verify-deductive-reasoning.pdf</a>); SHL, faktablad induktivt (<a href="https://www.shl.com/assets/documents/rebranded-assets/product-factsheet-verify-interactive-inductive.pdf">www.shl.com/assets/documents/rebranded-assets/product-factsheet-verify-interactive-inductive.pdf</a>)</td></tr>
+    <tr><td>Aon, tidigare cut-e</td><td>switchChallenge och gapChallenge (deduktivt), scales ix, clx och cls (induktivt)</td><td>Båda</td><td>Aon, Prepare for your online assessment (<a href="https://www.aon.com/en/capabilities/talent-and-rewards/prepare-for-your-online-assessment">www.aon.com/en/capabilities/talent-and-rewards/prepare-for-your-online-assessment</a>)</td></tr>
+    <tr><td>Assessio</td><td>Matrigma</td><td>Induktivt</td><td>Assessio</td></tr>
+    <tr><td>Alva Labs</td><td>Logiktestet</td><td>Induktivt</td><td>Alvas hjälpcenter</td></tr>
+  </tbody></table></div>
+  <p>Mer om modulerna står på sidan om <a href="#">Aon-testet</a>, och SHL:s deltest på <a href="#">SHL-test</a>.</p>
+</div><aside class="not"><h4>Leverantörerna</h4><p><b>Belagt av C 28 dec</b> (omtag-v3-c-faktakontroll). scales lst är struket, eftersom namnet inte finns i Aons material; Aons deduktiva moduler är switchChallenge och gapChallenge.</p><p>SHL-länken till shl-test, som går live i samma släpp 19 jan (ägarbeslut 6). Före det: ingen länk.</p></aside></section>
+<section class="blk"><div class="in">
+<h2>Vanliga frågor</h2>
+  <div class="faq"><details open><summary>Vad är skillnaden mellan deduktiv och induktiv slutledning?</summary><p>Deduktiv går från regel till slutsats och ger ett säkert svar om reglerna stämmer. Induktiv går från exempel till regel, och regeln är den bästa förklaringen till mönstret, inte ett bevis.</p></details><details><summary>Är syllogismer vanliga i rekryteringstest?</summary><p>Ja, i deduktiva test. De kommer ofta tillsammans med villkorskedjor och ordningsuppgifter, och frågan är ofta vänd: vad kan inte vara sant?</p></details><details><summary>Vad betyder slutledningsförmåga?</summary><p>Förmågan att dra korrekta slutsatser av information, antingen från givna regler (deduktivt) eller från exempel (induktivt). Testen mäter den under tidspress.</p></details></div>
+  <h3>Källor</h3><ul class="kallor"><li>SHL: Verify Deductive Reasoning, faktablad (<a href="https://www.shl.com/assets/documents/rebranded-assets/product-factsheet-verify-deductive-reasoning.pdf">www.shl.com/assets/documents/rebranded-assets/product-factsheet-verify-deductive-reasoning.pdf</a>)</li><li>SHL: Verify Interactive Inductive, faktablad (<a href="https://www.shl.com/assets/documents/rebranded-assets/product-factsheet-verify-interactive-inductive.pdf">www.shl.com/assets/documents/rebranded-assets/product-factsheet-verify-interactive-inductive.pdf</a>)</li><li>Aon: Prepare for your online assessment (<a href="https://www.aon.com/en/capabilities/talent-and-rewards/prepare-for-your-online-assessment">www.aon.com/en/capabilities/talent-and-rewards/prepare-for-your-online-assessment</a>)</li><li>Assessio: Matrigma. Alva Labs hjälpcenter</li><li>Egen data: jobbcoach.ai, gratisprovet 13 nov till 18 dec 2026, inloggade deduktiva test</li></ul>
+  <div class="slut"><h3>Träna deduktiv slutledning med klocka</h3><p>Grundnivån är gratis med konto. Avancerad nivå, expertnivå och övningsprovet i SHL:s ramar ingår i Premium, <span class="gul">[pris och kampanjmärkning enligt prisreglerna vid publicering]</span>.</p><a class="kn" href="#">Börja öva gratis</a></div>
+</div><aside class="not"><h4>Frågor, källor, uppmaning 2</h4><p>Tre frågor som inte besvaras ovan. <b>Uppmaning 2 av 2.</b></p><p><b>Stryks:</b> "Så övar du", "Vanliga misstag", länklistan. Allmänna råd står på logiska-tester.</p></aside></section>
+</main>
+<div class="fot">Skiss v3, 28 december 2026. Inget här är publicerat.</div>
+<script>
+document.querySelector('.knapp-not').addEventListener('click',function(){
+  document.body.classList.toggle('utan-not');
+  this.textContent=document.body.classList.contains('utan-not')?'Visa anteckningar':'Dölj anteckningar';
+});
+document.querySelectorAll('.alt,.alttext').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('label,button');if(!b)return;g.querySelectorAll('label,button').forEach(function(x){x.classList.remove('vald')});b.classList.add('vald');});});
+</script>
+</body></html>

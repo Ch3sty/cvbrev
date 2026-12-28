@@ -33,6 +33,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { JSDOM } from 'jsdom';
 import matter from 'gray-matter';
+import { GRANSKARE_ORGANISATION, UTGIVARE_ORGANISATION } from '../src/lib/seo/granskare';
+import { KLUSTER_ETIKETT } from '../src/components/publikt/innehall/artikel-kluster';
 
 type Rubrik = { tag: string; id: string; text: string };
 
@@ -117,7 +119,7 @@ const ORD_TOLERANS = 2;
  * skäl. nya: nya block får tillkomma. andrade: block av de här typerna får
  * ändra innehåll, men typerna ska vara desamma före och efter.
  */
-const LD_UNDANTAG: Array<{ path: string; datum: string; skal: string; nya?: boolean; andrade?: string[] }> = [
+const LD_UNDANTAG: Array<{ path: string; datum: string; skal: string; nya?: boolean; andrade?: string[]; /** Blocktyper som får tas bort helt (omtaget v3: HowTo). */ bort?: string[] }> = [
   {
     path: '/',
     datum: '2026-10-12',
@@ -297,7 +299,7 @@ const LD_TERMER: Array<{ path: string; andrade: string[]; skal: string }> = [
   { path: '/verktyg/cv-mallar', andrade: ['HowTo', 'FAQPage'], skal: 'HowTo läses ur samma data som de synliga stegen; FAQ-frågan "mobile-friendly" blir "mobilanpassade".' },
 ];
 
-function ldUndantag(sida: string): { datum: string; skal: string; nya?: boolean; andrade?: string[] } | undefined {
+function ldUndantag(sida: string): { datum: string; skal: string; nya?: boolean; andrade?: string[]; bort?: string[] } | undefined {
   // Flera vågor kan ha undantag för samma sida (till exempel 2026-11-08 och
   // 2026-11-09): de slås ihop, typerna som får ändras läggs samman.
   const alla = LD_UNDANTAG.filter((u) => u.path === sida);
@@ -308,6 +310,7 @@ function ldUndantag(sida: string): { datum: string; skal: string; nya?: boolean;
         skal: alla.map((u) => `${u.datum}: ${u.skal}`).join(' '),
         nya: alla.some((u) => u.nya),
         andrade: [...new Set(alla.flatMap((u) => u.andrade ?? []))],
+        bort: [...new Set(alla.flatMap((u) => u.bort ?? []))],
       };
   const termer = LD_TERMER.find((u) => u.path === sida);
   if (!termer) return bas;
@@ -316,6 +319,7 @@ function ldUndantag(sida: string): { datum: string; skal: string; nya?: boolean;
     skal: [bas?.skal, `${TERMER}: ${termer.skal}`].filter(Boolean).join(' '),
     nya: bas?.nya,
     andrade: [...new Set([...(bas?.andrade ?? []), ...termer.andrade])],
+    bort: bas?.bort,
   };
 }
 
@@ -380,6 +384,56 @@ const STATUS_BYTT: Array<{ path: string; fore: number; efter: number; mal: strin
  * *-undantag.json.
  */
 const LD_FALT_TILLAGT: Array<{ path: string; typ: string; falt: string; datum: string; skal: string }> = [];
+
+/**
+ * En sida som skrivits om enligt en beslutad plan (omtaget v3 2026-12-28):
+ * de uppräknade fälten (rubriker, lankar, faq, forstaBild) jämförs inte
+ * strikt utan redovisas, med borttagna rubrik-id:n och länkar utskrivna så
+ * att granskaren kan pröva dem mot planen. title, description, h1, canonical,
+ * robots och JSON-LD jämförs som vanligt (META_BYTT, H1_BYTT, LD_UNDANTAG).
+ * Nyckeln OMSKRIVEN i *-undantag.json.
+ */
+const OMSKRIVEN: Array<{ path: string; falt: Array<'rubriker' | 'lankar' | 'faq' | 'forstaBild' | 'ord'>; datum: string; skal: string }> = [];
+
+/**
+ * Kända tekniska ändringar i JSON-LD på många sidor (teknisk SEO 2026-12-28,
+ * punkt 2 och 10). Före-blocken skrivs om på exakt de sätten innan
+ * jämförelsen, så att allt annat i blocken måste vara oförändrat:
+ *   wordCount: BlogPosting.wordCount tas bort
+ *   articleSection: BlogPosting.articleSection "Career Advice" blir klustrets
+ *     svenska etikett (efter-värdet måste vara en av KLUSTER_ETIKETT)
+ *   organisation: author och publisher med ORGANISATION_ID blir de nya
+ *     konstanterna i src/lib/seo/granskare.ts
+ * monster är ett reguljärt uttryck för sökvägen. Nyckeln LD_TEKNISK i *-undantag.json.
+ */
+const LD_TEKNISK: Array<{ monster: string; andringar: Array<'wordCount' | 'articleSection' | 'organisation'>; datum: string; skal: string }> = [];
+
+function ldTeknisk(sida: string, fore: string[], efter: string[]): { block: string[]; rader: string[] } {
+  const regler = LD_TEKNISK.filter((r) => new RegExp(r.monster).test(sida));
+  if (!regler.length) return { block: fore, rader: [] };
+  const andringar = new Set(regler.flatMap((r) => r.andringar));
+  const efterBp = efter.map((b) => { try { return JSON.parse(b); } catch { return null; } }).find((d) => d?.['@type'] === 'BlogPosting');
+  const etiketter = new Set(Object.values(KLUSTER_ETIKETT));
+  const rader = new Set<string>();
+  const block = fore.map((b) => {
+    let d: Record<string, unknown>;
+    try { d = JSON.parse(b); } catch { return b; }
+    if (!d || d['@type'] !== 'BlogPosting') return b;
+    if (andringar.has('wordCount') && 'wordCount' in d) { delete d.wordCount; rader.add('BlogPosting.wordCount borttaget'); }
+    if (andringar.has('articleSection') && d.articleSection === 'Career Advice' && efterBp && etiketter.has(efterBp.articleSection)) {
+      d.articleSection = efterBp.articleSection; rader.add(`BlogPosting.articleSection Career Advice → ${efterBp.articleSection}`);
+    }
+    if (andringar.has('organisation')) {
+      const id = UTGIVARE_ORGANISATION['@id'];
+      const a = d.author as Record<string, unknown> | undefined;
+      const p = d.publisher as Record<string, unknown> | undefined;
+      if (a?.['@id'] === id) { d.author = GRANSKARE_ORGANISATION; rader.add('author: ren referens till Organization-noden'); }
+      if (p?.['@id'] === id) { d.publisher = UTGIVARE_ORGANISATION; rader.add('publisher: logo /icon.png och publishingPrinciples'); }
+    }
+    return JSON.stringify(stabil(d));
+  });
+  return { block: block.sort(), rader: [...rader].map((r) => `${r} (${regler.map((x) => x.datum).join(', ')})`) };
+}
 
 /** Är src artikelbilden i version n för sidans egen slug? */
 function arArtikelbildV(sida: string, src: string | undefined): boolean {
@@ -446,6 +500,8 @@ function lasUndantagsfiler() {
     lagg(STATUS_BYTT, 'STATUS_BYTT')
     lagg(LD_FALT_TILLAGT, 'LD_FALT_TILLAGT')
     lagg(HARD_SIDOR, 'HARD_SIDOR')
+    lagg(OMSKRIVEN, 'OMSKRIVEN')
+    lagg(LD_TEKNISK, 'LD_TEKNISK')
   }
 }
 lasUndantagsfiler()
@@ -953,7 +1009,12 @@ function jamfor(foreRa: Avtryck[], efterRa: Avtryck[]): { rapport: string; fel: 
       for (const n of RUBRIK_NY.filter((n) => n.path === f.path)) {
         if (erAlla.includes(n.rubrik)) info(`ny rubrik (${n.datum}): "${n.rubrik}". ${n.skal}`);
       }
-      if (f.path.startsWith('/artiklar/')) {
+      const omskriven = OMSKRIVEN.find((o) => o.path === f.path);
+      const friFalt = new Set(omskriven?.falt ?? []);
+      if (omskriven && friFalt.has('rubriker') && JSON.stringify(fr) !== JSON.stringify(er)) {
+        const d = multisetSkillnad(fr, er);
+        info(`rubrikträdet omskrivet (${omskriven.datum}, ${omskriven.skal}). Borta: ${JSON.stringify(d.borta)} Nya: ${JSON.stringify(d.nya)}`);
+      } else if (f.path.startsWith('/artiklar/')) {
         if (JSON.stringify(fr) !== JSON.stringify(er)) {
           const d = multisetSkillnad(fr, er);
           brott(
@@ -995,13 +1056,15 @@ function jamfor(foreRa: Avtryck[], efterRa: Avtryck[]): { rapport: string; fel: 
           if (byte) info(`FAQ-fråga bytt (${byte.datum}, ${byte.skal}): "${q}" → "${byte.efter}"`);
           return !byte;
         });
-        if (d.borta.length) brott(`FAQ-frågor borta: ${JSON.stringify(d.borta)}`);
+        if (d.borta.length && friFalt.has('faq')) info(`FAQ-frågor borta (omskriven, ${omskriven!.datum}): ${JSON.stringify(d.borta)}`);
+        else if (d.borta.length) brott(`FAQ-frågor borta: ${JSON.stringify(d.borta)}`);
         if (d.nya.length) info(`nya FAQ-frågor: ${JSON.stringify(d.nya)}`);
       }
       if (typeof f.ord === 'number' && typeof e.ord === 'number' && f.ord > 0) {
         const andring = ((e.ord - f.ord) / f.ord) * 100;
         const rad = `ord i main ${f.ord} → ${e.ord} (${andring >= 0 ? '+' : ''}${andring.toFixed(1)} %)`;
-        if (hard(f.path) && andring < -ORD_TOLERANS) brott(rad);
+        if (hard(f.path) && andring < -ORD_TOLERANS && friFalt.has('ord')) info(`${rad} (omskriven, ${omskriven!.datum})`);
+        else if (hard(f.path) && andring < -ORD_TOLERANS) brott(rad);
         else info(rad);
       }
       const borttagnaRubriker = f.rubriker.filter(tillaten).map((r) => r.text);
@@ -1018,7 +1081,8 @@ function jamfor(foreRa: Avtryck[], efterRa: Avtryck[]): { rapport: string; fel: 
           if (u) info(`länk ur Läs vidare (${u.datum}): ${l}. ${u.skal}`);
           return !u;
         });
-        if (bortaKvar.length) brott(`interna länkar borta ur innehållet: ${JSON.stringify(bortaKvar)}`);
+        if (bortaKvar.length && friFalt.has('lankar')) info(`interna länkar borta (omskriven, ${omskriven!.datum}): ${JSON.stringify(bortaKvar)}`);
+        else if (bortaKvar.length) brott(`interna länkar borta ur innehållet: ${JSON.stringify(bortaKvar)}`);
       } else if (dl.borta.length) {
         // Omritade publika ytor: länkar i innehållet ska finnas kvar någonstans på sidan.
         const allaEfter = new Set([...e.lankar, ...e.ramLankar]);
@@ -1043,6 +1107,11 @@ function jamfor(foreRa: Avtryck[], efterRa: Avtryck[]): { rapport: string; fel: 
       }
       // Bildbytet: den nya bildens adress i JSON-LD räknas som den gamla, inget annat.
       let ldFore = bildBytt ? f.jsonLd.map((b) => b.split(bildBytt.gammal).join(bildBytt.ny)) : f.jsonLd;
+      {
+        const t = ldTeknisk(f.path, ldFore, e.jsonLd);
+        ldFore = t.block;
+        for (const r of t.rader) info(`JSON-LD tekniskt: ${r}`);
+      }
       if (bildBytt && ldFore.join() !== f.jsonLd.join()) info(`JSON-LD: bildens adress ${bildBytt.gammal} → ${bildBytt.ny}`);
       // BlogPostings wordCount räknar texten i MDX, där den första CustomImage
       // bär alt-texten. Ny alt ger några ord hit eller dit; högst 40 ord godtas.
@@ -1074,6 +1143,12 @@ function jamfor(foreRa: Avtryck[], efterRa: Avtryck[]): { rapport: string; fel: 
           for (const u of faltTillagt) {
             if (d['@type'] !== u.typ || !(u.falt in d)) continue;
             if (ldFore.some((fb) => { const x = tolka(fb); return !!x && x['@type'] === u.typ && u.falt in x; })) {
+              // Fältet lades till i en tidigare våg och står redan live. Får
+              // sidan ändra hela typen nu (LD_UNDANTAG), jämförs det som en del av den.
+              if ((ldUndantag(f.path)?.andrade ?? []).includes(u.typ)) {
+                info(`JSON-LD: ${u.typ}.${u.falt} fanns före (${u.datum}), typen får ändras enligt ${ldUndantag(f.path)!.datum}`);
+                continue;
+              }
               brott(`JSON-LD: ${u.typ}.${u.falt} fanns redan före, undantaget ${u.datum} gäller bara tillägg`);
               continue;
             }
@@ -1106,9 +1181,12 @@ function jamfor(foreRa: Avtryck[], efterRa: Avtryck[]): { rapport: string; fel: 
       };
       if (und && (dj.borta.length || dj.nya.length)) {
         const tillatTyp = (b: string) => (und.andrade ?? []).includes(typ(b));
-        const bortaKvar = dj.borta.filter((b) => !tillatTyp(b));
+        const bortaKvar = dj.borta.filter((b) => !tillatTyp(b) && !(und.bort ?? []).includes(typ(b)));
         const nyaKvar = dj.nya.filter((b) => !tillatTyp(b));
-        const typerFore = dj.borta.filter(tillatTyp).map(typ).sort();
+        const bortTyper = und.bort ?? [];
+        const bortaHelt = dj.borta.filter((b) => bortTyper.includes(typ(b)) && !dj.nya.some((n) => typ(n) === typ(b)));
+        for (const b of bortaHelt) info(`JSON-LD-block borttaget enligt undantaget (${und.datum}): ${typ(b)}`);
+        const typerFore = dj.borta.filter((b) => tillatTyp(b) && !bortaHelt.includes(b)).map(typ).sort();
         const typerEfter = dj.nya.filter(tillatTyp).map(typ).sort();
         // Ett undantag med nya: true får också lägga till block av en typ som
         // redan får ändras (2026-11-16: Product-listan är en andra ItemList på
@@ -1160,6 +1238,8 @@ function jamfor(foreRa: Avtryck[], efterRa: Avtryck[]): { rapport: string; fel: 
         } else if (!bildBytt && fm && e.forstaBild?.src === fm && f.forstaBild?.src !== fm) {
           // Inte för bildbytta sidor: frontmatter.image är där redan den nya bilden.
           info(`första bilden blir artikelbilden (2026-10-12, del B 4.4): ${JSON.stringify(f.forstaBild)} → ${JSON.stringify(e.forstaBild)}`);
+        } else if (friFalt.has('forstaBild')) {
+          info(`första bilden ändrad (omskriven, ${omskriven!.datum}): ${JSON.stringify(f.forstaBild)} → ${JSON.stringify(e.forstaBild)}`);
         } else {
           brott(`första bilden: ${JSON.stringify(f.forstaBild)} → ${JSON.stringify(e.forstaBild)}`);
         }
@@ -1231,11 +1311,17 @@ async function main() {
   if (lage === 'ta') {
     const bas = arg('bas') ?? `http://localhost:${arg('port', '8300')}`;
     const ut = arg('ut', 'docs/qa/seo-diff/avtryck.json')!;
+    // --sidor-fil: en sökväg per rad (omtaget v3, alla artiklar). --paus ms:
+    // väntan mellan anropen, så att Vercels säkerhetskontroll inte spärrar.
+    const sidorFil = arg('sidor-fil');
+    const paus = Number(arg('paus', '0')) || 0;
     const lista =
+      (sidorFil ? fs.readFileSync(sidorFil, 'utf8').split(/\r?\n/).map((r) => r.trim()).filter(Boolean) : undefined) ??
       arg('sidor')?.split(',') ??
       (arg('urval') === 'b' ? sidorDelB() : arg('urval') === 'jobbkartan-yrken' ? JOBBKARTAN_YRKEN : sidor());
     const avtryck: Avtryck[] = [];
-    for (const s of lista) {
+    for (const [nr, s] of lista.entries()) {
+      if (paus && nr > 0) await new Promise((r) => setTimeout(r, paus));
       const a = await ta(bas, s);
       avtryck.push(a);
       console.log(

@@ -1,0 +1,23 @@
+{
+ "alt": "Induktiv serie med bokstäver och siffror att öva på inför SHL-test, bredvid Verify-testets tre delar",
+ "fyll": {
+  "etikett": "Induktivt test",
+  "huvud": {
+   "typ": "fraga",
+   "chip": "UPPGIFT",
+   "uppgiftText": "B3, D6, G12, K24, ?",
+   "alternativ": [
+    "O48",
+    "P48"
+   ]
+  },
+  "vanster": {
+   "typ": "bockar",
+   "rader": [
+    "Induktivt",
+    "Numeriskt",
+    "Deduktivt"
+   ]
+  }
+ }
+}

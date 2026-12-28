@@ -59,6 +59,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
+    // Indexerade men saknades i sajtkartan (teknisk SEO 2026-12-28, punkt 9).
+    // /press först nu, när sidan har egen title och canonical (punkt 4).
+    ...['hjalpcenter', 'integrationer', 'press'].map((sida) => ({
+      url: `${baseUrl}/${sida}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.4,
+    })),
     {
       url: `${baseUrl}/artiklar`,
       changeFrequency: 'weekly',

@@ -86,6 +86,11 @@ interface ArtikelRamProps {
   sticky?: ReactNode
   /** Eget sidokort i stället för paketets (Jobbsökets kort i JOBB_SKAL_SLUGAR). */
   sido?: ReactNode
+  /**
+   * Omtagets mall (plan v3, 3.2): inget paketkort med pris i sidospalten,
+   * eftersom det står bredvid öppningen före första H2. Innehållsförteckningen står kvar.
+   */
+  utanSidokort?: boolean
 }
 
 export default function ArtikelRam({
@@ -106,6 +111,7 @@ export default function ArtikelRam({
   slut,
   sticky,
   sido,
+  utanSidokort = false,
 }: ArtikelRamProps) {
   const rum = KLUSTER_RUM[cluster]
   const guider = MEST_LASTA.filter((g) => g.href !== `/artiklar/${slug}`).slice(0, 6)
@@ -151,7 +157,7 @@ export default function ArtikelRam({
 
           <aside className="ib-sido" aria-label="Innehåll och paketet">
             <Innehall headings={headings} variant="sido" />
-            {sido ?? (paket ? <SidoPaketKort paket={paket} cluster={cluster} slug={slug} /> : null)}
+            {utanSidokort ? null : sido ?? (paket ? <SidoPaketKort paket={paket} cluster={cluster} slug={slug} /> : null)}
           </aside>
         </div>
       </Rum>

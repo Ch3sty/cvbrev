@@ -78,10 +78,15 @@ import ProvUtfall from '@/components/artiklar/ProvUtfall';
 // Sök ditt yrke i artikeln om säkra yrken och AI (serien AI och jobben, 2027-01).
 import AiExponeringTabell from '@/components/artiklar/AiExponeringTabell';
 // Matris- och serieuppgifterna i testartiklarna, testernas figurritare (2026-11-09).
-import { MatrisUppgift, MatrisFacit } from '@/components/artiklar/MatrisUppgift';
+import { MatrisUppgift, MatrisFacit, UttagenUppgift } from '@/components/artiklar/MatrisUppgift';
 // Talserier, spatial förmåga och ordförråd som lösta uppgifter (SEO-planen 2026-11-10).
 import { TalserieUppgift, SpatialUppgift, SpatialFacit, OrdUppgift } from '@/components/artiklar/Steg2Uppgift';
 import { KLUSTER_ETIKETT, arPersonlighetsArtikel, artikelProvTyp, harPersonlighetsprov, hjalteKnapp, PERSONLIGHET_ANKARE, provHjalte } from '@/components/publikt/innehall/artikel-kluster';
+// Omtaget av testklustret (plan v3, 3.1 och 3.2): mallen styrs av frontmatter mall.
+import { arOmtagsMall, OMTAG_PROV_ANKARE, omtagHjalte } from '@/lib/artiklar/omtagMall';
+import { rubrikBarn, idUrText } from '@/lib/artiklar/rubrikId';
+import { VisaLosning, FaktaTabell, FaktaRad, Fordelning } from '@/components/artiklar/omtag/OmtagKomponenter';
+import Svarsval from '@/components/artiklar/omtag/Svarsval';
 import MallMiniatyrer from '@/components/cv/MallMiniatyrer';
 import { CvMallVisning } from '@/components/artiklar/MallVisningar';
 // Brevets mallvisare (byggspecen våg 2, 2026-11-21): serverrenderad, första vyn utan JavaScript.
@@ -160,7 +165,11 @@ export async function generateMetadata(
             url: `${siteBaseUrl}/artiklar/${slug}`,
             images: delning ? [delning] : undefined,
             type: 'article',
+            // Teknisk SEO 2026-12-28, punkt 10: siteName, locale och modifiedTime.
+            siteName: 'Jobbcoach.ai',
+            locale: 'sv_SE',
             publishedTime: publishedDate,
+            modifiedTime: (post.frontmatter.updated ?? post.frontmatter.date) ? new Date(post.frontmatter.updated ?? post.frontmatter.date).toISOString() : undefined,
             authors: [REDAKTIONEN.namn],
             tags: post.frontmatter.tags,
         },
@@ -242,7 +251,13 @@ function generateHowToSchema(data: HowToData | undefined, slug: string): React.R
 // Injicerar klustrets inline-kort i MDX-innehållet (docs/plan-konvertering.md, C4).
 // Karriärartiklar utan lön, uppsägning eller jobbyte hoppas över: de har ingen
 // produkt att föreslå mitt i texten (analys-artiklar-2026-09-23, klusterregeln).
-function injectClusterCta(content: string, verktyg: InlineVerktyg): string {
+function injectClusterCta(content: string, verktyg: InlineVerktyg, omtag = false): string {
+    // Omtagets mall: inget säljkort före första H2 (plan v3, 3.2). Provet
+    // står som <ArtikelProv /> där texten säger.
+    if (omtag) {
+        return content;
+    }
+
     if (verktyg === 'lankrad') {
         return content;
     }
@@ -314,10 +329,32 @@ function lyftForstaBild(
 }
 
 /** Signaturen före FAQ-blocket, en gång. Saknas FAQ hamnar den sist. */
-function injectSignatur(content: string): string {
-    const i = content.indexOf('<FAQContainer');
+function injectSignatur(content: string, omtag = false): string {
+    let i = content.indexOf('<FAQContainer');
     if (i < 0) return `${content}\n\n<ArtikelSignatur />\n`;
+    // Omtagets mall: står FAQ-rubriken som H2 i MDX direkt före frågorna
+    // hamnar signaturen före rubriken, inte mellan rubriken och frågorna.
+    if (omtag) {
+        const fore = content.slice(0, i).replace(/\s+$/, '');
+        const radStart = fore.lastIndexOf('\n') + 1;
+        if (/^## /.test(fore.slice(radStart))) i = radStart;
+    }
     return `${content.slice(0, i)}<ArtikelSignatur />\n\n${content.slice(i)}`;
+}
+
+/**
+ * Omtagets mall (validering 1 och 3, 2026-12-28): en enda H2 över frågorna.
+ * Står en H2 i MDX direkt före <FAQContainer> ritar behållaren ingen egen
+ * rubrik; annars ritar den "Vanliga frågor" med id vanliga-fragor. Frågorna
+ * och FAQPage-schemat (ur frontmatter) är oförändrade. Sidor utan mall rörs inte.
+ */
+function omtagFaqRubrik(content: string): string {
+    const i = content.indexOf('<FAQContainer>');
+    if (i < 0) return content;
+    const fore = content.slice(0, i).replace(/\s+$/, '');
+    const sistaRad = fore.slice(fore.lastIndexOf('\n') + 1);
+    const tagg = /^## /.test(sistaRad) ? '<FAQContainer utanRubrik="ja">' : '<FAQContainer rubrik="Vanliga frågor">';
+    return content.slice(0, i) + tagg + content.slice(i + '<FAQContainer>'.length);
 }
 
 // CV-relaterade taggar som triggar template-showcase
@@ -420,8 +457,14 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     // de andra fem) eller personlighetsprovet, i intervjuklustret provet som
     // fasta raden alltid lett till, i artikelns provtyp.
     const provTyp = artikelProvTyp(post.content);
-    const primar = jobbSkalKort ? { text: jobbSkalKort.knapp, href: jobbSkalKort.href } : hjalteKnapp(cluster, verktyg, provTyp, personlighet);
-    const stickyKnapp = jobbSkalKort || cluster === 'test' ? (primar ?? undefined) : cluster === 'interview' ? provHjalte(provTyp) : undefined;
+    const vanligPrimar = jobbSkalKort ? { text: jobbSkalKort.knapp, href: jobbSkalKort.href } : hjalteKnapp(cluster, verktyg, provTyp, personlighet);
+    // Omtagets mall (mall: omtag eller omtag-ram): hjältens knapp leder bara
+    // till provet på sidan, aldrig ut ur sidan, så att sidan har högst två
+    // uppmaningar. Utan prov på sidan står hjälten utan knapp. Mobilens fasta
+    // rad lämnas som förut (plan v3, 3.2).
+    const omtag = arOmtagsMall(post.frontmatter.mall);
+    const primar = omtag ? omtagHjalte(post.content, provTyp) : vanligPrimar;
+    const stickyKnapp = jobbSkalKort || cluster === 'test' ? (vanligPrimar ?? undefined) : cluster === 'interview' ? provHjalte(provTyp) : undefined;
 
     // Injicera båda komponenter i innehållet - UTAN att modifiera headings.
     // CV-showcasen bara för cv-klustret, inte för alla cv-taggade artiklar.
@@ -432,13 +475,13 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     const { innehall: utanForstaBild, bild: forstaBild } = lyftForstaBild(
         // CRLF till LF: på Windows checkas MDX ut med CRLF och styckesdelningen
         // på tomrad hittade då inget stycke (kortet hamnade sist lokalt).
-        injectClusterCta(post.content.replace(/\r\n/g, '\n'), verktyg),
+        injectClusterCta(post.content.replace(/\r\n/g, '\n'), verktyg, omtag),
         post.frontmatter.image
     );
     const hjalteBild =
         forstaBild ??
         (post.frontmatter.image ? { src: post.frontmatter.image, alt: post.frontmatter.imageAlt || post.frontmatter.title } : null);
-    const contentWithBanner = injectSignatur(utanForstaBild);
+    const contentWithBanner = injectSignatur(omtag ? omtagFaqRubrik(utanForstaBild) : utanForstaBild, omtag);
     const contentWithBannerAndCV =
         cluster === 'cv'
             ? injectCVTemplateShowcase(contentWithBanner, post.frontmatter.tags)
@@ -514,7 +557,23 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         // Provkortet per testtyp (SEO-planen för de nya testerna, 5.1).
         TypProvKort: (p: { typ: ProvKortTyp }) => <TypProvKort typ={p.typ} cluster={cluster} slug={slug} />,
         // Uppgift 1 i artikeln, provet startar på sidan (SEO-planen 4.2, våg 1 och 2).
-        ArtikelProv: (p: { typ: string }) => <ArtikelProv typ={p.typ} slug={slug} cluster={cluster} />,
+        // Omtagets mall: provet får ankaret som hjältens knapp leder till, och
+        // uppmaning 1 kan vara provdatumet (uppmaning="provdatum", plan v3 3.2).
+        ArtikelProv: (p: { typ: string; uppmaning?: string }) =>
+            omtag ? (
+                <div id={OMTAG_PROV_ANKARE} className="scroll-mt-24">
+                    <ArtikelProv typ={p.typ} slug={slug} cluster={cluster} uppmaning={p.uppmaning === 'provdatum' ? 'provdatum' : undefined} />
+                </div>
+            ) : (
+                <ArtikelProv typ={p.typ} slug={slug} cluster={cluster} />
+            ),
+        // Omtagets komponenter (docs/rapporter/omtag-v3-komponenter-2026-12-28.md).
+        VisaLosning: VisaLosning,
+        FaktaTabell: FaktaTabell,
+        FaktaRad: FaktaRad,
+        Fordelning: Fordelning,
+        // Övningsarkets svarsval (plan v3 5.13, skiss b7): rätt eller fel direkt, lösningen bakom Visa lösning.
+        Svarsval: Svarsval,
         // CV och brev i samma mall (byggordern H), arket och månadsbladet i
         // artikeln om aktivitetsrapporten (J och K).
         CvOchBrevPar: () => <CvOchBrevPar slug={slug} />,
@@ -530,6 +589,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         AiExponeringTabell: AiExponeringTabell,
         MatrisUppgift: MatrisUppgift,
         MatrisFacit: MatrisFacit,
+        // D4: uppgiften som är tagen ur banken, med facit (omtaget v3, avsnitt 6).
+        UttagenUppgift: UttagenUppgift,
         TalserieUppgift: TalserieUppgift,
         SpatialUppgift: SpatialUppgift,
         SpatialFacit: SpatialFacit,
@@ -565,33 +626,20 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         LayoutFormatExample: LayoutFormatExample,
         CoverLetterHeaderExample: CoverLetterHeaderExample,
         CVExample: CVExample,
-        // Automatisk ID-generering för h2 headings - SEO-optimerad
+        // Automatisk ID-generering för h2 headings - SEO-optimerad. Ett
+        // uttryckligt id skrivs som suffixet [#id] (src/lib/artiklar/rubrikId.ts).
         h2: (props: any) => {
-            const text = typeof props.children === 'string' ? props.children : '';
-            const id = text
-                .toLowerCase()
-                .replace(/[åä]/g, 'a')
-                .replace(/ö/g, 'o')
-                .replace(/[^\w\s-]/g, '')
-                .replace(/\s+/g, '-')
-                .replace(/-+/g, '-')
-                .replace(/^-|-$/g, '')
-                || 'section';
-            return <h2 id={id} {...props} />;
+            const { children, id: eget } = rubrikBarn(props.children);
+            const text = typeof children === 'string' ? children : '';
+            const id = eget ?? idUrText(text, 'section');
+            return <h2 id={id} {...props}>{children as React.ReactNode}</h2>;
         },
         // Automatisk ID-generering för h3 headings
         h3: (props: any) => {
-            const text = typeof props.children === 'string' ? props.children : '';
-            const id = text
-                .toLowerCase()
-                .replace(/[åä]/g, 'a')
-                .replace(/ö/g, 'o')
-                .replace(/[^\w\s-]/g, '')
-                .replace(/\s+/g, '-')
-                .replace(/-+/g, '-')
-                .replace(/^-|-$/g, '')
-                || 'subsection';
-            return <h3 id={id} {...props} />;
+            const { children, id: eget } = rubrikBarn(props.children);
+            const text = typeof children === 'string' ? children : '';
+            const id = eget ?? idUrText(text, 'subsection');
+            return <h3 id={id} {...props}>{children as React.ReactNode}</h3>;
         },
         img: (props: React.ImgHTMLAttributes<HTMLImageElement>) => {
             if (!props.src) {
@@ -672,6 +720,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 slut={paket && paket !== 'gratis' ? <SlutKort paket={paket} cluster={cluster} slug={slug} /> : null}
                 sticky={<StickyMobileCTA cluster={cluster} slug={slug} label={stickyKnapp?.text} href={stickyKnapp?.href} />}
                 sido={jobbSkal ? <SidoJobbKort variant={jobbSkal} cluster={cluster} slug={slug} /> : undefined}
+                // Omtagets mall: inget paketkort med pris i sidospalten, som står bredvid öppningen (plan v3, 3.2).
+                utanSidokort={omtag}
             >
                 {/* Varje tabell får ramen runt sig, så att den fyller ramen (2026-12-21). */}
                 <MDXRemote source={contentWithBannerAndCV} components={components} options={{ mdxOptions: { remarkPlugins: [remarkTabellram] } }} />

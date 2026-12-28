@@ -11,6 +11,9 @@ import { PLAN_BY_KEY, SALD_PLAN, paketKort, paketNamn } from '@/lib/plans/plans'
 
 const versal = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
 
+/** UN/CEFACT-koden för planens period, samma som på /priser. */
+const PERIODKOD = { dag: 'DAY', vecka: 'WEE', 'månad': 'MON', kvartal: 'QAN' } as const
+
 /** "Linne och Björk", ur katalogen. */
 const GRATIS_NAMN = (() => {
   const n = MALL_KATALOG.filter((m) => m.niva === 'gratis').map((m) => m.namn)
@@ -108,6 +111,18 @@ export function produktListaSchema() {
           '@type': 'Offer',
           price: m.niva === 'gratis' ? '0' : String(PLAN_BY_KEY[SALD_PLAN].amount),
           priceCurrency: 'SEK',
+          // Premiummallen ingår i en prenumeration: priset gäller per period,
+          // som på /priser (teknisk SEO 2026-12-28, punkt 10).
+          ...(m.niva === 'gratis'
+            ? {}
+            : {
+                priceSpecification: {
+                  '@type': 'UnitPriceSpecification',
+                  price: PLAN_BY_KEY[SALD_PLAN].amount,
+                  priceCurrency: 'SEK',
+                  referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: PERIODKOD[PLAN_BY_KEY[SALD_PLAN].length] },
+                },
+              }),
           availability: 'https://schema.org/InStock',
           url: 'https://www.jobbcoach.ai/cv-mallar',
           seller: { '@type': 'Organization', name: 'Jobbcoach.ai' },

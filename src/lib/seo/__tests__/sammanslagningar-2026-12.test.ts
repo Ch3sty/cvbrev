@@ -55,7 +55,8 @@ describe('sammanslagningarna december 2026', () => {
 
   it('ingen artikel eller sida länkar till källorna', () => {
     const filer = [...filerUnder(path.join(process.cwd(), 'content/artiklar')), ...filerUnder(path.join(process.cwd(), 'src'))].filter(
-      (f) => !f.includes('__tests__'),
+      // Den tillfälliga sajtkartan med omdirigerade adresser listar källorna med avsikt.
+      (f) => !f.includes('__tests__') && !f.endsWith('sajtkarta-omdirigeringar.ts'),
     )
     const monster = new RegExp(`/artiklar/(${ALLA.map(([fran]) => fran).join('|')})(?![a-z0-9-])`, 'g')
     const traffar: string[] = []

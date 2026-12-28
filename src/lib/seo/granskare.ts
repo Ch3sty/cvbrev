@@ -29,21 +29,34 @@ export const REDAKTIONEN = {
   mening: 'Varje artikel läses mening för mening och kontrolleras mot källorna innan den publiceras.',
 } as const
 
-/** Organisationen som author i Article- och BlogPosting-schemat. Ingen Person. */
+/**
+ * Logotypen i schemat: /icon.png (192 × 192, svarar 200). /logo.png finns inte
+ * och gav 404 (teknisk SEO 2026-12-28, punkt 2). Google kräver minst 112 × 112.
+ */
+export const LOGO_URL = `${SAJT_URL}/icon.png`
+
+/** Policysidan som publishingPrinciples pekar på. */
+export const PUBLICERINGSPRINCIPER_URL = `${SAJT_URL}${REDAKTIONEN.href}`
+
+/**
+ * Organisationen som author i Article- och BlogPosting-schemat. Ingen Person.
+ * En ren referens till samma nod som utgivaren (teknisk SEO 2026-12-28,
+ * punkt 2): samma @id ska inte ha två url.
+ */
 export const GRANSKARE_ORGANISATION = {
   '@type': 'Organization',
   '@id': ORGANISATION_ID,
   name: 'Jobbcoach.ai',
-  url: `${SAJT_URL}${REDAKTIONEN.href}`,
 } as const
 
-/** Samma organisation som utgivare, med logotyp och sociala konton. */
+/** Den enda Organization-noden med url, logotyp, publiceringsprinciper och sociala konton. */
 export const UTGIVARE_ORGANISATION = {
   '@type': 'Organization',
   '@id': ORGANISATION_ID,
   name: 'Jobbcoach.ai',
   url: SAJT_URL,
-  logo: { '@type': 'ImageObject', url: `${SAJT_URL}/logo.png` },
+  logo: { '@type': 'ImageObject', url: LOGO_URL },
+  publishingPrinciples: PUBLICERINGSPRINCIPER_URL,
   sameAs: SOCIALA_KONTON,
 } as const
 

@@ -15,7 +15,8 @@ const NIVAER = ['grund', 'avancerad', 'expert'] as const
 
 describe('talseriernas bankversion 4', () => {
   it('version 4 är påslagen', () => {
-    expect(TALSERIE_VERSION).toBe(4)
+    // Version 5 (2026-12-28) pensionerar ts-g-andra-23; version 4 gäller för sessionerna som har den.
+    expect(TALSERIE_VERSION).toBeGreaterThanOrEqual(4)
   })
 
   it('version 3 har exakt samma pool som före omgång 3', () => {

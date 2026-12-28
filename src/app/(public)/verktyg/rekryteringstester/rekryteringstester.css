@@ -327,3 +327,13 @@
    ligger dessutom överst i lagren. */
 .rt-sida #prova .p3-lyft { margin-top: 24px; }
 .rt-sida #provet .p3-lyft { z-index: 3; }
+
+/* ---------- omtaget v3 (skiss a1): "Våra prov i siffror" och "Testföretagen" ---------- */
+.rt-fakta { overflow-x: auto; margin-top: 20px; border: 1px solid var(--kant); border-radius: 16px; background: var(--papper); }
+.rt-fakta table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.4; }
+.rt-fakta th, .rt-fakta td { padding: 10px 14px; text-align: left; vertical-align: top; border-top: 1px solid var(--kant); }
+.rt-fakta thead th { border-top: 0; font-size: 13px; font-weight: 600; color: var(--ink-3); background: var(--papper-2, transparent); }
+.rt-fakta tbody th { font-weight: 600; color: var(--ink-1); white-space: nowrap; }
+.rt-fakta td { color: var(--ink-2); }
+.rt-metod { margin-top: 12px; max-width: 72ch; }
+.rt-metod a { text-decoration: underline; }

@@ -1,0 +1,822 @@
+{
+ "STATUS_BYTT": [
+  {
+   "path": "/artiklar/adaptive-matrigma",
+   "fore": 200,
+   "efter": 301,
+   "mal": "/artiklar/matrigma-test",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 4: sammanslagen med 301 direkt till slutadressen, MDX-filen borttagen."
+  },
+  {
+   "path": "/artiklar/aon-personlighetstest",
+   "fore": 200,
+   "efter": 301,
+   "mal": "/artiklar/aon-cut-e-test",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 4: sammanslagen med 301 direkt till slutadressen, MDX-filen borttagen."
+  },
+  {
+   "path": "/artiklar/assessio-test",
+   "fore": 200,
+   "efter": 301,
+   "mal": "/artiklar/matrigma-test",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 4: sammanslagen med 301 direkt till slutadressen, MDX-filen borttagen."
+  },
+  {
+   "path": "/artiklar/logiktest-arbetsintervju",
+   "fore": 200,
+   "efter": 301,
+   "mal": "/artiklar/logiska-tester",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 4: sammanslagen med 301 direkt till slutadressen, MDX-filen borttagen."
+  },
+  {
+   "path": "/artiklar/logiktest-tips",
+   "fore": 200,
+   "efter": 301,
+   "mal": "/artiklar/logiska-tester",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 4: sammanslagen med 301 direkt till slutadressen, MDX-filen borttagen."
+  },
+  {
+   "path": "/artiklar/matrigma-exempel-med-facit",
+   "fore": 200,
+   "efter": 301,
+   "mal": "/artiklar/matrigma-test",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 4: sammanslagen med 301 direkt till slutadressen, MDX-filen borttagen."
+  },
+  {
+   "path": "/artiklar/shl-test",
+   "fore": 404,
+   "efter": 200,
+   "mal": "/artiklar/shl-test",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.14 och ägarbeslut 6: ny sida i släppet, fanns inte live (404)."
+  }
+ ],
+ "META_BYTT": [
+  {
+   "path": "/",
+   "falt": "title",
+   "fore": "Jobbcoach.ai - CV, personligt brev, jobbmatchning & rekryteringstester",
+   "efter": "Jobbcoach.ai: CV, personligt brev, jobbmatchning och tester",
+   "datum": "2026-12-28",
+   "skal": "docs/rapporter/teknisk-seo-gemensam-2026-12-28.md punkt 10: startsidans title högst 60 tecken med samma budskap."
+  },
+  {
+   "path": "/verktyg/personlighetstest",
+   "falt": "title",
+   "fore": "Personlighetstest gratis: vad rekryteraren läser ut av dig",
+   "efter": "Big Five personlighetstest gratis: så läser rekryteraren dig",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.3, title och H1 (ägarbeslut 4), två H3 och två FAQ-frågor som tillägg."
+  },
+  {
+   "path": "/artiklar/alva-labs-logiktest",
+   "falt": "description",
+   "fore": "Alva logiktest: 20 matrisuppgifter med två minuter var. Öva gratis på samma format, se vad 6, 7 eller 8 betyder och när du får göra om testet.",
+   "efter": "Alva Labs logiktest: 20 matrisuppgifter med två minuter var. Gör fem gratis utan konto, se lösta exempel, vad 6, 7 eller 8 betyder och när du får göra om.",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.4, omskriven."
+  },
+  {
+   "path": "/artiklar/aon-cut-e-test",
+   "falt": "title",
+   "fore": "Aon test (cut-e): moduler, tider och exempel att öva på",
+   "efter": "Aon test (cut-e): moduler, ADEPT-15 och exempel att öva på",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.5, omskriven, tar emot aon-personlighetstest."
+  },
+  {
+   "path": "/artiklar/aon-cut-e-test",
+   "falt": "description",
+   "fore": "Aon-testet, tidigare cut-e, består av korta moduler på 5 till 12 minuter med minuspoäng för fel svar. Här är modulerna, sex lösta exempel och gratis övning.",
+   "efter": "Aon-testet, tidigare cut-e: korta moduler på 5 till 12 minuter med minuspoäng för fel. Modulerna, lösta exempel, ADEPT-15 och fem uppgifter att öva gratis.",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.5, omskriven, tar emot aon-personlighetstest."
+  },
+  {
+   "path": "/artiklar/arbetspsykologiska-tester",
+   "falt": "description",
+   "fore": "Arbetspsykologiska tester med exempel på uppgifter i logik, numeriskt, verbalt, personlighet och SJT. Så övar du, verktygen som används och dina rättigheter.",
+   "efter": "Arbetspsykologiska tester: testtyperna med ett löst exempel var, vem som tolkar resultatet, hur du vet att testet håller och vad du har rätt till.",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.7, omskriven utan prov."
+  },
+  {
+   "path": "/artiklar/deduktivt-induktivt-test",
+   "falt": "title",
+   "fore": "Deduktiv slutledningsförmåga: test, exempel och lösningar",
+   "efter": "Deduktiv och induktiv: skillnaden, test och lösta exempel",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.8, omskriven."
+  },
+  {
+   "path": "/artiklar/deduktivt-induktivt-test",
+   "falt": "description",
+   "fore": "Deduktiv slutledningsförmåga och induktiv logik: fem deduktiva format med löst exempel, vilka tester Aon och SHL använder och hur du övar gratis.",
+   "efter": "Deduktiv och induktiv slutledning förklarad: skillnaden, syllogismer, fem deduktiva format med lösning och ett gratis test med fem uppgifter utan konto.",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.8, omskriven."
+  },
+  {
+   "path": "/artiklar/i-prov",
+   "falt": "title",
+   "fore": "I-provet (I-prov 2025): deltester, krav och lösta uppgifter",
+   "efter": "I-prov och mönstring: de sex deltesterna och lösta uppgifter",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.6, omskriven."
+  },
+  {
+   "path": "/artiklar/i-prov",
+   "falt": "description",
+   "fore": "I-provet (I-prov 2025) förklarat: de sex deltesterna i provets ordning, polisens krav på minst 4, vad som ändrades från UNIQ och en löst uppgift per deltest.",
+   "efter": "I-provet är begåvningstestet vid mönstringen och i polisens antagning. Gör sex uppgifter gratis, se deltesterna, skalan 1 till 9 och vad polisen kräver.",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.6, omskriven."
+  },
+  {
+   "path": "/artiklar/logiska-tester",
+   "falt": "title",
+   "fore": "Logiska tester vid rekrytering: logiktest och gratis övning",
+   "efter": "Logiktest: öva gratis på logiska tester vid rekrytering",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.2, omskriven, tar emot två 301."
+  },
+  {
+   "path": "/artiklar/logiska-tester",
+   "falt": "description",
+   "fore": "Så fungerar logiska tester vid rekrytering: testtyperna, Matrigma, Aon och Alva, exempel på logiska frågor med facit och var du övar gratis inför logiktestet.",
+   "efter": "Logiktest vid rekrytering: gör fem uppgifter gratis utan konto, se testtyperna och leverantörerna, skillnaden mot IQ-test och hur du tränar logiskt tänkande.",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.2, omskriven, tar emot två 301."
+  },
+  {
+   "path": "/artiklar/matrigma-test",
+   "falt": "title",
+   "fore": "Matrigma test: format, resultat och så övar du gratis",
+   "efter": "Matrigma test: öva gratis med facit, adaptiv och klassisk",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.1, omskriven, tar emot tre 301."
+  },
+  {
+   "path": "/artiklar/matrigma-test",
+   "falt": "description",
+   "fore": "Matrigma test från Assessio tar 12 minuter i adaptiv version och högst 40 i klassisk. Här är formatet, C-skalan 0 till 10, lösta exempel och gratis övning.",
+   "efter": "Matrigma test från Assessio: fem uppgifter gratis utan konto, tio exempel med facit, adaptiv och klassisk version och vad C-skalan 0 till 10 betyder.",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.1, omskriven, tar emot tre 301."
+  },
+  {
+   "path": "/artiklar/matrislogik-test-guide",
+   "falt": "title",
+   "fore": "Matrislogik: abstrakt resonemang och progressiva matriser",
+   "efter": "Matrislogik och Ravens matriser: regeltyper och lösta test",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.12, omskriven, datahem."
+  },
+  {
+   "path": "/artiklar/matrislogik-test-guide",
+   "falt": "description",
+   "fore": "Matrislogik och abstrakt resonemang förklarat: så är progressiva matriser uppbyggda, regeltyperna med ritade exempel och tre lösta matristest steg för steg.",
+   "efter": "Matrislogik och Ravens progressiva matriser: regeltyperna med ritade exempel, lösta matristest och vilka regler flest missar på våra egna uppgifter.",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.12, omskriven, datahem."
+  },
+  {
+   "path": "/artiklar/numeriskt-test-guide",
+   "falt": "description",
+   "fore": "Numeriskt test vid rekrytering: prova fem uppgifter direkt på sidan, se ett exempel uträknat steg för steg och lär dig räknetricken för tidspressen.",
+   "efter": "Numeriskt test vid rekrytering: gör fem uppgifter gratis utan konto, se de vanligaste uppgiftstyperna lösta steg för steg och var fällorna sitter.",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.13, typsida."
+  },
+  {
+   "path": "/artiklar/personlighetstest-jobb-guide",
+   "falt": "title",
+   "fore": "Personlighetstest vid rekrytering: 10 exempel och Big Five",
+   "efter": "Personlighetstest vid rekrytering: exempel och hur du svarar",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.10, omskriven och kortad, Big Five ut ur title."
+  },
+  {
+   "path": "/artiklar/personlighetstest-jobb-guide",
+   "falt": "description",
+   "fore": "Personlighetstest vid rekrytering mäter passning, inte rätt eller fel. Se tio exempelpåståenden, hur de tolkas i Big Five och varför ärliga svar lönar sig.",
+   "efter": "Personlighetstest vid rekrytering mäter passning, inte rätt eller fel. Se exempel på påståenden, testen svenska arbetsgivare använder och hur du svarar.",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.10, omskriven och kortad, Big Five ut ur title."
+  },
+  {
+   "path": "/artiklar/verbalt-test-guide",
+   "falt": "description",
+   "fore": "Test i verbalt resonemang: prova fem uppgifter direkt på sidan, se ett exempel med sant, falskt och går ej att avgöra, och undvik fällan de flesta går i.",
+   "efter": "Verbalt test vid rekrytering: gör fem uppgifter gratis utan konto, lär dig skillnaden mellan sant, falskt och går ej att avgöra och undvik den vanligaste fällan.",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.13, typsida."
+  }
+ ],
+ "H1_BYTT": [
+  {
+   "path": "/verktyg/personlighetstest",
+   "fore": "Personlighetstest, gratis och utan konto",
+   "efter": "Personlighetstest enligt Big Five, gratis och utan konto",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.3, title och H1 (ägarbeslut 4), två H3 och två FAQ-frågor som tillägg."
+  },
+  {
+   "path": "/artiklar/aon-cut-e-test",
+   "fore": "Aon-testet (tidigare cut-e): modulerna, tiderna, sex lösta exempel och hur du övar",
+   "efter": "Aon-testet (tidigare cut-e): modulerna, tiderna, lösta exempel och ADEPT-15",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.5, omskriven, tar emot aon-personlighetstest."
+  },
+  {
+   "path": "/artiklar/arbetspsykologiska-tester",
+   "fore": "Arbetspsykologiska tester vid rekrytering: exempel på uppgifter i alla testtyper och så förbereder du dig",
+   "efter": "Arbetspsykologiska tester vid rekrytering: testtyperna med exempel och dina rättigheter",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.7, omskriven utan prov."
+  },
+  {
+   "path": "/artiklar/deduktivt-induktivt-test",
+   "fore": "Deduktivt och induktivt test: skillnaden, exempel med lösning och hur du övar",
+   "efter": "Deduktivt och induktivt: skillnaden, syllogismer och test med lösningar",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.8, omskriven."
+  },
+  {
+   "path": "/artiklar/i-prov",
+   "fore": "I-provet: de sex deltesterna, kraven för polis och värnplikt, och så övar du fram till ditt provdatum",
+   "efter": "I-provet: mönstringens begåvningstest, de sex deltesterna och polisens krav",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.6, omskriven."
+  },
+  {
+   "path": "/artiklar/logiktest-exempel-med-losningar",
+   "fore": "Logiktest exempel: 20 uppgifter med lösningar, från lätt till svår",
+   "efter": "Logiktest exempel: 20 uppgifter med facit, från lätt till svår",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.13, övningsark."
+  },
+  {
+   "path": "/artiklar/logiska-tester",
+   "fore": "Logiska tester vid rekrytering: så fungerar de och så övar du gratis",
+   "efter": "Logiktest: så fungerar logiska tester vid rekrytering, och så övar du gratis",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.2, omskriven, tar emot två 301."
+  },
+  {
+   "path": "/artiklar/matrigma-test",
+   "fore": "Matrigma test: så fungerar Assessios logiktest, så läser du C-skalan och så övar du gratis",
+   "efter": "Matrigma test: öva gratis med tio exempel och facit, och så fungerar Assessios test",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.1, omskriven, tar emot tre 301."
+  },
+  {
+   "path": "/artiklar/matrislogik-test-guide",
+   "fore": "Matrislogik och abstrakt resonemang: regeltyper, lösta matriser och metod",
+   "efter": "Matrislogik och Ravens matriser: så fungerar matristest, och reglerna flest missar",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.12, omskriven, datahem."
+  },
+  {
+   "path": "/artiklar/numeriskt-test-guide",
+   "fore": "Numeriskt test vid rekrytering: så tolkar du tabeller under tidspress",
+   "efter": "Numeriskt test: så tolkar du tabeller och diagram under tidspress",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.13, typsida."
+  },
+  {
+   "path": "/artiklar/rotation-test-guide",
+   "fore": "Spatial förmåga: vad det är, hur rotationstest mäter den och hur du tränar upp den",
+   "efter": "Spatial förmåga: vad det är, exempel och gratis test",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.9, omskriven, title och H1 enligt planen."
+  },
+  {
+   "path": "/artiklar/verbalt-test-guide",
+   "fore": "Verbalt resonemang: så svarar du rätt på sant, falskt eller går ej att avgöra",
+   "efter": "Verbalt resonemang: sant, falskt eller går ej att avgöra",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.13, typsida."
+  }
+ ],
+ "OMSKRIVEN": [
+  {
+   "path": "/artiklar/alva-labs-logiktest",
+   "falt": [
+    "rubriker",
+    "lankar",
+    "faq",
+    "forstaBild",
+    "ord"
+   ],
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.4, omskriven. FAQ-rubriken: en enda H2 Vanliga frågor på omtagets sidor (validering 1 och 3, FAQContainer utanRubrik/rubrik). Hjältens knapp leder till #provet och inget inline-kort före första H2 (avsnitt 3.2)."
+  },
+  {
+   "path": "/artiklar/alva-labs-personlighetstest",
+   "falt": [
+    "rubriker",
+    "lankar",
+    "faq",
+    "forstaBild",
+    "ord"
+   ],
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.13, omtag-ram, halv kontroll: pris före H2 bort, länkadressen enligt 4.3. FAQ-rubriken: en enda H2 Vanliga frågor på omtagets sidor (validering 1 och 3, FAQContainer utanRubrik/rubrik). Hjältens knapp leder till #provet och inget inline-kort före första H2 (avsnitt 3.2)."
+  },
+  {
+   "path": "/artiklar/aon-cut-e-test",
+   "falt": [
+    "rubriker",
+    "lankar",
+    "faq",
+    "forstaBild",
+    "ord"
+   ],
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.5, omskriven, tar emot aon-personlighetstest. FAQ-rubriken: en enda H2 Vanliga frågor på omtagets sidor (validering 1 och 3, FAQContainer utanRubrik/rubrik). Hjältens knapp leder till #provet och inget inline-kort före första H2 (avsnitt 3.2)."
+  },
+  {
+   "path": "/artiklar/arbetspsykologiska-tester",
+   "falt": [
+    "rubriker",
+    "lankar",
+    "faq",
+    "forstaBild",
+    "ord"
+   ],
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.7, omskriven utan prov. FAQ-rubriken: en enda H2 Vanliga frågor på omtagets sidor (validering 1 och 3, FAQContainer utanRubrik/rubrik). Hjältens knapp leder till #provet och inget inline-kort före första H2 (avsnitt 3.2)."
+  },
+  {
+   "path": "/artiklar/cubiks-logiks-test",
+   "falt": [
+    "rubriker",
+    "lankar",
+    "faq",
+    "forstaBild",
+    "ord"
+   ],
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.11, leverantörsmallens struktur. FAQ-rubriken: en enda H2 Vanliga frågor på omtagets sidor (validering 1 och 3, FAQContainer utanRubrik/rubrik). Hjältens knapp leder till #provet och inget inline-kort före första H2 (avsnitt 3.2)."
+  },
+  {
+   "path": "/artiklar/deduktivt-induktivt-test",
+   "falt": [
+    "rubriker",
+    "lankar",
+    "faq",
+    "forstaBild",
+    "ord"
+   ],
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.8, omskriven. FAQ-rubriken: en enda H2 Vanliga frågor på omtagets sidor (validering 1 och 3, FAQContainer utanRubrik/rubrik). Hjältens knapp leder till #provet och inget inline-kort före första H2 (avsnitt 3.2)."
+  },
+  {
+   "path": "/artiklar/i-prov",
+   "falt": [
+    "rubriker",
+    "lankar",
+    "faq",
+    "forstaBild",
+    "ord"
+   ],
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.6, omskriven. FAQ-rubriken: en enda H2 Vanliga frågor på omtagets sidor (validering 1 och 3, FAQContainer utanRubrik/rubrik). Hjältens knapp leder till #provet och inget inline-kort före första H2 (avsnitt 3.2)."
+  },
+  {
+   "path": "/artiklar/logiktest-exempel-med-losningar",
+   "falt": [
+    "rubriker",
+    "lankar",
+    "faq",
+    "forstaBild",
+    "ord"
+   ],
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.13, övningsark. FAQ-rubriken: en enda H2 Vanliga frågor på omtagets sidor (validering 1 och 3, FAQContainer utanRubrik/rubrik). Hjältens knapp leder till #provet och inget inline-kort före första H2 (avsnitt 3.2)."
+  },
+  {
+   "path": "/artiklar/logiska-tester",
+   "falt": [
+    "rubriker",
+    "lankar",
+    "faq",
+    "forstaBild",
+    "ord"
+   ],
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.2, omskriven, tar emot två 301. FAQ-rubriken: en enda H2 Vanliga frågor på omtagets sidor (validering 1 och 3, FAQContainer utanRubrik/rubrik). Hjältens knapp leder till #provet och inget inline-kort före första H2 (avsnitt 3.2)."
+  },
+  {
+   "path": "/artiklar/logiskt-test-figurer",
+   "falt": [
+    "rubriker",
+    "lankar",
+    "faq",
+    "forstaBild",
+    "ord"
+   ],
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.13, varsam: provet och ramen. FAQ-rubriken: en enda H2 Vanliga frågor på omtagets sidor (validering 1 och 3, FAQContainer utanRubrik/rubrik). Hjältens knapp leder till #provet och inget inline-kort före första H2 (avsnitt 3.2)."
+  },
+  {
+   "path": "/artiklar/map-test-personlighetstest",
+   "falt": [
+    "rubriker",
+    "lankar",
+    "faq",
+    "forstaBild",
+    "ord"
+   ],
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.13, omtag-ram: säljytan före H2 och provblocket bort. FAQ-rubriken: en enda H2 Vanliga frågor på omtagets sidor (validering 1 och 3, FAQContainer utanRubrik/rubrik). Hjältens knapp leder till #provet och inget inline-kort före första H2 (avsnitt 3.2)."
+  },
+  {
+   "path": "/artiklar/matrigma-test",
+   "falt": [
+    "rubriker",
+    "lankar",
+    "faq",
+    "forstaBild",
+    "ord"
+   ],
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.1, omskriven, tar emot tre 301. FAQ-rubriken: en enda H2 Vanliga frågor på omtagets sidor (validering 1 och 3, FAQContainer utanRubrik/rubrik). Hjältens knapp leder till #provet och inget inline-kort före första H2 (avsnitt 3.2)."
+  },
+  {
+   "path": "/artiklar/matrislogik-test-guide",
+   "falt": [
+    "rubriker",
+    "lankar",
+    "faq",
+    "forstaBild",
+    "ord"
+   ],
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.12, omskriven, datahem. FAQ-rubriken: en enda H2 Vanliga frågor på omtagets sidor (validering 1 och 3, FAQContainer utanRubrik/rubrik). Hjältens knapp leder till #provet och inget inline-kort före första H2 (avsnitt 3.2)."
+  },
+  {
+   "path": "/artiklar/numeriskt-test-guide",
+   "falt": [
+    "rubriker",
+    "lankar",
+    "faq",
+    "forstaBild",
+    "ord"
+   ],
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.13, typsida. FAQ-rubriken: en enda H2 Vanliga frågor på omtagets sidor (validering 1 och 3, FAQContainer utanRubrik/rubrik). Hjältens knapp leder till #provet och inget inline-kort före första H2 (avsnitt 3.2)."
+  },
+  {
+   "path": "/artiklar/ordforstaelse-test",
+   "falt": [
+    "rubriker",
+    "lankar",
+    "faq",
+    "forstaBild",
+    "ord"
+   ],
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.13, varsam: provet och ramen. FAQ-rubriken: en enda H2 Vanliga frågor på omtagets sidor (validering 1 och 3, FAQContainer utanRubrik/rubrik). Hjältens knapp leder till #provet och inget inline-kort före första H2 (avsnitt 3.2)."
+  },
+  {
+   "path": "/artiklar/personlighetstest-jobb-guide",
+   "falt": [
+    "rubriker",
+    "lankar",
+    "faq",
+    "forstaBild",
+    "ord"
+   ],
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.10, omskriven och kortad, Big Five ut ur title. FAQ-rubriken: en enda H2 Vanliga frågor på omtagets sidor (validering 1 och 3, FAQContainer utanRubrik/rubrik). Hjältens knapp leder till #provet och inget inline-kort före första H2 (avsnitt 3.2)."
+  },
+  {
+   "path": "/artiklar/rotation-test-guide",
+   "falt": [
+    "rubriker",
+    "lankar",
+    "faq",
+    "forstaBild",
+    "ord"
+   ],
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.9, omskriven, title och H1 enligt planen. FAQ-rubriken: en enda H2 Vanliga frågor på omtagets sidor (validering 1 och 3, FAQContainer utanRubrik/rubrik). Hjältens knapp leder till #provet och inget inline-kort före första H2 (avsnitt 3.2)."
+  },
+  {
+   "path": "/artiklar/talserier",
+   "falt": [
+    "rubriker",
+    "lankar",
+    "faq",
+    "forstaBild",
+    "ord"
+   ],
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.13, varsam: provet och ramen. FAQ-rubriken: en enda H2 Vanliga frågor på omtagets sidor (validering 1 och 3, FAQContainer utanRubrik/rubrik). Hjältens knapp leder till #provet och inget inline-kort före första H2 (avsnitt 3.2)."
+  },
+  {
+   "path": "/artiklar/tester-hos-myndigheter",
+   "falt": [
+    "rubriker",
+    "lankar",
+    "faq",
+    "forstaBild",
+    "ord"
+   ],
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.13, ramen kortad (skiss a7). FAQ-rubriken: en enda H2 Vanliga frågor på omtagets sidor (validering 1 och 3, FAQContainer utanRubrik/rubrik). Hjältens knapp leder till #provet och inget inline-kort före första H2 (avsnitt 3.2)."
+  },
+  {
+   "path": "/artiklar/verbalt-test-guide",
+   "falt": [
+    "rubriker",
+    "lankar",
+    "faq",
+    "forstaBild",
+    "ord"
+   ],
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.13, typsida. FAQ-rubriken: en enda H2 Vanliga frågor på omtagets sidor (validering 1 och 3, FAQContainer utanRubrik/rubrik). Hjältens knapp leder till #provet och inget inline-kort före första H2 (avsnitt 3.2)."
+  }
+ ],
+ "LD_UNDANTAG": [
+  {
+   "path": "/artiklar/alva-labs-logiktest",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.4, omskriven. BlogPosting (rubrik, beskrivning, hasPart, citation), FAQPage och BreadcrumbList följer den nya texten.",
+   "andrade": [
+    "BlogPosting",
+    "FAQPage",
+    "BreadcrumbList"
+   ]
+  },
+  {
+   "path": "/artiklar/alva-labs-personlighetstest",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.13, omtag-ram, halv kontroll: pris före H2 bort, länkadressen enligt 4.3. BlogPosting (rubrik, beskrivning, hasPart, citation), FAQPage och BreadcrumbList följer den nya texten.",
+   "andrade": [
+    "BlogPosting",
+    "FAQPage",
+    "BreadcrumbList"
+   ]
+  },
+  {
+   "path": "/artiklar/aon-cut-e-test",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.5, omskriven, tar emot aon-personlighetstest. BlogPosting (rubrik, beskrivning, hasPart, citation), FAQPage och BreadcrumbList följer den nya texten. HowTo struket (avsnitt 3.1: inga nya schematyper, docs/rapporter/teknisk-seo-gemensam-2026-12-28.md avsnitt 3: omtaget stryker HowTo på testsidorna).",
+   "andrade": [
+    "BlogPosting",
+    "FAQPage",
+    "BreadcrumbList"
+   ],
+   "bort": [
+    "HowTo"
+   ]
+  },
+  {
+   "path": "/artiklar/arbetspsykologiska-tester",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.7, omskriven utan prov. BlogPosting (rubrik, beskrivning, hasPart, citation), FAQPage och BreadcrumbList följer den nya texten. HowTo struket (avsnitt 3.1: inga nya schematyper, docs/rapporter/teknisk-seo-gemensam-2026-12-28.md avsnitt 3: omtaget stryker HowTo på testsidorna).",
+   "andrade": [
+    "BlogPosting",
+    "FAQPage",
+    "BreadcrumbList"
+   ],
+   "bort": [
+    "HowTo"
+   ]
+  },
+  {
+   "path": "/artiklar/cubiks-logiks-test",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.11, leverantörsmallens struktur. BlogPosting (rubrik, beskrivning, hasPart, citation), FAQPage och BreadcrumbList följer den nya texten.",
+   "andrade": [
+    "BlogPosting",
+    "FAQPage",
+    "BreadcrumbList"
+   ]
+  },
+  {
+   "path": "/artiklar/deduktivt-induktivt-test",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.8, omskriven. BlogPosting (rubrik, beskrivning, hasPart, citation), FAQPage och BreadcrumbList följer den nya texten.",
+   "andrade": [
+    "BlogPosting",
+    "FAQPage",
+    "BreadcrumbList"
+   ]
+  },
+  {
+   "path": "/artiklar/i-prov",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.6, omskriven. BlogPosting (rubrik, beskrivning, hasPart, citation), FAQPage och BreadcrumbList följer den nya texten. HowTo struket (avsnitt 3.1: inga nya schematyper, docs/rapporter/teknisk-seo-gemensam-2026-12-28.md avsnitt 3: omtaget stryker HowTo på testsidorna).",
+   "andrade": [
+    "BlogPosting",
+    "FAQPage",
+    "BreadcrumbList"
+   ],
+   "bort": [
+    "HowTo"
+   ]
+  },
+  {
+   "path": "/artiklar/logiktest-exempel-med-losningar",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.13, övningsark. BlogPosting (rubrik, beskrivning, hasPart, citation), FAQPage och BreadcrumbList följer den nya texten. FAQPage struket (avsnitt 3.1: inga nya schematyper, docs/rapporter/teknisk-seo-gemensam-2026-12-28.md avsnitt 3: omtaget stryker HowTo på testsidorna).",
+   "andrade": [
+    "BlogPosting",
+    "FAQPage",
+    "BreadcrumbList"
+   ],
+   "bort": [
+    "FAQPage"
+   ]
+  },
+  {
+   "path": "/artiklar/logiska-tester",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.2, omskriven, tar emot två 301. BlogPosting (rubrik, beskrivning, hasPart, citation), FAQPage och BreadcrumbList följer den nya texten.",
+   "andrade": [
+    "BlogPosting",
+    "FAQPage",
+    "BreadcrumbList"
+   ]
+  },
+  {
+   "path": "/artiklar/logiskt-test-figurer",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.13, varsam: provet och ramen. BlogPosting (rubrik, beskrivning, hasPart, citation), FAQPage och BreadcrumbList följer den nya texten.",
+   "andrade": [
+    "BlogPosting",
+    "FAQPage",
+    "BreadcrumbList"
+   ]
+  },
+  {
+   "path": "/artiklar/map-test-personlighetstest",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.13, omtag-ram: säljytan före H2 och provblocket bort. BlogPosting (rubrik, beskrivning, hasPart, citation), FAQPage och BreadcrumbList följer den nya texten.",
+   "andrade": [
+    "BlogPosting",
+    "FAQPage",
+    "BreadcrumbList"
+   ]
+  },
+  {
+   "path": "/artiklar/matrigma-test",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.1, omskriven, tar emot tre 301. BlogPosting (rubrik, beskrivning, hasPart, citation), FAQPage och BreadcrumbList följer den nya texten. HowTo struket (avsnitt 3.1: inga nya schematyper, docs/rapporter/teknisk-seo-gemensam-2026-12-28.md avsnitt 3: omtaget stryker HowTo på testsidorna).",
+   "andrade": [
+    "BlogPosting",
+    "FAQPage",
+    "BreadcrumbList"
+   ],
+   "bort": [
+    "HowTo"
+   ]
+  },
+  {
+   "path": "/artiklar/matrislogik-test-guide",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.12, omskriven, datahem. BlogPosting (rubrik, beskrivning, hasPart, citation), FAQPage och BreadcrumbList följer den nya texten.",
+   "andrade": [
+    "BlogPosting",
+    "FAQPage",
+    "BreadcrumbList"
+   ]
+  },
+  {
+   "path": "/artiklar/numeriskt-test-guide",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.13, typsida. BlogPosting (rubrik, beskrivning, hasPart, citation), FAQPage och BreadcrumbList följer den nya texten.",
+   "andrade": [
+    "BlogPosting",
+    "FAQPage",
+    "BreadcrumbList"
+   ]
+  },
+  {
+   "path": "/artiklar/ordforstaelse-test",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.13, varsam: provet och ramen. BlogPosting (rubrik, beskrivning, hasPart, citation), FAQPage och BreadcrumbList följer den nya texten.",
+   "andrade": [
+    "BlogPosting",
+    "FAQPage",
+    "BreadcrumbList"
+   ]
+  },
+  {
+   "path": "/artiklar/personlighetstest-jobb-guide",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.10, omskriven och kortad, Big Five ut ur title. BlogPosting (rubrik, beskrivning, hasPart, citation), FAQPage och BreadcrumbList följer den nya texten.",
+   "andrade": [
+    "BlogPosting",
+    "FAQPage",
+    "BreadcrumbList"
+   ]
+  },
+  {
+   "path": "/artiklar/rotation-test-guide",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.9, omskriven, title och H1 enligt planen. BlogPosting (rubrik, beskrivning, hasPart, citation), FAQPage och BreadcrumbList följer den nya texten.",
+   "andrade": [
+    "BlogPosting",
+    "FAQPage",
+    "BreadcrumbList"
+   ]
+  },
+  {
+   "path": "/artiklar/talserier",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.13, varsam: provet och ramen. BlogPosting (rubrik, beskrivning, hasPart, citation), FAQPage och BreadcrumbList följer den nya texten.",
+   "andrade": [
+    "BlogPosting",
+    "FAQPage",
+    "BreadcrumbList"
+   ]
+  },
+  {
+   "path": "/artiklar/tester-hos-myndigheter",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.13, ramen kortad (skiss a7). BlogPosting (rubrik, beskrivning, hasPart, citation), FAQPage och BreadcrumbList följer den nya texten.",
+   "andrade": [
+    "BlogPosting",
+    "FAQPage",
+    "BreadcrumbList"
+   ]
+  },
+  {
+   "path": "/artiklar/verbalt-test-guide",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.13, typsida. BlogPosting (rubrik, beskrivning, hasPart, citation), FAQPage och BreadcrumbList följer den nya texten.",
+   "andrade": [
+    "BlogPosting",
+    "FAQPage",
+    "BreadcrumbList"
+   ]
+  }
+ ],
+ "LD_TEKNISK": [
+  {
+   "monster": "^/artiklar/",
+   "andringar": [
+    "wordCount",
+    "articleSection",
+    "organisation"
+   ],
+   "datum": "2026-12-28",
+   "skal": "docs/rapporter/teknisk-seo-gemensam-2026-12-28.md punkt 2 (en Organization-nod: author som ren referens, publisher med logo /icon.png och publishingPrinciples) och punkt 10 (articleSection som klustrets svenska etikett, wordCount bort). Gäller alla artiklar, också kontrollsidorna, eftersom schemat byggs i samma mall."
+  }
+ ],
+ "LANK_BORTA": [
+  {
+   "path": "/artiklar/stanine-testresultat",
+   "lank": "/artiklar/adaptive-matrigma",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 4.1 och 4.3: länken till 301-källan byts till slutadressen /artiklar/matrigma-test med ankar-id."
+  },
+  {
+   "path": "/artiklar/stanine-testresultat",
+   "lank": "/artiklar/logiktest-tips",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 4.1 och 4.3: länken till 301-källan byts till slutadressen /artiklar/logiska-tester#infor-provet med ankar-id."
+  },
+  {
+   "path": "/artiklar/stanine-testresultat",
+   "lank": "/artiklar/logiktest-tips",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 4.1 och 4.3: länken till 301-källan byts till slutadressen /artiklar/logiska-tester#infor-provet med ankar-id."
+  },
+  {
+   "path": "/artiklar/verifierade-testresultat-vs-cv",
+   "lank": "/artiklar/logiktest-tips",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 4.1 och 4.3: länken till 301-källan byts till slutadressen /artiklar/logiska-tester med ankar-id."
+  }
+ ],
+ "LANK_BYTT": [
+  {
+   "path": "/verktyg/rekryteringstester",
+   "fore": "/artiklar/logiktest-tips",
+   "efter": "/artiklar/logiska-tester",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 4.1: kortet INFOR_TESTET byter slug till logiska-tester."
+  }
+ ],
+ "RUBRIK_BORTA": [
+  {
+   "path": "/verktyg/rekryteringstester",
+   "rubrik": "h2 Så gick det på provet",
+   "datum": "2026-12-28",
+   "skal": "docs/plan-omtag-tester-v3-2026-12-28.md avsnitt 5.13 och skiss a1: ProvUtfall-blocket bort, matrisprovets siffror står som rad i tabellen Våra prov."
+  }
+ ]
+}

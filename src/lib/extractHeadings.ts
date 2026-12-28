@@ -3,6 +3,8 @@
  * Used for server-side Table of Contents generation for SEO optimization
  */
 
+import { delaRubrik } from '@/lib/artiklar/rubrikId';
+
 export interface Heading {
   id: string;
   text: string;
@@ -23,10 +25,12 @@ export function extractHeadingsFromContent(content: string): Heading[] {
   let match;
   while ((match = headingRegex.exec(content)) !== null) {
     const level = match[1].length; // 2 for ##, 3 for ###
-    const text = match[2].trim();
+    // Uttryckligt id med suffixet [#id] (src/lib/artiklar/rubrikId.ts), annars ur texten.
+    const delad = delaRubrik(match[2].trim());
+    const text = delad.text;
 
     // Generate SEO-friendly ID from heading text
-    const id = generateHeadingId(text);
+    const id = delad.id ?? generateHeadingId(text);
 
     headings.push({
       id,

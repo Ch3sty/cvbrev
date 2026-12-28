@@ -14,6 +14,7 @@ import { getCtaVariantForTags } from '@/lib/cta/clusters'
 import { KLUSTER_ETIKETT } from '@/components/publikt/innehall/artikel-kluster'
 import Smula from '@/components/publikt/innehall/Smula'
 import { TESTTYP_INFO, type Testtyp } from '@/lib/artiklar/testtyp'
+import { generateTagsData } from '@/components/artiklar/ModernCategoriesServer'
 
 function bildSrc(src?: string): string | null {
   if (!src || typeof src !== 'string' || !src.trim()) return null
@@ -139,7 +140,11 @@ export function ArkivKort({
       datum = post.date
     }
   }
-  const taggar = post.tags?.slice(0, stor ? 3 : 2) ?? []
+  // Taggmolnet bantat (teknisk SEO 2026-12-28, punkt 7): kortet länkar bara
+  // till de tio största taggarna, samma som filterraden. Övriga taggfilter är
+  // noindex och fick annars över 40 länkar från arkivet.
+  const storsta = new Set(generateTagsData().map((t) => t.tag))
+  const taggar = (post.tags ?? []).filter((t) => storsta.has(t)).slice(0, stor ? 3 : 2)
   return (
     <li className={stor ? 'stor ib-akort' : 'ib-akort'}>
       <article>

@@ -6,6 +6,8 @@
 
 import type { Post } from '@/lib/blog'
 import { GRANSKARE_ORGANISATION, SAJT_URL, UTGIVARE_ORGANISATION } from '@/lib/seo/granskare'
+import { getCtaVariantForTags } from '@/lib/cta/clusters'
+import { KLUSTER_ETIKETT } from '@/components/publikt/innehall/artikel-kluster'
 
 export function artikelSchema(
   post: Post,
@@ -32,8 +34,9 @@ export function artikelSchema(
     publisher: UTGIVARE_ORGANISATION,
     url: canonicalUrl,
     inLanguage: 'sv-SE',
-    articleSection: 'Career Advice',
-    wordCount: post.content.split(/\s+/).length,
+    // Klustrets svenska etikett, som sidan visar (teknisk SEO 2026-12-28,
+    // punkt 10). wordCount är borttaget: det räknade MDX-koden, inte texten.
+    articleSection: KLUSTER_ETIKETT[getCtaVariantForTags(post.frontmatter.tags)],
     keywords: post.frontmatter.tags?.join(', '),
   }
 

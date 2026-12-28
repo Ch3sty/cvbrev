@@ -122,8 +122,9 @@ export const EXEMPEL_HREF = '/personlighet/exempelrapport?fran=snabbtest_resulta
 
 /** Sidan /verktyg/personlighetstest. */
 export const SIDA = {
-  title: 'Personlighetstest gratis: vad rekryteraren läser ut av dig',
-  h1: 'Personlighetstest, gratis och utan konto',
+  // Omtaget v3, plan 5.3 och ägarbeslut 4 (2026-12-28): Big Five i title och H1.
+  title: 'Big Five personlighetstest gratis: så läser rekryteraren dig',
+  h1: 'Personlighetstest enligt Big Five, gratis och utan konto',
   description:
     // Personlighetsklustrets plan 4.3, ägarens ja 2026-12-15.
     'Gratis personlighetstest på femfaktormodellen (Big Five). Tjugo påståenden utan konto, din profil direkt och din färg och ditt djur med ett gratiskonto.',

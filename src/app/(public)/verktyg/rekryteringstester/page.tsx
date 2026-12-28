@@ -19,6 +19,7 @@
  * produktfilmen och de mätta länkarna (MattLank), som i dag.
  */
 import type { ReactNode } from 'react'
+import Link from 'next/link'
 import RedirectLoggedIn from '@/components/auth/RedirectLoggedIn'
 import { MYNDIGHETER_SLUG, faqMedMyndigheter } from './components/rekryteringstester-faq-data'
 import ProvVal from './components/ProvVal'
@@ -49,7 +50,6 @@ import {
 } from '@/components/publikt/v3'
 import { MedKampanjPris } from '@/components/kampanj/Kampanj'
 import MattLank from '@/components/publikt/MattLank'
-import ProvUtfall from '@/components/artiklar/ProvUtfall'
 import ArtikelProv from '@/components/artiklar/prov/ArtikelProv'
 import { PERSONLIGHET_PROV_MINUTER, TESTTAL } from '@/components/publikt/testtal'
 import { talOrd } from '@/components/publikt/talord'
@@ -477,14 +477,51 @@ const TESTTYPER: {
 ]
 
 /**
+ * Tabellen "Våra prov i siffror" (omtaget v3, skiss a1). Gjorda gratisprov ur
+ * datablocken (n i prov, brytdatum 27 dec 2026); under 30 prov ingen siffra.
+ * Grundtestens längd läses ur testConfig.ts via TESTTAL.
+ */
+const VARA_PROV: readonly { typ: string; utan: string; grund: string; gjorda: string; slug: string; lank: string }[] = [
+  { typ: 'Matrislogik', utan: `${provAntal('matris')} uppgifter`, grund: `${T.matrisGrund.fragor} uppgifter, cirka ${T.matrisGrund.minuter} min`, gjorda: '1 136 prov, snitt 3,47 av 5', slug: 'matrislogik-test-guide', lank: 'Matrislogik' },
+  { typ: 'Talserier', utan: `${provAntal('talserie')} uppgifter`, grund: `${T.talserieGrund.fragor} uppgifter, cirka ${T.talserieGrund.minuter} min`, gjorda: '56 prov, snitt 2,70 av 5', slug: 'talserier', lank: 'Talserier' },
+  { typ: 'I-provet', utan: `${provAntal('iprov')} uppgifter, en per deltest`, grund: 'Övningsprov med de sex deltesten', gjorda: '54 prov, snitt 3,28 av 6', slug: 'i-prov', lank: 'I-provet' },
+  { typ: 'Figurserier', utan: `${provAntal('figurserie')} uppgifter`, grund: `${T.figurGrund.fragor} uppgifter, cirka ${T.figurGrund.minuter} min`, gjorda: '42 prov, snitt 2,76 av 5', slug: 'logiskt-test-figurer', lank: 'Logiskt test med figurer' },
+  { typ: 'Deduktiv slutledning', utan: `${provAntal('deduktiv')} uppgifter`, grund: `${T.deduktivGrund.fragor} uppgifter, cirka ${T.deduktivGrund.minuter} min`, gjorda: '30 prov, snitt 3,07 av 5 (litet underlag)', slug: 'deduktivt-induktivt-test', lank: 'Deduktiv slutledning' },
+  { typ: 'Numeriskt resonemang', utan: `${provAntal('numerisk')} uppgifter`, grund: `${T.numeriskGrund.fragor} uppgifter, cirka ${T.numeriskGrund.minuter} min`, gjorda: 'För få för att visa', slug: 'numeriskt-test-guide', lank: 'Numeriskt test' },
+  { typ: 'Verbalt resonemang', utan: `${provAntal('verbal')} uppgifter`, grund: `${T.verbalGrund.fragor} påståenden, cirka ${T.verbalGrund.minuter} min`, gjorda: 'För få för att visa', slug: 'verbalt-test-guide', lank: 'Verbalt resonemang' },
+  { typ: 'Spatial förmåga', utan: `${provAntal('spatial')} uppgifter`, grund: `${T.spatialGrund.fragor} uppgifter, cirka ${T.spatialGrund.minuter} min`, gjorda: 'För få för att visa', slug: 'rotation-test-guide', lank: 'Spatial förmåga' },
+  { typ: 'Ordförråd', utan: `${provAntal('ordforrad')} uppgifter`, grund: `${T.ordGrund.fragor} ord, cirka ${T.ordGrund.minuter} min`, gjorda: 'För få för att visa', slug: 'ordforstaelse-test', lank: 'Ordförståelse' },
+]
+
+/**
+ * Tabellen "Testföretagen" (skiss a1, belagd i omtag-v3-c-faktakontroll).
+ * Länken visas bara när artikeln finns i bygget (shl-test i släppet).
+ */
+const TESTFORETAG: readonly { test: string; foretag: string; ova: string; slug?: string; lank?: string }[] = [
+  { test: 'Matrigma', foretag: 'Assessio', ova: 'Matrislogik', slug: 'matrigma-test', lank: 'Matrigma test' },
+  { test: 'Alva Labs logiktest', foretag: 'Alva Labs', ova: 'Matrislogik', slug: 'alva-labs-logiktest', lank: 'Alva Labs logiktest' },
+  { test: 'Verify', foretag: 'SHL', ova: 'Figurserier (induktivt), numeriskt, deduktiv, verbalt', slug: 'shl-test', lank: 'SHL-test' },
+  // Testets namn enligt Aons sida för kandidater; "scales" är bara ett modulnamn (validering 3, C:s faktakontroll).
+  { test: 'Aon-testet (tidigare cut-e)', foretag: 'Aon', ova: 'Deduktiv, numeriskt, verbalt', slug: 'aon-cut-e-test', lank: 'Aon-testet' },
+  { test: 'Logiks', foretag: 'Talogy (Cubiks)', ova: 'Verbalt, numeriskt, figurserier (abstrakt)', slug: 'cubiks-logiks-test', lank: 'Cubiks' },
+  { test: 'MAP', foretag: 'Assessio', ova: 'Personlighetstest', slug: 'map-test-personlighetstest', lank: 'MAP-test' },
+  { test: 'I-provet', foretag: 'Plikt- och prövningsverket', ova: 'I-provet, sex deltest', slug: 'i-prov', lank: 'I-provet' },
+  { test: 'Predictive Index', foretag: 'The Predictive Index', ova: 'Inget prov i samma format än' },
+  { test: 'GIA', foretag: 'Thomas', ova: 'Inget prov i samma format än' },
+  { test: 'Saville', foretag: 'Saville Assessment', ova: 'Inget prov i samma format än' },
+]
+
+/**
  * Inför testet (SEO-planen U15, förslaget K5, 2026-11-14): tre guider från
  * inbjudan till resultatet. Ett kort visas bara när artikeln finns i bygget.
  */
 const INFOR_TESTET = [
   {
-    slug: 'logiktest-tips',
+    // Omtaget v3 (plan 4.1): logiktest-tips har 301 till logiska-tester, som
+    // har provet, testtyperna och råden inför testet. Kortets text beskriver den sidan.
+    slug: 'logiska-tester',
     rubrik: 'Tips inför testet',
-    text: 'Vad forskningen säger om övning, en plan för veckan före och sju saker att komma ihåg på testdagen.',
+    text: 'Fem uppgifter att prova utan konto, testtyperna och vilka företag som använder dem, och råd för veckan före och testdagen.',
     variant: 'tips',
   },
   {
@@ -823,10 +860,99 @@ export default function RekryteringstesterSida() {
           </div>
         </Lyft>
 
-        {/* 2b. Så gick det på provet: utfallet av matrisprovet (innehållsplanen P3). Tillägg, ingen sektion flyttad. */}
-        <Sektion id="sa-gick-det" botten="ton">
-          <SektionHuvud rubrik="Så gick det på provet" />
-          <ProvUtfall matning={{ yta: 'hubb' }} />
+        {/* 2b. Omtaget v3 (skiss a1, plan 5.13): två tabeller i stället för
+            "Så gick det på provet". Siffrorna ur docs/rapporter/data/omtag-datablock-2026-12-28.md
+            (D1, D6, D7, D8, D8b, D9), brytdatum 27 dec 2026. Grundtestens längd ur testConfig.ts. */}
+        <Sektion id="vara-prov" botten="ton">
+          <SektionHuvud
+            rubrik="Våra prov i siffror"
+            varde="Begåvningstest, kognitiva tester och logiktest är olika namn på samma familj av prov: ett kognitivt test mäter din kognitiva förmåga, alltså hur du resonerar och löser nya problem på tid. Här är de nio vi har. Alla går att göra gratis utan konto, och med ett gratiskonto blir varje typ ett längre grundtest med genomgång."
+          />
+          <div className="rt-fakta">
+            <table>
+              <caption className="sr-only">Våra prov i siffror: längd utan konto, grundtest med gratiskonto och gjorda gratisprov</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Testtyp</th>
+                  <th scope="col">Utan konto</th>
+                  <th scope="col">Grundtest med gratiskonto</th>
+                  <th scope="col">Gjorda gratisprov</th>
+                  <th scope="col">Läs mer</th>
+                </tr>
+              </thead>
+              <tbody>
+                {VARA_PROV.map((p) => (
+                  <tr key={p.typ}>
+                    <th scope="row">{p.typ}</th>
+                    <td>{p.utan}</td>
+                    <td>{p.grund}</td>
+                    <td>{p.gjorda}</td>
+                    <td>
+                      <Link className="p3-lank" href={`/artiklar/${p.slug}`}>
+                        {p.lank}
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="p3-liten rt-metod">
+            Gratisprov utan konto. Gratisprovet sparar inget konto och ingen IP-adress, så siffran räknar prov, inte personer, och samma person kan ha gjort ett prov flera gånger. De som gjort proven är självvalda jobbsökande och inget normurval. Ägarens konto och våra testkonton är borträknade. Matrislogik 14 oktober till 27 december, talserier 20 november till 16 december, I-provet 10 november till 26 december, figurserier 17 november till 26 december och deduktiv 13 november till 18 december 2026. Under 30 prov visar vi ingen siffra. Siffrorna gäller våra uppgifter, inte något testföretags test.
+          </p>
+        </Sektion>
+
+        <Sektion id="testforetagen">
+          <SektionHuvud
+            rubrik="Testföretagen och vad du övar på hos oss"
+            varde="Ett begåvningstest vid rekrytering kommer nästan alltid från ett testföretag, och namnet står ofta i inbjudan, ibland på engelska som Matrigma Aptitude Test. Står testföretagets namn där kan du öva på samma typ av uppgift här. Uppgifterna är våra egna, men formatet är detsamma."
+          />
+          <div className="rt-fakta">
+            <table>
+              <caption className="sr-only">Testföretagen bakom de vanligaste testerna vid rekrytering och vad du övar på hos oss</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Test</th>
+                  <th scope="col">Testföretag</th>
+                  <th scope="col">Öva på hos oss</th>
+                  <th scope="col">Om testet</th>
+                </tr>
+              </thead>
+              <tbody>
+                {TESTFORETAG.map((t) => (
+                  <tr key={t.test}>
+                    <th scope="row">{t.test}</th>
+                    <td>{t.foretag}</td>
+                    <td>{t.ova}</td>
+                    <td>
+                      {t.slug && artikelFinns(t.slug) ? (
+                        <Link className="p3-lank" href={`/artiklar/${t.slug}`}>
+                          {t.lank}
+                        </Link>
+                      ) : (
+                        'Ingen egen sida'
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="p3-liten rt-metod">
+            Vi har ingen koppling till testföretagen. Vad varje test innehåller står med källa på respektive sida. Källor för typerna: SHL:s faktablad för Verify (
+            <a href="https://www.shl.com/assets/documents/rebranded-assets/product-factsheet-verify-interactive-inductive.pdf" target="_blank" rel="noopener noreferrer">induktivt</a>,{' '}
+            <a href="https://www.shl.com/assets/documents/rebranded-assets/product-factsheet-verify-interactive-numerical-reasoning.pdf" target="_blank" rel="noopener noreferrer">numeriskt</a>,{' '}
+            <a href="https://www.shl.com/assets/documents/rebranded-assets/product-factsheet-verify-deductive-reasoning.pdf" target="_blank" rel="noopener noreferrer">deduktivt</a>,{' '}
+            <a href="https://service.shl.com/docs/Verify_Verbal_Reasoning_Fact_Sheet.pdf" target="_blank" rel="noopener noreferrer">verbalt</a>), Aons sida för kandidater (
+            <a href="https://www.aon.com/en/capabilities/talent-and-rewards/prepare-for-your-online-assessment" target="_blank" rel="noopener noreferrer">Prepare for your online assessment</a>) och Talogys övningssidor (
+            <a href="https://practicetests.cubiks.com/se/kapacitetstest/intermediate" target="_blank" rel="noopener noreferrer">Intermediate</a>). Predictive Index, GIA och Saville har bara namn och företag, eftersom formatet inte är belagt.
+          </p>
+          <p className="p3-varde rt-mt">
+            <b>Det här förbereder sig våra användare inför.</b> Av 89 träningsplaner som användare lagt upp hos oss gäller 43 Matrigma, 19 Alva Labs, 7 I-provet, 3 Aon och 2 SHL. 2 gäller personlighetstest, 6 annat test och 7 har inget test valt.
+          </p>
+          <p className="p3-liten rt-metod">
+            Vilket test 89 inloggade användare på jobbcoach.ai angav att de förbereder sig för, 12 oktober till 18 december 2026, en plan per person. Självvalda jobbsökande, inget normurval. Ägarens konto och testkonton är borträknade. Antal, inte andelar, eftersom underlaget är litet.
+          </p>
         </Sektion>
 
         {/* 3. Så fungerar det: filmen och de fyra skärmarna */}
@@ -1351,6 +1477,14 @@ export default function RekryteringstesterSida() {
               ))}
             </ol>
           </div>
+          {/* Tillagd rad (skiss a1): de allmänna råden står en gång på sajten, på logiska-tester. */}
+          <p className="p3-varde rt-mt">
+            Fler råd inför provet finns i{' '}
+            <Link className="p3-lank" href="/artiklar/logiska-tester#infor-provet">
+              inför logiktestet
+            </Link>
+            .
+          </p>
         </Sektion>
 
         {/* 8b. Inför testet: tre guider, bara de som finns i bygget (U15). */}

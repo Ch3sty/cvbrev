@@ -2,10 +2,11 @@
 title: "Alva Labs logiktest: så fungerar testet, så läser du resultatet och så övar du"
 seoTitle: "Alva logiktest: öva gratis och förstå resultatet 1 till 10"
 date: "2026-09-23"
-updated: "2026-12-21"
-granskad: "2026-12-21"
+updated: "2026-12-28"
+granskad: "2026-12-28"
+mall: omtag
 granskning:
-  text: "Artikeln faktagranskades mot Alva Labs hjälpcenter i november 2026. Vid den här granskningen läste vi Alvas egen dokumentation om hur väl testet mäter det det ska och hur stabilt resultatet är, och kontrollerade certifieringen hos DNV. Siffrorna om validitet och reliabilitet kommer från Alva själva, inte från en oberoende studie."
+  text: "Artikeln skrevs om och faktagranskades mot Alva Labs hjälpcenter i december 2026: antal uppgifter, tid, skala, giltighet och omtest. Vi läste också Alvas egen dokumentation om hur väl testet mäter det det ska och hur stabilt resultatet är, och kontrollerade certifieringen hos DNV. Siffrorna om validitet och reliabilitet kommer från Alva själva, inte från en oberoende studie."
   kallor:
     - typ: "Certifiering"
       namn: "DNV: Certifierade tester, listan daterad 6 november 2026 (PDF)"
@@ -27,315 +28,157 @@ granskning:
       namn: "Alva Labs: Technical Manual for Alva's Logic test"
       url: "https://help.alvalabs.io/en/articles/4510873-technical-manual"
       stod: "Alvas tekniska dokumentation av logiktestet, med länk till hela manualen."
-description: "Alva logiktest: 20 matrisuppgifter med två minuter var. Öva gratis på samma format, se vad 6, 7 eller 8 betyder och när du får göra om testet."
-author: "Teamet på jobbcoach.ai"
+description: "Alva Labs logiktest: 20 matrisuppgifter med två minuter var. Gör fem gratis utan konto, se lösta exempel, vad 6, 7 eller 8 betyder och när du får göra om."
+author: "Redaktionen på jobbcoach.ai"
 image: "/images/artiklar/alva-labs-logiktest-v2.webp"
 imageAlt: "Matrisuppgift att öva på inför Alva logiktest, två minuter och skala 1 till 10"
-tags: ["alva labs logiktest", "alva logiktest", "alva test gratis", "alva labs logiktest öva", "alva labs logiktest resultat", "alva labs göra om test", "alva labs logiktest tips", "adaptivt logiktest", "matrislogik"]
+tags: ["alva labs logiktest", "alva logiktest", "alva labs test", "alva test", "alva labs logiktest öva", "alva labs test gratis", "alva labs logiktest resultat", "alva labs test exempel", "matrislogik"]
 testtyp: logiktest
 faq:
-  - question: "Hur många frågor har Alva Labs logiktest?"
-    answer: "Enligt Alva Labs hjälpsidor består logiktestet av 20 uppgifter, och du har högst två minuter på dig per uppgift. Före det riktiga testet får du två övningsuppgifter som inte räknas in i resultatet. De flesta blir klara på 15 till 20 minuter, men hela testet får ta upp till 40 minuter."
-  - question: "Är Alvas logiktest adaptivt?"
-    answer: "Ja. Testet väljer nästa uppgift utifrån hur du har svarat hittills, så att den ska vara utmanande men inte omöjlig. Två personer med lika många rätt kan därför få olika resultat, eftersom poängen bygger på hur svåra uppgifterna var som du löste, inte på antalet rätt."
-  - question: "Vad är ett bra resultat på Alva Labs logiktest?"
-    answer: "Resultatet ges på en skala från 1 till 10 som följer en normalfördelning. Alva delar in skalan i tre band: 1 till 3 är under genomsnittet, 4 till 7 är genomsnittet och 8 till 10 är över genomsnittet. 5 och 6 är de vanligaste resultaten, och de allra flesta hamnar mellan 4 och 7. Vad som räcker beror på rollen, eftersom arbetsgivaren jämför med sin egen kravprofil."
-  - question: "Kan man hoppa över en uppgift i Alvas logiktest?"
-    answer: "Nej. Du måste svara på varje uppgift när den visas, och går tiden ut går testet vidare av sig självt. Fastnar du är det därför bättre att välja det alternativ som verkar mest rimligt än att låta klockan rinna ut."
-  - question: "Går det att öva på Alva Labs logiktest gratis?"
-    answer: "Alva Labs publicerar inga fullständiga övningstest, och de skriver själva att ingen förberedelse krävs. Formatet är däremot öppet beskrivet: 3x3-matriser med sex svarsalternativ. Du kan öva gratis på samma format hos oss: fem matrisfrågor utan konto, och med ett gratiskonto ett grundnivåtest om dagen med genomgång. Avancerad nivå, träning på din nivå och övningsprovet i Alvas format ingår i Premium."
-  - question: "Får jag se mitt resultat från Alva?"
-    answer: "Ja. Alva skriver att du får hela rapporten direkt efter testet och att det är samma rapport som rekryteraren ser. Du ser däremot inte hur väl din profil matchar rollen. Resultatet är ditt, och inom 24 månader kan du dela det med en ny arbetsgivare i stället för att göra testet igen."
-  - question: "Kan arbetsgivaren se hur många jag fick rätt?"
-    answer: "Ja, i praktiken. Alva skriver att du och arbetsgivaren har samma rapport, och i rapporten finns en graf över varje uppgift du svarade på, grön för rätt och röd för fel. Resultatet på skalan 1 till 10 räknas däremot inte som antal rätt, utan efter hur svåra uppgifterna var som du löste."
+  - question: "Kan man hoppa över en uppgift?"
+    answer: "Nej. Går tiden ut går testet vidare, och en obesvarad uppgift räknas som fel. Välj hellre det rimligaste av de alternativ som är kvar."
+  - question: "Ser arbetsgivaren hur många jag fick rätt?"
+    answer: "I praktiken ja. Rapporten visar varje uppgift som rätt eller fel. Resultatet på skalan räknas ändå efter hur svåra uppgifterna var, inte efter antalet rätt."
+  - question: "Går det att öva gratis?"
+    answer: "Alva publicerar inga hela övningstest och skriver att ingen förberedelse krävs. Formatet är däremot öppet beskrivet, och du kan öva på samma format ovan."
 ---
 
-<CustomImage src="/images/artiklar/alva-labs-logiktest-v2.webp" alt="Matrisuppgift att öva på inför Alva logiktest, två minuter och skala 1 till 10" priority={true} />
+Alva Labs test består av två delar, och logiktestet är den med klocka. Enligt Alvas hjälpsidor får du 20 matrisuppgifter med högst två minuter var, och testet är adaptivt: rätt svar ger svårare uppgifter. Mönstren går i rader och kolumner, aldrig diagonalt. Resultatet ges på en skala från 1 till 10, där 4 till 7 är genomsnitt, och gäller i 24 månader.
 
-Mejlet kommer från en rekryterare och länken går till Alva Labs. Två tester väntar: ett personlighetstest och ett logiktest. Personlighetsdelen går att ta med ro. Det är logiktestet som får pulsen att stiga, för där finns en klocka, ett facit och en siffra som hamnar hos arbetsgivaren.
+## Alva Labs logiktest i siffror [#sa-ar-testet-uppbyggt]
 
-Vi har gått igenom vad Alva Labs själva skriver om testet i sina hjälpsidor för kandidater, och lagt ihop det med det vi lärt oss av att bygga egna matristester. Här är formatet, logiken bakom poängen, hur du läser resultatet och hur du övar utan att betala för ett förberedelsepaket.
+<FaktaTabell kolumner="Del|Så fungerar det enligt Alva Labs" beskrivning="Alva Labs logiktest i siffror">
+<FaktaRad varden="Antal uppgifter|20, en i taget" kalla="Alvas hjälpcenter" href="https://help.alvalabs.io/en/articles/3135413-how-does-alva-s-logic-test-work" />
+<FaktaRad varden="Tid per uppgift|Högst två minuter, varning när 30 sekunder återstår" kalla="Alvas hjälpcenter" href="https://help.alvalabs.io/en/articles/3135413-how-does-alva-s-logic-test-work" />
+<FaktaRad varden="Total tid|De flesta blir klara på 15 till 20 minuter, testet tillåter upp till 40" kalla="Alvas hjälpcenter" href="https://help.alvalabs.io/en/articles/3135413-how-does-alva-s-logic-test-work" />
+<FaktaRad varden="Uppgiftstyp|3x3-matris med figurer, en tom ruta" kalla="Alvas hjälpcenter" href="https://help.alvalabs.io/en/articles/3135413-how-does-alva-s-logic-test-work" />
+<FaktaRad varden="Mönstrens riktning|Rader och kolumner, aldrig diagonalt" kalla="Alvas instruktioner" href="https://help.alvalabs.io/en/articles/3135413-how-does-alva-s-logic-test-work" />
+<FaktaRad varden="Svarsalternativ|Sex, ett rätt" kalla="Alvas hjälpcenter" href="https://help.alvalabs.io/en/articles/3135413-how-does-alva-s-logic-test-work" />
+<FaktaRad varden="Övning före|Två övningsuppgifter som inte räknas" kalla="Alvas hjälpcenter" href="https://help.alvalabs.io/en/articles/3135413-how-does-alva-s-logic-test-work" />
+<FaktaRad varden="Hoppa över|Går inte. Obesvarad uppgift räknas som fel" kalla="Alvas hjälpcenter" href="https://help.alvalabs.io/en/articles/3135413-how-does-alva-s-logic-test-work" />
+<FaktaRad varden="Resultat|Skala 1 till 10, jämfört med den arbetande befolkningen" kalla="Alvas tolkningsguide" href="https://help.alvalabs.io/en/articles/2474000-how-do-i-interpret-my-logic-test-result" />
+<FaktaRad varden="Giltighet|Resultatet kan delas med en ny arbetsgivare i 24 månader" kalla="Alvas hjälpcenter, delning och omtest" href="https://help.alvalabs.io/en/articles/12811224-sharing-and-retaking-alva-tests" />
+<FaktaRad varden="Certifiering|Certifierat för urval av DNV till 29 september 2028" kalla="DNV, lista 6 nov 2026" href="https://brandcentral.dnv.com/original/gallery/10651/files/original/071b836a78e54f7a957c370f2f1e5f47.pdf" />
+</FaktaTabell>
 
-<div className="my-8 bg-slate-50 border border-slate-200 rounded-lg p-6"><h2 className="font-bold text-lg mb-3 mt-0">Snabbsvar: hur fungerar Alva Labs logiktest?</h2><p className="text-sm text-slate-700 mb-0">Alva Labs logiktest består av 20 uppgifter där du ska fullborda en 3x3-matris med figurer. Varje uppgift har sex svarsalternativ, ett rätt svar och högst två minuter. Testet är adaptivt: svaren styr hur svår nästa uppgift blir, och poängen bygger på vilka svårighetsnivåer du klarar, inte på antalet rätt. Resultatet ges på en skala från 1 till 10 där 5 och 6 är vanligast, och Alva räknar 4 till 7 som genomsnittet. De flesta blir klara på 15 till 20 minuter. Du kan inte hoppa över uppgifter, så en kvalificerad gissning slår alltid att låta tiden gå ut.</p></div>
+Alva Labs är ett svenskt företag som säljer ett rekryteringssystem med två test i centrum, ett personlighetstest och ett logiktest. Logiktestet mäter det som i forskningen kallas generell kognitiv förmåga. Alva beskriver det som förmågan att hitta mönster, dra slutsatser och lösa obekanta eller komplexa problem. På sin produktsida lyfter Alva fram mönsterigenkänning, problemlösning, inlärningstakt och anpassningsförmåga. Testet är helt visuellt, så du behöver inga förkunskaper i matematik eller språk.
 
-## Vad är Alva Labs logiktest?
+Har du gjort Matrigma känner du igen formatet. Båda är adaptiva matristest med sex alternativ, och båda står som certifierade i DNV:s svenska lista. Skillnaden ligger i klockan. Matrigmas adaptiva version tar 12 minuter totalt, medan Alva ger dig upp till två minuter per uppgift. Du har alltså mer tid att tänka klart på varje uppgift, men du kan aldrig gå tillbaka. Hur ett adaptivt test väljer uppgifter förklarar vi i avsnittet om [adaptive Matrigma](/artiklar/matrigma-test#adaptive-matrigma).
 
-Alva Labs är ett svenskt företag som säljer ett rekryteringssystem med två tester i centrum: ett personlighetstest och ett logiktest. Logiktestet mäter det som i forskningen kallas generell kognitiv förmåga. Alva beskriver det som förmågan att hitta mönster, dra slutsatser och lösa obekanta eller komplexa problem, och på sin produktsida lyfter de mönsterigenkänning, problemlösning, inlärningstakt och anpassningsförmåga. Personlighetstestet har en egen genomgång i guiden om [Alva Labs personlighetstest](/artiklar/alva-labs-personlighetstest).
+En detalj i instruktionerna är värd att lägga på minnet: mönstren löper från vänster till höger i raderna och uppifrån och ned i kolumnerna, aldrig diagonalt. Det sparar tid. Du behöver inte leta efter en diagonal regel, för Alva har redan sagt att den inte finns.
 
-Testet är helt visuellt. Du behöver inga förkunskaper i matematik eller språk, och Alva skriver själva att testet bygger på visuella mönster. Uppgifterna är av samma typ som i andra induktiva matristest: du ser ett rutnät med figurer där en ruta är tom, och du ska lista ut vilken figur som saknas. Känner du igen formatet från Matrigma eller andra logiktest är det samma grundidé, och vår guide om [matrislogik och abstrakt resonemang](/artiklar/matrislogik-test-guide) går igenom regeltyperna mer i detalj.
+Två saker till står i hjälpsidorna. Du kan pausa, men Alva ber dig att inte lämna testet för många gånger. Och extra tid går inte att lägga till, varken per uppgift eller totalt. Har du en funktionsnedsättning som påverkar tempot hänvisar Alva dig till arbetsgivaren, så ta den kontakten innan du börjar. Krånglar tekniken mitt i testet ska du enligt Alva lämna testet direkt och kontakta supporten, i stället för att fortsätta och hoppas att det löser sig.
 
-<ArtikelProv typ="matris" />
+Hur väl mäter testet det det ska? Enligt Alvas egen dokumentation gjorde 134 deltagare både Alvas test och Ravens Standard Progressive Matrices Plus, och sambandet mellan resultaten var 0,83. När 117 deltagare gjorde testet två gånger med två veckors mellanrum var sambandet 0,81. Siffrorna kommer från Alva själva, inte från en oberoende studie.
 
-## Så är testet uppbyggt
+## Fem uppgifter i Alvas format, gratis och på tid [#kan-man-ova-pa-alvas-logiktest-gratis]
 
-Det mesta om formatet står öppet i Alvas hjälpartikel om hur logiktestet fungerar. Här är det samlat:
+Våra egna matriser, byggda efter samma regler som Alvas: rutnät om tre gånger tre, sex alternativ, mönster i rader och kolumner. Två minuter per uppgift, inget konto.
 
-<div className="overflow-x-auto my-6">
-<table className="w-full text-sm border-collapse">
-<thead>
-<tr className="border-b-2 border-slate-300 text-left">
-<th className="py-2 pr-4 font-semibold">Del</th>
-<th className="py-2 font-semibold">Så fungerar det enligt Alva Labs</th>
-</tr>
-</thead>
-<tbody>
-<tr className="border-b border-slate-200">
-<td className="py-2 pr-4">Antal uppgifter</td>
-<td className="py-2">20, en i taget</td>
-</tr>
-<tr className="border-b border-slate-200">
-<td className="py-2 pr-4">Tid per uppgift</td>
-<td className="py-2">Högst två minuter, med en varning när 30 sekunder återstår</td>
-</tr>
-<tr className="border-b border-slate-200">
-<td className="py-2 pr-4">Total tid</td>
-<td className="py-2">De flesta blir klara på 15 till 20 minuter, testet tillåter upp till 40</td>
-</tr>
-<tr className="border-b border-slate-200">
-<td className="py-2 pr-4">Uppgiftstyp</td>
-<td className="py-2">3x3-matris med figurer, en tom ruta markerad med frågetecken</td>
-</tr>
-<tr className="border-b border-slate-200">
-<td className="py-2 pr-4">Svarsalternativ</td>
-<td className="py-2">Sex, varav exakt ett är rätt</td>
-</tr>
-<tr className="border-b border-slate-200">
-<td className="py-2 pr-4">Övning före</td>
-<td className="py-2">Två övningsuppgifter som inte räknas</td>
-</tr>
-<tr className="border-b border-slate-200">
-<td className="py-2 pr-4">Hoppa över</td>
-<td className="py-2">Går inte, testet går vidare när tiden är slut</td>
-</tr>
-<tr>
-<td className="py-2 pr-4">Resultat</td>
-<td className="py-2">Skala 1 till 10, jämfört med den arbetande befolkningen</td>
-</tr>
-</tbody>
-</table>
-</div>
+<ArtikelProv typ="matris" uppmaning="provdatum" />
 
-En detalj i instruktionerna är värd guld: mönstren löper från vänster till höger i raderna och uppifrån och ned i kolumnerna, aldrig diagonalt. Det sparar tid. Du behöver inte leta efter en diagonal regel, för Alva har redan sagt att den inte finns.
+Alva Labs publicerar inga kompletta övningstest, och på sin kandidatsida skriver de att ingen förberedelse behövs. Det stämmer i en mening: du behöver inga förkunskaper. Men att inte behöva förkunskaper är inte samma sak som att inte ha nytta av övning. Första gången du ser en matris där två regler verkar samtidigt lägger du halva tiden på att förstå vad du tittar på. Tionde gången vet du vilka regeltyper du ska pröva och i vilken ordning.
 
-Testet väljer uppgifter efter hur du svarar, precis som Matrigmas tolvminutersversion, och den tekniken förklarar vi i artikeln om [adaptiva logiktest som adaptive Matrigma](/artiklar/adaptive-matrigma).
+Det är därför ett gratis Alva test i samma format är värt en kvart av din tid, och det är vad provet ovan är byggt för: att öva på Alva logiktest gratis, utan konto, innan det gäller. Med två minuter per uppgift är det tempot som avgör om du hinner pröva den andra och tredje regeln, och tempot går att träna.
 
-Två saker till står i hjälpsidorna. Du kan pausa, men Alva ber dig att inte lämna testet för många gånger. Och extra tid går inte att lägga till, varken per uppgift eller totalt. Har du en funktionsnedsättning som påverkar tempot hänvisar Alva dig till arbetsgivaren, så ta den kontakten innan du börjar.
+Så lägger vi upp träningen inför ett Alva Labs test. Börja utan klocka och lös några matriser i lugn och ro, med regeln formulerad i ord. Lägg sedan på klockan, två minuter per uppgift som hos Alva, och lägg märke till när du fastnar. Öva till sist på gissningen. Eftersom du inte kan hoppa över något behöver du en plan för när varningen kommer med 30 sekunder kvar: stryk de alternativ som tydligt bryter mot raderna och välj bland resten. Med sex alternativ och två eller tre strukna har en gissning en rimlig chans. En tom uppgift har ingen.
 
-## Tre exempeluppgifter, och hur du löser dem
+## Tre ritade exempel med lösning [#tre-exempeluppgifter-och-hur-du-loser-dem]
 
-Alvas riktiga uppgifter är skyddade, så exemplen här är våra egna. De bygger på regeltyper som återkommer i alla matristest, och vi beskriver dem i ord så att du ser tankegången.
+Alvas riktiga uppgifter är skyddade, så exemplen är våra egna. De bygger på regeltyperna som återkommer i alla matristest, i stigande svårighet.
 
-**Exempel 1: varje form en gång per rad.** Rad ett visar cirkel, kvadrat, triangel. Rad två visar kvadrat, triangel, cirkel. Rad tre visar triangel, cirkel och ett frågetecken. Lösningen är kvadrat. Varje form finns exakt en gång i varje rad och varje kolumn, och kvadraten är den enda som saknas i både rad tre och kolumn tre. Den här regeln kallas latinsk kvadrat och är ofta den första du ska testa.
+Något Alva Labs facit till de riktiga uppgifterna finns inte, och det skulle inte hjälpa dig heller: testet är adaptivt, så två personer får inte samma uppgifter. Det som går att lära sig är regeltyperna. Lös varje exempel innan du öppnar lösningen.
 
-**Exempel 2: två regler samtidigt.** Antalet prickar ökar med en för varje steg åt höger, och figuren vrids ett kvarts varv medurs för varje steg nedåt. Frågetecknet sitter längst ned till höger. Svaret måste alltså ha rätt antal prickar och rätt vridning. Här ligger fällan: bland sex alternativ finns nästan alltid ett som har rätt antal prickar men fel vridning, och ett som har rätt vridning men fel antal. Den som hittar en regel och slutar leta väljer fel.
+<MatrisUppgift id="alva-x1" />
 
-**Exempel 3: lägg ihop och stryk det gemensamma.** Den tredje rutan i varje rad är de två första rutorna lagda ovanpå varandra, men linjer som finns i båda försvinner. Den här typen känns omöjlig första gången och självklar andra gången. Därför lönar sig övning just här.
+<VisaLosning>
 
-Så arbetar du med varje uppgift: titta först på raderna, sedan på kolumnerna. Pröva de vanligaste regeltyperna i tur och ordning: rotation, antal, latinsk kvadrat, sammanslagning. Formulera regeln för dig själv innan du tittar på alternativen, och stryk sedan de alternativ som bryter mot den.
+Varje form, romb, femhörning och sexhörning, finns exakt en gång i varje rad och varje kolumn. Rad tre saknar en form, och kolumn tre saknar samma. **Svar: B, femhörningen.** Räkna hörnen om formerna ser lika ut.
 
-Fler matriser i samma format finns bland våra [tio matrisuppgifter med facit](/artiklar/matrigma-exempel-med-facit).
+</VisaLosning>
+
+<MatrisUppgift id="alva-x2" />
+
+<VisaLosning>
+
+Pilens riktning och antalet prickar är två egna regler. Varje rad och kolumn har uppåt, höger och nedåt en gång, och en, två och tre prickar en gång, men mönstren förskjuts åt olika håll. Rad tre saknar riktningen höger och en prick. **Svar: B.** A har rätt riktning men fel antal, C och D rätt antal men fel riktning.
+
+</VisaLosning>
+
+<MatrisUppgift id="alva-x3" />
+
+<VisaLosning>
+
+Den tredje rutan är de två första ovanpå varandra, men det som finns i båda stryks. I rad tre finns den ena diagonalen i båda och försvinner. Kvar blir den vågräta linjen och den andra diagonalen. **Svar: D.**
+
+</VisaLosning>
+
+Arbetsordningen som håller: rader först, kolumner sedan. Formulera regeln innan du tittar på alternativen, och stryk det som bryter mot den. Pröva de vanligaste regeltyperna i samma ordning varje gång: en av varje per rad, antal, vridning och sammanslagning.
+
+Exempel 2 visar var fällan brukar ligga. Bland sex alternativ finns nästan alltid ett som har rätt antal men fel riktning, och ett som har rätt riktning men fel antal. Den som hittar en regel och slutar leta väljer fel. Exempel 1 visar i sin tur den vanligaste byggstenen: en latinsk kvadrat, där varje form finns en gång per rad och kolumn. Ser du tre olika figurer i första raden är det den regeln du prövar först. Fler matriser med facit finns i [Matrigma-exemplen](/artiklar/matrigma-test#matrigma-exempel-med-facit), och alla regeltyper går vi igenom en och en i guiden om [matrislogik](/artiklar/matrislogik-test-guide).
 
 ## Varför testet ska kännas svårt
 
-Det här är det viktigaste att förstå om Alvas test, och det som flest kandidater missförstår efteråt. Testet är adaptivt. Alva skriver att uppgifterna väljs ut för varje person för att vara utmanande men inte omöjliga. Svarar du rätt blir nästa uppgift svårare. Svarar du fel blir den lättare.
+Testet är adaptivt. Alva skriver att uppgifterna väljs för att vara utmanande men inte omöjliga. Svarar du rätt blir nästa svårare, svarar du fel blir den lättare. Därför får nästan alla känslan av att de gick bet på slutet, och det säger ingenting om resultatet. Den som har lätt för matriser och den som har svårt för dem landar i samma känsla, bara på olika nivåer. Vänta med slutsatserna tills rapporten kommer.
 
-Konsekvensen är att nästan alla får känslan av att testet blev svårare och svårare, och att de gick bet på slutet. Det är inte ett tecken på att det gick dåligt. Det är ett tecken på att testet gjorde sitt jobb och hittade din nivå.
+Poängen räknas inte som antal rätt. Den speglar den mest sannolika nivån på din förmåga, givet vilka uppgifter du löste. Svåra uppgifter väger tyngre. Ge alltså aldrig upp en uppgift för att den känns svår. Det är den som kan lyfta dig.
 
-Poängen räknas inte heller som antal rätt. I Alvas förklaring av hur resultatet räknas ut står det att poängen speglar den mest sannolika nivån på din logiska förmåga, givet hur du svarat. Svåra uppgifter du löser väger tyngre. Alva ger ett exempel: en person som klarade många uppgifter på svårighetsnivå 8, missade en del, men också löste uppgifter på nivå 9 och 10, fick slutresultatet 9. Två personer med lika många rätt kan alltså få olika resultat.
+Alva ger själva ett exempel på hur det räknas. En person som klarade många uppgifter på svårighetsnivå 8, missade en del men också löste uppgifter på nivå 9 och 10, fick slutresultatet 9. Två personer med lika många rätt kan alltså få olika resultat, beroende på vilka uppgifter de klarade.
 
-Det här har en praktisk följd. Ge aldrig upp en uppgift för att den känns för svår. Den svåra uppgiften är exakt den som kan lyfta ditt resultat.
+På våra egna matrisuppgifter tar en uppgift 24 sekunder i median, räknat på 5 976 svar i 491 test från 201 inloggade användare (oktober 2025 till december 2026). Användarna är självvalda jobbsökande på jobbcoach.ai och inget normurval. Med Alvas två minuter finns alltså gott om tid för den som känner igen regeltyperna. Siffran gäller våra uppgifter, inte Alvas.
 
-## Så läser du resultatet: skalan 1 till 10
+## Resultatet: skalan 1 till 10 [#sa-laser-du-resultatet-skalan-1-till-10]
 
-Resultatet redovisas på en skala från 1 till 10. Enligt Alvas tolkningsguide är skalan standardiserad för att spegla en normalfördelning, och resultatet är en uppskattning av din logiska förmåga jämfört med den arbetande befolkningen.
+<FaktaTabell kolumner="Resultat|Alvas band" beskrivning="Alvas band på skalan 1 till 10">
+<FaktaRad varden="1 till 3|Under genomsnittet" kalla="Alvas guide till rekryterare om återkoppling" href="https://help.alvalabs.io/en/articles/10541003-how-do-i-give-candidates-feedback-on-the-logic-test" />
+<FaktaRad varden="4 till 7|Genomsnitt, där de allra flesta hamnar" kalla="Alvas guide till rekryterare om återkoppling" href="https://help.alvalabs.io/en/articles/10541003-how-do-i-give-candidates-feedback-on-the-logic-test" />
+<FaktaRad varden="8 till 10|Över genomsnittet" kalla="Alvas guide till rekryterare om återkoppling" href="https://help.alvalabs.io/en/articles/10541003-how-do-i-give-candidates-feedback-on-the-logic-test" />
+</FaktaTabell>
 
-<div className="overflow-x-auto my-6">
-<table className="w-full text-sm border-collapse">
-<thead>
-<tr className="border-b-2 border-slate-300 text-left">
-<th className="py-2 pr-4 font-semibold">Resultat</th>
-<th className="py-2 pr-4 font-semibold">Alvas band</th>
-<th className="py-2 font-semibold">Vad det betyder enligt Alvas uppgifter</th>
-</tr>
-</thead>
-<tbody>
-<tr className="border-b border-slate-200">
-<td className="py-2 pr-4">1</td>
-<td className="py-2 pr-4">Under genomsnittet</td>
-<td className="py-2">Ganska ovanligt. Resultat under 2 är sällsynta, och Alva har en egen hjälpartikel för den som inte känner igen sig i sitt resultat.</td>
-</tr>
-<tr className="border-b border-slate-200">
-<td className="py-2 pr-4">2</td>
-<td className="py-2 pr-4">Under genomsnittet</td>
-<td className="py-2">Utanför spannet 4 till 7 där de allra flesta hamnar.</td>
-</tr>
-<tr className="border-b border-slate-200">
-<td className="py-2 pr-4">3</td>
-<td className="py-2 pr-4">Under genomsnittet</td>
-<td className="py-2">Övre delen av det nedre bandet, ett steg under genomsnittet.</td>
-</tr>
-<tr className="border-b border-slate-200">
-<td className="py-2 pr-4">4</td>
-<td className="py-2 pr-4">Genomsnitt</td>
-<td className="py-2">Inom spannet 4 till 7 där de allra flesta hamnar.</td>
-</tr>
-<tr className="border-b border-slate-200">
-<td className="py-2 pr-4">5</td>
-<td className="py-2 pr-4">Genomsnitt</td>
-<td className="py-2">Ett av de två vanligaste resultaten. Percentilintervallet är brett.</td>
-</tr>
-<tr className="border-b border-slate-200">
-<td className="py-2 pr-4">6</td>
-<td className="py-2 pr-4">Genomsnitt</td>
-<td className="py-2">Ett av de två vanligaste resultaten. Percentilintervallet är brett.</td>
-</tr>
-<tr className="border-b border-slate-200">
-<td className="py-2 pr-4">7</td>
-<td className="py-2 pr-4">Genomsnitt</td>
-<td className="py-2">Översta steget i spannet 4 till 7 där de allra flesta hamnar.</td>
-</tr>
-<tr className="border-b border-slate-200">
-<td className="py-2 pr-4">8</td>
-<td className="py-2 pr-4">Över genomsnittet</td>
-<td className="py-2">Första steget över det band där de flesta hamnar.</td>
-</tr>
-<tr className="border-b border-slate-200">
-<td className="py-2 pr-4">9</td>
-<td className="py-2 pr-4">Över genomsnittet</td>
-<td className="py-2">Alvas eget exempel på hur poängen räknas slutar på 9: många rätt men också flera fel på nivå 8, och dessutom lösta uppgifter på nivå 9 och 10.</td>
-</tr>
-<tr>
-<td className="py-2 pr-4">10</td>
-<td className="py-2 pr-4">Över genomsnittet</td>
-<td className="py-2">Ganska ovanligt. Resultat över 9 är sällsynta.</td>
-</tr>
-</tbody>
-</table>
-</div>
+Alva publicerar inga percentiler per steg. Enligt Alvas tolkningsguide är skalan standardiserad för att spegla en normalfördelning, och resultatet är en uppskattning av din logiska förmåga jämfört med den arbetande befolkningen. 5 och 6 är de vanligaste resultaten, och resultat under 2 eller över 9 är sällsynta. Känner du inte igen dig i ett lågt resultat har Alva en egen hjälpartikel om just det, med råd om vad du kan göra.
 
-Banden kommer från Alvas guide till rekryterare om återkoppling på logiktestet, och resten från Alvas tolkningsguide och hjälpartikeln om resultat man inte är nöjd med. Alva publicerar inga percentiler per steg.
+**Är 6, 7 eller 8 bra?** Med Alvas band är 6 och 7 genomsnitt och 8 över. Om det räcker avgör kravprofilen för rollen. Du får hela rapporten direkt efter testet, och Alva skriver att det är samma rapport som rekryteraren ser. Hur väl du matchar rollen ser du däremot inte. I rapporten finns en graf över varje uppgift du svarade på, grön för rätt och röd för fel, och det är samma graf som arbetsgivaren ser.
 
-Varje resultat har också ett percentilintervall. Alva påpekar att intervallen är breda i mitten av skalan, eftersom 5 och 6 täcker en stor del av befolkningen. En 6:a kan alltså ligga ganska långt från en annan 6:a i percentil räknat.
+Varje resultat har också ett percentilintervall, och Alva påpekar att intervallen är breda i mitten av skalan, eftersom 5 och 6 täcker en stor del av befolkningen. En 6:a kan alltså ligga ganska långt från en annan 6:a. Alva skriver dessutom att logisk förmåga långt ifrån är det enda som avgör hur du presterar i jobbet. Personlighet, motivation och erfarenhet vägs in i samma profil, så samma resultat på Alva Labs logiktest kan räcka gott för en roll och vara för lågt för en annan.
 
-**Är 6, 7 eller 8 ett bra resultat?** Med Alvas egna band är 6 och 7 genomsnitt och 8 över genomsnittet. Alva skriver att de allra flesta hamnar mellan 4 och 7, och att spannet rekryteraren letar efter kan vara mer eller mindre strängt beroende på rollen. En 7:a är alltså ett resultat i övre delen av det vanliga, och en 8:a ligger över det. Om det räcker avgör kravprofilen, inte skalan.
+## Göra om testet: 24 månader gäller [#kan-man-gora-om-alva-labs-logiktest]
 
-Vad som är ett bra resultat går inte att säga i allmänhet. Arbetsgivaren jämför med en kravprofil för rollen, och i Alvas system är logiken bara en del av profilen. Alva skriver själva att logisk förmåga långt ifrån är det enda som avgör hur du presterar i jobbet, och att personlighet, motivation, värderingar och erfarenhet också spelar in. Ett resultat på 5 kan räcka gott för en roll och vara för lågt för en annan.
+Resultatet gäller i 24 månader. Inom den tiden kan du dela det med en ny arbetsgivare i stället för att göra testet igen, om du använder samma e-postadress som förra gången.
 
-Du får se hela rapporten direkt efter testet. Alva skriver att det är samma rapport som rekryteraren ser, men du ser inte hur väl du matchar rollens profil.
+För samma företag kan du inte göra om testet på egen hand. Företaget måste tillåta ett nytt försök, och Alva skriver att det kräver goda skäl, till exempel att du blev störd under testet. Räkna inte med ett stort hopp: enligt Alva hamnar den som gör om testet sällan mer än ett steg från sitt första resultat.
 
-## Kan man göra om Alva Labs logiktest?
+Vad räknas som goda skäl? I hjälpartikeln om resultat man inte är nöjd med nämner Alva att du blev störd under testet eller var mycket stressad, nervös eller trött. Alvas guide för arbetsgivare nämner också tekniska problem och omständigheter som har ändrats betydligt. Känner du inte igen dig i ditt resultat är det alltså värt att berätta varför för rekryteraren, men beslutet är deras.
 
-Ja, men sällan när du själv vill. Alva har tre regler som avgör, och alla står i deras hjälpcenter.
+Alvas egen support kan inte nollställa testet. För arbetsgivaren är ett nytt försök dessutom ett stort steg, eftersom de då förlorar tillgången till ditt nuvarande resultat i alla tjänster du sökt hos dem. Har du gjort testet med en annan e-postadress kan Alva inte slå ihop kontona, så be i så fall företaget skicka inbjudan till den gamla adressen. Söker du igen hos ett företag som redan har ditt resultat skickas det automatiskt en gång till, så länge det är yngre än 24 månader. Efter 24 månader får du göra testen på nytt nästa gång en inbjudan kommer.
 
-**Resultatet gäller i 24 månader.** Inom den tiden kan du dela ett tidigare resultat med en ny arbetsgivare i stället för att göra testet igen. Det kräver att du använder samma e-postadress som förra gången och att du inte redan har delat resultatet med just det företaget. Söker du igen hos ett företag som redan har ditt resultat skickas det automatiskt en gång till, så länge det är yngre än 24 månader. Alva kan inte slå ihop konton, så har du gjort testet med en annan adress får du be företaget skicka inbjudan till den gamla.
-
-**Du kan inte göra om testet för samma företag på egen hand.** Alva skriver att du i så fall måste kontakta företaget och be dem tillåta ett nytt försök. Alvas egen support kan inte nollställa testet. För arbetsgivaren är det ett stort steg: nollställer de ditt test förlorar de tillgången till ditt nuvarande resultat i alla tjänster du sökt hos dem, och det går inte att ångra.
-
-**Det krävs ett gott skäl.** I hjälpartikeln om resultat man inte är nöjd med skriver Alva att ett omtest ibland kan vara befogat, men att det kräver goda skäl, eftersom kandidaterna ska jämföras så objektivt som möjligt. Som exempel på sådant som kan ha dragit ned resultatet nämner Alva att du blev störd under testet eller var mycket stressad, nervös eller trött. Arbetsgivarens guide nämner tekniska problem och betydligt ändrade omständigheter. Efter 24 månader får du automatiskt möjlighet att göra testen igen nästa gång en inbjudan kommer.
-
-Räkna inte med ett stort hopp. Alva skriver att den som gör logiktestet två gånger sällan hamnar mer än ett steg över eller under sitt första resultat. Det säger något om hur stabilt testet är, och något om var övning gör nytta: i tempot och i hur snabbt du känner igen regeltyperna, inte i att lära dig svar.
-
-Har du fått ett nytt försök, eller väntar en ny ansökan där resultatet hunnit bli för gammalt, är det just då övning i Alvas format är värd tiden. [Gör vårt matrisprov med Alva som ditt test](/verktyg/rekryteringstester/prova?fran=alva-labs-logiktest&mitt_test=alva), så sparas valet när du skapar ett gratiskonto. Övningsprovet i Alvas format, 20 uppgifter med två minuter var, ingår i Premium.
-
-## Kan man öva på Alvas logiktest gratis?
-
-Alva Labs publicerar inga kompletta övningstest, och på sin kandidatsida skriver de att ingen förberedelse behövs. Det stämmer i en mening: du behöver inga förkunskaper. Men det finns en skillnad mellan att inte behöva förkunskaper och att inte ha nytta av övning.
-
-Det du tränar bort är ovanan. Första gången du ser en matris där två regler verkar samtidigt lägger du halva tiden på att förstå vad du tittar på. Tionde gången vet du vilka regeltyper du ska pröva och i vilken ordning. Den skillnaden syns i tempot, och med två minuter per uppgift är tempot det som avgör om du hinner pröva den tredje regeln.
-
-<Traningsfilm />
-
-Så här lägger vi upp träningen:
-
-**Börja utan klocka.** Lös några matriser i lugn och ro och formulera regeln i ord. Målet är att lära dig regeltyperna, inte att vara snabb.
-
-**Lägg på klockan.** Ge dig själv två minuter per uppgift, precis som i Alvas test. Märk när du fastnar och vad du gör då.
-
-**Öva på gissningen.** Eftersom du inte kan hoppa över något ska du ha en plan när tiden rinner ut: stryk de alternativ som tydligt bryter mot raderna och välj bland resten.
-
-**Välj rätt tillfälle.** Gör det skarpa testet när du är pigg, sitt ostört och stäng av notiserna. Testet tar sällan mer än 20 minuter, så det är värt att vänta tills du har den stunden.
-
-Vill du känna på formatet direkt kan du [prova fem matrisfrågor utan konto](/verktyg/rekryteringstester/prova). Frågorna är byggda enligt samma princip som Alvas: 3x3-matriser med kopplade regler och svarsalternativ som är gjorda för att fånga den som bara ser halva mönstret. Gillar du upplägget finns [tre nivåer att träna på i våra rekryteringstester](/verktyg/rekryteringstester), från en regel i taget till tre lager samtidigt.
-
-## Tips inför Alva Labs logiktest
-
-Träningen ovan handlar om regeltyperna. De här fem råden handlar om dagen du gör testet, och flera av dem står i Alvas egna instruktioner.
-
-**1. Kolla om du redan har ett resultat.** Har du gjort Alvas logiktest de senaste 24 månaderna kan du dela det resultatet i stället för att göra ett nytt. Var du nöjd med det är det ofta det enklaste. Var du inte det, kan du i stället acceptera inbjudan och göra testet på nytt, men för ett företag som redan har ditt resultat krävs att de tillåter det.
-
-**2. Avsätt en hel sittning.** Alva råder dig att göra testet i en lugn och ostörd miljö, utvilad och alert, och att avsätta tillräckligt med tid för att göra alla uppgifter i ett svep. Räkna med 20 minuter för logiktestet och ungefär 15 minuter för personlighetstestet om båda kommer i samma utskick.
-
-**3. Använd övningsuppgifterna till att landa.** De två första uppgifterna räknas inte. Läs instruktionen en gång till där: mönstren går från vänster till höger och uppifrån och ned, aldrig diagonalt.
-
-**4. Lämna aldrig en uppgift tom.** Alva skriver rakt ut att en obesvarad uppgift räknas som ett fel svar. När varningen kommer med 30 sekunder kvar, stryk det som bryter mot raderna och välj bland resten.
-
-**5. Pausa bara om du måste, och avbryt vid tekniska fel.** Testet går att pausa, men Alva ber dig att inte lämna det för många gånger. Krånglar tekniken ska du enligt Alva lämna testet direkt och kontakta supporten i stället för att fortsätta.
-
-Gäller testet en annan leverantör, eller vill du veta vad forskningen säger om hur mycket övning hjälper, har vi samlat [fler tips inför logiktest](/artiklar/logiktest-tips).
+Var du nöjd med ditt förra resultat är det ofta enklast att dela det. Var du inte det, och resultatet har hunnit bli äldre än 24 månader eller gäller ett annat företag, är det just då övning i Alvas format är värd tiden. Det stabila resultatet säger också var övningen gör nytta: i tempot och i hur snabbt du känner igen regeltyperna, inte i att lära dig svar.
 
 ## Personlighetstestet i samma utskick
 
-Oftast skickar arbetsgivaren båda Alvas tester samtidigt. Hur personlighetstestet fungerar, vad det mäter och hur du förbereder dig går vi igenom i guiden om [Alva Labs personlighetstest](/artiklar/alva-labs-personlighetstest).
+Oftast kommer Alvas båda test samtidigt. Personlighetstestet mäter fem dimensioner och tar enligt Alva 12 till 15 minuter, utan strikt tidsgräns. Det finns inga rätta svar att öva fram, och Alva råder dig att gå på din första magkänsla. Vad det mäter går vi igenom i [Alvas personlighetstest](/artiklar/alva-labs-personlighetstest).
 
-Det korta svaret: testet tar enligt Alva 12 till 15 minuter, du svarar på en femgradig skala, och det finns inga rätta svar att öva fram. Formatet kan du prova i vårt [gratis personlighetstest](/verktyg/personlighetstest).
+Gör logiktestet först, när du är som piggast, och ta personlighetstestet efter en paus. Alva råder dig att göra testen i en lugn och ostörd miljö, utvilad, och att avsätta tid så att du kan göra alla uppgifter i ett svep. Räkna med ungefär 20 minuter för logiktestet och en kvart för personlighetstestet.
 
-## Vanliga misstag på Alvas logiktest
+Vill du veta hur det känns att ta ställning till påståenden om dig själv innan inbjudan kommer, kan du göra vårt [personlighetstest gratis](/verktyg/personlighetstest). Det är inte Alvas test, men det bygger också på fem dimensioner, och du ser direkt hur svaren blir en profil. Sedan vet du vad som väntar och kan lägga krutet på logiktestet.
 
-**Att tro att det gick dåligt för att slutet var svårt.** Ett adaptivt test ska kännas svårt. Känslan säger ingenting om resultatet.
+## Vanliga frågor om Alva Labs logiktest
 
-**Att låta klockan gå ut.** Uppgiften går vidare utan svar. En genomtänkt gissning bland två eller tre kvarvarande alternativ ger dig åtminstone en chans.
-
-**Att leta diagonala mönster.** Alva har sagt att de inte finns. Rader och kolumner räcker.
-
-**Att välja första alternativet som passar en regel.** Distraktorerna är byggda för att stämma på en av två regler. Kontrollera alltid både rad och kolumn innan du svarar.
-
-**Att göra testet i fel läge.** På bussen, mellan två möten eller sent en kväll. Testet mäter din förmåga just då, så ge det en bra stund.
-
-## Testet är en del av helheten
-
-Ett logiktest väger sällan ensamt. Arbetsgivare som använder Alva ställer resultatet mot en profil för rollen och väger in intervju, erfarenhet och referenser. Vill du se hur Alvas test förhåller sig till [Matrigma](/artiklar/matrigma-test), [Aon](/artiklar/aon-cut-e-test) och SHL har vi en översikt över [logiska tester vid rekrytering](/artiklar/logiska-tester), och skillnaden mellan testtyperna reder vi ut i guiden om [deduktiva och induktiva test](/artiklar/deduktivt-induktivt-test).
-
-Och vill du gå in i Alvas test med regeltyperna redan i ryggmärgen, [prova våra matrisfrågor gratis](/verktyg/rekryteringstester/prova) först.
-
-**Mer om rekryteringstester:**
-- [Logiska tester vid rekrytering: alla testtyper och hur du övar](/artiklar/logiska-tester)
-- [Rekryteringstester: öva gratis på alla testtyper](/verktyg/rekryteringstester)
-- [Prova ett rekryteringstest utan konto](/verktyg/rekryteringstester/prova)
-
----
-
-*Källor: [Alva Labs: How Alva's Logic Test Works](https://help.alvalabs.io/en/articles/3135413-how-alva-s-logic-test-work), [Alva Labs: How Is My Logic Test Score Calculated?](https://help.alvalabs.io/en/articles/9128093-how-is-my-logic-test-score-calculated), [Alva Labs: How Do I Interpret My Logic Test Result?](https://help.alvalabs.io/en/articles/2474000-how-do-i-interpret-my-logic-test-result), [Alva Labs: The Candidate Test Experience](https://help.alvalabs.io/en/articles/2812409-the-candidate-test-experience), [Alva Labs: What If I'm Not Happy with My Test Results?](https://help.alvalabs.io/en/articles/5040186-what-if-i-m-not-happy-with-my-test-results), [Alva Labs: Sharing and Retaking Alva Tests](https://help.alvalabs.io/en/articles/12811224-sharing-and-retaking-alva-tests), [Alva Labs: Resetting the Logic & Personality Test](https://help.alvalabs.io/en/articles/9167377-allowing-candidates-to-retake-their-tests), [Alva Labs: How Do I Give Candidates Feedback on the Logic Test?](https://help.alvalabs.io/en/articles/10541003-how-do-i-give-candidates-feedback-on-the-logic-test), [Alva Labs: För kandidater](https://www.alvalabs.io/candidates) och [Alva Labs: Logic test](https://www.alvalabs.io/hiring-system/assessments/logic-test).*
-
-{ /* ---------- FAQ-SEKTION START (Visuell del) ---------- */ }
 <FAQContainer>
 
-  <FAQItem question="Hur många frågor har Alva Labs logiktest?">
-    Enligt Alva Labs hjälpsidor består logiktestet av 20 uppgifter, och du har högst två minuter på dig per uppgift. Före det riktiga testet får du två övningsuppgifter som inte räknas in i resultatet. De flesta blir klara på 15 till 20 minuter, men hela testet får ta upp till 40 minuter.
+  <FAQItem question="Kan man hoppa över en uppgift?">
+    Nej. Går tiden ut går testet vidare, och en obesvarad uppgift räknas som fel. Välj hellre det rimligaste av de alternativ som är kvar.
   </FAQItem>
 
-  <FAQItem question="Är Alvas logiktest adaptivt?">
-    Ja. Testet väljer nästa uppgift utifrån hur du har svarat hittills, så att den ska vara utmanande men inte omöjlig. Två personer med lika många rätt kan därför få olika resultat, eftersom poängen bygger på hur svåra uppgifterna var som du löste, inte på antalet rätt.
+  <FAQItem question="Ser arbetsgivaren hur många jag fick rätt?">
+    I praktiken ja. Rapporten visar varje uppgift som rätt eller fel. Resultatet på skalan räknas ändå efter hur svåra uppgifterna var, inte efter antalet rätt.
   </FAQItem>
 
-  <FAQItem question="Vad är ett bra resultat på Alva Labs logiktest?">
-    Resultatet ges på en skala från 1 till 10 som följer en normalfördelning. Alva delar in skalan i tre band: 1 till 3 är under genomsnittet, 4 till 7 är genomsnittet och 8 till 10 är över genomsnittet. 5 och 6 är de vanligaste resultaten, och de allra flesta hamnar mellan 4 och 7. Vad som räcker beror på rollen, eftersom arbetsgivaren jämför med sin egen kravprofil.
-  </FAQItem>
-
-  <FAQItem question="Kan man hoppa över en uppgift i Alvas logiktest?">
-    Nej. Du måste svara på varje uppgift när den visas, och går tiden ut går testet vidare av sig självt. Fastnar du är det därför bättre att välja det alternativ som verkar mest rimligt än att låta klockan rinna ut.
-  </FAQItem>
-
-  <FAQItem question="Går det att öva på Alva Labs logiktest gratis?">
-    Alva Labs publicerar inga fullständiga övningstest, och de skriver själva att ingen förberedelse krävs. Formatet är däremot öppet beskrivet: 3x3-matriser med sex svarsalternativ. Du kan öva gratis på samma format hos oss: fem matrisfrågor utan konto, och med ett gratiskonto ett grundnivåtest om dagen med genomgång. Avancerad nivå, träning på din nivå och övningsprovet i Alvas format ingår i Premium.
-  </FAQItem>
-
-  <FAQItem question="Får jag se mitt resultat från Alva?">
-    Ja. Alva skriver att du får hela rapporten direkt efter testet och att det är samma rapport som rekryteraren ser. Du ser däremot inte hur väl din profil matchar rollen. Resultatet är ditt, och inom 24 månader kan du dela det med en ny arbetsgivare i stället för att göra testet igen.
-  </FAQItem>
-
-  <FAQItem question="Kan arbetsgivaren se hur många jag fick rätt?">
-    Ja, i praktiken. Alva skriver att du och arbetsgivaren har samma rapport, och i rapporten finns en graf över varje uppgift du svarade på, grön för rätt och röd för fel. Resultatet på skalan 1 till 10 räknas däremot inte som antal rätt, utan efter hur svåra uppgifterna var som du löste.
+  <FAQItem question="Går det att öva gratis?">
+    Alva publicerar inga hela övningstest och skriver att ingen förberedelse krävs. Formatet är däremot öppet beskrivet, och du kan öva på samma format ovan.
   </FAQItem>
 
 </FAQContainer>
-{/* ---------- FAQ-SEKTION SLUT ---------- */}
+
+---
+
+*Källor: [Alva Labs hjälpcenter: How does Alva's logic test work](https://help.alvalabs.io/en/articles/3135413-how-does-alva-s-logic-test-work), [Alva Labs hjälpcenter: How is my logic test score calculated](https://help.alvalabs.io/en/articles/9128093-how-is-my-logic-test-score-calculated), [Alva Labs hjälpcenter: How do I interpret my logic test result](https://help.alvalabs.io/en/articles/2474000-how-do-i-interpret-my-logic-test-result), [Alva Labs hjälpcenter: Sharing and retaking Alva tests](https://help.alvalabs.io/en/articles/12811224-sharing-and-retaking-alva-tests), [Alva Labs hjälpcenter: What if I'm not happy with my test results](https://help.alvalabs.io/en/articles/5040186-what-if-i-m-not-happy-with-my-test-results), [Alva Labs hjälpcenter: How do I give candidates feedback on the logic test](https://help.alvalabs.io/en/articles/10541003-how-do-i-give-candidates-feedback-on-the-logic-test), [Alva Labs hjälpcenter: Validity of Alva's logic test](https://help.alvalabs.io/en/articles/2473954-validity-of-alva-s-logic-test), [Alva Labs hjälpcenter: Reliability of Alva's logic test](https://help.alvalabs.io/en/articles/2473938-reliability-of-alva-s-logic-test), [Alva Labs: For candidates](https://www.alvalabs.io/candidates) och [DNV: Certifierade tester, lista daterad 6 november 2026](https://brandcentral.dnv.com/original/gallery/10651/files/original/071b836a78e54f7a957c370f2f1e5f47.pdf).*

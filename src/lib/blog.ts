@@ -44,6 +44,11 @@ export type Frontmatter = {
     provUtfall?: boolean;
     kallor?: { typ: string; namn: string; url: string; stod: string }[];
   };
+  /**
+   * Omtagets mall för testklustret (plan v3, 3.1): 'omtag' eller 'omtag-ram'.
+   * Kontrollsidorna har aldrig fältet. Se src/lib/artiklar/omtagMall.ts.
+   */
+  mall?: string;
   faq?: FaqItemData[]; // <-- FAQ-fältet är nu inkluderat
   howto?: HowToData; // <-- HowTo-schema för artiklar med stegguider
 };

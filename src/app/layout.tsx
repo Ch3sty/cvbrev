@@ -69,7 +69,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'sv_SE',
-    url: 'https://www.jobbcoach.ai',
+    // Ingen url här: den ärvdes som og:url = startsidan på sidor utan eget
+    // openGraph (/kontakt med flera). En sida som vill ha og:url sätter den
+    // i sitt eget openGraph (teknisk SEO 2026-12-28, punkt 4).
     siteName: 'Jobbcoach.ai',
     title: 'Jobbcoach.ai - CV, personligt brev, jobbmatchning & rekryteringstester',
     description: 'Skapa ATS-anpassade CV:n och personliga brev, få jobbmatchning och träna på rekryteringstester. Ett effektivt verktyg för arbetssökande i Sverige.',
@@ -89,8 +91,6 @@ export const metadata: Metadata = {
     images: ['https://www.jobbcoach.ai/opengraph-image'],
   },
   other: {
-    'fb:app_id': '1234567890',
-
     /* appleWebApp.capable nedan ger numera bara den moderna
        mobile-web-app-capable. Safari på iOS 16 och äldre läser fortfarande
        den prefixade, och utan den öppnas appen med adressfält kvar. Båda

@@ -10,7 +10,7 @@ import OmOssSida from './OmOssSida'
 import { omOssTal, omRunt } from '@/lib/publikt/antal'
 import { getAllInsikterMeta, getAllPostsMeta } from '@/lib/blog'
 import { FAKTAGRANSKADE } from '@/lib/artiklar/faktagranskade'
-import { ORGANISATION_ID } from '@/lib/seo/granskare'
+import { LOGO_URL, ORGANISATION_ID, PUBLICERINGSPRINCIPER_URL, SAJT_URL } from '@/lib/seo/granskare'
 import { SOCIALA_KONTON } from '@/lib/sociala-konton'
 
 export const revalidate = 86400
@@ -32,8 +32,10 @@ export default async function OmOssPage() {
     '@type': 'Organization',
     '@id': ORGANISATION_ID,
     name: 'Jobbcoach.ai',
-    url: 'https://www.jobbcoach.ai',
-    logo: 'https://www.jobbcoach.ai/logo.png',
+    url: SAJT_URL,
+    // /logo.png gav 404; samma logotyp och principer som i granskare.ts (teknisk SEO 2026-12-28, punkt 2).
+    logo: LOGO_URL,
+    publishingPrinciples: PUBLICERINGSPRINCIPER_URL,
     description:
       'Svenska jobbverktyg byggda för svensk arbetsmarknad: rekryteringstester, CV, personliga brev och jobbmatchning, med svenska källor.',
     foundingDate: '2024',

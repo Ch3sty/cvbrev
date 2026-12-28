@@ -40,6 +40,11 @@ import { PROV_NIVAER, provAndel, provNiva, rattForHog } from './provNiva'
 interface HubbVal {
   visaNiva?: boolean
   sourcePage?: string
+  /**
+   * Omtagets uppmaning 1 på leverantörssidorna (plan v3, 3.2): spärrens
+   * rubrik blir "Spara resultatet och lägg in ditt provdatum". Utan värde som förut.
+   */
+  uppmaning?: 'provdatum'
 }
 
 export type { MatrisFraga }
@@ -48,13 +53,13 @@ const A = PROV_RAM.artikel
 const P3 = PROV3
 const TOMT: Record<string, VnUnderlag> = {}
 
-export function MatrisProv({ slug, forsta, visaNiva, sourcePage }: { slug: string; forsta: MatrisFraga } & HubbVal) {
+export function MatrisProv({ slug, forsta, visaNiva, sourcePage, uppmaning }: { slug: string; forsta: MatrisFraga } & HubbVal) {
   const las = useCallback((d: Record<string, unknown>) => (Array.isArray(d.questions) ? (d.questions as MatrisFraga[]) : []), [])
   const rutnat = useCallback((q: MatrisFraga) => q.grid, [])
   const { lage, svara } = useArtikelProv<MatrisFraga>({ typ: 'matris', slug, total: 5, lasUppgifter: las, rutnatFor: rutnat })
   const forstaPost = useMemo(() => franMatris(forsta), [forsta])
   const poster = useMemo(() => lage.uppgifter.map(franMatris), [lage.uppgifter])
-  return <ProvRuta typ="matris" slug={slug} lage={lage} svara={svara} forsta={forstaPost} poster={poster} deltest={[]} underlag={TOMT} visaNiva={visaNiva} sourcePage={sourcePage} />
+  return <ProvRuta typ="matris" slug={slug} lage={lage} svara={svara} forsta={forstaPost} poster={poster} deltest={[]} underlag={TOMT} visaNiva={visaNiva} sourcePage={sourcePage} uppmaning={uppmaning} />
 }
 
 export function TypProv({
@@ -64,6 +69,7 @@ export function TypProv({
   underlag: forstaUnderlag,
   visaNiva,
   sourcePage,
+  uppmaning,
 }: {
   typ: NyProvTyp
   slug: string
@@ -81,7 +87,7 @@ export function TypProv({
   const allaUnderlag = useMemo(() => ({ ...forstaUnderlag, ...(extraUnderlag ?? {}) }), [forstaUnderlag, extraUnderlag])
   const deltest = useMemo(() => (lage.uppgifter.length ? lage.uppgifter : [forsta]).map((u) => u.deltest ?? null), [lage.uppgifter, forsta])
   if (!forstaPost) return null
-  return <ProvRuta typ={typ} slug={slug} lage={lage} svara={svara} forsta={forstaPost} poster={poster} deltest={deltest} underlag={allaUnderlag} visaNiva={visaNiva} sourcePage={sourcePage} />
+  return <ProvRuta typ={typ} slug={slug} lage={lage} svara={svara} forsta={forstaPost} poster={poster} deltest={deltest} underlag={allaUnderlag} visaNiva={visaNiva} sourcePage={sourcePage} uppmaning={uppmaning} />
 }
 
 /* ------------------------------------------------------------ rutan */
@@ -107,6 +113,7 @@ function ProvRuta<U>({
   underlag,
   visaNiva,
   sourcePage,
+  uppmaning,
 }: {
   typ: ProvTyp
   slug: string
@@ -120,13 +127,13 @@ function ProvRuta<U>({
   const [vald, setVald] = useState<number | null>(null)
 
   if (lage.fas === 'resultat' && lage.resultat && lage.token) {
-    return <ProvResultatRuta typ={typ} slug={slug} resultat={lage.resultat} token={lage.token} poster={poster} underlag={underlag} visaNiva={visaNiva} sourcePage={sourcePage} />
+    return <ProvResultatRuta typ={typ} slug={slug} resultat={lage.resultat} token={lage.token} poster={poster} underlag={underlag} visaNiva={visaNiva} sourcePage={sourcePage} uppmaning={uppmaning} />
   }
   // Sista svaret är skickat och rättningen pågår: resultatets ruta står
   // direkt i sin slutliga storlek, utan tal och märken, så att artikeln
   // under rutan inte flyttar när svaret kommer (slutkontrollen omgång 2, CLS 0).
   if (lage.fas === 'pagar' && lage.laddar && lage.index + 1 >= lage.total && lage.token) {
-    return <ProvResultatRuta typ={typ} slug={slug} resultat={null} token={lage.token} poster={poster} underlag={underlag} total={lage.total} visaNiva={visaNiva} sourcePage={sourcePage} />
+    return <ProvResultatRuta typ={typ} slug={slug} resultat={null} token={lage.token} poster={poster} underlag={underlag} total={lage.total} visaNiva={visaNiva} sourcePage={sourcePage} uppmaning={uppmaning} />
   }
 
   const post = lage.fas === 'forsta' ? forsta : (poster[lage.index] ?? forsta)
@@ -202,11 +209,13 @@ export function ProvResultatRuta({
   total: totalIn,
   visaNiva = false,
   sourcePage,
+  uppmaning,
 }: {
   typ: ProvTyp
   slug: string
   visaNiva?: boolean
   sourcePage?: string
+  uppmaning?: 'provdatum'
   /** Null medan rättningen pågår. */
   resultat: ProvaResultat | null
   token: string
@@ -337,7 +346,7 @@ export function ProvResultatRuta({
           <Las storlek={13} />
           {S.eyebrow}
         </p>
-        <p className="prov3-sparr-rubrik">{S.rubrik(typ, variant, antalFel, total)}</p>
+        <p className="prov3-sparr-rubrik">{uppmaning === 'provdatum' ? S.provdatumRubrik : S.rubrik(typ, variant, antalFel, total)}</p>
         <p className="mt-1.5 text-sm leading-5 text-vagg-mjuk">{S.under(typ, variant, lasta, total)}</p>
         <div className="mt-4">
           <Loften typ={typ} variant={variant} ratt={resultat.score} antal={total} lasta={lasta} layout="brickor" />

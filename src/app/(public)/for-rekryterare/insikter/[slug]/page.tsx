@@ -6,7 +6,7 @@ import { sv } from 'date-fns/locale'
 import Link from 'next/link'
 import { getAllInsikterMeta, getInsiktBySlug } from '@/lib/blog'
 import { delningsbild } from '@/lib/delningsbild'
-import { GRANSKARE_ORGANISATION, UTGIVARE_ORGANISATION } from '@/lib/seo/granskare'
+import { GRANSKARE_ORGANISATION, REDAKTIONEN, UTGIVARE_ORGANISATION } from '@/lib/seo/granskare'
 import Breadcrumb from '@/components/Breadcrumb'
 import CustomImage from '@/components/mdx/Image'
 import FAQContainer from '@/components/mdx/FAQContainer'
@@ -153,7 +153,7 @@ export default async function InsiktPage({ params }: Props) {
           </h1>
           <p className="ins-meta">
             {format(parseISO(fm.date), 'd MMMM yyyy', { locale: sv })} · {readingTime} min
-            läsning · {fm.author || 'Teamet på jobbcoach.ai'}
+            läsning · {REDAKTIONEN.namn}
           </p>
         </header>
         </div>

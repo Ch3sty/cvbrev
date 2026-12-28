@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skiss v3: /artiklar/talserier</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="a-stil.css">
+<style>/* B:s uppgiftskort och resultat, klasser som saknas i a-stil.css */
+.svar{margin-top:20px;font-size:18.5px;line-height:1.55;color:#fff;max-width:62ch}
+.kalla{margin-top:10px;font-size:13.5px;color:var(--vagg-mjuk)}
+.liten{font-size:13.5px;color:var(--ink-3)}
+.provyta{display:grid;gap:12px}
+.alttext{display:grid;gap:8px}
+.alttext button{display:flex;gap:10px;align-items:center;text-align:left;background:var(--papper);border:2px solid var(--kant);border-radius:10px;padding:9px 12px;font:inherit;color:var(--ink-1);cursor:pointer}
+.alttext button span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--papper-2);font:700 13px Inter,sans-serif;flex:none}
+.alttext button.vald{border-color:var(--koppar);box-shadow:0 0 0 3px var(--koppar-mjuk)}
+.alt.fyra{grid-template-columns:repeat(4,1fr)}
+.serie{font:800 22px/1.3 var(--display);letter-spacing:.02em;margin:4px 0 12px}
+.uppg{border:1px solid var(--kant);border-radius:16px;background:var(--papper);padding:16px 18px;margin:14px 0;box-shadow:var(--lyft)}
+.uppghuvud{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:8px}
+.lasning .uppghuvud h3{margin:0;font-size:18px}
+.niva{font:700 11.5px Inter,sans-serif;padding:3px 9px;border-radius:999px}
+.niva.latt{background:var(--positiv-mjuk);color:var(--positiv)}
+.niva.medel{background:#FBEBD0;color:#8A4A05}
+.niva.svar{background:var(--fel-mjuk);color:var(--fel)}
+.typ{font-size:12.5px;color:var(--ink-3)}
+.textruta{background:var(--papper-2);border-left:4px solid var(--ton-ink);border-radius:0 10px 10px 0;padding:12px 16px;margin:10px 0 16px;color:var(--ink-2)}
+details.losning .inne{margin-top:8px}
+details.losning .inne p{margin:0 0 8px}
+.regel{font-size:14px;font-style:italic;color:var(--ink-3)}
+.resultat .etikett{font:700 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--vagg-mjuk)}
+.resultat .genomg{list-style:none;padding:0;margin:4px 0;display:grid;gap:6px}
+.resultat .genomg li{display:flex;gap:10px;align-items:center;font-size:14.5px;padding:7px 10px;border-radius:9px;background:rgba(255,255,255,.08);margin:0}
+.resultat .r{color:#8FD3A0;font-weight:800}
+.resultat .f{color:#F4A39A;font-weight:800}
+.resultat .liten{color:var(--vagg-mjuk)}
+.resultat .uppmaning{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--vagg-kant);padding-top:12px;margin-top:4px}
+.resultat .uppmaning p{margin:0;max-width:46ch;color:#fff}
+.uppmaning{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--koppar-mjuk);border-radius:14px;padding:14px 16px;margin:18px 0}
+.uppmaning p{margin:0;max-width:46ch}
+.tvakol{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.platsfigur{border:1px dashed #B88A00;background:#FFF8DD;border-radius:12px;padding:16px;text-align:center;color:#6B5000;font-weight:600;margin:8px 0}
+</style></head>
+<body>
+<section class="gra"><div class="wrap">
+  <div class="rubrik"><span class="etik">Skiss, syns inte på sajten</span><strong>b8-talserier</strong><a href="index.html">Till sidkartan</a><button type="button" class="knapp-not">Dölj anteckningar</button></div>
+  <dl><dt>Adress</dt><dd>/artiklar/talserier</dd><dt>Sidtyp</dt><dd>Testtyp, varsam variant (mall: omtag)</dd><dt>Syfte</dt><dd>Sidan låg på plats 12 och höll i stort (mätt). Den minsta ändringen: provet, ramen och D6 läggs till, brödtexten står kvar. Samma behandling får ordforstaelse-test och logiskt-test-figurer (D8).</dd><dt>301 och gamla sidor</dt><dd>Inga. Adressen behålls och tar inte emot någon 301.</dd><dt>title</dt><dd>Talserier test: regeltyper och 20 uppgifter med lösning <span class="tn">55 tecken</span></dd><dt>description</dt><dd>Talserier test med åtta regeltyper och 20 uppgifter med facit. Lär dig differensraden, träna två luckor som i I-provet och öva i fyra veckor. <span class="tn">141 tecken</span></dd><dt>Huvudord med volym</dt><dd>talserier 330 test + 710 skolmatematik (aritmetisk talföljd 390, talföljder 260); talserie 880 i nov (mätt C)</dd><dt>Längdspann</dt><dd>Oförändrad brödtext. Det som läggs till är cirka 120 ord (svar först, datamening, metodrad).</dd><dt>Ändras mot i dag</dt><dd><b>Banken:</b> ts-art-fam-andra är i praktiken bankuppgiften ts-g-andra-23. Bankuppgiften tas ur banken (pensionerad_fran i nästa talserieversion) i samma commit som omtaget, enligt testansvarig. Sidan rörs inte. Läggs till: svar först i hjälten, D6 efter provet, metodrad, källrad. Stryks (ramen): snabbsvarsrutan och TypProvKort före första H2, PremiumPris i sakavsnittet om två luckor, länklistan. Står orört: alla åtta regeltyper, tabellen, de tjugo uppgifterna med lösning, I-provsavsnittet och "Talserie eller talföljd?".</dd><dt>Uppmaning 1</dt><dd>I provets resultat: nivåkoll i talserier med gratis konto (finns).</dd><dt>Uppmaning 2</dt><dd>I slutet: Premium med I-provets övningsprov, <span class="gul">[pris och kampanjmärkning enligt prisreglerna vid publicering]</span>. Flyttas hit från sakavsnittet.</dd></dl>
+  <div class="forklaring"><span class="gul">Gult</span> räknas fram med skript <span class="rod">Rött</span> verifieras mot källa <span class="ny">Ny</span> nytt <span class="orord">Orörd</span> står kvar som i dag</div>
+</div></section>
+<div class="nav"><span class="logo">jobbcoach<i>.ai</i></span><span>CV</span><span>Personligt brev</span><span>Tester</span><span>Jobb</span><span>Artiklar</span></div>
+<header class="hjalte"><section class="blk"><div class="in">
+  <nav class="smula"><a href="#">Hem</a> / <a href="#">Artiklar</a> / <a href="#">Rekryteringstester</a> / Talserier</nav>
+  <span class="kick">Testtyp</span>
+  <h1>Talserier i test: de åtta regeltyperna, tjugo uppgifter med lösning och så övar du inför I-provet</h1>
+  <p class="svar"><b>En talserie löser du genom att räkna skillnaden mellan varje par av grannar och skriva skillnaderna som en egen rad.</b> Är de lika är det ett fast steg, växer de jämnt eller fördubblas har du också regeln. Annars provar du kvoten, varannat tal och summan av de två föregående. I I-provet fyller du två rutor, så räkna fram den vänstra först. <span class="ny">Tillagt</span></p>
+  <p class="kalla">Källor: Plikt- och prövningsverket om I-provets talserier, Polistidningen. Uppgifterna är våra egna och finns inte i testerna.</p>
+  <div class="forf"><b>Redaktionen på jobbcoach.ai</b><span class="bricka"><i>&#10003;</i>Granskad [datum vid publicering]</span></div>
+</div>
+<aside class="not"><h4>Svar först</h4><p><b>Tillagt:</b> svaret först, cirka 70 ord, ur dagens snabbsvarsruta men utan länken till grundnivån.</p><p><b>Struket:</b> den grå snabbsvarsrutan och TypProvKort ovanför första H2 (säljytan före H2).</p><p>H1 är dagens title, oförändrad. Inledningen "En rad tal, två tomma rutor..." står kvar under hjälten.</p></aside>
+</section></header>
+<main class="lasning">
+<section class="blk"><div class="in">
+<div class="befintlig"><b>Står orört:</b> inledningen ("En rad tal, två tomma rutor och fem tal att välja bland...") och H2 "Var förekommer talserier i test?" med I-provet, polisens prövning och logiktest vid rekrytering. Cirka 380 ord.</div>
+  <div class="struken"><s>Snabbsvar: hur löser man talserier i ett test? ... Grundnivån i talserier är gratis med konto.</s> Rutan flyttas till svaret först utan säljlänken.</div>
+  <div class="struken"><s>TypProvKort typ="talserie"</s> Provkortet före första H2 stryks; provet står kvar längre ned.</div>
+</div><aside class="not"><h4>Orört: inledning och var talserier förekommer</h4><p>Varsam variant (planen 5.13): brödtexten behålls. Bara ramen ändras.</p></aside></section>
+<section class="blk"><div class="in">
+<h2>Fem talserier att lösa, utan konto</h2>
+  <div class="prov">
+    <div class="prov-topp"><span>Talserier, uppgift 3 av 5</span><span class="tid">&#9201; 0:38</span></div>
+    <div class="prog"><i style="width:60%"></i></div>
+    <div class="provyta"><p class="prov-fraga">Vilket tal kommer härnäst?</p><p class="serie">8, 11, 17, 26, 38, ?</p><div class="alttext"><button type="button" class="vald"><span>A</span>47</button><button type="button"><span>B</span>50</button><button type="button"><span>C</span>53</button><button type="button"><span>D</span>56</button></div></div>
+    <div class="prov-fot"><span>Inget konto, ingen e-post</span><span class="kn" style="padding:9px 16px;font-size:14px">Svara</span></div>
+  </div>
+  <div class="resultat">
+    <span class="etikett">Så ser resultatet ut efter femte uppgiften</span>
+    <span class="stor">3 av 5 rätt</span>
+    <ul class="genomg"><li><span class="r">&#10003;</span> Uppgift 1: samma steg</li><li><span class="r">&#10003;</span> Uppgift 2: samma kvot</li><li><span class="r">&#10003;</span> Uppgift 3: steget växer jämnt</li><li><span class="f">&#10007;</span> Uppgift 4: två serier om vartannat</li><li><span class="f">&#10007;</span> Uppgift 5: summan av de två föregående</li></ul>
+    <div class="uppmaning"><p>Se var du ligger i talserier. Nivåkollen är gratis med konto.</p><a class="kn" href="#">Gör nivåkollen gratis</a></div>
+  </div>
+  <div class="data"><span class="ny">Tillagt</span>
+    <div class="tvakol"><div><p class="siffra">2,70 av 5</p><p class="liten">rätt i snitt på provet ovan</p></div><div><p class="liten">56 genomförda prov, 20 november till 16 december 2026</p></div></div>
+    <p class="citat">Talserieprovet på jobbcoach.ai har gjorts 56 gånger mellan 20 november och 16 december 2026, med i snitt 2,70 rätt av 5.</p>
+    <p class="metod">Provet sparas utan konto och IP, så n är prov och samma person kan ha gjort provet flera gånger. 56 prov ger ett snitt, ingen fördelning. De som övar hos oss är jobbsökande som valt att öva, inget normurval. Siffran gäller våra uppgifter, inte I-provet.</p>
+  </div>
+</div><aside class="not"><h4>Provet (finns) och D6 (tillagt)</h4><p><b>Provet finns</b> (ArtikelProv typ=talserie) och står där det står i dag, efter "Var förekommer talserier". Rubriken är ny (provet saknar H2 i dag).</p><p><b>D6 (mätt):</b> 56 prov, snitt 2,70, 20 nov till 16 dec. Inga nya prov sedan dess, så siffran räknas om av skriptet före publicering.</p><p><b>Uppmaning 1 av 2</b> i resultatet, finns.</p></aside></section>
+<section class="blk"><div class="in">
+<div class="befintlig"><b>Står orört:</b> "Differensraden: tekniken som löser de flesta talserier", "Vilka är de åtta regeltyperna?" med åtta H3 och tabellen, "Två luckor som i I-provet", "Tolv talserier från lätt till svår, med lösning" (grund, avancerad, expert), "En talserie till i I-provets format", "Vanliga fällor i talserier", "Så övar du på talserier i fyra veckor" och "Talserie eller talföljd? Skillnaden mot skolmatten". Cirka 4 500 ord.</div>
+  <div class="struken">I "Två luckor som i I-provet": <s>"Övningsprovet för I-provet, halvt eller helt, ... ingår i Premium för &lt;PremiumPris /&gt;."</s> Meningen flyttas till uppmaning 2. Premium nämns inte i sakavsnitt (planen 3.2).</div>
+  <p class="liten">Alla tjugo uppgifter och de åtta exemplen har redan "Visa lösning" i dag (21 knappar, mätt i koden). Ingen ändring behövs. Uppgifterna har egna id:n för artikeln (ts-art-*), och artikeln säger att de inte finns i testerna.</p>
+</div><aside class="not"><h4>Orört: kärnan</h4><p><b>Varför orört:</b> plats 8,1 → 12,0, det minsta tappet i klustret (mätt). Där något finns kvar att förlora är den minsta ändringen rätt.</p><p>"Talserie eller talföljd?" bär skolorden (710 i månaden, mätt C) och står kvar.</p></aside></section>
+<section class="blk"><div class="in">
+<h2>Vanliga frågor</h2>
+  <div class="befintlig"><b>Står orört:</b> dagens FAQ. Svaret om att grundnivån är gratis med konto står kvar, det är en sakfråga om var man övar.</div>
+  <h3>Källor</h3><ul class="kallor"><li>Plikt- och prövningsverket: Nytt I-prov, Testa I-provet</li><li>Pliktguiden: Testerna på mönstringen</li><li>Polistidningen: Nytt intelligenstest i polisprövningen</li><li>Egen data: jobbcoach.ai, talserieprovet 20 nov till 16 dec 2026 <span class="ny">Tillagt</span></li></ul>
+  <div class="struken"><s>Mer om rekryteringstester: Se alla tester och nivåer, Logiktest exempel, Numeriskt test vid rekrytering</s> Länklistan stryks; länkarna finns redan i texten.</div>
+  <div class="slut"><h3>Öva talserier med klocka inför I-provet</h3><p>Grundnivån är gratis med konto. Avancerad nivå med två luckor, expertnivån och I-provets övningsprov i provets ordning ingår i Premium, <span class="gul">[pris och kampanjmärkning enligt prisreglerna vid publicering]</span>.</p><a class="kn" href="#">Börja öva gratis</a></div>
+</div><aside class="not"><h4>Slutet</h4><p><b>Uppmaning 2 av 2,</b> nu med meningen som flyttats ur sakavsnittet.</p><p><b>Samma behandling:</b> ordforstaelse-test (ingen egen data, "ordtest" i svaret först) och logiskt-test-figurer (D8: 42 prov, snitt 2,76, 17 nov till 26 dec). Inga egna skisser: mönstret är detsamma.</p></aside></section>
+</main>
+<div class="fot">Skiss v3, 28 december 2026. Inget här är publicerat.</div>
+<script>
+document.querySelector('.knapp-not').addEventListener('click',function(){
+  document.body.classList.toggle('utan-not');
+  this.textContent=document.body.classList.contains('utan-not')?'Visa anteckningar':'Dölj anteckningar';
+});
+document.querySelectorAll('.alt,.alttext').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('label,button');if(!b)return;g.querySelectorAll('label,button').forEach(function(x){x.classList.remove('vald')});b.classList.add('vald');});});
+</script>
+</body></html>

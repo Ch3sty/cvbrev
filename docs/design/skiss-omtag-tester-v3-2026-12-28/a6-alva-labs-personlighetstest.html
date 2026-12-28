@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<title>Skiss a6: /artiklar/alva-labs-personlighetstest, bara ramen (v3)</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="a-stil.css">
+</head>
+<body>
+
+<section class="gra"><div class="wrap">
+  <div class="rubrik"><span class="etik">Skiss, syns inte på sajten</span><strong>a6. Alva Labs personlighetstest, bara ramen</strong><a href="index.html">Till sidkartan</a><button type="button" class="knapp-not">Dölj anteckningar</button></div>
+  <dl>
+    <dt>Adress</dt><dd><code>/artiklar/alva-labs-personlighetstest</code>, samma adress</dd>
+    <dt>Sidtyp och steg</dt><dd>Leverantörssida för personlighet, <b>halv kontroll</b>. Bara ramen ändras, med <code>mall: omtag-ram</code>. Länkadressen till adaptive-matrigma byts i <b>försteget 13 jan</b>, ramen i <b>släppet 19 jan</b></dd>
+    <dt>Syfte</dt><dd>Sidan steg under uppdateringen (16,9 till 11,6, och 6,7 på "alva labs personlighetstest", mätt). Vi rör texten så lite som möjligt och använder sidan som halv kontroll: ramen som alla omtagssidor får, men inte ny text</dd>
+    <dt>Tar emot via 301</dt><dd>Inga</dd>
+    <dt>title</dt><dd>Alva Labs personlighetstest: så fungerar det, med tips <span class="tn">54 tecken</span> <span class="orord">Orörd</span></dd>
+    <dt>description</dt><dd>Alva Labs personlighetstest: vad det mäter, hur det adaptiva formatet fungerar, hur lång tid det tar, vad du får se efteråt och hur du förbereder dig. <span class="tn">150 tecken</span> <span class="orord">Orörd</span></dd>
+    <dt>Huvudord (volym/mån)</dt><dd>alva labs personlighetstest 140, alva personlighetstest 70</dd>
+    <dt>Längd</dt><dd>Oförändrad</dd>
+    <dt>Ändras mot i dag</dt><dd>1. Paketkortet med pris före första H2 tas bort (ramen). Komponenten är <code>SidoPaketKort</code> i <code>src/components/artiklar/reklam/ArtikelReklam.tsx</code> (rad 434 till 477, priset i <code>.ar-sido-pris</code>), renderad i sidospalten av <code>src/components/artiklar/ArtikelRam.tsx</code> (rad 152 till 155). Den står efter artikeln i HTML men syns bredvid öppningen på dator. Sidan får inget InlineKort, eftersom den bäddar in personlighetsprovet (<code>injectClusterCta</code> i artikelsidan). 2. Länken "adaptive Matrigma" pekar på <code>/artiklar/matrigma-test#adaptive-matrigma</code> i stället för på 301-adressen. Ankartext och text rörs inte. <code>updated</code> ändras inte</dd>
+    <dt>Uppmaning 1</dt><dd>Som i dag: personlighetsprovet mitt i sidan</dd>
+    <dt>Uppmaning 2</dt><dd>Som i dag efter första H2. Inget pris före första H2</dd>
+    <dt>Schema</dt><dd>Som i dag</dd>
+  </dl>
+  <div class="forklaring"><span class="andrad">Ändrad</span> ramen eller länkadressen <span class="orord">Orörd</span> text som i dag</div>
+</div></section>
+
+<div class="nav"><span class="logo">jobbcoach<i>.ai</i></span><span>CV</span><span>Personligt brev</span><span>Tester</span><span>Jobb</span><span>Artiklar</span></div>
+
+<header class="hjalte">
+  <div class="blk">
+    <div class="in">
+      <nav class="smula"><a href="#">Hem</a> / <a href="#">Artiklar</a> / <a href="#">Rekryteringstester</a> / Alva Labs personlighetstest</nav>
+      <span class="kick">Personlighetstest</span>
+      <h1>Alva Labs personlighetstest: så fungerar det och så förbereder du dig <span class="orord">Orörd</span></h1>
+      <div class="forf"><b>Redaktionen på jobbcoach.ai</b><span class="bricka"><i>&#10003;</i>Granskad [som i dag]</span></div>
+    </div>
+    <aside class="not"><h4>Hjälten</h4><p>Ingen ändring i rubrik eller text.</p></aside>
+  </div>
+</header>
+
+<main class="lasning">
+
+<section class="blk">
+  <div class="in">
+    <div class="struken" style="margin-top:28px"><b>Tas bort (ramen):</b> <s>paketkortet med pris före första H2</s>. Gäller alla sidor i omtaget: inget pris, ingen Premium-rad och inget säljkort före första H2.</div>
+    <div class="befintlig"><b>Bild</b> och <b>inledningen</b> ("Mejlet från rekryteraren har två länkar till Alva Labs ...") <span class="orord">Orörd</span></div>
+    <div class="befintlig"><b>Snabbsvar: hur fungerar Alva Labs personlighetstest?</b> <span class="orord">Orörd</span></div>
+  </div>
+  <aside class="not"><h4>Ramen</h4><p>Samma regel som på alla omtagssidor (plan v3, 3.2). Snabbsvar-rutan och inledningen står kvar, eftersom sidan är halv kontroll och texten inte ska ändras.</p></aside>
+</section>
+
+<section class="blk">
+  <div class="in">
+    <h2>Vad testet mäter <span class="orord">Orörd</span></h2>
+    <p>Alva Labs personlighetstest bygger på femfaktormodellen, även kallad Big Five. Alva beskriver modellen som en av de mest validerade inom forskningen om personalurval. Testet mäter fem dimensioner ...</p>
+    <h2>Så ser testet ut <span class="orord">Orörd text, ny länkadress</span></h2>
+    <p>... <b>Testet är adaptivt.</b> Alva skriver att båda deras tester anpassar sig medan du svarar. Nästa påstående väljs utifrån dina tidigare svar, och testet slutar när det har en tillräckligt säker bild ...</p>
+    <p>Samma princip i ett logiktest går vi igenom i artikeln om <a href="#">adaptive Matrigma</a>. <span class="andrad">Länkadress ändrad</span></p>
+    <div class="ruta" style="font-size:14px">Länken pekar i dag på <code>/artiklar/adaptive-matrigma</code>, som får 301. Den byts till <code>/artiklar/matrigma-test#adaptive-matrigma</code>. Ankartexten står kvar.</div>
+    <div class="befintlig"><b>Vad arbetsgivaren ser, och vad du ser</b> <span class="orord">Orörd</span></div>
+    <div class="befintlig"><b>Så förbereder du dig</b> med personlighetsprovet <span class="orord">Orörd</span></div>
+    <div class="befintlig"><b>Svara ärligt, även när det känns fel</b> <span class="orord">Orörd</span></div>
+    <div class="befintlig"><b>Efter testet: inför intervjun</b> <span class="orord">Orörd</span></div>
+    <div class="befintlig"><b>Vanliga frågor</b> (sex frågor, FAQ-schema som i dag) <span class="orord">Orörd</span></div>
+  </div>
+  <aside class="not"><h4>Halv kontroll</h4>
+    <p><b>Varför:</b> vid avläsningen jämförs sidan med omskrivna sidor. Rör den sig som dem var det ramen eller sajten, rör den sig som kontrollerna var det texten (bedömning).</p>
+    <p><b>Länkbytet</b> loggas i kontrolloggen, som på stanine-testresultat.</p>
+  </aside>
+</section>
+
+</main>
+<div class="fot">jobbcoach.ai · Skiss v3 för omtaget av testklustret, 2026-12-28. Inte publicerad.</div>
+<script>
+document.querySelector('.knapp-not').addEventListener('click',function(){document.body.classList.toggle('utan-not');this.textContent=document.body.classList.contains('utan-not')?'Visa anteckningar':'Dölj anteckningar';});
+</script>
+</body>
+</html>

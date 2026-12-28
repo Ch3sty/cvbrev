@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Omtaget av testklustret v3: sidkartan</title>
+<meta name="claude:search" content="Sidkarta och skisser för omtaget av testartiklarna på en svensk jobbsökssajt. Visar varje befintlig sida före och efter, sex sammanslagningar med 301, tidsplan och länkar till 21 helsidesskisser av artiklar om rekryteringstester. Ljus layout med marinblå sidhuvuden, tabeller och ritade exempeluppgifter."><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="a-stil.css">
+</head>
+<body>
+
+<section class="gra"><div class="wrap">
+  <div class="rubrik"><span class="etik">Skiss, syns inte på sajten</span><strong>Sidkartan för omtaget, version 3</strong></div>
+  <dl>
+    <dt>Underlag</dt><dd>docs/plan-omtag-tester-v3-2026-12-28.md, med ägarens beslut 28 dec</dd>
+    <dt>Ägarens beslut</dt><dd>Facit utan konto (med D4-villkoret), statistik ur inloggade svar, D18, Big Five-titeln, omtaget som helhet och SHL i släppet 19 jan: alla ja. Steg 0, ägarens SERP-avläsning, är inte gjord</dd>
+    <dt>Skisserna</dt><dd>a1 till a7 (struktur, agent A), b1 till b8 (innehåll och egen data, agent B), c1 till c6 (leverantörssidorna, agent C)</dd>
+  </dl>
+</div></section>
+
+<main class="karta"><div class="wrap">
+
+<span class="kick" style="color:var(--koppar-ink)">Omtaget av testklustret</span>
+<h1>Vad som händer med varje sida</h1>
+<p class="ingress">Vi ersätter inga sidor med ett fåtal korta. Alla testsidor finns kvar på sina adresser, utom sex små sidor som slås ihop med den sida som redan äger samma sökord. Vi får en ny sida, om SHL. Allt annat skrivs om, får en ny ram eller står orört som kontroll.</p>
+
+<div class="siffror">
+  <div class="siffra"><small>Testartiklar</small><div class="stor">34 <span class="pil">&#8594;</span> 29</div><small>34 i dag, minus 6 som slås ihop, plus 1 ny (SHL)</small></div>
+  <div class="siffra"><small>Verktygssidor</small><div class="stor">2 <span class="pil">&#8594;</span> 2</div><small>Hubben och personlighetstestet. Båda finns kvar och får tillägg</small></div>
+  <div class="siffra"><small>Omskrivna på samma adress</small><div class="stor">14</div><small>plus 4 varsamma och 2 där bara ramen ändras</small></div>
+  <div class="siffra"><small>Orörda kontroller</small><div class="stor">7</div><small>stanine, krav för polis och de fem färgsidorna (bara länkadresser byts på stanine)</small></div>
+</div>
+
+<h2>De sex sammanslagningarna (301)</h2>
+<p>Varje liten sida flyttar in som ett eget avsnitt på den stora sidan, med sitt sökord i rubriken. Google växlar i dag mellan tre eller fyra av våra sidor på samma sökord (mätt), och då konkurrerar vi med oss själva.</p>
+<div class="flytt">
+  <div class="flyttrad"><div class="kort gammal"><b>adaptive-matrigma</b><small>adaptive matrigma, cirka 1 030 sökningar/mån</small></div><div class="pilen"><span>&#8594;</span>301</div><div class="kort"><b>matrigma-test</b><small>H2 "Adaptive Matrigma: så fungerar testet på 12 minuter" · <a href="c1-matrigma-test.html">c1</a> · försteg 13 jan</small></div></div>
+  <div class="flyttrad"><div class="kort gammal"><b>matrigma-exempel-med-facit</b><small>facit och exempel, cirka 420</small></div><div class="pilen"><span>&#8594;</span>301</div><div class="kort"><b>matrigma-test</b><small>H2 "Tio Matrigma-exempel med facit" · <a href="c1-matrigma-test.html">c1</a> · försteg 13 jan</small></div></div>
+  <div class="flyttrad"><div class="kort gammal"><b>assessio-test</b><small>Assessio test, cirka 1 250 utan varumärket</small></div><div class="pilen"><span>&#8594;</span>301</div><div class="kort"><b>matrigma-test</b><small>H2 "Assessio test: Matrigma och MAP i samma inbjudan" · <a href="c1-matrigma-test.html">c1</a> · försteg 13 jan</small></div></div>
+  <div class="flyttrad"><div class="kort gammal"><b>logiktest-tips</b><small>logiskt tänkande och tips, cirka 440</small></div><div class="pilen"><span>&#8594;</span>301</div><div class="kort"><b>logiska-tester</b><small>H2 "Logiskt tänkande" och "Inför logiktestet" · <a href="a2-logiska-tester.html">a2</a> · försteg 13 jan</small></div></div>
+  <div class="flyttrad"><div class="kort gammal"><b>logiktest-arbetsintervju</b><small>logiktest vid rekrytering, cirka 230 plus GSC</small></div><div class="pilen"><span>&#8594;</span>301</div><div class="kort"><b>logiska-tester</b><small>H2 "Logiktest vid rekrytering" · <a href="a2-logiska-tester.html">a2</a> · försteg 13 jan</small></div></div>
+  <div class="flyttrad"><div class="kort gammal"><b>aon-personlighetstest</b><small>ADEPT-15, cirka 240</small></div><div class="pilen"><span>&#8594;</span>301</div><div class="kort"><b>aon-cut-e-test</b><small>H2 "ADEPT-15: Aons personlighetstest" · <a href="c3-aon-cut-e-test.html">c3</a> · släppet 19 jan</small></div></div>
+</div>
+<p style="font-size:14px;color:var(--ink-3)">Villkor för alla sex: H2:n står i sidans övre halva med ett stabilt id, 301:an går direkt utan kedjor, MDX-filen tas bort i samma commit och sajtkarta, arkiv, filter och interna länkar uppdateras samtidigt. Sammanslagningar tappar ofta något i början, och det är accepterat.</p>
+
+<h2>Varje befintlig sida</h2>
+<div class="tabwrap"><table>
+  <thead><tr><th>Sida</th><th>I dag</th><th>Efter</th><th>Åtgärd</th><th>Steg</th><th>Skiss</th></tr></thead>
+  <tbody>
+    <tr><td colspan="6" style="background:var(--papper-2);font-weight:700">Verktygssidor och hubb</td></tr>
+    <tr><td>/verktyg/rekryteringstester</td><td>Hubb</td><td>Hubb</td><td>Varsam: två nya tabeller, ProvUtfall bort</td><td><span class="steg-s">Släpp 19 jan</span></td><td><a href="a1-hubb-rekryteringstester.html">a1</a></td></tr>
+    <tr><td>/verktyg/personlighetstest</td><td>Verktyg</td><td>Verktyg</td><td>Tillägg: Big Five i titel och H1, två H3:or, två FAQ</td><td><span class="steg-f">Försteg 13 jan</span></td><td><a href="a3-verktyg-personlighetstest.html">a3</a></td></tr>
+    <tr><td colspan="6" style="background:var(--papper-2);font-weight:700">Nav</td></tr>
+    <tr><td>logiska-tester</td><td>Artikel</td><td>Nav för logiktest</td><td>Omskriven, tar emot två 301</td><td><span class="steg-f">Försteg 13 jan</span></td><td><a href="a2-logiska-tester.html">a2</a></td></tr>
+    <tr><td>personlighetstest-jobb-guide</td><td>Artikel</td><td>Nav för personlighet</td><td>Omskriven och kortad, Big Five ut ur titeln</td><td><span class="steg-s">Släpp 19 jan</span></td><td><a href="a5-personlighetstest-jobb-guide.html">a5</a></td></tr>
+    <tr><td colspan="6" style="background:var(--papper-2);font-weight:700">Testföretag</td></tr>
+    <tr><td>matrigma-test</td><td>Artikel</td><td>Leverantörssida</td><td>Omskriven, tar emot tre 301</td><td><span class="steg-f">Försteg 13 jan</span></td><td><a href="c1-matrigma-test.html">c1</a></td></tr>
+    <tr><td>alva-labs-logiktest</td><td>Artikel</td><td>Leverantörssida</td><td>Omskriven, ritade uppgifter</td><td><span class="steg-s">Släpp 19 jan</span></td><td><a href="c2-alva-labs-logiktest.html">c2</a></td></tr>
+    <tr><td>aon-cut-e-test</td><td>Artikel</td><td>Leverantörssida</td><td>Omskriven, tar emot en 301</td><td><span class="steg-s">Släpp 19 jan</span></td><td><a href="c3-aon-cut-e-test.html">c3</a></td></tr>
+    <tr><td>cubiks-logiks-test</td><td>Artikel</td><td>Leverantörssida</td><td>Hel leverantörsmall</td><td><span class="steg-s">Släpp 19 jan</span></td><td><a href="c4-cubiks-logiks-test.html">c4</a></td></tr>
+    <tr><td><b>shl-test</b></td><td>Finns inte</td><td>Leverantörssida</td><td><b>Ny sida</b></td><td><span class="steg-s">Släpp 19 jan</span></td><td><a href="c5-shl-test.html">c5</a></td></tr>
+    <tr><td>map-test-personlighetstest</td><td>Artikel</td><td>Leverantörssida, personlighet</td><td>Varsam, ramen</td><td><span class="steg-s">Släpp 19 jan</span></td><td><a href="c6-map-test-personlighetstest.html">c6</a></td></tr>
+    <tr><td>alva-labs-personlighetstest</td><td>Artikel</td><td>Halv kontroll</td><td>Bara ramen. Länkadress byts i försteget</td><td><span class="steg-s">Släpp 19 jan</span></td><td><a href="a6-alva-labs-personlighetstest.html">a6</a></td></tr>
+    <tr><td colspan="6" style="background:var(--papper-2);font-weight:700">Testtyper</td></tr>
+    <tr><td>matrislogik-test-guide</td><td>Artikel</td><td>Typsida och datahem</td><td>Omskriven, Ravens matriser, D2 till D5</td><td><span class="steg-s">Släpp 19 jan</span></td><td><a href="b1-matrislogik-test-guide.html">b1</a></td></tr>
+    <tr><td>deduktivt-induktivt-test</td><td>Artikel</td><td>Typsida</td><td>Omskriven, syllogismer</td><td><span class="steg-s">Släpp 19 jan</span></td><td><a href="b2-deduktivt-induktivt-test.html">b2</a></td></tr>
+    <tr><td>rotation-test-guide</td><td>Artikel</td><td>Typsida, spatial förmåga</td><td>Omskriven</td><td><span class="steg-s">Släpp 19 jan</span></td><td><a href="b3-rotation-test-guide.html">b3</a></td></tr>
+    <tr><td>numeriskt-test-guide</td><td>Artikel</td><td>Typsida</td><td>Omskriven</td><td><span class="steg-s">Släpp 19 jan</span></td><td><a href="b4-numeriskt-test-guide.html">b4</a></td></tr>
+    <tr><td>verbalt-test-guide</td><td>Artikel</td><td>Typsida</td><td>Omskriven</td><td><span class="steg-s">Släpp 19 jan</span></td><td><a href="b5-verbalt-test-guide.html">b5</a></td></tr>
+    <tr><td>talserier</td><td>Artikel</td><td>Typsida, varsam</td><td>Provet och ramen, texten behålls</td><td><span class="steg-s">Släpp 19 jan</span></td><td><a href="b8-talserier.html">b8</a></td></tr>
+    <tr><td>ordforstaelse-test</td><td>Artikel</td><td>Typsida, varsam</td><td>Provet och ramen, "ordtest" i svar först</td><td><span class="steg-s">Släpp 19 jan</span></td><td>Som <a href="b8-talserier.html">b8</a></td></tr>
+    <tr><td>logiskt-test-figurer</td><td>Artikel</td><td>Typsida, varsam</td><td>Provet och ramen</td><td><span class="steg-s">Släpp 19 jan</span></td><td>Som <a href="b8-talserier.html">b8</a></td></tr>
+    <tr><td>logiktest-exempel-med-losningar</td><td>Artikel</td><td>Övningsark</td><td>20 uppgifter att svara på, kort ram</td><td><span class="steg-s">Släpp 19 jan</span></td><td><a href="b7-logiktest-exempel-med-losningar.html">b7</a></td></tr>
+    <tr><td colspan="6" style="background:var(--papper-2);font-weight:700">Myndigheter och förklarande</td></tr>
+    <tr><td>i-prov</td><td>Artikel</td><td>Myndighetssida, äger mönstring och polisprov</td><td>Omskriven</td><td><span class="steg-s">Släpp 19 jan</span></td><td><a href="b6-i-prov.html">b6</a></td></tr>
+    <tr><td>tester-hos-myndigheter</td><td>Artikel</td><td>Myndighetssida</td><td>Ramen kortad, citaten kvar</td><td><span class="steg-s">Släpp 19 jan</span></td><td><a href="a7-tester-hos-myndigheter.html">a7</a></td></tr>
+    <tr><td>arbetspsykologiska-tester</td><td>Artikel</td><td>Förklarande, utan prov</td><td>Omskriven och kortad</td><td><span class="steg-s">Släpp 19 jan</span></td><td><a href="a4-arbetspsykologiska-tester.html">a4</a></td></tr>
+    <tr><td colspan="6" style="background:var(--papper-2);font-weight:700">Slås ihop (301), se bilden ovan</td></tr>
+    <tr><td>adaptive-matrigma</td><td>Artikel</td><td>Finns inte</td><td>301 till matrigma-test</td><td><span class="steg-f">Försteg 13 jan</span></td><td><a href="c1-matrigma-test.html">c1</a></td></tr>
+    <tr><td>matrigma-exempel-med-facit</td><td>Artikel</td><td>Finns inte</td><td>301 till matrigma-test</td><td><span class="steg-f">Försteg 13 jan</span></td><td><a href="c1-matrigma-test.html">c1</a></td></tr>
+    <tr><td>assessio-test</td><td>Artikel</td><td>Finns inte</td><td>301 till matrigma-test</td><td><span class="steg-f">Försteg 13 jan</span></td><td><a href="c1-matrigma-test.html">c1</a></td></tr>
+    <tr><td>logiktest-tips</td><td>Artikel</td><td>Finns inte</td><td>301 till logiska-tester</td><td><span class="steg-f">Försteg 13 jan</span></td><td><a href="a2-logiska-tester.html">a2</a></td></tr>
+    <tr><td>logiktest-arbetsintervju</td><td>Artikel</td><td>Finns inte</td><td>301 till logiska-tester</td><td><span class="steg-f">Försteg 13 jan</span></td><td><a href="a2-logiska-tester.html">a2</a></td></tr>
+    <tr><td>aon-personlighetstest</td><td>Artikel</td><td>Finns inte</td><td>301 till aon-cut-e-test</td><td><span class="steg-s">Släpp 19 jan</span></td><td><a href="c3-aon-cut-e-test.html">c3</a></td></tr>
+    <tr><td colspan="6" style="background:var(--papper-2);font-weight:700">Kontroller och orörda</td></tr>
+    <tr><td>stanine-testresultat</td><td>Artikel</td><td>Kontroll</td><td>Orörd. Två länkadresser byts till slutadressen, inget annat</td><td><span class="steg-f">Försteg 13 jan</span></td><td>Ingen</td></tr>
+    <tr><td>krav-for-att-bli-polis</td><td>Artikel</td><td>Kontroll</td><td>Orörd</td><td><span class="steg-k">Ingen ändring</span></td><td>Ingen</td></tr>
+    <tr><td>personlighet-farg, rod-, bla-, gron-, gul-personlighet</td><td>5 artiklar</td><td>Kontroll</td><td>Orörda</td><td><span class="steg-k">Ingen ändring</span></td><td>Ingen</td></tr>
+    <tr><td>verifierade-testresultat-vs-cv</td><td>Artikel</td><td>Utanför klustret</td><td>Orörd</td><td><span class="steg-k">Ingen ändring</span></td><td>Ingen</td></tr>
+    <tr><td colspan="6" style="background:var(--papper-2);font-weight:700">Sidor som inte syns i Google (noindex)</td></tr>
+    <tr><td>/verktyg/rekryteringstester/prova, /personlighet/exempelrapport, /artiklar?testtyp=…</td><td>noindex</td><td>noindex</td><td>Oförändrade</td><td><span class="steg-k">Ingen ändring</span></td><td>Ingen</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Kontrollsidorna</h2>
+<p>Kontrollerna rörs inte, så att vi vid nästa kärnuppdatering kan se om det var omtaget som verkade eller sajten och uppdateringen i stort.</p>
+<ul>
+  <li><b>Utanför testklustret:</b> intervjuartiklarna (varfor-ska-vi-anstalla-dig, beskriva-sig-sjalv, loneansprak med flera), som föll samma dygn, och /cv-exempel och /personligt-brev-exempel, som höll.</li>
+  <li><b>Testsidor som rankar nu:</b> stanine-testresultat, krav-for-att-bli-polis och de fem färgsidorna.</li>
+  <li><b>Halv kontroll:</b> alva-labs-personlighetstest, där bara ramen ändras.</li>
+  <li><b>Enda ändringen på en kontroll:</b> stanine-testresultat länkar till adaptive-matrigma och logiktest-tips. Där byts bara länkens adress, inte texten, och bytet loggas.</li>
+</ul>
+
+<h2>Prio 2 och prio 3</h2>
+<div class="tabwrap"><table>
+  <thead><tr><th>Prio</th><th>Vad</th><th>Volym/mån (mätt)</th><th>Var</th><th>När och villkor</th></tr></thead>
+  <tbody>
+    <tr><td>2</td><td>Predictive Index och Thomas GIA</td><td>400 och 390</td><td>En egen sida var</td><td>Bara med ett prov i samma format. Till dess en rad i hubbens tabell (<a href="a1-hubb-rekryteringstester.html">a1</a>)</td></tr>
+    <tr><td>2</td><td>DISC</td><td>cirka 1 300</td><td>Avsnitt på personlighet-farg</td><td>Efter nästa kärnuppdatering, eftersom sidan är kontroll</td></tr>
+    <tr><td>2</td><td>Yrkesrader: flygledare, brandman, pilot</td><td>220 till 510, tvetydigt</td><td>Rader på tester-hos-myndigheter</td><td>Låg prioritet</td></tr>
+    <tr><td>3</td><td>Färgprov utan konto</td><td>färg 2 700 + DISC 1 300</td><td>På personlighet-farg</td><td>Efter nästa kärnuppdatering. Egna påståenden, inga DISC-frågor</td></tr>
+    <tr><td>3</td><td>Längre tidsatt matrisprov för IQ- och Mensa-sökningar</td><td>cirka 50 000</td><td>Egen verktygsadress, aldrig på logiska-tester</td><td>Aldrig ett IQ-tal. Ägarens svenska SERP-avläsning först</td></tr>
+    <tr><td>3</td><td>Blandprov i fem typer</td><td>130 till 400</td><td>På logiska-tester</td><td>Efter släppet</td></tr>
+    <tr><td>Avstår</td><td>MBTI och 16 personligheter, EQ-test, SJT</td><td>cirka 36 700, 1 200, 650</td><td>Inget</td><td>Populärtest och varumärken. En rad om MBTI finns redan på personlighetstestet</td></tr>
+  </tbody>
+</table></div>
+<p style="font-size:14px;color:var(--ink-3)">SHL var prio 2 i planen men går live med resten 19 jan på ägarens besked.</p>
+
+<h2>Tidsplanen</h2>
+<p>Januari ligger 33 procent över december, och januari till mars står för 32 procent av årets sökningar (mätt). Nästa kärnuppdatering kan komma från mitten av februari till april. Därför går allt live i januari.</p>
+<ol class="tidslinje">
+  <li><b>29 dec till 11 jan.</b> Text enligt skisserna, faktakontrollerna, analysskripten och D18. Ägarens SERP-avläsning (steg 0, inte gjord). Inget live i klustret.</li>
+  <li><b>Tis 12 jan.</b> Baslinje per kluster, kontroll och sida.</li>
+  <li class="viktig"><b>Ons 13 jan, försteget.</b> Mallen, matrigma-test och logiska-tester med fem 301:or, kontrollsidornas länkadresser och Big Five-tillägget på personlighetstestet. Kontroll av renderad HTML och Core Web Vitals. Är D18 inte live skjuts försteget, inte släppet.</li>
+  <li class="viktig"><b>Tis 19 jan, släppet.</b> Alla övriga sidor i tabellen, aon-personlighetstest-301:an och shl-test, i samma deploy. SEO-diff med Fel 0.</li>
+  <li><b>Ons 20 jan.</b> Begäran om indexering för de tio största sidorna, en gång.</li>
+  <li><b>Tis 2 feb.</b> Avläsning: indexering och 301:orna (har matrigma-test tagit "adaptive matrigma"?).</li>
+  <li><b>Från ons 3 feb.</b> Prio 2 får gå live enligt villkoren: ny adress utan gemensamt huvudord, högst en tillagd länk på omtagets sidor och inget under en pågående kärnuppdatering.</li>
+  <li><b>Tis 16 feb.</b> Riktning mot kontrollerna.</li>
+  <li class="viktig"><b>Vecka 1 och 4 efter nästa kärnuppdatering.</b> Den avgörande avläsningen. Fram till dess ändras inget på omtagets sidor utom buggrättningar.</li>
+</ol>
+
+<h2>Faktakontrollerna</h2>
+<p>Röda fält i skisserna kontrolleras mot primärkällor. Det som går att belägga skrivs in med källa, resten skrivs om eller stryks.</p>
+<ul>
+  <li><a href="../../rapporter/omtag-v3-a-faktakontroll-2026-12-28.md">omtag-v3-a-faktakontroll-2026-12-28.md</a> (A: forskningen, Publikt, Arbetsförmedlingen, Big Five-källorna, D1, grundtesten)</li>
+  <li><a href="../../rapporter/omtag-v3-b-faktakontroll-2026-12-28.md">omtag-v3-b-faktakontroll-2026-12-28.md</a> (B)</li>
+  <li><a href="../../rapporter/omtag-v3-c-faktakontroll-2026-12-28.md">omtag-v3-c-faktakontroll-2026-12-28.md</a> (C: leverantörsraderna och de ritade uppgifterna)</li>
+  <li><a href="../../rapporter/omtag-v3-testansvarig-uppgifter-2026-12-28.md">omtag-v3-testansvarig-uppgifter-2026-12-28.md</a> (testansvarig: om uppgifterna ligger i den rättade banken, om lösningarna stämmer och om någon uppgift står på flera sidor)</li>
+</ul>
+<h2>Teknisk SEO</h2>
+<p>Den gemensamma granskningen av teknisk SEO och on-page från A, B och C: <a href="../../rapporter/teknisk-seo-gemensam-2026-12-28.md">teknisk-seo-gemensam-2026-12-28.md</a>.</p>
+
+<h2>Alla skisser</h2>
+<div class="chips">
+  <a href="a1-hubb-rekryteringstester.html">a1-hubb-rekryteringstester.html</a>
+  <a href="a2-logiska-tester.html">a2-logiska-tester.html</a>
+  <a href="a3-verktyg-personlighetstest.html">a3-verktyg-personlighetstest.html</a>
+  <a href="a4-arbetspsykologiska-tester.html">a4-arbetspsykologiska-tester.html</a>
+  <a href="a5-personlighetstest-jobb-guide.html">a5-personlighetstest-jobb-guide.html</a>
+  <a href="a6-alva-labs-personlighetstest.html">a6-alva-labs-personlighetstest.html</a>
+  <a href="a7-tester-hos-myndigheter.html">a7-tester-hos-myndigheter.html</a>
+  <a href="b1-matrislogik-test-guide.html">b1-matrislogik-test-guide.html</a>
+  <a href="b2-deduktivt-induktivt-test.html">b2-deduktivt-induktivt-test.html</a>
+  <a href="b3-rotation-test-guide.html">b3-rotation-test-guide.html</a>
+  <a href="b4-numeriskt-test-guide.html">b4-numeriskt-test-guide.html</a>
+  <a href="b5-verbalt-test-guide.html">b5-verbalt-test-guide.html</a>
+  <a href="b6-i-prov.html">b6-i-prov.html</a>
+  <a href="b7-logiktest-exempel-med-losningar.html">b7-logiktest-exempel-med-losningar.html</a>
+  <a href="b8-talserier.html">b8-talserier.html</a>
+  <a href="c1-matrigma-test.html">c1-matrigma-test.html</a>
+  <a href="c2-alva-labs-logiktest.html">c2-alva-labs-logiktest.html</a>
+  <a href="c3-aon-cut-e-test.html">c3-aon-cut-e-test.html</a>
+  <a href="c4-cubiks-logiks-test.html">c4-cubiks-logiks-test.html</a>
+  <a href="c5-shl-test.html">c5-shl-test.html</a>
+  <a href="c6-map-test-personlighetstest.html">c6-map-test-personlighetstest.html</a>
+</div>
+
+</div></main>
+<div class="fot">jobbcoach.ai · Skiss v3 för omtaget av testklustret, 2026-12-28. Inte publicerad.</div>
+</body>
+</html>
