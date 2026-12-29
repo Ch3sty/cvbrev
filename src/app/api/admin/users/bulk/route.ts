@@ -18,17 +18,20 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireSuperAdmin } from '@/lib/admin/requireSuperAdmin'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
-import { raderaKontotsFiler, rensaLosaRader } from '@/lib/konto/raderaKonto.server'
-import { raderaIPosthog } from '@/lib/konto/posthogRadering.server'
+import { raderaKonto } from '@/lib/konto/raderaKonto.server'
 import { grantPremiumDays } from '@/lib/stripe/grantPremiumDays'
 
 export const dynamic = 'force-dynamic'
+export const maxDuration = 60
 
 /** Taket pa en enskild tilldelning. Tio ar ar i praktiken obegransat. */
 const MAX_DAGAR = 3650
 
 /** Taket pa en bulkatgard. Fler an sa ar ett skript, inte en handling. */
 const MAX_KONTON = 100
+
+/** Raderingar tar flera anrop var (Stripe, filer, rader), darfor lagre tak. */
+const MAX_RADERINGAR = 20
 
 interface BulkRequest {
   action: 'delete' | 'grant_premium'
@@ -70,24 +73,32 @@ export async function POST(request: NextRequest) {
     }
 
     if (action === 'delete') {
+      if (userIds.length > MAX_RADERINGAR) {
+        return NextResponse.json(
+          { error: `Max ${MAX_RADERINGAR} konton per radering` },
+          { status: 400 }
+        )
+      }
+
       const succeeded: string[] = []
       const failed: { id: string; error: string }[] = []
 
       for (const id of userIds) {
+        // Samma vag som users/[id]: Stripe avslutas forst. Ett konto som
+        // inte gar att radera stoppar inte de andra.
         try {
-          await raderaKontotsFiler(adminClient, id)
-          await rensaLosaRader(adminClient, id)
+          const resultat = await raderaKonto(adminClient, id)
+          if (resultat.ok) succeeded.push(id)
+          else
+            failed.push({
+              id,
+              error:
+                resultat.fel === 'stripe'
+                  ? `Prenumerationen kunde inte avslutas i Stripe, kontot är kvar: ${resultat.detalj}`
+                  : resultat.detalj,
+            })
         } catch (e) {
-          failed.push({ id, error: e instanceof Error ? e.message : 'filer och rader' })
-          continue
-        }
-        const { error } = await adminClient.auth.admin.deleteUser(id)
-        if (error) {
-          failed.push({ id, error: error.message })
-        } else {
-          succeeded.push(id)
-          // PostHog även här, ingen avslutsrad (beslut-mejl-och-radering 2c punkt 4).
-          await raderaIPosthog(adminClient, id)
+          failed.push({ id, error: e instanceof Error ? e.message : 'Okänt fel' })
         }
       }
 

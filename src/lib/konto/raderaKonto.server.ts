@@ -248,11 +248,18 @@ export async function raderaKonto(
   userId: string,
   opts?: AvslutOpts
 ): Promise<RaderaResultat> {
-  const { data: profil } = await admin
+  const { data: profil, error: profilFel } = await admin
     .from('profiles')
     .select('stripe_customer_id, email, contact_email')
     .eq('id', userId)
     .maybeSingle()
+
+  // Utan profilen vet vi inte om det finns en prenumeration att avsluta. Då
+  // avbryts raderingen hellre än att kunden fortsätter betala.
+  if (profilFel) {
+    console.error('[raderaKonto] profil', profilFel.message)
+    return { ok: false, fel: 'radering', detalj: profilFel.message }
+  }
 
   const rad = profil as { stripe_customer_id?: string | null; email?: string | null; contact_email?: string | null } | null
   const customerId = rad?.stripe_customer_id

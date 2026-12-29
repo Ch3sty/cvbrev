@@ -57,6 +57,8 @@ interface Extra {
   antal?: Record<string, number>
   /** Fel när avslutsraden skrivs, till exempel att tabellen saknas. */
   avslutFel?: string | null
+  /** Profilen går inte att läsa, databasen svarar med fel. */
+  profilFel?: string
   /** Avslutets läsning av profilen kastar. */
   profilKastar?: boolean
 }
@@ -90,6 +92,7 @@ function admin(
     const svaraLas = () => {
       if (head) return { count: extra.antal?.[tabell] ?? 0, error: null }
       if (tabell === 'profiles') {
+        if (extra.profilFel) return { data: null, error: { message: extra.profilFel } }
         return {
           data: { stripe_customer_id: kund, email: epost.profil ?? null, contact_email: epost.kontakt ?? null, ...(extra.profil ?? {}) },
           error: null,
@@ -188,6 +191,12 @@ describe('raderaKonto', () => {
     lista.mockRejectedValue(new Error('nere'))
     const { klient, deleteUser } = admin('cus_1')
     expect(await raderaKonto(klient, U1)).toMatchObject({ ok: false, fel: 'stripe' })
+    expect(deleteUser).not.toHaveBeenCalled()
+  })
+
+  it('behåller kontot när profilen inte går att läsa, prenumerationen är då okänd', async () => {
+    const { klient, deleteUser } = admin('cus_1', null, {}, null, null, {}, { profilFel: 'nere' })
+    expect(await raderaKonto(klient, U1)).toMatchObject({ ok: false, fel: 'radering' })
     expect(deleteUser).not.toHaveBeenCalled()
   })
 

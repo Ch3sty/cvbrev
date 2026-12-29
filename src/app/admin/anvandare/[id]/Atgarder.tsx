@@ -174,7 +174,7 @@ export default function Atgarder({ userId, epost, egetId }: AtgarderProps) {
         onCancel={() => setOppen(null)}
         onConfirm={radera}
         title="Radera kontot permanent?"
-        description={`${epost} och allt kontot innehåller tas bort. Det går inte att ångra.`}
+        description={`${epost} och allt kontot innehåller tas bort. En prenumeration i Stripe avslutas direkt, utan återbetalning. Köp i appen avslutas inte, det gör kunden själv i Google Play. Det går inte att ångra.`}
         confirmLabel="Radera"
         destructive
       />

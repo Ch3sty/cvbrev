@@ -26,8 +26,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireSuperAdmin } from '@/lib/admin/requireSuperAdmin'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
-import { raderaKontotsFiler, rensaLosaRader } from '@/lib/konto/raderaKonto.server'
-import { raderaIPosthog } from '@/lib/konto/posthogRadering.server'
+import { raderaKonto } from '@/lib/konto/raderaKonto.server'
 import { grantPremiumDays } from '@/lib/stripe/grantPremiumDays'
 
 export const dynamic = 'force-dynamic'
@@ -170,9 +169,10 @@ export async function PATCH(
 }
 
 /**
- * Tar bort en anvandare permanent. Raderingen av auth-anvandaren kaskaderar
- * via foreign keys till profiles, cv_texts, letters och allt annat som har
- * ON DELETE CASCADE.
+ * Tar bort en anvandare permanent, samma vag som nar anvandaren raderar sig
+ * sjalv (raderaKonto): Stripe-prenumerationen avslutas forst, sedan filer,
+ * losa rader, kontot och PostHog. Svarar inte Stripe ror vi ingenting, sa att
+ * ingen fortsatter betala for ett konto som inte finns.
  */
 export async function DELETE(
   request: NextRequest,
@@ -196,30 +196,20 @@ export async function DELETE(
         { status: 400 }
       )
     }
-    // Filerna och de lösa raderna kaskaderar inte med kontot (lib/konto/raderaKonto.server.ts).
-    try {
-      await raderaKontotsFiler(adminClient, targetUserId)
-      await rensaLosaRader(adminClient, targetUserId)
-    } catch (e) {
-      console.error('Error deleting user files/rows:', e)
-      return NextResponse.json({ error: 'Kunde inte ta bort användarens filer och loggrader' }, { status: 500 })
+
+    // Utan opts: adminens radering ger ingen avslutsrad (beslut-mejl-och-radering 2c punkt 4).
+    const resultat = await raderaKonto(adminClient, targetUserId)
+    if (!resultat.ok) {
+      return resultat.fel === 'stripe'
+        ? NextResponse.json(
+            { error: `Prenumerationen kunde inte avslutas i Stripe, så kontot är kvar. Försök igen. (${resultat.detalj})` },
+            { status: 502 }
+          )
+        : NextResponse.json(
+            { error: `Kontot kunde inte tas bort helt. Försök igen. (${resultat.detalj})` },
+            { status: 500 }
+          )
     }
-
-    const { error: deleteError } = await adminClient.auth.admin.deleteUser(
-      targetUserId
-    )
-
-    if (deleteError) {
-      console.error('Error deleting user:', deleteError)
-      return NextResponse.json(
-        { error: deleteError.message || 'Kunde inte ta bort användaren' },
-        { status: 500 }
-      )
-    }
-
-    // PostHog även för adminens radering, så att testkonton försvinner där
-    // också. Ingen avslutsrad (beslut-mejl-och-radering 2c punkt 4).
-    await raderaIPosthog(adminClient, targetUserId)
 
     return NextResponse.json({
       success: true,
