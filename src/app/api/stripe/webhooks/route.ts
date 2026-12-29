@@ -24,6 +24,7 @@ import {
   onPaymentReceipt,
 } from '@/lib/email/lifecycle/hooks';
 import {
+  arAdminDagar,
   invoicePeriod,
   invoiceSubscriptionId,
   medBetaldForstaFaktura,
@@ -362,6 +363,9 @@ export async function POST(request: Request) {
                  );
                  // Anropa den uppdaterade funktionen som nu sätter subscription_tier
                  const updated = await updateUserSubscription(customerId, fullSubscription);
+
+                 // Dagar från adminen är inget köp. Profilen är uppdaterad ovan.
+                 if (arAdminDagar(eventData, fullSubscription)) break;
 
                  // Betalningen är genomförd först här, inte när abonnemanget
                  // skapades, så det är den här grenen som mäter den.

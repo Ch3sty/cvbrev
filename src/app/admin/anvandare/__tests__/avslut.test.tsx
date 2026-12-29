@@ -112,13 +112,13 @@ describe('sektionen Raderade konton', () => {
     expect(container.querySelector('table')).toBeNull()
   })
 
-  it('fem eller fler: kvartal och fem tabeller med antal och andel', () => {
+  it('fem eller fler: kvartal och fördelningar som staplar, aldrig en tabell', () => {
     const rader = [rad({ anledning: 'fick_jobb' }), rad(), rad(), rad(), rad({ kvartal: '2027-01-01' })]
     const { container } = render(<RaderadeKonton avslut={sammanstall(rader)} />)
-    expect(screen.getByText('2026 kvartal 4: 4')).toBeTruthy()
-    expect(container.querySelectorAll('table')).toHaveLength(5)
+    expect(screen.getByText('2026 kvartal 4').nextSibling?.textContent).toBe('4')
+    expect(container.querySelector('table')).toBeNull()
     for (const r of ['Anledning', 'Kontots ålder', 'Premium', 'Senast aktiv', 'Användning']) expect(screen.getByText(r)).toBeTruthy()
     expect(screen.getByText('Har fått jobb')).toBeTruthy()
-    expect(screen.getAllByText('20 %').length).toBeGreaterThan(0)
+    expect(container.querySelector('[style="width: 20%;"]')).toBeTruthy()
   })
 })

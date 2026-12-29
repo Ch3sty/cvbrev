@@ -1,196 +1,64 @@
 /**
- * POST /api/admin/users/bulk
+ * POST /api/admin/users/bulk { nyckel, ids, dagar }
  *
- * Bulkatgarder pa en lista konton:
- *  - action 'delete'         raderar kontona permanent
- *  - action 'grant_premium'  ger premium, valbart antal dagar eller obegransat
+ * Ger dagar till flera konton. Svaret säger vilka som lyckades och vilka som
+ * inte gjorde det. Varje konto får en egen rad i loggen med en egen nyckel,
+ * så ett avbrutet anrop kan aldrig ge samma konto dagarna två gånger.
  *
- * Kraver super_admin. Svarar med vilka id som lyckades och vilka som inte
- * gjorde det, aldrig bara "klart": en bulkatgard dar tre av femtio fallerade
- * ar inte en lyckad bulkatgard.
- *
- * Premium-tilldelningen gar genom grantPremiumDays, precis som pa
- * users/[id]. Den gamla versionen skrev premium_until = nu plus N dagar rakt
- * pa profiles for hela listan i en update, vilket kapade befintlig tid och
- * skrev premium_source aven pa konton med levande prenumeration. Det senare
- * far Stripe-webhooken att nolla premium_until nasta gang den kor.
+ * Radering av flera konton finns inte: varje radering bekräftas med adressen.
  */
-import { NextRequest, NextResponse } from 'next/server'
-import { requireSuperAdmin } from '@/lib/admin/requireSuperAdmin'
-import { getSupabaseAdmin } from '@/lib/supabase/admin'
-import { raderaKonto } from '@/lib/konto/raderaKonto.server'
-import { grantPremiumDays } from '@/lib/stripe/grantPremiumDays'
+import { NextResponse, type NextRequest } from 'next/server'
+import { medLogg } from '@/lib/admin/atgardslogg.server'
+import { rensaAdminCache } from '@/lib/admin/kunder/cache.server'
+import { DAGAR_VAL, geDagar } from '@/lib/admin/kunder/dagar.server'
+import { UUID, fel, loggFel, vakt } from '@/lib/admin/kunder/rutt.server'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
 
-/** Taket pa en enskild tilldelning. Tio ar ar i praktiken obegransat. */
-const MAX_DAGAR = 3650
-
-/** Taket pa en bulkatgard. Fler an sa ar ett skript, inte en handling. */
-const MAX_KONTON = 100
-
-/** Raderingar tar flera anrop var (Stripe, filer, rader), darfor lagre tak. */
-const MAX_RADERINGAR = 20
-
-interface BulkRequest {
-  action: 'delete' | 'grant_premium'
-  userIds: string[]
-  premiumDays?: number | 'unlimited'
-}
+/** Varje konto kan kräva två anrop till Stripe. */
+const MAX_KONTON = 20
 
 export async function POST(request: NextRequest) {
-  try {
-    const auth = await requireSuperAdmin()
-    if (!auth.ok) return auth.response
-
-    const adminClient = getSupabaseAdmin()
-
-    const body: BulkRequest = await request.json()
-    const { action, userIds, premiumDays } = body
-
-    if (!Array.isArray(userIds) || userIds.length === 0) {
-      return NextResponse.json(
-        { error: 'userIds måste vara en icke-tom array' },
-        { status: 400 }
-      )
-    }
-
-    if (userIds.length > MAX_KONTON) {
-      return NextResponse.json(
-        { error: `Max ${MAX_KONTON} användare per bulk-operation` },
-        { status: 400 }
-      )
-    }
-
-    // Adminens eget konto far aldrig ingå: en admin som raderar sig sjalv
-    // laser ut sig, och det gar inte att angra.
-    if (userIds.includes(auth.userId)) {
-      return NextResponse.json(
-        { error: 'Du kan inte inkludera ditt eget konto i bulk-operationen' },
-        { status: 400 }
-      )
-    }
-
-    if (action === 'delete') {
-      if (userIds.length > MAX_RADERINGAR) {
-        return NextResponse.json(
-          { error: `Max ${MAX_RADERINGAR} konton per radering` },
-          { status: 400 }
-        )
-      }
-
-      const succeeded: string[] = []
-      const failed: { id: string; error: string }[] = []
-
-      for (const id of userIds) {
-        // Samma vag som users/[id]: Stripe avslutas forst. Ett konto som
-        // inte gar att radera stoppar inte de andra.
-        try {
-          const resultat = await raderaKonto(adminClient, id)
-          if (resultat.ok) succeeded.push(id)
-          else
-            failed.push({
-              id,
-              error:
-                resultat.fel === 'stripe'
-                  ? `Prenumerationen kunde inte avslutas i Stripe, kontot är kvar: ${resultat.detalj}`
-                  : resultat.detalj,
-            })
-        } catch (e) {
-          failed.push({ id, error: e instanceof Error ? e.message : 'Okänt fel' })
-        }
-      }
-
-      return NextResponse.json({
-        success: failed.length === 0,
-        action: 'delete',
-        succeeded,
-        failed,
-        message: `${succeeded.length} av ${userIds.length} användare borttagna.`,
-      })
-    }
-
-    if (action === 'grant_premium') {
-      const obegransat = premiumDays === 'unlimited'
-
-      if (
-        !obegransat &&
-        (typeof premiumDays !== 'number' ||
-          !Number.isInteger(premiumDays) ||
-          premiumDays < 1 ||
-          premiumDays > MAX_DAGAR)
-      ) {
-        return NextResponse.json(
-          {
-            error: `premiumDays måste vara ett heltal mellan 1 och ${MAX_DAGAR}, eller "unlimited"`,
-          },
-          { status: 400 }
-        )
-      }
-
-      const succeeded: string[] = []
-      const failed: { id: string; error: string }[] = []
-
-      for (const id of userIds) {
-        try {
-          if (obegransat) {
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            const { error } = await (adminClient.from('profiles') as any)
-              .update({
-                subscription_tier: 'premium',
-                premium_until: null,
-                premium_source: 'admin',
-                updated_at: new Date().toISOString(),
-              })
-              .eq('id', id)
-            if (error) throw new Error(error.message)
-          } else {
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            const resultat = await grantPremiumDays(adminClient as any, {
-              userId: id,
-              days: premiumDays as number,
-              stripeEventId: `admin_${id}_${Date.now()}`,
-              source: 'admin',
-            })
-            if (!resultat.granted) {
-              throw new Error(
-                resultat.reason === 'no_profile'
-                  ? 'Kontot finns inte'
-                  : 'Redan bokförd'
-              )
-            }
-          }
-          succeeded.push(id)
-        } catch (e) {
-          failed.push({
-            id,
-            error: e instanceof Error ? e.message : 'Okänt fel',
-          })
-        }
-      }
-
-      const langd = obegransat
-        ? 'utan slutdatum'
-        : `${premiumDays} ${premiumDays === 1 ? 'dag' : 'dagar'}`
-
-      return NextResponse.json({
-        success: failed.length === 0,
-        action: 'grant_premium',
-        succeeded,
-        failed,
-        message: `${succeeded.length} av ${userIds.length} konton fick premium (${langd}).`,
-      })
-    }
-
-    return NextResponse.json({ error: `Okänd action: ${action}` }, { status: 400 })
-  } catch (error) {
-    console.error('Error in POST /api/admin/users/bulk:', error)
-    return NextResponse.json(
-      {
-        error: error instanceof Error ? error.message : 'Ett oväntat fel uppstod',
-      },
-      { status: 500 }
-    )
+  const v = await vakt(request)
+  if (!v.ok) return v.svar
+  const { ids, dagar } = v.body
+  if (!Array.isArray(ids) || ids.length === 0 || !ids.every((x) => typeof x === 'string' && UUID.test(x))) {
+    return fel(400, 'Markera minst en kund.')
   }
+  const unika = [...new Set(ids as string[])]
+  if (unika.length > MAX_KONTON) return fel(400, `Högst ${MAX_KONTON} kunder åt gången.`)
+  if (unika.includes(v.adminId)) return fel(400, 'Ditt eget konto kan inte vara med.')
+  if (!DAGAR_VAL.includes(dagar as (typeof DAGAR_VAL)[number])) return fel(400, 'Välj 7, 14 eller 30 dagar.')
+
+  const { data, error } = await v.admin
+    .from('profiles')
+    .select('id, stripe_customer_id, subscription_status, subscription_tier, premium_until')
+    .in('id', unika)
+  if (error) return fel(500, 'Kontona kunde inte läsas. Inget har ändrats.')
+
+  const klara: string[] = []
+  const misslyckade: { id: string; fel: string }[] = []
+  const profiler = new Map(((data ?? []) as Record<string, unknown>[]).map((p) => [String(p.id), p]))
+  for (const id of unika) {
+    const profil = profiler.get(id)
+    if (!profil) {
+      misslyckade.push({ id, fel: 'Kontot finns inte' })
+      continue
+    }
+    const nyckel = `${v.nyckel}_${id}`
+    const u = await medLogg(
+      v.admin,
+      { adminId: v.adminId, typ: 'fler_dagar', userId: id, beskrivning: `Gav ${dagar} dagar`, metadata: { dagar: Number(dagar), flera: true }, nyckel },
+      () => geDagar(v.admin, { id, stripeKund: (profil.stripe_customer_id as string | null) ?? null, profil }, Number(dagar), nyckel)
+    )
+    if (u.ok) klara.push(id)
+    else if (u.fel === 'logg') {
+      // Går loggen inte att skriva gäller det alla. Sluta direkt.
+      if (klara.length === 0) return loggFel(u, '')
+      misslyckade.push({ id, fel: 'Loggen gick inte att skriva' })
+    } else misslyckade.push({ id, fel: u.fel === 'dubbel' ? 'Redan gjort' : u.detalj })
+  }
+  if (klara.length) rensaAdminCache()
+  return NextResponse.json({ ok: misslyckade.length === 0, klara, misslyckade })
 }

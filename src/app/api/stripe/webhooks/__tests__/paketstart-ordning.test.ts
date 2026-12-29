@@ -10,6 +10,7 @@ import { medBetaldForstaFaktura } from '@/lib/stripe/invoiceFields'
 const h = vi.hoisted(() => ({
   event: null as any,
   subStatus: 'incomplete' as string,
+  subExtra: {} as Record<string, unknown>,
   profil: null as any,
   onPaketStarted: vi.fn(async () => {}),
   onPaymentReceipt: vi.fn(async () => {}),
@@ -29,6 +30,7 @@ vi.mock('@/lib/stripe/server', () => ({
         cancel_at: null,
         metadata: { planKey: 'all_month', scope: 'allt', kampanj: 'cyber-monday-2026' },
         items: { data: [{ price: { id: 'price_all_month' }, current_period_end: 1767087457 }] },
+        ...h.subExtra,
       }),
     },
   },
@@ -96,6 +98,7 @@ async function skicka() {
 
 beforeEach(() => {
   h.profil = { id: 'u-kop', premium_source: null, paket_started_at: null }
+  h.subExtra = {}
   h.onPaketStarted.mockClear()
   h.onPaymentReceipt.mockClear()
 })
@@ -145,5 +148,29 @@ describe('webhooken när fakturan kommer före subscription.updated', () => {
     expect(h.profil.paket_started_at).toBeNull()
     expect(h.profil.premium_scope).toBeNull()
     expect(h.onPaketStarted).not.toHaveBeenCalled()
+  })
+})
+
+describe('nollfakturan när adminen har gett fler dagar', () => {
+  const noll = () => fakturan({ billing_reason: 'subscription_update', amount_paid: 0 })
+  beforeEach(() => {
+    h.subStatus = 'trialing'
+    h.profil.paket_started_at = '2026-12-01T10:00:00.000Z'
+  })
+
+  it('börjar inte om paketet och skickar inga startmejl, men Premium är kvar', async () => {
+    h.subExtra = { trial_end: 1768000000, metadata: { planKey: 'all_month', scope: 'allt', admin_dagar_till: '1768000000' } }
+    h.event = noll()
+    expect((await skicka()).status).toBe(200)
+    expect(h.profil.paket_started_at).toBe('2026-12-01T10:00:00.000Z')
+    expect(h.profil.subscription_tier).toBe('premium')
+    expect(h.onPaketStarted).not.toHaveBeenCalled()
+  })
+
+  it('ett senare paketbyte räknas som vanligt trots den gamla märkningen', async () => {
+    h.subExtra = { trial_end: 1769000000, metadata: { planKey: 'all_month', scope: 'allt', admin_dagar_till: '1768000000' } }
+    h.event = noll()
+    await skicka()
+    expect(h.onPaketStarted).toHaveBeenCalledTimes(1)
   })
 })

@@ -137,3 +137,24 @@ export function medBetaldForstaFaktura<T extends { status: string }>(subscriptio
   if (!isObj(invoice) || invoice.status !== 'paid' || invoice.billing_reason !== 'subscription_create') return subscription
   return { ...subscription, status: 'active' } as T
 }
+
+/** Nyckeln i prenumerationens metadata när adminen har gett fler dagar. */
+export const ADMIN_DAGAR_META = 'admin_dagar_till'
+
+/**
+ * Nollfakturan Stripe skapar när adminen flyttar nästa dragning. Den är inget
+ * köp: den får inte räknas som en betalning, börja om paketet eller skicka
+ * startmejlen igen. Märkningen måste gälla just den dragning som står nu, så
+ * att ett senare byte av paket räknas som vanligt.
+ */
+export function arAdminDagar(
+  faktura: { billing_reason?: string | null; amount_paid?: number | null },
+  sub: { trial_end?: number | null; metadata?: Record<string, string> | null }
+): boolean {
+  return (
+    faktura.billing_reason === 'subscription_update' &&
+    faktura.amount_paid === 0 &&
+    typeof sub.trial_end === 'number' &&
+    sub.metadata?.[ADMIN_DAGAR_META] === String(sub.trial_end)
+  )
+}
