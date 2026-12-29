@@ -2,7 +2,8 @@
 //
 // Hjälpredans mejl (docs/design/spec-onboarding-2026-09-22.html, sektion 6).
 //
-// Ett mejl om dagen, om nästa föreslagna bricka. Har användaren provat allt
+// Högst två mejl per person om nästa föreslagna bricka, aldrig inom sju dygn
+// från ett annat mejl (lasKomigangVila i runner.ts, 2026-12-30). Har användaren provat allt
 // skickas inget förrän dagen före förnyelsen, då "förnyas i morgon" går ut
 // med siffror som betyder något och två lika synliga val: fortsätt eller
 // avsluta.

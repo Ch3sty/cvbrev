@@ -436,13 +436,51 @@ export async function scheduleWeeklyDigests(
   return result;
 }
 
+/** Högst så här många Kom igång-mejl per person, någonsin. */
+export const MAX_KOMIGANG = 2;
+/** Minsta antal dygn mellan ett Kom igång-mejl och det förra mejlet från oss. */
+export const KOMIGANG_VILA_DAGAR = 7;
+
+/**
+ * Vilka som inte ska få Kom igång i dag. Mejlet gick tidigare varje morgon
+ * tills uppgiften var gjord: 568 mejl till 22 personer på 90 dagar, samma
+ * ämne upp till 30 dagar i rad (mätt 2026-12-30). Null när läsningen
+ * misslyckas: då skickas inget, hellre ett mejl för lite än ett för mycket.
+ */
+async function lasKomigangVila(admin: AnySupabase, userIds: string[], now: Date): Promise<Set<string> | null> {
+  const vila = new Set<string>();
+  if (userIds.length === 0) return vila;
+  // Sju dygn minus en timme: morgonkörningen startar inte på exakt samma sekund.
+  const grans = new Date(now.getTime() - KOMIGANG_VILA_DAGAR * 86400000 + 3600000).toISOString();
+  const [tidigare, nyligen] = await Promise.all([
+    (admin as any)
+      .from('email_log')
+      .select('user_id')
+      .in('user_id', userIds)
+      .like('email_type', `${KOMIGANG_TYPE}_%`)
+      .order('sent_at', { ascending: false })
+      .limit(1000),
+    (admin as any).from('email_log').select('user_id').in('user_id', userIds).gte('sent_at', grans).limit(1000),
+  ]);
+  if (tidigare.error || nyligen.error) {
+    console.error('[komigang] kunde inte läsa mejlloggen:', (tidigare.error ?? nyligen.error).message);
+    return null;
+  }
+  const antal = new Map<string, number>();
+  for (const r of tidigare.data ?? []) antal.set(r.user_id, (antal.get(r.user_id) ?? 0) + 1);
+  for (const [id, n] of antal) if (n >= MAX_KOMIGANG) vila.add(id);
+  for (const r of nyligen.data ?? []) vila.add(r.user_id);
+  return vila;
+}
+
 /**
  * Hjälpredans mejl (docs/design/spec-onboarding-2026-09-22.html, sektion 6).
  *
  * Körs varje morgon och schemalägger till samma körning:
  *
  *   paket_fornyas_<datum>  när nästa dragning ligger inom 36 timmar
- *   komigang_<datum>       annars, ett om dagen om nästa föreslagna bricka
+ *   komigang_<datum>       annars, om nästa föreslagna bricka, högst två per person
+ *                          och aldrig inom sju dygn från ett annat mejl
  *
  * Bara till den som betalar (aktiv prenumeration med scope). Köpdagen
  * hoppas över: köparen såg just välkomstskärmen, och samma förslag i
@@ -473,6 +511,8 @@ export async function scheduleKomIgangMejl(
     console.error('[komigang] kunde inte läsa betalande profiler:', error.message);
     return result;
   }
+
+  const vila = await lasKomigangVila(admin, (rows ?? []).map((r: { id: string }) => r.id), now);
 
   for (const profile of rows ?? []) {
     const scope = profile.premium_scope === 'cv' || profile.premium_scope === 'tester' ? profile.premium_scope : 'allt';
@@ -506,6 +546,8 @@ export async function scheduleKomIgangMejl(
 
     // Ett mejl om dagen: träningsmejlet går före hjälpredans bricka.
     if (traningIdag.has(profile.id)) { result.skipped += 1; continue; }
+
+    if (vila === null || vila.has(profile.id)) { result.skipped += 1; continue; }
 
     await scheduleEmail(admin, profile.id, `${KOMIGANG_TYPE}_${datum}`, now, { scope, planKey });
     result.komigang += 1;
