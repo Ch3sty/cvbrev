@@ -138,8 +138,12 @@ export function manadsbeloppOre(
 }
 
 /**
- * MRR ur en lista prenumerationer. Bara active och trialing raknas: en
- * uppsagd prenumeration som fortfarande loper ut ar inte aterkommande intakt.
+ * MRR ur en lista prenumerationer. Bara active och trialing raknas.
+ *
+ * En uppsagd prenumeration som fortfarande loper ut har statusen active hos
+ * Stripe och RAKNAS MED, tills perioden ar slut. Sa har mrr_ore alltid
+ * raknats, och historiken i admin_daily_metrics far inte brytas. Hur mycket
+ * av talet som ar pa vag bort sager uppsagdDelFranSubscriptions.
  */
 export function mrrOreFranSubscriptions(
   subs: Array<{
@@ -162,6 +166,75 @@ export function mrrOreFranSubscriptions(
     }
   }
   return summa;
+}
+
+/** Falten i en Stripe-prenumeration som avgor om och nar den tar slut. */
+export interface SlutUnderlag {
+  status: string;
+  customer?: string | { id: string } | null;
+  cancel_at?: number | null;
+  cancel_at_period_end?: boolean | null;
+  /** Ligger pa prenumerationen i acacia, pa raderna fran basil. */
+  current_period_end?: number | null;
+  items?: {
+    data?: Array<{
+      quantity?: number | null;
+      price?: Stripe.Price | null;
+      current_period_end?: number | null;
+    }>;
+  };
+}
+
+export interface UppsagdSlut {
+  /** ISO-tid da prenumerationen tar slut. */
+  slutar: string;
+  /** Manadsbeloppet som forsvinner da, i ore. */
+  ore: number;
+  /** Stripe-kunden, sa att flera prenumerationer kan raknas som en kund. */
+  kund: string | null;
+}
+
+export interface UppsagdDel {
+  /** Samma tal som mrrOreFranSubscriptions. */
+  totaltOre: number;
+  uppsagdOre: number;
+  /** Det som ar kvar nar alla uppsagda har slutat, om ingen ny koper. */
+  kvarOre: number;
+  /** Uppsagda, den som slutar forst overst. */
+  slut: UppsagdSlut[];
+}
+
+/** Sekunden da prenumerationen tar slut, null nar den loper vidare. */
+function slutSekund(sub: SlutUnderlag): number | null {
+  if (typeof sub.cancel_at === 'number') return sub.cancel_at;
+  if (!sub.cancel_at_period_end) return null;
+  return sub.current_period_end ?? sub.items?.data?.[0]?.current_period_end ?? null;
+}
+
+/**
+ * Hur mycket av MRR som redan ar uppsagt, och nar det forsvinner.
+ *
+ * Ren funktion. Raknar samma prenumerationer som mrrOreFranSubscriptions, sa
+ * totaltOre ar alltid lika med det tal som skrivs till mrr_ore.
+ */
+export function uppsagdDelFranSubscriptions(subs: SlutUnderlag[]): UppsagdDel {
+  const slut: UppsagdSlut[] = [];
+  let uppsagdOre = 0;
+  for (const sub of subs) {
+    const sekund = slutSekund(sub);
+    if (sekund === null) continue;
+    const ore = mrrOreFranSubscriptions([sub]);
+    if (ore <= 0) continue;
+    uppsagdOre += ore;
+    slut.push({
+      slutar: new Date(sekund * 1000).toISOString(),
+      ore,
+      kund: typeof sub.customer === 'string' ? sub.customer : (sub.customer?.id ?? null),
+    });
+  }
+  slut.sort((a, b) => a.slutar.localeCompare(b.slutar));
+  const totaltOre = mrrOreFranSubscriptions(subs);
+  return { totaltOre, uppsagdOre, kvarOre: totaltOre - uppsagdOre, slut };
 }
 
 // ---------------------------------------------------------------------------
@@ -251,7 +324,7 @@ export function tomPaketkarta(): Record<PaketNyckel, PaketSiffror> {
  * Aktiva och normaliserad MRR per paket ur prenumerationslistan.
  *
  * Bara active och trialing raknas, precis som i mrrOreFranSubscriptions: en
- * uppsagd prenumeration som fortfarande loper ut ar inte aterkommande intakt.
+ * uppsagd prenumeration raknas med tills perioden ar slut.
  * Normaliseringen gar via manadsbeloppOre, sa ett veckopris pa 99 kr blir
  * 99 * 52/12 i manaden, inte 99. Utan den raknar sidan tre veckopaket som
  * mindre an ett manadspaket fast de ar mer.

@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   manadsbeloppOre,
   mrrOreFranSubscriptions,
+  uppsagdDelFranSubscriptions,
   veckansMandag,
   dagStr,
 } from '../collect';
@@ -106,6 +107,42 @@ describe('mrrOreFranSubscriptions', () => {
 
   it('ger noll for en tom lista', () => {
     expect(mrrOreFranSubscriptions([])).toBe(0);
+  });
+});
+
+describe('uppsagdDelFranSubscriptions', () => {
+  const sek = (iso: string) => Date.parse(iso) / 1000;
+  const rad = { data: [{ quantity: 1, price: pris(14900, 'month') }] };
+
+  it('skiljer det uppsagda fran resten och later totalen vara densamma', () => {
+    const subs = [
+      { status: 'active', customer: 'a', items: rad },
+      { status: 'active', customer: 'b', cancel_at_period_end: true, current_period_end: sek('2027-01-14T10:00:00Z'), items: rad },
+      { status: 'active', customer: { id: 'c' }, cancel_at_period_end: true, cancel_at: sek('2027-01-04T10:00:00Z'), items: rad },
+      { status: 'canceled', customer: 'd', cancel_at_period_end: true, current_period_end: sek('2026-12-01T10:00:00Z'), items: rad },
+    ];
+    const d = uppsagdDelFranSubscriptions(subs);
+    expect(d.totaltOre).toBe(mrrOreFranSubscriptions(subs));
+    expect([d.totaltOre, d.uppsagdOre, d.kvarOre]).toEqual([44700, 29800, 14900]);
+    expect(d.slut.map((s) => [s.kund, s.slutar.slice(0, 10)])).toEqual([
+      ['c', '2027-01-04'],
+      ['b', '2027-01-14'],
+    ]);
+  });
+
+  it('laser periodens slut fran raden nar prenumerationen saknar det', () => {
+    const d = uppsagdDelFranSubscriptions([
+      {
+        status: 'active',
+        cancel_at_period_end: true,
+        items: { data: [{ quantity: 1, price: pris(14900, 'month'), current_period_end: sek('2027-01-08T10:00:00Z') }] },
+      },
+    ]);
+    expect(d.slut[0].slutar.slice(0, 10)).toBe('2027-01-08');
+  });
+
+  it('har inget uppsagt nar ingen har sagt upp', () => {
+    expect(uppsagdDelFranSubscriptions([])).toEqual({ totaltOre: 0, uppsagdOre: 0, kvarOre: 0, slut: [] });
   });
 });
 

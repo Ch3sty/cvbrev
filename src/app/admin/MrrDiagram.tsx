@@ -1,74 +1,175 @@
-'use client';
-
 /**
- * Oversiktens enda diagram: 30 dagar MRR och nya betalande.
+ * Översiktens kurva: löpande intäkt per dag, punkten i dag och en streckad
+ * trappa för det som redan är uppsagt.
  *
- * Tva diagram, samma x-axel, staplarna i en lagre ruta direkt under linjen.
- * MRR ar hundratals kronor och nya betalande noll eller ett; i samma skala
- * blir staplarna en osynlig rad pixlar, och AdminChart tar medvetet inte tva
- * y-axlar.
- *
- * Stripe har ingen historisk MRR. Dagarna fore MATSTART.mrr ar backfyllda
- * med ett och samma varde och ritas darfor inte, de blir en gra zon
- * (diagramregeln, spec-admin-tydlighet 2026-09-22). Samma konstant som
- * Intakter, sa sidorna aldrig sager olika datum om samma serie.
- *
- * Orange-fria: ingen enskild serie pa Oversikt fortjanar att vara den
- * framhavda.
+ * Ren SVG på servern, så att den står på plats i första bilden. Två mått,
+ * ett för dator och ett för mobil, för att texten ska ha samma storlek i
+ * båda. Dagar före mätstarten ritas aldrig (vy.ts, kurvSerie).
  */
 
-import AdminChart from '@/components/admin/AdminChart';
-import type { SeriePunkt } from '@/app/api/admin/oversikt/data';
-import { MATSTART, datumKort } from '@/lib/admin/tomt';
+import {
+  datumSmal,
+  datumUt,
+  flyttaDag,
+  dagarMellan,
+  kurvForm,
+  type KurvMatt,
+  type KurvPunkt,
+  type SlutSteg,
+} from '@/app/api/admin/oversikt/vy';
 
 export interface MrrDiagramProps {
-  serie: SeriePunkt[];
+  serie: KurvPunkt[];
+  steg: SlutSteg[];
+  /** Dagen då den sista uppsagda slutar. */
+  horisont: string | null;
+  className?: string;
 }
 
-function formateraDag(varde: string | number): string {
-  return datumKort(String(varde));
-}
+const DATOR: KurvMatt = { bredd: 780, hojd: 300, vanster: 40, hoger: 770, topp: 46, botten: 256 };
+const MOBIL: KurvMatt = { bredd: 350, hojd: 176, vanster: 4, hoger: 344, topp: 26, botten: 140 };
 
-function formateraKronor(varde: number): string {
-  return `${Math.round(varde).toLocaleString('sv-SE')} kr`;
-}
+const kr = (n: number) => `${Math.round(n).toLocaleString('sv-SE')} kr`;
+const RUBRIK = { fontFamily: 'var(--font-display), Inter, system-ui, sans-serif', fontWeight: 700 } as const;
 
-/**
- * Staplarna raknar personer. Nar serien ar noll eller ett satter Recharts
- * brakdelsticks; bara heltalen skrivs ut.
- */
-function formateraHeltal(varde: number): string {
-  return Number.isInteger(varde) ? `${Math.round(varde).toLocaleString('sv-SE')} st` : '';
-}
+function Kurva({ serie, steg, horisont, matt, id, className }: MrrDiagramProps & { matt: KurvMatt; id: string }) {
+  const f = kurvForm(serie, steg, horisont, matt);
+  if (!f) return null;
+  const mobil = matt === MOBIL;
+  const forst = serie[0].dag;
+  const nu = serie[serie.length - 1];
+  const sistaSlut = steg.length ? [...steg].sort((a, b) => a.dag.localeCompare(b.dag))[steg.length - 1].dag : null;
 
-export default function MrrDiagram({ serie }: MrrDiagramProps) {
-  const rader = serie.map((p) => ({ ...p }) as Record<string, string | number | null>);
+  // Etiketterna under axeln. En som skulle krocka med en granne utelämnas.
+  const etiketter: Array<{ x: number; text: string; ankare: 'start' | 'middle' | 'end'; stark?: boolean }> = [];
+  const lagg = (dag: string, text: string, stark = false, fast?: 'end') => {
+    const x = f.x(dag);
+    const ankare = fast ?? (x < matt.vanster + 24 ? 'start' : x > matt.hoger - 24 ? 'end' : 'middle');
+    // På mobil slutar "I dag" vid punkten, så att slutdatumet får plats efter.
+    if (etiketter.every((e) => Math.abs(e.x - x) >= (mobil ? 46 : 58))) etiketter.push({ x, text, ankare, stark });
+  };
+  lagg(forst, datumSmal(forst));
+  if (mobil) lagg(nu.dag, 'I dag', true, 'end');
+  if (horisont && horisont > nu.dag) lagg(horisont, datumSmal(horisont));
+  if (!mobil) {
+    const spann = dagarMellan(forst, nu.dag);
+    if (!horisont) lagg(nu.dag, 'I dag', true);
+    for (const del of [1 / 3, 2 / 3]) {
+      const dag = flyttaDag(forst, Math.round(spann * del));
+      lagg(dag, datumSmal(dag));
+    }
+  }
+
+  const beskrivning =
+    `Löpande intäkt per månad från ${datumUt(forst)} till i dag, ${kr(serie[0].kr)} till ${kr(nu.kr)}.` +
+    (f.slut && sistaSlut ? ` Uppsagt gör att ${kr(f.slut.kr)} är kvar den ${datumUt(sistaSlut)}.` : '');
 
   return (
-    <div className="space-y-2">
-      <AdminChart
-        data={rader}
-        xNyckel="dag"
-        hojd={200}
-        serier={[{ nyckel: 'mrr', namn: 'MRR', typ: 'linje', roll: 'primar' }]}
-        formateraX={formateraDag}
-        formateraY={formateraKronor}
-        yAxisWidth={72}
-        matstart={MATSTART.mrr}
-        matstartText={`mäts från ${datumKort(MATSTART.mrr)}`}
-        tomText="Ingen MRR sedan mätstart."
-      />
+    <svg
+      viewBox={`0 0 ${matt.bredd} ${matt.hojd}`}
+      width={matt.bredd}
+      height={matt.hojd}
+      role="img"
+      aria-label={beskrivning}
+      className={`h-auto w-full ${className ?? ''}`}
+    >
+      <defs>
+        <linearGradient id={`${id}-yta`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style={{ stopColor: 'var(--koppar)', stopOpacity: 0.42 }} />
+          <stop offset="1" style={{ stopColor: 'var(--koppar)', stopOpacity: 0 }} />
+        </linearGradient>
+        <radialGradient id={`${id}-sken`}>
+          <stop offset="0" style={{ stopColor: 'var(--koppar-ljus)', stopOpacity: 0.6 }} />
+          <stop offset="1" style={{ stopColor: 'var(--koppar)', stopOpacity: 0 }} />
+        </radialGradient>
+      </defs>
 
-      <AdminChart
-        data={rader}
-        xNyckel="dag"
-        hojd={120}
-        serier={[{ nyckel: 'nyaBetalande', namn: 'Nya betalande', typ: 'stapel', roll: 'primar' }]}
-        formateraX={formateraDag}
-        formateraY={formateraHeltal}
-        yAxisWidth={56}
-        tomText="0 nya betalande i perioden."
+      {mobil
+        ? null
+        : f.rutnat.map((g) => (
+            <g key={g.y}>
+              <line x1={matt.vanster} x2={matt.hoger} y1={g.y} y2={g.y} style={{ stroke: 'var(--vagg-kant)' }} />
+              <text x={0} y={g.y + 4} fontSize={12} style={{ fill: 'var(--vagg-mjuk)' }}>
+                {g.text}
+              </text>
+            </g>
+          ))}
+
+      <path d={f.yta} fill={`url(#${id}-yta)`} />
+      <path
+        d={f.linje}
+        fill="none"
+        strokeWidth={3}
+        strokeLinejoin="round"
+        strokeLinecap="round"
+        style={{ stroke: 'var(--koppar)' }}
       />
+      {f.prognos ? (
+        <path
+          d={f.prognos}
+          fill="none"
+          strokeWidth={2.5}
+          strokeDasharray="3 6"
+          strokeLinecap="round"
+          style={{ stroke: 'var(--koppar-ljus)' }}
+        />
+      ) : null}
+      <circle cx={f.nu.x} cy={f.nu.y} r={20} fill={`url(#${id}-sken)`} />
+      <circle cx={f.nu.x} cy={f.nu.y} r={mobil ? 5 : 7} style={{ fill: 'var(--koppar)' }} />
+
+      {mobil ? null : (
+        <>
+          <text
+            x={f.nu.x - 12}
+            y={f.nu.y - 16}
+            textAnchor="end"
+            fontSize={16}
+            style={{ ...RUBRIK, fill: 'var(--vagg-ink)' }}
+          >
+            I dag {kr(nu.kr)}
+          </text>
+          {f.slut ? (
+            <text
+              x={f.slut.x}
+              y={f.slut.y + (f.slut.y > matt.botten - 30 ? -12 : 26)}
+              textAnchor="end"
+              fontSize={16}
+              style={{ ...RUBRIK, fill: 'var(--koppar-ljus)' }}
+            >
+              {kr(f.slut.kr)}
+            </text>
+          ) : null}
+        </>
+      )}
+
+      {etiketter.map((e) => (
+        <text
+          key={e.text}
+          x={e.x}
+          y={matt.hojd - 14}
+          textAnchor={e.ankare}
+          fontSize={13}
+          style={{ fill: e.stark ? 'var(--vagg-ink)' : 'var(--vagg-mjuk)' }}
+        >
+          {e.text}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+export default function MrrDiagram({ className, ...p }: MrrDiagramProps) {
+  if (p.serie.length < 2) {
+    return (
+      <div className={`flex h-[176px] items-center lg:h-[270px] ${className ?? ''}`}>
+        <p className="text-sm text-vagg-mjuk">Kurvan ritas när det finns två dagar med siffror från Stripe.</p>
+      </div>
+    );
+  }
+  return (
+    <div className={className}>
+      <Kurva {...p} matt={MOBIL} id="intakt-m" className="lg:hidden" />
+      <Kurva {...p} matt={DATOR} id="intakt-d" className="hidden lg:block" />
     </div>
   );
 }

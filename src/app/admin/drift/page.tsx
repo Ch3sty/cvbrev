@@ -1,399 +1,298 @@
 /**
- * Drift (docs/plan-admin.md avsnitt 4.7).
+ * Drift (skissen 2026-12-29).
  *
- * Fråga 5: fungerar systemet? Fel per rutt, hängande analysjobb, kvot- och
- * betalväggsträffar, AI-kostnad, mejl i kö som misslyckats, och när cronens
- * insamling senast skrev något.
+ * Överst felen per dag, sedan om siffrorna är uppdaterade och vad som har
+ * ändrats i adminen. Detaljerna från den förra driftsidan ligger under: fel
+ * per plats, hängande analyser, AI-kostnad, mejl i kö, insamlingen och det
+ * som inte mäts.
  *
- * Ett driftlarm är en rad, inte ett kort. Högst en warm per vy enligt
- * designsystemet, så det allvarligaste står överst och resten är neutrala
- * rader. Sidan sorterar larmen själv och sätter warm på det som ligger först.
- *
- * Serverkomponent, fem minuters cache. Drift är den enda adminsidan där
- * färskhet går före cache.
- *
- * Spec-admin-tydlighet 2026-09-22, sida 8: "Inga fel" säger sedan när
- * ("0 rader i felloggen sedan den skapades"), insamlingen visar status per
- * delsteg, webhookens senaste bokförda köp står utskrivet så att "inga köp"
- * går att skilja från "webhooken står", och ägarens egna sessioner räknas
- * inte. Inga streck i kort.
+ * Serverkomponent. Allt läses ur Supabase, inget externt anrop. Detaljerna
+ * är cachade fem minuter, felen och loggen läses färska.
  */
 
-import PageHeader from '@/components/shell/PageHeader';
-import SectionCard from '@/components/admin/SectionCard';
-import MetricCard from '@/components/admin/MetricCard';
-import Larmrader from './Larmrader';
+import type { ReactNode } from 'react';
+import AdminVagg from '@/components/admin/ny/AdminVagg';
+import PeriodVal from '@/components/admin/ny/PeriodVal';
+import Golv from '@/components/rum/Golv';
+import LyftKort from '@/components/rum/LyftKort';
+import Felremsa from '@/components/admin/drift/Felremsa';
+import Statusrutor from '@/components/admin/drift/Statusrutor';
+import Atgardslista from '@/components/admin/drift/Atgardslista';
+import Sektion from '@/components/admin/drift/Sektion';
+import { svenskDag } from '@/app/api/admin/oversikt/sedanIgar';
 import { hamtaDriftData, HANGANDE_MINUTER, type DriftData } from './data';
+import { hamtaFel, hamtaLogg } from './periodData';
+import {
+  PERIODER,
+  felPerDag,
+  felPerPlats,
+  felRubrik,
+  periodFranSok,
+  statusRubrik,
+  statusrutor,
+} from './period';
 import { kopText } from './status';
 import { MATSTART, tidKort } from '@/lib/admin/tomt';
 
 export const dynamic = 'force-dynamic';
 
-const tal = (n: number | null | undefined) =>
-  typeof n === 'number' ? n.toLocaleString('sv-SE') : 'mäts inte';
+/** Så många åtgärder visas. Filen innehåller fler. */
+const LOGGRADER = 20;
+
+const tal = (n: number) => n.toLocaleString('sv-SE');
 
 const kronor = (n: number) =>
-  `${n.toLocaleString('sv-SE', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })} kr`;
+  `${n.toLocaleString('sv-SE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kr`;
 
 /** "22 sep kl. 19.48" i svensk tid, oavsett serverns tidszon. */
-function klockslag(iso: string | null): string {
-  if (!iso) return 'aldrig';
-  return tidKort(iso);
-}
+const tid = (iso: string | null) => (iso ? tidKort(iso) : 'aldrig');
 
-/**
- * Felloggens tomma tillstånd: noll med sedan när. Tabellen har aldrig haft
- * en rad, eller så står det när den senaste kom.
- */
-function felloggText(d: DriftData): string {
-  const insamling = `Senaste insamling ${klockslag(d.cron.senasteInsamling)}.`;
-  if (d.fellogg.raderTotalt === 0) {
-    return `0 rader i felloggen sedan den skapades. ${insamling}`;
-  }
-  return `0 fel senaste dygnet, senaste fel ${klockslag(d.fellogg.senaste)}. ${insamling}`;
-}
-
-/**
- * En varaktighet i minuter, skriven i den enhet som går att läsa.
- *
- * Ett jobb som hängt sedan november 2025 är 451 405 minuter gammalt, och det
- * talet säger ingenting. Över ett dygn skrivs det i dygn.
- */
+/** Över två dygn skrivs tiden i dygn: 451 405 minuter säger ingenting. */
 function varaktighet(minuter: number): string {
   if (minuter < 90) return `${tal(minuter)} min`;
   const timmar = Math.floor(minuter / 60);
-  if (timmar < 48) return `${tal(timmar)} h`;
+  if (timmar < 48) return `${tal(timmar)} timmar`;
   return `${tal(Math.floor(timmar / 24))} dygn`;
 }
 
-function sedan(iso: string | null): string {
-  if (!iso) return 'aldrig';
-  const minuter = Math.floor((Date.now() - new Date(iso).getTime()) / 60_000);
-  if (minuter < 1) return 'nyss';
-  if (minuter < 60) return `för ${minuter} min sedan`;
-  const timmar = Math.floor(minuter / 60);
-  if (timmar < 24) return `för ${timmar} h sedan`;
-  return `för ${Math.floor(timmar / 24)} dygn sedan`;
+/** Det som står still just nu. Källorna och felen har sina egna platser. */
+function star(d: DriftData): string[] {
+  const ut: string[] = [];
+  if (d.hangande.length) {
+    ut.push(
+      `${d.hangande.length} ${d.hangande.length === 1 ? 'CV-analys hänger' : 'CV-analyser hänger'}, den äldsta i ${varaktighet(d.hangande[0].minuter)}.`
+    );
+  }
+  if (d.misslyckadeJobb) {
+    ut.push(
+      `${tal(d.misslyckadeJobb)} ${d.misslyckadeJobb === 1 ? 'CV-analys' : 'CV-analyser'} misslyckades det senaste dygnet.`
+    );
+  }
+  if (d.mejlKo.length) ut.push(`${tal(d.mejlKo.length)} mejl i kön har misslyckats minst en gång.`);
+  return ut;
 }
 
-/** Ett larm, innan tonen är satt. Ordningen i listan är allvarlighetsgraden. */
-interface Larm {
-  text: string;
-  allvarligt: boolean;
+const TH = 'px-4 py-3 font-medium lg:px-6';
+const TD = 'px-4 py-3 lg:px-6';
+
+function Tom({ children }: { children: ReactNode }) {
+  return <p className="px-4 py-4 text-sm text-ink-2 lg:px-6">{children}</p>;
 }
 
-function byggLarm(d: DriftData): Larm[] {
-  const larm: Larm[] = [];
-
-  if (d.felTotalt > 0) {
-    larm.push({
-      text: `${tal(d.felTotalt)} fel senaste dygnet, över ${d.fel.length} ${
-        d.fel.length === 1 ? 'rutt' : 'rutter'
-      }`,
-      allvarligt: true,
-    });
-  }
-
-  if (d.hangande.length > 0) {
-    const aldst = d.hangande[0];
-    larm.push({
-      text: `${d.hangande.length} analysjobb hänger, äldsta i ${varaktighet(
-        aldst.minuter
-      )}`,
-      allvarligt: true,
-    });
-  }
-
-  if (d.misslyckadeJobb > 0) {
-    larm.push({
-      text: `${tal(d.misslyckadeJobb)} analysjobb misslyckades senaste dygnet`,
-      allvarligt: true,
-    });
-  }
-
-  if (d.mejlKo.length > 0) {
-    larm.push({
-      text: `${tal(d.mejlKo.length)} mejl i kön har misslyckats minst en gång`,
-      allvarligt: true,
-    });
-  }
-
-  if (d.cron.timmarSedan !== null && d.cron.timmarSedan > 26) {
-    larm.push({
-      text: `Insamlingen har inte kört på ${tal(d.cron.timmarSedan)} timmar`,
-      allvarligt: true,
-    });
-  }
-
-  const delstegFel = d.delsteg.filter((s) => !s.ok);
-  if (delstegFel.length > 0) {
-    larm.push({
-      text: `Insamlingen: ${delstegFel.map((s) => s.namn).join(', ')} har inte skrivit sitt tal`,
-      allvarligt: true,
-    });
-  }
-
-  if (!larm.length) {
-    larm.push({ text: felloggText(d), allvarligt: false });
-  }
-
-  return larm;
+function Tabell({ huvud, children }: { huvud: Array<[string, boolean?]>; children: ReactNode }) {
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full min-w-[560px] text-sm">
+        <thead>
+          <tr className="border-b border-kant text-left text-ink-3">
+            {huvud.map(([h, hoger]) => (
+              <th key={h} scope="col" className={`${TH} ${hoger ? 'text-right' : ''}`}>
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-kant">{children}</tbody>
+      </table>
+    </div>
+  );
 }
 
-export default async function AdminDriftPage() {
-  const d = await hamtaDriftData();
-  const larm = byggLarm(d);
+function Uppgift({ namn, varde, not }: { namn: string; varde?: ReactNode; not?: ReactNode }) {
+  return (
+    <li className="px-4 py-3 lg:px-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <span className="text-sm font-medium text-ink-1">{namn}</span>
+        {varde !== undefined ? <span className="text-sm text-ink-1">{varde}</span> : null}
+      </div>
+      {not ? <p className="mt-1 max-w-[80ch] text-sm leading-5 text-ink-2">{not}</p> : null}
+    </li>
+  );
+}
+
+const DELSTEG: Record<string, string> = {
+  Stripe: 'Stripe',
+  GSC: 'Google',
+  PostHog: 'Besök',
+  Supabase: 'Konton och tester',
+};
+
+export default async function AdminDriftPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const dagar = periodFranSok((await searchParams).period);
+  const [d, fel, logg] = await Promise.all([hamtaDriftData(), hamtaFel(dagar), hamtaLogg(LOGGRADER)]);
+
+  const idag = svenskDag(Date.now());
+  const perDag = felPerDag(fel ?? [], idag, dagar);
+  const antal = perDag.reduce((s, x) => s + x.antal, 0);
+  const plats = felPerPlats((fel ?? []).filter((f) => svenskDag(f.tid) >= perDag[0].dag));
+  const rutor = statusrutor(d.delsteg, d.cron.senasteInsamling, idag);
+  const stillastaende = star(d);
 
   return (
-    <div className="space-y-8">
-      <PageHeader
-        title="Drift"
-        description="Fel, hängande jobb, kvotträffar och AI-kostnad, senaste dygnet."
-      />
+    <>
+      <AdminVagg namn="Drift">
+        <div className="flex flex-col gap-4 pt-3 lg:flex-row lg:items-end lg:justify-between">
+          <h1 className="text-h1 text-vagg-ink">{fel ? felRubrik(antal, dagar) : 'Felloggen gick inte att läsa'}</h1>
+          <PeriodVal
+            val={PERIODER.map((p) => ({ etikett: `${p} d`, href: `/admin/drift?period=${p}`, vald: p === dagar }))}
+          />
+        </div>
+        <div className="pb-4 pt-5">
+          {fel ? (
+            <Felremsa dagar={perDag} />
+          ) : (
+            <p className="flex h-[128px] items-center text-sm text-vagg-mjuk">
+              Databasen svarade inte. Ladda om sidan om en stund.
+            </p>
+          )}
+        </div>
+      </AdminVagg>
 
-      <section className="space-y-2" aria-label="Driftläge">
-        <Larmrader larm={larm} />
-        <p className="px-3 text-meta text-ink-3">
-          Hämtad {klockslag(d.hamtad)}. Cache fem minuter. Adminkontot och
-          testkontona räknas inte
-          {d.undantagnaFel > 0
-            ? `, ${tal(d.undantagnaFel)} fel från deras sessioner är borträknade`
-            : ''}
-          .
-        </p>
-      </section>
+      <Golv lyft>
+        <LyftKort
+          label="Siffrornas läge"
+          titel={statusRubrik(rutor, d.cron.timmarSedan)}
+          className="lg:!p-6"
+        >
+          <Statusrutor rutor={rutor} />
+          {stillastaende.length ? (
+            <ul className="mt-4 space-y-1.5 border-t border-kant pt-4">
+              {stillastaende.map((t) => (
+                <li key={t} className="text-[15px] font-medium text-fel">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </LyftKort>
 
-      <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <MetricCard
-          etikett="Fel senaste dygnet"
-          varde={tal(d.felTotalt)}
-          inverterad
-          jamforelse="admin_error_log"
-        />
-        <MetricCard
-          etikett="Hängande analysjobb"
-          varde={tal(d.hangande.length)}
-          inverterad
-          jamforelse={`processing äldre än ${HANGANDE_MINUTER} min`}
-        />
-        <MetricCard
-          etikett="Kvotträffar"
-          varde={tal(d.kvottraffar)}
-          jamforelse={
-            d.kvotSenast
-              ? `senast ${sedan(d.kvotSenast)}`
-              : `0 senaste dygnet, senaste ${klockslag(d.kvotSenastNagonsin)}`
-          }
-        />
-        <MetricCard
-          etikett="AI-kostnad, dygn"
-          varde={kronor(d.aiKostnadTotalSek)}
-          inverterad
-          jamforelse="ai_usage_costs"
-        />
-      </section>
+        <Atgardslista {...logg} />
 
-      <SectionCard
-        rubrik="Fel per rutt"
-        action={<span className="text-meta text-ink-3">senaste dygnet</span>}
-        naken
-      >
-        {d.fel.length ? (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[640px] text-sm">
-              <thead>
-                <tr className="border-b border-kant text-left text-sm font-medium text-ink-3">
-                  <th className="px-4 py-3 font-medium">Rutt</th>
-                  <th className="px-4 py-3 font-medium">Källa</th>
-                  <th className="px-4 py-3 text-right font-medium">Antal</th>
-                  <th className="px-4 py-3 font-medium">Senaste</th>
-                  <th className="px-4 py-3 font-medium">Meddelande</th>
+        <h2 className="pt-3 text-kort-t text-ink-1">Detaljer</h2>
+
+        <Sektion rubrik="Fel per plats" rad={`Senaste ${dagar} dagarna`}>
+          {plats.length ? (
+            <Tabell huvud={[['Plats'], ['Antal', true], ['Senast'], ['Meddelande']]}>
+              {plats.map((f) => (
+                <tr key={`${f.plats}${f.kalla}`}>
+                  <td className={`${TD} text-ink-1`}>{f.plats}</td>
+                  <td className={`${TD} text-right text-ink-1`}>{tal(f.antal)}</td>
+                  <td className={`${TD} whitespace-nowrap text-ink-2`}>{tid(f.senaste)}</td>
+                  <td className={`${TD} max-w-[420px] break-words text-ink-2`}>{f.meddelande}</td>
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-kant">
-                {d.fel.map((f) => (
-                  <tr key={f.rutt}>
-                    <td className="px-4 py-3 text-ink-1">{f.rutt}</td>
-                    <td className="px-4 py-3 text-ink-2">{f.kalla}</td>
-                    <td className="px-4 py-3 text-right tabular-nums text-ink-1">
-                      {tal(f.antal)}
-                    </td>
-                    <td className="px-4 py-3 text-meta text-ink-3">
-                      {klockslag(f.senaste)}
-                    </td>
-                    <td className="max-w-[280px] truncate px-4 py-3 text-ink-2">
-                      {f.meddelande}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : (
-          <p className="px-4 py-4 text-sm text-ink-2">{felloggText(d)}</p>
-        )}
-      </SectionCard>
+              ))}
+            </Tabell>
+          ) : (
+            <Tom>
+              {!fel
+                ? 'Felloggen gick inte att läsa.'
+                : d.fellogg.senaste
+                  ? `Inga fel under perioden. Det senaste kom ${tid(d.fellogg.senaste)}.`
+                  : 'Inga fel sedan loggen skapades.'}
+            </Tom>
+          )}
+          {d.undantagnaFel > 0 ? (
+            <p className="border-t border-kant px-4 py-3 text-sm text-ink-2 lg:px-6">
+              {tal(d.undantagnaFel)} fel det senaste dygnet kom från dina egna konton och testkonton. De räknas inte.
+            </p>
+          ) : null}
+        </Sektion>
 
-      <SectionCard
-        rubrik="Hängande analysjobb"
-        action={
-          <span className="text-meta text-ink-3">
-            processing äldre än {HANGANDE_MINUTER} min
-          </span>
-        }
-        naken
-      >
-        {d.hangande.length ? (
-          <ul className="divide-y divide-kant">
-            {d.hangande.map((j) => (
-              <li
-                key={j.id}
-                className="flex items-baseline justify-between gap-4 px-4 py-3"
-              >
-                <span className="min-w-0">
-                  <span className="block truncate text-sm text-ink-1">
-                    {j.namn ?? j.id}
-                  </span>
-                  <span className="block text-meta text-ink-3">
-                    startad {klockslag(j.startad)}
-                  </span>
-                </span>
-                <span className="shrink-0 text-sm tabular-nums text-ink-2">
-                  {varaktighet(j.minuter)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="px-4 py-4 text-sm text-ink-2">
-            0 hängande jobb just nu.
-          </p>
-        )}
-      </SectionCard>
+        <Sektion rubrik="CV-analyser som hänger" rad={`Har pågått i mer än ${HANGANDE_MINUTER} minuter`}>
+          {d.hangande.length ? (
+            <ul className="divide-y divide-kant">
+              {d.hangande.map((j) => (
+                <Uppgift
+                  key={j.id}
+                  namn={`Analys ${j.id.slice(0, 8)}`}
+                  varde={varaktighet(j.minuter)}
+                  not={`Startade ${tid(j.startad)}`}
+                />
+              ))}
+            </ul>
+          ) : (
+            <Tom>Ingen analys hänger just nu.</Tom>
+          )}
+        </Sektion>
 
-      <SectionCard rubrik="AI-kostnad per funktion" naken>
-        {d.aiKostnad.length ? (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[520px] text-sm">
-              <thead>
-                <tr className="border-b border-kant text-left text-sm font-medium text-ink-3">
-                  <th className="px-4 py-3 font-medium">Funktion</th>
-                  <th className="px-4 py-3 text-right font-medium">Anrop</th>
-                  <th className="px-4 py-3 text-right font-medium">Kostnad</th>
-                  <th className="px-4 py-3 text-right font-medium">Senast</th>
+        <Sektion rubrik="AI-kostnad" rad={`${kronor(d.aiKostnadTotalSek)} det senaste dygnet`}>
+          {d.aiKostnad.length ? (
+            <Tabell huvud={[['Funktion'], ['Anrop', true], ['Kostnad', true], ['Senast', true]]}>
+              {d.aiKostnad.map((k) => (
+                <tr key={k.funktion}>
+                  <td className={`${TD} text-ink-1`}>{k.funktion}</td>
+                  <td className={`${TD} text-right text-ink-1`}>{tal(k.anrop)}</td>
+                  <td className={`${TD} whitespace-nowrap text-right text-ink-1`}>{kronor(k.sek)}</td>
+                  <td className={`${TD} whitespace-nowrap text-right text-ink-2`}>{tid(k.senast)}</td>
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-kant">
-                {d.aiKostnad.map((k) => (
-                  <tr key={k.funktion}>
-                    <td className="px-4 py-3 text-ink-1">{k.funktion}</td>
-                    <td className="px-4 py-3 text-right tabular-nums text-ink-1">
-                      {tal(k.anrop)}
-                    </td>
-                    <td className="px-4 py-3 text-right tabular-nums text-ink-1">
-                      {kronor(k.sek)}
-                    </td>
-                    <td className="px-4 py-3 text-right text-meta text-ink-3">
-                      {sedan(k.senast)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : (
-          <p className="px-4 py-4 text-sm text-ink-2">
-            0 AI-anrop senaste dygnet.
-          </p>
-        )}
-        <p className="border-t border-kant px-4 py-3 text-meta text-ink-3">
-          {d.aiKostnadNot}
-        </p>
-      </SectionCard>
+              ))}
+            </Tabell>
+          ) : (
+            <Tom>Inga AI-anrop det senaste dygnet.</Tom>
+          )}
+        </Sektion>
 
-      <SectionCard rubrik="Mejl i kö som misslyckats" naken>
-        {d.mejlKo.length ? (
+        <Sektion rubrik="Mejl som inte gått iväg">
+          {d.mejlKo.length ? (
+            <ul className="divide-y divide-kant">
+              {d.mejlKo.map((m) => (
+                <Uppgift
+                  key={m.id}
+                  namn={m.typ}
+                  varde={`${tal(m.forsok)} försök`}
+                  not={`${m.fel ? `${m.fel}. ` : ''}Skulle skickas ${tid(m.skickasEfter)}.`}
+                />
+              ))}
+            </ul>
+          ) : (
+            <Tom>Inga misslyckade mejl i kön.</Tom>
+          )}
+        </Sektion>
+
+        <Sektion rubrik="Insamlingen" rad={`Senast ${tid(d.cron.senasteInsamling)}`}>
           <ul className="divide-y divide-kant">
-            {d.mejlKo.map((m) => (
-              <li key={m.id} className="px-4 py-3">
-                <div className="flex items-baseline justify-between gap-4">
-                  <span className="truncate text-sm text-ink-1">{m.typ}</span>
-                  <span className="shrink-0 text-meta tabular-nums text-ink-3">
-                    {tal(m.forsok)} försök · {klockslag(m.skickasEfter)}
-                  </span>
-                </div>
-                {m.fel ? (
-                  <p className="mt-1 truncate text-meta text-ink-2">{m.fel}</p>
-                ) : null}
-              </li>
+            {d.delsteg.map((s) => (
+              <Uppgift
+                key={s.namn}
+                namn={DELSTEG[s.namn] ?? s.namn}
+                varde={
+                  <span className={`font-semibold ${s.ok ? 'text-positiv' : 'text-fel'}`}>{s.ok ? 'I tid' : 'Saknas'}</span>
+                }
+                not={s.text}
+              />
             ))}
+            <Uppgift
+              namn="Köp från Stripe till kontot"
+              not={`${kopText(d.senasteKop, MATSTART.paket)} Förnyelser syns inte här.`}
+            />
+            <Uppgift
+              namn="Stopp vid gratiskvoten"
+              varde={`${tal(d.kvottraffar)} det senaste dygnet`}
+              not={`Senast ${tid(d.kvotSenast ?? d.kvotSenastNagonsin)}.`}
+            />
+            <Uppgift
+              namn="Schema"
+              not="Körs varje natt vid midnatt och samlar gårdagen. Prissynken går också klockan sex på morgonen."
+            />
           </ul>
-        ) : (
-          <p className="px-4 py-4 text-sm text-ink-2">
-            0 misslyckade mejl i kön just nu.
-          </p>
-        )}
-      </SectionCard>
+        </Sektion>
 
-      <SectionCard rubrik="Insamling och cron" naken>
-        <ul className="divide-y divide-kant">
-          <li className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3">
-            <span className="text-sm text-ink-1">Senaste insamling</span>
-            <span className="text-sm tabular-nums text-ink-2">
-              {klockslag(d.cron.senasteInsamling)} ({sedan(d.cron.senasteInsamling)})
-            </span>
-          </li>
-          {d.delsteg.map((s) => (
-            <li key={s.namn} className="px-4 py-3">
-              <div className="flex items-baseline justify-between gap-4">
-                <span className="text-sm text-ink-1">{s.namn}</span>
-                <span
-                  className={`shrink-0 text-sm ${s.ok ? 'text-positiv' : 'text-varning'}`}
-                >
-                  {s.ok ? 'i tid' : 'saknas'}
-                </span>
-              </div>
-              <p className="mt-1 text-meta text-ink-3">{s.text}</p>
-            </li>
-          ))}
-          <li className="px-4 py-3">
-            <p className="text-sm text-ink-1">Stripe-webhooken</p>
-            <p className="mt-1 text-meta text-ink-3">
-              {kopText(d.senasteKop, MATSTART.paket)} Läst ur premium_grants
-              och profiles.paket_started_at, alltså vad webhooken skrev.
-              Förnyelser syns inte här.
-            </p>
-          </li>
-          <li className="px-4 py-3">
-            <p className="text-sm text-ink-1">Schema</p>
-            <p className="mt-1 text-meta text-ink-3">
-              /api/cron/pricing-sync körs 00:00 och 06:00. Insamlingen ligger i
-              midnattsslotten och samlar gårdagen. Båda Vercel-crons är
-              upptagna, en tredje går inte att lägga till.
-            </p>
-          </li>
-        </ul>
-      </SectionCard>
+        <Sektion rubrik="Mäts inte">
+          <ul className="divide-y divide-kant">
+            <Uppgift namn="Betalväggen" not={d.betalvaggNot} />
+            <Uppgift namn="Utloggningar när sessionen gått ut" not={d.tokenRevokedNot} />
+          </ul>
+        </Sektion>
 
-      <SectionCard rubrik="Mäts inte" naken>
-        <ul className="divide-y divide-kant">
-          <li className="px-4 py-3">
-            <p className="text-kort text-ink-1">Betalväggsträffar</p>
-            <p className="mt-1 text-sm leading-[22px] text-ink-2">
-              {d.betalvaggNot}
-            </p>
-          </li>
-          <li className="px-4 py-3">
-            <p className="text-kort text-ink-1">token_revoked</p>
-            <p className="mt-1 text-sm leading-[22px] text-ink-2">
-              {d.tokenRevokedNot}
-            </p>
-          </li>
-        </ul>
-      </SectionCard>
-    </div>
+        <p className="text-sm text-ink-2">
+          Detaljerna hämtades {tid(d.hamtad)} och uppdateras var femte minut. Dina egna konton och testkonton räknas
+          inte.
+        </p>
+      </Golv>
+    </>
   );
 }

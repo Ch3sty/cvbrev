@@ -503,7 +503,8 @@ export const hamtaDriftData = unstable_cache(
     };
   },
   // v2: formen fick fellogg, delsteg, senasteKop och undantag 2026-09-22.
-  ['admin-drift-v2'],
+  // v3: delsteg fick dag 2026-12-29.
+  ['admin-drift-v3'],
   { revalidate: DRIFT_CACHE_SEKUNDER, tags: ['admin-drift'] }
 );
 

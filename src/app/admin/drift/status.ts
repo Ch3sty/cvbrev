@@ -30,6 +30,8 @@ export interface DelstegStatus {
   namn: 'Stripe' | 'GSC' | 'PostHog' | 'Supabase';
   ok: boolean;
   text: string;
+  /** Senaste dagen med siffror, YYYY-MM-DD. */
+  dag: string | null;
 }
 
 function dagarMellan(fran: string, till: string): number {
@@ -54,24 +56,26 @@ export function delstegStatus(
       namn,
       ok: false,
       text,
+      dag: null,
     }));
   }
   const dag = datumKort(senaste.dag);
 
   const stripe: DelstegStatus =
     senaste.mrr_ore !== null
-      ? { namn: 'Stripe', ok: true, text: `MRR skriven för ${dag}.` }
-      : { namn: 'Stripe', ok: false, text: `MRR saknas på raden för ${dag}.` };
+      ? { namn: 'Stripe', ok: true, text: `MRR skriven för ${dag}.`, dag: senaste.dag }
+      : { namn: 'Stripe', ok: false, text: `MRR saknas på raden för ${dag}.`, dag: rader.find((r) => r.mrr_ore !== null)?.dag ?? null };
 
   const gscDag = rader.find((r) => r.gsc_clicks !== null)?.dag ?? null;
   let gsc: DelstegStatus;
   if (!gscDag) {
-    gsc = { namn: 'GSC', ok: false, text: `Ingen dag med klick bland de ${rader.length} senaste raderna.` };
+    gsc = { namn: 'GSC', ok: false, text: `Ingen dag med klick bland de ${rader.length} senaste raderna.`, dag: null };
   } else {
     const efter = Math.max(0, dagarMellan(gscDag, idag));
     const normalt = efter <= GSC_NORMAL_EFTERSLAP_DAGAR;
     gsc = {
       namn: 'GSC',
+      dag: gscDag,
       ok: normalt,
       text: `Senaste dag med klick ${datumKort(gscDag)}, Google ligger ${efter} ${
         efter === 1 ? 'dag' : 'dagar'
@@ -84,6 +88,7 @@ export function delstegStatus(
   const posthog: DelstegStatus = {
     namn: 'PostHog',
     ok: posthogOk,
+    dag: samladDag,
     text: samladDag
       ? `Köpflödet samlat för ${datumKort(samladDag)}.`
       : 'Köpflödet har aldrig samlats in.',
@@ -91,8 +96,8 @@ export function delstegStatus(
 
   const supabase: DelstegStatus =
     senaste.new_accounts !== null
-      ? { namn: 'Supabase', ok: true, text: `Nya konton skrivna för ${dag}.` }
-      : { namn: 'Supabase', ok: false, text: `Nya konton saknas på raden för ${dag}.` };
+      ? { namn: 'Supabase', ok: true, text: `Nya konton skrivna för ${dag}.`, dag: senaste.dag }
+      : { namn: 'Supabase', ok: false, text: `Nya konton saknas på raden för ${dag}.`, dag: rader.find((r) => r.new_accounts !== null)?.dag ?? null };
 
   return [stripe, gsc, posthog, supabase];
 }
