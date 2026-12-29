@@ -1,0 +1,25 @@
+{
+ "LANK_BORTA": [
+  {
+   "path": "/artiklar/personligt-brev-utbildning",
+   "lank": "#ladda-ned-vart-fardiga-exempel--personligt-brev-for-utbildning",
+   "datum": "2026-12-29",
+   "skal": "Länkrättelsen 4d2212a56, docs/rapporter/internlankning-omtag-2026-12-29.md avsnitt 1 (fel utanför omtaget): hopplänken hade två bindestreck och träffade inget id. Den rättade adressen #ladda-ned-vart-fardiga-exempel-personligt-brev-for-utbildning står i stället. Inget villkor i övningskortets plan berörs."
+  },
+  {
+   "path": "/artiklar/shl-test",
+   "lank": "/artiklar/matrigma-test",
+   "datum": "2026-12-29",
+   "skal": "Länkrättelsen 4d2212a56, F8 i docs/rapporter/internlankning-omtag-2026-12-29.md: taggen logiktest på logiskt-test-figurer gör att Läs vidare på shl-test väljer logiskt-test-figurer i stället för matrigma-test. Länken låg i Läs vidare, inte i brödtexten. Inget villkor i övningskortets plan (V1 till V20) berörs; shl-test är våg B där MDX är orörd."
+  }
+ ],
+ "RUBRIK_BYTT": [
+  {
+   "path": "/verktyg/rekryteringstester",
+   "fore": "h3 Personlighetstest",
+   "efter": "h3 Personlighetstest vid rekrytering",
+   "datum": "2026-12-29",
+   "skal": "Länkrättelsen 4d2212a56, B1 i docs/rapporter/internlankning-omtag-2026-12-29.md: ankarregeln 3.4 i plan v3, guidekortets rubrik bär inte verktygets ord. Samma kort och samma adress. Övningskortets V13 (hubben har ett enda id=\"prova\") är oberörd."
+  }
+ ]
+}

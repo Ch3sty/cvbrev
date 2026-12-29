@@ -5865,3 +5865,163 @@ html[data-flow-active='true'] .cv3-remsa { display: none; }
 .pers-res .pers-delat-url { text-align: center; }
 .pers-res .pers-delat-fot { padding: 0 6px; }
 @media (min-width: 768px) { .pers-res .pers-delat-h1 { font-size: 48px; } .pers-delat-vagg { padding-top: 48px; } }
+
+/* =============================================================================
+   Övningskortet (docs/rapporter/uppgiftsvisning-gemensam-plan-2026-12-29.md,
+   skisserna i docs/design/skiss-uppgiftsvisning-2026-12-29/, spec.md).
+   En exempeluppgift i testartiklarna som en liten kopia av provet: provets
+   bräde, lucka, klossar och dom i en ram. Bara nya klasser under .ov; provets
+   delade .sess-*-klasser används men ändras inte (V12). Tokens ur .prov-rum
+   och --sess-*. Facit i luckan visas med CSS när kortet har data-facit eller
+   när lösningen är öppen. Inga rutor byter storlek (CLS 0).
+   ============================================================================= */
+.ov { margin: 22px 0 26px; background: var(--papper); color: var(--ink-1); border: 2px solid var(--sess-kant); border-radius: 24px; box-shadow: 0 5px 0 var(--sess-kant); overflow: hidden; }
+.ov + .ov { margin-top: 34px; }
+
+/* Toppen: "Uppgift 2 av 10" och nivån som CSS-innehåll (V18), piparna. */
+.ov-topp { height: 44px; background: var(--ton); color: var(--ton-ink); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; }
+.ov-nr::before { content: "Uppgift " attr(data-nr) " av " attr(data-av); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.ov-niva { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; line-height: 16px; font-weight: 600; }
+.ov-niva[data-niva]::before { content: attr(data-niva); }
+.ov-pips { display: inline-flex; gap: 3px; }
+.ov-pips i { display: block; width: 14px; height: 8px; border-radius: 3px; background: var(--papper); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ton-ink) 35%, var(--ton)); }
+.ov-pips i[data-pa] { background: var(--ton-ink); box-shadow: none; }
+
+.ov-kropp { padding: 14px; }
+
+/* Brädet: provets .sess-brade, tätare i kortet. */
+.ov-brade { display: grid; gap: 7px; padding: 9px; border-radius: 20px; margin: 0; list-style: none; }
+.ov-brade[data-kol="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ov-brade[data-kol="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 240px; margin-inline: auto; }
+.ov-brade[data-kol="serie"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ov .ov-ruta { border-radius: 13px; box-shadow: inset 0 -4px 0 var(--sess-ruta-kant); }
+.ov .ov-ruta > svg { width: 82%; height: 82%; margin-top: -3px; display: block; }
+.ov .ov-lucka { border-radius: 13px; font-size: 32px; transition: background-color 160ms ease-out, border-color 160ms ease-out, box-shadow 160ms ease-out; }
+.ov-facit { display: none; }
+.ov:is([data-facit], :has(details[open])) .ov-lucka { border-color: transparent; background: var(--sess-ratt-yta); box-shadow: inset 0 -4px 0 var(--sess-ratt-kant), 0 0 0 4px var(--sess-ratt); animation: sess-pop 380ms cubic-bezier(.2, .8, .2, 1) 100ms both; }
+.ov:is([data-facit], :has(details[open])) .ov-fragetecken { display: none; }
+.ov:is([data-facit], :has(details[open])) .ov-facit { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; }
+.ov-facit > svg { width: 82%; height: 82%; margin-top: -3px; display: block; }
+
+/* Omtagets SVG:er (omtag-exempel.json) i provets figurfärg. Datan ändras inte. */
+.ov svg [stroke="#1C1917"], .ov svg [stroke="#020617"] { stroke: var(--sess-figur); }
+.ov svg [fill="#1C1917"], .ov svg [fill="#020617"] { fill: var(--sess-figur); }
+.ov svg [fill="#A8A29E"], .ov svg [fill="#CBD5E1"] { fill: var(--sess-figur-gra); }
+.ov svg [stroke="#A8A29E"], .ov svg [stroke="#CBD5E1"] { stroke: var(--sess-figur-gra); }
+.ov svg [fill="#64748B"] { fill: var(--sess-figur-ram); }
+.ov svg [stroke="#64748B"] { stroke: var(--sess-figur-ram); }
+.ov svg [stroke-width="3"] { stroke-width: 4; }
+.ov svg [stroke-width="2.5"] { stroke-width: 3.2; }
+
+/* Talserien: brickor med siffror, luckan sist. Texten har kommatecknen (V3). */
+.ov-talbrade { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ov-talruta { background: var(--sess-ruta); border-radius: 12px; box-shadow: inset 0 -4px 0 var(--sess-ruta-kant); height: 60px; display: flex; align-items: center; justify-content: center; font: 800 25px/1 var(--font-sess-display); color: var(--sess-figur); padding-bottom: 3px; letter-spacing: -.01em; }
+.ov .ov-tallucka { aspect-ratio: auto; height: 60px; font-size: 28px; }
+.ov-tallucka .ov-facit { font: 800 25px/1 var(--font-sess-display); color: var(--sess-ratt-ink); padding-bottom: 3px; }
+
+/* Påståendet på brädet. */
+.ov-pastaende { padding: 16px 18px 18px; }
+.ov-ey { margin: 0 0 6px; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--sess-lucka-ink); }
+.ov-pastaende-text { margin: 0; color: var(--sess-brade-ink); font: 700 19px/25px var(--font-sess-display); letter-spacing: -.01em; }
+
+.ov-fraga { font: 700 17px/22px var(--font-sess-display); letter-spacing: -.015em; margin: 14px 2px 10px; color: var(--ink-1); }
+
+/* Klossarna: provets .sess-kloss och .sess-tangent. */
+.ov-alt { display: grid; gap: 8px; margin-top: 14px; }
+.ov-fraga + .ov-alt { margin-top: 0; }
+.ov-alt[data-alt="fig"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ov-alt[data-alt="fig"][data-n="4"], .ov-alt[data-alt="tal"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ov-alt[data-alt="tre"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ov-alt[data-alt="rad"] { grid-template-columns: minmax(0, 1fr); }
+.ov-kloss { appearance: none; font: inherit; color: var(--ink-1); padding: 0; cursor: pointer; min-height: 72px; text-align: center; touch-action: manipulation; }
+.ov-kloss[aria-disabled="true"] { cursor: default; }
+.ov-kloss[aria-disabled="true"]:active { transform: none; box-shadow: 0 4px 0 var(--sess-kant); }
+.ov-kloss[data-tillstand="ratt"][aria-disabled="true"]:active { box-shadow: 0 4px 0 var(--sess-ratt); }
+.ov-kloss[data-tillstand="fel"][aria-disabled="true"]:active { box-shadow: 0 4px 0 var(--sess-fel); }
+.ov-tangent { position: absolute; left: 6px; top: 6px; width: 24px; height: 24px; z-index: 1; }
+.ov-fig { height: 68px; display: flex; align-items: center; justify-content: center; }
+.ov-fig > svg { width: 54px; height: 54px; margin-top: 4px; display: block; }
+.ov-alt[data-alt="tal"] .ov-text { display: flex; align-items: center; justify-content: center; min-height: 62px; padding: 4px 8px 0; font: 800 26px/1 var(--font-sess-display); letter-spacing: -.01em; }
+.ov-alt[data-alt="tre"] .ov-text { display: flex; align-items: center; justify-content: center; min-height: 68px; padding: 26px 6px 10px; font-size: 14px; line-height: 18px; font-weight: 600; }
+.ov-alt[data-alt="rad"] .ov-kloss { min-height: 56px; text-align: left; }
+.ov-alt[data-alt="rad"] .ov-tangent { top: 50%; transform: translateY(-50%); left: 12px; }
+.ov-alt[data-alt="rad"] .ov-text { display: block; padding: 14px 14px 14px 50px; font-size: 15px; line-height: 21px; font-weight: 600; }
+/* Märket efter svaret, ritat med CSS så att det inte står sex gånger i HTML. */
+.ov-kloss::after { content: ""; position: absolute; right: 6px; top: 6px; width: 24px; height: 24px; border-radius: 50%; display: none; z-index: 1; background-position: center; background-repeat: no-repeat; background-size: 24px 24px; }
+.ov-kloss[data-tillstand="ratt"]::after { display: block; background-color: var(--sess-ratt); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.4 12.3l3 3 6.3-6.6' fill='none' stroke='%23fff' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); animation: sess-pop 240ms cubic-bezier(.2, .8, .2, 1) both; }
+.ov-kloss[data-tillstand="fel"]::after { display: block; background-color: var(--sess-fel); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6' fill='none' stroke='%23fff' stroke-width='2.25' stroke-linecap='round'/%3E%3C/svg%3E"); animation: sess-pop 240ms cubic-bezier(.2, .8, .2, 1) both; }
+.ov-alt[data-alt="rad"] .ov-kloss::after { top: 50%; margin-top: -12px; right: 12px; }
+.ov-alt[data-alt="rad"] .ov-kloss[data-tillstand="ratt"] .ov-text, .ov-alt[data-alt="rad"] .ov-kloss[data-tillstand="fel"] .ov-text { padding-right: 46px; }
+/* Lösningen öppen utan svar: rätt kloss markeras, övriga dämpas. */
+.ov:not([data-facit]):has(details[open]) .ov-kloss[data-ratt] { background: var(--sess-ratt-yta); border-color: var(--sess-ratt); box-shadow: 0 4px 0 var(--sess-ratt); }
+.ov:not([data-facit]):has(details[open]) .ov-kloss[data-ratt] .ov-tangent { background: var(--sess-ratt); border-color: var(--sess-ratt); color: var(--papper); }
+.ov:not([data-facit]):has(details[open]) .ov-kloss:not([data-ratt]) { opacity: .45; }
+
+/* Domplatsen: fast höjd före och efter svar (CLS 0), tom i serverns HTML (V4). */
+.ov-dom { margin-top: 14px; min-height: 58px; border-radius: 16px; border: 2px solid transparent; display: flex; align-items: center; gap: 10px; padding: 8px 12px; transition: background-color 160ms ease-out, border-color 160ms ease-out; }
+.ov-dom[data-dom="tom"] { background: var(--papper-2); border-color: var(--papper-2); color: var(--ink-3); font-size: 14px; line-height: 18px; font-weight: 600; }
+.ov-dom[data-dom="tom"]::before { content: "?"; width: 26px; height: 26px; border-radius: 8px; border: 2px dashed var(--sess-lucka); background: var(--sess-brade-2); color: var(--sess-lucka-ink); font: 800 15px/1 var(--font-sess-display); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ov[data-vanta] .ov-dom[data-dom="tom"]::after { content: "Lös först, öppna sedan."; }
+.ov-dom[data-dom="ratt"] { background: var(--sess-ratt-yta); border-color: var(--sess-ratt-kant); }
+.ov-dom[data-dom="fel"] { background: var(--sess-fel-yta); border-color: var(--sess-fel-kant); }
+.ov-dom-text { display: block; min-width: 0; }
+.ov-d1 { display: block; font: 800 17px/21px var(--font-sess-display); letter-spacing: -.01em; color: var(--ink-1); }
+.ov-d2 { display: block; font-size: 13px; line-height: 17px; font-weight: 600; }
+.ov-dom[data-dom="ratt"] .ov-d2 { color: var(--sess-ratt-ink); }
+.ov-dom[data-dom="fel"] .ov-d2 { color: var(--sess-fel-ink); }
+
+/* Lösningen: summary som kloss med chevron, lösningsytan under. Gäller även
+   VisaLosning utan kort (.ov-fri, våg B). */
+.ov-losning { margin-top: 10px; }
+.ov-losning.ov-fri { margin: 16px 0 20px; }
+.ov-knapp { list-style: none; cursor: pointer; height: 48px; border-radius: 14px; background: var(--papper); border: 2px solid var(--sess-kant); box-shadow: 0 4px 0 var(--sess-kant); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--ink-1); -webkit-tap-highlight-color: transparent; transition: transform 90ms ease-out, box-shadow 90ms ease-out; }
+.ov-knapp::-webkit-details-marker { display: none; }
+.ov-knapp::marker { content: ""; }
+.ov-knapp > svg { order: -1; flex-shrink: 0; transition: transform 200ms ease-out; }
+.ov-losning[open] > .ov-knapp > svg { transform: rotate(180deg); }
+.ov-knapp:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--sess-kant); }
+.ov-knapp:focus-visible, .ov-kloss:focus-visible, .ov-bro:focus-visible { outline: 2px solid var(--fokus, var(--ink-1)); outline-offset: 2px; }
+.ov-los-kropp { margin-top: 14px; background: var(--papper-2); border-radius: 16px; padding: 14px 16px 6px; animation: ov-los-in 220ms cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes ov-los-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.ov .ov-los-kropp::before { content: "Regeln"; display: block; margin: 0 0 6px; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--ton-ink); }
+.ov .ov-los-kropp :is(p, li) { font-size: 15px; line-height: 23px; color: var(--ink-1); margin: 0 0 10px; }
+.ov .ov-los-kropp :is(ol, ul) { margin: 0 0 10px; padding-left: 20px; }
+.ov .ov-los-kropp ol { list-style: decimal; }
+.ov .ov-los-kropp ul { list-style: disc; }
+.ov .ov-los-kropp li { margin-bottom: 4px; }
+.ov .ov-los-kropp strong { font-weight: 700; }
+.ov .ov-los-kropp em { font-style: italic; }
+.ov-fri .ov-los-kropp { padding: 14px 16px 4px; }
+.ov-fri .ov-los-kropp > :first-child { margin-top: 0; }
+.ov-bro { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 4px -16px 0; padding: 0 16px; border-top: 1px solid var(--kant); color: var(--ton-ink); font-size: 14px; line-height: 18px; font-weight: 600; text-decoration: none; }
+.ov-bro:hover { text-decoration: underline; }
+.ov-bro > svg { flex-shrink: 0; }
+
+/* Dator: brädet till vänster och svaren till höger för matriser, som i provet
+   (data-brade-layout="sida"); serier, tal och text i en kolumn. */
+@media (min-width: 1024px) {
+  .ov { border-radius: 28px; }
+  .ov-topp { height: 48px; padding: 0 24px; }
+  .ov-kropp { padding: 24px; }
+  .ov-kropp[data-sida] { display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 28px; align-items: start; }
+  .ov-kropp[data-sida] > .ov-brade { grid-row: 1 / span 5; }
+  .ov-kropp[data-sida] > :not(.ov-brade) { grid-column: 2; }
+  .ov-kropp[data-sida] > .ov-fraga { margin: 2px 0 12px; font-size: 21px; line-height: 27px; }
+  .ov-kropp[data-sida] > .ov-alt:first-child, .ov-kropp[data-sida] > .ov-brade + .ov-alt { margin-top: 0; }
+  .ov-brade[data-kol="serie"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .ov-talbrade[data-n="5"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ov-talbrade[data-n="6"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .ov-talbrade[data-n="7"] { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .ov-talbrade[data-n="8"] { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .ov-alt[data-alt="tal"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ov-kropp:not([data-sida]) .ov-alt[data-alt="fig"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .ov-fig { height: 78px; }
+  .ov-fraga { font-size: 19px; line-height: 25px; }
+  .ov-losning { margin-top: 12px; }
+  .ov-los-kropp { padding: 16px 18px 6px; }
+  .ov-bro { margin: 4px -18px 0; padding: 0 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ov .ov-lucka, .ov-kloss::after, .ov-los-kropp { animation: none !important; }
+  .ov .ov-lucka, .ov-dom, .ov-knapp, .ov-knapp > svg { transition: none !important; }
+}

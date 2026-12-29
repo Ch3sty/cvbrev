@@ -1,0 +1,232 @@
+## Id-krockar (alla sidor, efter)
+
+## Per sida (13)
+
+### matrigma-test
+- h i .ov: 0
+- kort .ov: 11
+- #adaptive-matrigma: 1
+- #assessio-test: 1
+- #matrigma-exempel-med-facit: 1
+- live-id som inte finns exakt en gång efter: inga
+- h2/h3-id oförändrade mot live: ja
+- id=prova: 1 (aside)
+- bro: 11 #prova
+- domplats: 11, tomma 11
+- "Lös först, öppna sedan": före 2, efter 2
+- summary före: Innehåll i guiden×1; Visa lösning×11; Går det att fuska på Matrigma?+−×1; Kan jag göra om testet?+−×1; Hur många uppgifter har Matrigma?+−×1; Får jag MAP samtidigt?+−×1
+- summary efter: Innehåll i guiden×1; Visa lösning×11; Går det att fuska på Matrigma?+−×1; Kan jag göra om testet?+−×1; Hur många uppgifter har Matrigma?+−×1; Får jag MAP samtidigt?+−×1
+- lösningssummary ej exakt "Visa lösning": 0 av 11
+- details före 16, efter 16
+- Googlebot main = vanlig main: ja
+- Googlebot: kort 11, alternativ 66, lösningar med text 11
+- provrutan utom id lika: ja
+
+### alva-labs-logiktest
+- h i .ov: 0
+- kort .ov: 3
+- live-id som inte finns exakt en gång efter: inga
+- h2/h3-id oförändrade mot live: ja
+- id=prova: 1 (aside)
+- bro: 3 #prova
+- domplats: 3, tomma 3
+- "Lös först, öppna sedan": före 0, efter 0
+- summary före: Innehåll i guiden×1; Visa lösning×3; Kan man hoppa över en uppgift?+−×1; Ser arbetsgivaren hur många jag fick rätt?+−×1; Går det att öva gratis?+−×1
+- summary efter: Innehåll i guiden×1; Visa lösning×3; Kan man hoppa över en uppgift?+−×1; Ser arbetsgivaren hur många jag fick rätt?+−×1; Går det att öva gratis?+−×1
+- lösningssummary ej exakt "Visa lösning": 0 av 3
+- details före 7, efter 7
+- Googlebot main = vanlig main: ja
+- Googlebot: kort 3, alternativ 18, lösningar med text 3
+- provrutan utom id lika: ja
+
+### logiktest-exempel-med-losningar
+- h i .ov: 0
+- kort .ov: 20
+- live-id som inte finns exakt en gång efter: _R_1ipa5bsnpfsnlidb_-rubrik, _R_2apa5bsnpfsnlidb_-rubrik, _R_32pa5bsnpfsnlidb_-rubrik, _R_3upa5bsnpfsnlidb_-rubrik, _R_4mpa5bsnpfsnlidb_-rubrik, _R_5epa5bsnpfsnlidb_-rubrik, _R_6apa5bsnpfsnlidb_-rubrik, _R_72pa5bsnpfsnlidb_-rubrik, _R_7qpa5bsnpfsnlidb_-rubrik, _R_8ipa5bsnpfsnlidb_-rubrik, _R_96pa5bsnpfsnlidb_-rubrik, _R_9qpa5bsnpfsnlidb_-rubrik, _R_aqpa5bsnpfsnlidb_-rubrik, _R_bepa5bsnpfsnlidb_-rubrik, _R_c2pa5bsnpfsnlidb_-rubrik, _R_cmpa5bsnpfsnlidb_-rubrik, _R_depa5bsnpfsnlidb_-rubrik, _R_e6pa5bsnpfsnlidb_-rubrik, _R_eupa5bsnpfsnlidb_-rubrik, _R_fipa5bsnpfsnlidb_-rubrik
+- h2/h3-id oförändrade mot live: ja
+- id=prova: 1 (aside)
+- bro: 3 #prova
+- domplats: 20, tomma 20
+- "Lös först, öppna sedan": före 0, efter 0
+- summary före: Innehåll i guiden×1; Visa lösning×20
+- summary efter: Innehåll i guiden×1; Visa lösning×20
+- lösningssummary ej exakt "Visa lösning": 0 av 20
+- details före 21, efter 21
+- Googlebot main = vanlig main: ja
+- Googlebot: kort 20, alternativ 89, lösningar med text 20
+- provrutan utom id lika: ja
+
+### matrislogik-test-guide
+- h i .ov: 0
+- kort .ov: 3
+- live-id som inte finns exakt en gång efter: inga
+- h2/h3-id oförändrade mot live: ja
+- id=prova: 1 (aside)
+- bro: 3 #prova
+- domplats: 3, tomma 3
+- "Lös först, öppna sedan": före 0, efter 0
+- summary före: Innehåll i guiden×1; Visa lösning×3; Kan man öva upp sig på matrislogik?+−×1; Är matrislogik samma sak som ett IQ-test?+−×1; Varför är det alltid rutan längst ned till höger som är tom?+−×1
+- summary efter: Innehåll i guiden×1; Visa lösning×3; Kan man öva upp sig på matrislogik?+−×1; Är matrislogik samma sak som ett IQ-test?+−×1; Varför är det alltid rutan längst ned till höger som är tom?+−×1
+- lösningssummary ej exakt "Visa lösning": 0 av 3
+- details före 7, efter 7
+- Googlebot main = vanlig main: ja
+- Googlebot: kort 3, alternativ 18, lösningar med text 3
+- provrutan utom id lika: ja
+
+### logiskt-test-figurer
+- h i .ov: 0
+- kort .ov: 5
+- live-id som inte finns exakt en gång efter: inga
+- h2/h3-id oförändrade mot live: ja
+- id=prova: 1 (aside)
+- bro: 0 
+- domplats: 5, tomma 5
+- "Lös först, öppna sedan": före 0, efter 0
+- summary före: Innehåll i guiden×1; Visa lösning×5; Vad är ett logiskt test med figurer?+−×1; Hur hittar man regeln i en figurserie?+−×1; Vilka regler är vanligast i figurserier?+−×1; Hur övar man på figurserier?+−×1; Är det skillnad på figurserier och matriser?+−×1
+- summary efter: Innehåll i guiden×1; Visa lösning×5; Vad är ett logiskt test med figurer?+−×1; Hur hittar man regeln i en figurserie?+−×1; Vilka regler är vanligast i figurserier?+−×1; Hur övar man på figurserier?+−×1; Är det skillnad på figurserier och matriser?+−×1
+- lösningssummary ej exakt "Visa lösning": 0 av 5
+- details före 11, efter 11
+- Googlebot main = vanlig main: ja
+- Googlebot: kort 5, alternativ 30, lösningar med text 5
+- provrutan utom id lika: ja
+
+### rotation-test-guide
+- h i .ov: 0
+- kort .ov: 1
+- live-id som inte finns exakt en gång efter: inga
+- h2/h3-id oförändrade mot live: ja
+- id=prova: 1 (aside)
+- bro: 1 #prova
+- domplats: 1, tomma 1
+- "Lös först, öppna sedan": före 0, efter 0
+- summary före: Innehåll i guiden×1; Visa lösning×6; Kan man träna upp spatial förmåga?+−×1; Vad är skillnaden mellan spatial och visuospatial förmåga?+−×1; Är ett rotationstest samma sak som ett IQ-test?+−×1
+- summary efter: Innehåll i guiden×1; Visa lösning×6; Kan man träna upp spatial förmåga?+−×1; Vad är skillnaden mellan spatial och visuospatial förmåga?+−×1; Är ett rotationstest samma sak som ett IQ-test?+−×1
+- lösningssummary ej exakt "Visa lösning": 0 av 6
+- details före 10, efter 10
+- Googlebot main = vanlig main: ja
+- Googlebot: kort 1, alternativ 6, lösningar med text 1
+- provrutan utom id lika: ja
+
+### aon-cut-e-test
+- h i .ov: 0
+- kort .ov: 0
+- #adept-15: 1
+- live-id som inte finns exakt en gång efter: inga
+- h2/h3-id oförändrade mot live: ja
+- id=prova: 1 (aside)
+- bro: 0 
+- domplats: 0, tomma 0
+- "Lös först, öppna sedan": före 0, efter 0
+- summary före: Innehåll i guiden×1; Visa lösning×4; Får man minuspoäng för fel svar?+−×1; Kan man öva gratis?+−×1; Kan jag pausa?+−×1; Kan jag göra testet på mobilen?+−×1
+- summary efter: Innehåll i guiden×1; Visa lösning×4; Får man minuspoäng för fel svar?+−×1; Kan man öva gratis?+−×1; Kan jag pausa?+−×1; Kan jag göra testet på mobilen?+−×1
+- lösningssummary ej exakt "Visa lösning": 0 av 4
+- details före 9, efter 9
+- Googlebot main = vanlig main: ja
+- Googlebot: kort 0, alternativ 0, lösningar med text 0
+- provrutan utom id lika: ja
+
+### cubiks-logiks-test
+- h i .ov: 0
+- kort .ov: 0
+- live-id som inte finns exakt en gång efter: inga
+- h2/h3-id oförändrade mot live: ja
+- id=prova: 1 (aside)
+- bro: 0 
+- domplats: 0, tomma 0
+- "Lös först, öppna sedan": före 0, efter 0
+- summary före: Innehåll i guiden×1; Visa lösning×3; Är Cubiks och SHL samma företag?+−×1; Får jag använda miniräknare?+−×1; Hur vet jag vilken nivå jag har?+−×1
+- summary efter: Innehåll i guiden×1; Visa lösning×3; Är Cubiks och SHL samma företag?+−×1; Får jag använda miniräknare?+−×1; Hur vet jag vilken nivå jag har?+−×1
+- lösningssummary ej exakt "Visa lösning": 0 av 3
+- details före 7, efter 7
+- Googlebot main = vanlig main: ja
+- Googlebot: kort 0, alternativ 0, lösningar med text 0
+- provrutan utom id lika: NEJ
+
+### deduktivt-induktivt-test
+- h i .ov: 0
+- kort .ov: 0
+- #testet-for-lokforare: 0
+- live-id som inte finns exakt en gång efter: inga
+- h2/h3-id oförändrade mot live: ja
+- id=prova: 1 (aside)
+- bro: 0 
+- domplats: 0, tomma 0
+- "Lös först, öppna sedan": före 0, efter 0
+- summary före: Innehåll i guiden×1; Visa lösning×8; Vad är skillnaden mellan deduktiv och induktiv slutledning?+−×1; Är syllogismer vanliga i rekryteringstest?+−×1; Vad betyder slutledningsförmåga?+−×1
+- summary efter: Innehåll i guiden×1; Visa lösning×8; Vad är skillnaden mellan deduktiv och induktiv slutledning?+−×1; Är syllogismer vanliga i rekryteringstest?+−×1; Vad betyder slutledningsförmåga?+−×1
+- lösningssummary ej exakt "Visa lösning": 0 av 8
+- details före 12, efter 12
+- Googlebot main = vanlig main: ja
+- Googlebot: kort 0, alternativ 0, lösningar med text 0
+- provrutan utom id lika: ja
+
+### logiska-tester
+- h i .ov: 0
+- kort .ov: 0
+- #logiskt-tankande: 1
+- #logiktest-vid-rekrytering: 1
+- #infor-provet: 1
+- live-id som inte finns exakt en gång efter: inga
+- h2/h3-id oförändrade mot live: ja
+- id=prova: 1 (aside)
+- bro: 0 
+- domplats: 0, tomma 0
+- "Lös först, öppna sedan": före 0, efter 0
+- summary före: Innehåll i guiden×1; Visa lösning×3; Hur många rätt behöver man på ett logiktest?+−×1; Är ett problemlösningstest samma sak som ett logiktest?+−×1; Går det att fuska på ett logiktest?+−×1; Vad händer om jag inte hinner alla uppgifter?+−×1
+- summary efter: Innehåll i guiden×1; Visa lösning×3; Hur många rätt behöver man på ett logiktest?+−×1; Är ett problemlösningstest samma sak som ett logiktest?+−×1; Går det att fuska på ett logiktest?+−×1; Vad händer om jag inte hinner alla uppgifter?+−×1
+- lösningssummary ej exakt "Visa lösning": 0 av 3
+- details före 8, efter 8
+- Googlebot main = vanlig main: ja
+- Googlebot: kort 0, alternativ 0, lösningar med text 0
+- provrutan utom id lika: ja
+
+### numeriskt-test-guide
+- h i .ov: 0
+- kort .ov: 0
+- live-id som inte finns exakt en gång efter: inga
+- h2/h3-id oförändrade mot live: ja
+- id=prova: 1 (aside)
+- bro: 0 
+- domplats: 0, tomma 0
+- "Lös först, öppna sedan": före 0, efter 0
+- summary före: Innehåll i guiden×1; Visa lösning×3; Vilken matematik behöver jag kunna?+−×1; Får man använda miniräknare?+−×1; Vilka jobb har numeriska test?+−×1
+- summary efter: Innehåll i guiden×1; Visa lösning×3; Vilken matematik behöver jag kunna?+−×1; Får man använda miniräknare?+−×1; Vilka jobb har numeriska test?+−×1
+- lösningssummary ej exakt "Visa lösning": 0 av 3
+- details före 7, efter 7
+- Googlebot main = vanlig main: ja
+- Googlebot: kort 0, alternativ 0, lösningar med text 0
+- provrutan utom id lika: NEJ
+
+### shl-test
+- h i .ov: 0
+- kort .ov: 0
+- live-id som inte finns exakt en gång efter: inga
+- h2/h3-id oförändrade mot live: ja
+- id=prova: 1 (aside)
+- bro: 0 
+- domplats: 0, tomma 0
+- "Lös först, öppna sedan": före 0, efter 0
+- summary före: Innehåll i guiden×1; Visa lösning×3; Kan man öva på SHL:s test?+−×1; Kan jag göra testet i mobilen?+−×1; Varför kändes slutet så svårt?+−×1
+- summary efter: Innehåll i guiden×1; Visa lösning×3; Kan man öva på SHL:s test?+−×1; Kan jag göra testet i mobilen?+−×1; Varför kändes slutet så svårt?+−×1
+- lösningssummary ej exakt "Visa lösning": 0 av 3
+- details före 7, efter 7
+- Googlebot main = vanlig main: ja
+- Googlebot: kort 0, alternativ 0, lösningar med text 0
+- provrutan utom id lika: ja
+
+### verbalt-test-guide
+- h i .ov: 0
+- kort .ov: 0
+- live-id som inte finns exakt en gång efter: inga
+- h2/h3-id oförändrade mot live: ja
+- id=prova: 1 (aside)
+- bro: 0 
+- domplats: 0, tomma 0
+- "Lös först, öppna sedan": före 0, efter 0
+- summary före: Innehåll i guiden×1; Visa lösning×2; Vad är skillnaden mellan falskt och går ej att avgöra?+−×1; Jag har inte svenska som modersmål. Vad gör jag?+−×1; Mäter verbala test ordförråd?+−×1
+- summary efter: Innehåll i guiden×1; Visa lösning×2; Vad är skillnaden mellan falskt och går ej att avgöra?+−×1; Jag har inte svenska som modersmål. Vad gör jag?+−×1; Mäter verbala test ordförråd?+−×1
+- lösningssummary ej exakt "Visa lösning": 0 av 2
+- details före 6, efter 6
+- Googlebot main = vanlig main: ja
+- Googlebot: kort 0, alternativ 0, lösningar med text 0
+- provrutan utom id lika: NEJ

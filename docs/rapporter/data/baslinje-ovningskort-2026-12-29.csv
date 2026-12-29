@@ -1,0 +1,15 @@
+# Baslinje före övningskortet (V20). PostHog projekt 148688, senaste 30 dagarna räknat 2026-12-29 (cirka 29 nov till 29 dec 2026), interna konton undantagna (is_internal). visa_losning_klick = $autocapture med elementtexten "Visa lösning"; summary_klick = $autocapture där elementkedjan innehåller ett summary-element. Avläsning två veckor efter deploy: kör samma fråga för de 14 dagarna efter deploydagen, jämför sample_started per visning och klick per visning per sida mot den här filen, och läs sidor med under 50 visningar bara som riktning.
+sida,sidvisningar,unika_personer,sample_started,sample_started_per_visning,visa_losning_klick,summary_klick
+/artiklar/matrigma-test,282,179,14,0.050,0,0
+/artiklar/alva-labs-logiktest,147,114,17,0.116,0,9
+/artiklar/logiska-tester,141,94,9,0.064,0,1
+/artiklar/logiktest-exempel-med-losningar,97,74,8,0.082,59,62
+/artiklar/aon-cut-e-test,51,35,2,0.039,0,10
+/artiklar/deduktivt-induktivt-test,23,18,2,0.087,0,0
+/artiklar/cubiks-logiks-test,16,10,0,0.000,0,0
+/artiklar/verbalt-test-guide,10,7,0,0.000,0,0
+/artiklar/matrislogik-test-guide,8,5,0,0.000,3,3
+/artiklar/numeriskt-test-guide,5,5,0,0.000,0,0
+/artiklar/rotation-test-guide,5,5,2,0.400,4,8
+/artiklar/logiskt-test-figurer,2,2,0,0.000,2,2
+/artiklar/shl-test,0,0,0,,0,0

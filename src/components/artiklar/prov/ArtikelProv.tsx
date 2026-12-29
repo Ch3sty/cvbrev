@@ -41,6 +41,7 @@ export default function ArtikelProv({
   sourcePage,
   text,
   uppmaning,
+  id,
 }: {
   typ: string
   slug: string
@@ -50,6 +51,8 @@ export default function ArtikelProv({
   text?: string
   /** Omtagets uppmaning 1 på leverantörssidorna (plan v3, 3.2). */
   uppmaning?: 'provdatum'
+  /** Ankaret som övningskortens bro länkar till (id="prova", bara i artiklarna). */
+  id?: string
 }) {
   if (!arProvTyp(typ)) return null
   let innehall: React.ReactNode = null
@@ -65,6 +68,7 @@ export default function ArtikelProv({
   }
   return (
     <aside
+      id={id}
       className="not-prose art-prov prov-rum"
       aria-label="Prova testet direkt"
       data-artikel-prov={typ}

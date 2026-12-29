@@ -9,6 +9,8 @@
  */
 
 import type { ReactNode } from 'react'
+import { LosningSummary } from './Ovning'
+import { LosningVakt } from './OvningSvar'
 
 /* ------------------------------------------------------------ Visa lösning */
 
@@ -22,11 +24,17 @@ import type { ReactNode } from 'react'
  *
  *   </VisaLosning>
  */
-export function VisaLosning({ children, knapp = 'Visa lösning' }: { children: ReactNode; knapp?: string }) {
+export function VisaLosning({ children, knapp = 'Visa lösning', slug = '' }: { children: ReactNode; knapp?: string; slug?: string }) {
+  // Övningskortets knapp och lösningsyta (våg B, uppgiftsvisning-gemensam-plan-2026-12-29):
+  // summary som kloss med chevron, texten exakt "Visa lösning" i serverns HTML
+  // (V6). "Dölj lösning" sätter LosningVakt i öppet läge.
   return (
-    <details className="omtag-losning my-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
-      <summary className="cursor-pointer font-semibold">{knapp}</summary>
-      <div className="mt-3">{children}</div>
+    <details className="omtag-losning prov-rum ov-losning ov-fri" data-losning="">
+      <LosningSummary text={knapp} />
+      <div className="ov-los-kropp">
+        {children}
+        <LosningVakt slug={slug} />
+      </div>
     </details>
   )
 }

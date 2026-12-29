@@ -33,10 +33,10 @@ describe('omtagets matrisexempel', () => {
     expect(facit.querySelectorAll('.ratt-fylld').length).toBe(1)
   })
 
-  it('varje MatrisUppgift i matrigma-test och alva-labs-logiktest finns', () => {
+  it('varje övningskort (och MatrisUppgift) i matrigma-test och alva-labs-logiktest finns', () => {
     for (const slug of ['matrigma-test', 'alva-labs-logiktest']) {
       const mdx = fs.readFileSync(path.join(process.cwd(), 'content/artiklar', `${slug}.mdx`), 'utf8')
-      for (const m of mdx.matchAll(/<Matris(?:Uppgift|Facit) id="([^"]+)"/g)) {
+      for (const m of mdx.matchAll(/<(?:Matris(?:Uppgift|Facit)|Ovning) id="([^"]+)"/g)) {
         expect(() => renderToStaticMarkup(<MatrisUppgift id={m[1]} />), `${slug}: ${m[1]}`).not.toThrow()
       }
     }

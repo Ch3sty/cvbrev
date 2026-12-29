@@ -31,7 +31,7 @@ import { ALLA_MATRISFRAGOR, BANK_VERSION, TRANINGSVERSION, valbarI, type Version
 import { hashString, mulberry32 } from '@/lib/logicTestV7/blanda'
 import { VisaLosning } from '@/components/artiklar/omtag/OmtagKomponenter'
 
-type Uppgift = {
+export type Uppgift = {
   id: string
   /** 3 × 3 (matris) eller 2 × 2 (analogi) med null i luckan, eller fem figurer och luckan (serie). */
   celler: (LayeredCell | null)[]
@@ -74,7 +74,7 @@ export const UTTAGNA_MED_FACIT = ['v7g-q25-poly-rotate-walk'] as const
 
 type BankFraga = { id: string; title?: string; rule?: string; grid: (LayeredCell | null)[][]; options: LayeredCell[]; correctAnswer: number } & Versionsfalt
 
-function uttagen(id: string): (Uppgift & { regel: string }) | null {
+export function uttagen(id: string): (Uppgift & { regel: string }) | null {
   if (!(UTTAGNA_MED_FACIT as readonly string[]).includes(id)) return null
   const q = (ALLA_MATRISFRAGOR as unknown as BankFraga[]).find((x) => x.id === id)
   if (!q) throw new Error(`MatrisUppgift: ${id} finns inte i banken`)
@@ -99,7 +99,7 @@ function uttagen(id: string): (Uppgift & { regel: string }) | null {
   }
 }
 
-function hamta(id: string): Uppgift {
+export function hamta(id: string): Uppgift {
   const u = UPPGIFTER.get(id) ?? uttagen(id)
   if (!u) throw new Error(`MatrisUppgift: okänt id ${id}`)
   return u
@@ -152,7 +152,7 @@ function Rutnat({ u, facit }: { u: Uppgift; facit?: LayeredCell }) {
 
 /* ------------------------------------------- omtagets exempel som SVG */
 
-type SvgUppgift = { id: string; grid: (string | null)[][]; options: string[]; correctAnswer: number; beskrivning: string }
+export type SvgUppgift = { id: string; grid: (string | null)[][]; options: string[]; correctAnswer: number; beskrivning: string }
 
 /**
  * Matrisexemplen ur skisserna c1 och c2 (matrigma-x2 till x10, alva-x1 till
@@ -160,7 +160,7 @@ type SvgUppgift = { id: string; grid: (string | null)[][]; options: string[]; co
  * pilspets och ramen med linjer. Kontrollerade av scripts/omtag/exempel-ur-skiss.mjs:
  * regeln ger exakt ett rätt alternativ, bankregel 1 och 2. Ingen JavaScript.
  */
-const SVG_UPPGIFTER = new Map<string, SvgUppgift>((omtagExempel as SvgUppgift[]).map((u) => [u.id, u]))
+export const SVG_UPPGIFTER = new Map<string, SvgUppgift>((omtagExempel as SvgUppgift[]).map((u) => [u.id, u]))
 
 function SvgRuta({ inre }: { inre: string }) {
   // Innehållet kommer ur vår egen datafil i repot, aldrig från användare.

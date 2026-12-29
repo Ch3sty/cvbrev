@@ -1,0 +1,306 @@
+/**
+ * Övningskortet: en exempeluppgift i testartiklarna som en liten kopia av
+ * provet (docs/rapporter/uppgiftsvisning-gemensam-plan-2026-12-29.md, saas-leads
+ * byggbrief och skisserna i docs/design/skiss-uppgiftsvisning-2026-12-29/).
+ * Samma bräde, lucka, klossar och dom som i provet, i en och samma ram.
+ *
+ * Serverkomponent. Allt innehåll står i serverns HTML: brädet, frågan,
+ * alternativen som <button>, facit i luckan (aria-hidden, visas med CSS)
+ * och lösningen i <details> (V2, V6). Klient-ön OvningSvar får bara
+ * skalära props (V5) och sätter data-attribut när läsaren svarar.
+ *
+ *   <Ovning id="matrigma-x2" nr="2" av="10" niva="Lätt">lösningen</Ovning>
+ *   <Ovning id="logik-u1" nr="1" av="20" steg="1" typ="tal" fraga="Vilket tal kommer härnäst?"
+ *     serie="4, 9, 14, 19, ?" alternativ="21|23|24|29" ratt="C">lösningen</Ovning>
+ *   <Ovning id="logik-u13" ... typ="pastaende" pastaende="..." alternativ="Sant|Falskt|Går inte att avgöra" ratt="B">
+ *
+ * Figuruppgifter (id i matriser, serier, analogier eller omtag-exempel)
+ * läser figur, alternativ och facit ur datan, aldrig ur MDX (V14).
+ * Textuppgifter har facit i MDX-attributet ratt, som är datan där.
+ *
+ * Numret ("Uppgift 2 av 10"), nivåordet och etiketten "Regeln" ritas med
+ * CSS-innehåll ur data-attribut, så att kortets fraser inte blir text som
+ * konkurrerar med sidans ord (V18). Inga rubriker i kortet (V10).
+ */
+
+import type { ReactNode } from 'react'
+import { FigurV7, type LayeredCell } from '@/lib/logicTestV7/layered.v7'
+import { hamta, uttagen, SVG_UPPGIFTER } from '@/components/artiklar/MatrisUppgift'
+import { broStar, broText, OVNING_PROV_ANKARE, VANTETEXT_SIDOR, type OvningForm } from '@/lib/artiklar/ovning'
+import OvningSvar from './OvningSvar'
+
+const BOKSTAV = (i: number) => String.fromCharCode(65 + i)
+
+/** Provets fråga till figuruppgifterna (MATRIS_FRAGA i session/typer/Matris.tsx, en klientmodul). */
+const FIGUR_FRAGA = 'Vilken figur passar i den tomma rutan?'
+
+const dela = (s: string | undefined): string[] => (s ? s.split('|').map((x) => x.trim()) : [])
+
+function SvgFigur({ inre }: { inre: string }) {
+  // Innehållet kommer ur vår egen datafil i repot, aldrig från användare.
+  return <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{ __html: inre }} />
+}
+
+/** En figuruppgift ur datan, oavsett ritare. */
+type Figurdata = {
+  form: 'matris' | 'analogi' | 'serie'
+  kolumner: number
+  celler: ReactNode[]
+  /** Index för luckan i cellerna. */
+  lucka: number
+  alternativ: ReactNode[]
+  ratt: number
+  beskrivning: string
+}
+
+function figurdata(id: string): Figurdata | null {
+  const svg = SVG_UPPGIFTER.get(id)
+  if (svg) {
+    const celler = svg.grid.flat()
+    return {
+      form: 'matris',
+      kolumner: svg.grid[0]?.length ?? 3,
+      celler: celler.map((c, i) => (c ? <SvgFigur key={i} inre={c} /> : null)),
+      lucka: celler.findIndex((c) => !c),
+      alternativ: svg.options.map((o, i) => <SvgFigur key={i} inre={o} />),
+      ratt: svg.correctAnswer,
+      beskrivning: svg.beskrivning,
+    }
+  }
+  let u: ReturnType<typeof hamta>
+  try {
+    u = hamta(id)
+  } catch {
+    return null
+  }
+  const fig = (c: LayeredCell | null, i: number) => (c ? <FigurV7 key={i} cell={c} /> : null)
+  return {
+    form: u.serie ? 'serie' : u.kolumner === 2 ? 'analogi' : 'matris',
+    kolumner: u.kolumner,
+    celler: u.celler.map(fig),
+    lucka: u.celler.findIndex((c) => !c),
+    alternativ: u.options.map((o, i) => <FigurV7 key={i} cell={o} />),
+    ratt: u.correctAnswer,
+    beskrivning: u.beskrivning,
+  }
+}
+
+const NIVA_STEG: Record<string, number> = { Lätt: 1, Medel: 2, Svår: 3 }
+
+function Topp({ nr, av, niva, steg }: { nr?: string; av?: string; niva?: string; steg?: string }) {
+  const n = niva ? NIVA_STEG[niva] ?? 0 : Number(steg) || 0
+  if (!nr && !n) return null
+  return (
+    <div className="ov-topp">
+      {nr ? <span className="ov-nr" data-nr={nr} data-av={av} /> : <span />}
+      {n ? (
+        <span className="ov-niva" data-niva={niva || undefined}>
+          <span className="ov-pips" aria-hidden="true">
+            {[1, 2, 3].map((i) => (
+              <i key={i} data-pa={i <= n ? '' : undefined} />
+            ))}
+          </span>
+        </span>
+      ) : null}
+    </div>
+  )
+}
+
+function Chevron() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <path d="M6 9.5l6 6 6-6" />
+    </svg>
+  )
+}
+
+function PilUpp() {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <path d="M12 19V5M6 11l6-6 6 6" />
+    </svg>
+  )
+}
+
+/** Lösningsknappens summary: texten först (V6, "Visa lösning" exakt), chevronen ritas före med CSS-ordning. */
+export function LosningSummary({ text = 'Visa lösning' }: { text?: string }) {
+  return (
+    <summary className="ov-knapp">
+      {text}
+      <Chevron />
+    </summary>
+  )
+}
+
+/** Brädet: figurerna, talserien eller påståendet. */
+function Brade({ form, fig, serie, pastaende, facitText }: { form: OvningForm; fig: Figurdata | null; serie?: string; pastaende?: string; facitText?: string }) {
+  if (fig) {
+    return (
+      <div className="sess-brade ov-brade" data-kol={form === 'serie' ? 'serie' : String(fig.kolumner)} aria-hidden="true">
+        {fig.celler.map((c, i) =>
+          i === fig.lucka ? (
+            <div key={i} className="sess-lucka ov-lucka">
+              <span className="ov-fragetecken">?</span>
+              <span className="ov-facit sess-fig-ruta">{fig.alternativ[fig.ratt]}</span>
+            </div>
+          ) : (
+            <div key={i} className="sess-brade-ruta sess-fig-ruta ov-ruta">
+              {c}
+            </div>
+          )
+        )}
+      </div>
+    )
+  }
+  if (form === 'tal' && serie) {
+    // Talserien som text med kommatecken (V3): "4, 9, 14, 19, ?".
+    const tal = serie.split(',').map((t) => t.trim())
+    return (
+      <ol className="sess-brade ov-brade ov-talbrade" data-n={tal.length}>
+        {tal.map((t, i) =>
+          t === '?' ? (
+            <li key={i} className="sess-lucka ov-lucka ov-tallucka">
+              <span className="ov-fragetecken">?</span>
+              <span className="ov-facit" aria-hidden="true">
+                {facitText}
+              </span>
+            </li>
+          ) : (
+            <li key={i} className="ov-talruta">
+              {t}
+              {i < tal.length - 1 ? <span className="sr-only">, </span> : null}
+            </li>
+          )
+        )}
+      </ol>
+    )
+  }
+  if (form === 'pastaende' && pastaende) {
+    return (
+      <div className="sess-brade ov-pastaende">
+        <p className="ov-ey">
+          Påstående<span className="sr-only">: </span>
+        </p>
+        <p className="ov-pastaende-text">{pastaende}</p>
+      </div>
+    )
+  }
+  return null
+}
+
+/** Svarsalternativens utseende: figur, tal, tre fasta eller rader. */
+function altForm(form: OvningForm, texter: string[]): 'fig' | 'tal' | 'tre' | 'rad' {
+  if (form === 'matris' || form === 'analogi' || form === 'serie') return 'fig'
+  if (form === 'pastaende') return 'tre'
+  if (texter.every((t) => t.length <= 10)) return 'tal'
+  return 'rad'
+}
+
+export interface OvningProps {
+  id: string
+  nr?: string
+  av?: string
+  /** Nivåordet ur MDX (Lätt, Medel, Svår), visas med piparna. Bara där MDX redan anger nivån (V16). */
+  niva?: string
+  /** Bara piparna, 1 till 3, där nivån redan står i den kursiva raden ovanför. */
+  steg?: string
+  typ?: string
+  fraga?: string
+  serie?: string
+  pastaende?: string
+  alternativ?: string
+  ratt?: string
+  children?: ReactNode
+  /** Sätts av artikelsidan, inte i MDX. */
+  slug?: string
+  /** Provets typ när provrutan står ovanför kortet (markeraProvOvanfor). */
+  provovanfor?: string
+}
+
+/** Kortet. Används direkt i MDX och av UttagenOvning. */
+export function Ovning(p: OvningProps & { figur?: Figurdata | null }) {
+  const fig = p.figur !== undefined ? p.figur : figurdata(p.id)
+  const texter = dela(p.alternativ)
+  const form: OvningForm = fig ? fig.form : p.typ === 'tal' || p.typ === 'pastaende' ? p.typ : 'text'
+  if (!fig && texter.length === 0) throw new Error(`Ovning: ${p.id} saknar både figurdata och alternativ`)
+  const ratt = fig ? fig.ratt : (p.ratt ?? '').trim().toUpperCase().charCodeAt(0) - 65
+  const antal = fig ? fig.alternativ.length : texter.length
+  if (!(ratt >= 0 && ratt < antal)) throw new Error(`Ovning: ${p.id} har inget giltigt facit`)
+  const alt = altForm(form, texter)
+  const fraga = p.fraga ?? (fig ? FIGUR_FRAGA : undefined)
+  const sida = form === 'matris' || form === 'analogi'
+  const slug = p.slug ?? ''
+  const bro = broStar(form, p.provovanfor) ? p.provovanfor : null
+
+  return (
+    <figure className="not-prose prov-rum ov" data-ovning={p.id} data-form={form} data-vanta={VANTETEXT_SIDOR.has(slug) ? '' : undefined}>
+      <Topp nr={p.nr} av={p.av} niva={p.niva} steg={p.steg} />
+      <div className="ov-kropp" data-sida={sida ? '' : undefined}>
+        <Brade form={form} fig={fig} serie={p.serie} pastaende={p.pastaende} facitText={texter[ratt]} />
+        {fraga ? <p className="ov-fraga">{fraga}</p> : null}
+        <div className={`ov-alt${alt === 'fig' ? ' sess-fig' : ''}`} data-alt={alt} data-n={antal} role="group" aria-label="Svarsalternativ">
+          {Array.from({ length: antal }, (_, i) => (
+            <button
+              key={i}
+              type="button"
+              className="sess-kloss ov-kloss"
+              data-ov-alt=""
+              data-svar={BOKSTAV(i)}
+              data-ratt={i === ratt ? '' : undefined}
+              data-tillstand="neutral"
+              aria-pressed="false"
+              aria-label={alt === 'fig' ? `Alternativ ${BOKSTAV(i)}` : undefined}
+            >
+              <span className="sess-tangent ov-tangent" data-tangent="neutral" aria-hidden={alt === 'fig' ? 'true' : undefined}>
+                {BOKSTAV(i)}
+                {alt === 'fig' ? null : <span className="sr-only">. </span>}
+              </span>
+              {alt === 'fig' ? <span className="ov-fig">{fig!.alternativ[i]}</span> : <span className="ov-text">{texter[i]}</span>}
+            </button>
+          ))}
+        </div>
+        <OvningSvar uppgiftId={p.id} ratt={ratt} form={form} slug={slug} />
+        <details className="ov-losning" data-losning="">
+          <LosningSummary />
+          <div className="ov-los-kropp">
+            {p.children}
+            {bro ? (
+              <a className="ov-bro" href={`#${OVNING_PROV_ANKARE}`}>
+                <PilUpp />
+                <span>{broText(bro)}</span>
+              </a>
+            ) : null}
+          </div>
+        </details>
+      </div>
+      {fig ? <figcaption className="sr-only">{fig.beskrivning}</figcaption> : null}
+    </figure>
+  )
+}
+
+/**
+ * D4 på matrigma-test: uppgiften som är tagen ur banken (UTTAGNA_MED_FACIT),
+ * som övningskort. Facit och regeltexten kommer ur uttagsdatan (V17a).
+ *
+ *   <UttagenUppgift id="v7g-q25-poly-rotate-walk" />
+ */
+export function UttagenOvning({ id, slug, provovanfor }: { id: string; slug?: string; provovanfor?: string }) {
+  const u = uttagen(id)
+  if (!u) throw new Error(`UttagenUppgift: ${id} står inte i UTTAGNA_MED_FACIT`)
+  const figur: Figurdata = {
+    form: 'matris',
+    kolumner: u.kolumner,
+    celler: u.celler.map((c, i) => (c ? <FigurV7 key={i} cell={c} /> : null)),
+    lucka: u.celler.findIndex((c) => !c),
+    alternativ: u.options.map((o, i) => <FigurV7 key={i} cell={o} />),
+    ratt: u.correctAnswer,
+    beskrivning: u.beskrivning,
+  }
+  return (
+    <Ovning id={id} figur={figur} slug={slug} provovanfor={provovanfor}>
+      <p>
+        <strong>Rätt svar: {BOKSTAV(u.correctAnswer)}.</strong> {u.regel}
+      </p>
+    </Ovning>
+  )
+}

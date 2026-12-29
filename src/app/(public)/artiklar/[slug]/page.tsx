@@ -78,7 +78,7 @@ import ProvUtfall from '@/components/artiklar/ProvUtfall';
 // Sök ditt yrke i artikeln om säkra yrken och AI (serien AI och jobben, 2027-01).
 import AiExponeringTabell from '@/components/artiklar/AiExponeringTabell';
 // Matris- och serieuppgifterna i testartiklarna, testernas figurritare (2026-11-09).
-import { MatrisUppgift, MatrisFacit, UttagenUppgift } from '@/components/artiklar/MatrisUppgift';
+import { MatrisUppgift, MatrisFacit } from '@/components/artiklar/MatrisUppgift';
 // Talserier, spatial förmåga och ordförråd som lösta uppgifter (SEO-planen 2026-11-10).
 import { TalserieUppgift, SpatialUppgift, SpatialFacit, OrdUppgift } from '@/components/artiklar/Steg2Uppgift';
 import { KLUSTER_ETIKETT, arPersonlighetsArtikel, artikelProvTyp, harPersonlighetsprov, hjalteKnapp, PERSONLIGHET_ANKARE, provHjalte } from '@/components/publikt/innehall/artikel-kluster';
@@ -86,7 +86,8 @@ import { KLUSTER_ETIKETT, arPersonlighetsArtikel, artikelProvTyp, harPersonlighe
 import { arOmtagsMall, OMTAG_PROV_ANKARE, omtagHjalte } from '@/lib/artiklar/omtagMall';
 import { rubrikBarn, idUrText } from '@/lib/artiklar/rubrikId';
 import { VisaLosning, FaktaTabell, FaktaRad, Fordelning } from '@/components/artiklar/omtag/OmtagKomponenter';
-import Svarsval from '@/components/artiklar/omtag/Svarsval';
+import { Ovning, UttagenOvning, type OvningProps } from '@/components/artiklar/omtag/Ovning';
+import { markeraProvOvanfor, OVNING_PROV_ANKARE } from '@/lib/artiklar/ovning';
 import MallMiniatyrer from '@/components/cv/MallMiniatyrer';
 import { CvMallVisning } from '@/components/artiklar/MallVisningar';
 // Brevets mallvisare (byggspecen våg 2, 2026-11-21): serverrenderad, första vyn utan JavaScript.
@@ -475,7 +476,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     const { innehall: utanForstaBild, bild: forstaBild } = lyftForstaBild(
         // CRLF till LF: på Windows checkas MDX ut med CRLF och styckesdelningen
         // på tomrad hittade då inget stycke (kortet hamnade sist lokalt).
-        injectClusterCta(post.content.replace(/\r\n/g, '\n'), verktyg, omtag),
+        // Övningskorten efter provrutan får provets typ (bron, uppgiftsvisning-gemensam-plan V7).
+        markeraProvOvanfor(injectClusterCta(post.content.replace(/\r\n/g, '\n'), verktyg, omtag)),
         post.frontmatter.image
     );
     const hjalteBild =
@@ -562,18 +564,19 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         ArtikelProv: (p: { typ: string; uppmaning?: string }) =>
             omtag ? (
                 <div id={OMTAG_PROV_ANKARE} className="scroll-mt-24">
-                    <ArtikelProv typ={p.typ} slug={slug} cluster={cluster} uppmaning={p.uppmaning === 'provdatum' ? 'provdatum' : undefined} />
+                    <ArtikelProv typ={p.typ} slug={slug} cluster={cluster} uppmaning={p.uppmaning === 'provdatum' ? 'provdatum' : undefined} id={OVNING_PROV_ANKARE} />
                 </div>
             ) : (
-                <ArtikelProv typ={p.typ} slug={slug} cluster={cluster} />
+                <ArtikelProv typ={p.typ} slug={slug} cluster={cluster} id={OVNING_PROV_ANKARE} />
             ),
         // Omtagets komponenter (docs/rapporter/omtag-v3-komponenter-2026-12-28.md).
-        VisaLosning: VisaLosning,
+        // Övningskortets lösningsknapp (våg B, uppgiftsvisning-gemensam-plan-2026-12-29).
+        VisaLosning: (p: { children: React.ReactNode; knapp?: string }) => <VisaLosning {...p} slug={slug} />,
         FaktaTabell: FaktaTabell,
         FaktaRad: FaktaRad,
         Fordelning: Fordelning,
-        // Övningsarkets svarsval (plan v3 5.13, skiss b7): rätt eller fel direkt, lösningen bakom Visa lösning.
-        Svarsval: Svarsval,
+        // Övningskortet (våg A, uppgiftsvisning-gemensam-plan-2026-12-29): uppgiften, svaren och lösningen i en ram.
+        Ovning: (p: OvningProps) => <Ovning {...p} slug={slug} />,
         // CV och brev i samma mall (byggordern H), arket och månadsbladet i
         // artikeln om aktivitetsrapporten (J och K).
         CvOchBrevPar: () => <CvOchBrevPar slug={slug} />,
@@ -590,7 +593,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         MatrisUppgift: MatrisUppgift,
         MatrisFacit: MatrisFacit,
         // D4: uppgiften som är tagen ur banken, med facit (omtaget v3, avsnitt 6).
-        UttagenUppgift: UttagenUppgift,
+        UttagenUppgift: (p: { id: string; provovanfor?: string }) => <UttagenOvning id={p.id} provovanfor={p.provovanfor} slug={slug} />,
         TalserieUppgift: TalserieUppgift,
         SpatialUppgift: SpatialUppgift,
         SpatialFacit: SpatialFacit,

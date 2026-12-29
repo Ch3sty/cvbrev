@@ -187,6 +187,13 @@ export interface AnalyticsEvents {
   }
   example_viewed: { kind: 'letter' | 'cv'; yrke_slug: string }
   example_cta_clicked: { kind: 'letter' | 'cv'; yrke_slug: string; target: string }
+  /**
+   * Övningskortet i testartiklarna (uppgiftsvisning-gemensam-plan-2026-12-29).
+   * Svaret går bara hit, aldrig till prov_utfall eller sessionstabellerna (V15).
+   */
+  example_task_answered: { slug: string; uppgift_id: string; ratt: boolean; typ: string }
+  example_solution_opened: { slug: string; uppgift_id: string; efter_svar: boolean }
+  example_bridge_clicked: { slug: string; uppgift_id: string }
   sample_started: ClusterContext &
     SampleIntervju & {
       kind: 'letter' | 'cv' | 'test' | 'cv_analysis' | 'interview' | 'personality'
