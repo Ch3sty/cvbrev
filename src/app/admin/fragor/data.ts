@@ -21,6 +21,8 @@ import { UNDERLAG_TESTTYPER, underlagStatistik } from '@/lib/tests/klassiskStati
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { hamtaUndantagCachad } from '@/lib/admin/metrics';
 import { uteslut } from '@/lib/admin/undantag';
+import type { OppenRapport } from '@/components/admin/tester/berakning';
+import { visaKind, type VisaKind } from './visaKind';
 import { register, kindForId, TEST_KINDS, type Niva, type RegisterRad, type TestKind } from '@/lib/fragor/register.server';
 import { kalibreringStatus, sorteraKalibrering, type KalibreringStatus } from '@/lib/kalibrering/flaggor';
 
@@ -51,7 +53,7 @@ export interface KalibreringRad extends RegisterRad, VyRad {
 const tal = (v: unknown): number | null => (v == null || v === '' ? null : Number.isFinite(Number(v)) ? Number(v) : null);
 
 /** Hela vyn, sidvis om 1 000. Null när vyn inte går att läsa. */
-export async function hamtaVy(): Promise<Map<string, VyRad> | null> {
+export const hamtaVy = cache(async (): Promise<Map<string, VyRad> | null> => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const admin = getSupabaseAdmin() as any;
   const ut = new Map<string, VyRad>();
@@ -74,7 +76,7 @@ export async function hamtaVy(): Promise<Map<string, VyRad> | null> {
   const underlag = await underlagSessioner();
   for (const [id, v] of aggregeraUnderlag(underlag)) if (!ut.has(id)) ut.set(id, v);
   return ut;
-}
+});
 
 /* ------------------------- Verbalt och numeriskt ------------------------- */
 
@@ -269,25 +271,24 @@ export async function hamtaPerTestTyp(): Promise<{ rader: TestTypRad[]; vyFinns:
 export interface RapportRad {
   id: string;
   q_id: string;
-  test_kind: TestKind;
+  test_kind: VisaKind;
   orsak: string;
   kommentar: string | null;
   created_at: string;
   paFragan: number;
+  /** Null när rapporten är öppen. */
+  hanterad_at: string | null;
+  hanterad_utfall: string | null;
 }
 
-/** Testtypen ur rapporten; rapporter sparade som matris före migreringen känns igen på id:t. */
-function rapportKind(testKind: unknown, qId: string): TestKind {
-  const fran = kindForId(qId);
-  if (fran !== 'matris') return fran;
-  return (TEST_KINDS as readonly string[]).includes(String(testKind)) ? (testKind as TestKind) : 'matris';
-}
+const RAPPORT_FALT = 'id, q_id, test_kind, orsak, kommentar, created_at, hanterad_at, hanterad_utfall';
+const strang = (v: unknown): string | null => (typeof v === 'string' && v ? v : null);
 
 export async function hamtaRapporter(sida: number, qId: string | null = null) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const admin = getSupabaseAdmin() as any;
   const u = await hamtaUndantagCachad();
-  let lista = uteslut(admin.from('fraga_rapporter').select('id, q_id, test_kind, orsak, kommentar, created_at', { count: 'exact' }), 'user_id', u).order(
+  let lista = uteslut(admin.from('fraga_rapporter').select(RAPPORT_FALT, { count: 'exact' }), 'user_id', u).order(
     'created_at',
     { ascending: false },
   );
@@ -307,14 +308,37 @@ export async function hamtaRapporter(sida: number, qId: string | null = null) {
   const rader: RapportRad[] = ((data ?? []) as Record<string, unknown>[]).map((r) => ({
     id: String(r.id),
     q_id: String(r.q_id),
-    test_kind: rapportKind(r.test_kind, String(r.q_id)),
+    test_kind: visaKind(r.test_kind, String(r.q_id)),
     orsak: String(r.orsak),
     kommentar: typeof r.kommentar === 'string' ? r.kommentar : null,
     created_at: String(r.created_at),
     paFragan: perFraga.get(String(r.q_id)) ?? 1,
+    hanterad_at: strang(r.hanterad_at),
+    hanterad_utfall: strang(r.hanterad_utfall),
   }));
   const totalt = count ?? rader.length;
   return { rader, totalt, sida: s, sidor: Math.max(1, Math.ceil(totalt / SIDSTORLEK)), tabellFinns: true };
+}
+
+/** Alla öppna rapporter, för kön överst på sidan. Null när tabellen inte går att läsa. */
+export async function hamtaOppnaRapporter(): Promise<OppenRapport[] | null> {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const admin = getSupabaseAdmin() as any;
+  const u = await hamtaUndantagCachad();
+  const { data, error } = await uteslut(admin.from('fraga_rapporter').select('id, q_id, test_kind, orsak, created_at').is('hanterad_at', null), 'user_id', u)
+    .order('created_at', { ascending: true })
+    .limit(500);
+  if (error) {
+    console.error('[admin/fragor] de öppna rapporterna gick inte att läsa:', error.message);
+    return null;
+  }
+  return ((data ?? []) as Record<string, unknown>[]).map((r) => ({
+    id: String(r.id),
+    q_id: String(r.q_id),
+    test_kind: visaKind(r.test_kind, String(r.q_id)),
+    orsak: String(r.orsak),
+    created_at: String(r.created_at),
+  }));
 }
 
 /** En fråga ur vyn, för frågesidan. */

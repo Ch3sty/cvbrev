@@ -1,36 +1,42 @@
 /**
- * Intakter (docs/plan-admin.md avsnitt 4.2, omgjord efter
- * spec-admin-tydlighet 2026-09-22). Fem sekunder-fragan: vem kopte vad och
- * nar, och vad blev det i kronor?
+ * Prenumerationer (skissen 2026-12-29).
  *
- * Serverkomponent. Forsta malningen laser bara Supabase: MRR-kortet,
- * provperioderna, aktiva kunder per paket och MRR-diagrammet ur
- * admin_daily_metrics och profiles. Allt som kommer ur Stripe (kopen,
- * intakten, uppsagningarna, kupongerna) ligger i Suspense-granser med
- * reserverad hojd och kommer in efter LCP utan att flytta nagot.
- *
- * Inga streck: noll skrivs 0 med sedan nar, och tomma sektioner krymper till
- * en rad var langst ned.
+ * Först de närmaste 30 dagarna och varför kunder slutar, ur Supabase. Allt ur
+ * Stripe (inbetalt, köpen, intäkten per dag, kupongerna) ligger i Suspense
+ * med reserverad höjd. Köplistan och diagrammen från den förra sidan ligger
+ * kvar längre ner.
  */
 
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import PageHeader from '@/components/shell/PageHeader';
-import MetricCard from '@/components/admin/MetricCard';
+import AdminVagg from '@/components/admin/ny/AdminVagg';
+import InbetaltKort, { InbetaltPlats } from '@/components/admin/pren/InbetaltKort';
+import KalenderRad from '@/components/admin/pren/KalenderRad';
+import NyaUppsagda from '@/components/admin/pren/NyaUppsagda';
+import SkalKort from '@/components/admin/pren/SkalKort';
+import SlutarSnart from '@/components/admin/pren/SlutarSnart';
+import VeckoLista from '@/components/admin/pren/VeckoLista';
+import { Fornyas, Slutar } from '@/components/admin/pren/Markeringar';
+import { byggKalender, summeraKalender } from '@/components/admin/pren/kalender';
+import Golv from '@/components/rum/Golv';
+import LyftKort from '@/components/rum/LyftKort';
+import Rubrik from '@/components/rum/Rubrik';
 import SectionCard from '@/components/admin/SectionCard';
 import LoadingSkeleton from '@/components/shell/LoadingSkeleton';
 import IntaktDiagram from './components/IntaktDiagram';
 import HamtaNu from './components/HamtaNu';
 import StripePaneler from './components/StripePaneler';
-import { IntaktPerDagSektion, KopSektion, KopToppkort } from './components/KopDelar';
+import { IntaktPerDagSektion, KopSektion } from './components/KopDelar';
 import { hamtaIntaktData } from './data';
-import { kronorExakt, forandring, deltaText, byggVattenfall, paketRader } from './format';
+import { hamtaPrenData } from './pren-data';
+import { kronorExakt, byggVattenfall, paketRader } from './format';
 import { uppraknat } from './kopFormat';
 import { hamtaUndantagCachad } from '@/lib/admin/metrics';
 import { undantagText } from '@/lib/admin/undantag';
-import type { PaketNyckel } from '@/lib/admin/collect';
 import { PLANS } from '@/lib/plans/plans';
 import { MATSTART, datumKort, kronor, tal, tidKort } from '@/lib/admin/tomt';
 
+export const metadata: Metadata = { title: 'Prenumerationer', robots: { index: false, follow: false } };
 export const dynamic = 'force-dynamic';
 
 const ALLT_DAGEN_KR = PLANS.find((p) => p.key === 'all_day')?.amount ?? 49;
@@ -40,19 +46,6 @@ const FONSTER_DAGAR = 90;
 /** MRR-diagrammet visar de senaste 30. */
 const DIAGRAM_DAGAR = 30;
 
-/** Paketen som borjade saljas 22 sep 10.51 (MATSTART.paket). */
-const NYA_PAKET: PaketNyckel[] = ['cv_week', 'test_week', 'all_week', 'all_quarter'];
-
-/** Platshallare med ett MetricCards hojd, medan Stripe svarar. */
-function KortPlats({ etikett }: { etikett: string }) {
-  return (
-    <div className="h-[118px] rounded-xl border border-kant bg-panel p-4" aria-busy="true">
-      <div className="text-sm font-medium text-ink-3">{etikett}</div>
-      <div className="mt-2 h-8 w-20 rounded-lg bg-insunken" />
-    </div>
-  );
-}
-
 /** Datum MATSTART plus antal dagar, som YYYY-MM-DD. */
 function dagEfter(dag: string, dagar: number): string {
   const d = new Date(`${dag}T12:00:00Z`);
@@ -61,18 +54,16 @@ function dagEfter(dag: string, dagar: number): string {
 }
 
 export default async function IntakterPage() {
-  const [data, u] = await Promise.all([hamtaIntaktData(FONSTER_DAGAR), hamtaUndantagCachad()]);
-  const { senaste, forraVeckan, dagar, idagOfullstandig, provperioder } = data;
+  const [pren, data, u] = await Promise.all([hamtaPrenData(), hamtaIntaktData(FONSTER_DAGAR), hamtaUndantagCachad()]);
+  const { senaste, dagar, idagOfullstandig, provperioder } = data;
   const nuMs = Date.now();
-
-  const mrrOre = senaste?.mrr_ore ?? null;
-  const mrrDelta = forandring(mrrOre, forraVeckan?.mrr_ore);
+  const kalender = byggKalender(pren.kunder, nuMs);
+  const summa = summeraKalender(kalender);
 
   // Aktiva kunder per paket: rader bara for paket med kunder.
   const paket = paketRader(senaste);
   const medKunder = paket.filter((p) => (p.aktiva ?? 0) > 0);
-  const nyaUtan = paket.filter((p) => !(p.aktiva ?? 0) && NYA_PAKET.includes(p.nyckel));
-  const gamlaUtan = paket.filter((p) => !(p.aktiva ?? 0) && !NYA_PAKET.includes(p.nyckel));
+  const utan = paket.filter((p) => !(p.aktiva ?? 0));
 
   const vattenfall = byggVattenfall(dagar);
   const vattenfallRad = vattenfall
@@ -85,60 +76,74 @@ export default async function IntakterPage() {
     .reverse()
     .map((d) => ({ dag: d.dag, mrr: d.mrr_ore }));
 
-  const beskrivning = senaste
-    ? `Talen gäller 30 dagar till ${datumKort(new Date(nuMs).toISOString())}. MRR från ${datumKort(senaste.dag)}${
-        idagOfullstandig ? ', i dag samlas fortfarande in' : ''
-      }. ${undantagText(u)}.`
-    : `Talen gäller 30 dagar till ${datumKort(new Date(nuMs).toISOString())}. ${undantagText(u)}.`;
+  const stora = [
+    { belopp: summa.fornyasKr, text: 'förnyas', klass: 'text-koppar-ljus' },
+    { belopp: summa.forsvinnerKr, text: 'försvinner', klass: 'text-vagg-ink' },
+  ];
 
   return (
-    <div className="space-y-8">
-      <PageHeader title="Intäkter" description={beskrivning} action={<HamtaNu />} />
+    <>
+      <AdminVagg namn="Prenumerationer">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <Rubrik
+            titel="De närmaste 30 dagarna"
+            rad={
+              <span className="hidden flex-wrap gap-x-6 gap-y-1 text-vagg-ink lg:flex">
+                <span className="inline-flex items-center gap-2">
+                  <Fornyas className="h-4 w-4" />
+                  {summa.styckpris === null ? 'Förnyas' : `Förnyas, ${summa.styckpris} kr styck`}
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <Slutar className="h-4 w-4" />
+                  Slutar
+                </span>
+              </span>
+            }
+          />
+          <dl className="flex shrink-0 gap-7 lg:gap-9">
+            {stora.map((t) => (
+              <div key={t.text} className="flex flex-col-reverse">
+                <dt className="text-[15px] text-vagg-mjuk">{t.text}</dt>
+                <dd className={`font-display text-[32px] font-extrabold leading-[38px] tracking-[-.03em] lg:text-[40px] lg:leading-[46px] ${t.klass}`}>
+                  {t.belopp.toLocaleString('sv-SE')} kr
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        {summa.utanPris ? (
+          <p className="mt-3 text-sm text-vagg-mjuk">
+            {summa.utanPris} av kunderna har ett pris vi inte känner igen, så de räknas inte i kronor.
+          </p>
+        ) : null}
+        <KalenderRad dagar={kalender} />
+      </AdminVagg>
 
-      {/* Toppkorten. Tre ur Stripe i Suspense, MRR ur dagsraderna direkt. */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Suspense
-          fallback={
-            <>
-              <KortPlats etikett="Intäkt, 30 dagar" />
-              <KortPlats etikett="Löpande" />
-              <KortPlats etikett="Engångs" />
-            </>
-          }
-        >
-          <KopToppkort nuMs={nuMs} />
-        </Suspense>
-        <MetricCard
-          etikett="MRR"
-          varde={kronor(mrrOre)}
-          delta={mrrDelta}
-          deltaText={deltaText(mrrDelta)}
-          jamforelse={mrrDelta === null ? `sann sedan ${datumKort(MATSTART.mrr)}` : 'mot samma dag förra veckan'}
-          andraJamforelse={
-            mrrOre === null
-              ? 'Stripe har inte svarat i fönstret'
-              : mrrDelta === null
-                ? undefined
-                : `Sann sedan ${datumKort(MATSTART.mrr)}`
-          }
-        />
-      </div>
+      <Golv lyft>
+        <LyftKort label="Kalendern per vecka" className="lg:hidden">
+          <VeckoLista dagar={kalender} />
+        </LyftKort>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <MetricCard
-          etikett="Provperioder i appen"
-          varde={tal(provperioder.antal)}
-          jamforelse={
-            provperioder.sista
-              ? `pågår nu, sista går ut ${datumKort(provperioder.sista)}`
-              : 'ingen provperiod pågår'
-          }
-        />
-        <MetricCard
-          etikett="Aktiva prenumerationer"
-          varde={tal(senaste?.active_subs)}
-          jamforelse="löpande i Stripe"
-        />
+        {pren.fel.length ? (
+          <p role="status" className="rounded-2xl border border-fel-kant bg-fel-mjuk px-4 py-3 text-sm text-fel lg:order-1">
+            {pren.fel.join(' ')} Ladda om sidan om en stund.
+          </p>
+        ) : null}
+
+        <SkalKort data={pren.skal} />
+        <div className="flex flex-col gap-8 lg:order-2">
+          <SlutarSnart dagar={kalender} />
+
+          <div className="grid gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(300px,1fr)]">
+            <NyaUppsagda manader={pren.manader} />
+            <Suspense fallback={<InbetaltPlats nuMs={nuMs} />}>
+              <InbetaltKort nuMs={nuMs} />
+            </Suspense>
+          </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-kort-t text-ink-1">Köp och intäkter</h2>
+        <HamtaNu />
       </div>
 
       <div id="kop" className="scroll-mt-24">
@@ -175,7 +180,7 @@ export default async function IntakterPage() {
                 <span className="shrink-0 text-sm tabular-nums text-ink-1">
                   {tal(p.aktiva)} {p.aktiva === 1 ? 'kund' : 'kunder'}
                   <span className="text-ink-3">
-                    {' · '}
+                    {', '}
                     {p.nyckel === 'all_day'
                       ? `engångs ${ALLT_DAGEN_KR} kr`
                       : `${kronorExakt(p.mrrOre)} i månaden`}
@@ -189,12 +194,9 @@ export default async function IntakterPage() {
             {senaste ? `0 aktiva kunder ${datumKort(senaste.dag)}.` : '0 aktiva kunder.'}
           </p>
         )}
-        {nyaUtan.length || gamlaUtan.length ? (
+        {utan.length ? (
           <p className="border-t border-kant px-4 py-3 text-meta text-ink-3">
-            {nyaUtan.length
-              ? `${uppraknat(nyaUtan.map((p) => p.namn))}: 0 kunder, i salu sedan ${tidKort(MATSTART.paket)}. `
-              : ''}
-            {gamlaUtan.length ? `${uppraknat(gamlaUtan.map((p) => p.namn))}: 0 kunder.` : ''}
+            Inga kunder på {uppraknat(utan.map((p) => p.namn))}.
           </p>
         ) : null}
       </SectionCard>
@@ -219,6 +221,7 @@ export default async function IntakterPage() {
           tomText="Ingen MRR sedan mätstart."
         />
         <p className="mt-3 text-meta text-ink-3">
+          {senaste ? `${kronor(senaste.mrr_ore)} i månaden ${datumKort(senaste.dag)}${idagOfullstandig ? ', i dag samlas fortfarande in' : ''}. ` : ''}
           Stripe har ingen historisk MRR, så linjen börjar vid mätstart.
         </p>
       </SectionCard>
@@ -269,6 +272,15 @@ export default async function IntakterPage() {
           vattenfallRad={vattenfallRad}
         />
       </Suspense>
-    </div>
+
+          <p className="text-meta text-ink-3">
+            {provperioder.antal
+              ? `${tal(provperioder.antal)} provperioder i appen pågår, den sista till ${datumKort(provperioder.sista)}. `
+              : 'Ingen provperiod i appen pågår. '}
+            {undantagText(u)}.
+          </p>
+        </div>
+      </Golv>
+    </>
   );
 }

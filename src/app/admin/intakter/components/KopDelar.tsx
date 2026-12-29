@@ -1,6 +1,6 @@
 /**
  * Intäkternas delar ur köpliggaren (spec-admin-tydlighet punkt 1 och 2):
- * toppkorten, sektionen Köp och intäkten per dag.
+ * sektionen Köp och intäkten per dag.
  *
  * Serverkomponenter som läser Stripe via kop.ts, alltså alltid bakom en
  * Suspense-gräns med reserverad höjd i sidan. De delar ett anrop per
@@ -8,7 +8,6 @@
  */
 
 import Link from 'next/link';
-import MetricCard from '@/components/admin/MetricCard';
 import SectionCard from '@/components/admin/SectionCard';
 import type { KopRad } from '@/lib/admin/kop';
 import { datumKort, kronor, tal, tidKort } from '@/lib/admin/tomt';
@@ -18,7 +17,6 @@ import {
   kopIFonster,
   kopTypText,
   senasteAv,
-  uppraknat,
 } from '../kopFormat';
 import IntaktDiagram from './IntaktDiagram';
 
@@ -26,55 +24,6 @@ const FONSTER = 30;
 
 function kontoKort(id: string | null): string {
   return id ? id.slice(0, 8) : 'okänt konto';
-}
-
-// ---------------------------------------------------------------------------
-// Toppkorten
-// ---------------------------------------------------------------------------
-
-export async function KopToppkort({ nuMs }: { nuMs: number }) {
-  const liggare = await lasKopLiggare();
-  const f = kopIFonster(liggare.rader, FONSTER, nuMs);
-  const s = f.summa;
-  const raknas = f.rader.filter((r) => !r.internt && !r.aterbetalning);
-
-  const fornyelser = raknas.filter((r) => r.typ === 'lopande' && !r.ny).length;
-  const nyaLopande = raknas.filter((r) => r.typ === 'lopande' && r.ny).length;
-  const lopandeText = [
-    `${tal(fornyelser)} ${fornyelser === 1 ? 'förnyelse' : 'förnyelser'}`,
-    nyaLopande ? `${tal(nyaLopande)} ${nyaLopande === 1 ? 'ny' : 'nya'}` : null,
-  ]
-    .filter(Boolean)
-    .join(', ');
-
-  const perPaket = new Map<string, number>();
-  for (const r of raknas) {
-    if (r.typ !== 'engangs') continue;
-    perPaket.set(r.paketNamn, (perPaket.get(r.paketNamn) ?? 0) + 1);
-  }
-  const senasteEngangs = senasteAv(liggare.rader, 'engangs');
-  const engangsText = perPaket.size
-    ? uppraknat([...perPaket.entries()].map(([namn, n]) => `${n} ${namn}`))
-    : senasteEngangs
-      ? `0 st, senaste ${senasteEngangs.paketNamn} ${datumKort(senasteEngangs.tid)}`
-      : `0 st på ${liggare.fonsterDagar} dagar`;
-
-  const spann = `${datumKort(new Date(f.franMs).toISOString())} till ${datumKort(new Date(nuMs).toISOString())}`;
-
-  return (
-    <>
-      <MetricCard
-        etikett="Intäkt, 30 dagar"
-        varde={kronor(s.totaltOre)}
-        jamforelse={liggare.fel ? 'Stripe svarade inte, försök igen om en stund' : spann}
-        andraJamforelse={
-          s.aterbetaltOre > 0 ? `${kronor(s.aterbetaltOre)} återbetalt är avdraget` : undefined
-        }
-      />
-      <MetricCard etikett="Löpande" varde={kronor(s.lopandeOre)} jamforelse={lopandeText} />
-      <MetricCard etikett="Engångs" varde={kronor(s.engangsOre)} jamforelse={engangsText} />
-    </>
-  );
 }
 
 // ---------------------------------------------------------------------------
@@ -140,11 +89,9 @@ export async function KopSektion({ nuMs }: { nuMs: number }) {
                     {kronor(r.beloppOre)}
                   </span>
                 </div>
-                <div className="mt-1 flex flex-wrap items-baseline gap-x-2 text-meta text-ink-3">
+                <div className="mt-1 flex flex-wrap items-baseline gap-x-4 text-meta text-ink-3">
                   <span className="tabular-nums">{tidKort(r.tid)}</span>
-                  <span>·</span>
                   <span>{kopTypText(r)}</span>
-                  <span>·</span>
                   <KontoLank r={r} />
                 </div>
               </li>

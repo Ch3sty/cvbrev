@@ -1,25 +1,33 @@
 /**
- * Trafik: fraga 2, kommer folk in? (planens avsnitt 4.3)
+ * Trafik (skissen 2026-12-29): från källa till konto till kund, sidorna där
+ * kunderna började och klicken från Google.
  *
- * Serverrenderad rakt igenom. Sidan laser admin_daily_metrics och
- * admin_gsc_daily via datalagret och ror aldrig Search Console i kritiska
- * vagen. De tre diagrammen ar klientkomponenter for att Recharts kraver det,
- * men de far sin data farfardig fran servern.
- *
- * Spec-admin-tydlighet 2026-09-22, sida 6:
- *   - Dagarna Google inte levererat ritas som en gra zon "Google ligger
- *     efter", och meningen under klickdiagrammet sager att de inte ar noll.
- *   - Korten jamfor lika manga dagar MED DATA (sju mot sju), inte
- *     kalenderdagar dar tre saknas.
- *   - Inga streck i korten.
+ * Källorna läses ur profiles (kall-data.ts) med perioden i adressen. Allt från
+ * Google ligger i Suspense: tabellen har tusentals rader. Sidan frågar aldrig
+ * Search Console själv. Korten, diagrammen och tabellerna från den förra
+ * sidan ligger kvar längre ner.
  */
 
 import type { Metadata } from 'next';
-import PageHeader from '@/components/shell/PageHeader';
+import { Suspense } from 'react';
 import MetricCard from '@/components/admin/MetricCard';
 import SectionCard from '@/components/admin/SectionCard';
+import AdminVagg from '@/components/admin/ny/AdminVagg';
+import PeriodVal from '@/components/admin/ny/PeriodVal';
+import FlodesBild from '@/components/admin/trafik/FlodesBild';
+import KallStaplar from '@/components/admin/trafik/KallStaplar';
+import KlickKurva from '@/components/admin/trafik/KlickKurva';
+import SidorKort from '@/components/admin/trafik/SidorKort';
+import { kallRubrik, klickSnitt } from '@/components/admin/trafik/kallor';
+import Golv from '@/components/rum/Golv';
+import Kort from '@/components/rum/Kort';
+import LyftKort from '@/components/rum/LyftKort';
+import Rubrik from '@/components/rum/Rubrik';
 import { gscEfter } from '@/lib/admin/tomt';
+import { dagarMellan } from '@/lib/traning/datum';
+import { talOrd } from '@/components/admin/pren/ord';
 import { hamtaTrafik, JAMFOR_DAGAR, PERIOD_DAGAR, TOPP_ANTAL } from './data';
+import { hamtaKallor, KALL_PERIODER, type KallPeriod } from './kall-data';
 import TrafikTabell from './TrafikTabell';
 import { KlickDiagram, PositionsDiagram, VisningsDiagram } from './TrafikDiagram';
 import { antal, forandring, position, procent } from './format';
@@ -30,21 +38,77 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-// Layouten ar redan force-dynamic for behorighetens skull. Sidans egna data
-// ar cachad i 15 minuter i unstable_cache, sa dynamiken kostar ingen fraga.
 export const dynamic = 'force-dynamic';
+
+/** Kurvan visar 60 dagar och behöver sex till för det första snittet. */
+const KURVA_DAGAR = 60;
 
 function procentDelta(delta: number | null): string | undefined {
   return delta === null ? undefined : `${Math.abs(Math.round(delta * 100))} %`;
 }
 
-export default async function TrafikPage() {
-  const data = await hamtaTrafik(30);
+interface Sidprops {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}
+
+export default async function TrafikPage({ searchParams }: Sidprops) {
+  const sp = await searchParams;
+  const dagar: KallPeriod = KALL_PERIODER.find((p) => String(p) === sp.dagar) ?? 60;
+  const data = await hamtaKallor(dagar);
+
+  return (
+    <>
+      <AdminVagg namn="Trafik">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <Rubrik
+            titel={data ? kallRubrik(data, dagar) : 'Källorna gick inte att läsa'}
+            rad={
+              data
+                ? `${antal(data.konton)} nya konton på ${dagar} dagar. ${antal(data.kunder)} har köpt, och ${antal(data.betalar)} av dem betalar i dag. Raderade konton räknas inte.`
+                : 'Databasen svarade inte. Ladda om sidan om en stund.'
+            }
+          />
+          <PeriodVal
+            val={KALL_PERIODER.map((p) => ({ etikett: `${p} d`, href: `/admin/trafik?dagar=${p}`, vald: p === dagar }))}
+          />
+        </div>
+        {data?.konton ? <FlodesBild data={data} /> : null}
+      </AdminVagg>
+
+      <Golv lyft={Boolean(data)}>
+        {data ? (
+          <>
+            <LyftKort label="Källor" titel="Källor" className="lg:hidden">
+              {data.kallor.length ? <KallStaplar kallor={data.kallor} /> : <p className="mt-2 text-sm text-ink-2">Inga nya konton i perioden.</p>}
+            </LyftKort>
+            <SidorKort data={data} />
+          </>
+        ) : null}
+        <Suspense
+          fallback={
+            <Kort label="Klick från Google" className="min-h-[300px] lg:p-6">
+              <h2 className="text-kort-t text-ink-1">Klick från Google</h2>
+              <p className="mt-2 text-sm text-ink-2" role="status">Hämtar siffrorna</p>
+            </Kort>
+          }
+        >
+          <GoogleDel />
+        </Suspense>
+      </Golv>
+    </>
+  );
+}
+
+async function GoogleDel() {
+  const data = await hamtaTrafik(KURVA_DAGAR + 6);
   const idag = idagSverige();
+  const helSerie = fyllTillIdag(data.serie, idag);
+  const punkter = klickSnitt(helSerie, KURVA_DAGAR);
+  const efter = data.senastMedData ? dagarMellan(data.senastMedData, idag) : null;
 
   // Serien fylls fram till i dag, sa att dagarna Google inte levererat far en
   // plats pa x-axeln och kan ritas som zonen "Google ligger efter".
-  const serie = fyllTillIdag(data.serie, idag);
+  const serie = helSerie.slice(-30);
   const zonFran = efterslapFran(serie, data.senastMedData);
   const senasteKlick =
     serie.find((r) => r.dag === data.senastMedData)?.klick ?? null;
@@ -81,11 +145,28 @@ export default async function TrafikPage() {
   const positionVarde = nu.position === null ? 'ingen visning' : position(nu.position);
 
   return (
-    <div className="space-y-6">
-      <PageHeader
-        title="Trafik"
-        description={`Sökresultat från Google Search Console. Korten jämför de ${JAMFOR_DAGAR} senaste dagarna med data mot de ${JAMFOR_DAGAR} före, tabellerna ${PERIOD_DAGAR} dagar mot de ${PERIOD_DAGAR} innan.`}
-      />
+    <div className="flex flex-col gap-6">
+      <Kort label="Klick från Google" className="lg:p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h2 className="text-kort-t text-ink-1">Klick från Google</h2>
+          <p className="text-sm text-ink-2">
+            Snitt över sju dagar.{' '}
+            {efter === null
+              ? 'Google har inte levererat någon dag än.'
+              : efter === 0
+                ? 'Siffrorna är från i dag.'
+                : `Google ligger ${talOrd(efter)} ${efter === 1 ? 'dag' : 'dagar'} efter.`}
+          </p>
+        </div>
+        <KlickKurva punkter={punkter} />
+      </Kort>
+
+      <div>
+        <h2 className="text-kort-t text-ink-1">Alla siffror från Google</h2>
+        <p className="mt-1 max-w-[70ch] text-sm leading-[21px] text-ink-2">
+          {`Korten jämför de ${JAMFOR_DAGAR} senaste dagarna med data mot de ${JAMFOR_DAGAR} före, tabellerna ${PERIOD_DAGAR} dagar mot de ${PERIOD_DAGAR} innan.`}
+        </p>
+      </div>
 
       {/* Fordrojningen star forst. Utan den ser de tomma dagarna langst till
           hoger i diagrammen ut som att trafiken dog i forrgar. */}

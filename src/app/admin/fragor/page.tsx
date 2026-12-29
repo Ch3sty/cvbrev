@@ -1,27 +1,42 @@
 /**
- * /admin/fragor (beställningen omgång 3, B3; copy-omgang3.md 5).
+ * Tester (skissen 2026-12-29).
  *
- * Tre flikar: Kalibrering (registret mot fraga_kalibrering_vy, flaggade
- * först), Per testtyp (frågor i bank, kalibrerade, svar 7 och 30 dagar,
- * median andel rätt per nivå) och Rapporter (fraga_rapporter, nyast först).
- * Serverrenderat och serverpaginerat som Innehåll; flik, filter och sida står
- * i URL:en. Undantagna konton syns aldrig: vyn tar bort dem, rapporterna och
- * sessionerna läses med uteslut().
+ * Överst: hur många dagar folk kommer, frågorna som användare har rapporterat,
+ * var de hoppar av, kommande prov och svårighetsgraden. Under dem ligger de
+ * tre flikarna Kalibrering, Per testtyp och Rapporter kvar som förut, med
+ * flik, filter och sida i adressen. Undantagna konton räknas aldrig.
+ *
+ * /admin/fragor?rapport=<id> öppnar en enda rapport. Mejlet till ägaren
+ * länkar dit.
  */
 
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import PageHeader from '@/components/shell/PageHeader';
+import { Suspense } from 'react';
+import AdminVagg from '@/components/admin/ny/AdminVagg';
+import PeriodVal from '@/components/admin/ny/PeriodVal';
+import Avhopp from '@/components/admin/tester/Avhopp';
+import GranskaKort from '@/components/admin/tester/GranskaKort';
+import PersonBild from '@/components/admin/tester/PersonBild';
+import { ProvKort, SvarighetKort } from '@/components/admin/tester/SidoKort';
+import { dagRubrik, frageKo, utfallText } from '@/components/admin/tester/berakning';
+import Golv from '@/components/rum/Golv';
+import Kort from '@/components/rum/Kort';
+import Rubrik from '@/components/rum/Rubrik';
+import LoadingSkeleton from '@/components/shell/LoadingSkeleton';
+import RapportVy from './RapportVy';
+import { VISA_NAMN } from './visaKind';
 import SectionCard from '@/components/admin/SectionCard';
 import EmptyState from '@/components/shell/EmptyState';
 import { Flikrad, Tabell, Td, Th, datum } from '../innehall/Delar';
 import { Filterrad, NivaStaplar, PStapel, Sidvisning, StatusOrd, familjText, fragaHref, sekunder } from './Delar';
-import { FLIKAR, NIVAER, arFlik, hamtaKalibrering, hamtaPerTestTyp, hamtaRapporter, SIDSTORLEK, type FlikNyckel } from './data';
-import { TEST_KINDS, TEST_KIND_NAMN, arTestKind, type Niva } from '@/lib/fragor/register.server';
+import { FLIKAR, NIVAER, arFlik, hamtaKalibrering, hamtaOppnaRapporter, hamtaPerTestTyp, hamtaRapporter, hamtaVy, slaIhop, SIDSTORLEK, type FlikNyckel } from './data';
+import { TEST_PERIODER, hamtaProv, hamtaTestBruk, type TestPeriod } from './test-data';
+import { TEST_KINDS, TEST_KIND_NAMN, arTestKind, register, type Niva } from '@/lib/fragor/register.server';
 import { STATUS_ORDNING, STATUS_TEXT, type KalibreringStatus } from '@/lib/kalibrering/flaggor';
 import { RAPPORT_COPY, type RapportOrsak } from '@/lib/traning/fragaRapport';
 
-export const metadata: Metadata = { title: 'Frågor' };
+export const metadata: Metadata = { title: 'Tester', robots: { index: false, follow: false } };
 export const dynamic = 'force-dynamic';
 
 const BAS = '/admin/fragor';
@@ -35,22 +50,74 @@ const las = (v: string | string[] | undefined) => (typeof v === 'string' ? v.tri
 
 export default async function FragorSida({ searchParams }: Sidprops) {
   const sp = await searchParams;
+  const rapport = las(sp.rapport);
+  if (rapport) return <RapportVy id={rapport} />;
+
   const flik: FlikNyckel = arFlik(las(sp.flik)) ? (las(sp.flik) as FlikNyckel) : 'kalibrering';
   const sida = Math.max(1, Number.parseInt(las(sp.sida) || '1', 10) || 1);
   const kind = arTestKind(las(sp.testtyp)) ? (las(sp.testtyp) as (typeof TEST_KINDS)[number]) : null;
   const niva = (NIVAER as readonly string[]).includes(las(sp.niva)) ? (las(sp.niva) as Niva) : null;
   const status = (STATUS_ORDNING as readonly string[]).includes(las(sp.status)) ? (las(sp.status) as KalibreringStatus) : null;
 
+  const dagar: TestPeriod = TEST_PERIODER.find((p) => String(p) === las(sp.dagar)) ?? 30;
+
+  const [bruk, oppna, prov] = await Promise.all([hamtaTestBruk(dagar), hamtaOppnaRapporter(), hamtaProv()]);
+
   return (
-    <div className="space-y-6">
-      <PageHeader title="Frågor" description="Kalibrering, statistik per testtyp och rapporter från användarna.">
-        <Flikrad bas={BAS} aktiv={flik} flikar={FLIKAR} />
-      </PageHeader>
-      {flik === 'kalibrering' ? <KalibreringFlik sida={sida} kind={kind} niva={niva} status={status} /> : null}
-      {flik === 'testtyp' ? <TestTypFlik /> : null}
-      {flik === 'rapporter' ? <RapportFlik sida={sida} /> : null}
-    </div>
+    <>
+      <AdminVagg namn="Tester">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <Rubrik
+            titel={bruk ? dagRubrik(bruk.grupper, dagar) : 'Testerna gick inte att läsa'}
+            rad={
+              bruk
+                ? `Alla som har startat ett test med konto de senaste ${dagar} dagarna`
+                : 'Databasen svarade inte. Ladda om sidan om en stund.'
+            }
+          />
+          <PeriodVal val={TEST_PERIODER.map((p) => ({ etikett: `${p} d`, href: `${BAS}?dagar=${p}`, vald: p === dagar }))} />
+        </div>
+        {bruk?.grupper.personer ? <PersonBild g={bruk.grupper} /> : null}
+      </AdminVagg>
+
+      <Golv lyft>
+        <GranskaKort fragor={oppna && frageKo(oppna)} typNamn={VISA_NAMN} />
+
+        <div className="grid gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(300px,1fr)]">
+          {bruk ? (
+            <Avhopp typer={bruk.typer} pagaende={bruk.pagaende} />
+          ) : (
+            <Kort label="Var folk hoppar av">
+              <p className="text-[15px] text-ink-2">Testerna gick inte att läsa, så avhoppen visas inte.</p>
+            </Kort>
+          )}
+          <div className="flex flex-col gap-4">
+            <ProvKort prov={prov} />
+            <Suspense fallback={<SvarighetKort klara={null} text="Räknar svaren" />}>
+              <Svarighet />
+            </Suspense>
+          </div>
+        </div>
+
+        <section id="flikar" aria-label="Alla frågor" className="mt-4 scroll-mt-6 space-y-5">
+          <h2 className="text-kort-t text-ink-1">Alla frågor</h2>
+          <Flikrad bas={BAS} aktiv={flik} flikar={FLIKAR} />
+          <Suspense key={JSON.stringify([flik, sida, kind, niva, status])} fallback={<LoadingSkeleton variant="text" count={8} label="Hämtar frågorna" />}>
+            {flik === 'kalibrering' ? <KalibreringFlik sida={sida} kind={kind} niva={niva} status={status} /> : null}
+            {flik === 'testtyp' ? <TestTypFlik /> : null}
+            {flik === 'rapporter' ? <RapportFlik sida={sida} /> : null}
+          </Suspense>
+        </section>
+      </Golv>
+    </>
   );
+}
+
+async function Svarighet() {
+  const vy = await hamtaVy();
+  if (!vy) return <SvarighetKort klara={null} text="Svaren gick inte att läsa. Ladda om sidan om en stund." />;
+  const alla = slaIhop(register(), vy);
+  return <SvarighetKort klara={alla.filter((r) => r.status !== 'okalibrerad').length} totalt={alla.length} />;
 }
 
 async function KalibreringFlik({
@@ -147,7 +214,7 @@ async function TestTypFlik() {
             <Th hoger>Kalibrerade</Th>
             <Th hoger>Svar, 7 dagar</Th>
             <Th hoger>Svar, 30 dagar</Th>
-            <Th>Andel rätt, grund · avancerad · expert</Th>
+            <Th>Andel rätt: grund, avancerad, expert</Th>
           </tr>
         </thead>
         <tbody className="divide-y divide-kant">
@@ -197,6 +264,7 @@ async function RapportFlik({ sida }: { sida: number }) {
                 <Th>Testtyp</Th>
                 <Th>Orsak</Th>
                 <Th>Kommentar</Th>
+                <Th>Läge</Th>
                 <Th hoger>Datum</Th>
                 <Th hoger>Rapporter på frågan</Th>
               </tr>
@@ -205,13 +273,14 @@ async function RapportFlik({ sida }: { sida: number }) {
               {lista.rader.map((r) => (
                 <tr key={r.id} data-rapport={r.id}>
                   <Td>
-                    <Link href={fragaHref(r.test_kind, r.q_id)} className="break-all underline decoration-kant-stark underline-offset-4 hover:decoration-ink-1">
+                    <Link href={`${BAS}?rapport=${r.id}`} className="break-all underline decoration-kant-stark underline-offset-4 hover:decoration-ink-1">
                       {r.q_id}
                     </Link>
                   </Td>
-                  <Td dampad>{TEST_KIND_NAMN[r.test_kind]}</Td>
+                  <Td dampad>{VISA_NAMN[r.test_kind]}</Td>
                   <Td>{RAPPORT_COPY.orsak[r.orsak as RapportOrsak] ?? r.orsak}</Td>
                   <Td dampad>{r.kommentar ?? 'Ingen kommentar'}</Td>
+                  <Td dampad>{r.hanterad_at ? utfallText(r.hanterad_utfall) : 'Att granska'}</Td>
                   <Td hoger tal dampad>
                     {datum(r.created_at)}
                   </Td>
