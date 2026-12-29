@@ -46,7 +46,7 @@ function Steg({ steg }: { steg: VagSteg }) {
       </span>
       <span className="min-w-0">
         <span className={`block font-display text-[15px] font-bold leading-5 ${steg.saknas ? 'text-ink-2' : 'text-ink-1'}`}>{steg.titel}</span>
-        <span className="block break-words text-[13px] leading-[18px] text-ink-2">{steg.text}</span>
+        <span className="block hyphens-auto break-words text-[13px] leading-[18px] text-ink-2">{steg.text}</span>
       </span>
     </li>
   )
@@ -69,11 +69,11 @@ function VagRad({ vag, person, uppgifter, dold }: { vag: Vag; person: Person | u
           </span>
         </span>
       </Link>
-      <ol className="grid min-w-0 flex-1 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <ol className="grid min-w-0 flex-1 gap-3 sm:grid-cols-3 min-[1400px]:grid-cols-[repeat(5,minmax(0,1fr))_minmax(0,1.35fr)]">
         {vag.steg.map((s, i) => (
           <Steg key={i} steg={s} />
         ))}
-        <li className="flex min-w-0 items-start gap-2.5">
+        <li className="flex min-w-0 items-start gap-2.5 min-[1400px]:col-start-6">
           <span aria-hidden="true" className="mt-px inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-koppar">
             <svg viewBox="0 0 28 28" width={28} height={28} fill="none" stroke="#1A1206" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
               <path d="M8.5 14.5l4 4 7-8" />
@@ -82,7 +82,7 @@ function VagRad({ vag, person, uppgifter, dold }: { vag: Vag; person: Person | u
           <span className="min-w-0">
             <span className="block font-display text-[15px] font-bold leading-5 text-ink-1">Köpte</span>
             <span className="block text-[13px] leading-[18px] text-ink-2">{vag.efterKonto}</span>
-            <span className="block min-h-[36px] break-words text-[13px] leading-[18px] text-ink-2">
+            <span className="block min-h-[36px] hyphens-auto break-words text-[13px] leading-[18px] text-ink-2">
               <Suspense fallback={null}>
                 <Plats id={vag.id} uppgifter={uppgifter} />
               </Suspense>

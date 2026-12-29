@@ -6,7 +6,7 @@
 import type { ReactNode } from 'react'
 import type { AdminIkon } from '@/lib/admin/meny'
 
-const FORM: Record<AdminIkon | 'sok' | 'mynt' | 'plus' | 'las' | 'ner' | 'kryss' | 'ater' | 'klocka' | 'penna' | 'flagga' | 'cv', ReactNode> = {
+const FORM: Record<AdminIkon | 'sok' | 'mynt' | 'plus' | 'las' | 'ner' | 'kryss' | 'ater' | 'klocka' | 'penna' | 'flagga' | 'cv' | 'ut', ReactNode> = {
   oversikt: (
     <>
       <path d="M4 18c3-1 4-5 7-6s5 2 8-1" />
@@ -51,6 +51,7 @@ const FORM: Record<AdminIkon | 'sok' | 'mynt' | 'plus' | 'las' | 'ner' | 'kryss'
   ),
   drift: <path d="M3 12.5h4l2.5-6 4 11 2.5-5h5" />,
   mer: <path d="M5 7h14M5 12h14M5 17h14" />,
+  ut: <path d="M10 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2H10M20 12H10M13.5 8.5 10 12l3.5 3.5" />,
   sok: (
     <>
       <circle cx="11" cy="11" r="6.5" />

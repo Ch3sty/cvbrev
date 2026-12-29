@@ -12,6 +12,7 @@
 
 import type { ReactNode } from 'react';
 import AdminVagg from '@/components/admin/ny/AdminVagg';
+import Fallut from '@/components/admin/ny/Fallut';
 import PeriodVal from '@/components/admin/ny/PeriodVal';
 import Golv from '@/components/rum/Golv';
 import LyftKort from '@/components/rum/LyftKort';
@@ -172,7 +173,7 @@ export default async function AdminDriftPage({
 
         <Atgardslista {...logg} />
 
-        <h2 className="pt-3 text-kort-t text-ink-1">Detaljer</h2>
+        <Fallut rubrik="Detaljer" rad="Fel per plats, hängande analyser, AI-kostnad, mejlkön och insamlingen">
 
         <Sektion rubrik="Fel per plats" rad={`Senaste ${dagar} dagarna`}>
           {plats.length ? (
@@ -292,6 +293,7 @@ export default async function AdminDriftPage({
           Detaljerna hämtades {tid(d.hamtad)} och uppdateras var femte minut. Dina egna konton och testkonton räknas
           inte.
         </p>
+        </Fallut>
       </Golv>
     </>
   );

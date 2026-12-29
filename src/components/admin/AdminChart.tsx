@@ -51,6 +51,7 @@
 
 import dynamic from 'next/dynamic';
 import type { ReactNode } from 'react';
+import LiggandeStaplar from './LiggandeStaplar';
 
 /** Rollerna en serie kan ha. Fargen kommer ur rollen, aldrig ur ordningen. */
 export type AdminSerieRoll =
@@ -254,6 +255,8 @@ export default function AdminChart({
       </div>
     );
   }
+
+  if (props.liggande) return <LiggandeStaplar {...props} data={data} className={className} />;
 
   return (
     <div className={className} style={{ height: hojd }}>

@@ -100,7 +100,7 @@ export default function Listan({ rader, markerbara, total, sida, antalSidor, fil
   }
 
   return (
-    <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_364px]">
+    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_364px]">
       <section aria-label="Kunder" className="relative z-[2] -mt-[30px] rounded-2xl border border-[color:var(--lyft-kant)] bg-papper p-4 shadow-lyft lg:p-7">
         {markerar ? (
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -245,7 +245,7 @@ export default function Listan({ rader, markerbara, total, sida, antalSidor, fil
         ) : null}
 
         {markerar ? (
-          <div className="sticky bottom-0 z-10 -mx-4 mt-4 flex flex-wrap gap-2.5 rounded-b-2xl border-t border-kant bg-papper px-4 py-3 lg:-mx-7 lg:px-7">
+          <div className="sticky bottom-0 z-10 lg:-bottom-10 -mx-4 mt-4 flex flex-wrap gap-2.5 rounded-b-2xl border-t border-kant bg-papper px-4 py-3 lg:-mx-7 lg:px-7">
             <button type="button" disabled={lista.length === 0} onClick={() => setArk('mejl')} className={KNAPP_PRIMAR_SMAL}>
               {lista.length ? `Mejla ${antalOrd(lista.length)}` : 'Mejla'}
             </button>

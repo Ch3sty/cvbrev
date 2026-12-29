@@ -57,7 +57,7 @@ describe('tester och händelser', () => {
   })
   it('slår ihop samma dags tester och visar det bästa', () => {
     const t = (ratt: number) => ({ typ: 'matris', tid: `2026-12-23T1${ratt % 10}:00:00Z`, ratt, antal: 20 })
-    const h = byggHandelser({ mejl: [], atgarder: [], tester: [t(10), t(14), t(12)], uppsagningar: [{ id: 'u', skal: 'anvander_inte', tid: '2026-12-24T10:00:00Z' }], brev: [], cv: [], skapad: null, betalningar: [] })
+    const h = byggHandelser({ mejl: [], atgarder: [], tester: [t(10), t(14), t(12)], uppsagningar: [{ id: 'u', skal: 'anvander_inte', tid: '2026-12-24T10:00:00Z' }, { id: 'u2', skal: 'anvander_inte', tid: '2026-12-24T10:02:00Z' }], brev: [], cv: [], skapad: null, betalningar: [] })
     expect(h.map((x) => [x.rubrik, x.detalj])).toEqual([
       ['Sa upp', 'Skäl: använder inte'],
       ['Gjorde tre matristest', 'Bäst: 14 av 20 rätt'],

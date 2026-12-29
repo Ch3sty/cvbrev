@@ -47,7 +47,7 @@ export default async function FragaSida({ params }: Sidprops) {
   return (
     <>
       <AdminVagg namn="Tester" tat>
-        <Link href="/admin/fragor#flikar" className={`${LANK_VAGG} inline-flex min-h-11 items-center`}>
+        <Link href="/admin/fragor?flik=kalibrering#flikar" className={`${LANK_VAGG} inline-flex min-h-11 items-center`}>
           Alla frågor
         </Link>
         <Rubrik

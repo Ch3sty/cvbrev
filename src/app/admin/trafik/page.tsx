@@ -13,6 +13,7 @@ import { Suspense } from 'react';
 import MetricCard from '@/components/admin/MetricCard';
 import SectionCard from '@/components/admin/SectionCard';
 import AdminVagg from '@/components/admin/ny/AdminVagg';
+import Fallut from '@/components/admin/ny/Fallut';
 import PeriodVal from '@/components/admin/ny/PeriodVal';
 import FlodesBild from '@/components/admin/trafik/FlodesBild';
 import KallStaplar from '@/components/admin/trafik/KallStaplar';
@@ -161,12 +162,10 @@ async function GoogleDel() {
         <KlickKurva punkter={punkter} />
       </Kort>
 
-      <div>
-        <h2 className="text-kort-t text-ink-1">Alla siffror från Google</h2>
-        <p className="mt-1 max-w-[70ch] text-sm leading-[21px] text-ink-2">
+      <Fallut rubrik="Alla siffror från Google" rad="Klick, visningar, placeringar, sidor och sökord">
+        <p className="max-w-[70ch] text-sm leading-[21px] text-ink-2">
           {`Korten jämför de ${JAMFOR_DAGAR} senaste dagarna med data mot de ${JAMFOR_DAGAR} före, tabellerna ${PERIOD_DAGAR} dagar mot de ${PERIOD_DAGAR} innan.`}
         </p>
-      </div>
 
       {/* Fordrojningen star forst. Utan den ser de tomma dagarna langst till
           hoger i diagrammen ut som att trafiken dog i forrgar. */}
@@ -260,6 +259,7 @@ async function GoogleDel() {
           tomText="Inga sökord med visningar i perioden."
         />
       </SectionCard>
+      </Fallut>
     </div>
   );
 }

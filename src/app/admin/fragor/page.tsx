@@ -14,6 +14,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import AdminVagg from '@/components/admin/ny/AdminVagg';
+import Fallut from '@/components/admin/ny/Fallut';
 import PeriodVal from '@/components/admin/ny/PeriodVal';
 import Avhopp from '@/components/admin/tester/Avhopp';
 import GranskaKort from '@/components/admin/tester/GranskaKort';
@@ -99,15 +100,19 @@ export default async function FragorSida({ searchParams }: Sidprops) {
           </div>
         </div>
 
-        <section id="flikar" aria-label="Alla frågor" className="mt-4 scroll-mt-6 space-y-5">
-          <h2 className="text-kort-t text-ink-1">Alla frågor</h2>
+        <Fallut
+          id="flikar"
+          rubrik="Alla frågor"
+          rad="Svårighetsgrad per fråga, siffror per testtyp och alla rapporter"
+          oppen={['flik', 'sida', 'testtyp', 'niva', 'status'].some((k) => Boolean(las(sp[k])))}
+        >
           <Flikrad bas={BAS} aktiv={flik} flikar={FLIKAR} />
           <Suspense key={JSON.stringify([flik, sida, kind, niva, status])} fallback={<LoadingSkeleton variant="text" count={8} label="Hämtar frågorna" />}>
             {flik === 'kalibrering' ? <KalibreringFlik sida={sida} kind={kind} niva={niva} status={status} /> : null}
             {flik === 'testtyp' ? <TestTypFlik /> : null}
             {flik === 'rapporter' ? <RapportFlik sida={sida} /> : null}
           </Suspense>
-        </section>
+        </Fallut>
       </Golv>
     </>
   );

@@ -189,6 +189,12 @@ export default function ProfileMenu({ name, email, avatarUrl, premiumLabel = nul
             <MenuLink href="/dashboard/installningar" onNavigate={() => setOpen(false)}>
               {UNDERSIDA.installningar}
             </MenuLink>
+            {/* Telefonen har ingen sidomeny, så detta är vägen in dit. */}
+            {summary?.arAdmin ? (
+              <MenuLink href="/admin" onNavigate={() => setOpen(false)}>
+                Admin
+              </MenuLink>
+            ) : null}
             <button
               type="button"
               role="menuitem"

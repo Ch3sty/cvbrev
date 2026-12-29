@@ -12,6 +12,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import Vagg from '@/components/rum/Vagg'
 import AdminIkonen from './Ikoner'
+import LamnaAdmin from './LamnaAdmin'
 
 export interface AdminVaggProps {
   /** Sidans namn i toppraden. */
@@ -38,13 +39,16 @@ export default function AdminVagg({ namn, children, tat }: AdminVaggProps) {
             />
           </label>
         </form>
-        <Link
-          href="/admin/anvandare#sok"
-          aria-label="Sök kund"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-vagg-kant bg-white/[.08] text-vagg-ink lg:hidden"
-        >
-          <AdminIkonen namn="sok" />
-        </Link>
+        <div className="flex shrink-0 items-center gap-2 lg:hidden">
+          <LamnaAdmin />
+          <Link
+            href="/admin/anvandare#sok"
+            aria-label="Sök kund"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-vagg-kant bg-white/[.08] text-vagg-ink"
+          >
+            <AdminIkonen namn="sok" />
+          </Link>
+        </div>
       </div>
       {children}
     </Vagg>

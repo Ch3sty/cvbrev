@@ -10,6 +10,7 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import AdminVagg from '@/components/admin/ny/AdminVagg';
+import Fallut from '@/components/admin/ny/Fallut';
 import InbetaltKort, { InbetaltPlats } from '@/components/admin/pren/InbetaltKort';
 import KalenderRad from '@/components/admin/pren/KalenderRad';
 import NyaUppsagda from '@/components/admin/pren/NyaUppsagda';
@@ -141,8 +142,8 @@ export default async function IntakterPage() {
             </Suspense>
           </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-kort-t text-ink-1">Köp och intäkter</h2>
+      <Fallut rubrik="Alla köp och intäkter" rad="Varje köp, intäkten per dag, uppsägningar och kuponger">
+      <div className="self-end">
         <HamtaNu />
       </div>
 
@@ -279,6 +280,7 @@ export default async function IntakterPage() {
               : 'Ingen provperiod i appen pågår. '}
             {undantagText(u)}.
           </p>
+      </Fallut>
         </div>
       </Golv>
     </>

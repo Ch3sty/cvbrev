@@ -309,7 +309,12 @@ export function byggHandelser(d: {
     })
   }
 
+  // Den som går igenom uppsägningen två gånger samma dag har sagt upp en gång.
+  const sagtUpp = new Set<string>()
   for (const u of d.uppsagningar) {
+    const nyckel = `${u.tid.slice(0, 10)}|${u.skal}`
+    if (sagtUpp.has(nyckel)) continue
+    sagtUpp.add(nyckel)
     ut.push({ id: `upp-${u.id}`, tid: u.tid, ikon: 'kryss', rubrik: 'Sa upp', detalj: `Skäl: ${(SKAL[u.skal] ?? u.skal).toLowerCase()}` })
   }
   for (const b of d.betalningar) {

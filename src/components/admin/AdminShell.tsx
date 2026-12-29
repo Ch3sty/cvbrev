@@ -20,6 +20,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import Sheet from '@/components/shell/Sheet'
 import Vagg from '@/components/rum/Vagg'
 import AdminIkonen from './ny/Ikoner'
+import LamnaAdmin from './ny/LamnaAdmin'
 import { ADMIN_MOBIL, ADMIN_OVRIGT, ADMIN_SIDOR, aktivSida, arAktiv, harEgenVagg, rumForAdmin } from '@/lib/admin/meny'
 
 const RAD = 'flex h-12 items-center gap-3 rounded-xl px-3 text-[15px] font-semibold'
@@ -64,9 +65,6 @@ function Meny({ pathname, onNavigera }: { pathname: string; onNavigera?: () => v
           </Link>
         ))}
       </div>
-      <Link href="/dashboard" prefetch={false} onClick={onNavigera} className={`${SMA} mt-auto text-ink-2 hover:bg-papper-2`}>
-        Till appen
-      </Link>
     </nav>
   )
 }
@@ -88,6 +86,14 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           <span className="font-display text-lg font-extrabold tracking-[-.02em]">Jobbcoach.ai</span>
           <span className="rounded-lg bg-papper-2 px-2 py-0.5 text-xs font-semibold text-ink-2">Admin</span>
         </p>
+        <Link
+          href="/dashboard"
+          prefetch={false}
+          className="mb-4 flex h-11 items-center gap-2.5 rounded-xl border border-kant px-3 text-sm font-semibold text-ink-1 hover:bg-papper-2"
+        >
+          <AdminIkonen namn="ut" size={18} />
+          Lämna admin
+        </Link>
         <Meny pathname={pathname} />
       </aside>
 
@@ -97,9 +103,10 @@ export default function AdminShell({ children }: { children: ReactNode }) {
         ) : (
           <>
             <Vagg tat>
-              <p className="flex h-[60px] items-center font-display text-[15px] font-bold tracking-[-.01em] text-vagg-ink lg:h-[72px]">
-                {namn}
-              </p>
+              <div className="flex h-[60px] items-center justify-between gap-4 lg:h-[72px]">
+                <p className="min-w-0 truncate font-display text-[15px] font-bold tracking-[-.01em] text-vagg-ink">{namn}</p>
+                <LamnaAdmin />
+              </div>
             </Vagg>
             <div className="mx-auto w-full max-w-[960px] px-4 py-6 sm:px-8 sm:py-8">{children}</div>
           </>
