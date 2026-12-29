@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ADMIN_SIDOR, aktivSida, arAktiv, harEgenVagg, rumForAdmin } from '../meny'
+import { ADMIN_MOBIL, ADMIN_SIDOR, aktivSida, arAktiv, harEgenVagg, rumForAdmin } from '../meny'
 
 describe('adminens meny', () => {
   it('Översikt är bara aktiv på sin egen adress', () => {
@@ -22,6 +22,13 @@ describe('adminens meny', () => {
     expect(harEgenVagg('/admin/tratt')).toBe(false)
     expect(rumForAdmin('/admin/tratt')).toBe('neutral')
     expect(harEgenVagg('/admin/fragor/matris/x')).toBe(true)
+  })
+
+  it('Köp och avhopp ligger efter Prenumerationer och under Mer på mobil', () => {
+    const i = ADMIN_SIDOR.findIndex((s) => s.href === '/admin/resan')
+    expect(ADMIN_SIDOR[i - 1].href).toBe('/admin/intakter')
+    expect(ADMIN_MOBIL.some((s) => s.href === '/admin/resan')).toBe(false)
+    expect([rumForAdmin('/admin/resan'), harEgenVagg('/admin/resan')]).toEqual(['jobb', true])
   })
 
   it('varje huvudsida har egen adress', () => {

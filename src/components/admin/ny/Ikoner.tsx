@@ -6,7 +6,7 @@
 import type { ReactNode } from 'react'
 import type { AdminIkon } from '@/lib/admin/meny'
 
-const FORM: Record<AdminIkon | 'sok' | 'mynt' | 'plus' | 'las' | 'ner' | 'kryss' | 'ater' | 'klocka' | 'penna' | 'flagga', ReactNode> = {
+const FORM: Record<AdminIkon | 'sok' | 'mynt' | 'plus' | 'las' | 'ner' | 'kryss' | 'ater' | 'klocka' | 'penna' | 'flagga' | 'cv', ReactNode> = {
   oversikt: (
     <>
       <path d="M4 18c3-1 4-5 7-6s5 2 8-1" />
@@ -26,6 +26,13 @@ const FORM: Record<AdminIkon | 'sok' | 'mynt' | 'plus' | 'las' | 'ner' | 'kryss'
     <>
       <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
       <path d="M3.5 10h17M8 3v4M16 3v4" />
+    </>
+  ),
+  vag: (
+    <>
+      <circle cx="5" cy="18.5" r="2" />
+      <path d="M7 18.5h7a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h5" />
+      <path d="M15 2.5l3.5 2-3.5 2z" fill="currentColor" />
     </>
   ),
   trafik: <path d="M4 20h16M6.5 16v-4M11 16V8.5M15.5 16v-6M20 16V4.5" />,
@@ -78,6 +85,7 @@ const FORM: Record<AdminIkon | 'sok' | 'mynt' | 'plus' | 'las' | 'ner' | 'kryss'
     </>
   ),
   penna: <path d="M4 20l4-1 11-11-3-3L5 16zM13 8l3 3" />,
+  cv: <path d="M6 3.5h8.5L18 7v13.5H6zM14 3.5V7.5h4M9 12h6M9 15.5h6" />,
   flagga: <path d="M6 21V4M6 4.5h10.5l-2 3.75 2 3.75H6" />,
 }
 

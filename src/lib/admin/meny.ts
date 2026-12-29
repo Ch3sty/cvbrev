@@ -7,7 +7,7 @@
 
 import type { Rum } from '@/lib/rum/rum'
 
-export type AdminIkon = 'oversikt' | 'kunder' | 'pren' | 'trafik' | 'tester' | 'mejl' | 'drift' | 'mer'
+export type AdminIkon = 'oversikt' | 'kunder' | 'pren' | 'vag' | 'trafik' | 'tester' | 'mejl' | 'drift' | 'mer'
 
 export interface AdminSida {
   etikett: string
@@ -21,6 +21,7 @@ export const ADMIN_SIDOR: readonly AdminSida[] = [
   { etikett: 'Översikt', href: '/admin', rum: 'tran', ikon: 'oversikt' },
   { etikett: 'Kunder', href: '/admin/anvandare', rum: 'cv', ikon: 'kunder' },
   { etikett: 'Prenumerationer', href: '/admin/intakter', rum: 'jobb', ikon: 'pren' },
+  { etikett: 'Köp och avhopp', href: '/admin/resan', rum: 'jobb', ikon: 'vag' },
   { etikett: 'Trafik', href: '/admin/trafik', rum: 'brev', ikon: 'trafik' },
   { etikett: 'Tester', href: '/admin/fragor', rum: 'tran', ikon: 'tester' },
   { etikett: 'Mejl', href: '/admin/mejl', rum: 'neutral', ikon: 'mejl' },
@@ -38,7 +39,7 @@ export const ADMIN_OVRIGT: ReadonlyArray<{ etikett: string; href: string }> = [
 export const ADMIN_MOBIL: readonly AdminSida[] = ADMIN_SIDOR.slice(0, 3)
 
 /** Sidor som ritar sin egen vägg och därför får hela bredden av skalet. */
-const EGEN_VAGG = ['/admin/anvandare', '/admin/intakter', '/admin/trafik', '/admin/fragor', '/admin/drift']
+const EGEN_VAGG = ['/admin/anvandare', '/admin/intakter', '/admin/resan', '/admin/trafik', '/admin/fragor', '/admin/drift']
 
 function ren(pathname: string | null | undefined): string {
   return (pathname ?? '/admin').split('?')[0].replace(/\/+$/, '') || '/admin'
