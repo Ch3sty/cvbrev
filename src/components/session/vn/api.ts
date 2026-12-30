@@ -30,9 +30,12 @@ export const VN_KROPP = {
   klar: (sessionId: string) => ({ sessionId }),
 } as const
 
-/** Kroppen för en uppgift och ett svarsvärde. */
+/**
+ * Kroppen för en uppgift och ett svarsvärde. Punkten avgör, inte hur svaren
+ * ritas: experten har frågor med eget id som ändå besvaras med sant eller falskt.
+ */
 export function vnSvarKropp(sessionId: string, u: Pick<VnVisadUppgift, 'del' | 'punkt' | 'form'>, varde: string, timeSpent: number) {
-  return u.form === 'tre'
+  return /^\d+$/.test(u.punkt)
     ? VN_KROPP.verbalSvar(sessionId, u.del, Number(u.punkt), varde, timeSpent)
     : VN_KROPP.fragaSvar(sessionId, u.del, u.punkt, varde, timeSpent)
 }

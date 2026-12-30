@@ -7,6 +7,7 @@
 import { describe, expect, it } from 'vitest'
 import { AVANCERAD5, EXPERT5, GRUND5, UPPGIFTER_PER_TEST5 } from '@/lib/verbalV5/bank'
 import { harFyraSvar, valjTexter5 } from '@/lib/verbalV5/urval'
+import { vnSvarKropp } from '@/components/session/vn/api'
 import { ARTIKELVERBAL, HUBBVERBAL } from '@/lib/artikelfigurer/verbala5.server'
 import { selectPassagesForSession as grund } from '@/lib/verbalTestV1/selectPassages.v1'
 import { calculateScore } from '@/lib/verbalTestV1/validator.v1'
@@ -124,6 +125,21 @@ describe('äldre sessioner', () => {
     expect(calculateScore(svar, totalForSession('verbal-resonemang', { antal: 40 })).maxScore).toBe(40)
     expect(calculateScore(svar, totalForSession('verbal-resonemang', { antal: 24 })).maxScore).toBe(24)
     expect(totalForSession('verbal-resonemang-expert', {})).toBe(32)
+  })
+
+  it('svaret som skickas når rätt fråga på alla tre nivåerna', () => {
+    for (const [slug, antal] of [['verbal-resonemang', 6], ['verbal-resonemang-v2', 6], ['verbal-resonemang-expert', 6]] as const) {
+      for (let n = 0; n < 40; n++) {
+        const pool = slug === 'verbal-resonemang-expert' ? EXPERT5 : slug === 'verbal-resonemang-v2' ? AVANCERAD5 : GRUND5
+        const delar = Array.from({ length: antal }, (_, i) => pool[(n * antal + i) % pool.length].id)
+        const meta = { underlag_version: 5, antal: 24, delar }
+        const innehall = vnInnehall(slug, 's', meta)!
+        expect(innehall.uppgifter).toHaveLength(24)
+        const svar = innehall.uppgifter.map((u) => vnSvarKropp('s', u, u.alternativ[0].id, 5))
+        for (const p of vnGenomgang(slug, 's', meta, svar)!.punkter) expect(p.valt, p.nyckel).not.toBeNull()
+        if (slug === 'verbal-resonemang-expert') for (const k of svar) expect(k).toHaveProperty('questionId')
+      }
+    }
   })
 
   it('expertens nya frågor rättas', () => {
