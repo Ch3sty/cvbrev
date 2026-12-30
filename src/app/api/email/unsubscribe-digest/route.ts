@@ -32,7 +32,7 @@ export async function GET(request: Request) {
   if (!uid || !sig || !unsubscribeSecret()) {
     return htmlResponse(
       'Ogiltig länk',
-      'Länken är ofullständig. Du kan stänga av veckosammanfattningen under Profil när du är inloggad.',
+      'Länken är ofullständig. Du kan stänga av veckans mejl i inställningarna när du är inloggad.',
       400
     );
   }
@@ -55,7 +55,7 @@ export async function GET(request: Request) {
   }
 
   return htmlResponse(
-    'Veckosammanfattningen är avstängd',
-    'Vi skickar inga fler veckobrev. Övriga mail om ditt konto berörs inte, och du kan slå på sammanfattningen igen under Profil.'
+    'Veckans mejl är avstängt',
+    'Du får inga fler veckomejl. Mejl om ditt konto berörs inte, och du kan slå på veckans mejl igen i inställningarna.'
   );
 }
