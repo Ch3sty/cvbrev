@@ -39,6 +39,7 @@ import { steg2Facit, steg2Ritare, Steg2Miniatyrer, tillSteg2U, type Steg2U } fro
 import { antalOrd, SESSION } from '../copy'
 import type { ResultatListaVidare } from '../lagen/gemensamt'
 import { TempoStapel } from '../figurserie/delar'
+import VikExempel, { type VikForm } from '@/lib/spatialV1/VikExempel'
 
 export interface Steg2TranaProps {
   kind: Steg2PassKind
@@ -127,6 +128,10 @@ export default function Steg2Trana({
   const gruppNamn = steg2GruppNamn(kind, g)
   const bas = { test_kind: kind, lage: 'trana' as const, niva: vy?.niva ?? null, format: null }
 
+  // Pappersvikningens exempel under kortet: öppet för den som är ny på testet.
+  const vikFormer: VikForm[] = kind !== 'spatial' ? [] : g === 'B' || g === 'D' ? [g] : g ? [] : ['D', 'B']
+  const exempel = vikFormer.length && start && !start.last ? <VikExempel former={vikFormer} fallbar={harNivakoll || start.fortsatt ? 'stangd' : 'oppen'} className="mt-4" /> : undefined
+
   // Gör Nivåkollen först: startskärmens variant (avsnitt 2), som matrisen.
   if (start && !grupp && !harNivakoll && !start.fortsatt && !start.last && !utanNivakoll) {
     return (
@@ -151,6 +156,7 @@ export default function Steg2Trana({
           </Link>
         }
         fotnot="Nivåkollen ingår gratis en gång."
+        efter={exempel}
       />
     )
   }
@@ -172,6 +178,7 @@ export default function Steg2Trana({
               tillbakaHref: TRANING_RUTT.alla,
               eyebrow: ritare.namn,
               rubrik: gruppNamn ? `Träna: ${gruppNamn.toLowerCase()}` : `Träna ${GEMEN[kind]}`,
+              efter: exempel,
               scen: kind,
               rita: !start.fortsatt && !start.last,
               regel1: {

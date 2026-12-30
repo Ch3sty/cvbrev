@@ -80,7 +80,7 @@ import AiExponeringTabell from '@/components/artiklar/AiExponeringTabell';
 // Matris- och serieuppgifterna i testartiklarna, testernas figurritare (2026-11-09).
 import { MatrisUppgift, MatrisFacit } from '@/components/artiklar/MatrisUppgift';
 // Talserier, spatial förmåga och ordförråd som lösta uppgifter (SEO-planen 2026-11-10).
-import { TalserieUppgift, SpatialUppgift, SpatialFacit, OrdUppgift } from '@/components/artiklar/Steg2Uppgift';
+import { TalserieUppgift, SpatialUppgift, SpatialFacit, OrdUppgift, VikningExempel } from '@/components/artiklar/Steg2Uppgift';
 import { KLUSTER_ETIKETT, arPersonlighetsArtikel, artikelProvTyp, harPersonlighetsprov, hjalteKnapp, PERSONLIGHET_ANKARE, provHjalte } from '@/components/publikt/innehall/artikel-kluster';
 // Omtaget av testklustret (plan v3, 3.1 och 3.2): mallen styrs av frontmatter mall.
 import { arOmtagsMall, OMTAG_PROV_ANKARE, omtagHjalte } from '@/lib/artiklar/omtagMall';
@@ -597,6 +597,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         TalserieUppgift: TalserieUppgift,
         SpatialUppgift: SpatialUppgift,
         SpatialFacit: SpatialFacit,
+        VikningExempel: VikningExempel,
         OrdUppgift: OrdUppgift,
         CVTemplateShowcase: CVTemplateShowcase,
         PersonligtBrevTemplateShowcase: BrevMallVisning,

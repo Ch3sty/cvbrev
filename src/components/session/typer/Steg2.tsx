@@ -33,7 +33,10 @@
  */
 
 import { Fragment, type CSSProperties, type ReactNode } from 'react'
-import { SpatialSvg, arkTransform, brickAxel, halR } from '@/lib/spatialV1/ritare'
+import { SpatialSvg, brickAxel } from '@/lib/spatialV1/ritare'
+import { LosningBild, PapperFigur, SekvensBild, papperHalR, papperPunkt } from '@/lib/spatialV1/VikPapper'
+import { VikRorelse, spelaText, useVikning } from '@/lib/spatialV1/VikSpelare'
+import { halmitt, heltArk, ruthorn, vikningar } from '@/lib/spatialV1/vikt'
 import type { ArkStansFigur, ArkUtFigur, BrickFigur, GenomgangSpatial, KubFigur, Ruta, SpatialFigur, VisadSpatial } from '@/lib/spatialV1/types'
 import type { GenomgangTalserie, VisadTalserie } from '@/lib/talserierV1/types'
 import { visaTal } from '@/lib/talserierV1/layout'
@@ -107,7 +110,7 @@ export function steg2Facit(kind: Steg2Kind, g: unknown, valt: number | null, cor
   }
   if (kind === 'spatial') {
     const s = g as GenomgangSpatial
-    return { ratt, correct: korrekt, regel: null, text: s.forklaring ?? null, misstag: fel ? s.misstag?.[valt!] || null : null, data: g }
+    return { ratt, correct: korrekt, regel: null, text: [s.forklaring, lagerMening(s)].filter(Boolean).join(' ') || null, misstag: fel ? s.misstag?.[valt!] || null : null, data: g }
   }
   const o = g as OrdGenomgang
   if (arOrdArtikel(o) && o.options[ratt]) return { ratt, correct: korrekt, regel: null, text: null, misstag: null, data: g }
@@ -364,7 +367,7 @@ interface HalAvvikelse {
   text: string
 }
 
-const TAL_ORD = ['', 'ett', 'två', 'tre', 'fyra', 'fem', 'sex']
+const TAL_ORD = ['', 'ett', 'två', 'tre', 'fyra', 'fem', 'sex', 'sju', 'åtta', 'nio', 'tio', 'elva', 'tolv']
 const antalOrd = (n: number) => TAL_ORD[n] ?? String(n)
 
 const harHal = (f: SpatialFigur): f is ArkStansFigur | ArkUtFigur => f.kind === 'ark-ut' || f.kind === 'ark-stans'
@@ -390,79 +393,107 @@ export function halAvvikelse(hennes: SpatialFigur, ratt: SpatialFigur): HalAvvik
   return { extra, saknas, text }
 }
 
+/** "Där hålet stansas ligger papperet i fyra lager. Därför blir det fyra hål." Bara när ett enda hål stansas. */
+export function lagerMening(g: Pick<GenomgangSpatial, 'form' | 'sekvens' | 'options' | 'rattVisat'>): string | null {
+  if (g.form !== 'B') return null
+  const stans = g.sekvens?.[g.sekvens.length - 1]
+  const ratt = g.options?.[g.rattVisat]
+  if (stans?.kind !== 'ark-stans' || stans.hal.length !== 1 || ratt?.kind !== 'ark-ut' || ratt.hal.length < 2) return null
+  const n = antalOrd(ratt.hal.length)
+  return `Där hålet stansas ligger papperet i ${n} lager. Därför blir det ${n} hål.`
+}
+
 interface VikSteg {
-  fig: SpatialFigur
+  bild: ReactNode
   etikett: string
   positiv?: boolean
   /** Hennes svar sist: avvikelsen, eller null när hålen inte går att jämföra. */
   fel?: HalAvvikelse | null
 }
 
-function vikFacit(v: VisadSpatial, g: GenomgangSpatial, vald: number | null, facit: number): VikSteg[] | null {
-  let steg: VikSteg[] | null = null
-  if (v.form === 'B' && g.uppvikning?.length) {
-    const stansat = v.sekvens?.[v.sekvens.length - 1]
-    const k = g.uppvikning.length
-    steg = [
-      ...(stansat ? [{ fig: stansat as SpatialFigur, etikett: 'Hål' }] : []),
-      // Baklänges: den sista vikningen viks upp först (skissen: "2 upp", "1 upp").
-      ...g.uppvikning.map((f, i) => ({ fig: f as SpatialFigur, etikett: `${k - i} upp`, positiv: i === k - 1 })),
-    ]
-  } else if (v.form === 'D' && g.hopvikning?.length) {
-    steg = g.hopvikning.map((f, i, a) => ({ fig: f as SpatialFigur, etikett: i === 0 ? 'Arket' : i === a.length - 1 ? 'Ihopvikt' : `Vik ${i}`, positiv: i === a.length - 1 }))
+/** Arket som lösningen viks upp till (form B) eller ihop från (form D). */
+function losningArk(v: VisadSpatial, facit: number): Pick<ArkUtFigur, 'n' | 'hal' | 'klipp'> | null {
+  if (v.form === 'B') {
+    const r = v.options[facit]
+    return r?.kind === 'ark-ut' ? r : null
   }
-  if (!steg) return null
-  if (vald !== null && vald !== facit && v.options[vald] && v.options[facit]) {
-    const avv = halAvvikelse(v.options[vald], v.options[facit])
-    steg.push({ fig: v.options[vald], etikett: SESSION.svar.ditt, fel: avv ?? null })
+  const a = v.sekvens?.[0]
+  return a ? { n: a.n, hal: a.hal ?? [], klipp: a.klipp ?? [] } : null
+}
+
+/** Ett svarsalternativ som papper, på samma plats som i stegen. */
+function SvarPapper({ fig }: { fig: ArkStansFigur | ArkUtFigur }) {
+  return <PapperFigur n={fig.n} lager={fig.kind === 'ark-ut' ? heltArk(fig.n, fig.hal, fig.klipp) : [{ poly: fig.poly, bak: true, hal: fig.hal.map(halmitt), klipp: (fig.klipp ?? []).map(ruthorn) }]} />
+}
+
+function vikFacit(v: VisadSpatial, vald: number | null, facit: number): VikSteg[] | null {
+  const ark = losningArk(v, facit)
+  const sekvens = v.sekvens as SpatialFigur[] | undefined
+  if (!ark || !sekvens) return null
+  const form = v.form as 'B' | 'D'
+  const k = vikningar(sekvens).length
+  const steg: VikSteg[] = Array.from({ length: k + 1 }, (_, i) => ({
+    bild: <LosningBild form={form} sekvens={sekvens} ark={ark} t={i} />,
+    etikett: form === 'B' ? (i === 0 ? 'Vikt' : i === k ? 'Rätt svar' : `Vikning ${k - i + 1} upp`) : i === 0 ? 'Arket' : i === k ? 'Rätt svar' : `Vikning ${i}`,
+    positiv: i === k,
+  }))
+  const hennes = vald !== null && vald !== facit ? v.options[vald] : null
+  if (hennes && harHal(hennes) && v.options[facit]) {
+    const avv = halAvvikelse(hennes, v.options[facit])
+    steg.push({
+      bild: (
+        <>
+          <SvarPapper fig={hennes} />
+          {avv ? <HalMarke fig={hennes} avv={avv} /> : null}
+        </>
+      ),
+      etikett: SESSION.svar.ditt,
+      fel: avv ?? null,
+    })
   }
   return steg
 }
 
 /** Hennes extra hål (prickad ring) och saknade hål (streckad ring) i fel, i figurens viewBox. */
-function HalMarke({ fig, avv }: { fig: SpatialFigur; avv: HalAvvikelse }) {
-  if (!harHal(fig)) return null
-  const poly = fig.kind === 'ark-stans' ? fig.poly : ([[0, 0], [fig.n, 0], [fig.n, fig.n], [0, fig.n]] as [number, number][])
-  const { t } = arkTransform(fig.n, poly)
-  const r = halR(fig.n) + 3.5
-  const ring = ([rad, kol]: Ruta, streck: string, key: string) => {
-    const [x, y] = t([kol + 0.5, rad + 0.5])
-    return <circle key={key} cx={x} cy={y} r={r} fill="none" stroke="var(--sess-fel)" strokeWidth={2.6} strokeDasharray={streck} strokeLinecap="round" />
+function HalMarke({ fig, avv }: { fig: ArkStansFigur | ArkUtFigur; avv: HalAvvikelse }) {
+  const t = papperPunkt(fig.n)
+  const ring = (h: Ruta, streck: string, key: string) => {
+    const [x, y] = t(halmitt(h))
+    return <circle key={key} cx={x} cy={y} r={papperHalR(fig.n) + 3.2} fill="none" stroke="var(--sess-fel)" strokeWidth={2.6} strokeDasharray={streck} strokeLinecap="round" />
   }
   return (
-    <svg viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true" data-hal-marke>
+    <g data-hal-marke>
       {avv.extra.map((h, i) => ring(h, '1.5 2.5', `e${i}`))}
       {avv.saknas.map((h, i) => ring(h, '4 3', `s${i}`))}
-    </svg>
+    </g>
   )
 }
 
-/** Ett steg på brädet: mörk ruta med numret i en bricka uppe till vänster. */
-function StegRuta({ fig, n, ton, fordrojning, children, data }: { fig: SpatialFigur; n: string; ton?: 'ratt' | 'fel'; fordrojning?: number; children?: ReactNode; data?: string }) {
+/** Ett steg på brädet: arket i en mörk ruta och namnet under. */
+function StegRuta({ bild, namn, under, ton, fordrojning, data }: { bild: ReactNode; namn: string; under?: string; ton?: 'ratt' | 'fel'; fordrojning?: number; data?: string }) {
   return (
-    <div
-      className={`sess-spatial-steg aspect-square ${fordrojning !== undefined ? 'spatial-steg' : ''}`}
-      style={fordrojning !== undefined ? { animationDelay: `${fordrojning}ms` } : undefined}
-      data-ton={ton}
-      data-vik-steg={data}
-    >
-      <span className="sess-steg-n">{n}</span>
-      <span className="relative block h-[84%] w-[84%]">
-        <Figur fig={fig} />
-        {children}
+    <div className={`flex min-w-0 flex-col ${fordrojning !== undefined ? 'spatial-steg' : ''}`} style={fordrojning !== undefined ? { animationDelay: `${fordrojning}ms` } : undefined} data-vik-steg={data}>
+      <div className="sess-spatial-steg aspect-square !p-0.5" data-ton={ton}>
+        <svg viewBox="0 0 100 100" aria-hidden="true" className="block h-full w-full">
+          {bild}
+        </svg>
+      </div>
+      <span className="sess-vik-namn" data-ton={ton}>
+        {namn}
       </span>
+      {under ? <span className="line-clamp-2 text-center text-[11px] font-semibold leading-[14px] text-[color:var(--sess-brade-fel)]">{under}</span> : null}
     </div>
   )
 }
 
-/** Raden med steg: pil mellan rutorna. */
-function StegRad({ antal, children }: { antal: number; children: ReactNode[] }) {
+/** Raden med steg: pil mellan rutorna. Fyra steg i uppgiften står två och två på dator. */
+function StegRad({ antal, tvaRader = false, children }: { antal: number; tvaRader?: boolean; children: ReactNode[] }) {
   return (
-    <div className={`grid items-center ${antal === 1 ? 'mx-auto max-w-[170px] lg:max-w-[250px]' : ''}`} style={{ gridTemplateColumns: Array.from({ length: antal }, (_, i) => (i ? '14px minmax(0,1fr)' : 'minmax(0,1fr)')).join(' ') }}>
+    <div className={`sess-vik-rad ${antal === 1 ? 'mx-auto max-w-[170px] lg:max-w-[250px]' : ''}`} data-tva-rader={tvaRader && antal === 4 ? '' : undefined} style={{ '--vik-kol': Array.from({ length: antal }, (_, i) => (i ? '14px minmax(0,1fr)' : 'minmax(0,1fr)')).join(' ') } as CSSProperties}>
       {children.map((c, i) => (
         <Fragment key={i}>
           {i > 0 ? (
-            <span className="flex justify-center text-[color:var(--sess-brade-pil)]" aria-hidden="true">
+            <span className="flex justify-center pb-[22px] text-[color:var(--sess-brade-pil)]" data-vik-pil aria-hidden="true">
               <svg width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M2 2l4 4-4 4" />
               </svg>
@@ -600,10 +631,14 @@ function ReferensBrade({ v, referens, g, facit }: { v: VisadSpatial; referens: S
 /** Brädet för vikningen (form B) och ihopvikningen (form D). */
 function VikBrade({ v, g, vald, facit }: { v: VisadSpatial; g: GenomgangSpatial | null; vald: number | null; facit: number | null }) {
   const sekvens = (v.sekvens ?? []) as SpatialFigur[]
-  const vik = g && facit != null ? vikFacit(v, g, vald, facit) : null
+  const vik = g && facit != null ? vikFacit(v, vald, facit) : null
   const D = v.form === 'D'
-  const etikett = (i: number) => (!D && i === sekvens.length - 1 ? 'Hål' : String(i + 1))
+  const form = D ? 'D' : 'B'
+  const ark = vik && facit != null ? losningArk(v, facit) : null
+  const spel = useVikning(vikningar(sekvens).length)
   const harHalIArket = sekvens.some((f) => 'hal' in f && Array.isArray((f as { hal?: unknown[] }).hal) && (f as { hal: unknown[] }).hal.length > 0)
+  const sistNamn = v.klipp ? 'Hål och klipp' : 'Hål stansas'
+  const etikett = (i: number) => (!D && i === sekvens.length - 1 ? sistNamn : `Vikning ${i + 1}`)
   const harKlipp = Boolean(v.klipp) || sekvens.some((f) => 'klipp' in f && Array.isArray((f as { klipp?: unknown[] }).klipp) && (f as { klipp: unknown[] }).klipp.length > 0)
   return (
     <div className="matrisyta sess-brade sess-fig-ruta relative p-3.5 lg:p-6" data-brade-sida data-spatial-vikning={v.form}>
@@ -611,22 +646,22 @@ function VikBrade({ v, g, vald, facit }: { v: VisadSpatial; g: GenomgangSpatial 
         <div className="sess-vik-uppgift" data-dold={vik ? '' : undefined}>
           <p className="sess-spatial-ogon mb-2.5 lg:mb-3">{D ? 'Arket och vikningarna, i tur och ordning' : 'Så veks arket'}</p>
           <div data-spatial-sekvens>
-            <StegRad antal={sekvens.length}>
-              {sekvens.map((f, i) => (
-                <StegRuta key={i} fig={f} n={etikett(i)} />
+            <StegRad antal={sekvens.length} tvaRader>
+              {sekvens.map((_, i) => (
+                <StegRuta key={i} bild={<SekvensBild form={form} sekvens={sekvens} i={i} />} namn={etikett(i)} />
               ))}
             </StegRad>
           </div>
           {D ? (
             <div className="mt-3 flex flex-wrap gap-2 lg:mt-4">
               <span className="sess-skylt">
-                <span className="h-3.5 w-3.5 rounded-[4px] bg-[color:var(--sess-figur-gra)]" aria-hidden="true" />
-                Den grå delen viks över den vita
+                {IKON_VRID}
+                Pilen visar vilken del som viks
               </span>
               {harHalIArket ? (
                 <span className="sess-skylt">
                   <span className="h-3.5 w-3.5 rounded-full border-2 border-current" aria-hidden="true" />
-                  Hål
+                  {sekvens.length > 1 ? 'Hålen visas bara i första bilden' : 'Hål'}
                 </span>
               ) : null}
               {harKlipp ? (
@@ -640,35 +675,43 @@ function VikBrade({ v, g, vald, facit }: { v: VisadSpatial; g: GenomgangSpatial 
         </div>
         {vik ? (
           <div className="sess-vik-facit lg:mt-5" role="img" aria-label={vik.map((s) => s.etikett).join(', ')} data-spatial-facit>
-            {!D ? (
-              <p className="sess-spatial-ogon mb-2.5 lg:mb-3" data-ton="ratt">
-                Så viks det upp, baklänges
+            <div className="mb-2 flex min-h-8 items-center justify-between gap-3">
+              <p className="sess-spatial-ogon" data-ton="ratt">
+                {D ? 'Så viks det ihop' : 'Så viks det upp'}
               </p>
-            ) : null}
-            <StegRad antal={vik.length}>
-              {vik.map((s, i) => (
-                <div key={i} className="flex min-w-0 flex-col">
-                  <StegRuta
-                    fig={s.fig}
-                    n={s.etikett}
-                    ton={s.fel !== undefined ? 'fel' : s.positiv ? 'ratt' : undefined}
-                    fordrojning={120 + i * 400}
-                    data={s.fel !== undefined ? 'ditt' : s.positiv ? 'ratt' : ''}
-                  >
-                    {s.fel ? <HalMarke fig={s.fig} avv={s.fel} /> : null}
-                  </StegRuta>
-                  {s.fel ? (
-                    <span className="mt-1 line-clamp-2 text-center text-[11px] font-semibold leading-[14px] text-[color:var(--sess-brade-fel)]">{s.fel.text}</span>
+              {ark ? (
+                <button type="button" className="sess-vik-knapp" onClick={spel.t === null || spel.klar ? spel.spela : spel.stang} data-vik-spela>
+                  {spel.t === null ? spelaText(form) : spel.klar ? 'Spela igen' : 'Stoppa'}
+                </button>
+              ) : null}
+            </div>
+            <div className="relative">
+              {ark && spel.t !== null ? (
+                <div className="sess-vik-spelare" data-vik-spelare>
+                  <VikRorelse form={form} sekvens={sekvens} ark={ark} t={spel.t} />
+                  {spel.klar ? (
+                    <button type="button" className="sess-vik-knapp absolute bottom-0 right-0" onClick={spel.stang}>
+                      Visa stegen
+                    </button>
                   ) : null}
                 </div>
+              ) : null}
+              <div style={spel.t !== null ? { visibility: 'hidden' } : undefined}>
+            <StegRad antal={vik.length}>
+              {vik.map((s, i) => (
+                <StegRuta key={i} bild={s.bild} namn={s.etikett} under={s.fel?.text} ton={s.fel !== undefined ? 'fel' : s.positiv ? 'ratt' : undefined} fordrojning={120 + i * 400} data={s.fel !== undefined ? 'ditt' : s.positiv ? 'ratt' : ''} />
               ))}
             </StegRad>
+              </div>
+            </div>
           </div>
         ) : null}
       </div>
     </div>
   )
 }
+
+const vikMini = (v: VisadSpatial) => (v.form === 'B' || v.form === 'D') && Boolean(v.sekvens?.length)
 
 /** Spegellinjen på hennes spegelvända val: lodrät streckad linje i fel och "spegelvänd". */
 function Spegellinje() {
@@ -709,6 +752,7 @@ function SpatialUppgift({ u, vald, facit, efterFel, onValj, last, facitData }: U
         <Rubrik tabIndex={-1} data-uppgift-rubrik className="text-fraga mt-1.5 text-ink-1 outline-none lg:mt-2">
           {v.fraga}
         </Rubrik>
+        {v.form === 'C' && v.referens?.kind === 'kub' ? <p className="mt-1.5 text-[13px] leading-[18px] text-ink-2">Alla sex sidor har olika symboler.</p> : null}
         {v.form === 'D' ? <p className="mt-1.5 text-[13px] leading-[18px] text-ink-2">Hål och klipp syns bara där de går genom alla lager.</p> : null}
       </div>
       <div role="radiogroup" aria-label="Svarsalternativ" className="matrisyta sess-fig sess-spatial-svar grid grid-cols-2 gap-2.5 lg:gap-3" data-steg2-alternativ>
@@ -949,6 +993,7 @@ function ListMiniatyr({ u }: { u: Steg2U }) {
     )
   }
   const fig = u.v.referens ?? u.v.sekvens?.[u.v.sekvens.length - 1] ?? u.v.options[0]
+  if (vikMini(u.v)) return <span className="matrisyta block h-8 w-8 rounded-[6px] bg-papper-2 p-0.5" data-mini="spatial"><svg viewBox="0 0 100 100" aria-hidden="true" className="block h-full w-full"><SekvensBild form={u.v.form as 'B' | 'D'} sekvens={u.v.sekvens as SpatialFigur[]} i={u.v.form === 'D' ? 0 : u.v.sekvens!.length - 1} /></svg></span>
   return <span className="matrisyta block h-8 w-8 rounded-[6px] bg-papper-2 p-0.5" data-mini="spatial">{fig ? <SpatialSvg fig={fig} className="block h-full w-full" /> : null}</span>
 }
 
@@ -999,5 +1044,6 @@ function Miniatyr({ u }: { u: Steg2U }) {
     )
   }
   const fig = u.v.referens ?? u.v.sekvens?.[u.v.sekvens.length - 1] ?? u.v.options[0]
+  if (vikMini(u.v)) return <span className="matrisyta block h-12 w-12 rounded-xl border border-kant bg-papper p-1"><svg viewBox="0 0 100 100" aria-hidden="true" className="block h-full w-full"><SekvensBild form={u.v.form as 'B' | 'D'} sekvens={u.v.sekvens as SpatialFigur[]} i={u.v.form === 'D' ? 0 : u.v.sekvens!.length - 1} /></svg></span>
   return <span className="matrisyta block h-12 w-12 rounded-xl border border-kant bg-papper p-1">{fig ? <SpatialSvg fig={fig} className="block h-full w-full" /> : null}</span>
 }

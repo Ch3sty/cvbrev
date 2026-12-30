@@ -25,6 +25,7 @@ import { STEG2_PASS_ANTAL } from '@/lib/tester/steg2/pass'
 import { nivaHeltal } from '@/lib/traning/pass-copy'
 import { sessionHref, steg2PassHref, TRANING_RUTT } from '@/lib/traning/rutter'
 import { testTypForKind } from '@/components/illustrations/TestGlyfer'
+import VikExempel from '@/lib/spatialV1/VikExempel'
 import Nivakoll, { type NivakollApi, type NivakollSession } from '../lagen/Nivakoll'
 import Resultatskarm from '../Resultatskarm'
 import { nivakollSaljkort } from '../delat/Saljkort'
@@ -120,6 +121,7 @@ export default function Steg2Nivakoll({ kind, start = null, vy = null, betalande
               fortsatt: start.fortsatt,
               kortRad: start.fortsatt && start.kvar != null ? SESSION.start.kvar(start.kvar) : null,
               fotnot: 'Rätt svar och förklaringen vid varje uppgift kommer i genomgången.',
+              efter: kind === 'spatial' && !start.last ? <VikExempel former={['D', 'B']} fallbar={start.fortsatt ? 'stangd' : 'oppen'} className="mt-4" /> : undefined,
               sparr: start.last ? (
                 <PaywallCard variant="testniva" feature="tests_above_base" testTyp={testTypForKind(kind)} scope={scope} plats="ommatning" matning={{ test_kind: kind, lage: 'nivakoll' }} />
               ) : null,

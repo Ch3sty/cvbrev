@@ -46,7 +46,7 @@ export const NIVAER_D = {
 };
 
 export const TEXT_D = {
-  spegelvand: 'Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp.',
+  spegelvand: 'Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp.',
   fel_linje: 'Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta.',
   hal_extra: 'Ett hål för mycket. Hålet går bara genom ett av lagren, och papperet i de andra lagren täcker det.',
   hal_saknas: 'Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet.',

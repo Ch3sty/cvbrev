@@ -2,8 +2,9 @@
  * Talserier, spatial förmåga och ordförråd som lösta uppgifter i artiklarna
  * (SEO-planen för de nya testerna 2026-11-10, U1, N1 till N3). Samma ritare
  * och samma uttryck som testerna (src/lib/spatialV1/ritare.tsx, visaTal), men
- * ritat på servern utan knappar och utan rubriker, så att artikelns
- * rubrikträd och JavaScript inte påverkas.
+ * ritat på servern utan rubriker, så att artikelns rubrikträd inte påverkas.
+ * Pappersvikningen har dessutom två små klientöar: spelaren i lösningen
+ * (VikSpelare) och exemplet före första uppgiften (VikExempel).
  *
  * Uppgifterna står i src/lib/artikelfigurer/{talserier,spatial,ordforrad}.json.
  * De är artiklarnas egna och finns inte i någon bank; facit i artikeln får
@@ -20,7 +21,12 @@
  */
 
 import { SpatialSvg } from '@/lib/spatialV1/ritare'
-import type { SpatialFigur, SpatialFraga } from '@/lib/spatialV1/types'
+import { LosningBild, SekvensBild } from '@/lib/spatialV1/VikPapper'
+import VikExempel from '@/lib/spatialV1/VikExempel'
+import VikSpelare from '@/lib/spatialV1/VikSpelare'
+import { vikningar } from '@/lib/spatialV1/vikt'
+import type { ReactNode } from 'react'
+import type { ArkUtFigur, SpatialFigur, SpatialFraga } from '@/lib/spatialV1/types'
 import { visaTal } from '@/lib/talserierV1/layout'
 import Talrad, { type TalradRuta } from '@/components/session/Talrad'
 import talserier from '@/lib/artikelfigurer/talserier.json'
@@ -108,7 +114,7 @@ function Pil() {
   )
 }
 
-function Sekvens({ figurer, etiketter }: { figurer: SpatialFigur[]; etiketter: string[] }) {
+function Sekvens({ figurer, etiketter }: { figurer: ReactNode[]; etiketter: string[] }) {
   return (
     <div className="flex items-stretch gap-1">
       {figurer.map((f, i) => (
@@ -116,7 +122,7 @@ function Sekvens({ figurer, etiketter }: { figurer: SpatialFigur[]; etiketter: s
           {i > 0 ? <Pil /> : null}
           <div className={`flex min-w-0 flex-col items-center rounded-xl border border-kant bg-papper-2 p-1 ${figurer.length < 3 ? 'w-[calc((100%-2.5rem)/3)] flex-none' : 'flex-1'}`}>
             <span className="block [aspect-ratio:1/1] w-full">
-              <SpatialSvg fig={f} className="block h-full w-full" />
+              <svg viewBox="0 0 100 100" aria-hidden="true" className="block h-full w-full">{f}</svg>
             </span>
             <span className="text-[11px] font-semibold leading-4 text-ink-3">{etiketter[i]}</span>
           </div>
@@ -125,6 +131,8 @@ function Sekvens({ figurer, etiketter }: { figurer: SpatialFigur[]; etiketter: s
     </div>
   )
 }
+
+const sekvensBilder = (u: SpatialFraga) => u.sekvens!.map((_, i) => <SekvensBild key={i} form={u.form as 'B' | 'D'} sekvens={u.sekvens!} i={i} />)
 
 const sekvensEtiketter = (n: number) => Array.from({ length: n }, (_, i) => (i === n - 1 ? 'Stansa' : 'Vik'))
 
@@ -144,9 +152,9 @@ export function SpatialUppgift({ id }: { id: string }) {
     <figure className="not-prose matrisyta my-6" data-spatialuppgift={u.id}>
       <div aria-hidden="true" className="mx-auto w-full max-w-[460px]">
         {u.form === 'D' && u.sekvens ? (
-          <Sekvens figurer={u.sekvens} etiketter={u.sekvens.map((_, i) => `Vik ${i + 1}`)} />
+          <Sekvens figurer={sekvensBilder(u)} etiketter={u.sekvens.map((_, i) => `Vik ${i + 1}`)} />
         ) : u.form === 'B' && u.sekvens ? (
-          <Sekvens figurer={u.sekvens} etiketter={sekvensEtiketter(u.sekvens.length)} />
+          <Sekvens figurer={sekvensBilder(u)} etiketter={sekvensEtiketter(u.sekvens.length)} />
         ) : u.referens ? (
           <div className="mx-auto w-1/2 max-w-[200px]">
             <Ruta fig={u.referens} etikett="Tärningen" />
@@ -164,29 +172,32 @@ export function SpatialUppgift({ id }: { id: string }) {
   )
 }
 
+/** "Så funkar pappersvikning", före artikelns första vikning. `forst` är den uppgiftens riktning. */
+export function VikningExempel({ forst }: { forst: 'B' | 'D' }) {
+  return <VikExempel former={forst === 'D' ? ['D', 'B'] : ['B', 'D']} className="my-6 max-w-[520px]" />
+}
+
 /** Lösningen i bild: uppvikningen baklänges för vikningen, rätt tärning bredvid den första för tärningarna. */
 export function SpatialFacit({ id }: { id: string }) {
   const u = hamta(SP, id, 'SpatialFacit')
   const ratt = u.options[u.correctAnswer]
-  if (u.form === 'D' && u.hopvikning?.length) {
-    const steg = u.hopvikning as SpatialFigur[]
+  if ((u.form === 'B' || u.form === 'D') && u.sekvens?.length) {
+    const form = u.form
+    const sekvens = u.sekvens as SpatialFigur[]
+    const forsta = u.sekvens[0]
+    const ark = form === 'B' ? (ratt as ArkUtFigur) : { n: forsta.n, hal: forsta.hal ?? [], klipp: forsta.klipp ?? [] }
+    const k = vikningar(sekvens).length
+    const namn = (i: number) => (form === 'B' ? (i === 0 ? 'Stansat' : i === k ? 'Uppvikt' : 'Vik upp') : i === 0 ? 'Arket' : i === k ? 'Ihopvikt' : `Vik ${i}`)
+    const steg = Array.from({ length: k + 1 }, (_, i) => i)
     return (
-      <div className="not-prose matrisyta my-4" aria-hidden="true" data-spatialfacit={u.id}>
-        <div className="w-full max-w-[460px]">
-          <Sekvens figurer={steg} etiketter={steg.map((_, i) => (i === 0 ? 'Arket' : i === steg.length - 1 ? 'Ihopvikt' : `Vik ${i}`))} />
+      <>
+        <div className="not-prose matrisyta my-4" aria-hidden="true" data-spatialfacit={u.id}>
+          <div className="w-full max-w-[460px]">
+            <Sekvens figurer={steg.map((i) => <LosningBild key={i} form={form} sekvens={sekvens} ark={ark} t={i} />)} etiketter={steg.map(namn)} />
+          </div>
         </div>
-      </div>
-    )
-  }
-  if (u.form === 'B') {
-    const stans = u.sekvens?.[u.sekvens.length - 1]
-    const steg = [stans, ...(u.uppvikning ?? [])].filter(Boolean) as SpatialFigur[]
-    return (
-      <div className="not-prose matrisyta my-4" aria-hidden="true" data-spatialfacit={u.id}>
-        <div className="w-full max-w-[460px]">
-          <Sekvens figurer={steg} etiketter={steg.map((_, i) => (i === 0 ? 'Stansat' : i === steg.length - 1 ? 'Uppvikt' : 'Vik upp'))} />
-        </div>
-      </div>
+        <VikSpelare form={form} sekvens={sekvens} ark={{ n: ark.n, hal: ark.hal, klipp: ark.klipp }} />
+      </>
     )
   }
   return (
