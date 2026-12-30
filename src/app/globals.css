@@ -6113,10 +6113,10 @@ html[data-flow-active='true'] .cv3-remsa { display: none; }
 .ov-kloss[data-ruta] .ov-text { padding-bottom: 14px; }
 .ov-d3 { display: block; margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--ink-1); }
 .ov-tallosning { margin: 0 0 14px; }
-.ov .ov-tallosning ol { list-style: none; padding: 0; margin: 0; }
-.ov .ov-tallosning li { margin: 0 0 6px; }
-.ov .ov-tallosning .t6-steg { margin-top: 12px; }
-.ov .ov-tallosning .t6-stegs { margin-top: 14px; }
+.ov .ov-los-kropp .ov-tallosning ol { list-style: none; padding: 0; margin: 0; }
+.ov .ov-los-kropp .ov-tallosning li { margin: 0 0 6px; }
+.ov .ov-los-kropp .ov-tallosning .t6-steg { margin-top: 12px; }
+.ov .ov-los-kropp .ov-tallosning .t6-stegs { margin-top: 14px; }
 .ov .ov-tallosning :is(.t6-steg, .t6-stegs) em { font-style: normal; }
 
 /* Dator: brädet till vänster och svaren till höger för matriser, som i provet

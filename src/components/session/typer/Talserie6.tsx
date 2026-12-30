@@ -42,6 +42,7 @@ import {
   type Fraga6,
   type Visad6,
 } from '@/lib/talserierV1/m6/rita'
+import { hallIhop } from '@/lib/talserierV1/m6/hall-ihop'
 import { useRubrikTagg } from '@/components/tests/RubrikTagg'
 import { BOKSTAV, KLOSS, type Tillstand } from '../Svarskort'
 import type { RamFacit } from '../typ'
@@ -233,7 +234,7 @@ export function Talserie6Dom({ facit, valt }: { facit: RamFacit; valt: number | 
       {fel.map((f) => (
         <p key={f.dom}>
           <b className="block font-semibold">{f.dom}</b>
-          {f.varfor}
+          {hallIhop(f.varfor)}
         </p>
       ))}
     </div>

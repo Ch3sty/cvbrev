@@ -26,6 +26,7 @@ import { tillstandFor } from '@/components/session/Svarskort'
 import { SESSION } from '@/components/session/copy'
 import { PROV3 } from '@/components/publikt/prov/prov-copy'
 import { capture } from '@/lib/analytics/events'
+import { hallIhop } from '@/lib/talserierV1/m6/hall-ihop'
 
 const BOKSTAV = (i: number) => String.fromCharCode(65 + i)
 const TRE = ['sant', 'falskt', 'går inte att avgöra']
@@ -157,7 +158,7 @@ export default function OvningSvar({ uppgiftId, ratt, form, slug, fel, tva, tvaF
           <span className="ov-dom-text">
             <span className="ov-d1">{rattSvar ? SESSION.forklaring.ratt : SESSION.forklaring.fel}</span>
             <span className="ov-d2">{facitPar ? (rattSvar ? 'Båda talen står i rätt ruta.' : 'Rätt tal är markerade med rutans nummer.') : rattSvar ? PROV3.dom.duValdeRatt(etikett(valt)) : PROV3.dom.duValde(etikett(valt), etikett(ratt))}</span>
-            {varfor ? <span className="ov-d3">{varfor}</span> : null}
+            {varfor ? <span className="ov-d3">{hallIhop(varfor)}</span> : null}
           </span>
         </>
       )}
