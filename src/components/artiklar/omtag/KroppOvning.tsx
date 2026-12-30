@@ -12,7 +12,19 @@ import KroppSpel from './KroppSpel'
 import { LosningSummary } from './Ovning'
 import OvningSvar from './OvningSvar'
 
-const Bild = ({ svg, className }: { svg: string; className: string }) => <span className={className} aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} />
+/** Samma bild med relativa mått: klossarnas sidor är lika stora, så koden blir korta upprepningar och sidan flera kB lättare. */
+const latt = (svg: string) =>
+  svg.replace(/M(-?[\d.]+) (-?[\d.]+)((?:L-?[\d.]+ -?[\d.]+)+)Z/g, (_, x: string, y: string, resten: string) => {
+    let [px, py] = [Number(x), Number(y)]
+    const linjer = Array.from(resten.matchAll(/L(-?[\d.]+) (-?[\d.]+)/g), (m) => {
+      const d = `l${Number((Number(m[1]) - px).toFixed(1))} ${Number((Number(m[2]) - py).toFixed(1))}`
+      ;[px, py] = [Number(m[1]), Number(m[2])]
+      return d
+    })
+    return `M${Number(Number(x).toFixed(1))} ${Number(Number(y).toFixed(1))}${linjer.join('')}z`
+  })
+
+const Bild = ({ svg, className }: { svg: string; className: string }) => <span className={className} aria-hidden="true" dangerouslySetInnerHTML={{ __html: latt(svg) }} />
 
 export default function KroppOvning({ id, slug = '' }: { id: string; slug?: string }) {
   const u = ARTIKELKROPPAR[id]

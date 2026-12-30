@@ -4563,6 +4563,7 @@ html:has([data-sessionsram].fixed) [data-installrad] {
 @media (min-width: 1024px) { .sess-tangent[data-ikon] { width: 38px; height: 38px; border-radius: 12px; } }
 
 /* Kropparna och de platta figurerna från spatial version 8 (typer/Kropp8.tsx). */
+.k8-brade { padding: 10px 12px; background-image: none; scroll-margin: 8px; }
 .k8-bild, .k8-bild > span, .k8-mini, .k8-alt { display: block; min-width: 0; }
 .k8-bild svg, .k8-mini svg, .k8-alt svg { display: block; width: 100%; height: auto; }
 .k8-mini { overflow: hidden; border-radius: 12px; background: #1B2246; }
@@ -4572,8 +4573,8 @@ html:has([data-sessionsram].fixed) [data-installrad] {
 .k8-ord b { color: var(--ink-1); }
 .k8-ord p { margin: 2px 0 0; }
 @media (max-width: 1023px) {
-  .k8-brade .k8-bild svg { height: min(210px, 56vw); }
-  .k8-svar .k8-alt svg { height: 96px; }
+  .k8-brade .k8-bild svg { height: min(172px, 46vw); }
+  .k8-svar .k8-alt svg { height: 78px; }
   /* I panelen visas bara orden i det steg som står framme. */
   [data-panel] .k8-los[data-ett-i-taget] .k8-ord p:not([data-nu]),
   [data-panel] .k8-los[data-ett-i-taget] .k8-ord:not(:has([data-nu])) { display: none; }

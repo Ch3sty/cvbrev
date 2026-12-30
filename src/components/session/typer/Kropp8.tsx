@@ -122,7 +122,14 @@ export function Kropp8Brade({ nyckel, k, facit = null, valt = null, auto = false
     if (!facit || !auto || spelad.current || !S.length) return
     spelad.current = true
     const panel = Boolean(ref.current?.closest('[data-ram-kolumn]')) && typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 1023px)').matches
-    spela(nyckel, S, 0, panel || lugn() ? 0 : S.length - 1)
+    if (!panel) return spela(nyckel, S, 0, lugn() ? 0 : S.length - 1)
+    // Panelen lägger sig över sidan: rulla upp brädet, så att första steget syns när det spelas.
+    const el = ref.current
+    const klocka = setTimeout(() => {
+      el?.scrollIntoView?.({ block: 'start', behavior: lugn() ? 'auto' : 'smooth' })
+      spela(nyckel, S, 0, 0)
+    }, 450)
+    return () => clearTimeout(klocka)
   }, [facit, auto, S, nyckel])
   useEffect(
     () => () => {
@@ -254,11 +261,10 @@ export function Kropp8Forklaring({ nyckel, k, valt, misstag, ettITaget }: { nyck
   const visa = (i: number) => {
     spela(nyckel, S, i, i)
     const el = [...document.querySelectorAll<HTMLElement>('[data-kropp8-nyckel]')].find((e) => e.dataset.kropp8Nyckel === nyckel)
-    const b = el?.getBoundingClientRect()
-    if (!el || !b) return
+    if (!el) return
     const panel = ref.current?.closest<HTMLElement>('[data-panel]')
-    const golv = panel && getComputedStyle(panel).position === 'sticky' ? window.innerHeight - panel.offsetHeight : window.innerHeight
-    if (b.top < 0 || b.bottom > golv) el.scrollIntoView?.({ block: 'start', behavior: lugn() ? 'auto' : 'smooth' })
+    // Telefonens panel täcker nederkanten: brädet ska stå överst. Annars räcker det att det syns.
+    el.scrollIntoView?.({ block: panel ? 'start' : 'nearest', behavior: lugn() ? 'auto' : 'smooth' })
   }
   const alltText = [misstag ?? '', ...S.map((s) => s.text)].join(' ')
   const ord = ORDLISTA.filter(([r]) => r.test(alltText))

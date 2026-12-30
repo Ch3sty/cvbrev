@@ -6,7 +6,7 @@ import { hittaMissad } from '@/lib/email/lifecycle/missad.server'
 import { steg2Motor } from '@/lib/tester/steg2/motor.server'
 import { bedomSpatialSvar, genomgaSpatial, hittaSpatial, spatialInnehall, visaSpatial } from '../fragor.server'
 import { KROPP8_BANK } from '../kropp8/bank'
-import { altBild, brade, steg } from '../kropp8/motor'
+import { HJALP, altBild, brade, steg } from '../kropp8/motor'
 import { poolFor, SPATIAL_VERSION, valjSpatial } from '../select'
 
 const NIVAER = ['grund', 'avancerad', 'expert'] as const
@@ -32,6 +32,11 @@ describe('bankversion 8', () => {
     for (const q of alla) {
       const v = visaSpatial(q, 'x')
       expect(Object.keys(v).sort()).toEqual(['difficulty', 'form', 'fraga', 'id', 'kropp8', 'options'])
+      // Frågan ritas av det klienten har före svaret, inget mer.
+      expect(brade(v.kropp8!), q.id).toMatch(/^<svg /)
+      expect(brade(v.kropp8!), q.id).toBe(brade(genomgaSpatial(q, 'x').kropp8!))
+      expect(HJALP[v.kropp8!.sort](v.kropp8!), q.id).not.toMatch(/undefined|NaN/)
+      v.kropp8!.alt.forEach((_, i) => altBild(v.kropp8!, i))
       for (const f of ['svar', 'fel', 'sp', 'in', 'lagg']) expect(v.kropp8, `${q.id} ${f}`).not.toHaveProperty(f)
     }
   })

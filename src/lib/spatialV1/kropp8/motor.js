@@ -629,7 +629,8 @@ function brade(q, n = -1, t = 1, valt) {
   if (q.sort === 'udda') {
     const LL = q.alt.map((c) => ladL(c)),
       s = Math.min(15, ...LL.map((L, i) => rita(L, { ruta: RUT4[i].map((v, j) => v + [8, 1, -9, -2][j]) }).k))
-    const st = steg(q),
+    // Före svaret finns inget facit att räkna steg ur.
+    const st = n > 0 ? steg(q) : [],
       pos = {}
     st.slice(0, Math.max(0, n)).forEach((x) => {
       if (x.typ === 'drag4') pos[x.k] = x.vag
