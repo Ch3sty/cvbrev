@@ -28,6 +28,7 @@ import { FigurV7, type LayeredCell } from '@/lib/logicTestV7/layered.v7'
 import { PROV_TYPER, type ProvTyp } from '@/lib/tests/prov-typer'
 import { PROV_NAMN, PROV_RAM } from './prov-copy'
 import VikExempel from '@/lib/spatialV1/VikExempel'
+import TarningExempel from '@/lib/spatialV1/TarningVy'
 import { InloggadVaxel } from '@/components/publikt/v3/Inloggad'
 
 const PROVA_PATH = '/verktyg/rekryteringstester/prova'
@@ -223,6 +224,7 @@ export default function ProvStart(p: ProvStartProps) {
         <div className="relative mx-auto -mt-6 w-full max-w-[1120px] lg:-mt-14">
           {/* Provet innehåller pappersvikning: exemplet före typvalet, frivilligt. */}
           {p.typ === 'spatial' || p.typ === 'iprov' ? <VikExempel former={['D', 'B']} className="mb-4 shadow-lyft" /> : null}
+          {p.typ === 'spatial' || p.typ === 'iprov' ? <TarningExempel fallbar="stangd" className="mb-4 shadow-lyft" /> : null}
           <section className="prov3-start-panel" aria-labelledby="prov3-valj-typ">
             <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
               <div>

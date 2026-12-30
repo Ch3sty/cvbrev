@@ -31,6 +31,8 @@ import { harVnPass } from '../pass.server';
 import { passNiva, tappadeFamiljer } from '../pass-urval';
 import { blandaSeedat, valjFigurer } from '../pass-figur';
 import { steg2Motor, type Steg2Motor } from './motor.server';
+import { C_ORDNING } from '@/lib/spatialV1/select';
+import { hashString } from '@/lib/logicTestV7/blanda';
 import { passNivaFor, senasteNivakollNiva } from '@/lib/nivakoll/las.server';
 import { NIVAKOLL_TEST_TYPE } from '@/lib/nivakoll/niva';
 import {
@@ -80,6 +82,8 @@ interface Svar {
   visat: number | null;
   correct: boolean;
   time_spent: number;
+  /** Ledtråden visades före svaret: räknas inte i nivån eller frågestatistiken. */
+  ledtrad?: boolean;
 }
 
 const KOLUMNER = 'id, test_type, meta, answers, score, created_at, started_at, completed_at';
@@ -204,12 +208,26 @@ export async function hamtaSteg2Pass(admin: Klient, userId: string, sessionId: s
 export const SPATIAL_PASS_ORDNING = ['A', 'D', 'C', 'A', 'D', 'B'] as const;
 function valjUppgifter(m: Steg2Motor, niva: Steg2PassNiva, grupp: string | null, sedda: Map<string, Dag>, idag: Dag, seed: string) {
   const pool = m.pool(niva).filter((q) => !grupp || m.gruppNyckel(q.id) === grupp);
+  if (m.kind === 'spatial' && grupp === 'C') {
+    // Riktat pass på tärningar och kroppar: varannan av varje.
+    const ids: string[] = [];
+    let upprepad = false;
+    for (let i = 0; i < STEG2_PASS_ANTAL; i++) {
+      const del = C_ORDNING[i % C_ORDNING.length];
+      const v = valjFigurer(pool.filter((q) => m.cDel?.(q.id) === del), 1, sedda, idag, `${seed}:${del}`, new Set(ids));
+      ids.push(...v.ids);
+      upprepad = upprepad || v.upprepad;
+    }
+    return { ids, upprepad };
+  }
   if (m.kind === 'spatial' && !grupp) {
     const perForm = new Map<string, string[]>();
     let upprepad = false;
     for (const form of new Set(SPATIAL_PASS_ORDNING)) {
       const antal = SPATIAL_PASS_ORDNING.filter((f) => f === form).length;
-      const v = valjFigurer(pool.filter((q) => m.gruppNyckel(q.id) === form), antal, sedda, idag, `${seed}:${form}`);
+      // Form C: tärning eller kropp, lika ofta. Tärningarna är annars så många att kropparna försvinner.
+      const del = form === 'C' ? C_ORDNING[hashString(`${seed}:del`) % C_ORDNING.length] : null;
+      const v = valjFigurer(pool.filter((q) => m.gruppNyckel(q.id) === form && (!del || m.cDel?.(q.id) === del)), antal, sedda, idag, `${seed}:${form}`);
       perForm.set(form, [...v.ids]);
       upprepad = upprepad || v.upprepad;
     }
@@ -279,7 +297,7 @@ export type SvarSteg2Pass =
   | ({ ok: true; nyckel: string; aterkoppling: Steg2Aterkoppling; besvarade: number; antal: number; klar: boolean } & UppgiftsNivaFalt)
   | { ok: false; status: 400 | 404 | 409; fel: string };
 
-export async function svaraSteg2Pass(args: { admin: Klient; userId: string; sessionId: string; nyckel: unknown; visat: unknown; tid: unknown }): Promise<SvarSteg2Pass> {
+export async function svaraSteg2Pass(args: { admin: Klient; userId: string; sessionId: string; nyckel: unknown; visat: unknown; tid: unknown; ledtrad?: unknown }): Promise<SvarSteg2Pass> {
   const rad = await hamtaSteg2Pass(args.admin, args.userId, args.sessionId);
   const meta = rad ? lasSteg2PassMeta(rad.meta) : null;
   const m = meta ? steg2Motor(meta.test_kind) : null;
@@ -292,7 +310,7 @@ export async function svaraSteg2Pass(args: { admin: Klient; userId: string; sess
   const b = vetInte ? { selected: -1, visat: null, correct: false } : m.bedom(args.nyckel, rad.id, true, args.visat);
   if (!b) return { ok: false, status: 400, fel: 'ogiltigt_svar' };
   const tid = typeof args.tid === 'number' && Number.isFinite(args.tid) && args.tid > 0 ? Math.min(Math.round(args.tid), 3600) : 0;
-  const svar: Svar = { q_id: args.nyckel, selected: b.selected, visat: b.visat, correct: b.correct, time_spent: tid };
+  const svar: Svar = { q_id: args.nyckel, selected: b.selected, visat: b.visat, correct: b.correct, time_spent: tid, ...(args.ledtrad === true ? { ledtrad: true } : {}) };
   const n = await sparaTestsvar(args.admin, { userId: args.userId, tabell: 'logic_test_v4_sessions', sessionId: rad.id, nycklar: SVARSNYCKLAR.matris, svar: { ...svar } });
   if (n === null) return { ok: false, status: 409, fel: 'avslutad' };
   const at = aterkopplingFor(m, rad, svar);
@@ -322,7 +340,7 @@ export async function slutforSteg2Pass(args: { admin: Klient; userId: string; se
   const resultat: Steg2PassResultat = { ratt, antal: meta.antal, tid_s, budget_s: meta.budget_s, tappade: tappadeAckumulerat(m, lage.rader, rad) };
   const statistik = meta.upprepad
     ? null
-    : (m.statistik(svar.filter((s) => s.selected >= 0)) as Record<string, unknown>[]).map((r) => ({ ...r, typ: 'pass' }));
+    : (m.statistik(svar.filter((s) => s.selected >= 0 && !s.ledtrad)) as Record<string, unknown>[]).map((r) => ({ ...r, typ: 'pass' }));
 
   const { data, error } = await args.admin.rpc('slutfor_traningssession', {
     p_session: rad.id,
@@ -347,7 +365,7 @@ export async function slutforSteg2Pass(args: { admin: Klient; userId: string; se
         userId: args.userId,
         kind: meta.test_kind as Steg2PassKind,
         sessionId: rad.id,
-        svar: svar.map((s) => ({ q_id: s.q_id, correct: s.correct, raknas: !meta.upprepad })),
+        svar: svar.map((s) => ({ q_id: s.q_id, correct: s.correct, raknas: !meta.upprepad && !s.ledtrad })),
         foreReserv: senasteTest ? nivaUrNivatest({ test_type: senasteTest.test_type ?? '', score: senasteTest.score ?? null, answers: senasteTest.answers, meta: senasteTest.meta }) : null,
       });
   const nivaEfter = nivan?.efter ?? null;
@@ -365,7 +383,7 @@ export async function slutforSteg2Pass(args: { admin: Klient; userId: string; se
     over_tid: tid_s > meta.budget_s ? 1 : 0,
     tid_s,
     ateranvanda: meta.upprepad ? 1 : 0,
-    raknade: meta.upprepad ? 0 : svar.length,
+    raknade: meta.upprepad ? 0 : svar.filter((s) => !s.ledtrad).length,
     band_ratt: null,
   } as never);
 

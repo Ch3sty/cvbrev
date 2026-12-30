@@ -8,7 +8,10 @@
 import { describe, expect, it } from 'vitest'
 // @ts-ignore ren JavaScript
 import { verifieraBanker } from '../../../../scripts/spatial-verifiera.mjs'
-import { poolFor, valjSpatial, perFormFor, FORMER, SPATIAL_VERSION, allaSpatial } from '../select'
+import { poolFor, valjSpatial, perFormFor, FORMER, SPATIAL_VERSION, allaSpatial as helaBanken } from '../select'
+
+/** Tärningarna i bankversion 6 har egna kontroller (version6.test.ts). */
+const allaSpatial = () => helaBanken().filter((q) => q.fran_version < 6)
 
 const NIVAER = ['grund', 'avancerad', 'expert'] as const
 

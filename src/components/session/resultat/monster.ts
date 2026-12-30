@@ -25,8 +25,8 @@ export function monsterRad(typ: TestTypId, f: string | null | undefined): Monste
   const id = monsterId(typ, f)
   if (!id) return null
   const r = MONSTER_NAMN[typ][id]
-  // Spatial förmåga: formen B tränas också med klipp.
-  const nyckel = id === 'Bklipp' ? 'B' : id
+  // Spatial förmåga: formen B tränas också med klipp, och tärningarnas fel tränas i form C.
+  const nyckel = typ !== 'spatial' ? id : id[0]
   return { namn: r.namn, ova: r.ova, href: RIKTAD.includes(typ) ? tranaHref(typ, nyckel) : null }
 }
 

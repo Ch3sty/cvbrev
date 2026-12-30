@@ -69,7 +69,8 @@ export interface ArkUtFigur {
   klipp: Ruta[];
 }
 
-export type KubSymbol = 'prick' | 'ring' | 'kryss' | 'stjarna' | 'kvadrat' | 'fkvadrat' | 'dubbelring' | 'triangel' | 'pil';
+/** kvadrat är den tomma kvadraten (ramen), fkvadrat den fyllda. kors, fyra, halvcirkel och hjarta kom med bankversion 6. */
+export type KubSymbol = 'prick' | 'ring' | 'kryss' | 'stjarna' | 'kvadrat' | 'fkvadrat' | 'dubbelring' | 'triangel' | 'pil' | 'kors' | 'fyra' | 'halvcirkel' | 'hjarta';
 /** En synlig sida: symbolen och dess riktning, 0 till 3 kvarts varv medurs från sidans "upp". */
 export interface KubSida {
   symbol: KubSymbol;
@@ -83,6 +84,30 @@ export interface KubFigur {
   r: KubSida;
   markera?: ('t' | 'l' | 'r')[];
 }
+/** Bankversion 6: två eller tre numrerade tärningar som jämförs med varandra. */
+export interface KubRadFigur {
+  kind: 'kub-rad';
+  vyer: Pick<KubFigur, 't' | 'l' | 'r'>[];
+}
+/** En ruta i den utvikta tärningen. Mönstret är på utsidan. */
+export interface KubNatCell {
+  x: number;
+  y: number;
+  symbol: KubSymbol;
+  riktning: 0 | 1 | 2 | 3;
+}
+/** Bankversion 6: den utvikta tärningen, sex rutor. */
+export interface KubNatFigur {
+  kind: 'kub-nat';
+  celler: KubNatCell[];
+}
+/** Ett svar i ord ("Lika", "1 och 2"). Blandas aldrig. */
+export interface TextSvar {
+  kind: 'text';
+  text: string;
+}
+/** Tärningsfrågans sort: jämför två, jämför tre, välj bland fyra, eller vik ihop. */
+export type TarningSort = 'par' | 'tre' | 'fyra' | 'nat';
 
 /**
  * Form C, kroppar (bankversion 5): staplar av kuber på en platta, sedda snett
@@ -100,10 +125,10 @@ export interface KroppFigur {
   snitt?: number;
 }
 
-export type SpatialFigur = BrickFigur | ArkVikFigur | ArkStansFigur | ArkUtFigur | KubFigur | KroppFigur;
+export type SpatialFigur = BrickFigur | ArkVikFigur | ArkStansFigur | ArkUtFigur | KubFigur | KroppFigur | KubRadFigur | KubNatFigur | TextSvar;
 
 export interface SpatialFraga {
-  /** sp-<g|a|e>-<a|b|c|d>-<nn> */
+  /** sp-<g|a|e>-<a|b|c|d>-<nn>, bankversion 6:s tärningar sp-<g|a|e>-c-<sort>-<nn> */
   id: string;
   niva: SpatialNiva;
   form: SpatialForm;
@@ -115,8 +140,10 @@ export interface SpatialFraga {
   p_prior: number;
   /** Frågan som den står ovanför alternativen. */
   fraga: string;
-  /** Form A och C: figuren man jämför med. */
-  referens?: BrickFigur | KubFigur | KroppFigur;
+  /** Form A och C: figuren man jämför med, eller tärningarna som jämförs med varandra. */
+  referens?: BrickFigur | KubFigur | KroppFigur | KubRadFigur | KubNatFigur;
+  /** Bankversion 6: tärningsfrågans sort. Gamla tärningar saknar fältet. */
+  tarning?: TarningSort;
   /** Form B: rutorna överst, vikningarna och sist det stansade arket (högst fyra, SP-B7). */
   sekvens?: (ArkVikFigur | ArkStansFigur)[];
   /** Fyra alternativ, ordning före sessionens blandning. */
@@ -135,7 +162,8 @@ export interface SpatialFraga {
   /** 3: frågebanken 2026-11-19 (docs/fragebank/spatial-2026-11-19.md), aktiv sedan SPATIAL_VERSION 3. */
   /** 4: frågebanken 2026-11-19 omgång 2 (docs/fragebank/spatial-2026-11-19-omg2.md), aktiveras med SPATIAL_VERSION 4. */
   /** 5: frågebanken 2026-11-19 omgång 3 (docs/fragebank/spatial-2026-11-19-omg3.md), aktiveras med SPATIAL_VERSION 5. */
-  fran_version: 1 | 2 | 3 | 4 | 5;
+  /** 6: de nya tärningarna (tarningar-<niva>.json, docs/plan-tarningar-2026-12-30.md), aktiva sedan SPATIAL_VERSION 6. */
+  fran_version: 1 | 2 | 3 | 4 | 5 | 6;
   pensionerad_fran?: number;
 }
 
@@ -146,7 +174,8 @@ export interface VisadSpatial {
   klipp?: boolean;
   difficulty: number;
   fraga: string;
-  referens?: BrickFigur | KubFigur | KroppFigur;
+  tarning?: TarningSort;
+  referens?: BrickFigur | KubFigur | KroppFigur | KubRadFigur | KubNatFigur;
   sekvens?: (ArkVikFigur | ArkStansFigur)[];
   options: SpatialFigur[];
 }

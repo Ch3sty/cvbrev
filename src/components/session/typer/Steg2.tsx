@@ -32,12 +32,15 @@
  * fast höjd och alla rörelser är transform och opacity (CLS 0).
  */
 
-import { Fragment, type CSSProperties, type ReactNode } from 'react'
+import { Fragment, useContext, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { SpatialSvg, brickAxel } from '@/lib/spatialV1/ritare'
 import { LosningBild, PapperFigur, SekvensBild, papperHalR, papperPunkt } from '@/lib/spatialV1/VikPapper'
 import { VikRorelse, spelaText, useVikning } from '@/lib/spatialV1/VikSpelare'
 import { halmitt, heltArk, ruthorn, vikningar } from '@/lib/spatialV1/vikt'
-import type { ArkStansFigur, ArkUtFigur, BrickFigur, GenomgangSpatial, KubFigur, Ruta, SpatialFigur, VisadSpatial } from '@/lib/spatialV1/types'
+import { TarningScen, TarningSteg, TarningSvg, arTarning, startPar, tarningPar } from '@/lib/spatialV1/TarningVy'
+import { gemensamma, beskrivTarning, ritaVy, type Ton, type Vy } from '@/lib/spatialV1/tarning'
+import { LedtradKontext } from './ledtrad'
+import type { ArkStansFigur, ArkUtFigur, BrickFigur, GenomgangSpatial, Ruta, SpatialFigur, VisadSpatial } from '@/lib/spatialV1/types'
 import type { GenomgangTalserie, VisadTalserie } from '@/lib/talserierV1/types'
 import { visaTal } from '@/lib/talserierV1/layout'
 import type { Steg2Kind } from '@/app/dashboard/tester/testConfig'
@@ -110,6 +113,8 @@ export function steg2Facit(kind: Steg2Kind, g: unknown, valt: number | null, cor
   }
   if (kind === 'spatial') {
     const s = g as GenomgangSpatial
+    // Tärningarna: stegen i domen (SpatialForklaring) säger allt, räknat ur samma tärningar.
+    if (arTarning(s)) return { ratt, correct: korrekt, regel: null, text: null, misstag: null, data: g }
     return { ratt, correct: korrekt, regel: null, text: [s.forklaring, lagerMening(s)].filter(Boolean).join(' ') || null, misstag: fel ? s.misstag?.[valt!] || null : null, data: g }
   }
   const o = g as OrdGenomgang
@@ -528,7 +533,8 @@ function regelSkylt(v: VisadSpatial): { text: string; ikon: ReactNode } | null {
   if (arKropp(v)) return { text: 'Du tittar från pilens håll', ikon: IKON_OGA }
   if (arSpegling(v)) return (v.referens as BrickFigur).axlar!.length > 1 ? { text: 'Först linje 1, sedan linje 2', ikon: IKON_SPEGEL } : null
   if (v.form === 'A') return { text: 'Får vridas, inte spegelvändas', ikon: IKON_VRID }
-  if (v.form === 'C') return { text: 'Tre sidor syns, tre är dolda', ikon: IKON_VRID }
+  if (v.tarning === 'nat') return { text: 'Mönstret är på utsidan', ikon: IKON_VRID }
+  if (v.form === 'C') return { text: 'Tre sidor syns, tre är dolda', ikon: IKON_OGA }
   return null
 }
 
@@ -553,14 +559,88 @@ function AxelNummer({ fig }: { fig: BrickFigur }) {
   )
 }
 
-/** Brädet för vriden figur, spegling, tärning och kropp. */
+/** Tärningarna som syns i frågan, i ordning. */
+const fragansVyer = (v: VisadSpatial): Vy[] => (v.referens?.kind === 'kub-rad' ? v.referens.vyer : v.referens?.kind === 'kub' ? [v.referens] : [])
+
+/** Ledtråden: symbolerna som finns på alla tärningar. Säger var man börjar, aldrig svaret. */
+function ledtradFor(v: VisadSpatial): { ton: Ton; text: string } {
+  if (v.tarning === 'nat') return { ton: {}, text: 'Börja med motstående sidor. Två rutor på rad med en ruta emellan hamnar mittemot varandra och syns aldrig samtidigt.' }
+  const alla = [...fragansVyer(v), ...v.options.filter((o): o is Extract<SpatialFigur, { kind: 'kub' }> => o.kind === 'kub')]
+  const [forsta, ...resten] = alla
+  const delade = (['t', 'r', 'l'] as const).map((p) => forsta[p].symbol).filter((s) => resten.every((x) => gemensamma(forsta, x).includes(s)))
+  return {
+    ton: Object.fromEntries(delade.map((s) => [s, 'lika'])),
+    text: delade.length ? 'Orange symboler finns på alla tärningar. Börja där och jämför grannarna.' : 'Ingen symbol finns på alla tärningar. Jämför dem två och två.',
+  }
+}
+
+/**
+ * Brädet för tärningarna: två, tre, en eller en utvikt. Efter svaret spelar
+ * samma yta upp vridningen, och raden under byter skylten mot reglaget, så
+ * att ingenting flyttar.
+ */
+function TarningBrade({ nyckel, v, vald, facit, ton, ledtrad }: { nyckel: string; v: VisadSpatial; vald: number | null; facit: number | null; ton: Ton; ledtrad: (() => void) | null }) {
+  // Spelas av sig själv bara när svaret kom medan uppgiften stod framme.
+  const foreSvaret = useRef(facit == null)
+  const par = useMemo(() => (facit != null ? tarningPar(v, facit) : []), [v, facit])
+  const vyer = fragansVyer(v)
+  const tre = v.tarning === 'tre'
+  const ytan = tre ? 'h-[196px] lg:h-[440px]' : 'h-[196px] lg:h-[330px]'
+  const skylt = regelSkylt(v)
+  return (
+    <div className="matrisyta sess-brade sess-spatialbrade relative p-3.5 lg:p-6" data-brade-sida data-spatial-referens data-tarning={v.tarning ?? 'fyra'}>
+      {facit != null && par.length ? (
+        <TarningScen key={nyckel} nyckel={nyckel} par={par} start={startPar(v, vald, facit)} auto={foreSvaret.current} ytan={ytan} />
+      ) : (
+        <>
+          <div className={`flex items-center justify-center gap-1 ${tre ? 'lg:flex-wrap lg:content-center lg:gap-x-6 lg:gap-y-1' : ''} ${ytan}`}>
+            {v.referens?.kind === 'kub-nat' ? (
+              <span className="block aspect-square h-full" role="img" aria-label="Utvikt tärning">
+                <Figur fig={v.referens} />
+              </span>
+            ) : (
+              vyer.map((x, i) => (
+                <figure key={i} className={`m-0 min-w-0 ${vyer.length === 1 ? 'aspect-square h-full' : tre ? 'flex-1 lg:w-[43%] lg:flex-none' : 'flex-1'}`}>
+                  <span className={`mx-auto block aspect-square w-full ${vyer.length === 1 ? '' : tre ? 'lg:max-w-[196px]' : 'max-w-[168px] lg:max-w-[250px]'}`}>
+                    <TarningSvg html={ritaVy(x, ton)} text={beskrivTarning(x)} />
+                  </span>
+                  {vyer.length > 1 ? <figcaption className="tarn-namn">{i + 1}</figcaption> : null}
+                </figure>
+              ))
+            )}
+          </div>
+          <div className="flex h-11 items-center justify-between gap-2">
+            {skylt ? (
+              <span className="sess-skylt min-w-0">
+                {skylt.ikon}
+                {skylt.text}
+              </span>
+            ) : null}
+            {ledtrad ? (
+              <button type="button" className="tarn-knapp ml-auto" onClick={ledtrad} data-ledtrad>
+                Ledtråd
+              </button>
+            ) : null}
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+
+/** Tärningarnas steg i domen: gemensam sida, grannar, riktning. */
+function SpatialForklaring({ u, facit, valt }: ForklaringInnehallProps<Steg2U>) {
+  if (u.kind !== 'spatial' || !arTarning(u.v) || facit.ratt < 0) return facit.detalj ?? null
+  return <TarningSteg nyckel={u.nyckel} par={tarningPar(u.v, facit.ratt)} start={startPar(u.v, valt, facit.ratt)} />
+}
+
+/** Brädet för vriden figur, spegling och kropp. */
 function ReferensBrade({ v, referens, g, facit }: { v: VisadSpatial; referens: SpatialFigur; g: GenomgangSpatial | null; facit: number | null }) {
   const vridbar = v.form === 'A' && v.referens?.kind === 'brick' && !arSpegling(v)
   const rattFig = facit != null ? v.options[facit] : null
   const varv = g && vridbar && rattFig?.kind === 'brick' ? kvartsVarv(v.referens as BrickFigur, rattFig) : null
   const skylt = regelSkylt(v)
   const tvaFigurer = Boolean(g && vridbar && rattFig)
-  const tarning = v.referens?.kind === 'kub'
   return (
     <div
       className="matrisyta sess-brade sess-spatialbrade sess-fig-ruta relative aspect-[380/250] lg:aspect-[460/500]"
@@ -608,8 +688,7 @@ function ReferensBrade({ v, referens, g, facit }: { v: VisadSpatial; referens: S
           </span>
         </>
       ) : (
-        <span className={`absolute ${tarning ? 'inset-x-[22%] top-[3%] bottom-[16%] lg:inset-x-[10%] lg:top-[4%] lg:bottom-[20%]' : 'inset-x-[18%] top-[4%] bottom-[14%] lg:inset-x-[6%] lg:top-[3%] lg:bottom-[16%]'}`}>
-          {tarning ? <span className="absolute inset-x-[16%] bottom-[-4%] h-[9%] rounded-[50%] bg-[color:var(--sess-brade-kant)]" aria-hidden="true" /> : null}
+        <span className="absolute inset-x-[18%] top-[4%] bottom-[14%] lg:inset-x-[6%] lg:top-[3%] lg:bottom-[16%]">
           <span className="relative block h-full w-full">
             <Figur fig={referens} />
             {arSpegling(v) ? <AxelNummer fig={referens as BrickFigur} /> : null}
@@ -730,9 +809,13 @@ function SpatialUppgift({ u, vald, facit, efterFel, onValj, last, facitData }: U
   const g = facit != null ? ((facitData as GenomgangSpatial | undefined) ?? null) : null
   // p i artiklarnas provruta (RubrikTagg, omgång 2 steg C), annars h2.
   const Rubrik = useRubrikTagg()
-  // Form C efter fel: sidorna på referensen som avslöjar hennes val markeras.
-  const markera = g && v.form === 'C' && vald !== null && vald !== facit ? g.avslojande?.[vald] ?? [] : []
-  const referens = v.referens && v.referens.kind === 'kub' && markera.length ? ({ ...(v.referens as KubFigur), markera } as KubFigur) : v.referens
+  const referens = v.referens
+  // Ledtråden i träningspass: tonerna på tärningarna och raden under frågan.
+  const anvandLedtrad = useContext(LedtradKontext)
+  const [ledtradPa, setLedtradPa] = useState<string | null>(null)
+  const tarning = arTarning(v)
+  const led = tarning && facit == null && ledtradPa === u.nyckel ? ledtradFor(v) : null
+  const ordSvar = v.options[0]?.kind === 'text'
 
   // Form A (vriden figur, inte speglingen): hennes spegling.
   const vridbar = v.form === 'A' && v.referens?.kind === 'brick' && !arSpegling(v)
@@ -742,7 +825,23 @@ function SpatialUppgift({ u, vald, facit, efterFel, onValj, last, facitData }: U
       : false
 
   const vikForm = (v.form === 'B' || v.form === 'D') && Boolean(v.sekvens?.length)
-  const brade = vikForm ? <VikBrade v={v} g={g} vald={vald} facit={facit} /> : referens ? <ReferensBrade v={v} referens={referens} g={g} facit={facit} /> : null
+  const brade = tarning ? (
+    <TarningBrade
+      nyckel={u.nyckel}
+      v={v}
+      vald={vald}
+      facit={facit}
+      ton={led?.ton ?? {}}
+      ledtrad={
+        anvandLedtrad && !led && !last
+          ? () => {
+              setLedtradPa(u.nyckel)
+              anvandLedtrad(u.nyckel)
+            }
+          : null
+      }
+    />
+  ) : vikForm ? <VikBrade v={v} g={g} vald={vald} facit={facit} /> : referens ? <ReferensBrade v={v} referens={referens} g={g} facit={facit} /> : null
 
   return (
     <div className="flex flex-col gap-3.5 lg:gap-5" data-steg2-uppgift="spatial" data-form={v.form} data-brade-layout={brade ? 'sida' : undefined}>
@@ -752,15 +851,25 @@ function SpatialUppgift({ u, vald, facit, efterFel, onValj, last, facitData }: U
         <Rubrik tabIndex={-1} data-uppgift-rubrik className="text-fraga mt-1.5 text-ink-1 outline-none lg:mt-2">
           {v.fraga}
         </Rubrik>
-        {v.form === 'C' && v.referens?.kind === 'kub' ? <p className="mt-1.5 text-[13px] leading-[18px] text-ink-2">Alla sex sidor har olika symboler.</p> : null}
+        {tarning ? (
+          <p className="mt-1.5 text-[13px] leading-[18px] text-ink-2" role="status" data-ledtrad-text={led ? '' : undefined}>
+            {led?.text ?? 'Varje tärning har sex olika symboler.'}
+          </p>
+        ) : null}
         {v.form === 'D' ? <p className="mt-1.5 text-[13px] leading-[18px] text-ink-2">Hål och klipp syns bara där de går genom alla lager.</p> : null}
       </div>
-      <div role="radiogroup" aria-label="Svarsalternativ" className="matrisyta sess-fig sess-spatial-svar grid grid-cols-2 gap-2.5 lg:gap-3" data-steg2-alternativ>
-        {v.options.map((o, i) => (
+      <div role="radiogroup" aria-label="Svarsalternativ" className={`grid grid-cols-2 gap-2.5 lg:gap-3 ${ordSvar ? '' : 'matrisyta sess-fig sess-spatial-svar'}`} data-steg2-alternativ>
+        {v.options.map((o, i) => o.kind === 'text' ? (
+          <div key={i} className={v.options.length % 2 && i === v.options.length - 1 ? 'col-span-2' : 'grid'}>
+            <SvarRad i={i} tillstand={tillstandFor(i, vald, facit)} ditt={facit != null && vald === i} efterFel={efterFel} disabled={last} onValj={onValj}>
+              {o.text}
+            </SvarRad>
+          </div>
+        ) : (
           <SvarRuta key={i} i={i} tillstand={tillstandFor(i, vald, facit)} ditt={facit != null && vald === i} efterFel={efterFel} disabled={last} onValj={onValj}>
             <span className="block h-full w-full px-2.5 pb-3 pt-7 lg:px-4 lg:pb-4 lg:pt-4">
               <span className="relative mx-auto block aspect-square h-full max-w-full">
-                <Figur fig={o} />
+                {led && o.kind === 'kub' ? <TarningSvg html={ritaVy(o, led.ton)} text="" /> : <Figur fig={o} />}
                 {spegelVal && i === vald ? <Spegellinje /> : null}
               </span>
             </span>
@@ -944,7 +1053,19 @@ const NAMN: Record<Steg2Kind, string> = { talserie: 'Talserier', spatial: 'Spati
 
 const RITARE: Record<Steg2Kind, TypRitare<Steg2U>> = {
   talserie: { kind: 'talserie', namn: NAMN.talserie, form: 'smal', antalAlternativ: (u) => u.v.options.length, Uppgift: Steg2Uppgift, Miniatyr: ListMiniatyr },
-  spatial: { kind: 'spatial', namn: NAMN.spatial, form: 'smal', antalAlternativ: (u) => u.v.options.length, Uppgift: Steg2Uppgift, Miniatyr: ListMiniatyr },
+  spatial: {
+    kind: 'spatial',
+    namn: NAMN.spatial,
+    form: 'smal',
+    antalAlternativ: (u) => u.v.options.length,
+    Uppgift: Steg2Uppgift,
+    Miniatyr: ListMiniatyr,
+    Forklaring: SpatialForklaring,
+    svarEtikett: (u, i) => {
+      const o = u.kind === 'spatial' ? u.v.options[i] : null
+      return o && o.kind === 'text' ? o.text : BOKSTAV(i)
+    },
+  },
   ordforrad: {
     kind: 'ordforrad',
     namn: NAMN.ordforrad,

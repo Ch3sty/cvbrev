@@ -19,7 +19,10 @@
  */
 
 import Link from 'next/link'
+import { useCallback, useMemo, useRef } from 'react'
 import { useRouter } from 'next/navigation'
+import TarningExempel from '@/lib/spatialV1/TarningVy'
+import { LedtradKontext } from '../typer/ledtrad'
 import PaywallCard from '@/components/paywall/PaywallCard'
 import { useDashboardData } from '@/contexts/DashboardDataContext'
 import type { Scope } from '@/lib/access/features'
@@ -83,14 +86,14 @@ export function lasSteg2Pass(vy: Steg2PassVy): TranaSession<Steg2U> {
   }
 }
 
-function tranaApi(kind: Steg2PassKind, grupp: string | null, a: Steg2PassApi): TranaApi<Steg2PassVy> {
+function tranaApi(kind: Steg2PassKind, grupp: string | null, a: Steg2PassApi, ledtradar: ReadonlySet<string>): TranaApi<Steg2PassVy> {
   return {
     async skapa() {
       const r = await a.skapa(kind, grupp)
       return r.ok ? { ok: true, vy: r.session } : { ok: false, status: r.status }
     },
     async svara({ sessionId, nyckel, valt, tid }) {
-      const r = await a.svara({ sessionId, nyckel, visat: valt, tid })
+      const r = await a.svara({ sessionId, nyckel, visat: valt, tid, ...(ledtradar.has(nyckel) ? { ledtrad: true } : {}) })
       if (!r.ok) return { ok: false, status: r.status }
       const at = r.aterkoppling
       return { ok: true, klar: r.klar, facit: steg2Facit(kind, at.genomgang, at.valtVisat, at.correct), niva: lasRamNiva(r) }
@@ -128,9 +131,21 @@ export default function Steg2Trana({
   const gruppNamn = steg2GruppNamn(kind, g)
   const bas = { test_kind: kind, lage: 'trana' as const, niva: vy?.niva ?? null, format: null }
 
-  // Pappersvikningens exempel under kortet: öppet för den som är ny på testet.
+  // Uppgifterna där hon tog ledtråden: de räknas inte in i nivån.
+  const ledtradar = useRef(new Set<string>())
+  const anvandLedtrad = useCallback((nyckel: string) => void ledtradar.current.add(nyckel), [])
+  const passApi = useMemo(() => tranaApi(kind, grupp, api, ledtradar.current), [kind, grupp, api])
+
+  // Pappersvikningens och tärningarnas exempel under kortet: öppet för den som är ny på testet.
   const vikFormer: VikForm[] = kind !== 'spatial' ? [] : g === 'B' || g === 'D' ? [g] : g ? [] : ['D', 'B']
-  const exempel = vikFormer.length && start && !start.last ? <VikExempel former={vikFormer} fallbar={harNivakoll || start.fortsatt ? 'stangd' : 'oppen'} className="mt-4" /> : undefined
+  const medTarning = kind === 'spatial' && (!g || g === 'C')
+  const exempel =
+    (vikFormer.length || medTarning) && start && !start.last ? (
+      <>
+        {vikFormer.length ? <VikExempel former={vikFormer} fallbar={harNivakoll || start.fortsatt ? 'stangd' : 'oppen'} className="mt-4" /> : null}
+        {medTarning ? <TarningExempel fallbar={g === 'C' && !start.fortsatt ? 'oppen' : 'stangd'} className="mt-4" /> : null}
+      </>
+    ) : undefined
 
   // Gör Nivåkollen först: startskärmens variant (avsnitt 2), som matrisen.
   if (start && !grupp && !harNivakoll && !start.fortsatt && !start.last && !utanNivakoll) {
@@ -162,13 +177,14 @@ export default function Steg2Trana({
   }
 
   return (
+    <LedtradKontext.Provider value={anvandLedtrad}>
     <Trana<Steg2U, Steg2PassVy>
       ritare={ritare}
       bas={bas}
       undertitel={(v) => undertitelFor(kind, g, v?.niva ?? null)}
       vy={vy}
       las={lasSteg2Pass}
-      api={tranaApi(kind, grupp, api)}
+      api={passApi}
       forklaringEfterSvar={forklaringEfterSvar}
       tillbakaHref={TRANING_RUTT.alla}
       sessionAdress={sessionHref}
@@ -201,6 +217,7 @@ export default function Steg2Trana({
       }
       resultat={(v, ctrl) => <Resultat vy={v} datum={datum} gaIgenom={ctrl.gaIgenom} lista={ctrl.lista} stang={ctrl.stang} mal={ctrl.mal} />}
     />
+    </LedtradKontext.Provider>
   )
 }
 

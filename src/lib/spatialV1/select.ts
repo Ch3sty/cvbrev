@@ -14,6 +14,7 @@
 import grund from './bankGrund.json';
 import avancerad from './bankAvancerad.json';
 import expert from './bankExpert.json';
+import { TARNING_BANK } from './bankTarning';
 import { hashString, mulberry32 } from '@/lib/logicTestV7/blanda';
 import type { SpatialForm, SpatialFraga, SpatialNiva } from './types';
 
@@ -33,8 +34,13 @@ export const PER_FORM = 5;
  * Bankversion 5 (docs/fragebank/spatial-2026-11-19-omg3.md): 90 nya uppgifter
  * med fran_version 5 i nya typer inom formerna (A spegling i två linjer, C
  * kroppar och snitt); samma fördelning per form. Aktiv sedan 2026-11-19.
+ *
+ * Bankversion 6 (docs/plan-tarningar-2026-12-30.md): 900 nya tärningar
+ * (bankTarning.ts) ersätter de 119 gamla, som är pensionerade från version 6.
+ * Nivåtestets fyra C är två tärningar och två kroppar. Backa genom att sätta
+ * versionen till 5, inte genom att ta bort koden: påbörjade test behöver den.
  */
-export const SPATIAL_VERSION = 5;
+export const SPATIAL_VERSION = 6;
 export const FORMER: SpatialForm[] = ['A', 'B', 'C', 'D'];
 /** Antal per form i nivåtestet, per version. */
 export function perFormFor(version: number): Partial<Record<SpatialForm, number>> {
@@ -46,9 +52,9 @@ export const TIDSGRANS_S: Record<SpatialNiva, number> = { grund: 12 * 60, avance
 export const SEKUNDER_PER_UPPGIFT: Record<SpatialForm, number> = { A: 30, B: 45, C: 45, D: 45 };
 
 const BANK: Record<SpatialNiva, SpatialFraga[]> = {
-  grund: grund as unknown as SpatialFraga[],
-  avancerad: avancerad as unknown as SpatialFraga[],
-  expert: expert as unknown as SpatialFraga[],
+  grund: [...(grund as unknown as SpatialFraga[]), ...TARNING_BANK.grund],
+  avancerad: [...(avancerad as unknown as SpatialFraga[]), ...TARNING_BANK.avancerad],
+  expert: [...(expert as unknown as SpatialFraga[]), ...TARNING_BANK.expert],
 };
 
 export function spatialVersion(meta: unknown): number {
@@ -73,6 +79,15 @@ function blanda<T>(a: T[], rng: () => number): T[] {
   return x;
 }
 
+/** Form C från version 6: tärning med svar i ord, tärning med svar i bild, eller kropp. */
+export type CDel = 'ord' | 'bild' | 'kropp';
+export function cDel(q: Pick<SpatialFraga, 'tarning' | 'referens'>): CDel | null {
+  if (q.tarning) return q.tarning === 'par' || q.tarning === 'tre' ? 'ord' : 'bild';
+  return q.referens?.kind === 'kropp' ? 'kropp' : null;
+}
+/** Ordningen form C tas i: varannan tärning, varannan kropp. */
+export const C_ORDNING: readonly CDel[] = ['ord', 'kropp', 'bild', 'kropp'];
+
 /** En form ur nivåns pool (pass, riktade pass, I-prov-provets deltest). `klipp` filtrerar form B. */
 export function valjForm(
   niva: SpatialNiva,
@@ -82,7 +97,15 @@ export function valjForm(
   opts: { klipp?: boolean; version?: number } = {}
 ): SpatialFraga[] {
   const pool = poolFor(niva, opts.version).filter((q) => q.form === form && (opts.klipp === undefined || !!q.klipp === opts.klipp));
-  return blanda(pool, mulberry32(hashString(`${seed}:${form}`))).slice(0, antal);
+  const ordnad = blanda(pool, mulberry32(hashString(`${seed}:${form}`)));
+  if (form !== 'C' || (opts.version ?? SPATIAL_VERSION) < 6) return ordnad.slice(0, antal);
+  const ut: SpatialFraga[] = [];
+  const mal = Math.min(antal, ordnad.length);
+  for (let i = 0; ut.length < mal; i++) {
+    const j = ordnad.findIndex((q) => cDel(q) === C_ORDNING[i % C_ORDNING.length]);
+    if (j >= 0) ut.push(...ordnad.splice(j, 1));
+  }
+  return ut;
 }
 
 /** Nivåtestet: formerna enligt versionen, aldrig två av samma form i följd. */

@@ -7,7 +7,7 @@
 // genomgången förrän testet är avslutat.
 // =============================================================================
 
-import { BLANDAD_META, permutationForSession, tillOriginal, tillVisat, arBlandad } from '@/lib/logicTestV7/blanda';
+import { BLANDAD_META, identitet, permutationForSession, tillOriginal, tillVisat, arBlandad } from '@/lib/logicTestV7/blanda';
 import { allaSpatial, valjSpatial, spatialVersion, FRAGOR_PER_SESSION, SPATIAL_VERSION, TIDSGRANS_S } from './select';
 import type { GenomgangSpatial, SpatialFraga, SpatialNiva, VisadSpatial } from './types';
 
@@ -27,7 +27,9 @@ export function spatialMeta(niva: SpatialNiva) {
   return { ...BLANDAD_META, spatial_version: SPATIAL_VERSION, antal: FRAGOR_PER_SESSION, tidsgrans_s: TIDSGRANS_S[niva] } as const;
 }
 
-const perm = (q: SpatialFraga, seed: string, blandade: boolean) => permutationForSession(seed, q, blandade);
+/** Svar i ord (lika, olika, 1 och 2) står alltid i samma ordning. */
+const perm = (q: SpatialFraga, seed: string, blandade: boolean) =>
+  q.tarning === 'par' || q.tarning === 'tre' ? identitet(q.options.length) : permutationForSession(seed, q, blandade);
 
 /** Uppgiften som den visas. `seed` är sessions-id (eller passets/provets id). */
 export function visaSpatial(q: SpatialFraga, seed: string, blandade = true): VisadSpatial {
@@ -38,6 +40,7 @@ export function visaSpatial(q: SpatialFraga, seed: string, blandade = true): Vis
     ...(q.klipp ? { klipp: true } : {}),
     difficulty: q.difficulty,
     fraga: q.fraga,
+    ...(q.tarning ? { tarning: q.tarning } : {}),
     ...(q.referens ? { referens: q.referens } : {}),
     ...(q.sekvens ? { sekvens: q.sekvens } : {}),
     options: p.map((o) => q.options[o]),
@@ -71,8 +74,9 @@ export function spatialInnehall(session: { id: string; test_type?: string | null
   };
 }
 
+const PER_ID = new Map(allaSpatial().map((q) => [q.id, q]));
 export function hittaSpatial(id: string): SpatialFraga | undefined {
-  return allaSpatial().find((q) => q.id === id);
+  return PER_ID.get(id);
 }
 
 /** Dömer ett svar: visat index in, originalindex lagras och rättas. */

@@ -30,6 +30,8 @@ import { STEG2_PASS_TEST_TYPE } from '@/lib/tester/steg2/pass';
 import { valjFigurer } from '@/lib/tester/pass-figur';
 import { settInomFonstret, type Sedda } from '@/lib/tester/pass-urval';
 import { pSteg2 } from '@/lib/tester/v4/steg2-niva.server';
+import { C_ORDNING } from '@/lib/spatialV1/select';
+import { hashString } from '@/lib/logicTestV7/blanda';
 import { NIVAKOLL_TEST_TYPE, type Steg2NivakollKind } from './niva';
 import type { BankNiva, NivakollGenomgang, NivakollUppgift } from './typer';
 
@@ -107,7 +109,9 @@ export function valjSteg2Nivakoll(
     if (kind === 'spatial') {
       val = [];
       for (const form of SPATIAL_NIVAKOLL_FORMER[n]) {
-        const v = valjFigurer(pool.filter((q) => motor.gruppNyckel(q.id) === form), 1, sedda, idag, `${s}:${form}`, new Set(val));
+        // Form C: tärning eller kropp, lika ofta.
+        const del = form === 'C' ? C_ORDNING[hashString(`${s}:del`) % C_ORDNING.length] : null;
+        const v = valjFigurer(pool.filter((q) => motor.gruppNyckel(q.id) === form && (!del || motor.cDel?.(q.id) === del)), 1, sedda, idag, `${s}:${form}`, new Set(val));
         val.push(...v.ids);
       }
       if (val.length < antal) val.push(...valjFigurer(pool, antal - val.length, sedda, idag, `${s}:rest`, new Set(val)).ids);

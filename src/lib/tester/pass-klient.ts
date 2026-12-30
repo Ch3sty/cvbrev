@@ -127,7 +127,7 @@ import type { Steg2Aterkoppling, Steg2PassKind, Steg2PassVy } from './steg2/pass
 
 export interface Steg2PassApi {
   skapa(kind: Steg2PassKind, grupp: string | null): Promise<{ ok: true; session: Steg2PassVy } | VnFel>;
-  svara(inp: { sessionId: string; nyckel: string; visat: number | null; tid: number }): Promise<
+  svara(inp: { sessionId: string; nyckel: string; visat: number | null; tid: number; ledtrad?: boolean }): Promise<
     { ok: true; nyckel: string; aterkoppling: Steg2Aterkoppling; besvarade: number; antal: number; klar: boolean } | VnFel
   >;
   slutfor(sessionId: string): Promise<{ ok: true; session: Steg2PassVy } | VnFel>;

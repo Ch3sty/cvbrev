@@ -24,6 +24,8 @@ import * as O from '@/lib/ordforradV1/fragor.server';
 import { poolFor as ordPool, ORD_VERSION, SEKUNDER_PER_UPPGIFT as ORD_S } from '@/lib/ordforradV1/select';
 import type { OrdFraga } from '@/lib/ordforradV1/types';
 import { ordforradRedo } from '@/lib/ordforradV1/status';
+import { cDel, type CDel } from '@/lib/spatialV1/select';
+import { tarningFel } from '@/lib/spatialV1/bankTarning';
 import { FAMILJ_NAMN, FORM_NAMN } from './namn';
 
 export type Niva = 'grund' | 'avancerad' | 'expert';
@@ -61,6 +63,8 @@ export interface Steg2Motor {
   grupp(id: string): string | null;
   /** Gruppens nyckel (familj eller form), för riktade pass. */
   gruppNyckel(id: string): string | null;
+  /** Spatial, form C: tärning med svar i ord eller bild, eller kropp. Null för allt annat. */
+  cDel?(id: string): CDel | null;
   /** Nivåns pool för passet. */
   pool(niva: Niva): { id: string }[];
   /** Provets tid per uppgift i sekunder. */
@@ -115,7 +119,13 @@ const spatial: Steg2Motor = {
   grupp: (id) => {
     const q = S.hittaSpatial(id);
     if (!q) return null;
+    const fel = q.tarning ? tarningFel(q) : null;
+    if (fel) return FORM_NAMN[`C${fel}`];
     return q.form === 'B' && q.klipp ? FORM_NAMN.Bklipp : FORM_NAMN[q.form];
+  },
+  cDel: (id) => {
+    const q = S.hittaSpatial(id);
+    return q?.form === 'C' ? cDel(q) : null;
   },
   gruppNyckel: (id) => S.hittaSpatial(id)?.form ?? null,
   pool: (n) => spatialPool(n),

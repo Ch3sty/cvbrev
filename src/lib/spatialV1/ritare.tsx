@@ -12,12 +12,14 @@
 // mappar dem till tokens i ljust och mörkt läge: bläck (#020617), papper
 // (#FFFFFF), grått (#CBD5E1, alltid med bläckkontur) och ram-grått (#64748B,
 // bara referens som viklinjen). Aldrig <text>, <use>, filter, mask eller
-// clipPath (V12). Allt målat ligger i [14, 86].
+// clipPath (V12). Allt målat ligger i [14, 86]. Tärningarna ritas av
+// tarning.ts sedan bankversion 6 och har egna färger och egen ram.
 // =============================================================================
 
 import React from 'react';
 import data from './geometri.json';
-import type { ArkStansFigur, ArkUtFigur, ArkVikFigur, BrickFigur, KroppFigur, KubFigur, KubSida, Punkt, SpatialFigur, SpegelAxel } from './types';
+import type { ArkStansFigur, ArkUtFigur, ArkVikFigur, BrickFigur, KroppFigur, KubFigur, KubRadFigur, Punkt, SpatialFigur, SpegelAxel } from './types';
+import { ritaNat, ritaVy } from './tarning';
 
 export const SPATIAL_GEOMETRI = data;
 const G = data;
@@ -299,98 +301,21 @@ const ArkUt: React.FC<{ fig: ArkUtFigur }> = ({ fig }) => {
 // Form C: kub
 // =============================================================================
 
-type Affin = [number, number, number, number, number, number];
-const app = (m: Affin, [x, y]: Punkt): Punkt => [r2(m[0] * x + m[2] * y + m[4]), r2(m[1] * x + m[3] * y + m[5])];
-const vrid = (p: Punkt, k: number): Punkt => {
-  // k kvarts varv medurs i lokala koordinater (y nedåt)
-  let [x, y] = p;
-  for (let i = 0; i < k; i++) [x, y] = [-y, x];
-  return [x, y];
-};
+/** Motorns färdiga markup (tarning.ts): samma tärning i testet, artiklarna och mejlen. */
+const Markup: React.FC<{ html: string }> = ({ html }) => <g dangerouslySetInnerHTML={{ __html: html }} />;
 
-/** Ellipsen som en cirkel med radien rho i sidans lokala koordinater blir (affin bild). */
-export function ellips(m: Affin, rho: number) {
-  // M = [[a c],[b d]] ; M M^T = [[a²+c², ab+cd],[ab+cd, b²+d²]]
-  const [a, b, c, d] = m;
-  const p = a * a + c * c;
-  const q = a * b + c * d;
-  const s = b * b + d * d;
-  const tr = p + s;
-  const disk = Math.sqrt(((p - s) / 2) ** 2 + q * q);
-  const l1 = tr / 2 + disk;
-  const l2 = tr / 2 - disk;
-  const vinkel = (Math.atan2(l1 - p, q) * 180) / Math.PI;
-  return { rx: r2(Math.sqrt(l1) * rho), ry: r2(Math.sqrt(l2) * rho), vinkel: r2(q === 0 ? (p >= s ? 0 : 90) : vinkel) };
-}
+const Kub: React.FC<{ fig: KubFigur }> = ({ fig }) => <Markup html={ritaVy(fig, Object.fromEntries((fig.markera ?? []).map((p) => [fig[p].symbol, 'fel'])))} />;
 
-/** Symbolens målade delar på en sida, i viewBox-enheter. Delas med mätningen. */
-export function kubSymbol(sida: 't' | 'l' | 'r', s: KubSida, farg: string) {
-  const m = G.kub.matris[sida] as Affin;
-  const S = G.kub.symbol;
-  const sw = G.kub.symbolSw;
-  const [cx, cy] = [m[4], m[5]];
-  const P = (p: Punkt) => app(m, vrid(p, s.riktning));
-  const cirkel = (rho: number, fylld: boolean, key: string) => {
-    const e = ellips(m, rho);
-    return <ellipse key={key} cx={cx} cy={cy} rx={e.rx} ry={e.ry} transform={`rotate(${e.vinkel} ${cx} ${cy})`} fill={fylld ? farg : 'none'} stroke={fylld ? 'none' : farg} strokeWidth={fylld ? undefined : sw} />;
-  };
-  const poly = (pts: Punkt[], fylld: boolean, key: string) => (
-    <path key={key} d={bana(pts.map(P))} fill={fylld ? farg : 'none'} stroke={fylld ? 'none' : farg} strokeWidth={fylld ? undefined : sw} strokeLinejoin="round" />
-  );
-  const k = S.kvadrat;
-  switch (s.symbol) {
-    case 'prick':
-      return [cirkel(S.prickR, true, 'p')];
-    case 'ring':
-      return [cirkel(S.ringR, false, 'r')];
-    case 'dubbelring':
-      return [cirkel(S.dubbelYttre, false, 'r1'), cirkel(S.dubbelInre, false, 'r2')];
-    case 'kvadrat':
-      return [poly([[-k, -k], [k, -k], [k, k], [-k, k]], false, 'k')];
-    case 'fkvadrat':
-      return [poly([[-k, -k], [k, -k], [k, k], [-k, k]], true, 'k')];
-    case 'kryss': {
-      const x = S.kryss;
-      const [a, b, c, d] = [P([-x, -x]), P([x, x]), P([-x, x]), P([x, -x])];
-      return [<path key="x" d={`M${a[0]} ${a[1]} L${b[0]} ${b[1]} M${c[0]} ${c[1]} L${d[0]} ${d[1]}`} fill="none" stroke={farg} strokeWidth={sw} strokeLinecap="round" />];
-    }
-    case 'stjarna': {
-      // åttaarmad stjärna: fyra streck genom mitten, läses lika i alla lägen och under projektionen
-      const r = S.stjarna;
-      const d = r / Math.SQRT2;
-      const streck = [[[0, -r], [0, r]], [[-r, 0], [r, 0]], [[-d, -d], [d, d]], [[-d, d], [d, -d]]] as [Punkt, Punkt][];
-      return [<path key="st" d={streck.map(([a, b]) => { const [u, v] = [P(a), P(b)]; return `M${u[0]} ${u[1]} L${v[0]} ${v[1]}`; }).join(' ')} fill="none" stroke={farg} strokeWidth={sw} strokeLinecap="round" />];
-    }
-    case 'triangel':
-      return [poly(S.triangel as Punkt[], false, 't')];
-    case 'pil': {
-      const p = S.pil;
-      const [s0, s1] = [P([0, p.svans]), P([0, p.spets])];
-      const [h0, h1] = [P([-p.huvud, p.spets + p.huvudDjup]), P([p.huvud, p.spets + p.huvudDjup])];
-      return [<path key="pil" d={`M${s0[0]} ${s0[1]} L${s1[0]} ${s1[1]} M${h0[0]} ${h0[1]} L${s1[0]} ${s1[1]} L${h1[0]} ${h1[1]}`} fill="none" stroke={farg} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" />];
-    }
-  }
-}
-
-const Kub: React.FC<{ fig: KubFigur }> = ({ fig }) => {
-  const K = G.kub;
-  const mark = fig.markera ?? [];
-  const sidor = [
-    ['t', K.T, F.papper],
-    ['l', K.L, F.gra],
-    ['r', K.R, F.papper],
-  ] as const;
+/** Två eller tre tärningar i samma ruta: miniatyrer, mejl och admin. Testet ritar dem var för sig. */
+const KubRad: React.FC<{ fig: KubRadFigur }> = ({ fig }) => {
+  const n = fig.vyer.length;
+  const s = n === 2 ? 0.56 : 0.5;
+  const lagen = n === 2 ? [[-4, 22], [48, 22]] : [[-2, 0], [52, 0], [25, 50]];
   return (
     <>
-      {sidor.map(([k, pts, fyll]) => {
-        const m = mark.includes(k);
-        return <path key={k} d={bana(pts as Punkt[])} fill={m ? F.kopparMjuk : fyll} stroke={m ? F.koppar : F.ink} strokeWidth={G.kontur.sw} strokeLinejoin="round" />;
-      })}
-      {sidor.map(([k]) => (
-        <g key={`s${k}`}>{kubSymbol(k, fig[k], mark.includes(k) ? F.kopparInk : F.ink)}</g>
+      {fig.vyer.map((v, i) => (
+        <g key={i} transform={`translate(${lagen[i][0]} ${lagen[i][1]}) scale(${s})`} dangerouslySetInnerHTML={{ __html: ritaVy(v) }} />
       ))}
-      {/* bläckkanterna mot det närmaste hörnet ovanpå fyllningen, så att kanterna är hela även med koppar */}
-      <path d={`M${K.T[0][0]} ${K.T[0][1]} L${K.T[1][0]} ${K.T[1][1]} M${K.T[0][0]} ${K.T[0][1]} L${K.T[3][0]} ${K.T[3][1]} M${K.L[1][0]} ${K.L[1][1]} L${K.L[2][0]} ${K.L[2][1]}`} fill="none" stroke={F.ink} strokeWidth={G.kontur.sw} strokeLinecap="round" />
     </>
   );
 };
@@ -519,6 +444,12 @@ export const SpatialFigurElement: React.FC<{ fig: SpatialFigur }> = ({ fig }) =>
       return <ArkUt fig={fig} />;
     case 'kub':
       return <Kub fig={fig} />;
+    case 'kub-rad':
+      return <KubRad fig={fig} />;
+    case 'kub-nat':
+      return <Markup html={ritaNat(fig.celler)} />;
+    case 'text':
+      return null;
     case 'kropp':
       return <Kropp fig={fig} />;
   }

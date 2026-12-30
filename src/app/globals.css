@@ -6040,3 +6040,18 @@ html[data-flow-active='true'] .cv3-remsa { display: none; }
   .sess-vik-rad[data-tva-rader] { grid-template-columns: minmax(0,1fr) 14px minmax(0,1fr); row-gap: 8px; }
   .sess-vik-rad[data-tva-rader] > [data-vik-pil]:nth-child(4) { display: none; }
 }
+
+/* Tärningarna (src/lib/spatialV1/TarningVy.tsx): brädet är mörkt i båda teman. */
+.tarn-brade { background: #1B2246; color: #F5F6FC; border-radius: 20px; padding: 12px 14px; }
+.tarn-namn { margin-top: 2px; text-align: center; font-size: 13px; line-height: 18px; font-weight: 700; color: #F5F6FC; }
+.tarn-knapp { flex: none; min-width: 84px; min-height: 44px; padding: 0 14px; border-radius: 12px; background: #F5F6FC; color: #1B2246; font-size: 14px; line-height: 18px; font-weight: 700; touch-action: manipulation; }
+.tarn-reglage { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: #FF9A4D; }
+.tarn-knapp:focus-visible, .tarn-reglage:focus-visible { outline: 3px solid #FF9A4D; outline-offset: 2px; }
+.tarn-flik { min-height: 44px; padding: 0 12px; border-radius: 12px; background: color-mix(in srgb, currentColor 8%, transparent); font-size: 14px; line-height: 18px; font-weight: 600; touch-action: manipulation; }
+.tarn-flik[aria-pressed="true"] { background: var(--ink-1); color: var(--papper); }
+.tarn-steg { display: block; width: 100%; padding: 8px 12px; border-radius: 12px; text-align: left; touch-action: manipulation; }
+.tarn-steg > b { display: block; font-size: 15px; line-height: 20px; font-weight: 700; }
+.tarn-steg > span { display: block; font-size: 14px; line-height: 20px; }
+.tarn-steg:hover { background: color-mix(in srgb, currentColor 6%, transparent); }
+.tarn-steg[aria-pressed="true"] { background: color-mix(in srgb, currentColor 8%, transparent); box-shadow: inset 0 0 0 2px var(--koppar); }
+:is(.tarn-flik, .tarn-steg):focus-visible { outline: 2px solid var(--koppar-ink); outline-offset: 2px; }

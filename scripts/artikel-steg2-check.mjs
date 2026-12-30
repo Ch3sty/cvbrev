@@ -44,6 +44,21 @@ for (const q of las('src/lib/artikelfigurer/spatial.json')) {
   if (q.options.length !== 4) fel.push(`${q.id}: ${q.options.length} alternativ`);
 }
 
+// ---------------------------------------------------------------- tärningar
+// "Kan tärningarna vara lika?" har egen fil. Facit prövas med de 24 lägena i
+// scripts/lib/spatial/kub.mjs, som inte är testernas lösare.
+const { konsistent, vyNyckel } = await import('./lib/spatial/kub.mjs');
+const lasVy = (rad) => Object.fromEntries(rad.split(' ').map((s, i) => ['tlr'[i], { symbol: s.slice(0, -1), riktning: Number(s.at(-1)) }]));
+const parNyckel = (v) => v.map(vyNyckel).sort().join('#');
+const tarnBank = ['grund', 'avancerad', 'expert'].flatMap((n) => las(`src/lib/spatialV1/tarningar-${n}.json`));
+const tarnNycklar = new Set(tarnBank.filter((q) => q.sort === 'par').map((q) => parNyckel(q.v.map(lasVy))));
+if (tarnNycklar.size < 200) fel.push('tärningsbanken gick inte att läsa');
+for (const q of las('src/lib/artikelfigurer/tarningar.json')) {
+  unik(q.id);
+  if ((konsistent(q.vyer[0], q.vyer[1]) ? 0 : 1) !== q.correctAnswer) fel.push(`${q.id}: fel facit`);
+  if (tarnNycklar.has(parNyckel(q.vyer))) fel.push(`${q.id}: uppgiften finns i en bank`);
+}
+
 // ---------------------------------------------------------------- ordförråd
 const ofBank = NIV.flatMap((n) => las(`src/lib/ordforradV1/bank${n}.json`));
 const ofOrd = new Set(ofBank.map((q) => q.ord.toLowerCase()));

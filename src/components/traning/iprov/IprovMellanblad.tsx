@@ -22,6 +22,7 @@ import { SESSION } from '@/components/session/copy'
 import { Snurra } from '@/components/session/SessionsRam'
 import { useRamLage } from '@/components/session/useRamLage'
 import VikExempel from '@/lib/spatialV1/VikExempel'
+import TarningExempel from '@/lib/spatialV1/TarningVy'
 import { IPROV_COPY as C, iprovDelar, iprovSumma, type IprovVy } from '@/lib/tester/steg2/iprov'
 
 function Bock() {
@@ -143,6 +144,7 @@ export default function IprovMellanblad({ vy, delIndex, onAvbryt, onStarta, ladd
             {def?.form === 'D' || def?.form === 'Bklipp' ? (
               <VikExempel key={del.nr} former={[def.form === 'D' ? 'D' : 'B']} fallbar="oppen" className="mt-6 w-full max-w-[500px]" />
             ) : null}
+            {def?.form === 'C' ? <TarningExempel fallbar="oppen" className="mt-6 w-full max-w-[560px]" /> : null}
             {fel ? (
               <p role="alert" className="mt-4 rounded-xl bg-white/[.08] px-3.5 py-2.5 text-sm leading-5">
                 {fel}

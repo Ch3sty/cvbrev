@@ -27,6 +27,8 @@ import { klientform, nycklarFor, passPool } from '@/lib/tester/pass-bank.server'
 import { bedom as bedomNivakoll, uppgiftFor } from '@/lib/nivakoll/motor.server'
 import { steg2Motor, type Niva } from '@/lib/tester/steg2/motor.server'
 import { IPROV_DELAR } from '@/lib/tester/steg2/iprov'
+import { hittaSpatial } from '@/lib/spatialV1/fragor.server'
+import type { TarningSort } from '@/lib/spatialV1/types'
 import type { NivakollKind } from '@/lib/nivakoll/niva'
 import type { BankNiva } from '@/lib/nivakoll/typer'
 import type { VnUnderlag } from '@/lib/tester/pass-typer'
@@ -124,10 +126,11 @@ function vnUrval(kind: 'verbal' | 'numerisk', seed: string): ProvRef[] {
   return ut
 }
 
-function steg2Ur(kind: Steg2ProvKind, niva: Niva, grupp: string | null, seed: string, utom: ReadonlySet<string>): string | null {
+/** `tarning` väljer bland tärningarna i form C: två tärningar i I-provet, fyra svar i spatial förmåga. */
+function steg2Ur(kind: Steg2ProvKind, niva: Niva, grupp: string | null, seed: string, utom: ReadonlySet<string>, tarning: TarningSort | null = null): string | null {
   const m = steg2Motor(kind)
   if (!m) return null
-  const pool = m.pool(niva).filter((q) => !utom.has(q.id) && (grupp === null || m.gruppNyckel(q.id) === grupp))
+  const pool = m.pool(niva).filter((q) => !utom.has(q.id) && (grupp === null || m.gruppNyckel(q.id) === grupp) && (tarning === null || hittaSpatial(q.id)?.tarning === tarning))
   return blandaSeedat(pool, seed)[0]?.id ?? null
 }
 
@@ -162,7 +165,7 @@ function steg2Urval(kind: Steg2ProvKind, seed: string): ProvRef[] {
   const tagna = new Set<string>()
   const ut: ProvRef[] = []
   plan.forEach(([niva, grupp], i) => {
-    const id = steg2Ur(kind, niva, grupp, `${seed}:${i}`, tagna)
+    const id = steg2Ur(kind, niva, grupp, `${seed}:${i}`, tagna, kind === 'spatial' && grupp === 'C' ? 'fyra' : null)
     if (!id) return
     tagna.add(id)
     ut.push({ k: kind, n: id, s: seed, v: niva })
@@ -183,7 +186,7 @@ function iprovUrval(seed: string): ProvRef[] {
           : d.form === 'Bklipp'
             ? ['expert', 'B']
             : ['grund', d.form]
-    const id = steg2Ur(d.kind, niva, grupp, `${seed}:${d.nr}`, tagna)
+    const id = steg2Ur(d.kind, niva, grupp, `${seed}:${d.nr}`, tagna, d.form === 'C' ? 'par' : null)
     if (!id) continue
     tagna.add(id)
     ut.push({ k: d.kind, n: id, s: seed, v: niva, d: d.nr })

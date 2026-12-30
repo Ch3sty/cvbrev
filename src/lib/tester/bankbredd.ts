@@ -35,13 +35,13 @@ export const BANK_PER_TYP: Readonly<Record<BankTyp, number>> = {
   figurer: 386,
   deduktiv: 354,
   talserier: 504,
-  spatial: 576,
+  spatial: 1357,
   ordforrad: 557,
   verbalt: 368,
   numeriskt: 288,
 }
 
-/** Summan av alla aktiva uppgifter (3 533 den 2026-11-19). */
+/** Summan av alla aktiva uppgifter (4 313 den 2026-12-30). */
 export const BANK_TOTAL: number = BANK_TYPER.reduce((a, t) => a + BANK_PER_TYP[t], 0)
 
 /** Största banken, skalans topp: staplarnas höjd är antal / BANK_MAX, linjärt från noll. */
@@ -55,5 +55,5 @@ export function bankTal(n: number): string {
   return String(Math.trunc(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
 }
 
-/** "över 3 500 uppgifter", för copy som nämner talet i text (mejl, FAQ, registreringen). */
+/** "över 4 300 uppgifter", för copy som nämner talet i text (mejl, FAQ, registreringen). */
 export const BANK_TEXT = `över ${bankTal(BANK_VISAT)} uppgifter`

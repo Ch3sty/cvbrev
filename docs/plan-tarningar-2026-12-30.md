@@ -43,7 +43,7 @@ Källfiler: docs/design/skiss-tarningar-2026-12-30/. Kodläget är origin/main 7
 - Publika provet: grundfrågan för form C väljs bland två tärningar för I-prov, fyra svar för spatial.
 - Miniatyrer i frågelistan, adminens frågevy, bilder i mejl, reklamkortet i artiklarna.
 - "Var du tappar": tärningarna delas upp på ordning, riktning, plats och motstående sidor.
-- bankbredd.ts: talen står kvar till 3 februari. Testet får ett daterat undantag för spatial.
+- bankbredd.ts: spatial förmåga är 1 357 och totalen 4 313, "över 4 300 uppgifter".
 
 ### 4. Kontroll före push
 - tsc, berörda tester och bygge i Vercels förhandsvisning.
@@ -73,13 +73,14 @@ Granskat av SEO-agenten 2026-12-30. Slutsats: ja till att släppa före 2 februa
   Båda svarsformerna är avstämda mot myndighetens övningar. Rubriker, länkar, metadata och datum rörs inte.
 - **Provsidan (/verktyg/rekryteringstester/prova, noindex):** nya frågor, facit och exemplet före första frågan. Uppgift 1 i artiklarnas provruta är rotation respektive synonym och ändras inte.
 
-### Väntar till efter 2 februari
+### Skulle vänta till efter 2 februari, görs nu
+Ägaren beslutade 2026-12-30 att allt byggs och släpps på en gång. Punkterna nedan ingår därför i släppet. Händelsen är inskriven i docs/plan-omtag-tester-v3-2026-12-28.md.
+
 - Antalet uppgifter i hela banken, som visas på /priser, /om-oss, testernas huvudsida och i artiklarnas slutkort. "Över 3 500 uppgifter" är fortfarande sant och står kvar. Från 3 februari blir det "över 4 300" (3 532 blir 4 313). SEO-agenten är med på det, med villkoret att testet som vaktar talen får ett daterat undantag för spatial och att bytet skrivs in som en egen händelse.
 - Löst exempel med "Kan tärningarna vara lika?" i artikeln om I-provet, som tillägg med nytt id.
 - "Så funkar tärningarna" i artiklarna.
 - Utvikt tärning som en rad i tabellen på /artiklar/rotation-test-guide. Inte i artikeln om I-provet, eftersom vi inte vet att den finns i provet.
 - "900 frågor" i övningskortet. Aldrig i artikeltext eller metadata.
-- Resten av artikeltexten i skissen (de tre stegen). Den ersätts nu av de två meningarna ovan.
 
 ### Kontroll
 - Före push: scripts/artikel-steg2-check.mjs, SEO-jämförelsen med noll fel och textändringen dokumenterad som undantag, artikelsidans JavaScript före och efter, en bild per artikel med lösningen öppen.

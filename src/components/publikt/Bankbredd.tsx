@@ -1,6 +1,6 @@
 /**
  * Bankbredden (art director 2026-11-19, docs/design/bankbredd-2026-11-19.md
- * avsnitt 3): ett stort tal och åtta staplar. "Över 3 500 uppgifter" i
+ * avsnitt 3): ett stort tal och åtta staplar. "Över 4 300 uppgifter" i
  * display, bredvid en stapel per testtyp med Nio-glyfen under. Talen per typ
  * står aldrig på ytan, bara i figurens aria-label och i stapelns title.
  *
@@ -35,9 +35,9 @@ export type BankbreddProps = {
 
 const versal = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
-/** "Över 3 500 uppgifter i åtta testtyper: matrislogik 499, …, numeriskt resonemang 288", plus ", {typ} låst" när något är markerat. */
+/** "Över 4 300 uppgifter i åtta testtyper: matrislogik 499, …, numeriskt resonemang 288", plus ", {typ} låst" när något är markerat. */
 export function bankbreddLabel(markerad?: BankTyp): string {
-  const lista = BANK_TYPER.map((t) => `${TEST_TYP_NAMN[t]} ${BANK_PER_TYP[t]}`).join(', ')
+  const lista = BANK_TYPER.map((t) => `${TEST_TYP_NAMN[t]} ${bankTal(BANK_PER_TYP[t])}`).join(', ')
   return `Över ${bankTal(BANK_VISAT)} uppgifter i åtta testtyper: ${lista}${markerad ? `, ${TEST_TYP_NAMN[markerad]} låst` : ''}.`
 }
 
@@ -63,7 +63,7 @@ export default function Bankbredd({ form, markerad, yta = 'ljus', text, label, c
               data-typ={typ}
               data-markerad={typ === markerad ? '' : undefined}
               style={{ '--v': (n / BANK_MAX).toFixed(3) } as React.CSSProperties}
-              title={`${versal(TEST_TYP_NAMN[typ])}, ${n} uppgifter`}
+              title={`${versal(TEST_TYP_NAMN[typ])}, ${bankTal(n)} uppgifter`}
             >
               <i />
               <Glyf />

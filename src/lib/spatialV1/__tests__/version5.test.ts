@@ -18,10 +18,13 @@ import { verifieraBanker, verifieraFraga, kanoniskNyckel, dubbletter } from '../
 import * as K from '../../../../scripts/lib/spatial/kropp.mjs'
 // @ts-ignore ren JavaScript
 import * as S from '../../../../scripts/lib/spatial/spegling.mjs'
-import { poolFor, valjSpatial, perFormFor, FORMER, SPATIAL_VERSION, allaSpatial } from '../select'
+import { poolFor, valjSpatial, perFormFor, FORMER, SPATIAL_VERSION, allaSpatial as helaBanken } from '../select'
 import { SpatialSvg, kroppDelar } from '../ritare'
 import { matFigur } from '../svgMatt'
 import type { KroppFigur, SpatialFigur, SpatialFraga } from '../types'
+
+/** Tärningarna i bankversion 6 har egna kontroller (version6.test.ts). */
+const allaSpatial = () => helaBanken().filter((q) => q.fran_version < 6)
 
 const NIVAER = ['grund', 'avancerad', 'expert'] as const
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -51,13 +54,13 @@ describe('bankversion 5', () => {
     expect(per('expert', 'tva_vik')).toBe(0)
     expect(nya.filter((q) => typ(q) === 'annan')).toEqual([])
   })
-  it('version 1 till 4 drar ur samma pool som förut, och version 5 är inte aktiv', () => {
+  it('version 1 till 4 drar ur samma pool som förut, och version 5 är aktiverad', () => {
     for (const n of NIVAER) {
       expect(poolFor(n, 4).length).toBe(162)
       expect(poolFor(n, 4).some((q) => q.fran_version === 5)).toBe(false)
       expect(poolFor(n, 5).length).toBe(162 + nya.filter((q) => q.niva === n).length)
     }
-    expect(SPATIAL_VERSION).toBe(5)
+    expect(SPATIAL_VERSION).toBeGreaterThanOrEqual(5)
   })
   it('version 5: samma fördelning per form och aldrig två av samma form i följd', () => {
     for (const niva of NIVAER) {
@@ -78,7 +81,7 @@ describe('bankversion 5', () => {
 })
 
 describe('ritaren: bakåtkompatibel', () => {
-  it('varje äldre figur (bankerna före version 5 och artiklarna) ritas exakt som före omgång 3', () => {
+  it('varje äldre figur (bankerna före version 5 och artiklarna) ritas exakt som före omgång 3, utom tärningarna', () => {
     const rader: string[] = []
     const artiklar = JSON.parse(readFileSync('src/lib/artikelfigurer/spatial.json', 'utf8')) as SpatialFraga[]
     const banker = ['bankGrund', 'bankAvancerad', 'bankExpert'].map((b) => JSON.parse(readFileSync(`src/lib/spatialV1/${b}.json`, 'utf8')) as SpatialFraga[])
@@ -90,12 +93,13 @@ describe('ritaren: bakåtkompatibel', () => {
         q.options.forEach((f, i) => fig.push([`alt${i}`, f]))
         q.uppvikning?.forEach((f, i) => fig.push([`upp${i}`, f]))
         q.hopvikning?.forEach((f, i) => fig.push([`hop${i}`, f]))
-        for (const [plats, f] of fig) rader.push(`${q.id} ${plats} ${svg(f)}`)
+        for (const [plats, f] of fig) if (f.kind !== 'kub') rader.push(`${q.id} ${plats} ${svg(f)}`)
       }
     }
-    expect(rader.length).toBe(3461)
+    // tärningarna ritas om sedan bankversion 6 och mäts för sig (version6.test.ts)
+    expect(rader.length).toBe(2851)
     // ögonblicksbilden togs med scripts/lib/spatial/markup-ogonblick.tsx före ändringen i ritaren
-    expect(createHash('sha256').update(rader.join('\n')).digest('hex')).toBe('64b5113af26704eaaf4eae2d0772e8c53ac69e44780252d1c13f65451a5bf23a')
+    expect(createHash('sha256').update(rader.join('\n')).digest('hex')).toBe('5defa6041c50e09c63d4b83a38c776930247a3ee52f03e0e98f72072fae6ce86')
   })
   it('en bricka med spegellinjer är samma bricka plus en streckad linje per spegellinje', () => {
     const utan = { kind: 'brick', n: 4, cells: [[0, 0], [1, 0], [1, 1], [2, 1], [2, 2]] } as SpatialFigur

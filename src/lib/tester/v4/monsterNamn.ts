@@ -103,6 +103,10 @@ const SPATIAL_OVA: Readonly<Record<string, string>> = {
   B: 'Öva på uppvikning',
   Bklipp: 'Öva på pappersvikning med klipp',
   C: 'Öva på tärningar och kroppar',
+  Cordning: 'Öva på ordningen runt tärningens hörn',
+  Criktning: 'Öva på symbolernas riktning på tärningar',
+  Cplats: 'Öva på vilka symboler som får plats på tärningen',
+  Cmotstaende: 'Öva på tärningens motstående sidor',
   D: 'Öva på pappersvikning',
 };
 

@@ -20,8 +20,8 @@ export const dynamic = 'force-dynamic'
 const RUTA = 150
 const LUFT = 12
 
-/** Rutorna i ordning, den sista är rätt svar. */
-function celler(sort: string, id: string): { rutor: ReactElement[]; kolumner: number } | null {
+/** Rutorna i ordning, den sista är rätt svar (utom när svaret är ord). */
+function celler(sort: string, id: string): { rutor: ReactElement[]; kolumner: number; utanSvar?: boolean } | null {
   const lager = (l: LayeredCell[]) => l.map((cell, i) => <SvgLayeredCell key={i} cell={cell} />)
   if (sort === 'matris') {
     const q = hittaFraga(BANK_FOR_RUTT.prov, id) as { grid: (LayeredCell | null)[][]; options: LayeredCell[]; correctAnswer: number } | undefined
@@ -31,6 +31,11 @@ function celler(sort: string, id: string): { rutor: ReactElement[]; kolumner: nu
   if (sort === 'spatial') {
     const q = hittaSpatial(id)
     if (!q) return null
+    // Kan tärningarna vara lika: svaret är ord och står i mejlets text, bilden visar tärningarna var för sig.
+    if (q.referens?.kind === 'kub-rad') {
+      const { vyer } = q.referens
+      return { rutor: vyer.map((v, i) => <SpatialFigurElement key={i} fig={{ kind: 'kub', ...v }} />), kolumner: vyer.length, utanSvar: true }
+    }
     // Form D visar vikningen steg för steg, form B vikningen och stansningen, A och C figuren man jämför med.
     const fore = q.hopvikning?.length ? q.hopvikning.slice(0, -1) : (q.sekvens ?? (q.referens ? [q.referens] : []))
     const figurer = [...fore, q.options[q.correctAnswer]]
@@ -58,7 +63,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ sort
   const svg: ReactElement = (
     <svg xmlns="http://www.w3.org/2000/svg" width={bredd} height={hojd} viewBox={`0 0 ${bredd} ${hojd}`}>
       {alla.map((cell, i) => {
-        const sist = i === alla.length - 1
+        const sist = !c.utanSvar && i === alla.length - 1
         return (
           <g key={i} transform={`translate(${LUFT + (i % c.kolumner) * (RUTA + LUFT)} ${LUFT + Math.floor(i / c.kolumner) * (RUTA + LUFT)})`}>
             <rect width={RUTA} height={RUTA} rx={16} fill="#FFFFFF" stroke={sist ? '#E27A2C' : '#FFFFFF'} strokeWidth={sist ? 8 : 0} />

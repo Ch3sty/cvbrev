@@ -71,15 +71,28 @@ function kalla(d: IprovDelDef): { motor: Steg2Motor | null; nivaer: Niva[]; filt
   if (d.kind === 'talserie') return { motor, nivaer: ['avancerad', 'expert'], filter: () => true };
   if (d.form === 'Bklipp') return { motor, nivaer: ['expert'], filter: (m, id) => m.gruppNyckel(id) === 'B' };
   if (d.form === 'D') return { motor, nivaer: ['grund', 'avancerad', 'expert'], filter: (m, id) => m.gruppNyckel(id) === 'D' };
-  // Tärningsdeltestet: bara tärningar, inte kropparna som också ligger i form C (bankversion 5).
-  return { motor, nivaer: ['grund', 'avancerad', 'expert'], filter: (m, id) => m.gruppNyckel(id) === 'C' && hittaSpatial(id)?.referens?.kind === 'kub' };
+  // Tärningsdeltestet: två och tre tärningar, frågeformerna i myndighetens övningar.
+  return { motor, nivaer: ['grund', 'avancerad', 'expert'], filter: (_m, id) => IPROV_TARNING.includes(hittaSpatial(id)?.tarning) };
 }
+
+const IPROV_TARNING: readonly (string | undefined)[] = ['par', 'tre'];
 
 /** Uppgifterna för ett deltest: jämnt ur nivåerna, lätt först. Tomt när motorn saknas. */
 function valjDel(d: IprovDelDef, seed: string): string[] {
   const { motor, nivaer, filter } = kalla(d);
   if (!motor) return [];
   const ut: string[] = [];
+  if (d.form === 'C') {
+    // Först hälften med två tärningar, sedan hälften med tre, lätt till svår i varje.
+    for (const sort of IPROV_TARNING) {
+      const n = Math.round(d.antal / 2 / nivaer.length);
+      for (const niva of nivaer) {
+        const pool = motor.pool(niva).filter((q) => hittaSpatial(q.id)?.tarning === sort);
+        ut.push(...blandaSeedat(pool, `${seed}:${d.nr}:${niva}:${sort}`).slice(0, n).map((q) => q.id));
+      }
+    }
+    return ut;
+  }
   nivaer.forEach((niva, i) => {
     const kvar = d.antal - ut.length;
     const n = i === nivaer.length - 1 ? kvar : Math.round(d.antal / nivaer.length);

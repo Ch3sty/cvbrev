@@ -37,6 +37,7 @@ import { scopeHasFeature } from '@/lib/access/features'
 import { KIND_LABEL, arSteg2Kind, testPaths, totalForSession, type TestConfig, type TestKind } from '@/app/dashboard/tester/testConfig'
 import type { Startlage } from '@/app/dashboard/tester/[slug]/getStartlage'
 import VikExempel from '@/lib/spatialV1/VikExempel'
+import TarningExempel from '@/lib/spatialV1/TarningVy'
 import Startskarm from '@/components/session/Startskarm'
 import { SESSION } from '@/components/session/copy'
 import Topprad from '@/components/rum/Topprad'
@@ -292,6 +293,7 @@ export default function TestHubPage({
         <HjalpRad ids={HJALP[kind]} rubrik={HJALP_RUBRIK[config.level]} />
         {/* Sist, så att raden aldrig flyttar något när försöken har laddats. */}
         {config.kind === 'spatial' && !last ? <VikExempel former={['D', 'B']} fallbar={!sessionsLoading && !harForsok ? 'oppen' : 'stangd'} /> : null}
+        {config.kind === 'spatial' && !last ? <TarningExempel fallbar="stangd" /> : null}
       </div>
     )
     return (

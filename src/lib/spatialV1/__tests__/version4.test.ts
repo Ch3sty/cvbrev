@@ -11,7 +11,10 @@ import { describe, expect, it } from 'vitest'
 import { verifieraBanker, verifieraFraga, kanoniskNyckel, dubbletter, hornUppgift, HORN_ANTAL, SIDA3D, upp3D } from '../../../../scripts/spatial-verifiera.mjs'
 // @ts-ignore ren JavaScript
 import * as B from '../../../../scripts/lib/spatial/vikning.mjs'
-import { poolFor, valjSpatial, perFormFor, FORMER, SPATIAL_VERSION, allaSpatial } from '../select'
+import { poolFor, valjSpatial, perFormFor, FORMER, SPATIAL_VERSION, allaSpatial as helaBanken } from '../select'
+
+/** Tärningarna i bankversion 6 har egna kontroller (version6.test.ts). */
+const allaSpatial = () => helaBanken().filter((q) => q.fran_version < 6)
 
 const NIVAER = ['grund', 'avancerad', 'expert'] as const
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -326,7 +326,7 @@ export const TEST_CONFIGS: TestConfig[] = [
   ...steg2Nivaer('spatial', 'spatial', 'Spatial förmåga', 'Rumsuppfattning: vrida, vika och se figurer i tre dimensioner.', [
     'Vriden figur, pappersvikning åt båda hållen och tärningar. Små figurer och en vikning.',
     'Större figurer, två vikningar och tärningar med riktade symboler.',
-    'Speglingar som liknar vridningar, tre vikningar och tärningar där en sida räcker.',
+    'Speglingar som liknar vridningar, tre vikningar och tärningar som ska vridas i flera steg.',
   ]),
 
   // Ordförråd (briefen avsnitt 4): 20 ord, tio synonymer och tio motsatsord,

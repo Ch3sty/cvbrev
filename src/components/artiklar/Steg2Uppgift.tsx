@@ -15,6 +15,9 @@
  *   <TalserieUppgift id="ts-art-01" />    raden med luckor och fem alternativ
  *   <SpatialUppgift id="sp-art-u1-vik" />  vikningen eller tärningen och A till D
  *   <SpatialFacit id="sp-art-u1-vik" />    uppvikningen steg för steg, eller rätt tärning
+ *   <TarningsUppgift id="sp-art-iprov-kub2" />  två tärningar, svaret lika eller olika
+ *   <TarningsFacit id="sp-art-iprov-kub2" />    vridningen och de tre stegen
+ *   <TarningExempel />                     "Så funkar tärningarna"
  *   <OrdUppgift id="of-art-01" />          ordet i versaler och fem alternativ
  *
  * Figurerna är aria-hidden; uppgiften står som text i en figcaption.
@@ -25,6 +28,8 @@ import { LosningBild, SekvensBild } from '@/lib/spatialV1/VikPapper'
 import VikExempel from '@/lib/spatialV1/VikExempel'
 import VikSpelare from '@/lib/spatialV1/VikSpelare'
 import { vikningar } from '@/lib/spatialV1/vikt'
+import { PAR_SVAR, kanVaraLika, type Vy } from '@/lib/spatialV1/tarning'
+import dynamic from 'next/dynamic'
 import type { ReactNode } from 'react'
 import type { ArkUtFigur, SpatialFigur, SpatialFraga } from '@/lib/spatialV1/types'
 import { visaTal } from '@/lib/talserierV1/layout'
@@ -32,6 +37,11 @@ import Talrad, { type TalradRuta } from '@/components/session/Talrad'
 import talserier from '@/lib/artikelfigurer/talserier.json'
 import spatial from '@/lib/artikelfigurer/spatial.json'
 import ordforrad from '@/lib/artikelfigurer/ordforrad.json'
+import tarningar from '@/lib/artikelfigurer/tarningar.json'
+
+// Egna filer: rörelsen laddas bara i artiklar som har en tärning.
+const Exempel = dynamic(() => import('@/lib/spatialV1/TarningVy'))
+const Losning = dynamic(() => import('@/lib/spatialV1/TarningLosning'))
 
 const BOKSTAV = ['A', 'B', 'C', 'D', 'E']
 
@@ -201,13 +211,58 @@ export function SpatialFacit({ id }: { id: string }) {
     )
   }
   return (
-    <div className="not-prose matrisyta my-4" aria-hidden="true" data-spatialfacit={u.id}>
-      <div className="grid w-full max-w-[260px] grid-cols-2 gap-2">
-        {u.referens ? <Ruta fig={u.referens} etikett="Första" /> : null}
-        <Ruta fig={ratt} etikett={BOKSTAV[u.correctAnswer]} ratt />
+    <>
+      <div className="not-prose matrisyta my-4" aria-hidden="true" data-spatialfacit={u.id}>
+        <div className="grid w-full max-w-[260px] grid-cols-2 gap-2">
+          {u.referens ? <Ruta fig={u.referens} etikett="Första" /> : null}
+          <Ruta fig={ratt} etikett={BOKSTAV[u.correctAnswer]} ratt />
+        </div>
       </div>
-    </div>
+      {u.referens?.kind === 'kub' && ratt.kind === 'kub' ? <Losning id={u.id} a={bara(u.referens)} b={bara(ratt)} A="den första" B={`alternativ ${BOKSTAV[u.correctAnswer]}`} /> : null}
+    </>
   )
+}
+
+const bara = ({ t, l, r }: Vy): Vy => ({ t, l, r })
+
+type TarningsFraga = { id: string; vyer: Vy[]; correctAnswer: number }
+const TA = new Map((tarningar as unknown as TarningsFraga[]).map((q) => [q.id, q]))
+
+/** Två tärningar och frågan om de kan vara lika, som i I-provets övningar. */
+export function TarningsUppgift({ id }: { id: string }) {
+  const u = hamta(TA, id, 'TarningsUppgift')
+  return (
+    <figure className="not-prose matrisyta my-6" data-tarningsuppgift={u.id}>
+      <div aria-hidden="true" className="mx-auto w-full max-w-[400px]">
+        <div className="grid grid-cols-2 gap-2">
+          {u.vyer.map((v, i) => (
+            <Ruta key={i} fig={{ kind: 'kub', ...v }} etikett={`${i + 1}`} />
+          ))}
+        </div>
+        <p className="my-3 text-center text-[14px] font-semibold text-ink-2">Kan tärningarna vara lika?</p>
+        <div className="grid grid-cols-2 gap-2">
+          {PAR_SVAR.map((s) => (
+            <span key={s} className="rounded-xl border border-kant bg-papper px-3 py-2 text-center text-[15px] font-semibold text-ink-1">
+              {s}
+            </span>
+          ))}
+        </div>
+      </div>
+      <figcaption className="sr-only">Tärningar: två tärningar med olika symboler på sidorna. Kan de vara samma tärning, bara vriden? Svaren är lika eller olika.</figcaption>
+    </figure>
+  )
+}
+
+export function TarningsFacit({ id }: { id: string }) {
+  const u = hamta(TA, id, 'TarningsFacit')
+  const [a, b] = u.vyer
+  if ((kanVaraLika(a, b) ? 0 : 1) !== u.correctAnswer) throw new Error(`TarningsFacit: fel facit i ${id}`)
+  return <Losning id={u.id} a={a} b={b} A="tärning 1" B="tärning 2" medSteg />
+}
+
+/** "Så funkar tärningarna", före artikelns första tärningsuppgift. */
+export function TarningExempel() {
+  return <Exempel className="my-6 max-w-[640px]" />
 }
 
 /* ---------------------------------------------------------------- ordförråd */

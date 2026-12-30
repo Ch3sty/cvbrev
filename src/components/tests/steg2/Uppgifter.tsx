@@ -23,7 +23,8 @@ import { useRubrikTagg } from '@/components/tests/RubrikTagg'
 import type { ReactNode } from 'react'
 import { SpatialSvg } from '@/lib/spatialV1/ritare'
 import { LosningBild, SekvensBild } from '@/lib/spatialV1/VikPapper'
-import type { ArkUtFigur, GenomgangSpatial, KubFigur, SpatialFigur, VisadSpatial } from '@/lib/spatialV1/types'
+import { TarningGenomgang, arTarning, startPar, tarningPar } from '@/lib/spatialV1/TarningVy'
+import type { ArkUtFigur, GenomgangSpatial, SpatialFigur, VisadSpatial } from '@/lib/spatialV1/types'
 import type { GenomgangTalserie, TalserieBage, VisadTalserie } from '@/lib/talserierV1/types'
 import { visaTal } from '@/lib/talserierV1/layout'
 import type { Steg2Kind } from '@/app/dashboard/tester/testConfig'
@@ -212,7 +213,7 @@ const FORM_ETIKETT: Record<string, string> = { A: 'Figuren', C: 'Tärningen' }
 /** Bankversion 5: kroppar i form C och spegling i två linjer i form A får egen rubrik och etikett. */
 const arKropp = (u: Pick<VisadSpatial, 'referens'>) => u.referens?.kind === 'kropp'
 const arSpegling = (u: Pick<VisadSpatial, 'referens'>) => u.referens?.kind === 'brick' && !!u.referens.axlar?.length
-const etikett = (u: Pick<VisadSpatial, 'form' | 'referens'>) => (arKropp(u) ? 'Kroppen' : FORM_ETIKETT[u.form])
+const etikett = (u: Pick<VisadSpatial, 'form' | 'referens' | 'tarning'>) => (arKropp(u) ? 'Kroppen' : u.referens?.kind === 'kub-rad' ? 'Tärningarna' : u.tarning === 'nat' ? 'Utvikt' : FORM_ETIKETT[u.form])
 
 function formNamn(u: Pick<VisadSpatial, 'form' | 'klipp' | 'referens'>) {
   if (arKropp(u)) return SPATIAL_TYP_NAMN.kropp
@@ -257,14 +258,14 @@ export function SpatialAlternativ({
             aria-label={`Alternativ ${BOKSTAV[i]}${arVald ? ', ditt svar' : ''}${arRatt ? ', rätt svar' : ''}`}
             disabled={disabled || avslojad}
             onClick={() => onValj?.(i)}
-            className={`relative [aspect-ratio:1/1] touch-manipulation rounded-xl border bg-papper transition-[border-color,opacity] duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-koppar motion-reduce:transition-none ${altKlass(arVald, arRatt, avslojad)}`}
+            className={`relative ${o.kind === 'text' ? 'min-h-[64px]' : '[aspect-ratio:1/1]'} touch-manipulation rounded-xl border bg-papper transition-[border-color,opacity] duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-koppar motion-reduce:transition-none ${altKlass(arVald, arRatt, avslojad)}`}
           >
             <span aria-hidden="true" className={`absolute left-2 top-1.5 z-10 text-[11px] font-semibold ${arRatt ? 'text-koppar-ink' : arVald ? 'text-ink-1' : 'text-ink-3'}`}>
               {BOKSTAV[i]}
             </span>
             {arRatt ? <span aria-hidden="true" className="absolute right-2 top-2 z-10 h-2.5 w-2.5 rounded-full bg-koppar" /> : null}
             <span className={`absolute ${liten ? 'inset-1' : 'inset-3'}`}>
-              <Figur fig={o} />
+              {o.kind === 'text' ? <span className="flex h-full items-center justify-center text-center text-[14px] font-semibold leading-[18px] text-ink-1">{o.text}</span> : <Figur fig={o} />}
             </span>
           </button>
         )
@@ -358,9 +359,10 @@ export function SpatialGenomgangVy({ g, valt }: { g: GenomgangSpatial; valt: num
   } else if (g.form === 'B' && g.sekvens && g.uppvikning?.length) {
     bild = <Sekvens figurer={vikt(g.uppvikning.length, g.uppvikning[g.uppvikning.length - 1] as ArkUtFigur)} etiketter={g.uppvikning.map((_, i, a) => (i === a.length - 1 ? 'Uppvikt' : 'Vik upp'))} />
   } else if (g.referens) {
-    const markera = g.form === 'C' && valt !== null && valt !== g.rattVisat ? g.avslojande?.[valt] ?? [] : []
-    const ref: SpatialFigur = g.referens.kind === 'kub' ? ({ ...(g.referens as KubFigur), markera } as KubFigur) : g.referens
-    bild = (
+    const ref: SpatialFigur = g.referens
+    bild = arTarning(g) ? (
+      <TarningGenomgang nyckel={`g:${g.id}`} par={tarningPar(g, g.rattVisat)} start={startPar(g, valt, g.rattVisat)} brett />
+    ) : (
       <div className="matrisyta flex items-center gap-2">
         <div className="relative [aspect-ratio:1/1] flex-1 rounded-xl border border-kant bg-papper-2">
           <span className="absolute left-2 top-1.5 z-10 text-[11px] font-semibold uppercase tracking-[.04em] text-ink-3">{etikett(g)}</span>

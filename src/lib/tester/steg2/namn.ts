@@ -22,6 +22,11 @@ export const FORM_NAMN = {
   B: 'Uppvikning',
   Bklipp: 'Pappersvikning med klipp',
   C: 'Tärningar och kroppar',
+  /** Tärningarna i bankversion 6 räknas på felet de prövar. Tränas alla i form C. */
+  Cordning: 'Tärningar, ordningen runt hörnet',
+  Criktning: 'Tärningar, symbolens riktning',
+  Cplats: 'Tärningar, två symboler på samma sida',
+  Cmotstaende: 'Tärningar, motstående sidor',
   /** Form D: utvikt ark, välj hur det ser ut ihopvikt (I-provets deltest 2). */
   D: 'Pappersvikning',
 } as const;

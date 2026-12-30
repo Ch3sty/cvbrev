@@ -33,7 +33,7 @@ export const IPROV_DELAR: readonly IprovDelDef[] = [
   { nr: 2, namn: 'Pappersvikning', kort: 'Pappersvikning', kind: 'spatial', form: 'D', antal: 12, minuter: 10, beskrivning: 'Ett utvikt ark med hål och streckade viklinjer. Välj hur det ser ut ihopvikt. Hål och klipp syns bara där de går genom alla lager.' },
   { nr: 3, namn: 'Talserier', kort: 'Talserier', kind: 'talserie', form: 'talpar', antal: 12, minuter: 12, beskrivning: 'Två tomma rutor sist i varje rad, du väljer talparet i rätt ordning.' },
   { nr: 4, namn: 'Motsatsord', kort: 'Motsatsord', kind: 'ordforrad', form: 'antonym', antal: 12, minuter: 6, beskrivning: 'Ett ord i versaler, fem alternativ. Välj ordet som betyder motsatsen.' },
-  { nr: 5, namn: 'Tärningar', kort: 'Tärningar', kind: 'spatial', form: 'C', antal: 12, minuter: 12, beskrivning: 'En tärning och fyra till. Välj den som kan vara samma tärning sedd från ett annat håll.' },
+  { nr: 5, namn: 'Tärningar', kort: 'Tärningar', kind: 'spatial', form: 'C', antal: 12, minuter: 12, beskrivning: 'Två eller tre tärningar med olika symboler. Avgör vilka som kan vara samma tärning, bara vriden.' },
   { nr: 6, namn: 'Pappersvikning med klipp', kort: 'Vikning med klipp', kind: 'spatial', form: 'Bklipp', antal: 12, minuter: 12, beskrivning: 'Arket viks, stansas och klipps. Välj hur det ser ut uppvikt.' },
 ];
 

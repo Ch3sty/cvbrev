@@ -66,7 +66,7 @@ export const TYP_PROVKORT: Record<ProvKortTyp, TypCopy> = {
   spatial: {
     etikett: 'Öva spatial förmåga',
     rubrik: 'Vridna figurer, pappersvikning, tärningar och kroppar',
-    text: 'Grundnivån i spatial förmåga är gratis med konto: femton uppgifter på tolv minuter och genomgång av varje figur.',
+    text: 'Grundnivån i spatial förmåga är gratis med konto: femton uppgifter på tolv minuter och genomgång av varje figur. Banken har 900 tärningsfrågor, och lösningen visar hur tärningen vrids.',
     knapp: 'Gör grundnivån i spatial förmåga',
     href: viaKonto('/dashboard/tester/spatial-grund'),
     sekundar: { text: 'I-provet, övningsprov', href: viaKonto('/dashboard/tester/iprov') },

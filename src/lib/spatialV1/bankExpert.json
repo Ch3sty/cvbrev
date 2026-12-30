@@ -18161,7 +18161,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-02",
@@ -18373,7 +18374,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-03",
@@ -18585,7 +18587,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-04",
@@ -18797,7 +18800,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-05",
@@ -19009,7 +19013,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-06",
@@ -19221,7 +19226,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-07",
@@ -19433,7 +19439,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-08",
@@ -19645,7 +19652,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-09",
@@ -19857,7 +19865,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-10",
@@ -20069,7 +20078,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-11",
@@ -20281,7 +20291,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-12",
@@ -20493,7 +20504,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-13",
@@ -20705,7 +20717,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-14",
@@ -20917,7 +20930,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-15",
@@ -21129,7 +21143,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-16",
@@ -21341,7 +21356,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-17",
@@ -21553,7 +21569,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-18",
@@ -21765,7 +21782,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-19",
@@ -21977,7 +21995,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-20",
@@ -22189,7 +22208,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-21",
@@ -22401,7 +22421,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-22",
@@ -22613,7 +22634,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-23",
@@ -22825,7 +22847,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-24",
@@ -23037,7 +23060,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-d-01",
@@ -44066,7 +44090,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-26",
@@ -44278,7 +44303,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-27",
@@ -44490,7 +44516,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-28",
@@ -44702,7 +44729,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-29",
@@ -44914,7 +44942,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-30",
@@ -45126,7 +45155,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-31",
@@ -45338,7 +45368,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-32",
@@ -45550,7 +45581,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-d-25",
@@ -57331,7 +57363,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-34",
@@ -57543,7 +57576,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-35",
@@ -57755,7 +57789,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-36",
@@ -57967,7 +58002,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-37",
@@ -58179,7 +58215,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-38",
@@ -58391,7 +58428,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-39",
@@ -58603,7 +58641,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-c-40",
@@ -58815,7 +58854,8 @@
   ],
   "difficulty": 4,
   "p_prior": 0.42,
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "sp-e-d-34",

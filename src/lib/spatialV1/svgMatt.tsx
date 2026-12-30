@@ -15,8 +15,8 @@
 //   A    brickruta minst 8 px och luft mellan rutor större än 0 och minst 2 px (360)
 //   B    hål minst 6 px i diameter i sekvensen, minst 4 enheters fritt mellan
 //        hål, hål fria från arkets kontur, klipp minst 8 px, viklinje minst 2,5
-//   C    symbolens minsta axel minst 10 px, konturer 3, kontrast symbol mot
-//        sida minst 4,5:1 på alla tre sidor
+//   C    tärningen: kanten minst 3:1 mot brädet och papperet, symbolen minst
+//        4,5:1 mot sidorna, allt inom rutan
 //   Bankversion 5: kroppen (C) har kubkanten minst 8 px, en pil, och den
 //   streckade snittlinjen i koppar bara när uppgiften har ett snitt; brickans
 //   spegellinjer (A) är streckade i ram-grått, en per linje i uppgiften.
@@ -25,7 +25,8 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { kontrastkvot } from '@/lib/logicTestV7/geometri';
-import { SpatialSvg, SPATIAL_GEOMETRI as G, ellips, halR } from './ritare';
+import { SpatialSvg, SPATIAL_GEOMETRI as G, halR } from './ritare';
+import { TARNING_FARG } from './tarning';
 import type { SpatialFigur, SpatialFraga } from './types';
 
 export const FORBJUDNA = ['text', 'image', 'use', 'symbol', 'filter', 'mask', 'clipPath', 'linearGradient', 'radialGradient', 'pattern', 'foreignObject'];
@@ -89,11 +90,32 @@ export const uppgiftensFigurer = (q: SpatialFraga): { fig: SpatialFigur; skala: 
 const [INRE_MIN, INRE_MAX] = G.regler.inre;
 const g5 = G.g5;
 
+/**
+ * Tärningarna (tarning.ts) har egna färger: kanten ska synas mot brädet
+ * (#1B2246) och vitt papper, symbolen mot sidans ljusaste och mörkaste yta,
+ * och allt målat ligga inom rutan.
+ */
+function matTarning(fig: SpatialFigur, t: string[], var_: string): string[] {
+  const fel: string[] = [];
+  const T = TARNING_FARG;
+  for (const yta of ['#1B2246', '#FFFFFF']) if (kontrastkvot(T.kant, yta) < 3) fel.push(`${var_}: tärningens kant mot ${yta} är ${kontrastkvot(T.kant, yta).toFixed(2)}, minst 3`);
+  for (const yta of [T.ljus, T.skugga, T.lika, T.fel]) if (kontrastkvot(T.ink, yta) < 4.5) fel.push(`${var_}: symbolen mot ${yta} är ${kontrastkvot(T.ink, yta).toFixed(2)}, minst 4,5`);
+  if (fig.kind === 'kub-rad') return fel; // samma tärningar i mindre skala, mätta var för sig i testet
+  for (const x of t) {
+    // Skuggan är den enda ellipsen, plan och alltid på samma ställe innanför rutan.
+    const r = x.startsWith('<ellipse') ? null : maladRam(x);
+    if (r && (r.x0 < 0 || r.y0 < 0 || r.x1 > 100 || r.y1 > 100)) fel.push(`${var_}: ${namn(x)} målas utanför rutan`);
+  }
+  return fel;
+}
+
 /** Mätningen av en figur i sin skala. */
 export function matFigur(fig: SpatialFigur, skala: number, var_: string): string[] {
   const svg = figurSvg(fig);
-  const t = taggar(svg).filter((x) => !x.startsWith('<svg') && !x.startsWith('<g'));
+  const t = taggar(svg).filter((x) => !x.startsWith('<svg') && !x.startsWith('<g') && !x.startsWith('</'));
   const fel: string[] = [];
+  if (fig.kind === 'text') return fel;
+  if (fig.kind === 'kub' || fig.kind === 'kub-rad' || fig.kind === 'kub-nat') return matTarning(fig, t, var_);
   for (const x of t) {
     // Klippets utsuddning (rutan i papperets färg utan kontur, som täcker konturen i hacket) räknas inte som målad
     const sudd = x.startsWith('<rect') && attr(x, 'fill') === G.farger.papper && !attr(x, 'stroke');
@@ -210,23 +232,6 @@ export function matFigur(fig: SpatialFigur, skala: number, var_: string): string
     if ((fig.snitt === undefined) !== (snitt.length === 0)) fel.push(`${var_}: snittlinjen ${fig.snitt === undefined ? 'ritas utan snitt' : 'saknas'}`);
     if (snitt.some((x) => !attr(x, 'stroke-dasharray'))) fel.push(`${var_}: snittlinjen är inte streckad`);
   }
-  if (fig.kind === 'kub') {
-    for (const sida of ['t', 'l', 'r'] as const) {
-      const m = G.kub.matris[sida] as [number, number, number, number, number, number];
-      const S = G.kub.symbol;
-      const rho = { prick: S.prickR, ring: S.ringR, dubbelring: S.dubbelInre, kvadrat: S.kvadrat, fkvadrat: S.kvadrat, kryss: S.kryss, stjarna: S.stjarna, triangel: 0.45, pil: 0.5 }[fig[sida].symbol];
-      // minsta axeln: symbolens utsträckning (2 rho) i sidans smalaste riktning
-      const e = ellips(m, rho);
-      const minAxel = 2 * Math.min(e.rx, e.ry) * skala;
-      const grans = fig[sida].symbol === 'dubbelring' ? 0.5 * g5.minSymbolPx : g5.minSymbolPx;
-      if (minAxel < grans) fel.push(`${var_}: symbolen ${fig[sida].symbol} på sidan ${sida} är ${minAxel.toFixed(1)} px i minsta axeln, minst ${grans}`);
-    }
-    const sidfarg = [G.farger.papper, G.farger.gra, G.farger.kopparMjuk];
-    for (const f of sidfarg) {
-      const k = kontrastkvot(G.farger.ink, f);
-      if (k < 4.5) fel.push(`${var_}: kontrast bläck mot ${f} är ${k.toFixed(2)}`);
-    }
-  }
   return fel;
 }
 
@@ -243,7 +248,9 @@ export function matUppgift(q: SpatialFraga): SpatialMatt {
   const max = q.form === 'A' ? G.noder.brickMax : q.form === 'B' || q.form === 'D' ? G.noder.arkMax : G.noder.kubMax;
   if (t.length > max) fel.push(`V11 ${t.length} noder, högst ${max}`);
   const bytes = Buffer.byteLength(markup, 'utf8');
-  if (bytes > G.noder.bytes) fel.push(`V11 ${bytes} bytes, högst ${G.noder.bytes}`);
+  // Tärningarnas rundade sidor är banor med många punkter: egen gräns, 24 kB för fem tärningar.
+  const maxBytes = figurer.some((f) => f.fig.kind.startsWith('kub')) ? 24 * 1024 : G.noder.bytes;
+  if (bytes > maxBytes) fel.push(`V11 ${bytes} bytes, högst ${maxBytes}`);
   for (const f of figurer) fel.push(...matFigur(f.fig, f.skala, f.var));
   return { id: q.id, noder: t.length, bytes, fel: fel.map((x) => `${q.id}: ${x}`) };
 }

@@ -120,7 +120,7 @@ export const passDag2Mejl: LifecycleEmail = {
     if (missad && start) {
       const preheader = FRAGAN[start.kind];
       const vagg = missad.figur
-        ? `<img src="${escapeHtml(figurUrl(missad.figur.sort, missad.figur.id))}" width="260" alt="Uppgiften med rätt svar inramat" style="display:block;width:260px;max-width:100%;height:auto;border:0;">`
+        ? `<img src="${escapeHtml(figurUrl(missad.figur.sort, missad.figur.id))}" width="260" alt="${/-c-(par|tre)-/.test(missad.figur.id) ? 'Tärningarna i uppgiften' : 'Uppgiften med rätt svar inramat'}" style="display:block;width:260px;max-width:100%;height:auto;border:0;">`
         : missad.serie
           ? talrad(missad.serie.tal, missad.serie.ratt)
           : missad.ord

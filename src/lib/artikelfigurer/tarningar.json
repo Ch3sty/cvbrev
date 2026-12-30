@@ -1,0 +1,10 @@
+[
+  {
+    "id": "sp-art-iprov-kub2",
+    "vyer": [
+      { "t": { "symbol": "pil", "riktning": 0 }, "r": { "symbol": "prick", "riktning": 0 }, "l": { "symbol": "kors", "riktning": 0 } },
+      { "t": { "symbol": "prick", "riktning": 0 }, "r": { "symbol": "pil", "riktning": 1 }, "l": { "symbol": "fyra", "riktning": 0 } }
+    ],
+    "correctAnswer": 1
+  }
+]
