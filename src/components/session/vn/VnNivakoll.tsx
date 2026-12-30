@@ -29,6 +29,7 @@ import { vnRitare, type VnU } from '../typer/Vn'
 import { SESSION } from '../copy'
 import { VnMissar, vnFacit } from './delar'
 import type { ResultatListaVidare } from '../lagen/gemensamt'
+import { vnVarde } from '@/lib/tester/vn-nivatest'
 import { indexFor, numrera, vnUnderlagFran, vnUppgiftFran, type VnKind, type VnUtanNummer } from './las'
 
 export interface VnNivakollProps {
@@ -74,15 +75,16 @@ type KopplatApi = NivakollApi<NivakollVy> & { registrera: (vy: NivakollVy) => vo
 
 function kollApi(kind: VnKind, a: KollApi): KopplatApi {
   // Svaret skickas som alternativets id, som förut (sant, falskt, går inte att avgöra eller id:t).
-  const varden = new Map<string, string[]>()
+  const varden = new Map<string, { id: string; text: string }[]>()
   return {
     async skapa() {
       const r = await a.skapa(kind)
-      if (r.ok) for (const u of r.session.uppgifter) if ('alternativ' in u) varden.set(u.nyckel, u.alternativ.map((x) => x.id))
+      if (r.ok) for (const u of r.session.uppgifter) if ('alternativ' in u) varden.set(u.nyckel, u.alternativ)
       return r.ok ? { ok: true, vy: r.session } : { ok: false, status: r.status }
     },
     async svara({ sessionId, nyckel, valt, tid }) {
-      const svar = varden.get(nyckel)?.[valt]
+      const alternativ = varden.get(nyckel)
+      const svar = alternativ ? vnVarde({ alternativ }, valt) : null
       if (svar == null) return true
       const r = await a.svara({ sessionId, nyckel, svar, tid })
       return r.ok || r.status === 409
@@ -93,7 +95,7 @@ function kollApi(kind: VnKind, a: KollApi): KopplatApi {
     },
     /** Uppgifterna i en redan öppnad session (adressen /pass/<id>). */
     registrera(vy: NivakollVy) {
-      for (const u of vy.uppgifter) if ('alternativ' in u) varden.set(u.nyckel, u.alternativ.map((x) => x.id))
+      for (const u of vy.uppgifter) if ('alternativ' in u) varden.set(u.nyckel, u.alternativ)
     },
   }
 }
@@ -129,7 +131,7 @@ export default function VnNivakoll({ kind, start = null, vy = null, betalande, d
               scen: kind,
               rita: !start.fortsatt && !start.last,
               regler: [
-                { titel: `${nivakollAntalTid(omfang)}.`, text: kind === 'verbal' ? 'Två texter med fyra påståenden var. Ingen klocka.' : 'Två underlag med fyra uppgifter var. Ingen klocka.' },
+                { titel: `${nivakollAntalTid(omfang)}.`, text: kind === 'verbal' ? 'Två texter med fyra påståenden var. Ingen klocka.' : 'Två underlag med fem uppgifter var. Ingen klocka.' },
                 { titel: 'Ingen förklaring under tiden, den kommer efteråt.', text: 'Välj ett svar och tryck Nästa. Inget går att hoppa över.' },
                 { titel: 'Nivån räknas. En gång om dagen.', text: 'Träningen följer nivån du får.' },
               ],

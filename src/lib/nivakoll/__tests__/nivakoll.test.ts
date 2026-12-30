@@ -29,12 +29,12 @@ describe('urvalet', () => {
     }
   })
 
-  it('verbalt och numeriskt: ett underlag ur grund och ett ur avancerad, fyra uppgifter var', () => {
-    for (const kind of ['verbal', 'numerisk'] as const) {
+  it('verbalt och numeriskt: ett underlag ur grund och ett ur avancerad, fyra påståenden eller fem frågor var', () => {
+    for (const [kind, per] of [['verbal', 4], ['numerisk', 5]] as const) {
       const v = valjNivakoll(kind, new Map(), IDAG, 'seed')
       expect(v.delar).toHaveLength(2)
-      expect(v.fragor).toHaveLength(8)
-      expect(v.fragor.filter((f) => v.nivaer[f] === 'grund')).toHaveLength(4)
+      expect(v.fragor).toHaveLength(per * 2)
+      expect(v.fragor.filter((f) => v.nivaer[f] === 'grund')).toHaveLength(per)
     }
   })
 

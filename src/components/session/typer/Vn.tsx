@@ -21,17 +21,21 @@
  *               räknevägen står i domen (TypRitare.Forklaring). Saknas
  *               fälten står förklaringen ensam, som förut.
  *
- * Ord och text från underlagsversion 5 ritas av Verbal5.tsx.
+ * Ord och text från underlagsversion 5 ritas av Verbal5.tsx, siffror och
+ * tabeller från underlagsversion 6 av Siffror6.tsx.
  */
 
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { splitIntoParagraphs } from '@/components/tests/verbal-shared/splitParagraphs'
 import { visningstitel } from '@/lib/tester/titel'
+import { EGEN_ORDNING } from '../copy'
 import { useRubrikTagg } from '@/components/tests/RubrikTagg'
 import type { VnVisadUppgift, VnVisatUnderlag } from '@/lib/tester/vn-nivatest'
 import { BOKSTAV, SvarRad, SvarTal, Pill, tillstandFor, type Tillstand } from '../Svarskort'
 import type { ForklaringInnehallProps, RamUppgift, TypRitare, UppgiftProps } from '../typ'
 import { delaRubrik, hardaMellanrum, lasVnData, Raknevag, SifferInnehall, sifferOm, SlagIkon, slagFor, type VnData } from './Siffror'
+import type { Fraga6 } from '@/lib/numeriskV6/typer'
+import { arNum6, ForklaringNum6, svarText6, UnderlagNum6, UppgiftNum6 } from './Siffror6'
 import { arVerbal5, Forklaring5, Fraga5, Fragerad5, TreRad5, Underlag5, Varfor5 } from './Verbal5'
 import s from './vn.module.css'
 
@@ -48,6 +52,8 @@ export interface VnU extends RamUppgift {
   form: 'tre' | 'rader'
   iDel: number
   delAntal: number
+  /** Siffror från underlagsversion 6: svarssättet. Fria svar har inga alternativ, och svaret är en kod. */
+  fraga6?: Fraga6
 }
 
 export function tillVnU(kind: 'verbal' | 'numerisk', u: VnVisadUppgift, underlag: VnVisatUnderlag): VnU {
@@ -229,6 +235,7 @@ function PratIkon() {
  * Mobil: egen rullning i rutan med "Texten fortsätter" nedtill.
  */
 export function VnUnderlag(p: { u: VnU; genomgang?: boolean; facitData?: unknown }) {
+  if (arNum6(p.u)) return <UnderlagNum6 {...p} titel={visningstitel(p.u.underlag.titel)} />
   return arVerbal5(p.u) ? <Underlag5 {...p} amne={amneText(p.u.underlag.amne)} /> : <VnUnderlagFore5 {...p} />
 }
 
@@ -423,7 +430,11 @@ function TreRader({ u, vald, facit, efterFel, onValj, disabled }: { u: VnU; vald
   )
 }
 
-export function VnUppgift({ u, vald, facit, efterFel, onValj, last, facitData }: UppgiftProps<VnU>) {
+export function VnUppgift(p: UppgiftProps<VnU>) {
+  return arNum6(p.u) ? <UppgiftNum6 {...p} eyebrow={eyebrow(p.u)} /> : <VnUppgiftFore6 {...p} />
+}
+
+function VnUppgiftFore6({ u, vald, facit, efterFel, onValj, last, facitData }: UppgiftProps<VnU>) {
   const v5 = arVerbal5(u)
   useSfg(u.form === 'tre' && !last && Boolean(onValj), onValj)
   // p i artiklarnas provruta (RubrikTagg, omgång 2 steg C), annars h2.
@@ -487,7 +498,11 @@ export function VnUppgift({ u, vald, facit, efterFel, onValj, last, facitData }:
  * förklaringstexten (steg 3b), som står kvar bakom "Visa hela förklaringen"
  * och fälls ut på plats. Utan räkneväg står förklaringen i domens löptext.
  */
-function VnForklaring({ facit }: ForklaringInnehallProps<VnU>): ReactNode {
+function VnForklaring(p: ForklaringInnehallProps<VnU>): ReactNode {
+  return arNum6(p.u) ? <ForklaringNum6 {...p} /> : <VnForklaringFore6 {...p} />
+}
+
+function VnForklaringFore6({ facit }: ForklaringInnehallProps<VnU>): ReactNode {
   const d = lasVnData(facit.data)
   const [hel, setHel] = useState(false)
   if (!d?.losning) return null
@@ -512,6 +527,7 @@ function VnForklaring({ facit }: ForklaringInnehallProps<VnU>): ReactNode {
 
 /** Uppgiftslistans svar: de tre fasta med sina ord ("Sant", "Falskt"), raderna med bokstaven. */
 function vnSvarEtikett(u: VnU, i: number): string {
+  if (u.fraga6) return u.alternativ.length ? (u.alternativ[i]?.text ?? BOKSTAV(i)) : u.fraga6.form === 'r' ? EGEN_ORDNING : svarText6(u.fraga6, i)
   return u.form === 'tre' ? (u.alternativ[i]?.text ?? BOKSTAV(i)) : BOKSTAV(i)
 }
 
@@ -540,7 +556,7 @@ function VnMiniatyr({ u }: { u: VnU }) {
       </span>
     )
   }
-  const diagram = !u.underlag.tabell && Boolean(u.underlag.diagram)
+  const diagram = ['stapel', 'cirkel', 'linje'].includes(slagFor(u.underlag))
   return (
     <span className="inline-flex h-[22px] max-w-[160px] items-center gap-1.5 rounded-[5px] bg-papper-2 px-2 text-ink-2" data-mini="numerisk">
       <svg viewBox="0 0 12 12" width="12" height="12" className="flex-shrink-0" aria-hidden="true">

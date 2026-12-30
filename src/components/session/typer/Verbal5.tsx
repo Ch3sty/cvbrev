@@ -92,12 +92,12 @@ function Stycke({ text, stallen, nara }: { text: string; stallen: Stalle5[]; nar
  * Telefonen: långa texter fyller skärmen, och då syns det inte att påståendet
  * står under. Knappen visar vägen tills påståendet är framme.
  */
-function TillFragan({ u }: { u: VnU }) {
+export function TillFragan({ u }: { u: VnU }) {
   const [dold, setDold] = useState(true)
   const fraga = useRef<HTMLElement | null>(null)
   useEffect(() => {
     fraga.current = [...document.querySelectorAll<HTMLElement>('[data-vn-uppgift]')].find((e) => e.dataset.vnUppgift === u.nyckel) ?? null
-    const mal = fraga.current?.querySelector('.sess-pastaende')
+    const mal = fraga.current?.querySelector('.sess-pastaende, [data-uppgift-rubrik]')
     if (!mal || typeof IntersectionObserver === 'undefined') return
     // Framme: minst halva påståendet syns, eller så har hon rullat förbi det.
     const io = new IntersectionObserver(([e]) => setDold(e.intersectionRatio >= 0.5 || e.boundingClientRect.bottom < window.innerHeight / 2), { threshold: [0, 0.5] })

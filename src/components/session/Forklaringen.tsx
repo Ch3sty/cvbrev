@@ -192,7 +192,7 @@ export default function Forklaringen({
       let delta: number
       // Tärningarna och matriserna: förklaringen visas på brädet, så brädet ska stå kvar ovanför panelen (.tarn i globals.css).
       // Talserierna, figurserierna och deduktivt har stegen i själva brädet. Verbalt: meningen som avgör.
-      const brade = stilFast ? main.querySelector<HTMLElement>(el.querySelector(STEG) ? BRADE : '[data-tal6-brade], [data-fs6-brade], [data-ded6-brade], [data-verbal5] [data-stod-mening]') : null
+      const brade = stilFast ? main.querySelector<HTMLElement>(el.querySelector(STEG) ? BRADE : '[data-tal6-brade], [data-fs6-brade], [data-ded6-brade], [data-num6-brade], [data-verbal5] [data-stod-mening]') : null
       if (brade) {
         main.scrollBy({ top: brade.getBoundingClientRect().top - mainRect.top - 6, behavior: lugn ? 'auto' : 'smooth' })
         return

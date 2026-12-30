@@ -17,7 +17,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import type { RunData } from '@/app/dashboard/tester/[slug]/getRunData'
 import { testPaths } from '@/app/dashboard/tester/testConfig'
-import { sparadeVnSvar, vnIndex, type VnNivatestInnehall } from '@/lib/tester/vn-nivatest'
+import { sparadeVnSvar, vnIndex, vnVarde, type VnNivatestInnehall } from '@/lib/tester/vn-nivatest'
 import Nivatest from '../lagen/Nivatest'
 import SessionsRam from '../SessionsRam'
 import { ForsokIgen, Meddelande } from '../lagen/gemensamt'
@@ -129,7 +129,7 @@ export default function VnNivatest(props: VnNivatestProps) {
       startad={data.startad}
       budgetS={props.minuter * 60}
       skicka={(u, index, sekunder) => {
-        const varde = u.alternativ[index]?.id
+        const varde = vnVarde(u, index)
         return varde ? api.svara(u, varde, sekunder) : Promise.resolve(true)
       }}
       lamnaIn={api.lamnaIn}

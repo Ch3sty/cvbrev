@@ -18,6 +18,7 @@ import { selectPassagesForSession as verbalExpert } from '@/lib/verbalTestExpert
 import { selectProvPassagesForSession as verbalProv } from '@/lib/verbalTestProv/selectProv';
 import { selectPassagesForSession as numGrund } from '@/lib/numericalTest/selectPassages';
 import { selectPassagesForSession as numAvancerad } from '@/lib/numericalTestV2/selectPassages';
+import { selectPassagesForSession as numExpert } from '@/lib/numericalTestExpert/selectPassages';
 import { selectProvPassagesForSession as numProv } from '@/lib/numericalTestProv/selectProv';
 import { dagSthlm, type Dag } from '@/lib/traning/datum';
 import { FRAGOR_PER_SESSION as FIGUR_PER_SESSION, serieVersion, valjFragor as valjFigurserier } from '@/lib/figurserierV1/select';
@@ -46,6 +47,7 @@ const KLASSISKA: Record<VnKind, Record<string, Valj>> = {
     'numeriskt-test': (id, v) => numGrund(id, undefined, v),
     'numerical-reasoning-v2': (id, v) => numAvancerad(id, undefined, v),
     'numeriskt-test-v2': (id, v) => numAvancerad(id, undefined, v),
+    'numerical-reasoning-expert': (id, v) => numExpert(id, undefined, v),
     'numerical-reasoning-prov': (id, v) => numProv(id, v),
   },
 };
@@ -71,7 +73,7 @@ export interface SeddRad {
 export function underlagForSession(kind: VnKind, rad: SeddRad): string[] {
   const t = rad.test_type ?? '';
   const valj = KLASSISKA[kind][t];
-  // Från underlagsversion 5 sparar de verbala nivåtesten sina texter.
+  // Från underlagsversion 5 (verbalt) och 6 (numeriskt) sparar nivåtesten sitt urval.
   const sparade = t in KLASSISKA[kind] ? sparadeDelar(rad.meta) : null;
   if (sparade) return sparade;
   if (valj) {

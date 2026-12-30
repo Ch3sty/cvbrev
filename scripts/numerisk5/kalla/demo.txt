@@ -1,0 +1,8 @@
+@tabell Leveranser från fyra centraler
+i Tabellen visar leveranserna från ett logistikbolags fyra centraler under en månad.
+k Central | Leveranser (st) | Total kostnad (kr) | Kostnad per leverans (kr)
+Stockholm | 4 250 | 39 950 | 9,40
+Göteborg | 3 180 | 28 938 | 9,10
+Malmö | 2 640 | 25 344 | 9,60
+Uppsala | 1 430 | 12 012 | 8,40
+v c3-c4;#1%c4 % | Hur många procent mer kostade en leverans från Malmö än från Uppsala? Avrunda till hela procent.

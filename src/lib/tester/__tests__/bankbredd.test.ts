@@ -5,6 +5,7 @@
  * urvalet använder. Växer eller krymper en bank faller testet: uppdatera då
  * BANK_PER_TYP, så följer elementet och all copy som läser BANK_TEXT med.
  */
+import { ALLA6 } from '@/lib/numeriskV6/bank'
 import { describe, expect, it } from 'vitest'
 import { BANK_MAX, BANK_PER_TYP, BANK_TEXT, BANK_TOTAL, BANK_TYPER, BANK_VISAT, bankTal, type BankTyp } from '../bankbredd'
 import { TEST_TYPER } from '@/components/illustrations/TestGlyfer'
@@ -41,12 +42,8 @@ function rakna(): Record<BankTyp, number> {
     ordforrad: summa(NIVAER.map((n) => ordPool(n).length)),
     // Verbalt: uppgifterna i den aktiva banken (underlagsversion 5), alla tre nivåerna.
     verbalt: summa([GRUND5, AVANCERAD5].map((b) => summa(b.map((t) => t.statements.length)))) + summa(EXPERT5.map((t) => t.questions.length)),
-    // Numeriskt: frågorna i underlagen. Experten finns bara i provet och räknas inte (konservativt).
-    numeriskt: summa(
-      (['grund', 'avancerad'] as const).map((n) =>
-        summa((passPool('numerisk', n) as readonly { id: string; questions: unknown[] }[]).map((u) => u.questions.length)),
-      ),
-    ),
+    // Numeriskt: frågorna i den aktiva banken (underlagsversion 6), alla tre nivåerna.
+    numeriskt: summa(ALLA6.map((p) => p.questions.length)),
   }
 }
 

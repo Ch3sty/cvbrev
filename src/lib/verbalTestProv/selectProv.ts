@@ -22,7 +22,7 @@ export const POOL_V2 = bankV2 as Question[];
  * bankerna plus parti 02 och parti 03.
  */
 export function poolFor(niva: 'grund' | 'avancerad', version: UnderlagVersion = 1): Question[] {
-  if (version === 5) return niva === 'grund' ? GRUND_V5 : AVANCERAD_V5;
+  if (version >= 5) return niva === 'grund' ? GRUND_V5 : AVANCERAD_V5;
   if (version === 4) return niva === 'grund' ? GRUND_V4 : (AVANCERAD_V4 as unknown as Question[]);
   if (version === 3) return niva === 'grund' ? GRUND_V3 : (AVANCERAD_V3 as unknown as Question[]);
   return niva === 'grund' ? POOL_V1 : POOL_V2;

@@ -2,7 +2,7 @@
 // =============================================================================
 // Motorn för text- och sifferpassen och deras riktade pass (beställning
 // omgång 2, B2 och B3). Syster till övningsprovets motor
-// (src/lib/ovningsprov/motor.server.ts): ett underlag, fyra uppgifter, ett
+// (src/lib/ovningsprov/motor.server.ts): ett underlag, fyra eller fem uppgifter, ett
 // svar i taget med rätt svar och förklaring efter svaret.
 //
 // - Servern dömer. Klienten får underlaget och uppgifterna utan facit;
@@ -293,7 +293,7 @@ export async function skapaVnPass(args: {
     underlag_version: UNDERLAG_VERSION,
     upprepad: val.upprepad,
     dag: idag,
-    antal: nycklarFor(args.kind, val.id).length || VN_ANTAL,
+    antal: nycklarFor(args.kind, val.id).length || VN_ANTAL[args.kind],
     budget_s: VN_BUDGET_S[args.kind],
     expert_rad: lage.niva === 'avancerad',
   };

@@ -1,0 +1,818 @@
+@tabell Tre butiker och en onlinebutik
+i Tabellen visar försäljning och vinst. Vinsten är angiven i procent av försäljningen.
+k Butik | Försäljning (tkr) | Vinst (%) | Hyra (tkr)
+Centrum | 9 000 | 8 | 1 350
+Köpcentret | 12 000 | 5 | 2 400
+Hamnen | 5 000 | 13 | 500
+Online | 14 000 | 10 | 0
+v a1*b1p;a2*b2p;a3*b3p;a4*b4p;#1+#2+#3+#4;a:;#5%#6 % | Hur många procent av den sammanlagda försäljningen är vinst?
+r a?*b?p max | Rangordna butikerna efter vinst i kronor. Börja med högst.
+v a2*b2p;c2*20n;c2-#2;#1+#3;#4%a2 % | Hyran i köpcentret sänks med 20 %. Hur många procent av butikens försäljning blir vinst då?
+s c1%a1;c2%a2;#2-#1 procentenheter | Hyran räknas i procent av försäljningen. Hur många procentenheter högre är hyran i köpcentret än i centrum?
+v a4*b4p;a1*b1p;#1-#2;#3%#2 % | Hur många procent högre i kronor är vinsten i onlinebutiken än i butiken i centrum? Avrunda till hela procent.
+
+@tabell Priset höjs men färre köper
+i Tabellen visar försäljningen av tre produkter före och efter en prishöjning.
+k Produkt | Pris före (kr) | Sålda före (st) | Prishöjning (%) | Färre sålda (%)
+Tvål | 40 | 5 000 | 10 | 5
+Schampo | 80 | 3 000 | 25 | 10
+Kräm | 120 | 2 000 | 5 | 10
+v a1*c1u;b1*d1n;#1*#2 kr | Hur stor blev försäljningen av tvål i kronor efter prishöjningen?
+v a2*b2;a2*c2u;b2*d2n;#2*#3;#4-#1 kr | Med hur många kronor ökade försäljningen av schampo efter prishöjningen?
+v c3u*d3n;100-#1*100 % | -
+s b2*d2n st | Hur många flaskor schampo såldes efter prishöjningen?
+v a1*b1;a1*c1u;b1*d1n;#2*#3;#4-#1;#5%#1 % | Med hur många procent ökade försäljningen av tvål i kronor?
+v a3*b3;a3*c3u;b3*d3n;#2*#3;#1-#4 kr | Med hur många kronor minskade försäljningen av kräm efter prishöjningen?
+
+@grupp Andelar av marknaden
+i Diagrammet visar tre företags andel av marknaden, i procent.
+f Marknaden var värd [400] mkr förra året och [500] mkr i år.
+k Företag | Förra året (%) | I år (%)
+Nordlys | 30 | 27
+Fjärden | 25 | 28
+Kullen | 20 | 22
+t b1=a1*10n % | Andelen för Nordlys är 10 % mindre i år än förra året, räknat i procent och inte i procentenheter. Ställ in stapeln för Nordlys i år.
+v f1*a1p;f2*b1p;#2-#1 mkr | ~
+v f1*a2p;f2*b2p;#2-#1;#3%#1 % | Med hur många procent ökade försäljningen för Fjärden från förra året till i år?
+s f2*b3p mkr | Hur många miljoner kronor sålde Kullen för i år?
+v f1*a3p;f2*b3p;#2-#1 mkr | Med hur många miljoner kronor ökade försäljningen för Kullen från förra året till i år?
+v b3-a3;#1%a3 % | Med hur många procent ökade andelen för Kullen från förra året till i år?
+
+@tabell Offert på tryckta tröjor
+i Tabellen visar vad tre leverantörer tar för att trycka tröjor.
+k Leverantör | Startkostnad (kr) | Pris per tröja (kr) | Rabatt från 100 st (%)
+Tryck AB | 1 200 | 90 | 10
+Färgverket | 0 | 110 | 20
+Märkt | 3 000 | 70 | 0
+v 150*b1;#1*c1n;a1+#2 kr | Rabatten gäller priset per tröja. Hur många kronor kostar 150 tröjor från Tryck AB?
+r a?+150*b?*c?n min | Rabatten gäller priset per tröja. Rangordna leverantörerna efter vad 150 tröjor kostar. Börja med den billigaste.
+s 60*b2 kr | Hur många kronor kostar 60 tröjor från Färgverket?
+v a3-a2;b2-b3;#1/#2 tröjor | Vid hur många tröjor, färre än 100, kostar Märkt och Färgverket lika mycket?
+v 200*b2;#1*c2n;200*b3;a3+#3;#2-#4 kr | Rabatten gäller priset per tröja. Hur många kronor dyrare är 200 tröjor från Färgverket än från Märkt?
+
+@linje Värdet på en fond
+i Diagrammet visar vad en andel i en fond kostade vid årets slut.
+k År | Värde (kr)
+2020 | 200
+2021 | 250
+2022 | 200
+2023 | 240
+2024 | 300
+v a2-a1;#1%a1;a2-a3;#3%a2;#2-#4 procentenheter | Fonden steg 2021 och föll 2022. Räkna ut båda ändringarna i procent. Hur många procentenheter större var uppgången än nedgången?
+v 30000/a1;#1*a5 kr | Du köpte andelar för 30 000 kr i slutet av 2020. Hur många kronor var andelarna värda i slutet av 2024?
+s a5-a3;#1%a3 % | Med hur många procent steg fonden från slutet av 2022 till slutet av 2024?
+v a5*10n;#1*20u kr | Efter 2024 faller fonden 10 % och stiger sedan 20 %. Hur många kronor är en andel värd då?
+v a5-a2;#1%a5 % | Med hur många procent måste fonden falla från slutet av 2024 för att vara värd lika mycket som i slutet av 2021? Avrunda till hela procent.
+
+@tabell Kaffebönor och blandningar
+i Ett rosteri blandar bönor. Tabellen visar priset på bönorna och hur mycket som finns.
+k Böna | Pris (kr per kg) | I lager (kg)
+Brasilien | 80 | 300
+Etiopien | 140 | 120
+Kenya | 180 | 60
+v 3*a1;1*a2;#1+#2;#3/4 kr | En blandning har tre delar Brasilien och en del Etiopien. Hur många kronor per kilo kostar bönorna i blandningen?
+v b2/1;#1*4 kg | -
+v a1*60p;a2*40p;#1+#2 kr | En blandning är 60 % Brasilien och 40 % Etiopien. Hur många kronor per kilo kostar bönorna?
+v a1*b1;a2*b2;a3*b3;#1+#2+#3;b:;#4/#5 kr | Hur många kronor per kilo är alla bönor i lagret värda i genomsnitt?
+s b3/15p kg | En blandning ska vara 15 % Kenya. Hur många kilo av blandningen räcker lagret av Kenya till?
+v a2*50p;a3*50p;#1+#2;#3/80p kr | Hälften Etiopien och hälften Kenya rostas. Av bönornas vikt blir 80 % kvar efter rostningen. Hur många kronor per kilo rostat kaffe har bönorna kostat?
+
+@tabell Utbildningen och de som blev klara
+i Tabellen visar hur många som började och blev klara på tre utbildningar.
+k Utbildning | Började (personer) | Klara (%) | Fick jobb (%)
+Svets | 80 | 75 | 90
+Bageri | 60 | 80 | 75
+Data | 160 | 65 | 75
+f Andelen som fick jobb är räknad på dem som blev klara.
+v a1*b1p;#1*c1p personer | Hur många av dem som började på utbildningen Svets blev klara och fick jobb?
+v b3p*c3p*100 % | -
+v a2*b2p;#1*c2p;#2%a2 % | Hur många procent av dem som började på utbildningen Bageri blev klara och fick jobb?
+v a1*b1p;a2*b2p;a3*b3p;#1+#2+#3;a:;#4%#5 % | Hur många procent av alla som började på de tre utbildningarna blev klara? Avrunda till hela procent.
+s a3*b3p;#1*c3p personer | Hur många av dem som började på utbildningen Data blev klara och fick jobb?
+v 72/c1p;#1/b1p personer | Målet är att 72 personer från utbildningen Svets ska få jobb, med samma andelar som i tabellen. Hur många måste börja?
+
+@prislista Paketpriser hos fraktbolaget
+i Tabellen visar priset för att skicka paket, utan moms.
+f Momsen är [25] %. Bränsletillägget är [8] % av priset, före moms.
+k Vikt | Inrikes (kr) | Norden (kr) | EU (kr)
+Upp till 5 kg | 100 | 150 | 225
+5 till 10 kg | 150 | 225 | 350
+10 till 20 kg | 225 | 325 | 525
+f b3=351/f2u kr | Ett paket till Norden på 10 till 20 kg kostar 351 kr med bränsletillägg men utan moms. Hur många kronor är priset utan bränsletillägg?
+v a1*f2u;#1*f1u kr | Hur många kronor kostar ett paket inrikes på upp till 5 kg med bränsletillägg och moms?
+v b2*f2u;#1*f1u;#2*20 kr | Hur många kronor kostar 20 paket till Norden på 5 till 10 kg med bränsletillägg och moms?
+s c3*f2u kr | Hur många kronor kostar ett paket till EU på 10 till 20 kg med bränsletillägg men utan moms?
+v 2430/f2u;#1/a3 paket | Fakturan är 2 430 kr med bränsletillägg men utan moms. Alla paket är inrikes på 10 till 20 kg. Hur många paket gäller fakturan?
+v c1-a1;#1%a1 % | ~
+
+@tabell Projektets timmar
+i Tabellen visar planerade och använda timmar i ett projekt, och hur stor del av arbetet som är klar.
+k Del | Planerat (timmar) | Använt (timmar) | Klart (%)
+Design | 200 | 180 | 100
+Kod | 800 | 480 | 50
+Test | 300 | 60 | 25
+f En timme kostar [900] kr.
+v b2/c2p timmar | Delen Kod fortsätter i samma takt. Hur många timmar har den tagit när den är klar?
+v b2/c2p;#1-a2;#2*f1 kr | Delen Kod fortsätter i samma takt. Hur många kronor dyrare än planerat blir den?
+v b2/c2p;b3/c3p;b1+#1+#2;a:;#3-#4 timmar | Alla delar fortsätter i samma takt. Hur många timmar mer än planerat tar hela projektet?
+s b3/c3p timmar | Delen Test fortsätter i samma takt. Hur många timmar har den tagit när den är klar?
+v a1*c1p;a2*c2p;a3*c3p;#1+#2+#3;a:;#4%#5 % | Låt varje del väga lika mycket som sina planerade timmar. Hur många procent av hela projektet är klart? Avrunda till hela procent.
+
+@stapel Orderstocken per kund
+i Diagrammet visar beställningar från fem kunder, i mkr.
+f Den största kunden får [5] % rabatt. Rabatten är inte avdragen i diagrammet.
+k Kund | Beställt (mkr)
+Kund A | 16
+Kund B | 12
+Kund C | 8
+Kund D | 6
+Kund E | 8
+v a1-a2;#1%a2 % | Hur många procent mer har kund A beställt för än kund B? Avrunda till hela procent.
+v a1*f1p;a1-#1;#2-a2 mkr | Kund A är den största kunden. Hur många miljoner kronor mer än kund B betalar kund A när rabatten är avdragen?
+v a2*20u;a4*30n;#1+#2;a2+a4;#3-#4 mkr | Nästa år beställer kund B för 20 % mer och kund D för 30 % mindre. Hur många miljoner kronor mer än i år beställer kund B och kund D för sammanlagt?
+t a3=a4+2 mkr | Kund C har beställt för 2 mkr mer än kund D. Ställ in stapeln för kund C.
+s a1*25n;a1-#1 mkr | Kund A beställer 25 % mindre nästa år. Hur många miljoner kronor mindre är det?
+
+@tabell Lager med svinn
+i Tabellen visar köp och försäljning av tre varor i en matbutik under en vecka.
+k Vara | Köpt (kg) | Inköpspris (kr per kg) | Försäljningspris (kr per kg) | Slängt (%)
+Bananer | 400 | 12 | 25 | 10
+Sallad | 120 | 30 | 60 | 25
+Lax | 80 | 150 | 260 | 5
+f Allt som inte slängs blir sålt.
+v a1*d1n;#1*c1;a1*b1;#2-#3 kr | Hur många kronor får butiken kvar på bananerna när inköpet är betalt?
+v a2*d2n;a2*b2;#2/#1 kr | Hur många kronor har varje kilo sallad som blir sålt kostat i inköp?
+v a3*d3n;#1*c3;a3*b3;#2-#3 kr | Hur många kronor får butiken kvar på laxen när inköpet är betalt?
+s a2*d2n;#1*c2 kr | Hur många kronor får butiken in på salladen?
+r a?*d?p*b? max | Rangordna varorna efter hur mycket det som slängs kostade i inköp. Börja med mest.
+
+@tabell Restid med tåg och bil
+i Tabellen visar tre resor med tåg och bil.
+k Resa | Sträcka (km) | Tåg (minuter) | Bil (km/h) | Tågbiljett (kr)
+Till Norrköping | 160 | 75 | 80 | 295
+Till Linköping | 200 | 100 | 100 | 340
+Till Gävle | 180 | 90 | 90 | 260
+f Bilen kostar [2,50] kr per kilometer.
+v a1/c1;#1*60;#2-b1 minuter | Hur många minuter längre tid tar bilen än tåget till Norrköping?
+v a2/b2;#1*60 km/h | Hur många kilometer i timmen kör tåget till Linköping i genomsnitt?
+s a3*f1;#1-d3 kr | Hur många kronor dyrare är bilen än tåget till Gävle för en person?
+v a1*f1;3*d1;#2-#1 kr | Tre personer åker till Norrköping. Hur många kronor dyrare är tre tågbiljetter än en gemensam bilresa?
+v b3/60;a3/#1;#2-c3;#3%c3 % | Hur många procent högre är tågets genomsnittliga fart än bilens på resan till Gävle? Avrunda till hela procent.
+
+@cirkel Elens ursprung
+i Diagrammet visar varifrån elen i en region kommer.
+f Regionen förbrukar [5 000] GWh per år.
+k Källa | Andel (%)
+Vattenkraft | 44
+Vindkraft | 24
+Kärnkraft | 26
+Sol | 2
+Övrigt | 4
+v f1*a2p;#1*50u;#2%f1 % | Vindkraften ger 50 % mer el nästa år och förbrukningen är lika stor. Hur många procent av elen kommer då från vindkraft?
+v f1*a4p;#1*3;#2-#1 GWh | Solen ger tre gånger så mycket el om fem år. Hur många GWh mer är det?
+s a1+a2+a4;f1*#1p GWh | Hur många GWh kommer sammanlagt från vattenkraft, vindkraft och sol?
+t a3=100-(a1+a2+a4+a5) % | De fem delarna är 100 % tillsammans. Ställ in delen för kärnkraft.
+v f1*a2p;f1*20n;#1%#2 % | Förbrukningen minskar med 20 % men vindkraften ger lika mycket el. Hur många procent av elen kommer då från vindkraft?
+
+@tabell Skatt och nettolön
+i Tabellen visar tre anställda som betalar kommunalskatt på lönen. Bilförmån är värdet av att köra jobbets bil privat.
+f Skatten är [32] % av den del av lönen som är över [2 500] kr.
+k Namn | Månadslön (kr) | Bilförmån (kr) | Fackavgift (kr)
+Greta | 32 500 | 0 | 420
+Hugo | 42 500 | 4 000 | 480
+Ines | 27 500 | 0 | 390
+v a1-f2;#1*f1p;a1-#2 kr | Hur många kronor har Greta kvar av lönen när skatten är betald?
+v a2+b2-f2;#1*f1p kr | Bilförmånen räknas som lön när skatten räknas ut. Hur många kronor betalar Hugo i skatt?
+s a3-f2;#1*f1p kr | Hur många kronor betalar Ines i skatt?
+v a1-f2;#1*f1p;#2%a1 % | Hur många procent av hela lönen betalar Greta i skatt? Avrunda till en decimal.
+v 1000*f1n kr | -
+v a3*4p;#1*f1n kr | Ines får 4 % högre lön. Hur många kronor mer har Ines kvar varje månad när skatten är betald?
+
+@grupp Pris och kostnad per produkt
+i Diagrammet visar priset och kostnaden för fyra produkter, i kr per styck.
+f Företaget har dessutom fasta kostnader på [180 000] kr per månad.
+k Produkt | Pris (kr) | Kostnad (kr)
+Lampa | 500 | 320
+Stol | 900 | 540
+Bord | 2 000 | 1 400
+Hylla | 700 | 350
+t b3=a3*30n kr | Marginalen är priset minus kostnaden, i procent av priset. För bordet är marginalen 30 %. Ställ in stapeln för bordets kostnad.
+v a1-b1;f1/#1 lampor | Företaget säljer bara lampor en månad. Hur många lampor måste det sälja för att täcka de fasta kostnaderna?
+v a2-b2;f1/#1 stolar | Företaget säljer bara stolar en månad. Hur många stolar måste det sälja för att täcka de fasta kostnaderna?
+r (a?-b?)%a? max | ~
+s a4*20n;#1-b4 kr | Priset på hyllan sänks med 20 %. Hur många kronor blir kvar per hylla när kostnaden är betald?
+v a2-b2;600*#1;#2-f1 kr | Företaget säljer 600 stolar en månad och inget annat. Hur många kronor blir kvar när kostnaderna är betalda, även de fasta?
+
+@tabell Sjukfrånvaro per avdelning
+i Tabellen visar sjukfrånvaron på tre avdelningar under en månad.
+f En dags frånvaro kostar [1 600] kr. Varje anställd skulle arbeta [20] dagar.
+k Avdelning | Anställda (personer) | Frånvaro (%)
+Lager | 60 | 8
+Kontor | 90 | 3
+Butik | 50 | 6
+v a1*f2;#1*b1p;#2*f1 kr | Hur många kronor kostade frånvaron på lagret?
+v a1*b1p;a2*b2p;a3*b3p;#1+#2+#3;a:;#4%#5 % | Hur stor var frånvaron i procent för alla anställda på de tre avdelningarna?
+s a2*f2;#1*b2p dagar | Hur många frånvarodagar hade kontoret?
+v a1*f2;b1-6;#1*#2p dagar | Frånvaron på lagret sjunker till 6 %. Hur många färre frånvarodagar blir det per månad?
+r a?*b? max | Rangordna avdelningarna efter antalet frånvarodagar. Börja med flest.
+
+@tabell Lån med olika ränta
+i Tabellen visar en förenings tre lån. Amortering är det som betalas tillbaka på skulden.
+k Lån | Skuld (tkr) | Ränta (%) | Amortering per år (tkr)
+Lån 1 | 4 000 | 3 | 100
+Lån 2 | 2 500 | 4 | 50
+Lån 3 | 1 500 | 6 | 75
+f a1=120/b1p tkr | Räntan på lån 1 är 120 tkr per år. Hur stor är skulden på lån 1, i tkr?
+v a1*b1p;a2*b2p;a3*b3p;#1+#2+#3;a:;#4%#5 % | ~
+v a3-b3p*0;a3*b3p;a3*b1p;#2-#3 tkr | -
+v a3*b3p;a3*b1p;#1-#2 tkr | Lån 3 får samma ränta som lån 1. Hur många tkr per år sparar föreningen?
+v a2*b2p;#1+c2;#2/12 tkr | Hur många tkr per månad betalar föreningen för lån 2 i genomsnitt det första året, i ränta och amortering?
+s a2-c2;#1*b2p tkr | Hur många tkr är räntan på lån 2 det andra året, när skulden har minskat med ett års amortering?
+v a2+a3;c2+c3;#2%#1 % | Hur många procent av den sammanlagda skulden på lån 2 och lån 3 amorterar föreningen per år? Avrunda till en decimal.
+
+@tabell Biljettpriser på konserten
+i Tabellen visar biljetterna till en konsert.
+k Plats | Pris (kr) | Platser (st) | Sålda (%)
+Parkett | 650 | 400 | 95
+Balkong | 450 | 300 | 80
+Ståplats | 300 | 500 | 100
+f Artisten kostar [350 000] kr.
+f b1=380/c1p st | Till parkett såldes 380 biljetter. Hur många platser finns på parkett?
+v b1*c1p;b2*c2p;b3*c3p;#1+#2+#3;b:;#4%#5 % | ~
+v b3*c3p;#1*a3;b2*c2p;#3*a2;#2-#4 kr | Hur många kronor mer gav biljetterna till ståplats än biljetterna till balkong?
+s b2*c2p;#1*a2 kr | Hur många kronor gav biljetterna till balkong?
+v b2*c2p*a2;b3*c3p*a3;#1+#2;f1-#3 kr | Pengarna från balkong och ståplats räcker inte till artisten. Hur många kronor fattas?
+v b2*c2p;b2-#1;#2*a2 kr | Hur många kronor mer hade balkongen gett om alla platser på balkongen hade blivit sålda?
+
+@linje Index för byggkostnader
+i Diagrammet visar vad det kostar att bygga, som ett index. År 2020 är 100, så 110 betyder 10 % dyrare än 2020.
+k År | Index (-)
+2020 | 100
+2021 | 108
+2022 | 125
+2023 | 130
+2024 | 135
+v a5-a3;#1%a3 % | Med hur många procent ökade byggkostnaden från 2022 till 2024?
+v 6/a1;#1*a3 mkr | En skola kostade 6 mkr att bygga 2020. Hur många miljoner kronor kostar en likadan skola 2022 enligt index?
+s 27/a5;#1*a1 mkr | Ett hus kostade 27 mkr att bygga 2024. Hur många miljoner kronor hade ett likadant hus kostat 2020 enligt index?
+v 10/a3;#1*a4;#2-10 mkr | En hall kostade 10 mkr att bygga 2022. Hur många miljoner kronor dyrare är en likadan hall 2023 enligt index?
+v a2-a1;a5-a4;#1-#2 enheter | Hur många enheter mer steg index från 2020 till 2021 än från 2023 till 2024?
+
+@tabell Hemtjänstens turer
+i Tabellen visar tre turer i hemtjänsten under en dag.
+k Tur | Besök (besök) | Tid per besök (minuter) | Körning (km)
+Morgon | 14 | 20 | 24
+Dag | 10 | 30 | 18
+Kväll | 16 | 15 | 30
+f Bilarna kör i genomsnitt [40] km i timmen.
+v a1*b1;c1/f1;#2*60;#1+#3 minuter | Hur många minuter tar morgonturen, med besök och körning?
+v c2/f1;#1*60;a2*b2;#2+#3;#2%#4 % | Hur många procent av tiden på dagturen är körning? Avrunda till hela procent.
+s c3/f1;#1*60 minuter | Hur många minuter kör personalen på kvällsturen?
+v a1*b1;a2*b2;a3*b3;#1+#2+#3;a:;#4/#5 minuter | Hur många minuter tar ett besök i genomsnitt på de tre turerna?
+r a?*b?+c?/f1*60 max | Rangordna turerna efter hur lång tid de tar, med besök och körning. Börja med längst.
+
+@prislista Medlemskort i badhuset
+i Tabellen visar priserna i ett badhus.
+k Biljett | Vuxen (kr) | Barn (kr)
+En gång | 90 | 50
+Tio gånger | 765 | 400
+Årskort | 2 700 | 1 500
+v 10*a1;#1-a2;#2%#1 % | Hur många procent billigare är biljetten för tio gånger än tio enstaka besök för en vuxen?
+v a3/a1 besök | Vid hur många besök kostar årskortet lika mycket som enstaka biljetter för en vuxen?
+v 40*b1;#1-b3 kr | Ett barn badar 40 gånger på ett år. Hur många kronor billigare är årskortet än 40 enstaka besök?
+s 2*a2;2*b2;#1+#2 kr | Två vuxna och två barn köper var sin biljett för tio gånger. Hur många kronor kostar det?
+v 2*a1;3*b1;#1+#2;#3*20n kr | Två vuxna och tre barn badar en gång och får familjerabatten 20 %. Hur många kronor betalar de?
+
+@tabell Växthusets skörd
+i Tabellen visar odlingen i ett växthus.
+k Gröda | Yta (m²) | Skörd (kg per m²) | Pris (kr per kg)
+Tomat | 500 | 40 | 22
+Gurka | 300 | 60 | 15
+Paprika | 200 | 25 | 38
+f Uppvärmningen kostar [300] kr per m².
+v b1*c1;#1-f1;#2*a1 kr | Hur många kronor får odlaren kvar på tomaterna när uppvärmningen är betald?
+r b?*c? max | Rangordna grödorna efter försäljning i kronor per m². Börja med högst.
+s a2*b2;#1*c2 kr | Hur många kronor får odlaren in på gurkorna?
+v b1*c1;b3*c3;#2-#1;100*#3 kr | Odlaren byter 100 m² tomat mot paprika. Hur många kronor högre blir försäljningen?
+v a1*b1;a2*b2;a3*b3;#1+#2+#3;#1%#4 % | Hur många procent av hela skörden i kilo är tomater? Avrunda till en decimal.
+
+@grupp Befolkningen i tre kommuner
+i Diagrammet visar befolkningen vid två tillfällen, i tusental.
+k Kommun | År 2015 (tusen) | År 2025 (tusen)
+Sjövik | 40 | 50
+Granås | 80 | 92
+Älvby | 25 | 22
+t b1=a1*25u tusen | Befolkningen i Sjövik ökade med 25 % från år 2015 till år 2025. Ställ in stapeln för Sjövik år 2025.
+v b1*a1;a1*#1 tusen | -
+v b2/a2;b2*#1 tusen | Befolkningen i Granås växer lika mycket i procent de kommande tio åren. Hur många tusen invånare blir det?
+v a2+a3;b2+b3;#2-#1;#3%#1 % | Med hur många procent ökade befolkningen i Granås och Älvby sammanlagt? Avrunda till hela procent.
+s a3-b3;#1%a3 % | Med hur många procent minskade befolkningen i Älvby?
+v a1:;a:;a1%#2;b:;b1%#4;#5-#3 procentenheter | -
+r (b?-a?)%a? max | ~
+v b2-a2;#1/10;#2*1000 personer | Med hur många personer per år ökade befolkningen i Granås i genomsnitt?
+
+@tabell Kampanjer i sociala medier
+i Tabellen visar tre annonskampanjer.
+k Kampanj | Kostnad (kr) | Klick (klick) | Köp (% av klick) | Snittköp (kr)
+Vår | 20 000 | 5 000 | 4 | 450
+Sommar | 15 000 | 6 000 | 2 | 500
+Höst | 36 000 | 7 500 | 4 | 600
+f b1=200/c1p klick | Kampanjen Vår gav 200 köp. Hur många klick hade kampanjen fått?
+v b2*c2p;a2/#1 kr | Hur många kronor kostade annonserna för varje köp i kampanjen Sommar?
+v b2*c2p;#1*d2;#2/a2 kr | Hur många kronor i försäljning gav varje krona som kampanjen Sommar kostade?
+s b3*c3p köp | Hur många köp gav kampanjen Höst?
+r a?/(b?*c?p) min | ~
+v b2*c2p;b3*c3p;#2-#1;#3%#1 % | Hur många procent fler köp gav kampanjen Höst än kampanjen Sommar?
+v a3/d3;#1%b3 % | -
+
+@tabell Aktieutdelning
+i Tabellen visar tre aktier som en person äger. Utdelning är pengar som bolaget betalar ut per aktie.
+k Aktie | Antal (st) | Kurs (kr) | Utdelning per aktie (kr)
+Skogsbolaget | 200 | 150 | 6
+Banken | 100 | 240 | 12
+Verkstaden | 400 | 90 | 1,80
+v a1*b1;a2*b2;a3*b3;#1+#2+#3;#1%#4 % | Hur många procent av aktiernas sammanlagda värde är aktierna i Skogsbolaget? Avrunda till hela procent.
+r c?%b? max | Rangordna aktierna efter utdelning i procent av kursen. Börja med högst.
+s a1*c1;a2*c2;a3*c3;#1+#2+#3 kr | Hur många kronor får ägaren i utdelning sammanlagt?
+v b2*10n;c2%#1 % | Kursen för aktien Banken faller 10 %. Hur många procent av den nya kursen är utdelningen? Avrunda till en decimal.
+v a3*b3;#1/b1 st | Alla aktier i Verkstaden säljs och pengarna går till aktier i Skogsbolaget. Hur många aktier räcker pengarna till?
+
+@stapel Trafiken i tunneln
+i Diagrammet visar hur många bilar som körde genom en tunnel under fem timmar.
+f Avgiften är [30] kr. Av bilarna är [15] % elbilar, som betalar halva avgiften.
+k Klockslag | Bilar (bilar)
+Klockan 06 | 800
+Klockan 07 | 1 400
+Klockan 08 | 1 800
+Klockan 09 | 1 000
+Klockan 10 | 600
+v a4*f2p;f1/2;#1*#2;a4-#1;#4*f1;#3+#5 kr | Hur många kronor gav bilarna klockan 09?
+v a3-a2;#1%a2 % | Hur många procent fler bilar körde klockan 08 än klockan 07? Avrunda till hela procent.
+v a3*20n;a3-#1;a4+#2 bilar | Var femte bil klockan 08 flyttar till klockan 09. Hur många bilar kör klockan 09 då?
+t a5=a4*40n bilar | Klockan 10 körde 40 % färre bilar än klockan 09. Ställ in stapeln för klockan 10.
+s a2*f2p bilar | Hur många elbilar körde genom tunneln klockan 07?
+
+@tabell Städningen av tre skolor
+i En kommun jämför vad städningen av tre skolor kostar.
+k Skola | Yta (m²) | Timmar per vecka (timmar) | Kostnad per år (tkr)
+Björkskolan | 4 000 | 80 | 1 440
+Ekskolan | 6 000 | 150 | 2 520
+Lönnskolan | 2 500 | 40 | 800
+f Skolorna städas [40] veckor per år.
+v c1*1000;b1*f1;#1/#2 kr | Hur många kronor per timme kostar städningen av Björkskolan?
+r c?/a? max | Rangordna skolorna efter städkostnad per m². Börja med högst.
+s c2*1000;#1/a2 kr | Hur många kronor per m² och år kostar städningen av Ekskolan?
+v c1/a1;#1*a2;c2-#2 tkr | Ekskolan får samma kostnad per m² som Björkskolan. Hur många tkr per år sparar kommunen?
+v b1+b2+b3;#1*f1 timmar | Hur många timmar per år städas de tre skolorna sammanlagt?
+
+@tabell Uthyrning av kontorsplatser
+i Tabellen visar tre kontorshus med platser att hyra.
+k Hus | Platser (st) | Uthyrda (%) | Hyra per månad (kr)
+Ankaret | 120 | 75 | 3 600
+Bryggan | 80 | 90 | 4 200
+Fyren | 200 | 65 | 2 900
+f Varje hus kostar [140 000] kr per månad.
+f a2=72/b2p st | I Bryggan är 72 platser uthyrda. Hur många platser har huset?
+v a1*b1p;#1*c1;#2-f1 kr | Hur många kronor per månad får ägaren kvar i Ankaret när kostnaden är betald?
+v f1/c2;b2p*a2;#2-#1 platser | -
+v a1*b1p;a3*b3p;#1+#2;a1+a3;#3%#4 % | Hur många procent av platserna i Ankaret och Fyren är uthyrda sammanlagt? Avrunda till hela procent.
+s a3*b3p;a3*80p;#2-#1 platser | Hur många fler platser måste hyras ut i Fyren för att 80 % ska vara uthyrda?
+v a3*b3p;c3*10u;#1*#2 kr | Hyran i Fyren höjs med 10 % och lika många hyr. Hur många kronor per månad ger hyran då?
+r a?*b?p*c? max | ~
+
+@linje Försäljning med prognos
+i Diagrammet visar ett företags försäljning, i mkr.
+f Kostnaden är [70] % av försäljningen plus [12] mkr per år.
+k År | Försäljning (mkr)
+2021 | 40
+2022 | 50
+2023 | 60
+2024 | 75
+2025 | 80
+v a5*f1p;#1+f2;a5-#2 mkr | Vinsten är försäljningen minus kostnaden. Hur många miljoner kronor var vinsten 2025?
+v f1n;f2/#1 mkr | -
+v 100-f1;f2/#1p mkr | Hur stor måste försäljningen vara för att precis täcka kostnaden, i mkr?
+s a2*f1p;#1+f2;a2-#2 mkr | Vinsten är försäljningen minus kostnaden. Hur många miljoner kronor var vinsten 2022?
+v a5*25u;#1*f1p;#2+f2;#1-#3 mkr | Försäljningen blir 25 % högre 2026 än 2025. Vinsten är försäljningen minus kostnaden. Hur många miljoner kronor blir vinsten 2026?
+v a4-a3;#1%a3;a5-a4;#3%a4;#2-#4 procentenheter | Hur många procentenheter högre var ökningen i procent från 2023 till 2024 än från 2024 till 2025? Avrunda till en decimal.
+
+@tabell Vattenverk och läckor
+i Tabellen visar vattnet från tre vattenverk under ett år.
+k Vattenverk | Pumpat (tusen m³) | Läckor (%) | Hushåll (hushåll)
+Norra | 2 000 | 20 | 8 000
+Södra | 1 500 | 12 | 6 600
+Västra | 960 | 30 | 3 500
+f Hushållen betalar [28] kr per m³ för vattnet som kommer fram.
+f a1=1600/b1n tusen m³ | Från Norra kom 1 600 tusen m³ vatten fram till hushållen. Hur många tusen m³ hade pumpats?
+v a2*b2n;#1*1000;#2/c2 m³ | Hur många m³ vatten kom fram till varje hushåll från Södra i genomsnitt?
+v a2*b2p;a3*b3p;#1+#2;a2+a3;#3%#4 % | Hur många procent av vattnet som Södra och Västra pumpade sammanlagt läckte ut? Avrunda till hela procent.
+s a2*b2n tusen m³ | Hur många tusen m³ vatten kom fram till hushållen från Södra?
+v b1-15;a1*#1p;#2*f1 tkr | ~
+v a3*b3n;#1/80p tusen m³ | Läckorna i Västra minskar till 20 %. Hur många tusen m³ behöver då pumpas för att lika mycket vatten ska komma fram?
+
+@tabell Rekryteringen steg för steg
+i Tabellen visar tre rekryteringar, från ansökan till anställning.
+k Tjänst | Ansökningar (st) | Till intervju (%) | Anställda (st) | Kostnad (kr)
+Säljare | 240 | 15 | 4 | 96 000
+Utvecklare | 90 | 20 | 3 | 132 000
+Ekonom | 160 | 10 | 2 | 58 000
+f a1=36/b1p st | Till tjänsten Säljare kom 36 personer på intervju. Hur många ansökningar hade kommit in?
+v a2*b2p;#1/c2 personer | Hur många personer intervjuades för varje anställd utvecklare?
+r d?/c? max | Rangordna tjänsterna efter kostnad per anställd. Börja med högst.
+s a3*b3p personer | Hur många personer intervjuades till tjänsten Ekonom?
+v a1*b1p;a2*b2p;a3*b3p;#1+#2+#3;a:;#4%#5 % | ~
+v d1/c1;d2/c2;#2-#1;#3%#1 % | Hur många procent högre var kostnaden per anställd för Utvecklare än för Säljare? Avrunda till hela procent.
+
+@grupp Målet för återvinning
+i Diagrammet visar hur mycket av förpackningarna som återvinns, i procent, och målet.
+f Hushållen köpte [6 000] ton glas, [4 000] ton plast och [9 000] ton papper i förpackningar.
+k Material | Återvinns (%) | Målet (%)
+Glas | 85 | 90
+Plast | 30 | 50
+Papper | 80 | 85
+t b1=a1+5 % | Målet för glas är 5 procentenheter högre än det som återvinns. Ställ in stapeln för målet för glas.
+v b2-a2;f2*#1p ton | Hur många ton mer plast måste återvinnas för att nå målet?
+v f1*a1p;f2*a2p;f3*a3p;#1+#2+#3;f1+f2+f3;#4%#5 % | Hur många procent av den sammanlagda vikten av glas, plast och papper återvinns? Avrunda till hela procent.
+s f3*a3p ton | Hur många ton papper återvinns?
+v b2-a2;#1%a2 % | Med hur många procent måste återvinningen av plast öka för att nå målet? Avrunda till hela procent.
+v f1*a1n ton | ~
+
+@tabell Leasing eller köp av skrivare
+i Tabellen visar två sätt att skaffa en skrivare till kontoret.
+k Sätt | Direkt (kr) | Per månad (kr) | Per utskrift (öre)
+Köp | 18 000 | 0 | 40
+Leasing | 0 | 650 | 25
+f Kontoret skriver ut [4 000] sidor per månad. Avtalet gäller i [36] månader.
+v f1*c1;#1/100;#2*f2;a1+#3 kr | Hur många kronor kostar det sammanlagt under 36 månader att köpa skrivaren, med utskrifterna inräknade?
+v f1*c2;#1/100;b2+#2;#3*f2 kr | Hur många kronor kostar det sammanlagt under 36 månader att leasa skrivaren, med utskrifterna inräknade?
+s f1*c2;#1/100;b2+#2 kr | Hur många kronor per månad kostar det att leasa skrivaren, med utskrifterna inräknade?
+v c1-c2;f1*#1;#2/100 kr | Hur många kronor lägre är kostnaden för utskrifter per månad om kontoret leasar skrivaren än om det köper den?
+v b2*f2;#1-a1 kr | Räkna inte med utskrifterna. Hur många kronor dyrare är det att leasa skrivaren i 36 månader än att köpa den?
+
+@tabell Åkeriets lastbilar
+i Tabellen visar tre lastbilar under en vecka.
+k Lastbil | Körda mil (mil) | Diesel (liter) | Last (ton) | Dagar (dagar)
+Bil A | 300 | 900 | 80 | 5
+Bil B | 240 | 840 | 96 | 3
+Bil C | 180 | 504 | 45 | 5
+f Diesel kostar [18] kr per liter.
+v b1/a1;b2/a2;#2-#1;#3%#1 % | Hur många procent mer diesel per mil drog bil B än bil A? Avrunda till hela procent.
+r b?/a? min | Rangordna lastbilarna efter hur många liter diesel de drog per mil. Börja med minst.
+s b1*f1;#1/c1 kr | Hur många kronor kostade dieseln per ton last för bil A?
+v b2/a2;b3/a3;#1-#2;a2*#3;#4*f1 kr | Hur många kronor lägre hade dieselkostnaden varit för bil B om den hade dragit lika lite per mil som bil C?
+v a1/d1;a2/d2;#2-#1 mil | Hur många mil längre per dag körde bil B än bil A i genomsnitt?
+
+@cirkel Fastighetens kostnader
+i Diagrammet visar vad det kostar att driva ett hus under ett år.
+f Kostnaden är [2 400] tkr. Huset har [40] lägenheter.
+k Post | Andel (%)
+Uppvärmning | 35
+Räntor | 30
+Underhåll | 20
+Städning | 5
+Övrigt | 10
+v f1*a3p;#1*20p;#2/f2;#3*1000 kr | Underhållet blir 20 % dyrare. Hur många kronor per lägenhet och år är ökningen?
+v a2*50u;#1-a2;100+#2;#1%#3 % | Räntorna blir 50 % dyrare och allt annat kostar lika mycket. Hur många procent av kostnaden går till räntor då? Avrunda till hela procent.
+s f1*a3p;#1/f2 tkr | Hur många tkr per lägenhet kostar underhållet på ett år?
+v f1*a4p;#1*25n;f1*a4p;#3-#2 tkr | -
+t a1=100-(a2+a3+a4+a5) % | De fem delarna är 100 % tillsammans. Ställ in delen för uppvärmning.
+v f1*a2p;f1*a3p;#1-#2;#3*1000;#4/f2 kr | Hur många kronor mer per lägenhet kostar räntorna än underhållet?
+
+@tabell Spel på mobilen
+i Tabellen visar tre spel som ett företag säljer.
+k Spel | Nedladdningar (st) | Betalar (%) | Köp per betalande (kr)
+Drakön | 80 000 | 3 | 120
+Rymdspår | 50 000 | 6 | 80
+Kortleken | 200 000 | 1 | 95
+f Appbutiken tar [30] % av försäljningen. Betalar visar hur stor andel av nedladdningarna som leder till ett köp.
+v a1*b1p;#1*c1;#2*f1n kr | Hur många kronor får företaget för Drakön när appbutiken har tagit sin del?
+r a?*b?p*c? max | Rangordna spelen efter försäljning i kronor. Börja med högst.
+s a3*b3p;#1*c3 kr | Hur många kronor sålde Kortleken för?
+v a1*b1p;a2*b2p;a3*b3p;#1+#2+#3;a:;#4%#5 % | Hur många procent av alla nedladdningar av de tre spelen leder till ett köp? Avrunda till en decimal.
+v b2+2;a2*#1p;#2*c2;a2*b2p;#4*c2;#3-#5 kr | Andelen som betalar för Rymdspår ökar med 2 procentenheter. Hur många kronor ökar försäljningen med?
+
+@tabell Tre lägen för en ny butik
+i Ett företag väljer mellan tre lokaler. Tabellen visar en beräkning per månad.
+k Lokal | Besökare (personer) | Handlar (%) | Köp per kund som handlar (kr) | Hyra (kr)
+Torget | 6 000 | 40 | 180 | 95 000
+Stationen | 9 000 | 25 | 120 | 80 000
+Gallerian | 7 500 | 32 | 200 | 144 000
+f Varorna kostar [60] % av försäljningen i inköp.
+v a1*b1p;#1*c1;#2*f1n;#3-d1 kr | Hur många kronor per månad blir kvar på Torget när varor och hyra är betalda?
+v a3*b3p;#1*c3;d3%#2 % | Hur många procent av försäljningen i Gallerian går till hyra?
+s a2*b2p;#1*c2 kr | Hur många kronor per månad beräknas butiken på Stationen sälja för?
+r a?*b?p*c?*f1n-d? max | Rangordna lokalerna efter hur många kronor som blir kvar per månad när varor och hyra är betalda. Börja med mest.
+v d2/f1n;#1/c2 köp | -
+v a2*b2p;a1*b1p;#2-#1 kunder | Hur många fler kunder beräknas handla på Torget än på Stationen?
+
+@stapel Kunder per ort
+i Diagrammet visar hur många kunder ett gym har på fem orter.
+f Av kunderna slutar [20] % varje år.
+k Ort | Kunder (kunder)
+Sundsvall | 1 200
+Skövde | 800
+Växjö | 1 500
+Halmstad | 1 000
+Motala | 500
+v a4*f1p;a4*10p;#1+#2 kunder | Om ett år ska Halmstad ha 10 % fler kunder än i dag. Under året slutar 20 % av dagens kunder, men ingen av de nya. Hur många nya kunder behövs?
+v a2*f1n;#1*f1n kunder | Hur många av kunderna i Skövde är kvar efter två år?
+t a5=a:;#1 kunder | -
+t a1=a3*20n kunder | Sundsvall har 20 % färre kunder än Växjö. Ställ in stapeln för Sundsvall.
+s a3*f1p kunder | Hur många av kunderna i Växjö slutar på ett år?
+v a2+a4+a5;a2%#1 % | Räkna bara kunderna i Skövde, Halmstad och Motala. Hur många procent av kunderna finns i Skövde? Avrunda till hela procent.
+
+@linje Elpris och förbrukning
+i Diagrammet visar elpriset under fem månader för ett bageri. En krona är 100 öre.
+f Bageriet förbrukar [6 000] kWh i månaden. Momsen är [25] %.
+k Månad | Elpris (öre per kWh)
+November | 80
+December | 120
+Januari | 150
+Februari | 135
+Mars | 90
+v f1*a3;#1/100;#2*f2u kr | Priserna är utan moms. Hur många kronor kostade elen i januari med moms?
+v a2-a1;#1%a1;a3-a2;#3%a2;#2-#4 procentenheter | Hur många procentenheter större var höjningen i procent från november till december än från december till januari?
+s f1*a4;#1/100 kr | Priserna är utan moms. Hur många kronor kostade elen i februari utan moms?
+v a:;#1/5;f1*5;#3*#2;#4/100 kr | Priserna är utan moms. Hur många kronor kostade elen under de fem månaderna utan moms?
+v f1*20n;a3-a1;#1*#2;#3/100 kr | -
+v f1*a3;f1*20n;#2*a3;#1-#3;#4/100 kr | Hur många kronor utan moms hade bageriet sparat i januari med 20 % lägre förbrukning?
+
+@tabell Löneökning och nya anställda
+i Tabellen visar lönekostnaden på tre avdelningar i år.
+k Avdelning | Anställda (personer) | Lönekostnad (tkr per år)
+Sälj | 12 | 6 000
+Lager | 20 | 8 400
+Ekonomi | 5 | 2 800
+f Nästa år höjs alla löner med [3] %.
+v b1*f1u;#1/a1;#1+2*#2 tkr | Avdelningen Sälj anställer två personer till med samma medellön som de andra. Hur många tkr blir avdelningens lönekostnad nästa år?
+v b:;#1*f1p tkr | Hur många tkr dyrare blir lönerna för de tre avdelningarna nästa år med samma antal anställda?
+r b?/a? max | Rangordna avdelningarna efter lönekostnad per anställd. Börja med högst.
+s b2*f1u tkr | Hur många tkr blir lönekostnaden för avdelningen Lager nästa år med samma antal anställda?
+v b3/a3;b2/a2;#1-#2;#3%#2 % | Hur många procent högre är lönekostnaden per anställd på avdelningen Ekonomi än på avdelningen Lager? Avrunda till hela procent.
+
+@tabell Ny värme i huset
+i Tabellen visar tre sätt att värma ett hus.
+f Ett bidrag betalar [30] % av priset för bergvärme.
+k System | Pris (kr) | Kostnad per år (kr)
+Bergvärme | 160 000 | 14 000
+Luftvärme | 90 000 | 22 000
+Fjärrvärme | 50 000 | 27 000
+v a1-a2;b2-b1;#1/#2 år | Räkna utan bidraget. Efter hur många år har bergvärme och luftvärme kostat lika mycket sammanlagt, med priset inräknat?
+v a1*f1n;#1-a2;b2-b1;#2/#3 år | Räkna med bidraget. Efter hur många år har bergvärme och luftvärme kostat lika mycket sammanlagt, med priset inräknat?
+s a1*f1n kr | Hur många kronor kostar det att köpa bergvärme när bidraget är avdraget?
+v b3*10;a3+#1;b2*10;a2+#3;#2-#4 kr | Hur många kronor dyrare är fjärrvärme än luftvärme sammanlagt under tio år, med priset inräknat?
+r a?+b?*15 min | Räkna utan bidraget. Rangordna systemen efter vad de kostar sammanlagt under 15 år, med priset inräknat. Börja med det billigaste.
+
+@grupp Omsättning och resultat
+i Diagrammet visar ett företags omsättning och resultat, i mkr. Marginalen är resultatet i procent av omsättningen.
+k År | Omsättning (mkr) | Resultat (mkr)
+2022 | 80 | 4
+2023 | 100 | 7
+2024 | 120 | 12
+2025 | 150 | 9
+v b1%a1;b2%a2;#2-#1 procentenheter | Med hur många procentenheter ökade marginalen från 2022 till 2023?
+t b4=a4*6p mkr | Marginalen var 6 % 2025. Ställ in stapeln för resultatet 2025.
+v a2-a1;#1%a1;a3-a2;#3%a2;#2-#4 procentenheter | Omsättningen ökade både 2023 och 2024, jämfört med året före. Räkna ut båda ökningarna i procent. Hur många procentenheter större var ökningen 2023 än ökningen 2024?
+s b3%a3 % | Hur många procent var marginalen 2024?
+v a4*3p;b3-#1 mkr | Anta att marginalen hade varit 3 % 2025. Hur många miljoner kronor lägre hade resultatet 2025 varit än resultatet 2024?
+
+@tabell Tre stora kunder
+i Tabellen visar tre kunder hos ett konsultföretag. Intäkten är före rabatten.
+f En arbetad timme kostar företaget [700] kr.
+k Kund | Intäkt (kr) | Tid (timmar) | Rabatt (%)
+Kund 1 | 240 000 | 200 | 0
+Kund 2 | 180 000 | 120 | 10
+Kund 3 | 300 000 | 300 | 5
+v a2*c2n;b2*f1;#1-#2 kr | Hur många kronor blir kvar från kund 2 när rabatten är avdragen och timmarna är betalda?
+r a?*c?n-b?*f1 max | Rangordna kunderna efter hur många kronor som blir kvar när rabatten är avdragen och timmarna är betalda. Börja med mest.
+v a3*c3n;#1/b3 kr | Hur många kronor per timme får företaget från kund 3 efter rabatten?
+s a1/b1;#1-f1 kr | Hur många kronor per timme blir kvar från kund 1 när företagets kostnad för timmen är avdragen?
+v a1*15n;b1*f1;#1-#2 kr | Kund 1 får 15 % rabatt nästa år, med samma antal timmar. Hur många kronor blir då kvar från kund 1 när timmarna är betalda?
+
+@linje Värdet på en maskin
+i Diagrammet visar vad en maskin är värd, i tkr. Den köptes i början av år 1.
+k Tidpunkt | Värde (tkr)
+Vid köpet | 1 000
+Efter år 1 | 800
+Efter år 2 | 640
+Efter år 3 | 512
+v a2-a3;#1%a2 % | Med hur många procent sjönk värdet under år 2?
+v a4*25n;#1*25n tkr | Under år 4 och år 5 sjunker värdet med 25 % per år. Hur många tkr är maskinen värd efter år 5?
+s a1-a4 tkr | Hur många tkr hade värdet sjunkit sammanlagt efter år 3?
+v a1-a2;a3-a4;#1-#2 tkr | Hur många tkr mer sjönk värdet under år 1 än under år 3?
+v a1-a3;#1%a1 % | Hur många procent av värdet vid köpet hade försvunnit efter år 2?
+
+@prislista Paket för konferensen
+i Prislistan visar priset utan moms. Lokalen betalas en gång för hela gruppen.
+f Momsen är [12] %. Grupper på minst [20] personer får [15] % rabatt på priset per person.
+k Paket | Per person (kr) | Lokal (kr)
+Halvdag | 350 | 2 000
+Heldag | 600 | 0
+Dygn | 1 850 | 0
+v 25*a2;#1*f3n;#2*f1u kr | Hur många kronor med moms kostar paketet Heldag för 25 personer?
+v 12*a1;#1+b1 kr | Hur många kronor utan moms kostar paketet Halvdag för 12 personer?
+v a2-a1;b1/#1 personer | Vid hur många personer, färre än 20, kostar paketen Halvdag och Heldag lika mycket?
+s 30*a3;#1*f3n kr | Hur många kronor utan moms kostar paketet Dygn för 30 personer?
+v 19*a2;20*a2;#2*f3n;#1-#3 kr | Hur många kronor billigare är paketet Heldag för 20 personer än för 19 personer, utan moms?
+
+@tabell Samma vara i tre kanaler
+i Tabellen visar hur ett företag säljer en vara. Kanalen behåller en del av priset som kunden betalar.
+f Varan kostar [200] kr att tillverka.
+k Kanal | Pris till kund (kr) | Kanalens del (%) | Sålda (st)
+Egen butik | 500 | 0 | 300
+Nätbutik | 480 | 15 | 600
+Varuhus | 520 | 35 | 400
+v a2*b2n;#1-f1;#2*c2 kr | Hur många kronor får företaget kvar sammanlagt från kanalen Nätbutik när kanalens del och tillverkningen är betalda?
+r a?*b?n-f1 max | Rangordna kanalerna efter hur många kronor företaget får kvar per såld vara när kanalens del och tillverkningen är betalda. Börja med mest.
+s a3*b3n kr | Hur många kronor av priset får företaget när ett varuhus säljer en vara?
+v a1-f1;#1*c1;a3*b3n;#3-f1;#4*c3;#2-#5 kr | Räkna bort kanalens del och tillverkningen. Hur många kronor mer får företaget kvar sammanlagt från kanalen Egen butik än från kanalen Varuhus?
+v c:;c2%#1 % | Hur många procent av alla sålda varor såldes i kanalen Nätbutik? Avrunda till hela procent.
+
+@cirkel Fondens placeringar
+i Diagrammet visar var en fond har placerat sina pengar.
+f Fonden är värd [800] mkr.
+k Plats | Andel (%)
+Sverige | 35
+Europa | 25
+USA | 28
+Asien | 7
+Kontanter | 5
+v f1*a1p;#1*10u;f1-#1+#2;#2%#3 % | Placeringarna i Sverige stiger med 10 % och allt annat är lika mycket värt. Hur många procent av fonden finns då i Sverige? Avrunda till hela procent.
+s f1*a2p mkr | Hur många miljoner kronor har fonden i Europa?
+t a5=100-(a1+a2+a3+a4) % | De fem delarna är 100 % tillsammans. Ställ in delen för kontanter.
+v f1*a3p;#1*25p mkr | Placeringarna i USA faller med 25 %. Hur många miljoner kronor förlorar fonden?
+v f1*10p;f1*a4p;#1-#2 mkr | Fonden flyttar pengar till Asien, så att andelen där blir 10 %. Hur många miljoner kronor behöver flyttas?
+
+@stapel Reklamationer per fabrik
+i Diagrammet visar hur många varor av varje tusen som kunder reklamerade. En reklamation är en vara som kunden klagar på.
+f Varje fabrik tillverkar [50] tusen varor per år. En reklamation kostar [400] kr.
+k Fabrik | Reklamationer per tusen varor (st)
+Fabrik A | 12
+Fabrik B | 9
+Fabrik C | 15
+Fabrik D | 10
+v a1*f1;#1*f2 kr | Hur många kronor per år kostar reklamationerna för fabrik A?
+v a3-a2;#1*f1;#2*f2 kr | Hur många kronor mer per år kostar reklamationerna för fabrik C än för fabrik B?
+s a2*f1 st | Hur många reklamationer får fabrik B på ett år?
+t a4=a3-5 st | Fabrik D har 5 färre reklamationer per tusen varor än fabrik C. Ställ in stapeln för fabrik D.
+v a1*25p;#1*f1 st | Fabrik A minskar reklamationerna med 25 %. Hur många färre reklamationer blir det på ett år?
+
+@tabell Sparande med avgift
+i Tabellen visar tre sätt att spara. Avgiften dras en gång per år och räknas på värdet i dag.
+k Sparande | Sätts in per månad (kr) | Avgift (%) | Värde i dag (kr)
+Fond A | 1 000 | 1,5 | 200 000
+Fond B | 2 000 | 0,4 | 150 000
+Konto | 500 | 0 | 80 000
+v c1*b1p;c2*b2p;#1-#2 kr | Hur många kronor högre per år är avgiften för Fond A än för Fond B?
+v a3*12;c3+#1 kr | Räkna utan ränta. Hur många kronor finns på sparandet Konto om ett år?
+s c1*b1p kr | Hur många kronor är avgiften för Fond A på ett år?
+v c2*6u;a2*12;#1+#2 kr | Räkna utan avgift. Värdet i dag på Fond B stiger med 6 % på ett år, men pengarna som sätts in under året ger ingenting. Hur många kronor finns i Fond B om ett år?
+v b1-b2;c1*#1p;#2*10 kr | Fond A sänker avgiften till samma nivå som Fond B. Hur många kronor lägre blir avgiften för Fond A sammanlagt på tio år, räknat på värdet i dag?
+
+@grupp Arbetslösheten i två regioner
+i Diagrammet visar hur stor andel som är arbetslösa i tre åldersgrupper, i procent.
+f Det finns [20 000] unga i Norr och [30 000] unga i Söder.
+k Ålder | Norr (%) | Söder (%)
+Unga | 12 | 15
+Medelålders | 5 | 6
+Äldre | 6 | 8
+v f1*a1p;f2*b1p;#2-#1 personer | Hur många fler unga är arbetslösa i Söder än i Norr?
+v f1*a1p;f2*b1p;#1+#2;f1+f2;#3%#4 % | Hur många procent av alla unga i de två regionerna är arbetslösa?
+s b1-a1 procentenheter | Hur många procentenheter högre är arbetslösheten bland unga i Söder än bland unga i Norr?
+v b1-a1;#1%a1 % | Hur många procent högre är arbetslösheten bland unga i Söder än bland unga i Norr? Räkna i procent och inte i procentenheter.
+t b3=b2+2 % | I Söder är arbetslösheten 2 procentenheter högre bland äldre än bland medelålders. Ställ in stapeln för äldre i Söder.
+
+@tabell Bageriets mjöl
+i Tabellen visar tre varor. Mjölet är vikten per vara. Kostnaden är för allt som behövs till varan, även mjölet.
+f Bageriet har [90] kg mjöl.
+k Vara | Mjöl (gram) | Kostnad (kr) | Pris (kr)
+Limpa | 600 | 11 | 45
+Bulle | 60 | 3 | 22
+Kaka | 40 | 4 | 18
+v f1*1000;#1/a1 st | Hur många av varan Limpa räcker mjölet till?
+v f1*40p;#1*1000;#2/a2;c2-b2;#3*#4 kr | Av mjölet används 40 % till varan Bulle och allt blir sålt. Hur många kronor blir kvar när kostnaden är betald?
+r (c?-b?)/a?*1000 max | Räkna ut hur många kronor varje vara ger när kostnaden är betald. Rangordna varorna efter hur mycket det blir per kilo mjöl. Börja med mest.
+s c1-b1;#1*120 kr | Bageriet säljer 120 av varan Limpa. Hur många kronor blir kvar när kostnaden är betald?
+v b3*25u;c3-#1;#2%c3 % | Kostnaden för varan Kaka stiger med 25 %. Hur många procent av priset blir då kvar när kostnaden är betald? Avrunda till hela procent.
+
+@linje Kunderna under dagen
+i Diagrammet visar hur många kunder per timme som kommer till en butik.
+f En kassa hinner med [20] kunder per timme. En kassör kostar [240] kr per timme.
+k Tid | Kunder per timme (kunder)
+Klockan 10 | 40
+Klockan 12 | 100
+Klockan 14 | 70
+Klockan 16 | 120
+Klockan 18 | 80
+v a4-a1;#1/f1 kassor | Hur många fler kassor behövs klockan 16 än klockan 10 för att hinna med alla kunder?
+s a2/f1;#1*f2 kr | Hur många kronor per timme kostar kassörerna som behövs klockan 12?
+v a4-a3;#1%a3 % | Hur många procent fler kunder per timme kommer klockan 16 än klockan 14? Avrunda till hela procent.
+v a:;#1/5 kunder | Hur många kunder per timme kommer i genomsnitt, räknat på de fem klockslagen?
+v a4*50u;#1/f1;a4/f1;#2-#3 kassor | Före jul kommer 50 % fler kunder än vanligt klockan 16. Hur många fler kassor behövs då än en vanlig dag?
+
+@tabell Bilarna hos hyrfirman
+i Tabellen visar tre modeller och hur stor del av bilarna som är uthyrda en vanlig dag.
+f En månad är [30] dagar.
+k Modell | Bilar (bilar) | Uthyrda (%) | Pris per dag (kr)
+Småbil | 30 | 70 | 400
+Kombi | 20 | 80 | 600
+Skåpbil | 10 | 50 | 900
+v a1*b1p;#1*c1;#2*f1 kr | Hur många kronor per månad får firman in på modellen Småbil?
+r a?*b?p*c? max | Rangordna modellerna efter hur många kronor de ger per dag. Börja med mest.
+s a2*b2p bilar | Hur många bilar av modellen Kombi är uthyrda en vanlig dag?
+v a3*b3p;#1*c3;c3*20n;a3*90p;#3*#4;#5-#2 kr | Priset på modellen Skåpbil sänks med 20 %, och då blir 90 % av skåpbilarna uthyrda. Hur många kronor mer per dag får firman in på modellen Skåpbil?
+v a1*b1p;a2*b2p;a3*b3p;#1+#2+#3;a:;#4%#5 % | Hur många procent av alla bilar i firman är uthyrda en vanlig dag?
+
+@prislista Ladda elbilen
+i Prislistan visar fyra platser att ladda på. En laddare på 11 kW laddar 11 kWh per timme.
+f Ett fullt batteri rymmer [66] kWh. Bilen drar [2] kWh per mil.
+k Plats | Laddare (kW) | El (kr per kWh) | Parkering per timme (kr)
+Hemma | 11 | 1,50 | 0
+Jobbet | 22 | 2,00 | 0
+Vägen | 150 | 5,50 | 0
+Centrum | 22 | 3,00 | 20
+v f1/a1 timmar | Hur många timmar tar det att ladda ett tomt batteri fullt på platsen Hemma?
+v b3-b1;f2*#1 kr | Hur många kronor dyrare per mil är elen från platsen Vägen än från platsen Hemma?
+s f1*b2 kr | Hur många kronor kostar det att ladda ett tomt batteri fullt på platsen Jobbet?
+v f1/a4;#1*c4;f1*b4;#2+#3 kr | Hur många kronor kostar det sammanlagt att ladda ett tomt batteri fullt på platsen Centrum, med parkeringen?
+v 2000*f2;b2-b1;#1*#2 kr | Bilen kör 2 000 mil på ett år. Hur många kronor dyrare är det att alltid ladda på platsen Jobbet än att alltid ladda på platsen Hemma?
+
+@grupp Planen och det som blev tillverkat
+i Diagrammet visar hur många varor en fabrik planerade och hur många som blev tillverkade.
+k Vecka | Plan (st) | Tillverkat (st)
+Vecka 1 | 500 | 440
+Vecka 2 | 600 | 630
+Vecka 3 | 550 | 495
+Vecka 4 | 650 | 585
+t b4=a4*10n st | Vecka 4 tillverkade fabriken 10 % färre varor än planen. Ställ in stapeln för det som blev tillverkat vecka 4.
+v b1+b2+b3;a1+a2+a3;#1%#2 % | Lägg ihop vecka 1, vecka 2 och vecka 3. Hur många procent av planen blev tillverkat? Avrunda till hela procent.
+v a1-b1;#1%a1 % | Hur många procent färre varor än planen tillverkade fabriken vecka 1?
+s b2-a2;#1%a2 % | Hur många procent fler varor än planen tillverkade fabriken vecka 2?
+v a1+a2+a3;b1+b2+b3;#1-#2 st | Hur många färre varor än planen tillverkade fabriken sammanlagt under vecka 1, vecka 2 och vecka 3?
+
+@tabell Försäkring med självrisk
+i Tabellen visar tre försäkringar. Kunden betalar själv självrisken. Av resten av skadan betalar försäkringen den del som står i tabellen.
+f Räkna med att en skada kostar [20 000] kr.
+k Försäkring | Kostnad per år (kr) | Självrisk (kr) | Försäkringens del (%)
+Liten | 1 800 | 5 000 | 60
+Mellan | 3 000 | 3 000 | 80
+Stor | 4 200 | 1 500 | 100
+v f1-b2;#1*c2p kr | Hur många kronor av skadan betalar försäkringen Mellan?
+v f1-b1;#1*c1p;f1-#2;#3+a1 kr | En kund med försäkringen Liten får en skada. Hur många kronor kostar året för kunden sammanlagt, med försäkringens kostnad per år?
+s f1-b3 kr | Hur många kronor av skadan betalar försäkringen Stor?
+v a3-a1;#1*5 kr | En kund har inga skador på fem år. Hur många kronor mer kostar försäkringen Stor än försäkringen Liten sammanlagt under de fem åren?
+r a?+f1-(f1-b?)*c?p min | En kund får en skada på ett år. Rangordna försäkringarna efter vad året kostar för kunden, med försäkringens kostnad per år. Börja med den billigaste.
+
+@stapel Månadens övertid
+i Diagrammet visar hur många timmar övertid fyra avdelningar hade under en månad.
+f En vanlig timme kostar [240] kr. En timme övertid kostar [50] % mer.
+k Avdelning | Övertid (timmar)
+Lagret | 120
+Butiken | 80
+Köket | 150
+Kontoret | 40
+v f1*f2u;#1*a1 kr | Hur många kronor kostade övertiden på lagret?
+v f1*f2p;#1*a3 kr | Hur många kronor hade företaget sparat om timmarna i köket hade varit vanliga timmar i stället för övertid?
+s f1*f2u kr | Hur många kronor kostar en timme övertid?
+t a4=a2*50n timmar | Kontoret hade 50 % mindre övertid än butiken. Ställ in stapeln för kontoret.
+v a1+a2+a3;a3%#1 % | Räkna bara lagret, butiken och köket. Hur många procent av övertiden kom från köket? Avrunda till hela procent.
+
+@tabell Uteblivna besök på tre kliniker
+i Tabellen visar bokade besök under en månad och hur stor del av patienterna som inte kom.
+f Den som inte kommer betalar [400] kr i stället för avgiften.
+k Klinik | Bokade (besök) | Uteblivna (%) | Avgift (kr)
+Väst | 400 | 5 | 250
+Öst | 250 | 12 | 300
+Syd | 600 | 8 | 200
+v a2*b2n;#1*c2;a2*b2p;#3*f1;#2+#4 kr | Hur många kronor fick kliniken Öst in sammanlagt, från både besök och uteblivna besök?
+s a3*b3p patienter | Hur många patienter kom inte till sitt bokade besök på kliniken Syd?
+v a1*b1p;a2*b2p;a3*b3p;#1+#2+#3;a:;#4%#5 % | Hur många procent av alla bokade besök på de tre klinikerna blev inte av? Avrunda till en decimal.
+r a?*b?p max | Rangordna klinikerna efter antalet uteblivna besök. Börja med flest.
+v b3-5;a3*#1p besök | Kliniken Syd vill minska andelen uteblivna besök till 5 %. Hur många färre uteblivna besök är det, med lika många bokade besök?
+
+@linje Abonnenter i filmtjänsten
+i Diagrammet visar hur många abonnenter en filmtjänst hade i slutet av varje månad.
+f Ett abonnemang kostar [99] kr per månad.
+k Månad | Abonnenter (abonnenter)
+Januari | 5 000
+Februari | 5 500
+Mars | 5 775
+April | 5 600
+Maj | 6 160
+v a2-a1;#1%a1;a3-a2;#3%a2;#2-#4 procentenheter | Räkna ut ökningen i procent från januari till februari och från februari till mars. Hur många procentenheter större var den första ökningen?
+v a1*4p;a2-a1;#1+#2 abonnenter | Av abonnenterna i januari slutade 4 % under februari. Hur många nya abonnenter kom under februari?
+s a3-a4 abonnenter | Hur många färre abonnenter hade tjänsten i april än i mars?
+v a5-a4;#1%a4 % | Med hur många procent ökade antalet abonnenter från april till maj?
+v a5-a1;#1*f1 kr | Hur många kronor mer per månad ger abonnenterna i maj än abonnenterna i januari?
+
+@tabell Tre förslag på ventilation
+i Tabellen visar tre förslag. Alla kostar pengar i början och sparar sedan lika mycket varje år.
+k Förslag | Kostar (tkr) | Sparar per år (tkr) | Håller i (år)
+Förslag A | 600 | 120 | 10
+Förslag B | 900 | 150 | 15
+Förslag C | 400 | 100 | 6
+v a1/b1 år | Efter hur många år har förslag A sparat lika mycket som det kostar?
+r b?*c?-a? max | Rangordna förslagen efter hur många tkr de har sparat sammanlagt när de är uttjänta och kostnaden är avdragen. Börja med mest.
+s b3*c3;#1-a3 tkr | Hur många tkr har förslag C sparat sammanlagt när det är uttjänt och kostnaden är avdragen?
+v a2*20n;#1/b2 år | Förslag B blir 20 % billigare. Efter hur många år har förslag B sparat lika mycket som det kostar?
+v b2*c2;#1-a2;#2/c2;b1*c1;#4-a1;#5/c1;#3-#6 tkr | Dra av kostnaden och dela resten på antalet år som förslaget håller. Hur många tkr mer per år ger förslag B än förslag A?

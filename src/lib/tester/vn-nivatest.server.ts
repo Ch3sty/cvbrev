@@ -5,8 +5,7 @@
  * klientbundeln".
  *
  * Urvalet är oförändrat: samma selectPassagesForSession med sessionens id
- * och underlagsversion som TestRunner gav testvyn i klienten (numeriskt
- * expert utan version, som förut). Klienten får texten, underlaget,
+ * och underlagsversion som TestRunner gav testvyn i klienten. Klienten får texten, underlaget,
  * påståendena och alternativen i samma ordning, utan facit. Genomgången
  * (rätt svar och förklaringen) byggs först när sessionen är rättad.
  *
@@ -19,6 +18,8 @@ import { selectPassagesForSession as verbalExpert } from '@/lib/verbalTestExpert
 import { selectPassagesForSession as numGrund } from '@/lib/numericalTest/selectPassages'
 import { selectPassagesForSession as numAvancerad } from '@/lib/numericalTestV2/selectPassages'
 import { selectPassagesForSession as numExpert } from '@/lib/numericalTestExpert/selectPassages'
+import { selectProvPassagesForSession as numProv } from '@/lib/numericalTestProv/selectProv'
+import type { Passage6, Question6 } from '@/lib/numeriskV6/bank'
 import type { Expert5, Jamfor5 } from '@/lib/verbalV5/typer'
 import type { Passage as NumPassage } from '@/lib/numericalTest/types'
 import { sparadeDelar, underlagsVersion, type UnderlagVersion } from './underlagVersion'
@@ -50,10 +51,11 @@ const URVAL: Record<string, Urval> = {
   'verbal-resonemang': { form: 'verbal', valj: (id, v, d) => verbalGrund(id, undefined, v, d) as unknown as VerbalPassage[] },
   'verbal-resonemang-v2': { form: 'verbal', valj: (id, v, d) => verbalAvancerad(id, undefined, v, d) as unknown as VerbalPassage[] },
   'verbal-resonemang-expert': { form: 'argument', valj: (id, v, d) => verbalExpert(id, undefined, v, d) },
-  'numeriskt-test': { form: 'siffror', valj: (id, v) => numGrund(id, undefined, v) },
-  'numeriskt-test-v2': { form: 'siffror', valj: (id, v) => numAvancerad(id, undefined, v) as unknown as NumPassage[] },
-  // Numeriskt expert har bara en version (som TestRunner förut).
-  'numeriskt-test-expert': { form: 'siffror', valj: (id) => numExpert(id) as unknown as NumPassage[] },
+  'numeriskt-test': { form: 'siffror', valj: (id, v, d) => numGrund(id, undefined, v, d) },
+  'numeriskt-test-v2': { form: 'siffror', valj: (id, v, d) => numAvancerad(id, undefined, v, d) as unknown as NumPassage[] },
+  'numeriskt-test-expert': { form: 'siffror', valj: (id, v, d) => numExpert(id, undefined, v, d) as unknown as NumPassage[] },
+  // Bara genomgången: provet självt går inte att starta (testConfig level prov).
+  'numeriskt-test-prov': { form: 'siffror', valj: (id, v, d) => numProv(id, v, d) },
 }
 
 /** Slugarna som går genom servern; övriga får null. */
@@ -106,6 +108,7 @@ function bygg(slug: string, sessionId: string, meta: unknown): { innehall: VnNiv
               kontext: p.contextText || null,
               tabell: p.dataTable ?? null,
               diagram: p.chartData ?? null,
+              ...((p as Partial<Passage6>).num6 ? { num6: (p as Partial<Passage6>).num6 } : {}),
             }
       p.questions.forEach((q, i) => {
         uppgifter.push({
@@ -117,6 +120,7 @@ function bygg(slug: string, sessionId: string, meta: unknown): { innehall: VnNiv
           form: (q as Partial<Expert5['questions'][number]>).form ?? 'rader',
           iDel: i + 1,
           delAntal: p.questions.length,
+          ...((q as Partial<Question6>).fraga6 ? { fraga6: (q as Partial<Question6>).fraga6 } : {}),
         })
         facit.set(q.id, { ratt: q.correctAnswerId, forklaring: q.explanation ?? null, vnFacit: vnFacitData(q) })
       })

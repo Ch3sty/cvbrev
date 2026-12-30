@@ -43,6 +43,7 @@ export interface NumeriskFraga {
   text: string;
   /** Alternativen i sessionens blandade ordning, utan facit. */
   alternativ: { id: string; text: string }[];
+  fraga6?: import('@/lib/numeriskV6/typer').Fraga6;
 }
 
 export interface NumeriskDel {
@@ -51,6 +52,7 @@ export interface NumeriskDel {
   kontext: string;
   tabell: { headers: string[]; rows: (string | number)[][]; caption?: string; highlightLastRow?: boolean } | null;
   diagram: unknown | null;
+  num6?: import('@/lib/numeriskV6/typer').Underlag6;
   fragor: NumeriskFraga[];
 }
 

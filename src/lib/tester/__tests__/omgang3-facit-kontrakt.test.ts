@@ -48,7 +48,7 @@ describe('Träna: text- och sifferpasset', () => {
           utan(fore)
           // Ett svar: återkopplingen bär facit, uppgifterna fortfarande inte.
           const p = fore.punkter[0]
-          const svar = p.alternativ[0].id
+          const svar = p.alternativ[0]?.id ?? '12300'
           const r = ratta(kind, id, p.nyckel, svar, rad.id)!
           const efter = vnPassVy({ ...rad, answers: [{ q_id: p.nyckel, svar, selected: r.selected, visat: r.visat, correct: r.correct, time_spent: 20 }] } as never)!
           utan({ underlag: efter.underlag, punkter: efter.punkter })
@@ -60,11 +60,11 @@ describe('Träna: text- och sifferpasset', () => {
     })
   }
 
-  it('numeriskt: räknevägen i återkopplingen har steg, och anvander pekar på underlaget', () => {
+  it('numeriskt: uträkningen i återkopplingen har steg', () => {
     const id = passPool('numerisk', 'grund')[0].id
     const form = klientform('numerisk', id, 's1')!
-    const r = form.punkter.map((p) => ratta('numerisk', id, p.nyckel, p.alternativ[0].id, 's1')!).find((x) => x.vnFacit?.losning)
-    expect(r?.vnFacit?.losning?.steg.length).toBeGreaterThan(0)
+    const r = form.punkter.map((p) => ratta('numerisk', id, p.nyckel, p.alternativ[0]?.id ?? '12300', 's1')!).find((x) => x.vnFacit?.num6)
+    expect(r?.vnFacit?.num6?.steg?.length).toBeGreaterThan(0)
   })
 })
 

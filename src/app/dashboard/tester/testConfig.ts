@@ -408,11 +408,11 @@ export const TEST_CONFIGS: TestConfig[] = [
     kind: 'numerisk',
     level: 'grund',
     title: 'Numeriskt test, grundnivå',
-    description: 'Tolka tabeller och diagram. Nivån där siffran du behöver står i underlaget.',
+    description: 'Tolka tabeller, diagram och prislistor. Nivån där talen du behöver står i underlaget.',
     levelBlurb:
-      'Du läser av ett värde och räknar en andel eller en förändring. Räknaren är tillåten, och det som mäts är att du hittar rätt siffra i rätt kolumn.',
+      'Du läser av några tal och räknar i ett eller två steg. Ibland väljer du svaret, ibland skriver du det själv eller ställer in en stapel. Räknare är tillåten.',
     api: '/api/numericalTest',
-    // 5 underlag × 4 frågor (riktlinjer-tester-v2 2.5): 45 minuter var för
+    // 4 underlag × 5 frågor (underlagsversion 6, numeriskV6/bank.ts): 45 minuter var för
     // långt och bara en av nio slutförde. Låst mot urvalet i
     // __tests__/testConfig.totals.test.ts.
     totalQuestions: 20,
@@ -425,11 +425,11 @@ export const TEST_CONFIGS: TestConfig[] = [
     kind: 'numerisk',
     level: 'avancerad',
     title: 'Numeriskt test, avancerad nivå',
-    description: 'Tolka tabeller och diagram. Nivån där svaret kräver flera steg.',
+    description: 'Tolka tabeller, diagram och prislistor. Nivån där svaret kräver flera steg.',
     levelBlurb:
-      'Svaret ligger två eller tre räkneoperationer bort och underlaget innehåller siffror du inte ska använda. Att välja bort rätt data är halva uppgiften.',
+      'Du räknar i två eller tre steg, och underlaget har tal som du inte ska använda. Halva uppgiften är att välja rätt tal. Räknare är tillåten.',
     api: '/api/numericalTestV2',
-    // 5 underlag × 4 frågor, samma kortning som grundnivån.
+    // 4 underlag × 5 frågor, samma kortning som grundnivån.
     totalQuestions: 20,
     minutes: 25,
     quotaFeature: 'test:numerical-reasoning-v2',
@@ -441,11 +441,11 @@ export const TEST_CONFIGS: TestConfig[] = [
     kind: 'numerisk',
     level: 'expert',
     title: 'Numeriskt test, expertnivå',
-    description: 'Investeringskalkyl och optimering. Nivån för tjänster med budget och analys.',
+    description: 'Procent, index, valutor och budget i flera steg. Nivån för tjänster med budget och analys.',
     levelBlurb:
-      'Kalkyler med flera variabler, marginaler och villkor som ska vägas mot varandra. Nivån som används för controller-, analytiker- och konsultroller.',
+      'Du räknar i tre steg eller fler och kombinerar tabellen med villkoren under den. Nivån passar dig som söker jobb som controller, analytiker eller konsult.',
     api: '/api/numericalTestExpert',
-    // 5 underlag × 4 frågor, samma kortning som grundnivån.
+    // 4 underlag × 5 frågor, samma kortning som grundnivån.
     totalQuestions: 20,
     minutes: 25,
     quotaFeature: 'test:numerical-reasoning-expert',
@@ -460,7 +460,8 @@ export const TEST_CONFIGS: TestConfig[] = [
     levelBlurb:
       'Blandade frågor från alla nivåer i följd. Du ser aldrig hur du ligger till under tiden, bara resultatet efteråt.',
     api: '/api/numericalTestProv',
-    totalQuestions: 36,
+    // 6 underlag × 5 frågor från underlagsversion 6. Äldre prov: LEGACY_TOTAL.
+    totalQuestions: 30,
     minutes: 40,
     examMinutes: 40,
     quotaFeature: 'test:numerical-reasoning-prov',
@@ -524,6 +525,7 @@ export const LEGACY_TOTAL: Readonly<Record<string, number>> = {
   'numeriskt-test': 32,
   'numeriskt-test-v2': 32,
   'numeriskt-test-expert': 32,
+  'numeriskt-test-prov': 36,
 }
 
 /** Sessionens antal frågor: meta.antal när det finns, annars det gamla antalet för kortade test. */

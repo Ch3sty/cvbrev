@@ -23,6 +23,7 @@ import { getAllPassages as verbalExpert } from '@/lib/verbalTestExpert/validator
 import { getAllPassages as numGrund } from '@/lib/numericalTest/validator';
 import { getAllPassages as numAvancerad } from '@/lib/numericalTestV2/validator';
 import { getAllPassages as numExpert } from '@/lib/numericalTestExpert/validator';
+import { familjer6, hittaFraga6 } from '@/lib/numeriskV6/bank';
 import { PRIOR_P, lasPPrior, svarighetPrior } from '@/lib/traning/svarighet';
 import type { Band } from '@/lib/kalibrering/flaggor';
 
@@ -67,6 +68,12 @@ type Underlag = {
   questions: { id: string; difficulty?: number; options?: { misstag?: { typ?: string } }[] }[];
 };
 
+/** Numeriskt från underlagsversion 6: det vanligaste kända felet, också för frågor utan alternativ. */
+const familjFor6 = (id: string): string | null => {
+  const q = hittaFraga6(id);
+  return q ? familjer6(q)[0] ?? null : null;
+};
+
 function bygg(): RegisterRad[] {
   const ut: RegisterRad[] = [];
   const matris = (lista: readonly unknown[], niva: Niva, fil: string) => {
@@ -109,16 +116,19 @@ function bygg(): RegisterRad[] {
   const underlag = (lista: readonly unknown[], kind: TestKind, niva: Niva, fil: string, pensionerad = false) => {
     for (const p of lista as Underlag[]) {
       for (const q of p.questions ?? []) {
-        const familj = q.options?.map((o) => o.misstag?.typ).find((t): t is string => typeof t === 'string') ?? null;
+        const familj = familjFor6(q.id) ?? q.options?.map((o) => o.misstag?.typ).find((t): t is string => typeof t === 'string') ?? null;
         ut.push({ test_kind: kind, id: q.id, niva, band: niva, familj, p_prior: prior(p.p_prior, q.difficulty ?? p.difficulty), bankfil: fil, pensionerad });
       }
     }
   };
   underlag(verbalExpert(5), 'verbal', 'expert', 'src/lib/verbalV5 (expert)');
   underlag(verbalExpert(4), 'verbal', 'expert', 'src/lib/verbalTestExpert', true);
-  underlag(numGrund(3), 'numerisk', 'grund', 'src/lib/numericalTest');
-  underlag(numAvancerad(3), 'numerisk', 'avancerad', 'src/lib/numericalTestV2');
-  underlag(numExpert(), 'numerisk', 'expert', 'src/lib/numericalTestExpert');
+  underlag(numGrund(6), 'numerisk', 'grund', 'src/lib/numeriskV6 (grund)');
+  underlag(numAvancerad(6), 'numerisk', 'avancerad', 'src/lib/numeriskV6 (avancerad)');
+  underlag(numExpert(6), 'numerisk', 'expert', 'src/lib/numeriskV6 (expert)');
+  underlag(numGrund(3), 'numerisk', 'grund', 'src/lib/numericalTest', true);
+  underlag(numAvancerad(3), 'numerisk', 'avancerad', 'src/lib/numericalTestV2', true);
+  underlag(numExpert(1), 'numerisk', 'expert', 'src/lib/numericalTestExpert', true);
 
   // Samma id två gånger (en fråga i två filer): den första vinner.
   const sedda = new Set<string>();

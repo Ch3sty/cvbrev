@@ -1,0 +1,635 @@
+# g-01
+1 [Bul;P]*[Bul;S]
+2 [Kaf;S]-[Smö;S]
+3 [Kaf;P]+[Smö;P]
+4 max @P@*@S@
+5 [Smö;P]*[Smö;S]-[Jui;P]*[Jui;S]
+# g-02
+1 [Tor]*1.25
+5 [Ons]*{1}
+# g-03
+1 [Tot;H]-[Aku;H]-[Rön;H]-[Bar;H]
+2 [Aku;H]+[Aku;D]
+3 [Rön;D]/([Rön;H]+[Rön;D])*100
+5 max @D@
+# g-04
+4 [Bil]-[Till]
+1 100-[Bil]-[Buss]-[Till]
+2 {1}*[Bil]/100
+# g-05
+4 [2024]*{1}
+5 [2025]*1.1
+# g-06
+1 [Sla;F]+2*[Sla;V]
+2 [Hög;F]+[Hög;V]
+3 [Mar;F]-[Kak;F]
+4 ([Kak;F]+4*[Kak;V])*0.9
+5 min @V@
+# g-08
+1 [Barn;F]*1.2
+5 max @I@-@F@
+# g-09
+1 [Kvartal 1;F]*1.25
+2 ([Kvartal 2;I]-[Kvartal 2;F])/[Kvartal 2;F]*100
+4 [Kvartal 3;F]-[Kvartal 3;I]
+# g-10
+1 [Kon;B]*[Kon;T]*{1}
+2 [Sko;B]*[Sko;T]
+3 [Vår;B]*[Vår;T]-[But;B]*[But;T]
+4 max @B@*@T@
+5 [Sko;T]*{1}
+# g-11
+1 [8A;M]*0.75
+2 [8B;I]/[8B;M]*100
+3 [8B;M]-[8B;I]
+4 [8C;I]/[8C;E]
+5 max @I@/@M@
+6 [8B;M]/[8B;E]
+# g-12
+1 [Tis]-25
+2 [Mån]*{1}/60
+# g-13
+1 [Äpp;P]*[Äpp;V]
+2 5*[Pot;P]*[Pot;V]
+3 [Tom;P]*[Tom;V]
+4 min @P@*@V@
+5 [Mor;P]*0.8
+# g-14
+1 [Tot;Bet]-[Lok;Bet]-[Mat;Bet]-[För;Bet]
+2 [Lok;Bet]/[Lok;Bud]*100
+5 [Tot;Bud]-[Tot;Bet]
+# g-15
+3 [Maj]*{1}
+5 ([Apr]+[Maj]+[Jun])/3
+# g-16
+1 [Bas;M]/[Tot;M]*100
+2 [Dag;P]*[Dag;M]
+3 [Alla;P]-[Stu;P]
+4 [Bas;P]*12
+5 [Tot;M]-[Dag;M]-[Bas;M]-[Stu;M]
+# g-17
+2 {1}*([För]+[Tid])/100
+1 {1}*[Mat]/100
+3 100-[Mat]-[För]-[Tid]-[Övr]
+4 {1}*[Övr]/100
+# g-18
+1 [Dub;B]/[Dub;R]*100
+2 [Svi;B]*[Svi;P]
+3 [Fam;R]-[Fam;B]
+4 max @B@/@R@
+5 3*[Enk;P]*0.9
+# g-19
+1 [Bil 1]/{1}
+4 [Bil 2]*0.8
+# g-20
+2 [Vux;P]*[Vux;Jun]
+4 [Tot;Jul]-[Tot;Jun]
+5 [Barn;Jul]/[Tot;Jul]*100
+# g-21
+1 [Pan;L]/[Pan;B]*100
+2 ([Reg;B]-[Reg;L])*[Reg;P]
+3 [Läk;B]-[Läk;L]
+4 [Bjä;B]*[Bjä;P]
+5 max @B@-@L@
+# g-22
+3 sum(L)
+4 [Feb;L]-[Feb;U]
+5 [Feb;U]*0.75
+# g-23
+1 [Kop;A]*[Kop;P]
+2 [Skr;A]*[Skr;P]*(1+{1}/100)
+3 [Pär;A]*[Pär;P]
+4 max @A@*@P@
+5 [Whi;A]*[Whi;P]*{1}/100
+# g-24
+1 [Ärt;F]*1.2
+6 [Vet;I]/[Hav;F]
+# g-25
+2 ([Vecka 5]-[Vecka 4])/[Vecka 4]*100
+4 sum()/5
+5 ([Vecka 3]-[Vecka 4])/[Vecka 3]*100
+# g-26
+1 [Alm;P]*[Alm;T]*{1}
+2 [Bil;P]*[Bil;T]
+3 S<@P@*@T@>
+4 [Bil;P]*[Bil;T]-[Cel;P]*[Cel;T]
+5 [Cel;T]*{1}
+# g-27
+1 ([1101;D]-[1101;J])*{1}
+2 [1201;D]-[1201;J]
+3 ([1102;D]-[1102;J])*{1}
+4 max @D@-@J@
+5 ([1202;D]-[1202;J])-([1102;D]-[1102;J])
+6 (([1201;D]-[1201;J])/([1101;D]-[1101;J])-1)*100
+# g-28
+1 [Juli]*{1}
+5 [Maj]+700
+# g-29
+1 [Din;R]*[Din;B]
+2 [Far;H]*{1}
+4 [Eli;R]*[Eli;B]+[Eli;H]*{1}
+5 max @R@*@B@
+# g-30
+1 {1}*[Bo]/100
+2 {1}*([Mat]-[Förs])/100
+3 {1}*[Förs]/100
+4 {1}*[Bil]/100*12
+5 {1}*(100-[Bo]-[Mat])/100
+# g-31
+1 max @S@/@P@
+2 [Ker;S]/[Ker;P]
+3 [Spa;S]/[Spa;P]*100
+5 [Fot;S]-[Fot;P]
+# g-32
+1 ([Sko;M]-[Sko;I])*[Sko;P]
+2 [Jac;M]-[Jac;I]
+3 [Byx;I]*[Byx;P]
+4 ([Han;I]-[Han;M])/[Han;M]*100
+5 [Jac;I]/[Jac;M]*100
+# g-33
+1 [Klockan 06;L]/([Klockan 06;P]+[Klockan 06;L])*100
+2 [Klockan 09;L]/([Klockan 09;P]+[Klockan 09;L])*100
+3 [Klockan 08;P]+[Klockan 08;L]
+4 ([Klockan 08;P]-[Klockan 07;P])/[Klockan 07;P]*100
+5 sum(L)
+# g-34
+1 [Aff;P]/[Aff;A]
+2 [Vis;P]/[Vis;A]
+3 sum(T)
+4 max @P@/@A@
+5 [Bro;P]*0.85
+# g-35
+4 ([2025]-[2020])/5
+# g-36
+1 [Kött;Po]/[Tot;Po]*100
+2 [Fisk;Po]*[Fisk;Pr]
+3 [Tot;Po]-[Kött;Po]-[Fisk;Po]-[Vegan;Po]
+5 [Vegan;Po]*[Vegan;Pr]
+# g-37
+1 [Väs;S]*0.05
+2 [Sko;R]/[Sko;S]*100
+3 [Trö;R]/[Trö;S]*100
+4 [Byx;S]-[Byx;R]
+5 max @R@/@S@
+# g-38
+4 [Aug]/[Apr]
+5 [Juni]*1.25
+# g-39
+1 [Mel;P]*12
+2 8*[Lit;P]+2*[Sto;P]
+3 ([Max;P]-[Sto;P])*12
+5 [Max;P]*0.75
+# g-40
+2 [Mal;I]/[Mal;A]
+3 [Gäv;I]/[Tot;I]*100
+4 [Tot;I]-[Gäv;I]-[Mal;I]-[Bor;I]
+5 [Tot;I]/[Tot;A]
+# a-01
+1 [Fal;F]/(1+[Fal;Än]/100)
+2 [Kal;F]-[Kal;F]/(1+[Kal;Än]/100)
+3 [Lul;F]/(1+[Lul;Än]/100)
+4 max @F@/@An@
+5 [Vis;F]/[Vis;An]-[Lul;F]/[Lul;An]
+# a-02
+1 [But;F]*1.25
+2 [But;I]-[But;F]
+5 [Webb;I]-[Webb;F]
+3 ([Webb;I]/[Webb;F]-1)*100
+# a-03
+1 S<@A@*@M@>/50
+2 [Mon;A]*[Mon;M]
+3 [Tek;M]*1.03
+5 [Tek;A]*[Tek;M]-[Che;A]*[Che;M]
+# a-04
+1 [Skä;P]/(1+{1}/100)
+2 [Dat;P]-[Dat;P]/(1+{1}/100)
+3 [Hör;P]/(1+{1}/100)
+4 [Skr;P]/(1+{1}/100)*(1-[Skr;R]/100)
+5 2*[Skä;P]*(1-[Skä;R]/100)
+# a-05
+2 250*{1}*[Mars]
+3 250*{1}*([Apr]-[Jan])
+4 100*{1}*[Apr]
+# a-06
+1 [Linje A;T]*0.03
+2 [Linje C;F]/[Linje C;T]*100
+3 ([Linje B;T]/[Linje A;T]-1)*100
+4 [Linje A;T]/[Linje A;K]
+5 min @F@/@T@
+# a-07
+2 {1}*1000000*[Kul]/100/{2}
+3 {1}*[Gat]/100
+4 {1}*[Äld]/100*1.05
+5 100-[Äld]-[Gat]-[Kul]-[Övr]
+# a-08
+1 17*[Linje 4;R]
+2 [Linje 1;I]/[Linje 1;R]
+3 [Linje 3;I]/[Linje 3;K]*100
+4 [Linje 3;K]-[Linje 3;I]
+5 max @I@/@K@
+6 [Linje 2;K]/[Linje 2;R]-[Linje 4;K]/[Linje 4;R]
+# a-09
+4 [2024]+15
+# a-10
+1 12*[Pump;S]
+2 [Fil;I]/[Fil;S]
+4 [Ven;I]/[Ven;S]
+5 min @I@/@S@
+6 [Sla;I]/[Sla;S]-[Sla;L]
+# a-11
+1 300*[1 euro;K]
+2 500*([1 pund;K]-[1 pund;G])
+3 2700/[1 dollar;K]
+4 4600/[1 euro;K]*[1 euro;G]
+5 200*([1 pund;K]-[1 dollar;K])
+# a-12
+4 [Kök;F]*1.3
+# a-13
+1 [Tun;S]/1000+[Tun;P]
+2 [Van;S]+1500*[Van;P]
+3 [Tjo;S]+500*[Tjo;P]
+4 ([Van;S]+2000*[Van;P])-([Tun;S]+2000*[Tun;P])
+5 (27000-[Tun;S])/[Tun;P]
+# a-14
+5 [Skö;G]*[Skö;T]/60-[Läk;G]*[Läk;T]/60
+1 [Läk;G]*[Läk;T]/60
+2 [Fys;G]*[Fys;T]/60/{1}
+3 [Skö;G]/{1}
+4 max @U@/@G@
+# a-15
+1 [2023]-[2022]
+3 {1}*[2025]/100/12
+4 {1}*[2024]/100
+5 {1}*([2023]-[2025])/100
+# a-16
+1 [Tak Syd;P]/([Tak Syd;E]*{1})
+2 [Tak Väst;P]/[Tak Väst;E]
+3 [Hela;E]*{1}
+4 [Tak Väst;P]/([Tak Väst;E]*{1})
+5 min @P@/@E@
+# a-17
+1 [Dana]/{1}*100
+4 [Brit]+60
+# a-18
+1 [Sto;Y]*(1+[Sto;E]/100)/{1}*{2}
+2 [Sto;Y]*(1+[Sto;E]/100)/{1}
+3 [Mel;Y]*(1+[Mel;E]/100)/{1}
+4 [Mel;Y]*(1+[Mel;E]/100)/{1}*{2}/[Mel;Y]
+5 [Sto;Y]*[Sto;E]/100
+# a-19
+1 ([Pap;A]-[Pap;N])/[Pap;J]*100
+2 ([Dig;N]-[Dig;A])/[Dig;J]*100
+3 [Hel;J]+[Hel;N]-[Hel;A]
+4 ([Pap;J]+[Pap;N]-[Pap;A])-([Dig;J]+[Dig;N]-[Dig;A])
+5 max @A@/@J@
+# a-20
+1 [Lit;Pris f]+(42-[Lit;M])*[Lit;Pris p]
+2 [Kom;Pris f]+(42-[Kom;M])*[Kom;Pris p]
+3 (50-[Skå;M])*[Skå;Pris p]
+4 [Lit;Pris f]*0.8+(45-[Lit;M])*[Lit;Pris p]
+5 [Skå;M]+(2800-[Skå;Pris f])/[Skå;Pris p]
+# a-21
+1 [Kar;S]/[Kar;F]*100
+2 [Kar;N]/[Kar;S]*100-[Väs;N]/[Väs;S]*100
+3 [Öst;N]/[Öst;S]*100
+4 sum(S)/sum(F)*100
+5 100-[Väs;N]/[Väs;S]*100
+# a-22
+1 [Kvartal 3;I]-18
+2 ([Kvartal 2;I]-[Kvartal 2;K])/[Kvartal 2;I]*100
+4 max @I@-@K@
+5 ([Kvartal 4;I]-[Kvartal 4;K])/[Kvartal 4;I]*100
+6 ([Kvartal 4;I]/[Kvartal 3;I]-1)*100
+# a-23
+1 [Bok;O]*0.85
+2 (1-[Sof;R]/[Sof;O])*100
+3 [Sof;R]*(1-{1}/100)
+4 (1-[Fåt;R]*(1-{1}/100)/[Fåt;O])*100
+5 max 1-@R@/@O@
+6 [Mat;O]-[Mat;R]*(1-{1}/100)
+# a-24
+2 [Apr]*0.8
+3 [Feb]/60
+5 ([Feb]-[Mars])-([Mars]-[Apr])
+# a-25
+1 30*[Ek;B]
+3 max @H@/@B@
+4 [Lin;H]/[Lin;B]
+6 ([Alm;H]/[Alm;B]/([Lin;H]/[Lin;B])-1)*100
+# a-27
+1 [Ett;Hyra f]*1.05
+2 ([Två;Hyra e]/[Två;Hyra f]-1)*100
+3 [Trea;Hyra e]*12/[Trea;Y]
+4 ([Fyra;Hyra e]-[Fyra;Hyra f])*12
+5 max @Hyra f@/@Y@
+6 [Ett;Hyra e]*1.02
+# a-28
+2 [Under]*{2}/100
+1 {1}*[Under]/100*{2}/100
+3 {1}*[45]/100
+4 {1}*([30]+[45])/100
+5 100-[Under]-[30]-[45]
+# a-29
+1 [Udd;E]*{2}*{1}
+2 [Ber;E]*{2}*{1}/1000-[Ber;U]
+3 365-[Slä;S]
+4 sum(E)/3
+5 [Udd;U]*1000/[Udd;E]
+6 min @U@/@E@
+# a-30
+1 [Mån]/{1}*100
+4 ([Ons]-[Fre])*{2}
+5 {1}*0.1
+# a-31
+1 [Plan A;B]+[Plan A;P]*[Plan A;M]
+2 [Plan B;B]+[Plan B;P]*[Plan B;M]-{1}
+3 [Plan C;B]+[Plan C;P]*[Plan C;M]
+4 (([Plan C;B]+[Plan C;P]*[Plan C;M])/{1}-1)*100
+5 [Plan A;B]/{1}*100
+# a-32
+1 [Sta;O]/[Sta;L]
+2 max @O@/@L@
+4 [Kus;O]*0.75
+5 ([Kus;O]/[Kus;L]/([Sko;O]/[Sko;L])-1)*100
+# a-33
+1 {1}+[Jan;I]-[Jan;U]+[Feb;I]-[Feb;U]
+3 [Mars;I]-[Mars;U]
+4 [Apr;I]+40
+5 sum(I)/4
+# a-34
+1 12*[Fast;M]+[Fast;E]/100*{1}
+2 12*[Rör;M]
+3 ([Fast;E]-[Rör;E])/100*{1}
+4 [Rör;E]/100*{1}*1.25
+5 min 12*@M@+@E@/100*{1}
+# a-35
+1 [Kan;B]/[Kan;L]
+2 max @K@/@B@
+3 [Seg;K]/[Seg;B]
+4 30/([Klä;B]/[Klä;L])
+5 sum(K)/sum(B)
+6 ([Kan;K]/[Kan;B]/([Mat;K]/[Mat;B])-1)*100
+# a-36
+1 [Maj]*1000*{1}/100*{2}
+2 [Juli]*1000*{1}/100
+5 [Juli]*1.2
+# a-37
+1 ([Tot;V]/[Tot;B]-1)*100
+2 ([Gol;V]/[Gol;B]-1)*100
+3 [Tot;V]-[Kök;V]-[Gol;V]-[Mål;V]
+4 (1-[Kök;V]/[Kök;B])*100
+# a-38
+1 [Var;V]*[Var;L]/{1}*{2}
+2 [Sov;V]*[Sov;L]/{3}
+3 [Hall;V]*[Hall;L]/{3}
+4 S<@V@*@L@>/{3}
+5 max @V@*@L@
+# a-39
+1 [Hot]*({1}-{2})
+3 [Sko]/2
+4 [Kon]*{1}
+# a-40
+1 ([Jan]-[Feb])-([Dec]-[Jan])
+3 ([Okt]-[Nov])/[Okt]*100
+2 ([Okt]-[Feb])*{1}
+4 ([Okt]-[Feb])/4
+# e-01
+1 S<@F@*@V@>/sum(F)
+2 max @F@*@V@
+3 ([Köp;F]*[Köp;V]/100+[Köp;H]*0.2)/[Köp;F]*100
+4 [Köp;H]/[Köp;F]*100-[Cen;H]/[Cen;F]*100
+5 ([Onl;F]*[Onl;V]/([Cen;F]*[Cen;V])-1)*100
+# e-02
+1 [Två;Pris f]*(1+[Två;Prish]/100)*[Två;S]*(1-[Två;F]/100)
+2 [Sch;Pris f]*(1+[Sch;Prish]/100)*[Sch;S]*(1-[Sch;F]/100)-[Sch;Pris f]*[Sch;S]
+3 [Sch;S]*(1-[Sch;F]/100)
+4 ((1+[Två;Prish]/100)*(1-[Två;F]/100)-1)*100
+# e-03
+3 ({2}*[Fjä;I]/({1}*[Fjä;F])-1)*100
+1 [Nor;F]*0.9
+2 {2}*[Nor;I]/100-{1}*[Nor;F]/100
+4 {2}*[Kul;I]/100
+# e-04
+1 [Try;S]+150*[Try;P]*(1-[Try;R]/100)
+2 min @S@+150*@P@*(1-@R@/100)
+3 [Fär;S]+60*[Fär;P]
+4 ([Fär;S]-[Mär;S])/([Mär;P]-[Fär;P])
+5 [Fär;S]+200*[Fär;P]*(1-[Fär;R]/100)-[Mär;S]-200*[Mär;P]*(1-[Mär;R]/100)
+# e-05
+1 ([2021]/[2020]-1)*100-(1-[2022]/[2021])*100
+2 30000/[2020]*[2024]
+4 [2024]*0.9*1.2
+5 (1-[2021]/[2024])*100
+# e-06
+1 (3*[Bra;P]+[Eti;P])/4
+2 0.6*[Bra;P]+0.4*[Eti;P]
+3 S<@P@*@I@>/sum(I)
+4 [Ken;I]/0.15
+5 ([Eti;P]+[Ken;P])/2/0.8
+# e-07
+1 [Sve;B]*[Sve;K]/100*[Sve;F]/100
+2 [Bag;K]*[Bag;F]/100
+3 S<@B@*@K@>/sum(B)
+4 [Data;B]*[Data;K]/100*[Data;F]/100
+5 72/([Sve;K]/100*[Sve;F]/100)
+# e-08
+1 351/(1+{2}/100)
+2 [Upp;I]*(1+{2}/100)*(1+{1}/100)
+3 20*[5 till;N]*(1+{2}/100)*(1+{1}/100)
+4 [10 till;E]*(1+{2}/100)
+5 2430/([10 till;I]*(1+{2}/100))
+6 ([Upp;E]/[Upp;I]-1)*100
+# e-09
+1 [Kod;A]/([Kod;K]/100)
+2 ([Kod;A]/([Kod;K]/100)-[Kod;P])*{1}
+3 S<@A@/@K@*100>-sum(P)
+4 [Test;A]/([Test;K]/100)
+5 S<@P@*@K@>/sum(P)
+# e-10
+4 [Kund D]+2
+5 [Kund A]*0.25
+# e-11
+1 [Ban;K]*(1-[Ban;S]/100)*[Ban;F]-[Ban;K]*[Ban;I]
+2 [Sal;I]/(1-[Sal;S]/100)
+3 [Lax;K]*(1-[Lax;S]/100)*[Lax;F]-[Lax;K]*[Lax;I]
+4 [Sal;K]*(1-[Sal;S]/100)*[Sal;F]
+5 max @K@*@S@*@I@
+# e-12
+1 [Till N;S]/[Till N;B]*60-[Till N;T]
+2 [Till L;S]/[Till L;T]*60
+3 [Till G;S]*{1}-[Till G;Tågb]
+4 3*[Till N;Tågb]-[Till N;S]*{1}
+5 ([Till G;S]/[Till G;T]*60/[Till G;B]-1)*100
+# e-13
+3 {1}*([Vat]+[Vind]+[Sol])/100
+1 [Vind]*1.5
+2 {1}*[Sol]/100*2
+4 100-[Vat]-[Vind]-[Sol]-[Övr]
+5 [Vind]/0.8
+# e-14
+1 [Gre;M]-([Gre;M]-{2})*{1}/100
+2 ([Hug;M]+[Hug;B]-{2})*{1}/100
+3 ([Ine;M]-{2})*{1}/100
+4 ([Gre;M]-{2})*{1}/[Gre;M]
+5 [Ine;M]*0.04*(1-{1}/100)
+# e-15
+1 [Bord;P]*0.7
+2 {1}/([Lam;P]-[Lam;K])
+3 {1}/([Sto;P]-[Sto;K])
+4 max (@P@-@K@)/@P@
+5 [Hyl;P]*0.8-[Hyl;K]
+# e-16
+1 [Lag;A]*{2}*[Lag;F]/100*{1}
+2 S<@A@*@F@>/sum(A)
+3 [Kon;A]*{2}*[Kon;F]/100
+4 [Lag;A]*{2}*([Lag;F]-6)/100
+5 max @A@*@F@
+# e-17
+1 120/([Lån 1;R]/100)
+2 S<@S@*@R@>/sum(S)
+3 [Lån 3;S]*([Lån 3;R]-[Lån 1;R])/100
+4 ([Lån 2;S]*[Lån 2;R]/100+[Lån 2;A])/12
+5 ([Lån 2;S]-[Lån 2;A])*[Lån 2;R]/100
+# e-18
+1 380/([Par;S]/100)
+2 S<@Pl@*@S@>/sum(Pl)
+3 [Stå;Pr]*[Stå;Pl]*[Stå;S]/100-[Bal;Pr]*[Bal;Pl]*[Bal;S]/100
+4 [Bal;Pr]*[Bal;Pl]*[Bal;S]/100
+# e-19
+2 6*[2022]/[2020]
+3 27*[2020]/[2024]
+4 10*([2023]/[2022]-1)
+5 ([2021]-[2020])-([2024]-[2023])
+# e-20
+1 [Mor;B]*[Mor;T]+[Mor;K]/{1}*60
+2 [Dag;K]/{1}*60/([Dag;B]*[Dag;T]+[Dag;K]/{1}*60)*100
+3 [Kvä;K]/{1}*60
+4 S<@B@*@T@>/sum(B)
+5 max @B@*@T@+@K@/{1}*60
+# e-21
+1 (1-[Tio;V]/(10*[En;V]))*100
+2 [Års;V]/[En;V]
+3 40*[En;B]-[Års;B]
+4 2*[Tio;V]+2*[Tio;B]
+5 (2*[En;V]+3*[En;B])*0.8
+# e-22
+1 [Tom;Y]*([Tom;S]*[Tom;P]-{1})
+2 max @S@*@P@
+3 [Gur;Y]*[Gur;S]*[Gur;P]
+4 100*([Pap;S]*[Pap;P]-[Tom;S]*[Tom;P])
+5 [Tom;Y]*[Tom;S]/S<@Y@*@S@>*100
+# e-23
+1 [Sjö;År 2015]*1.25
+2 [Gra;År 2025]*[Gra;År 2025]/[Gra;År 2015]
+4 (1-[Älv;År 2025]/[Älv;År 2015])*100
+5 max @År 2025@/@År 2015@
+6 ([Gra;År 2025]-[Gra;År 2015])*1000/10
+# e-24
+6 ([Höst;Kl]*[Höst;Kö]/([Som;Kl]*[Som;Kö])-1)*100
+1 200/([Vår;Köp]/100)
+2 [Som;Ko]/([Som;Kl]*[Som;Kö]/100)
+3 [Som;Kl]*[Som;Kö]/100*[Som;S]/[Som;Ko]
+4 [Höst;Kl]*[Höst;Kö]/100
+5 min @Ko@/(@Kl@*@Kö@)
+# e-25
+1 [Sko;A]*[Sko;K]/S<@A@*@K@>*100
+2 max @U@/@K@
+3 S<@A@*@U@>
+4 [Ban;U]/([Ban;K]*0.9)*100
+5 [Ver;A]*[Ver;K]/[Sko;K]
+# e-26
+1 [Klockan 09]*(1-{2}/100/2)*{1}
+3 [Klockan 09]+[Klockan 08]/5
+4 [Klockan 09]*0.6
+5 [Klockan 07]*{2}/100
+# a-26
+1 [Natt;P]*[Natt;T]*{1}*(1+{2}/100)
+2 [Dag;O]/([Dag;P]*[Dag;T])
+3 [Kväll;P]*[Kväll;T]*{1}
+4 max @O@/(@P@*@T@)
+5 [Natt;O]/sum(O)*100
+# e-27
+1 [Bjö;K]*1000/([Bjö;T]*{1})
+2 max @K@/@Y@
+3 [Eks;K]*1000/[Eks;Y]
+4 [Eks;K]-[Bjö;K]/[Bjö;Y]*[Eks;Y]
+5 sum(T)*{1}
+# e-28
+1 72/([Bry;U]/100)
+2 [Ank;P]*[Ank;U]/100*[Ank;H]-{1}
+4 [Fyr;P]*(80-[Fyr;U])/100
+5 [Fyr;P]*[Fyr;U]/100*[Fyr;H]*1.1
+6 max @P@*@U@*@H@
+# e-29
+1 [2025]*(1-{1}/100)-{2}
+2 {2}/(1-{1}/100)
+3 [2022]*(1-{1}/100)-{2}
+4 [2025]*1.25*(1-{1}/100)-{2}
+5 (([2024]/[2023])-([2025]/[2024]))*100
+# e-30
+1 1600/(1-[Nor;L]/100)
+2 [Söd;P]*1000*(1-[Söd;L]/100)/[Söd;H]
+4 [Söd;P]*(1-[Söd;L]/100)
+5 [Nor;P]*([Nor;L]-15)/100*{1}
+6 [Väs;P]*(1-[Väs;L]/100)/0.8
+# e-31
+1 36/([Säl;T]/100)
+2 [Utv;Ansö]*[Utv;T]/100/[Utv;Anst]
+3 max @K@/@Anst@
+4 [Eko;Ansö]*[Eko;T]/100
+5 S<@Ansö@*@T@>/sum(Ansö)
+6 ([Utv;K]/[Utv;Anst]/([Säl;K]/[Säl;Anst])-1)*100
+# e-32
+1 [Gla;Å]+5
+2 {2}*([Pla;M]-[Pla;Å])/100
+3 ({1}*[Gla;Å]+{2}*[Pla;Å]+{3}*[Pap;Å])/({1}+{2}+{3})
+4 {3}*[Pap;Å]/100
+5 ([Pla;M]/[Pla;Å]-1)*100
+6 {1}*(100-[Gla;Å])/100
+# e-33
+1 [Köp;D]+36*([Köp;Per m]+[Köp;Per u]/100*{1})
+2 [Lea;D]+36*([Lea;Per m]+[Lea;Per u]/100*{1})
+3 [Lea;Per m]+[Lea;Per u]/100*{1}
+4 ([Köp;Per u]-[Lea;Per u])/100*{1}
+# e-34
+1 ([Bil B;Di]/[Bil B;K]/([Bil A;Di]/[Bil A;K])-1)*100
+2 min @Di@/@K@
+3 [Bil A;Di]*{1}/[Bil A;L]
+4 ([Bil B;Di]-[Bil C;Di]/[Bil C;K]*[Bil B;K])*{1}
+5 [Bil B;K]/[Bil B;Da]-[Bil A;K]/[Bil A;Da]
+# e-35
+2 [Rän]*1.5/(100+[Rän]*0.5)*100
+3 {1}*[Und]/100/{2}
+4 100-[Rän]-[Und]-[Städ]-[Övr]
+5 {1}*1000*([Rän]-[Und])/100/{2}
+# e-36
+1 [Dra;N]*[Dra;B]/100*[Dra;K]*(1-{1}/100)
+2 max @N@*@B@*@K@
+3 [Kor;N]*[Kor;B]/100*[Kor;K]
+4 S<@N@*@B@>/sum(N)
+5 [Rym;N]*0.02*[Rym;K]
+# e-37
+1 [Tor;Be]*[Tor;Ha]/100*[Tor;Kö]*(1-{1}/100)-[Tor;Hy]
+2 [Gal;Hy]/([Gal;Be]*[Gal;Ha]/100*[Gal;Kö])*100
+3 [Sta;Be]*[Sta;Ha]/100*[Sta;Kö]
+4 max @Be@*@Ha@/100*@Kö@*(1-{1}/100)-@Hy@
+5 [Tor;Be]*[Tor;Ha]/100-[Sta;Be]*[Sta;Ha]/100
+# e-38
+1 [Hal]*1.1-[Hal]*(1-{1}/100)
+2 [Skö]*(1-{1}/100)*(1-{1}/100)
+3 [Väx]*0.8
+4 [Väx]*{1}/100
+# e-39
+1 [Jan]/100*{1}*(1+{2}/100)
+2 ([Dec]/[Nov]-1)*100-([Jan]/[Dec]-1)*100
+3 [Feb]/100*{1}
+4 sum()/100*{1}
+5 [Jan]/100*{1}*0.2
+# e-40
+1 [Säl;L]/[Säl;A]*([Säl;A]+2)*(1+{1}/100)
+2 sum(L)*{1}/100
+3 max @L@/@A@
+4 [Lag;L]*(1+{1}/100)
+5 ([Eko;L]/[Eko;A]/([Lag;L]/[Lag;A])-1)*100
+# g-07
+4 4*{1}

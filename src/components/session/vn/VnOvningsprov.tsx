@@ -23,7 +23,7 @@ import type { NumeriskDel, Ovningsvy, VerbalDel } from '@/lib/ovningsprov/typer'
 import { versal } from '@/lib/traning/copy'
 import { ovningsprovHref, ovningsprovSessionHref, TRANING_RUTT, vnPassHref } from '@/lib/traning/rutter'
 import { provRad, tranaMissatSteg } from '../resultat/nasta'
-import { VN_TRE, type VnVisatUnderlag } from '@/lib/tester/vn-nivatest'
+import { VN_TRE, vnVarde, type VnVisatUnderlag } from '@/lib/tester/vn-nivatest'
 import Staplar from '@/components/traning/Staplar'
 import Ovningsprov from '../lagen/Ovningsprov'
 import Startskarm from '../Startskarm'
@@ -145,7 +145,7 @@ function underlagFor(kind: VnKind, d: VerbalDel | NumeriskDel): VnVisatUnderlag 
     return { id: v.id, typ: 'text', titel: v.titel, amne: null, text: v.text }
   }
   const n = d as NumeriskDel
-  return { id: n.id, typ: 'siffror', titel: n.titel, amne: null, kontext: n.kontext || null, tabell: n.tabell, diagram: n.diagram }
+  return { id: n.id, typ: 'siffror', titel: n.titel, amne: null, kontext: n.kontext || null, tabell: n.tabell, diagram: n.diagram, ...(n.num6 ? { num6: n.num6 } : {}) }
 }
 
 export function vnOvningsUppgifter(vy: Ovningsvy): VnU[] {
@@ -173,7 +173,7 @@ export function vnOvningsUppgifter(vy: Ovningsvy): VnU[] {
     } else {
       const q = (d as NumeriskDel).fragor.find((x) => x.id === p.punkt)
       if (!q) continue
-      lista.push({ nyckel: p.nyckel, kind, del: d.id, punkt: p.punkt, underlag, text: q.text, alternativ: q.alternativ, form: 'rader' })
+      lista.push({ nyckel: p.nyckel, kind, del: d.id, punkt: p.punkt, underlag, text: q.text, alternativ: q.alternativ, form: 'rader', ...(q.fraga6 ? { fraga6: q.fraga6 } : {}) })
     }
   }
   return numrera(lista)
@@ -207,7 +207,7 @@ export default function VnOvningsprov({ vy, dagarKvar, datum, forra = null }: Vn
       vy={vy}
       uppgifter={vnOvningsUppgifter}
       // Visat index till svarsvärdet: verbalt true, false, cannot_say; numeriskt alternativets id.
-      tillVarde={(i, u) => u.alternativ[i]?.id ?? ''}
+      tillVarde={(i, u) => vnVarde(u, i) ?? ''}
       franVarde={(v, u) => indexFor(u, v)}
       genomgangPoster={poster}
       stangHref={TRANING_RUTT.alla}

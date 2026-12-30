@@ -45,3 +45,8 @@ Deduktivt, efter slutkontrollen samma dag: hubbens text om övningsprovet säger
 - ordforstaelse-test: nio uppgifter går nu att svara på i kortet, med samma ord, svar, bokstav och lösningstext som förut. FAQ-svaret om gratis övning är omskrivet på två ställen. Titel, H1, beskrivning, H2-id, tabellen och strukturerad data är oförändrade.
 - verktyg/rekryteringstester: ny provuppgift för ordförråd och två meningar om formerna.
 - Orörda: i-prov, krav-for-att-bli-polis, arbetspsykologiska-tester, logiska-tester.
+## 2026-12-30, numeriskt
+- Ny bank (underlagsversion 6): 180 underlag och 900 frågor på tre nivåer, sex svarssätt och uträkningen steg för steg på brädet. Nivåtestet har fyra underlag med fem frågor. Påbörjade test behåller sina gamla frågor.
+- numeriskt-test-guide: två nya övningskort med hela lösningen i HTML, en tabell efter arbetsgången och ett stapeldiagram efter stycket om diagram. Titel, H1, beskrivning, H2-id, FAQ, tabeller och strukturerad data är oförändrade.
+- cubiks-logiks-test: första meningen under provet är omskriven. shl-test: en mening tillagd om svarssätten.
+- verktyg/rekryteringstester: ny provuppgift för numeriskt, ny text på kortet och i featureList.

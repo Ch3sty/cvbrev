@@ -61,7 +61,7 @@ export function selectPassagesForSession(
   version: UnderlagVersion = 1,
   delar?: readonly string[] | null
 ): Question[] {
-  if (version === 5) return texterFor5(POOL_V5, 'grund', sessionId, delar);
+  if (version >= 5) return texterFor5(POOL_V5, 'grund', sessionId, delar);
   const shuffled = [...(version === 4 ? POOL_V4 : version === 3 ? POOL_V3 : version === 2 ? POOL_V2 : POOL)];
   const rng = mulberry32(hashString(sessionId));
   for (let i = shuffled.length - 1; i > 0; i--) {

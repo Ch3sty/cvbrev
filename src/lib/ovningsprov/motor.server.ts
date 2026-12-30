@@ -6,7 +6,7 @@
 // väljer hela texter och underlag, aldrig lösa påståenden.
 //
 // - Urval (1.9): verbalt 8 texter, 4 ur grund och 4 ur avancerad (expert har
-//   inte passformat), numeriskt 5 underlag, 2 grund, 2 avancerad och 1
+//   inte passformat), numeriskt 4 underlag, 1 grund, 2 avancerad och 1
 //   expert. Fast ordning, de svåraste sist. Texter och underlag hon haft i
 //   tidigare övningsprov väljs sist.
 // - Servern dömer och håller tiden. Facit lämnar servern först efter
@@ -25,6 +25,7 @@ import { PROV_MERGED_BANK as NUM_ALLA, poolFor as numPool } from '@/lib/numerica
 import { UNDERLAG_VERSION, type UnderlagVersion } from '@/lib/tester/underlagVersion';
 import type { Passage as VerbalPassage } from '@/lib/verbalTestV1/types.v1';
 import type { Passage as NumeriskPassage } from '@/lib/numericalTest/types';
+import { giltigt6, type Passage6, type Question6 } from '@/lib/numeriskV6/bank';
 import { alternativSeed, blandaAlternativ } from '@/lib/logicTestV7/blanda';
 import { sparaTestsvar, unikaSvar } from '@/lib/tests/sparaSvar';
 import { captureServer } from '@/lib/analytics/server';
@@ -148,7 +149,7 @@ function valj<T extends { id: string }>(pool: readonly T[], n: number, seed: str
 /** Antal texter och underlag per nivå (riktlinjerna 1.9). */
 export const URVAL = {
   verbal: { grund: 4, avancerad: 4 },
-  numerisk: { grund: 2, avancerad: 2, expert: 1 },
+  numerisk: { grund: 1, avancerad: 2, expert: 1 },
 } as const;
 
 /**
@@ -164,8 +165,10 @@ export function valjDelar(typ: OvningsTyp, seed: string, sedda: ReadonlySet<stri
       ...valj(verbalPool('avancerad', version), URVAL.verbal.avancerad, `${seed}:avancerad`, sedda),
     ].map((p) => p.id);
   }
+  // Före version 6: fem underlag med fyra frågor, två av dem ur grund.
+  const grund = version >= 6 ? URVAL.numerisk.grund : 2;
   return [
-    ...valj(numPool('grund', version), URVAL.numerisk.grund, `${seed}:grund`, sedda),
+    ...valj(numPool('grund', version), grund, `${seed}:grund`, sedda),
     ...valj(numPool('avancerad', version), URVAL.numerisk.avancerad, `${seed}:avancerad`, sedda),
     ...valj(numPool('expert', version), URVAL.numerisk.expert, `${seed}:expert`, sedda),
   ].map((p) => p.id);
@@ -256,10 +259,12 @@ function klientDelar(typ: OvningsTyp, delar: readonly string[], seed: string): V
       kontext: p.contextText,
       tabell: p.dataTable ?? null,
       diagram: p.chartData ?? null,
+      ...((p as Partial<Passage6>).num6 ? { num6: (p as Partial<Passage6>).num6 } : {}),
       fragor: p.questions.map((q) => ({
         id: q.id,
         text: q.questionText,
-        alternativ: blandaAlternativ(alternativSeed(seed, q.id), q).options.map((o) => ({ id: o.id, text: o.text })),
+        alternativ: ((q as Partial<Question6>).fraga6 ? q : blandaAlternativ(alternativSeed(seed, q.id), q)).options.map((o) => ({ id: o.id, text: o.text })),
+        ...((q as Partial<Question6>).fraga6 ? { fraga6: (q as Partial<Question6>).fraga6 } : {}),
       })),
     }));
 }
@@ -295,7 +300,7 @@ export function giltigtSvar(typ: OvningsTyp, p: Punkt, svar: unknown): svar is s
   }
   if (typ === 'verbal') return (VERBALA_SVAR as readonly string[]).includes(svar);
   const q = NUM_PER_ID.get(p.del)?.questions.find((x) => x.id === p.punkt);
-  return !!q && q.options.some((o) => o.id === svar);
+  return !!q && giltigt6(q, svar);
 }
 
 /* ---------------------------------- Läsning -------------------------------- */

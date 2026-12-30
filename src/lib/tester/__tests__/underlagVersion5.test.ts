@@ -17,14 +17,13 @@ import { totalForSession } from '@/app/dashboard/tester/testConfig'
 import { underlagForSession } from '../sedda.server'
 import { vnGenomgang, vnInnehall } from '../vn-nivatest.server'
 import { VN_FAMILJER } from '../pass-typer'
-import { sparadeDelar, UNDERLAG_VERSION, underlagsVersion } from '../underlagVersion'
+import { sparadeDelar, underlagsVersion } from '../underlagVersion'
 
 const ALLA = [...GRUND5, ...AVANCERAD5]
 const kallor = (p: { text?: string; contextText?: string; kallor?: { text: string }[] }) => p.kallor?.map((k) => k.text) ?? [p.text ?? p.contextText ?? '']
 
 describe('banken i version 5', () => {
-  it('nya sessioner får 5, och 900 uppgifter med egna id', () => {
-    expect(UNDERLAG_VERSION).toBe(5)
+  it('900 uppgifter med egna id', () => {
     expect(underlagsVersion({ underlag_version: 5 })).toBe(5)
     expect(new Set([...ALLA, ...EXPERT5].map((p) => p.id)).size).toBe(225)
     expect(ALLA.flatMap((p) => p.statements).length + EXPERT5.flatMap((p) => p.questions).length).toBe(900)

@@ -1,4 +1,7 @@
 import { UNDERLAG_META } from '@/lib/tester/underlagVersion';
+import { PROV_TOTAL_QUESTIONS6, selectProvPassagesForSession } from '@/lib/numericalTestProv/selectProv';
+import { vnGenomgang } from '@/lib/tester/vn-nivatest.server';
+import { randomUUID } from 'crypto';
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { createServerClient } from '@/lib/supabase/server';
@@ -37,7 +40,7 @@ export async function POST() {
 
     const { data: session, error: createError } = await testSkrivKlient()
       .from('logic_test_v4_sessions')
-      .insert({ user_id: user.id, test_type: TEST_TYPE, answers: [], meta: UNDERLAG_META })
+      .insert({ user_id: user.id, test_type: TEST_TYPE, answers: [], meta: { ...UNDERLAG_META, antal: PROV_TOTAL_QUESTIONS6, delar: selectProvPassagesForSession(randomUUID(), UNDERLAG_META.underlag_version).map((p) => p.id) } })
       .select()
       .single();
 
@@ -79,7 +82,7 @@ export async function GET(request: Request) {
         return NextResponse.json({ error: 'Session not found' }, { status: 404 });
       }
 
-      return NextResponse.json({ session });
+      return NextResponse.json({ session, ...(session.completed_at ? { genomgang: vnGenomgang('numeriskt-test-prov', session.id, session.meta, session.answers) } : {}) });
     }
 
     const { data: sessions, error: fetchError } = await supabase

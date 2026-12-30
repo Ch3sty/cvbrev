@@ -527,8 +527,8 @@ export default function SessionsRam({
               // Fäst överst på mobil medan hon svarar. När domen står
               // under svaren rullar underlaget med, så att påståendet och
               // rätt svar syns ovanför domen. Verbalt från underlagsversion 5
-              // visar hela texten och rullar med sidan.
-              className={`sess-in sticky top-0 z-10 bg-golv px-4 pb-3 pt-4 max-lg:[&:has(~*_[data-forklaringen])]:static max-lg:[&:has([data-verbal5])]:static lg:col-start-1 lg:row-start-1 lg:bg-transparent lg:p-0 ${TOPPLUFT_STICKY}`}
+              // och numeriskt från version 6 visar hela underlaget och rullar med sidan.
+              className={`sess-in sticky top-0 z-10 bg-golv px-4 pb-3 pt-4 max-lg:[&:has(~*_[data-forklaringen])]:static max-lg:[&:has([data-verbal5],[data-num6])]:static lg:col-start-1 lg:row-start-1 lg:bg-transparent lg:p-0 ${TOPPLUFT_STICKY}`}
               data-ram-underlag
             >
               <div className={`mx-auto w-full lg:max-w-none ${mobil}`}>{underlag.innehall}</div>

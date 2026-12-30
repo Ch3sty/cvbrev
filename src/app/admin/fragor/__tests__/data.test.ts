@@ -69,13 +69,13 @@ describe('admin Frågor', () => {
         { passageId: 'vb-g-01', statementIndex: 0, answer: 'false', isCorrect: false, timeSpent: 20 },
       ] },
       { user_id: 'a', test_type: 'numerical-reasoning', completed_at: '2026-10-12T10:00:00Z', answers: [
-        { passageId: 'num-p01', questionId: 'num-p01-q01', selectedAnswerId: 'a', isCorrect: true, timeSpent: 30 },
+        { passageId: 'nm-g-01', questionId: 'nm-g-01-1', selectedAnswerId: 'a', isCorrect: true, timeSpent: 30 },
       ] },
       { user_id: 'c', test_type: 'matrislogik', completed_at: '2026-10-12T10:00:00Z', answers: [{ q_id: 'v7g-x' }] },
     ])
     expect(vy.get('vb-g-01:0')).toEqual({ svar: 2, konton: 2, ratt: 1, p: 0.5, tid_median_s: 15 })
     expect(vy.has('vb-g-01:1')).toBe(false)
-    expect(vy.get('num-p01-q01')).toMatchObject({ svar: 1, konton: 1, ratt: 1, p: 1 })
+    expect(vy.get('nm-g-01-1')).toMatchObject({ svar: 1, konton: 1, ratt: 1, p: 1 })
     expect(vy.size).toBe(2)
     for (const id of vy.keys()) expect(reg.some((r) => r.id === id), id).toBe(true)
     const rader = slaIhop(reg.filter((r) => vy.has(r.id)), vy)

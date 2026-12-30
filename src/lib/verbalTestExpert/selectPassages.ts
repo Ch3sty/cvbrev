@@ -40,7 +40,7 @@ export function selectPassagesForSession(
   delar?: readonly string[] | null
 ): Passage[] {
   // Version 5: svarens plats är utjämnad i banken, så de blandas inte.
-  if (version === 5) return texterFor5(getAllPassages(5), 'expert', sessionId, delar);
+  if (version >= 5) return texterFor5(getAllPassages(5), 'expert', sessionId, delar);
   const shuffled = [...getAllPassages(version)];
   const rng = mulberry32(hashString(sessionId));
   for (let i = shuffled.length - 1; i > 0; i--) {

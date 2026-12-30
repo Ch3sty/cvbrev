@@ -74,12 +74,12 @@ const NUMERISK_BAS = {
   typ: 'numerisk' as const,
   antal: 20,
   minuter: 25,
-  // 75 sekunder per fråga, 300 per underlag (riktlinjerna 1.2).
+  // 75 sekunder per fråga (riktlinjerna 1.2), 375 per underlag med fem frågor.
   budget_s: 75,
   adaptiv: false,
   tidsform: 'total' as const,
   enhet: 'frågor' as const,
-  delar: { antal: 5, per: 4, budget_s: 300, ord: 'underlag' as const },
+  delar: { antal: 4, per: 5, budget_s: 375, ord: 'underlag' as const },
   okandLeverantor: false,
 };
 

@@ -200,7 +200,7 @@ export default function TestResultsPage({
     const load = async () => {
       try {
         // Matrislogikens session-API svarar på ?id= med raden och genomgången.
-        if (config.kind === 'matris' || config.kind === 'figurserie' || config.kind === 'deduktiv' || arSteg2Kind(config.kind)) {
+        if (config.kind === 'matris' || config.kind === 'figurserie' || config.kind === 'deduktiv' || config.kind === 'numerisk' || arSteg2Kind(config.kind)) {
           const res = await fetch(`${config.api}/session?id=${sessionId}`)
           if (!res.ok) throw new Error('missing')
           const data = await res.json()
@@ -213,6 +213,8 @@ export default function TestResultsPage({
                 ? { ...(data.session as SessionData), deduktiv: data.genomgang ?? null }
                 : arSteg2Kind(config.kind)
                 ? { ...(data.session as SessionData), steg2: data.genomgang ?? null }
+                : config.kind === 'numerisk'
+                ? { ...(data.session as SessionData), vn: data.genomgang ?? null }
                 : { ...(data.session as SessionData), genomgang: data.genomgang ?? null }
             )
             setState('ready')
@@ -704,7 +706,7 @@ export default function TestResultsPage({
                 oppnaFran={genomgang}
               />
             ) : config.kind === 'numerisk' ? (
-              <NumericalReview slug={config.slug} sessionId={sessionId} answers={answers as never} meta={session.meta} />
+              <NumericalReview sessionId={sessionId} genomgang={session.vn} />
             ) : (
               <VerbalReview
                 slug={config.slug}

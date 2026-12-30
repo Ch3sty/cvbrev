@@ -169,7 +169,7 @@ function rattSvar(r: ProvRef): string {
 function felSvar(r: ProvRef): string {
   const u = publikUppgift(r)!
   const d = u.data as { alternativ?: { id: string }[] }
-  const kandidater = Array.isArray(d?.alternativ) ? d.alternativ.map((a) => a.id) : r.k === 'deduktiv' ? Array.from({ length: 1e5 }, (_, i) => String(i)) : ['0', '1', '2', '3', '4', '5']
+  const kandidater = Array.isArray(d?.alternativ) && d.alternativ.length ? d.alternativ.map((a) => a.id) : r.k === 'numerisk' ? ['100', '200', '11000', '1012', '1102', '10123', '11023'] : r.k === 'deduktiv' ? Array.from({ length: 1e5 }, (_, i) => String(i)) : ['0', '1', '2', '3', '4', '5']
   const fel = kandidater.find((c) => {
     const s = rattaSvar(r, c)
     return s.svar !== null && !s.correct

@@ -8,6 +8,7 @@
 // sätter (meta.typ, annars klassisk). Undantagna konton räknas bort i
 // databasfunktionen. Statistiken får aldrig fälla svaret till användaren.
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
+import { hittaFraga6, plats6 } from '@/lib/numeriskV6/bank';
 import { arBlandad } from '@/lib/logicTestV7/blanda';
 
 type Svar = { q_id?: unknown; correct?: unknown; time_spent?: unknown; selected?: unknown };
@@ -55,7 +56,7 @@ type StatistikRad = ReturnType<typeof klassiskStatistik>[number];
 //   påstående  "<passageId>:<statementIndex>"  (verbalt grund, avancerad, prov)
 //   fråga      questionId                      (verbalt expert, numeriskt)
 // selected är alternativets plats: Sant 0, Falskt 1, Kan inte avgöra 2 för
-// påståendena, a till d som 0 till 3 för frågorna. Obesvarat blir -1 (vet_inte).
+// påståendena, a till e som 0 till 4 för frågorna; fria svar: numeriskV6/bank.ts plats6. Obesvarat blir -1 (vet_inte).
 
 /** Testtyperna (logic_test_v4_sessions.test_type) och deras test_kind. */
 export const UNDERLAG_TESTTYPER: Readonly<Record<string, 'verbal' | 'numerisk'>> = {
@@ -99,6 +100,9 @@ export function underlagFragaId(svar: unknown): string | null {
 }
 
 function underlagVal(a: UnderlagSvar): number {
+  // Numeriskt från underlagsversion 6: fria svar är en kod och får en plats i statistiken.
+  const q6 = typeof a.questionId === 'string' ? hittaFraga6(a.questionId) : null;
+  if (q6 && typeof a.selectedAnswerId === 'string' && a.selectedAnswerId) return plats6(q6, a.selectedAnswerId);
   if (typeof a.selectedAnswerId === 'string' && /^[a-z]$/.test(a.selectedAnswerId)) return a.selectedAnswerId.charCodeAt(0) - 97;
   if (typeof a.answer === 'string' && Object.prototype.hasOwnProperty.call(PASTAENDE_VAL, a.answer)) return PASTAENDE_VAL[a.answer];
   return -1;

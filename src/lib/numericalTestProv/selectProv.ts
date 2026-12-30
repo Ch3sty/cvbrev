@@ -10,6 +10,7 @@ import type { Passage } from '@/lib/numericalTest/types';
 import { getAllPassages as grundAlla } from '@/lib/numericalTest/validator';
 import { getAllPassages as avanceradAlla } from '@/lib/numericalTestV2/validator';
 import type { UnderlagVersion } from '@/lib/tester/underlagVersion';
+import { ALLA6, POOL6, underlag6 } from '@/lib/numeriskV6/bank';
 import { blandaPassagernasAlternativ } from '@/lib/numericalTest/blandaAlternativ';
 
 export const POOL_V1 = bankV1 as unknown as Passage[];
@@ -21,16 +22,20 @@ export const POOL_EXPERT = bankExpert as unknown as Passage[];
  * bankerna plus parti 02 och parti 03. Expert har inget nytt parti.
  */
 export function poolFor(niva: 'grund' | 'avancerad' | 'expert', version: UnderlagVersion = 1): Passage[] {
+  if (version >= 6) return POOL6[niva] as unknown as Passage[];
   if (niva === 'expert') return POOL_EXPERT;
   if (version >= 3) return niva === 'grund' ? grundAlla(3) : (avanceradAlla(3) as unknown as Passage[]);
   return niva === 'grund' ? POOL_V1 : POOL_V2;
 }
 
 /** Alla underlag i alla versioner, för uppslag av facit per passage-id. */
-export const PROV_MERGED_BANK: Passage[] = [...grundAlla(3), ...(avanceradAlla(3) as unknown as Passage[]), ...POOL_EXPERT];
+export const PROV_MERGED_BANK: Passage[] = [...grundAlla(3), ...(avanceradAlla(3) as unknown as Passage[]), ...POOL_EXPERT, ...(ALLA6 as unknown as Passage[])];
 
 // Provet mixar alla tre nivåer: 3 grund + 3 avancerad + 3 expert = 9 passager (36 frågor).
 export const PROV_PER_LEVEL = 3;
+/** Från version 6: 2 + 2 + 2 underlag med fem frågor = 30 frågor. */
+export const PROV_PER_LEVEL6 = 2;
+export const PROV_TOTAL_QUESTIONS6 = PROV_PER_LEVEL6 * 3 * 5;
 export const QUESTIONS_PER_PASSAGE = 4;
 export const PROV_PASSAGES = PROV_PER_LEVEL * 3;
 export const PROV_TOTAL_QUESTIONS = PROV_PASSAGES * QUESTIONS_PER_PASSAGE;
@@ -63,13 +68,15 @@ function shuffle<T>(arr: T[], rng: () => number): T[] {
   return out;
 }
 
-export function selectProvPassagesForSession(sessionId: string, version: UnderlagVersion = 1): Passage[] {
+export function selectProvPassagesForSession(sessionId: string, version: UnderlagVersion = 1, delar?: readonly string[] | null): Passage[] {
+  if (version >= 6 && delar?.length) return delar.flatMap((id) => (underlag6(id) as unknown as Passage | null) ?? []);
   const pickRng = mulberry32(hashString(sessionId));
   const pick = (pool: Passage[]) =>
-    shuffle(pool, pickRng).slice(0, Math.min(PROV_PER_LEVEL, pool.length));
+    shuffle(pool, pickRng).slice(0, Math.min(version >= 6 ? PROV_PER_LEVEL6 : PROV_PER_LEVEL, pool.length));
 
   const selected = [...pick(poolFor('grund', version)), ...pick(poolFor('avancerad', version)), ...pick(poolFor('expert', version))];
   const orderRng = mulberry32(hashString(sessionId + ':order'));
+  if (version >= 6) return shuffle(selected, orderRng);
   // Alternativen blandas per session och fråga; svaren lagras som id.
   return blandaPassagernasAlternativ(shuffle(selected, orderRng), sessionId);
 }

@@ -179,7 +179,7 @@ export async function getResultsData(
     const deduktiv = config.kind === 'deduktiv' ? deduktivInnehall(row).genomgang : null
     const motor = arSteg2Kind(config.kind) ? steg2Motor(config.kind) : null
     const steg2 = motor ? motor.innehall(row).genomgang : null
-    const vn = (config.kind === 'verbal' || config.kind === 'numerisk') && config.level !== 'prov' && row.completed_at ? vnGenomgang(config.slug, row.id, row.meta, row.answers) : null
+    const vn = ((config.kind === 'verbal' && config.level !== 'prov') || config.kind === 'numerisk') && row.completed_at ? vnGenomgang(config.slug, row.id, row.meta, row.answers) : null
 
     const session: ResultsSession = {
       id: row.id,

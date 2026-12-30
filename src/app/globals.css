@@ -4534,17 +4534,17 @@ html:has([data-sessionsram].fixed) [data-installrad] {
 .v5-styr { display: none; gap: 8px; margin-top: 8px; }
 .v5-styr > button { flex: 1; }
 .v5-styr > button:disabled { opacity: .45; }
-.v5-styr > [data-verbal5-fram] { background: var(--sess-brade); color: var(--sess-brade-ink); }
+.v5-styr > :is([data-verbal5-fram], [data-num6-fram]) { background: var(--sess-brade); color: var(--sess-brade-ink); }
 /* Telefonen: ett steg i taget i panelen, så att texten syns ovanför. */
 @media (max-width: 1023px) {
   [data-panel] .v5-los[data-ett-i-taget] li:not([data-nu]) { display: none; }
   [data-panel] .v5-los[data-ett-i-taget] .v5-styr { display: flex; }
   /* Texten rullar med sidan: panelen ska kunna stå över den, inte bara över uppgiften. */
-  [data-ram-kolumn]:has([data-verbal5]) > [data-ram-uppgift] { display: contents; }
-  [data-ram-kolumn]:has([data-verbal5]) > [data-ram-uppgift] > .serie-kolumn { padding-inline: 16px; }
-  [data-ram-kolumn]:has([data-verbal5]) > [data-ram-uppgift] > :is([data-panel], [data-ram-fot]) { margin-inline: 0; }
+  [data-ram-kolumn]:has([data-verbal5], [data-num6]) > [data-ram-uppgift] { display: contents; }
+  [data-ram-kolumn]:has([data-verbal5], [data-num6]) > [data-ram-uppgift] > .serie-kolumn { padding-inline: 16px; }
+  [data-ram-kolumn]:has([data-verbal5], [data-num6]) > [data-ram-uppgift] > :is([data-panel], [data-ram-fot]) { margin-inline: 0; }
   [data-ram-kolumn] .v5-ner { bottom: 100px; }
-  [data-ram-kolumn]:has([data-verbal5]) [data-vn-uppgift] { scroll-margin-bottom: 110px; }
+  [data-ram-kolumn]:has([data-verbal5], [data-num6]) [data-vn-uppgift] { scroll-margin-bottom: 110px; }
   [data-panel] .v5-los .tarn-steg { padding: 0; background: none; box-shadow: none; }
 }
 @media (min-width: 1024px) {
@@ -4561,6 +4561,177 @@ html:has([data-sessionsram].fixed) [data-installrad] {
 /* De tre svaren: ikonbrickan i tangentens färger. */
 .sess-tangent[data-ikon] { width: 32px; height: 32px; border-radius: 10px; }
 @media (min-width: 1024px) { .sess-tangent[data-ikon] { width: 38px; height: 38px; border-radius: 12px; } }
+
+/* Siffror och tabeller från underlagsversion 6 (typer/Siffror6.tsx): underlaget på brädet, talen som
+   lyser och flyttas ner till uträkningen, och de sex svarssätten. Bredden är behållarens egen. */
+.n6, [data-num6] { container: n6 / inline-size; min-width: 0; }
+.n6-brade { padding: 13px 12px 14px; font-family: var(--font-sess-display); }
+.n6-brade p { margin: 0; }
+.n6-titel { margin: 0; font-size: 18px; line-height: 23px; font-weight: 800; letter-spacing: -.01em; }
+.n6-brade .n6-intro { margin: 2px 0 9px; font-size: 14px; line-height: 20px; color: #C9CFF0; }
+.n6-bred { display: none; }
+@container n6 (min-width: 600px) { .n6-bred { display: block; } .n6-smal { display: none; } }
+.n6-ut { width: 100%; border-collapse: collapse; }
+.n6-ut :is(th, td) { border-bottom: 1px solid #3A4378; padding: 3px 0 3px 4px; text-align: right; vertical-align: middle; }
+.n6-ut tbody tr:last-child > * { border-bottom: 0; }
+.n6-ut th:first-child { padding-left: 0; text-align: left; font-size: 15px; line-height: 1.25; font-weight: 600; }
+.n6-ut thead th, .n6-ut thead th:first-child { padding-bottom: 7px; border-bottom: 2px solid #6F78B0; vertical-align: bottom; font-size: 13px; line-height: 1.2; font-weight: 700; color: #C9CFF0; }
+.n6-ut thead th:not(:first-child) { padding-right: 6px; }
+.n6-ut td:nth-child(2) { padding-left: 7px; }
+.n6-ut small { display: block; font-size: 12.5px; font-weight: 500; color: #AEB4DA; }
+.n6-ut .n6-sum > * { border-top: 2px solid #6F78B0; }
+.n6-cell { display: inline-block; margin-right: -1px; padding: 4px 6px; border-radius: 9px; font-size: 16.5px; line-height: 1.2; font-weight: 700; white-space: nowrap; transition: background-color .2s, color .2s; }
+.n6-cell.lucka { min-width: 50px; outline: 2.5px dashed #F2A368; outline-offset: -2.5px; color: #F9CFAA; text-align: center; }
+.k5 .n6-cell { padding: 4px 2px; font-size: 15px; }
+.n6-ut.k5 :is(th, td) { padding-left: 3px; }
+.n6-ut.k5 th:first-child { padding-left: 0; font-size: 14px; }
+.n6-ut.k5 thead th:not(:first-child) { padding-right: 3px; font-size: 12.5px; }
+.n6-brade .n6-fakta { margin-top: 9px; font-size: 15px; line-height: 1.45; color: #E1E5FA; }
+.n6-fakta b { margin: 0 -1px; padding: 2px 3px; border-radius: 6px; font-weight: 800; transition: background-color .2s, color .2s; }
+.n6-leg { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 0 0 2px; font-size: 14px; line-height: 20px; color: #C9CFF0; }
+.n6-leg i { display: inline-block; width: 13px; height: 13px; margin-right: 6px; border-radius: 4px; vertical-align: -1.5px; background: #93A0EC; }
+.n6-leg i.s1 { background: #F5F6FC; }
+.n6-leg .n6-en { color: #AEB4DA; }
+.n6-dia { display: block; width: 100%; overflow: visible; }
+:is(.n6-dia, .n6-cirk) text { font-family: inherit; text-anchor: middle; }
+.n6-dia .n6-bas { stroke: #6F78B0; stroke-width: 2; }
+.n6-dia .n6-kat { fill: #C9CFF0; font-weight: 600; }
+.n6-dia .n6-ev { fill: #F5F6FC; font-weight: 800; }
+.n6-dia .n6-et { fill: none; }
+.n6-st .n6-pil { fill: #93A0EC; transition: fill .2s; }
+.n6-st.s1 .n6-pil { fill: #F5F6FC; }
+.n6-dia .n6-lin { fill: none; stroke: #93A0EC; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.n6-dia .n6-lod { stroke: #4B558F; stroke-width: 1.5; stroke-dasharray: 3 5; }
+.n6-pk circle { fill: #1B2246; stroke: #93A0EC; stroke-width: 4; }
+.n6-st .n6-tag { fill: transparent; stroke: #F2A368; stroke-width: 2; stroke-dasharray: 6 5; rx: 8px; }
+.n6-st.lucka .n6-pil { fill: #F2A368; }
+.n6-st.lucka .n6-ev { fill: #F9CFAA; }
+.n6-brade:has(~ * [data-num6-stall]) .n6-st.lucka, [data-ram-kolumn]:has([data-num6-stall]) .n6-st.lucka { cursor: ns-resize; touch-action: none; }
+.n6-ditt { fill: none; stroke: #F0A39A; stroke-width: 2.5; stroke-dasharray: 5 4; }
+.n6-ditt[data-inne] { stroke: #8A2A22; }
+.n6-cirk { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 14px; align-items: center; }
+.n6-cirk path { fill: var(--c); stroke: #1B2246; stroke-width: 2.5; transition: fill .2s; }
+.n6-cirk .lucka path { fill: #2B3470; stroke: #F2A368; stroke-dasharray: 6 5; }
+.n6-cirk text { fill: #1B2246; font-size: 20px; font-weight: 800; }
+.n6-cirk .lucka text { fill: #F9CFAA; font-size: 24px; }
+.n6-cirk ul { list-style: none; margin: 0; padding: 0; }
+.n6-cirk li { display: flex; align-items: center; gap: 7px; margin: 0; padding: 2px 0; border-bottom: 1px solid #3A4378; font-size: 15px; line-height: 1.25; font-weight: 600; }
+.n6-cirk li:last-child { border: 0; }
+.n6-cirk li i { flex: none; width: 15px; height: 15px; border-radius: 4px; }
+.n6-cirk li i.lucka { background: #2B3470 !important; box-shadow: inset 0 0 0 2px #F2A368; }
+.n6-cirk li span { flex: 1; min-width: 0; }
+/* Det som används lyser: vit platta när talet är avläst, orange när det räknas med just nu, grön när det är svaret. */
+:is(.n6-cell, .n6-fakta b).las { background: #F5F6FC; color: #1B2246; }
+:is(.n6-cell, .n6-fakta b).akt { background: #FF9A4D; color: #1B2246; }
+.n6-cell.ratt { background: #BFE6CF; color: #1B2246; outline: 3px solid #3FA071; outline-offset: -3px; }
+.tand .n6-st:not(.las, .akt, .ratt, .lucka) .n6-pil { fill: #6F7ABA; }
+.tand .n6-st.s1:not(.las, .akt, .ratt, .lucka) .n6-pil { fill: #B4B6C5; }
+.tand .n6-sk:not(.las, .akt, .ratt, .lucka) path { fill: color-mix(in srgb, var(--c) 80%, #1B2246); }
+.n6-st.las .n6-pil { fill: #F2A368; }
+.n6-st.akt .n6-pil { fill: #FF9A4D; }
+:is(.n6-st, .n6-pk).las .n6-et { fill: #F5F6FC; }
+:is(.n6-st, .n6-pk).akt .n6-et { fill: #FF9A4D; }
+.n6-dia :is(.las, .akt, .ratt) .n6-ev { fill: #1B2246; }
+.n6-st.ratt .n6-pil { fill: #6CC79A; }
+.n6-st.ratt .n6-et { fill: #BFE6CF; }
+.n6-st.ratt .n6-tag { stroke: none; }
+.n6-pk.las circle { stroke: #F2A368; }
+.n6-pk.akt circle { stroke: #FF9A4D; fill: #FF9A4D; }
+.n6-sk:is(.las, .akt) path { fill: #F2A368; }
+.n6-cirk .n6-sk.ratt path { fill: #6CC79A; stroke: #1B2246; stroke-dasharray: none; }
+.n6-cirk .n6-sk.ratt text { fill: #1B2246; font-size: 17px; }
+.n6-remsa { display: grid; gap: 2px; margin-top: 9px; padding-top: 8px; border-top: 2px solid #6F78B0; font-size: 18px; line-height: 1.3; font-weight: 700; }
+.n6-remsa.tat { font-size: 14.8px; }
+.n6-rad { display: flex; flex-wrap: wrap; align-items: center; gap: 0 5px; min-height: 26px; }
+.tat .n6-rad { min-height: 22px; }
+.n6-tk.v { margin-right: -5px; }
+.n6-tk.h { margin-left: -5px; }
+.n6-tk.op, .n6-res i { font-style: normal; color: #AEB4DA; }
+.n6-res b { margin-left: 1px; padding: 1px 6px; border-radius: 8px; font-weight: 800; }
+.n6-res b.akt { background: #FF9A4D; color: #1B2246; }
+.n6-res b.ratt, .n6-rad.vinst .n6-res b { background: #BFE6CF; color: #1B2246; box-shadow: inset 0 0 0 2.5px #3FA071; }
+.n6-rad em { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 8px; background: #FF9A4D; color: #1B2246; font-style: normal; font-size: 16px; font-weight: 800; }
+.n6-rad .namn { margin-right: 3px; font-weight: 600; color: #C9CFF0; }
+.n6-rad.vinst .namn { font-weight: 800; color: #fff; }
+.n6-rad.vinst .n6-tk:last-child { padding: 0 6px; border-radius: 8px; background: #BFE6CF; color: #1B2246; }
+.n6-flyg { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.n6-flyg span { position: absolute; transform: translate(-50%, -50%); padding: 3px 7px; border-radius: 9px; background: #FF9A4D; color: #1B2246; font-size: 16px; line-height: 1.2; font-weight: 800; white-space: nowrap; }
+.n6-flyg .gr { background: #BFE6CF; }
+.n6-styr { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
+@container n6 (max-width: 310px) {
+  .n6-ut :is(th, td) { padding-left: 2px; }
+  .n6-ut th:first-child { font-size: 14px; }
+  .n6-ut thead th, .n6-ut thead th:first-child { font-size: 12px; }
+  .n6-ut thead th:not(:first-child) { padding-right: 3px; }
+  .n6-ut small { font-size: 11.5px; }
+  .n6-cell { padding: 4px 3px; font-size: 15px; }
+  .k5 .n6-cell { padding: 4px 1px; font-size: 14px; }
+  .n6-ut.k5 td { padding-left: 2px; }
+  .n6-ut.k5 thead th { padding-left: 2px; }
+  .n6-ut.k5 thead th:not(:first-child) { padding-right: 1px; }
+  .n6-ut.k5 th:first-child { font-size: 13px; }
+  .n6-ut.k5 thead th { font-size: 11px; letter-spacing: -.02em; }
+  .n6-ut.k5 .n6-cell { padding: 4px 1px; font-size: 13.5px; letter-spacing: -.02em; }
+  .n6-ut.k4 .n6-cell { padding: 4px 2px; }
+  .n6-ut:is(.k4, .k5) { width: calc(100% + 16px); margin-inline: -8px; }
+  .n6-ut.k5 td:nth-child(2) { padding-left: 3px; }
+  .n6-dia .n6-kat { font-size: 11.5px; letter-spacing: -.02em; }
+}
+@container n6 (min-width: 600px) {
+  .n6-brade { padding: 20px 24px 22px; }
+  .n6-titel { font-size: 22px; line-height: 28px; }
+  .n6-brade .n6-intro { margin: 4px 0 14px; font-size: 16px; line-height: 23px; }
+  .n6-ut :is(th, td) { padding: 4px 0 4px 8px; }
+  .n6-ut th:first-child { font-size: 16px; }
+  .n6-ut thead th, .n6-ut thead th:first-child { font-size: 14px; }
+  .n6-ut thead th:not(:first-child) { padding-right: 9px; }
+  .n6-ut small { font-size: 13px; }
+  .n6-cell { padding: 5px 9px; font-size: 18px; }
+  .n6-brade .n6-fakta { margin-top: 12px; font-size: 16px; line-height: 1.5; }
+  .n6-cirk { grid-template-columns: 200px minmax(0, 1fr); gap: 18px 36px; max-width: 620px; }
+  .n6-cirk text { font-size: 17px; }
+  .n6-cirk li { gap: 10px; padding: 3px 0; font-size: 16px; }
+  .n6-remsa { gap: 5px; margin-top: 12px; padding-top: 10px; font-size: 20px; }
+  .n6-remsa.tat { gap: 3px; font-size: 17px; }
+  .n6-rad { gap: 0 7px; min-height: 28px; }
+  .tat .n6-rad { min-height: 25px; }
+  .n6-flyg span { padding: 4px 9px; font-size: 18px; }
+  .n6-styr { margin-top: 12px; }
+}
+/* Svaren. */
+.n6-svar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; padding-bottom: 6px; }
+.n6-svar.k5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+.n6-svar.k3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.n6-svar > .sess-kloss { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 54px; padding: 6px 5px; font: 800 18px/1.2 var(--font-sess-display); text-align: center; }
+.n6-svar.namn > .sess-kloss { font-size: 16px; }
+.n6-svar small { margin-top: 2px; font-size: 12px; line-height: 1.2; font-weight: 700; }
+.n6-svar.ordna > .sess-kloss { flex-direction: row; justify-content: flex-start; gap: 9px; padding: 6px 9px; text-align: left; }
+.n6-svar.ordna em { display: grid; flex: none; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: color-mix(in srgb, currentColor 10%, transparent); font-style: normal; }
+.n6-svar.ordna span { min-width: 0; }
+.n6-om { margin-top: 10px; }
+.n6-ut-tal { display: block; font: 800 26px/32px var(--font-sess-display); font-variant-numeric: tabular-nums; color: var(--ink-1); }
+.n6-stall { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+.n6-stall input { flex: 1; min-width: 0; height: 52px; margin: 0; accent-color: var(--koppar); touch-action: manipulation; }
+.n6-stall button { flex: none; width: 56px; min-height: 52px; padding: 0; font-size: 26px; font-weight: 800; }
+.n6-stall input:focus-visible { outline: 3px solid var(--koppar-ink); outline-offset: 2px; }
+.n6-skriv { grid-template-columns: minmax(0, 1fr); }
+@container n6 (max-width: 335px) {
+  .n6-svar.k5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .n6-svar > .sess-kloss, .n6-svar.namn > .sess-kloss { font-size: 15px; }
+  .n6-svar.namn.ordna > .sess-kloss { gap: 6px; padding-inline: 6px; font-size: 14px; }
+  .n6-svar.ordna em { width: 24px; height: 24px; }
+}
+@container n6 (min-width: 480px) {
+  .n6-svar.k3, .n6-svar.k2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .n6-svar > .sess-kloss { min-height: 62px; font-size: 20px; }
+  .n6-svar.namn > .sess-kloss { font-size: 17px; }
+}
+.n6-los .n6-varfor { margin: 0 0 10px; font-size: 15px; line-height: 22px; }
+.n6-los .n6-genvag { margin: 10px 0 0; font-size: 15px; line-height: 22px; }
+.v5-los.n6-los .tarn-steg > span { display: block; }
+@media (max-width: 1023px) {
+  [data-panel] .n6-los[data-ett-i-taget]:not([data-num6-sist]) .n6-genvag { display: none; }
+}
 
 /* Deduktiv slutledning: villkoren med bild, kladdytan och kedjan. */
 .sess-villkor-nr { width: 26px; height: 26px; border-radius: 9px; background: var(--sess-brade); color: var(--sess-brade-ink); font: 800 13px/26px var(--font-sess-display); text-align: center; flex-shrink: 0; }
@@ -6549,7 +6720,7 @@ html[data-flow-active='true'] .cv3-remsa { display: none; }
 .ov-ded-svara { width: 100%; margin-top: 14px; }
 .ov[data-form="deduktiv"] .ov-dom[data-dom="tom"] { display: none; }
 .ov[data-form="deduktiv"] .ov-los-kropp::before { content: "Lösningen"; }
-.ov[data-form="verbal"] .ov-los-kropp::before, .ov[data-form="ord"] .ov-los-kropp::before { content: "Lösningen"; }
+.ov[data-form="verbal"] .ov-los-kropp::before, .ov[data-form="ord"] .ov-los-kropp::before, .ov[data-form="numerisk"] .ov-los-kropp::before { content: "Lösningen"; }
 /* Ordkortet (OrdOvning.tsx). */
 .ov .ov-ordet { margin: 0; color: var(--sess-brade-ink); font: 800 clamp(16px, calc((100vw - 104px) / (var(--l) * .76)), 30px)/36px var(--font-sess-display); letter-spacing: .02em; }
 .ov .ov-ordfraga { margin: 4px 0 0; font-size: 15px; line-height: 21px; color: var(--sess-brade-ink); }
@@ -6568,15 +6739,31 @@ html[data-flow-active='true'] .cv3-remsa { display: none; }
 .ov:has([data-ov-del="2"] > details[open]) .ov-mening[data-nr="2"],
 .ov:has([data-ov-del="3"] > details[open]) .ov-mening[data-nr="3"] { background: var(--sess-markor); }
 .ov .ov-del { margin-top: 18px; padding-top: 18px; border-top: 2px solid var(--sess-kant); }
-.ov[data-form="verbal"] .ov-los-kropp ol { margin: 0; padding: 0; list-style: none; counter-reset: steg; }
-.ov[data-form="verbal"] .ov-los-kropp li { position: relative; counter-increment: steg; padding: 0 0 14px 38px; margin: 0; }
-.ov[data-form="verbal"] .ov-los-kropp li::before { content: counter(steg); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--sess-brade-2); color: var(--sess-lucka-ink); font: 800 14px/26px var(--font-sess-display); text-align: center; }
-.ov[data-form="verbal"] .ov-los-kropp li:not(:last-child)::after { content: ""; position: absolute; left: 12px; top: 30px; bottom: 4px; width: 2px; background: var(--sess-kant); }
-.ov[data-form="verbal"] .ov-los-kropp li > b { display: block; font-weight: 700; }
-.ov[data-form="verbal"] .ov-los-kropp li > span:not(.ov-jamfor) { display: block; }
+.ov:is([data-form="verbal"], [data-form="numerisk"]) .ov-los-kropp ol { margin: 0; padding: 0; list-style: none; counter-reset: steg; }
+.ov:is([data-form="verbal"], [data-form="numerisk"]) .ov-los-kropp ol > li { position: relative; counter-increment: steg; padding: 0 0 14px 38px; margin: 0; }
+.ov:is([data-form="verbal"], [data-form="numerisk"]) .ov-los-kropp ol > li::before { content: counter(steg); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--sess-brade-2); color: var(--sess-lucka-ink); font: 800 14px/26px var(--font-sess-display); text-align: center; }
+.ov:is([data-form="verbal"], [data-form="numerisk"]) .ov-los-kropp ol > li:not(:last-child)::after { content: ""; position: absolute; left: 12px; top: 30px; bottom: 4px; width: 2px; background: var(--sess-kant); }
+.ov:is([data-form="verbal"], [data-form="numerisk"]) .ov-los-kropp ol > li > b { display: block; font-weight: 700; }
+.ov:is([data-form="verbal"], [data-form="numerisk"]) .ov-los-kropp ol > li > span:not(.ov-jamfor) { display: block; }
 .ov .ov-los-kropp q { display: block; margin-top: 6px; padding: 8px 12px; border-radius: 10px; background: var(--sess-markor); quotes: "”" "”"; }
 .ov .ov-los-kropp .ov-jamfor { display: grid; gap: 8px; margin-top: 6px; }
 .ov-jamfor > span { display: block; padding: 8px 12px; border-radius: 10px; background: var(--papper); }
+/* Numerisk uppgift i artiklarna (NumeriskOvning): talen som behövs lyser när lösningen är öppen. */
+.ov-alt[data-alt="svar"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ov-alt[data-alt="svar"] .ov-kloss { min-height: 54px; }
+.ov-alt[data-alt="svar"] .ov-kloss:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.ov-alt[data-alt="svar"] .ov-tangent { top: 50%; transform: translateY(-50%); left: 10px; }
+.ov-alt[data-alt="svar"] .ov-kloss::after { top: 50%; margin-top: -12px; right: 10px; }
+.ov-alt[data-alt="svar"] .ov-text { display: block; padding: 14px 36px; font: 800 19px/24px var(--font-sess-display); }
+@media (min-width: 640px) { .ov-alt[data-alt="svar"] { grid-template-columns: repeat(5, minmax(0, 1fr)); } .ov-alt[data-alt="svar"] .ov-kloss:last-child:nth-child(odd) { grid-column: auto; } .ov-alt[data-alt="svar"] .ov-kloss { min-height: 72px; } .ov-alt[data-alt="svar"] .ov-tangent { top: 6px; left: 6px; transform: none; } .ov-alt[data-alt="svar"] .ov-kloss::after { top: 6px; right: 6px; margin: 0; } .ov-alt[data-alt="svar"] .ov-text { padding: 34px 4px 10px; } }
+.ov-staplar { display: block; width: 100%; max-width: 520px; margin: 8px auto 0; }
+.ov-staplar path { stroke: #4B558F; stroke-width: 1.5; }
+.ov-staplar text { fill: #E1E5FA; font: 600 14px var(--font-sess-display); }
+.ov-staplar rect { fill: #93A0EC; rx: 4px; transition: fill .2s; }
+.ov:is([data-facit], :has(details[open])) .n6-cell.ov-anv { background: #FF9A4D; color: #1B2246; }
+.ov:is([data-facit], :has(details[open])) .ov-staplar .ov-anv { fill: #FF9A4D; }
+.ov .ov-los-kropp .ov-felen { margin: 0; padding: 0; list-style: none; }
+.ov .ov-los-kropp .ov-felen li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; margin: 0; padding: 6px 0; }
 .ov-jamfor small { display: block; font-size: 13px; line-height: 17px; font-weight: 600; color: var(--ink-2); }
 @media (min-width: 640px) { .ov .ov-los-kropp .ov-jamfor { grid-template-columns: 1fr 1fr; } }
 .d6-fraga p[data-uppgift-rubrik] { font-family: var(--font-sess-display); font-size: 19px; line-height: 25px; font-weight: 800; color: var(--ink-1); margin: 4px 0; }

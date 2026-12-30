@@ -1,0 +1,832 @@
+@tabell Butikernas försäljning
+i Tabellen visar en butikskedjas försäljning i år och hur den har ändrats sedan förra året.
+k Butik | Försäljning i år (tkr) | Ändring från förra året (%) | Anställda (personer)
+Falun | 9 450 | 5 | 6
+Kalmar | 12 600 | 20 | 9
+Luleå | 7 200 | -10 | 8
+Visby | 9 200 | 15 | 5
+v a1/b1u tkr | Hur stor var försäljningen i Falun förra året, i tkr?
+v a2/b2u;a2-#1 tkr | Med hur många tkr har försäljningen i Kalmar ökat sedan förra året?
+s a3/b3u tkr | Hur stor var försäljningen i Luleå förra året, i tkr?
+r a?/c? max | Rangordna butikerna efter försäljning i år per anställd. Börja med högst.
+v a4/c4;a3/c3;#1-#2 tkr | Hur många tkr högre är försäljningen per anställd i Visby än i Luleå?
+
+@grupp Andel nöjda kunder
+i Diagrammet visar hur stor andel av kunderna som var nöjda, i procent.
+k Avdelning | Förra året (%) | I år (%)
+Butik | 60 | 75
+Webb | 50 | 64
+Telefon | 80 | 68
+Verkstad | 40 | 46
+t b1=a1*25u % | Andelen nöjda kunder på avdelningen Butik har ökat med 25 %, räknat i procent och inte i procentenheter. Ställ in stapeln för Butik i år.
+v b1-a1 procentenheter | ~
+v b2-a2;#1%a2 % | Med hur många procent har andelen nöjda kunder på avdelningen Webb ökat från förra året till i år?
+v a3-b3;#1%a3 % | Med hur många procent har andelen nöjda kunder på avdelningen Telefon minskat från förra året till i år?
+s b2-a2 procentenheter | Med hur många procentenheter har andelen nöjda kunder på avdelningen Webb ökat från förra året till i år?
+v a3-b3 procentenheter | Med hur många procentenheter har andelen nöjda kunder på avdelningen Telefon minskat från förra året till i år?
+
+@tabell Lönerna på företaget
+i Tabellen visar medellönen i tre grupper.
+k Grupp | Anställda (personer) | Medellön (kr per månad)
+Montörer | 30 | 32 000
+Tekniker | 15 | 38 000
+Chefer | 5 | 54 000
+v a1*b1;a2*b2;a3*b3;#1+#2+#3;a1+a2+a3;#4/#5 kr | Vad är medellönen för alla 50 anställda?
+s a1*b1 kr | Hur många kronor betalar företaget sammanlagt i lön till montörerna per månad?
+v b2*3u kr | Lönen för teknikerna höjs med 3 %. Hur stor blir teknikernas medellön då?
+v b3-b1;#1%b1 % | Hur många procent högre är medellönen för cheferna än för montörerna?
+v a2*b2;a3*b3;#1-#2 kr | Hur många kronor mer per månad kostar lönerna till teknikerna än lönerna till cheferna?
+
+@prislista Priser med och utan moms
+i En elektronikbutik visar priser med moms.
+f Momsen är [25] %.
+k Vara | Pris med moms (kr) | Rabatt för företag (%)
+Skärm | 3 500 | 10
+Dator | 11 250 | 8
+Skrivare | 2 000 | 15
+Hörlurar | 1 250 | 20
+v a1/f1u kr | Hur många kronor kostar en skärm utan moms?
+v a2/f1u;a2-#1 kr | Hur många kronor av priset för en dator är moms?
+s a4/f1u kr | Hur många kronor kostar ett par hörlurar utan moms?
+v a3/f1u;#1*b3n kr | Hur många kronor betalar ett företag för en skrivare utan moms, efter rabatten?
+v a1*b1n;#1*2 kr | Hur många kronor betalar ett företag för två skärmar med moms, efter rabatten?
+
+@linje Bränslepriset
+i Diagrammet visar vad en liter diesel kostade vid en mack.
+f En av firmans bilar drar [0,60] liter per mil.
+k Månad | Pris (kr per liter)
+Januari | 16,00
+Februari | 17,60
+Mars | 18,00
+April | 19,80
+Maj | 18,00
+v a2-a1;#1%a1 % | Med hur många procent steg priset från januari till februari?
+v 250*f1;#1*a3 kr | Bilen kör 250 mil i mars. Hur många kronor kostar bränslet?
+v a4-a1;250*f1;#1*#2 kr | Hur många kronor dyrare är det att köra 250 mil med priset i april än med priset i januari?
+s 100*f1;#1*a4 kr | Hur många kronor kostar bränslet för 100 mil med priset i april?
+v a4-a3;#1%a3 % | Med hur många procent steg priset från mars till april?
+
+@tabell Produktionen i fabriken
+i Tabellen visar en veckas produktion i tre linjer.
+k Linje | Tillverkade (st) | Fel (st) | Körtid (timmar)
+Linje A | 4 800 | 144 | 40
+Linje B | 6 000 | 90 | 48
+Linje C | 3 600 | 126 | 36
+f b1=a1*3p st | Av det som linje A tillverkade blev 3 % fel. Hur många enheter blev fel?
+v b3%a3 % | Hur många procent av det som linje C tillverkade blev fel?
+v a2-a1;#1%a1 % | Hur många procent fler enheter tillverkade linje B än linje A?
+s a1/c1 st | Hur många enheter tillverkade linje A per timme?
+r b?%a? min | ~
+v b2+b3;a2+a3;#1%#2 % | Hur många procent av allt som linje B och linje C tillverkade blev fel?
+
+@cirkel Kommunens budget
+i Diagrammet visar hur en kommun fördelar sina pengar.
+f Budgeten är [900] miljoner kr. Kommunen har [15 000] invånare.
+k Område | Andel (%)
+Skola | 42
+Äldreomsorg | 28
+Gator och parker | 12
+Kultur | 6
+Övrigt | 12
+v f1*a2p;f1*a3p;#1-#2 mkr | Hur många miljoner kronor mer går till äldreomsorg än till gator och parker?
+v f1*a4p;#1*1000000;#2/f2 kr | Hur många kronor per invånare går till kultur?
+s f1*a3p mkr | Hur många miljoner kronor går till gator och parker?
+v f1*a2p;#1*5u mkr | Äldreomsorgen får 5 % mer pengar nästa år. Hur många miljoner kronor får den då sammanlagt?
+v f1*a1p;#1*a5p mkr | -
+t a1=100-(a2+a3+a4+a5) % | De fem delarna är 100 % tillsammans. Ställ in delen för skola.
+
+@tabell Resor med kollektivtrafiken
+i Tabellen visar resor, intäkter och kostnader för fyra busslinjer under en månad.
+k Linje | Resor (tusen) | Intäkter (tkr) | Kostnad (tkr)
+Linje 1 | 120 | 2 160 | 1 800
+Linje 2 | 80 | 1 520 | 1 600
+Linje 3 | 45 | 990 | 1 350
+Linje 4 | 60 | 1 020 | 960
+f b4=a4*17 tkr | En resa med linje 4 ger 17 kr i intäkter i genomsnitt. Hur stora är intäkterna för linje 4, i tkr?
+v b1/a1 kr | Hur många kronor i intäkter ger en resa med linje 1 i genomsnitt?
+v b3%c3 % | Hur många procent av kostnaden för linje 3 täcks av intäkterna?
+s c3-b3 tkr | Hur många tkr större är kostnaden än intäkterna för linje 3?
+r b?%c? max | ~
+v c2/a2;c4/a4;#1-#2 kr | Hur många kronor större är bolagets kostnad per resa på linje 2 än på linje 4?
+
+@stapel Lägenheter som har renoverats
+i Ett bostadsbolag började renovera sina lägenheter 2021. Diagrammet visar hur många som blev klara varje år.
+f Målet är [500] lägenheter.
+k År | Klara (lägenheter)
+2021 | 60
+2022 | 75
+2023 | 90
+2024 | 80
+2025 | 95
+v a1+a2+a3+a4;#1%f1 % | Hur många procent av målet var sammanlagt klart vid slutet av 2024?
+v a1+a2+a3+a4;f1-#1 lägenheter | Hur många lägenheter återstod sammanlagt till målet vid slutet av 2024?
+s a1+a2+a3 lägenheter | Hur många lägenheter blev klara sammanlagt 2021, 2022 och 2023?
+t a5=a4+15 lägenheter | År 2025 blev 15 fler lägenheter klara än 2024. Ställ in stapeln för 2025.
+v a2-a1;#1%a1 % | Hur många procent fler lägenheter blev klara 2022 än 2021?
+
+@tabell Lagret och leveranstiden
+i Tabellen visar hur snabbt fyra varor säljs och hur många som finns i lager.
+k Vara | I lager (st) | Säljs per dag (st) | Leveranstid (dagar)
+Filter | 240 | 12 | 14
+Slang | 90 | 6 | 10
+Pump | 48 | 4 | 21
+Ventil | 350 | 25 | 7
+f a3=b3*12 st | Lagret av pumpar räcker i 12 dagar. Hur många pumpar finns i lager?
+v a1/b1 dagar | Hur många dagar räcker lagret av filter?
+v b1*c1;a1-#1 st | En ny leverans av filter beställs i dag, och försäljningen fortsätter i samma takt. Hur många filter finns kvar i lager precis innan leveransen kommer?
+s a4/b4 dagar | Hur många dagar räcker lagret av ventiler?
+r a?/b? min | ~
+v a2/b2;#1-c2 dagar | En ny leverans av slangar beställs i dag. Hur många dagar innan slangarna tar slut kommer leveransen?
+
+@tabell Valutor på resan
+i Tabellen visar vad en resebyrå tar betalt för att växla pengar.
+k Valuta | Kostar att köpa (kr) | Ger vid återköp (kr)
+1 euro | 11,50 | 10,90
+1 pund | 13,40 | 12,60
+1 dollar | 10,80 | 10,20
+v 300*a1 kr | Hur många kronor kostar det att köpa 300 euro?
+v a2-b2;500*#1 kr | En resenär köper 500 pund och säljer tillbaka alla samma dag. Hur många kronor förlorar resenären?
+s 2700/a3 dollar | Hur många dollar får man för 2 700 kr?
+v 4600/a1;#1*b1 kr | Du köper euro för 4 600 kr och säljer tillbaka alla. Hur många kronor får du tillbaka?
+v 200*a2;200*a3;#1-#2 kr | Hur många kronor dyrare är det att köpa 200 pund än 200 dollar?
+
+@grupp Sökande till utbildningar
+i Diagrammet visar antalet sökande till fyra utbildningar under två år.
+k Utbildning | Förra året (sökande) | I år (sökande)
+Elteknik | 160 | 200
+Vård | 250 | 300
+Bygg | 120 | 90
+Kök | 80 | 104
+v b1-a1;#1%a1 % | Med hur många procent har antalet sökande till utbildningen Elteknik ökat från förra året till i år?
+v b1+b2;a1+a2;#1-#2;#3%#2 % | Med hur många procent har det sammanlagda antalet sökande till utbildningarna Elteknik och Vård ökat från förra året till i år?
+v a3-b3;#1%a3 % | Med hur många procent har antalet sökande till utbildningen Bygg minskat från förra året till i år?
+t b4=a4*30u sökande | Utbildningen Kök har 30 % fler sökande i år än förra året. Ställ in stapeln för Kök i år.
+s b2-a2;#1%a2 % | Med hur många procent har antalet sökande till utbildningen Vård ökat från förra året till i år?
+
+@prislista Tryck av tidningen
+i Tabellen visar vad ett tryckeri tar för en tidning. Startkostnaden betalas en gång per beställning.
+k Papper | Startkostnad (kr) | Pris per tidning (kr)
+Tunt | 6 000 | 7
+Vanligt | 7 500 | 9
+Tjockt | 9 000 | 14
+v 1000*b1;a1+#1;#2/1000 kr | Hur många kronor kostar varje tidning på tunt papper om ni trycker 1 000 tidningar, med startkostnaden inräknad?
+v 1500*b2;a2+#1 kr | Hur många kronor kostar 1 500 tidningar på vanligt papper?
+s 500*b3;a3+#1 kr | Hur många kronor kostar 500 tidningar på tjockt papper?
+v 2000*b2;a2+#1;2000*b1;a1+#3;#2-#4 kr | Hur många kronor dyrare är 2 000 tidningar på vanligt papper än på tunt papper?
+v 27000-a3;#1/b3 tidningar | -
+v 27000-a1;#1/b1 tidningar | Ni har 27 000 kr. Hur många tidningar på tunt papper räcker pengarna till?
+
+@tabell Vårdcentralens besök
+i Tabellen visar en månads besök på en vårdcentral.
+f Vårdcentralen hade öppet [20] dagar under månaden. Uteblivna besök räknas inte in i de genomförda och tar ingen tid.
+k Mottagning | Genomförda (besök) | Tid per besök (minuter) | Uteblivna (besök)
+Läkare | 1 200 | 20 | 60
+Sköterska | 1 800 | 15 | 108
+Fysioterapi | 480 | 45 | 36
+Psykolog | 160 | 50 | 20
+v a1*b1;#1/60 timmar | Hur många timmar tog de genomförda besöken hos läkarna sammanlagt?
+v a3*b3;#1/60;#2/f1 timmar | Hur många timmar per dag tog de genomförda besöken på fysioterapin i genomsnitt?
+s a2/f1 besök | Hur många genomförda besök per dag hade sköterskorna i genomsnitt?
+v a4+d4;d4%#1 % | -
+r c?%a? max | Rangordna mottagningarna efter antalet uteblivna i procent av antalet genomförda besök. Börja med högst.
+v a2*b2;a1*b1;#1-#2;#3/60 timmar | Hur många timmar mer tog de genomförda besöken hos sköterskorna än hos läkarna?
+
+@linje Räntan på bolånet
+i Diagrammet visar räntan på ett bolån under fem år.
+f Lånet är [2 000 000] kr under hela tiden.
+k År | Ränta (%)
+2021 | 1,5
+2022 | 2,5
+2023 | 4,5
+2024 | 4,0
+2025 | 3,0
+v a3-a2 procentenheter | Med hur många procentenheter steg räntan från 2022 till 2023?
+v a3-a2;#1%a2 % | Med hur många procent steg räntan från 2022 till 2023?
+v f1*a5p;#1/12 kr | Hur många kronor per månad var räntan 2025?
+s f1*a4p kr | Hur många kronor var räntan för hela 2024?
+v a3-a5;f1*#1p kr | Hur många kronor lägre var räntan för hela 2025 än för hela 2023?
+
+@tabell Solceller på taket
+i Tabellen visar tre erbjudanden om solceller.
+f Föreningen sparar [1,20] kr för varje kWh som solcellerna ger.
+k Erbjudande | Pris (kr) | El per år (kWh)
+Tak Syd | 240 000 | 20 000
+Tak Väst | 180 000 | 12 500
+Hela taket | 351 000 | 32 500
+v b1*f1;a1/#1 år | Hur många år tar det innan erbjudandet Tak Syd har betalat sig?
+v a2/b2 kr | Hur många kronor kostar erbjudandet Tak Väst per kWh som solcellerna ger på ett år?
+s b3*f1 kr | Hur många kronor per år sparar föreningen med erbjudandet Hela taket?
+v b2*f1;a2/#1 år | Hur många år tar det innan erbjudandet Tak Väst har betalat sig?
+w a?/b? min | Vilket erbjudande har lägst pris per kWh som solcellerna ger på ett år?
+
+@stapel Försäljningen per säljare
+i Diagrammet visar vad fem säljare sålde för under en månad, i tkr.
+f Målet var [300] tkr per säljare.
+k Säljare | Sålt (tkr)
+Amir | 360
+Britta | 270
+Carl | 330
+Dana | 240
+Emil | 300
+v a4%f1 % | Hur många procent av målet nådde Dana?
+v a1-a4;#1%a4 % | Hur många procent mer sålde Amir för än Dana?
+s a1-a2;#1%a2 % | Hur många procent mer sålde Amir för än Britta? Avrunda till hela procent.
+t a3=a2+60 tkr | Carl sålde för 60 tkr mer än Britta. Ställ in stapeln för Carl.
+v a1-f1;#1%f1 % | Hur många procent över målet kom Amir?
+
+@tabell Kakelsättning i badrum
+i Tabellen visar tre badrum och hur stor yta som ska kaklas.
+f Ett paket kakel räcker till [1,5] m² och kostar [420] kr. Extra kakel behövs när en del går sönder. Procenten räknas på ytan som ska kaklas.
+k Badrum | Yta (m²) | Extra kakel (%) | Arbete (timmar)
+Lilla | 12 | 10 | 14
+Mellersta | 20 | 5 | 22
+Stora | 30 | 15 | 34
+v a1*b1u;#1/f1 paket | -
+v a3*b3u;#1/f1;#2*f2 kr | Hur många kronor kostar kaklet till det stora badrummet, med extra kakel inräknat?
+s a3*b3u;#1/f1 paket | Hur många paket kakel behövs till det stora badrummet, med extra kakel inräknat?
+v a2*b2u;#1/f1 paket | Hur många paket kakel behövs till det mellersta badrummet, med extra kakel inräknat?
+v a1/c1;a2/c2 m² | -
+v c1+c2+c3;8*3;#1/#2 dagar | -
+v a2*b2u;#1/f1;#2*f2;#3/a2 kr | Kaklet till det mellersta badrummet köps med extra kakel inräknat. Hur många kronor blir det per kvadratmeter som ska kaklas?
+v a3*b3p m² | Hur många kvadratmeter extra kakel behövs till det stora badrummet?
+
+@tabell Prenumeranter på tidningen
+i Tabellen visar antalet prenumeranter på en tidning.
+k Typ | Januari (st) | Nya (st) | Avslutade (st)
+Papper | 6 000 | 300 | 900
+Digital | 4 000 | 1 400 | 400
+Helg | 2 000 | 250 | 150
+f Nya och avslutade gäller från januari till december.
+v a1+b1-c1;a1-#1;#2%a1 % | Med hur många procent minskade antalet prenumeranter av typen Papper från januari till december?
+v a2+b2-c2;#1-a2;#2%a2 % | Med hur många procent ökade antalet prenumeranter av typen Digital från januari till december?
+s a3+b3-c3 st | Hur många prenumeranter av typen Helg fanns i december?
+v a1+b1-c1;a2+b2-c2;#1-#2 st | Hur många fler prenumeranter av typen Papper än av typen Digital fanns i december?
+v c?%a? max | -
+r c?%a? max | Rangordna typerna efter antalet avslutade i procent av antalet i januari. Börja med högst.
+
+@prislista Hyrbil över helgen
+i Tabellen visar priset för att hyra bil i tre dagar.
+k Bil | Pris för tre dagar (kr) | Mil som ingår (mil) | Pris per extra mil (kr)
+Liten | 1 350 | 30 | 25
+Kombi | 1 800 | 40 | 30
+Skåpbil | 2 100 | 20 | 35
+v 42-b1;#1*c1;a1+#2 kr | Hur många kronor kostar en liten bil om du kör 42 mil?
+v 42-b2;#1*c2;a2+#2 kr | Hur många kronor kostar en kombi om du kör 42 mil?
+s 50-b3;#1*c3 kr | Du kör 50 mil med en skåpbil. Hur många kronor kostar de extra milen?
+v a1*20n;45-b1;#2*c1;#1+#3 kr | Du får 20 % rabatt på priset för tre dagar, men inte på extra mil. Hur många kronor kostar en liten bil om du kör 45 mil?
+v 2350-a2;#1/c2;b2+#2 mil | -
+v 2800-a3;#1/c3;b3+#2 mil | Du får betala 2 800 kr för en skåpbil. Hur många mil har du kört?
+
+@tabell Enkäten på jobbet
+i Tabellen visar svaren på en enkät om arbetsmiljön på tre orter.
+k Ort | Fick enkäten (personer) | Svarade (personer) | Nöjda (personer)
+Västerås | 250 | 200 | 150
+Karlstad | 160 | 120 | 96
+Östersund | 90 | 72 | 45
+v b2%a2 % | Hur många procent av dem som fick enkäten i Karlstad svarade?
+v c1%b1;c2%b2;#2-#1 procentenheter | Hur många procentenheter högre var andelen nöjda av dem som svarade i Karlstad än i Västerås?
+s c3%b3 % | Hur många procent av dem som svarade i Östersund var nöjda?
+v b1+b2+b3;a1+a2+a3;#1%#2 % | Hur många procent av alla som fick enkäten på de tre orterna svarade?
+v b1-c1;#1%b1 % | Hur många procent av dem som svarade i Västerås var inte nöjda?
+
+@grupp Intäkter och kostnader
+i Diagrammet visar ett företags intäkter och kostnader per kvartal, i mkr.
+k Kvartal | Intäkter (mkr) | Kostnader (mkr)
+Kvartal 1 | 40 | 34
+Kvartal 2 | 50 | 40
+Kvartal 3 | 45 | 27
+Kvartal 4 | 60 | 51
+t b3=a3-18 mkr | Vinsten är intäkterna minus kostnaderna. I kvartal 3 var vinsten 18 mkr. Ställ in stapeln för kostnaderna i kvartal 3.
+v a2-b2;#1%a2 % | Vinsten är intäkterna minus kostnaderna. Hur många procent av intäkterna i kvartal 2 var vinst?
+v a1-b1;a2-b2;#2-#1 mkr | Vinsten är intäkterna minus kostnaderna. Hur många miljoner kronor större var vinsten i kvartal 2 än i kvartal 1?
+r a?-b? max | ~
+s a4-b4;#1%a4 % | Vinsten är intäkterna minus kostnaderna. Hur många procent av intäkterna i kvartal 4 var vinst?
+v a4-a3;#1%a3 % | Med hur många procent ökade intäkterna från kvartal 3 till kvartal 4? Avrunda till hela procent.
+
+@tabell Rabatt i två steg
+i En möbelbutik har rea. Priserna är med moms.
+f Den som är medlem får dessutom [10] % rabatt på reapriset.
+k Möbel | Ordinarie pris (kr) | Reapris (kr)
+Soffa | 12 000 | 9 000
+Fåtölj | 4 500 | 3 600
+Matbord | 8 000 | 5 200
+Bokhylla | 2 000 | 1 700
+f b4=a4*15n kr | Bokhyllan är nedsatt med 15 % på rean. Hur många kronor är reapriset?
+v a1-b1;#1%a1 % | Hur många procent är soffan nedsatt på rean?
+v b1*f1n kr | Hur många kronor betalar en medlem för soffan?
+v b2*f1n;a2-#1;#2%a2 % | Hur många procent mindre än ordinarie pris betalar en medlem för fåtöljen?
+r (a?-b?)%a? max | ~
+s b3*f1n;a3-#1 kr | Hur många kronor mindre än ordinarie pris betalar en medlem för matbordet?
+
+@linje Väntetid på akuten
+i Diagrammet visar den genomsnittliga väntetiden på en akutmottagning, i minuter.
+k Månad | Väntetid (minuter)
+Januari | 200
+Februari | 220
+Mars | 180
+April | 150
+Maj | 165
+v a1-a4;#1%a1 % | Med hur många procent minskade väntetiden från januari till april?
+v a4*20n minuter | Målet är en väntetid som är 20 % kortare än i april. Hur många minuter är målet?
+s a2/60 timmar | Hur många timmar var väntetiden i februari? Avrunda till en decimal.
+v a5-a4;#1%a4 % | Med hur många procent ökade väntetiden från april till maj?
+v a3-a4;a2-a3;#2-#1 minuter | Hur många minuter mer minskade väntetiden från februari till mars än från mars till april?
+
+@tabell Biodling och honung
+i Tabellen visar skörden av honung hos tre biodlare.
+f En burk rymmer [0,5] kg honung och säljs för [85] kr.
+k Biodlare | Bikupor (kupor) | Honung (kg)
+Ek | 12 | 360
+Lind | 20 | 500
+Alm | 8 | 280
+f b1=a1*30 kg | Ek fick 30 kg honung per bikupa. Hur många kilo honung fick Ek sammanlagt?
+v b2/f1;#1*f2 kr | Hur många kronor får Lind in om all honung säljs i burkar?
+w b?/a? max | ~
+s b2/a2 kg | Hur många kilo honung per bikupa fick Lind?
+v b2+b3;a2+a3;#1/#2 kg | Lägg ihop bikuporna hos Lind och Alm. Hur många kilo honung gav varje bikupa i genomsnitt? Avrunda till ett heltal.
+v b3/a3;b2/a2;#1-#2;#3%#2 % | Hur många procent mer honung per bikupa fick Alm än Lind?
+
+@schema Skiften på lagret
+i Schemat visar bemanningen på ett lager under ett dygn.
+f Timlönen är [180] kr. På natten är timlönen [30] % högre.
+k Skift | Personer (personer) | Timmar per person (timmar) | Order (order)
+Dag | 12 | 8 | 1 440
+Kväll | 8 | 8 | 800
+Natt | 5 | 8 | 400
+v f1*f2u;a3*b3;#1*#2 kr | Hur många kronor kostar lönen för nattskiftet?
+v a1*b1;c1/#1 order | Hur många order per arbetad timme packade dagskiftet?
+s a2*b2;#1*f1 kr | Hur många kronor kostar lönen för kvällsskiftet?
+r c?/(a?*b?) max | Rangordna skiften efter antalet order per arbetad timme. Börja med flest.
+v c1+c2+c3;c3%#1 % | Hur många procent av dygnets order packade nattskiftet? Avrunda till hela procent.
+
+@tabell Hyrorna i huset
+i Tabellen visar hyran i fyra lägenheter före och efter en höjning.
+k Lägenhet | Yta (m²) | Hyra före (kr) | Hyra efter (kr)
+Etta | 35 | 5 000 | 5 250
+Tvåa | 60 | 7 500 | 7 950
+Trea | 80 | 9 600 | 10 080
+Fyra | 100 | 11 000 | 11 660
+f c1=b1*5u kr | Hyran i ettan höjdes med 5 %. Hur många kronor är hyran efter höjningen?
+v c2-b2;#1%b2 % | Med hur många procent höjdes hyran i tvåan?
+v c3*12;#1/a3 kr | Hur många kronor per kvadratmeter och år är hyran i trean efter höjningen?
+s c4-b4;#1*12 kr | Hur många kronor mer per år kostar fyran efter höjningen?
+r b?/a? max | Rangordna lägenheterna efter hyra före höjningen per kvadratmeter. Börja med högst.
+v c1*2u kr | ~
+
+@cirkel Kundernas ålder
+i Diagrammet visar åldern på en nätbutiks kunder.
+f Butiken har [24 000] kunder. Av kunderna under 30 år har [40] % appen.
+k Ålder | Andel (%)
+Under 30 år | 35
+30 till 44 år | 30
+45 till 59 år | 20
+60 år och äldre | 15
+v f1*a1p;#1*f2p kunder | Hur många av kunderna under 30 år har appen?
+v a1*f2p % | Hur många procent av alla kunder är under 30 år och har appen?
+s f1*a3p kunder | Hur många kunder är 45 till 59 år?
+v a2+a3;f1*#1p kunder | Hur många kunder är 30 till 59 år?
+t a4=100-(a1+a2+a3) % | De fyra delarna är 100 % tillsammans. Ställ in delen för 60 år och äldre.
+
+@tabell Vindkraftens el
+i Tabellen visar tre vindkraftverk under ett år.
+f Verken får [0,45] kr per kWh. En MWh är [1 000] kWh.
+k Verk | El (MWh) | Stopp (dagar) | Underhåll (tkr)
+Berget | 6 200 | 12 | 650
+Udden | 7 500 | 20 | 900
+Slätten | 5 800 | 8 | 540
+v a2*f2;#1*f1 kr | Hur många kronor fick Udden för elen under året?
+v a1*f2;#1*f1;#2/1000;#3-c1 tkr | Hur många tkr hade Berget kvar när underhållet var betalt?
+s 365-b3 dagar | Hur många av årets 365 dagar var Slätten i gång?
+v a:;#1/3 MWh | ~
+v c2*1000;#1/a2 kr | Hur många kronor kostade underhållet av Udden per MWh?
+r c?/a? min | Rangordna verken efter vad underhållet kostade per MWh. Börja med lägst.
+
+@stapel Matsvinn i skolköket
+i Diagrammet visar hur mycket mat som slängdes varje dag under en vecka.
+f Köket lagade [250] kg mat varje dag. Ett kilo mat kostar [38] kr.
+k Dag | Slängd mat (kg)
+Måndag | 30
+Tisdag | 20
+Onsdag | 45
+Torsdag | 25
+Fredag | 15
+v a1%f1 % | Hur många procent av måndagens mat slängdes?
+v a1+a2+a3;#1*f2 kr | Hur många kronor var maten som slängdes på måndagen, tisdagen och onsdagen värd sammanlagt?
+v a3%f1 % | Hur många procent av onsdagens mat slängdes?
+s a3-a5;#1*f2 kr | Hur många kronor mer var onsdagens slängda mat värd än fredagens?
+t a4=f1*10p kg | På torsdagen slängdes 10 % av maten som köket lagade. Ställ in stapeln för torsdag.
+
+@tabell Lån till bilen
+i Tabellen visar tre sätt att köpa samma bil.
+f Bilen kostar [240 000] kr om du betalar allt direkt.
+k Erbjudande | Betala direkt (kr) | Per månad (kr) | Månader (st)
+Plan A | 48 000 | 4 600 | 48
+Plan B | 72 000 | 5 200 | 36
+Plan C | 0 | 4 800 | 60
+v b1*c1;a1+#1 kr | Hur många kronor betalar du sammanlagt med Plan A?
+v b2*c2;a2+#1;#2-f1 kr | Hur många kronor dyrare än att betala allt direkt är Plan B?
+s b3*c3 kr | Hur många kronor betalar du sammanlagt med Plan C?
+v b3*c3;#1-f1;#2%f1 % | Hur många procent dyrare än att betala allt direkt är Plan C?
+v a1%f1 % | Hur många procent av bilens pris betalar du direkt med Plan A?
+
+@tabell Trafikolyckor på vägarna
+i Tabellen visar olyckor på tre vägar under ett år.
+k Väg | Längd (km) | Olyckor (olyckor) | Bilar per dag (bilar)
+Kustvägen | 40 | 24 | 12 000
+Skogsvägen | 65 | 26 | 4 000
+Stadsringen | 15 | 18 | 25 000
+v b3/a3 olyckor | Hur många olyckor per kilometer hade Stadsringen?
+r b?/a? max | Rangordna vägarna efter antalet olyckor per kilometer. Börja med flest.
+s b1+b2+b3 olyckor | Hur många olyckor hade de tre vägarna sammanlagt?
+v b1*25n olyckor | Målet är 25 % färre olyckor på Kustvägen nästa år. Hur många olyckor är målet?
+v b1/a1;b2/a2;#1-#2;#3%#2 % | Hur många procent fler olyckor per kilometer hade Kustvägen än Skogsvägen?
+
+@grupp Lagrets in och ut
+i Diagrammet visar hur många pallar som kom in till och gick ut från ett lager.
+f Vid årets början fanns [400] pallar på lagret.
+k Månad | In (pallar) | Ut (pallar)
+Januari | 220 | 180
+Februari | 250 | 290
+Mars | 310 | 240
+April | 190 | 230
+v f1+a1-b1;#1+a2-b2 pallar | Hur många pallar fanns på lagret vid slutet av februari?
+v f1+a1-b1;#1+a2-b2;#2+a3-b3 pallar | Hur många pallar fanns på lagret vid slutet av mars?
+s a3-b3 pallar | Hur många fler pallar kom in än gick ut i mars?
+t b4=a4+40 pallar | I april gick det ut 40 fler pallar än det kom in. Ställ in stapeln för pallar som gick ut i april.
+v a:;#1/4 pallar | Hur många pallar kom in i genomsnitt per månad?
+
+@prislista Elavtal för företaget
+i Tabellen visar tre elavtal, utan moms. En krona är 100 öre.
+f Företaget förbrukar [30 000] kWh per år.
+k Avtal | Månadsavgift (kr) | Elpris (öre per kWh)
+Fast | 95 | 92
+Rörligt | 45 | 88
+Mix | 60 | 94
+v f1*b1;#1/100;a1*12;#2+#3 kr | Hur många kronor per år kostar avtalet Fast för företaget?
+s a2*12 kr | Hur många kronor per år är månadsavgifterna för avtalet Rörligt?
+v b1-b2;f1*#1;#2/100 kr | Hur många kronor mer per år kostar elen med avtalet Fast än med avtalet Rörligt, om du inte räknar med månadsavgiften?
+v f1*b2;#1/100;#2*25u kr | Momsen är 25 %. Hur många kronor per år kostar elen med moms i avtalet Rörligt, om du inte räknar med månadsavgiften?
+r f1*b?/100+a?*12 min | Rangordna avtalen efter vad de kostar företaget per år. Börja med det billigaste.
+
+@tabell Aktiviteter på lägret
+i Tabellen visar aktiviteterna på ett sommarläger.
+k Aktivitet | Barn (barn) | Ledare (ledare) | Kostnad (kr)
+Segling | 24 | 6 | 7 200
+Klättring | 18 | 3 | 4 500
+Kanot | 32 | 4 | 5 120
+Matlagning | 20 | 2 | 2 400
+v a3/b3 barn | Hur många barn per ledare är det i aktiviteten Kanot?
+r c?/a? max | Rangordna aktiviteterna efter kostnad per barn. Börja med den dyraste.
+s c1/a1 kr | Hur många kronor per barn kostar segling?
+v 28/(a2/b2) ledare | -
+v a:;b:;#1/#2;#3 barn | -
+v a2/b2;30/#1 ledare | Klättringen växer till 30 barn och behåller lika många barn per ledare. Hur många ledare behövs?
+v c:;a:;#1/#2 kr | Hur många kronor per barn kostar aktiviteterna i genomsnitt, räknat på alla barn på lägret? Avrunda till hela kronor.
+v c4/a4;c3/a3;#2-#1;#3%#1 % | ~
+
+@linje Appens användare
+i Diagrammet visar antalet användare av en app, i tusental.
+f Av användarna betalar [4] % för appen. Den som betalar ger [50] kr per månad.
+k Månad | Användare (tusen)
+Mars | 50
+April | 60
+Maj | 75
+Juni | 90
+Juli | 81
+v a3*1000;#1*f1p;#2*f2 kr | Hur många kronor gav användarna i maj?
+v a5*1000;#1*f1p användare | Hur många användare betalade för appen i juli?
+s a4-a5;#1%a4 % | Med hur många procent minskade antalet användare från juni till juli?
+v a4-a1;#1%a1 % | Med hur många procent ökade antalet användare från mars till juni?
+v a5*20u tusen | I augusti ökar antalet användare med 20 % från juli. Hur många tusen användare blir det?
+
+@tabell Renoveringens kostnader
+i Tabellen visar vad en renovering beräknades kosta och vad den har kostat.
+k Del | Beräknat (tkr) | Verkligt (tkr)
+Badrum | 160 | 184
+Kök | 220 | 209
+Golv | 80 | 100
+Målning | 40 | 47
+= Totalt | * | *
+v bT-aT;#1%aT % | Hur många procent dyrare blev hela renoveringen än beräknat?
+v b3-a3;#1%a3 % | Hur många procent dyrare blev golvet än beräknat?
+f b1=b2+b3+b4;bT-#1 tkr | Hur många tkr har badrummet kostat?
+s a2-b2;#1%a2 % | Hur många procent billigare blev köket än beräknat?
+v b4-a4;#1%a4 % | Hur många procent dyrare blev målningen än beräknat?
+
+@tabell Målarens offert
+i Tabellen visar rummen som en målare ska måla.
+f Målaren hinner måla ett lager på [8] m² per timme och tar [560] kr per timme. En liter färg räcker till ett lager på [7] m².
+k Rum | Vägg (m²) | Lager färg (lager)
+Vardagsrum | 56 | 2
+Sovrum | 42 | 2
+Hall | 35 | 3
+v a1*b1;#1/f1;#2*f2 kr | Hur många kronor kostar arbetet i vardagsrummet?
+v a2*b2;#1/f3 liter | Hur många liter färg går åt i sovrummet?
+s a3*b3;#1/f3 liter | Hur många liter färg går åt i hallen?
+v a1*b1;a2*b2;a3*b3;#1+#2+#3;#4/f3 liter | Hur många liter färg går åt i de tre rummen sammanlagt?
+r a?*b? max | Rangordna rummen efter hur många kvadratmeter som ska målas, med alla lager inräknade. Börja med mest.
+
+@stapel Städbolagets kunder
+i Diagrammet visar hur många timmar ett städbolag arbetar hos fem kunder varje vecka.
+f Kunderna betalar [395] kr per timme. Personalen kostar [290] kr per timme.
+k Kund | Tid (timmar)
+Banken | 32
+Hotellet | 80
+Gymmet | 24
+Skolan | 64
+Kontoret | 40
+v f1-f2;a2*#1 kr | Hur många kronor per vecka får bolaget kvar från hotellet när personalen är betald?
+v a2-a4;#1%a4 % | Hur många procent fler timmar arbetar bolaget hos hotellet än hos skolan?
+t a1=a4*50n timmar | Banken har hälften så många timmar som skolan. Ställ in stapeln för banken.
+s a5*f1 kr | Hur många kronor per vecka betalar kontoret?
+v a2+a3+a4;#1/40 heltider | En heltid är 40 timmar per vecka. Hur många heltider motsvarar timmarna hos hotellet, gymmet och skolan sammanlagt?
+
+@linje Lagret av pellets
+i Diagrammet visar hur mycket pellets som finns kvar i ett förråd den första dagen varje månad.
+f Pelletsen kostar [4 200] kr per ton.
+k Månad | Kvar (ton)
+Oktober | 40
+November | 35
+December | 27
+Januari | 17
+Februari | 6
+v a3-a4;a4-a5;#2-#1 ton | Hur många fler ton pellets gick åt i januari än i december?
+v a1-a5;#1*f1 kr | Hur många kronor var den pellets värd som gick åt från den första oktober till den första februari?
+s a1-a2;#1%a1 % | Hur många procent av lagret den första oktober hade gått åt den första november? Avrunda till en decimal.
+v a1-a5;#1/4 ton | Hur många ton pellets gick åt i genomsnitt per månad från den första oktober till den första februari?
+v a4*60n ton | -
+v a2-a3;#1%a2 % | Hur många procent av pelletsen som fanns den första november var borta den första december? Avrunda till hela procent.
+
+@tabell Rummen på fyra hotell
+i Tabellen visar fyra hotell och hur stor del av rummen som är uthyrda en vanlig natt.
+k Hotell | Rum (rum) | Uthyrda (%) | Pris per natt (kr)
+Norrhamn | 80 | 75 | 1 200
+Vallby | 120 | 60 | 950
+Ekudden | 50 | 90 | 1 400
+Strandby | 100 | 68 | 1 100
+v a1*b1p;#1*c1 kr | Hur många kronor per natt får hotellet Norrhamn in på de uthyrda rummen?
+v a2*b2p;a3*b3p;#1-#2 rum | Hur många fler rum är uthyrda på hotellet Vallby än på hotellet Ekudden?
+s a4*b4p rum | Hur många rum är uthyrda på hotellet Strandby?
+r a?*b?p max | Rangordna hotellen efter antalet uthyrda rum. Börja med flest.
+v a2*80p;a2*b2p;#1-#2 rum | Hur många fler rum måste hyras ut på hotellet Vallby för att 80 % ska vara uthyrda?
+
+@grupp El från taket och från elnätet
+i Diagrammet visar varifrån ett företags el kom under ett år, i MWh.
+f Elen från elnätet kostar [1 200] kr per MWh.
+k Kvartal | Solceller (MWh) | Elnätet (MWh)
+Kvartal 1 | 10 | 90
+Kvartal 2 | 45 | 55
+Kvartal 3 | 60 | 40
+Kvartal 4 | 15 | 85
+t a2=b2-10 MWh | I kvartal 2 gav solcellerna 10 MWh mindre än elnätet. Ställ in stapeln för solcellerna i kvartal 2.
+v a3+b3;a3%#1 % | Hur många procent av elen i kvartal 3 kom från solcellerna?
+v b1*f1 kr | Hur många kronor kostade elen från elnätet i kvartal 1?
+s b1-b4 MWh | Hur många MWh mindre kom från elnätet i kvartal 4 än i kvartal 1?
+v b:;#1*f1 kr | Hur många kronor kostade elen från elnätet under hela året?
+
+@linje Priset på en euro
+i Diagrammet visar hur många kronor en euro kostade.
+k Månad | En euro (kr)
+Mars | 10,80
+April | 11,00
+Maj | 11,40
+Juni | 11,20
+Juli | 10,50
+v a3-a1;#1*400 kr | Hur många kronor dyrare var det att köpa 400 euro i maj än i mars?
+v 8400/a5 euro | Hur många euro fick man för 8 400 kr i juli?
+s 250*a4 kr | Hur många kronor kostade 250 euro i juni?
+v a3-a5;#1%a3 % | Med hur många procent sjönk priset på en euro från maj till juli? Avrunda till en decimal.
+v a2-a1;#1*1000 kr | Hur många kronor dyrare var det att köpa 1 000 euro i april än i mars?
+
+@prislista Internet till kontoret
+i Prislistan visar tre avtal. Rabatten gäller priset per månad, bara det första året.
+k Avtal | Startavgift (kr) | Per månad (kr) | Rabatt (%)
+Litet | 500 | 300 | 0
+Mellan | 0 | 450 | 20
+Stort | 990 | 700 | 50
+v b1*12;a1+#1 kr | Hur många kronor kostar avtalet Litet sammanlagt det första året, med startavgiften?
+r a?+b?*c?n*12 min | Rangordna avtalen efter vad de kostar sammanlagt det första året, med startavgiften. Börja med det billigaste.
+s b2*c2n kr | Hur många kronor per månad kostar avtalet Mellan det första året?
+v b3*c3n;#1*12;a3+#2 kr | Hur många kronor kostar avtalet Stort sammanlagt det första året, med startavgiften?
+v b3-b2;#1*12 kr | Hur många kronor dyrare är avtalet Stort än avtalet Mellan under det andra året?
+
+@tabell Ärenden i tre kanaler
+i Tabellen visar en månads ärenden hos en kundtjänst.
+k Kanal | Ärenden (ärenden) | Tid per ärende (minuter) | Lösta direkt (%)
+Telefon | 300 | 8 | 70
+Mejl | 200 | 12 | 45
+Chatt | 500 | 6 | 62
+v a1*b1;a2*b2;a3*b3;#1+#2+#3;a:;#4/#5 minuter | Hur många minuter tar ett ärende i genomsnitt, räknat på alla ärenden?
+s a3*c3p ärenden | Hur många ärenden löstes direkt i kanalen Chatt?
+v a1*c1p;a2*c2p;#1-#2 ärenden | Hur många fler ärenden löstes direkt i kanalen Telefon än i kanalen Mejl?
+v a3*b3;#1/60 timmar | Hur många timmar tog ärendena i kanalen Chatt sammanlagt?
+w a?*c?n max | I vilken kanal var det flest ärenden som inte löstes direkt?
+
+@cirkel Så hittade besökarna nätbutiken
+i Diagrammet visar hur besökarna hittade till en nätbutik under en månad.
+f Nätbutiken hade [20 000] besök.
+k Väg | Andel (%)
+Sökmotor | 38
+Sociala medier | 22
+Nyhetsbrev | 18
+Annonser | 14
+Övrigt | 8
+v f1*a1p;f1*a2p;#1-#2 besök | Hur många fler besök kom från sökmotor än från sociala medier?
+v f1*a4p;42000/#1 kr | Annonserna kostade 42 000 kr. Hur många kronor kostade varje besök från annonser i genomsnitt?
+s f1*a3p besök | Hur många besök kom från nyhetsbrev?
+t a5=100-(a1+a2+a3+a4) % | De fem delarna är 100 % tillsammans. Ställ in delen för övrigt.
+v f1*a2p;#1*5p köp | Av besöken från sociala medier ledde 5 % till ett köp. Hur många köp blev det?
+
+@tabell Behandlingar hos veterinären
+i Tabellen visar fyra behandlingar under en månad. Priserna är utan moms.
+f Momsen är [25] %. Försäkringen betalar [70] % av priset med moms.
+k Behandling | Pris (kr) | Antal (st)
+Vaccination | 320 | 45
+Tandvård | 1 600 | 12
+Ultraljud | 2 400 | 7
+Kontroll | 480 | 36
+v a2*f1u kr | Hur många kronor kostar behandlingen Tandvård med moms?
+v a3*f1u;#1*f2n kr | Hur många kronor betalar djurägaren för behandlingen Ultraljud när försäkringen har betalat sin del?
+s a1*b1 kr | Hur många kronor utan moms gav alla vaccinationer sammanlagt?
+r a?*b? max | Rangordna behandlingarna efter hur många kronor de gav sammanlagt, utan moms. Börja med mest.
+v a4*f1u;a1*f1u;#1-#2 kr | Hur många kronor dyrare med moms är behandlingen Kontroll än behandlingen Vaccination?
+
+@stapel Utsläpp per person och kilometer
+i Diagrammet visar utsläppen per person för varje kilometer, i gram.
+f Ett kilo är [1 000] gram.
+k Färdsätt | Utsläpp (gram)
+Bensinbil | 150
+Elbil | 30
+Buss | 60
+Tåg | 5
+Flyg | 200
+v 400*a1;#1/f1 kg | En person åker 400 kilometer med bensinbil. Hur många kilo blir utsläppen?
+v a1-a2;#1%a1 % | Hur många procent lägre är utsläppen från elbil än från bensinbil?
+s a3/a4 gånger | Hur många gånger så stora är utsläppen från buss som från tåg?
+t a5=a1+50 gram | Utsläppen från flyg är 50 gram högre än från bensinbil. Ställ in stapeln för flyg.
+v a1-a3;600*#1;#2/f1 kg | En person byter från bensinbil till buss på en resa på 600 kilometer. Hur många kilo minskar utsläppen?
+
+@grupp Timmarna i två projekt
+i Diagrammet visar arbetade timmar per månad i två projekt.
+f En timme kostar [950] kr.
+k Månad | Projekt A (timmar) | Projekt B (timmar)
+Januari | 120 | 80
+Februari | 150 | 100
+Mars | 90 | 140
+April | 100 | 160
+t a2=a1*25u timmar | I februari arbetades det 25 % fler timmar i projekt A än i januari. Ställ in stapeln för projekt A i februari.
+v b:;#1*f1 kr | Hur många kronor kostade timmarna i projekt B under de fyra månaderna?
+v b3-b2;#1%b2 % | Med hur många procent ökade timmarna i projekt B från februari till mars?
+s a4+b4 timmar | Hur många timmar arbetades det i april i de två projekten sammanlagt?
+v a1-b1;#1*f1 kr | Hur många kronor mer kostade timmarna i projekt A än i projekt B i januari?
+
+@linje Batteriet i budbilen
+i Diagrammet visar hur mycket laddning en eldriven budbil hade kvar, i procent av fullt batteri.
+f Ett fullt batteri rymmer [75] kWh.
+k Tid | Laddning (%)
+Klockan 08 | 90
+Klockan 10 | 74
+Klockan 12 | 58
+Klockan 14 | 42
+Klockan 16 | 26
+v a1-a3 procentenheter | Med hur många procentenheter sjönk laddningen från klockan 08 till klockan 12?
+v f1*a2p kWh | Hur många kWh fanns kvar i batteriet klockan 10?
+s a4-a5;f1*#1p kWh | Hur många kWh använde bilen från klockan 14 till klockan 16?
+v a1-a5;#1/8;a5/#2 timmar | Laddningen sjönk lika mycket varje timme från klockan 08 till klockan 16 och fortsätter i samma takt. Hur många timmar till räcker batteriet efter klockan 16?
+v 80-a5;f1*#1p kWh | Efter klockan 16 laddas batteriet tills det är 80 % fullt. Hur många kWh laddas?
+
+@tabell Frilansarens uppdrag
+i Tabellen visar fyra uppdrag. Utlägg är kostnader som frilansaren själv betalar.
+k Uppdrag | Tid (timmar) | Arvode (kr) | Utlägg (kr)
+Broschyr | 25 | 20 000 | 1 500
+Webbplats | 60 | 54 000 | 3 000
+Film | 40 | 38 000 | 6 000
+Logotyp | 15 | 10 500 | 0
+v b2/a2 kr | Hur många kronor per timme är arvodet för uppdraget Webbplats?
+v b3-c3;#1/a3 kr | Hur många kronor per timme blir kvar av arvodet för uppdraget Film när utläggen är betalda?
+s b1-c1 kr | Hur många kronor blir kvar av arvodet för uppdraget Broschyr när utläggen är betalda?
+r b?/a? max | Rangordna uppdragen efter arvode per timme, före utlägg. Börja med högst.
+v a:;a2%#1 % | Hur många procent av alla timmar gick till uppdraget Webbplats? Avrunda till hela procent.
+
+@prislista Flyttfirmans priser
+i Prislistan visar priset före rutavdrag. Efter rutavdraget betalar kunden bara en del av priset.
+f Kunden betalar [50] % av priset efter rutavdraget.
+k Tjänst | Pris per timme (kr) | Minsta tid (timmar)
+Två flyttare | 900 | 3
+Tre flyttare | 1 300 | 3
+Packning | 480 | 4
+Städning | 420 | 5
+v a1*6;#1*f1p kr | Hur många kronor betalar kunden för två flyttare i sex timmar efter rutavdraget?
+v a1*6;a2*4;#1-#2 kr | Samma flytt tar sex timmar för två flyttare och fyra timmar för tre flyttare. Hur många kronor billigare är det att anlita tre flyttare, före rutavdraget?
+s a3*b3 kr | Hur många kronor kostar packning den minsta tiden, före rutavdraget?
+r a?*b? min | Rangordna tjänsterna efter vad den minsta tiden kostar, före rutavdraget. Börja med den billigaste.
+v a4*10u;#1*b4 kr | Priset per timme för städning höjs med 10 %. Hur många kronor kostar städning den minsta tiden då, före rutavdraget?
+
+@tabell Provet i tre klasser
+i Tabellen visar resultatet på ett prov i tre klasser.
+k Klass | Elever (elever) | Godkända (%) | Poäng i snitt (poäng)
+9A | 25 | 88 | 62
+9B | 20 | 75 | 58
+9C | 30 | 70 | 55
+v a1*b1p;a2*b2p;a3*b3p;#1+#2+#3;a:;#4%#5 % | Hur många procent av alla elever i de tre klasserna är godkända? Avrunda till hela procent.
+v a3*b3n elever | Hur många elever i klass 9C är inte godkända?
+s a2*b2p elever | Hur många elever i klass 9B är godkända?
+v b1-b3 procentenheter | Hur många procentenheter större är andelen godkända i klass 9A än i klass 9C?
+v c1-c3;#1%c3 % | Hur många procent högre är poängen i snitt i klass 9A än i klass 9C? Avrunda till en decimal.
+
+@grupp Priserna före och efter rean
+i Diagrammet visar priset på fyra varor före rean och på rean, i kronor.
+k Vara | Före (kr) | På rean (kr)
+Jacka | 1 200 | 900
+Skor | 800 | 680
+Väska | 500 | 350
+Tröja | 600 | 510
+t b1=a1*25n kr | Priset på jackan är sänkt med 25 % på rean. Ställ in stapeln för jackans pris på rean.
+v a2-b2;#1%a2 % | Med hur många procent är priset på skorna sänkt?
+v a3-b3;#1%a3 % | Med hur många procent är priset på väskan sänkt?
+s a4-b4 kr | Hur många kronor sparar den som köper tröjan på rean?
+v a2+a3;b2+b3;#1-#2 kr | Hur många kronor sparar den som köper både skorna och väskan på rean?
+
+@tabell Maskinernas el
+i Tabellen visar fyra maskiner i en fabrik. En maskin på 40 kW använder 40 kWh el per timme.
+f Elen kostar [1,25] kr per kWh.
+k Maskin | Effekt (kW) | Tid per dag (timmar) | Dagar per år (dagar)
+Press | 40 | 10 | 240
+Ugn | 120 | 6 | 200
+Fläkt | 5 | 24 | 365
+Robot | 15 | 14 | 250
+v a1*b1;#1*f1 kr | Hur många kronor per dag kostar elen till maskinen Press?
+v a2*b2;#1*c2 kWh | Hur många kWh använder maskinen Ugn per år?
+s a4*b4 kWh | Hur många kWh använder maskinen Robot per dag?
+r a?*b? max | Rangordna maskinerna efter hur många kWh de använder per dag. Börja med mest.
+v a3*b3;#1*c3;#2*f1 kr | Hur många kronor per år kostar elen till maskinen Fläkt?
+
+@stapel Körsträckan för firmans bilar
+i Diagrammet visar hur långt fem bilar körde under ett år, i mil.
+f Bilarna drar [0,5] liter per mil. Bränslet kostar [18] kr per liter.
+k Bil | Sträcka (mil)
+Bil A | 2 400
+Bil B | 1 800
+Bil C | 3 000
+Bil D | 1 500
+Bil E | 2 100
+v a1*f1;#1*f2 kr | Hur många kronor kostade bränslet till bil A under året?
+v a3-a2;#1*f1;#2*f2 kr | Hur många kronor mer kostade bränslet till bil C än till bil B under året?
+s a5*f1 liter | Hur många liter bränsle använde bil E under året?
+t a4=a3*50n mil | Bil D körde 50 % kortare sträcka än bil C. Ställ in stapeln för bil D.
+v a1-a2;#1%a2 % | Hur många procent längre körde bil A än bil B? Avrunda till hela procent.
+
+@tabell Tre kassor i matbutiken
+i Tabellen visar tre kassor under samma dag.
+k Kassa | Kunder (kunder) | Försäljning (kr) | Öppen (timmar)
+Kassa 1 | 180 | 21 600 | 9
+Kassa 2 | 150 | 19 500 | 6
+Kassa 3 | 120 | 11 100 | 8
+v b1/a1 kr | Hur många kronor handlade varje kund i kassa 1 för i genomsnitt?
+v b2/c2;b1/c1;#1-#2 kr | Hur många kronor högre var försäljningen per timme i kassa 2 än i kassa 1?
+s a3/c3 kunder | Hur många kunder per timme hade kassa 3 i genomsnitt?
+r b?/a? max | Rangordna kassorna efter försäljning per kund. Börja med högst.
+v b:;a:;#1/#2 kr | Hur många kronor handlade varje kund för i genomsnitt, räknat på alla kunder i de tre kassorna?
+
+@linje Eleverna på skolan
+i Diagrammet visar hur många elever en skola hade varje år.
+f Skolan har en lärare för varje grupp om [20] elever.
+k År | Elever (elever)
+2021 | 400
+2022 | 420
+2023 | 462
+2024 | 450
+2025 | 480
+v a3-a2;#1%a2 % | Med hur många procent ökade antalet elever från 2022 till 2023?
+v a5/f1;a1/f1;#1-#2 lärare | Hur många fler lärare hade skolan 2025 än 2021?
+s a5-a4 elever | Hur många fler elever hade skolan 2025 än 2024?
+v a5-a1;#1%a1 % | Med hur många procent ökade antalet elever från 2021 till 2025?
+v a5*5u elever | Skolan räknar med 5 % fler elever 2026 än 2025. Hur många elever blir det?
+
+@schema Dagen i operationssalen
+i Schemat visar fyra operationer, hur lång tid de skulle ta och hur lång tid de tog.
+k Operation | Start (kl) | Beräknad tid (minuter) | Verklig tid (minuter)
+Knä | 07:30 | 90 | 108
+Höft | 09:45 | 120 | 114
+Axel | 12:30 | 75 | 90
+Hand | 14:30 | 40 | 50
+v c1-b1;#1%b1 % | Hur många procent längre tid än beräknat tog operationen Knä?
+v c:;b:;#1-#2 minuter | Hur många minuter längre tid än beräknat tog de fyra operationerna sammanlagt?
+s b2-c2 minuter | Hur många minuter kortare tid än beräknat tog operationen Höft?
+r c? max | Rangordna operationerna efter verklig tid. Börja med den längsta.
+v c4-b4;#1%b4 % | Hur många procent längre tid än beräknat tog operationen Hand?
+
+@cirkel Familjens månad
+i Diagrammet visar hur en familj fördelar sina pengar varje månad.
+f Familjen har [42 000] kr per månad.
+k Post | Andel (%)
+Boende | 32
+Mat | 22
+Resor | 12
+Sparande | 9
+Övrigt | 25
+t a4=100-(a1+a2+a3+a5) % | De fem delarna är 100 % tillsammans. Ställ in delen för sparande.
+v f1*a1p;f1*a2p;#1-#2 kr | Hur många kronor mer per månad går till boende än till mat?
+v f1*a2p;#1*10u kr | Maten blir 10 % dyrare. Hur många kronor per månad går till mat då?
+s f1*a3p kr | Hur många kronor per månad går till resor?
+v f1*a5p;#1*12 kr | Hur många kronor per år går till delen Övrigt?

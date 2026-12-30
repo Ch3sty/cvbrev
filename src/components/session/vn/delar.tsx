@@ -3,7 +3,7 @@
 // Delar för Ord och text och Siffror och tabeller på resultatskärmen och i
 // genomgången (plan-testflode-2026-11-20 etapp 2).
 
-import type { VnNivatestGenomgang } from '@/lib/tester/vn-nivatest'
+import { vnIndex, type VnNivatestGenomgang } from '@/lib/tester/vn-nivatest'
 import type { VnFacitData } from '@/lib/tester/pass-typer'
 import type { GenomgangPost } from '../lagen/Genomgang'
 import type { RamFacit } from '../typ'
@@ -15,17 +15,19 @@ import { tillVnU, type VnU } from '../typer/Vn'
  */
 export function vnFacit(u: VnU, ratt: number, valt: number | null, forklaring: string | null, data: VnFacitData | null = null): RamFacit {
   const correct = valt != null && valt === ratt
-  const rattText = ratt >= 0 ? u.alternativ[ratt]?.text ?? null : null
+  const num6 = data?.num6 ?? null
+  const rattText = num6 ? num6.facittext : ratt >= 0 ? u.alternativ[ratt]?.text ?? null : null
   // data (omgång 3 steg 2b): räknevägen och stödmeningarna, bara med facit.
   // Steg 3b: finns räknevägen ersätter den löptexten; texten följer med i data
   // och står bakom "Visa hela förklaringen" (VnForklaring).
   const raknevag = Boolean(data?.losning?.steg?.some((s) => s && typeof s.uttryck === 'string' && s.uttryck.trim()))
   // Verbalt från underlagsversion 5: förklaringen är sista steget i genomgången (Forklaring5).
-  const iSteg = raknevag || Boolean(data?.jamfor)
+  // Numeriskt från version 6: uträkningen steg för steg (ForklaringNum6).
+  const iSteg = raknevag || Boolean(data?.jamfor) || Boolean(num6)
   return {
     ratt,
     correct,
-    regel: !correct && rattText ? `Rätt svar: ${rattText}` : null,
+    regel: !correct && rattText ? `${num6?.form === 'r' ? 'Rätt ordning' : 'Rätt svar'}: ${rattText}` : null,
     text: iSteg ? null : forklaring,
     misstag: null,
     ...(data ? { data: { ...data, rattText, ...(iSteg && forklaring ? { helForklaring: forklaring } : {}) } } : {}),
@@ -40,9 +42,8 @@ export function vnGenomgangPoster(kind: 'verbal' | 'numerisk', g: VnNivatestGeno
     if (!ul) return []
     const u = tillVnU(kind, uv, ul)
     const p = per.get(u.nyckel)
-    const ratt = u.alternativ.findIndex((a) => a.id === p?.ratt)
-    const valtI = p?.valt == null ? -1 : u.alternativ.findIndex((a) => a.id === p.valt)
-    const valt = valtI < 0 ? null : valtI
+    const ratt = vnIndex(u, p?.ratt) ?? -1
+    const valt = vnIndex(u, p?.valt)
     return [
       {
         u,

@@ -34,6 +34,7 @@ import { antalOrd, SESSION } from '../copy'
 import { TempoStapel } from '../figurserie/delar'
 import { VnMissar, vnFacit } from './delar'
 import type { ResultatListaVidare } from '../lagen/gemensamt'
+import { vnVarde } from '@/lib/tester/vn-nivatest'
 import { indexFor, numrera, vnUnderlagFran, vnUppgiftFran, type VnKind } from './las'
 
 export interface VnTranaProps {
@@ -89,7 +90,7 @@ function tranaApi(kind: VnKind, familj: string | null, a: VnPassApi): KopplatApi
     },
     async svara({ sessionId, nyckel, valt, tid }) {
       const alt = alternativ.get(nyckel) ?? []
-      const svar = valt == null ? null : alt[valt]?.id ?? null
+      const svar = vnVarde({ alternativ: alt }, valt)
       if (svar == null) return { ok: false, status: 400 }
       const r = await a.svara({ sessionId, nyckel, svar, tid })
       if (!r.ok) return { ok: false, status: r.status }

@@ -63,8 +63,8 @@ export function getScoreByType(answers: TestAnswer[]) {
 }
 
 /** Urvalets pool: version 1 och 2 de frysta underlagen, version 3 plus parti 03 (src/lib/tester/underlagVersion.ts). */
-export function getAllPassages(version: 1 | 2 | 3 | 4 | 5 = 1): Passage[] {
+export function getAllPassages(version: 1 | 2 | 3 | 4 | 5 | 6 = 1): Passage[] {
   // Version 4 ändrar bara grund och avancerad; expert är som version 3.
-  if (version === 5) return EXPERT5 as unknown as Passage[];
+  if (version >= 5) return EXPERT5 as unknown as Passage[];
   return version >= 3 ? fore5 : frysta;
 }

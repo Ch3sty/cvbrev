@@ -1,7 +1,7 @@
 // src/lib/tester/pass-typer.ts
 // =============================================================================
 // Passformen för verbalt och numeriskt (beställning omgång 2, B2 och B3):
-// textpasset och sifferpasset, ett underlag och fyra uppgifter per pass, och
+// textpasset och sifferpasset, ett underlag per pass, och
 // riktade pass per påståendetyp och misstagstyp. Typerna och konstanterna
 // här är rena och får importeras av klienten; motorn bor i pass.server.ts.
 //
@@ -35,8 +35,8 @@ export function kindForTestTyp(t: string | null | undefined): VnKind | null {
 /** Tid per text eller underlag (B2): cirka tre respektive fem minuter. */
 export const VN_BUDGET_S: Readonly<Record<VnKind, number>> = { verbal: 150, numerisk: 300 };
 
-/** Uppgifter per pass: fyra påståenden eller fyra frågor. */
-export const VN_ANTAL = 4;
+/** Uppgifter per pass: fyra påståenden, eller fem frågor om samma underlag. */
+export const VN_ANTAL: Readonly<Record<VnKind, number>> = { verbal: 4, numerisk: 5 };
 
 /** Samma text eller underlag visas inte igen inom så många dagar (B2, exponering). */
 export const VN_KARENS_DAGAR = 30;
@@ -75,6 +75,8 @@ export interface VnPunkt {
   text: string;
   /** Verbalt: de tre svaren. Numeriskt: alternativen i sessionens blandade ordning. */
   alternativ: { id: string; text: string }[];
+  /** Numeriskt från underlagsversion 6: svarssättet. Fria svar har inga alternativ. */
+  fraga6?: import('@/lib/numeriskV6/typer').Fraga6;
 }
 
 export interface VnTabell {
@@ -94,6 +96,8 @@ export interface VnUnderlag {
   kontext?: string;
   tabell?: VnTabell | null;
   diagram?: unknown | null;
+  /** Numeriskt från underlagsversion 6. */
+  num6?: import('@/lib/numeriskV6/typer').Underlag6;
 }
 
 /**
@@ -108,6 +112,8 @@ export interface VnFacitData {
   narmast?: string | null;
   /** Verbalt från underlagsversion 5: stället som avgör och orden som jämförs. */
   jamfor?: import('@/lib/verbalV5/typer').Jamfor5 | null;
+  /** Numeriskt från underlagsversion 6: uträkningen steg för steg. */
+  num6?: import('@/lib/numeriskV6/typer').Facit6 | null;
 }
 
 export interface VnAterkoppling {

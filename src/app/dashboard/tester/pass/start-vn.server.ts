@@ -64,7 +64,7 @@ export async function vnTranaStart(supabase: Klient, admin: Klient, userId: stri
     return !r.completed_at && m && m.typ === typ && m.familj === familj && m.dag === idag
   })
   const meta = pagaende ? lasVnMeta(pagaende.meta) : null
-  const antal = meta?.antal ?? VN_ANTAL
+  const antal = meta?.antal ?? VN_ANTAL[kind]
   const budget = meta?.budget_s ?? VN_BUDGET_S[kind]
   return {
     start: {

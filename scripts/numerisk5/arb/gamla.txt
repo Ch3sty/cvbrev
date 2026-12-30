@@ -1,0 +1,492 @@
+## grund num-p01 tabell | Försäljningsanalys per produktkategori | Ett svenskt e-handelsföretag rapporterar kvartalsförsäljning för fyra produktkategorier under 2024. Alla värden anges i miljoner kronor (MSEK).
+T Försäljning 2024 per kategori (MSEK): Kategori;Q1;Q2;Q3;Q4;Totalt / Elektronik;12.5;15.2;18.8;22.1;68.6 / Hushåll;8.2;9.5;9.8;9.8;37.3 / Kläder;6.8;8.4;8.9;14.0;38.1 / Sport;4.3;4.5;6.3;10.9;26.0 / Totalt;31.8;37.6;43.8;56.8;170.0
+- Vilken kategori hade högst försäljning under hela 2024? | *Elektronik / Hushåll / Kläder / Sport [l]
+- Med ungefär hur många procent ökade Kläder mellan Q1 och Q4? | Cirka 75% / Cirka 90% / *Cirka 105% / Cirka 130% [l]
+- Vilket kvartal hade högst total försäljning? | Q1 / Q2 / Q3 / *Q4 [l]
+- Hur stor andel utgjorde Sport av total årsförsäljning? | Cirka 12% / *Cirka 15% / Cirka 18% / Cirka 22% [l]
+## grund num-p02 text | Personalbudget för servicebolag | Ett servicebolag har 80 anställda. Av dessa arbetar 45 heltid och resten deltid. En heltidsanställd har en månadslön på 42 000 kr brutto. Deltidsanställda har 60% av heltidslönen. Bolaget undersöker hur en kostnadsbesparing skulle påverka budget.
+- Hur många av de anställda arbetar deltid? | 30 / *35 / 40 / 45 [l]
+- Vad är en deltidsanställds månadslön? | 21 000 kr / *25 200 kr / 28 000 kr / 33 600 kr [l]
+- Vad är bolagets totala årliga lönekostnader (utan sociala avgifter)? | Cirka 23.3 miljoner kr / Cirka 28.5 miljoner kr / *Cirka 33.3 miljoner kr / Cirka 40.3 miljoner kr [l]
+- Bolaget vill skära 15% av lönekostnaderna. Hur många miljoner kronor måste de spara? | Cirka 3.5 miljoner kr / *Cirka 5.0 miljoner kr / Cirka 6.7 miljoner kr / Cirka 8.3 miljoner kr [l]
+## grund num-p03 text | Talserier | Hitta mönstret och bestäm nästa tal i varje serie. Varje serie följer en logisk regel som du behöver identifiera.
+- Vilket är nästa tal i serien: 2, 6, 12, 20, 30, ? | 36 / 40 / *42 / 45 [l]
+- Vilket är nästa tal i serien: 3, 9, 27, 81, 243, ? | 486 / *729 / 972 / 1215 [l]
+- Vilket är nästa tal i Fibonacci-serien: 1, 1, 2, 3, 5, 8, 13, ? | 18 / 20 / *21 / 26 [l]
+- Vilket är nästa tal i serien: 100, 95, 85, 70, 50, ? | 20 / *25 / 30 / 35 [l]
+## grund num-p04 tabell | Lönsamhet per produktlinje | Ett företag har tre produktlinjer och vill utvärdera lönsamheten. Tabellen visar intäkter och rörliga kostnader per linje. Företaget överväger om Bas-linjen ska läggas ned.
+T Lönsamhet per produktlinje (MSEK): Linje;Intäkter;Rörliga kostnader;Täckningsbidrag / Premium;85.5;38.5;47.0 / Standard;62.8;32.4;30.4 / Bas;41.2;28.8;12.4 / Totalt;189.5;99.7;89.8
+- Vilken produktlinje har högst andel rörliga kostnader i förhållande till intäkter? | Premium / Standard / *Bas / Alla har samma andel [l]
+- Vad är Standard-linjens täckningsbidragsmarginal i procent? | Cirka 38% / *Cirka 48% / Cirka 55% / Cirka 62% [l]
+- Hur skulle det totala täckningsbidraget påverkas om Bas-linjen läggs ned (förutsatt att inga andra effekter uppstår)? | Förbättras med 12.4 MSEK / *Försämras med 12.4 MSEK / Förbättras med 28.8 MSEK / Påverkas inte alls [l]
+- Vad är den genomsnittliga täckningsbidragsmarginalen för alla tre linjer tillsammans? | Cirka 38% / Cirka 42% / *Cirka 47% / Cirka 53% [l]
+## grund num-p05 line | Tillväxt av kundbas | Ett SaaS-bolag har vuxit stadigt sedan lansering. Linjediagrammet visar antal aktiva kunder per månad de senaste 6 månaderna. Bolaget vill projicera framtida tillväxt och bedöma takten.
+C Aktiva kunder per månad Jan=120, Feb=130, Mar=140, Apr=151, Maj=163, Jun=176 [ kunder] 
+- Hur många kunder hade bolaget i juni? | 151 / 163 / *176 / 190
+- Vilken är den ungefärliga månatliga tillväxttakten i procent? | Cirka 4% / *Cirka 8% / Cirka 12% / Cirka 15% [l]
+- Om tillväxttakten på 8% per månad fortsätter, ungefär hur många kunder har bolaget i december (6 månader senare)? | Cirka 220 / Cirka 250 / *Cirka 280 / Cirka 320 [l]
+- Med vilken faktor har kundbasen ökat från januari till juni? | 1.32 gånger / *1.47 gånger / 1.65 gånger / 1.85 gånger [l]
+## grund num-p06 text | Procent, moms och konvertering | Vardagsmatematik som dyker upp i jobbet: moms, prispåslag, valutakurser och enhetsomvandlingar. I Sverige är standardmoms 25%.
+- En vara kostar 800 kr exklusive moms. Vad blir priset inklusive 25% moms? | 825 kr / *1 000 kr / 1 025 kr / 1 200 kr [l]
+- Du köper en vara för 2 500 kr inklusive 25% moms. Vad är priset exklusive moms? | 1 875 kr / *2 000 kr / 2 250 kr / 2 100 kr [l]
+- Räntan höjs från 3% till 4.5%. Hur stor är höjningen i procentenheter respektive procent? | *1.5 procentenheter / 50% / 1.5 procentenheter / 33% / 4.5 procentenheter / 50% / 1.5 procentenheter / 150% [l]
+- En anställd jobbar 7.5 timmar per dag, 22 dagar i månaden. Vad blir det per år (12 månader)? | Cirka 1 800 timmar / *Cirka 1 980 timmar / Cirka 2 200 timmar / Cirka 2 400 timmar [l]
+## grund num-p07 tabell | Leveranskostnader per distributionscentral | Ett svenskt logistikbolag driver fyra distributionscentraler. Tabellen visar antal leveranser och total leveranskostnad under en månad. Bolaget vill jämföra effektiviteten mellan centralerna.
+T Leveranser och kostnader per central (en månad): Central;Antal leveranser;Total kostnad (kr);Kostnad per leverans (kr) / Stockholm;4 250;39 950;9.40 / Göteborg;3 180;28 938;9.10 / Malmö;2 640;25 344;9.60 / Uppsala;1 430;12 012;8.40 / Totalt;11 500;106 244;9.24
+- Vilken central hade flest leveranser under månaden? | *Stockholm / Göteborg / Malmö / Uppsala [l]
+- Hur stor andel av samtliga leveranser stod Malmö för? | Cirka 18% / Cirka 20% / *Cirka 23% / Cirka 27% [l]
+- Hur mycket högre var Malmös kostnad per leverans jämfört med Uppsalas, uttryckt i procent? | Cirka 12% / *Cirka 14% / Cirka 17% / Cirka 20% [l]
+- Om Uppsala ökade sina leveranser med 20% till samma kostnad per leverans, vad skulle dess totala kostnad bli? | Cirka 13 200 kr / *Cirka 14 414 kr / Cirka 15 600 kr / Cirka 16 800 kr [l]
+## grund num-p08 pie | Marknadsandelar på elmarknaden | Ett analysföretag kartlägger marknadsandelarna bland elhandelsbolag i en svensk region. Cirkeldiagrammet visar varje bolags andel av den totala försäljningen, som under perioden uppgick till 2 400 GWh.
+C Marknadsandelar elhandel (% av total) Acme Energi=34, Nordkraft=28, Svensk Energi=22, Övriga=16 [%] 
+- Vilket bolag har näst störst marknadsandel? | Acme Energi / *Nordkraft / Svensk Energi / Övriga [l]
+- Hur många GWh sålde Acme Energi under perioden? | Cirka 672 GWh / Cirka 720 GWh / *Cirka 816 GWh / Cirka 864 GWh [l]
+- Hur många procentenheter större är Acmes andel än Svensk Energis? | *12 procentenheter / 22 procentenheter / Cirka 55% / 6 procentenheter [l]
+- Om Acme köper upp hela posten Övriga, hur många GWh skulle Acme då sälja totalt? | Cirka 960 GWh / Cirka 1 080 GWh / *Cirka 1 200 GWh / Cirka 1 320 GWh [l]
+## grund num-p09 text | Kalkyl för kaférörelse | Ett café säljer i snitt 320 koppar kaffe per dag till priset 35 kr styck. Råvarukostnaden per kopp är 8 kr. Caféet har öppet 26 dagar i månaden och fasta kostnader (hyra, löner, el) på 145 000 kr per månad.
+- Hur stor är intäkten från kaffeförsäljningen per dag? | 8 640 kr / *11 200 kr / 12 600 kr / 2 560 kr [l]
+- Vad är täckningsbidraget per kopp kaffe? | 8 kr / *27 kr / 35 kr / 43 kr [l]
+- Vad blir caféets månadsresultat (efter fasta kostnader) från kaffeförsäljningen? | Cirka 65 000 kr / *Cirka 79 640 kr / Cirka 145 000 kr / Cirka 224 640 kr [l]
+- Hur många koppar måste caféet sälja per dag för att precis täcka de fasta kostnaderna (nollresultat)? | Cirka 160 koppar / *Cirka 207 koppar / Cirka 240 koppar / Cirka 290 koppar [l]
+## grund num-p10 tabell | Veckoförsäljning för ett kafé | Ett kafé i centrala Göteborg följer upp sin försäljning dag för dag under en vanlig vecka. Alla värden anges i kronor (kr) och avser total dagsförsäljning.
+T Dagsförsäljning under en vecka (kr): Dag;Försäljning / Måndag;4200 / Tisdag;3800 / Onsdag;4500 / Torsdag;5100 / Fredag;7200 / Lördag;9600
+- Vilken dag hade kaféet högst försäljning? | Torsdag / Fredag / *Lördag / Onsdag [l]
+- Hur stor var kaféets totala försäljning under hela veckan? | 32 400 kr / *34 400 kr / 36 200 kr / 38 000 kr [l]
+- Hur mycket mer sålde kaféet på lördagen jämfört med måndagen? | 4 500 kr / *5 400 kr / 5 800 kr / 6 200 kr [l]
+- Hur stor andel av veckans totala försäljning stod fredagen för? | Cirka 18% / *Cirka 21% / Cirka 25% / Cirka 28% [l]
+## grund num-p11 bar | Insamlat återvinningsmaterial | En bostadsrättsförening mäter hur mycket återvinningsmaterial de boende lämnar in varje månad. Stapeldiagrammet visar insamlad mängd i kilogram (kg) under årets fyra första månader.
+C Insamlat återvinningsmaterial per månad Jan=320, Feb=360, Mar=400, Apr=480 [ kg] 
+- Hur många kilogram samlades in i mars? | 360 kg / *400 kg / 440 kg / 480 kg
+- Hur mycket samlades in totalt under de fyra månaderna? | 1 480 kg / 1 520 kg / *1 560 kg / 1 600 kg [l]
+- Med hur många procent ökade insamlingen från januari till april? | Cirka 33% / Cirka 40% / *Cirka 50% / Cirka 60% [l]
+- Hur stor andel av den totala mängden stod aprilmånaden för? | Cirka 26% / *Cirka 31% / Cirka 35% / Cirka 40% [l]
+## grund num-p12 text | Vardagsmatematik: moms, rabatt och enheter | Räkneuppgifter som dyker upp i vardagen och på jobbet: moms, rabatter, enkla andelar och enhetsomvandlingar. I Sverige är standardmomsen 25%.
+- En vara kostar 800 kr exklusive moms. Vad blir priset inklusive 25% moms? | 900 kr / *1 000 kr / 1 025 kr / 1 200 kr [l]
+- En sträcka är 2,5 km lång. Hur många meter motsvarar det? | 250 m / *2 500 m / 25 000 m / 5 000 m [l]
+- En tröja kostar 250 kr. Hur mycket kostar den efter 30% rabatt? | 150 kr / *175 kr / 195 kr / 220 kr [l]
+- Hur mycket är tre fjärdedelar (3/4) av 60? | 40 / *45 / 48 / 50 [l]
+## grund ng-01-kafeets-forsaljning bar | Kaféets försäljning | Diagrammet visar hur många koppar kaffe ett kafé sålde per dag under en vecka. En kopp kaffe kostar 35 kr.
+C Sålda koppar kaffe per dag Måndag=84, Tisdag=76, Onsdag=92, Torsdag=88, Fredag=120, Lördag=145, Söndag=110 [] 
+- Hur många koppar sålde kaféet sammanlagt på lördagen och söndagen? | 265 koppar / 35 koppar / *255 koppar / 230 koppar [m] [l]
+- Hur mycket sålde kaféet kaffe för på fredagen, i kr? | *4 200 kr / 5 075 kr / 3 080 kr / 155 kr [m] [l]
+- Hur många koppar sålde kaféet i genomsnitt per dag från måndag till fredag? | 66 koppar / 460 koppar / 102 koppar / *92 koppar [m] [l]
+- Med hur många procent ökade försäljningen från torsdag till fredag? | 27 % / *36 % / 32 % / 136 % [m] [l]
+## grund ng-02-bibliotekets-utlan tabell | Bibliotekets utlån | Tabellen visar hur många utlån ett bibliotek hade per kategori under två år.
+T Utlån per kategori: Kategori;Utlån 2024;Utlån 2025 / Romaner;4 820;5 140 / Barnböcker;6 350;6 910 / Facklitteratur;2 140;1 980 / Ljudböcker;1 260;1 890 / Tidskrifter;870;790
+- Hur många fler barnböcker lånades ut 2025 än 2024? | 320 utlån / *560 utlån / 630 utlån / 13 260 utlån [m] [l]
+- Med hur många procent ökade utlånen av ljudböcker från 2024 till 2025? | 33 % / 150 % / 7 % / *50 % [m] [l]
+- Hur många utlån hade biblioteket sammanlagt 2025? | *16 710 utlån / 15 440 utlån / 15 920 utlån / 14 820 utlån [m] [l]
+- Hur stor andel av alla utlån 2025 var barnböcker? | 71 % / 31 % / *41 % / 242 % [m] [l]
+## grund ng-03-gymmets-medlemmar line | Gymmets medlemmar | Diagrammet visar hur många medlemmar ett gym hade i slutet av varje månad under första halvåret. Ett medlemskap kostar 399 kr i månaden, och 1 tkr är 1 000 kr.
+C Medlemmar i slutet av månaden Jan=820, Feb=860, Mar=905, Apr=880, Maj=840, Jun=760 [] 
+- Hur många fler medlemmar hade gymmet i slutet av mars än i slutet av januari? | *85 medlemmar / 40 medlemmar / 60 medlemmar / 1 725 medlemmar [m] [l]
+- Med hur många procent minskade antalet medlemmar från slutet av mars till slutet av juni? | 19 % / 145 % / *16 % / 14 % [m] [l]
+- Hur stora blev medlemsintäkterna för en månad med lika många medlemmar som i slutet av juni, i tkr? | 335 tkr / *303 tkr / 303 240 tkr / 327 tkr [m] [l]
+- Hur många medlemmar hade gymmet i genomsnitt i slutet av april, maj och juni? | 2 480 medlemmar / 413 medlemmar / 862 medlemmar / *827 medlemmar [m] [l]
+## grund ng-04-lunchportioner tabell | Skolrestaurangens portioner | Tabellen visar hur många lunchportioner en skolrestaurang lagade och serverade varje dag under en vecka. Det som lagas men inte serveras blir över. En portion kostar 28 kr att laga.
+T Lunchportioner under en vecka: Dag;Lagade portioner;Serverade portioner;Frånvarande elever / Måndag;420;386;31 / Tisdag;420;402;18 / Onsdag;450;411;22 / Torsdag;400;391;14 / Fredag;380;342;37
+- Hur många portioner blev över på onsdagen? | 34 portioner / 18 portioner / *39 portioner / 861 portioner [m] [l]
+- Vad kostade de portioner som blev över på fredagen att laga, i kr? | *1 064 kr / 10 640 kr / 952 kr / 9 576 kr [m] [l]
+- Hur många portioner serverades sammanlagt under veckan? | 2 070 portioner / 1 590 portioner / 138 portioner / *1 932 portioner [m] [l]
+- Hur många procent av de lagade portionerna blev över på måndagen? | 8,8 % / *8,1 % / 10,0 % / 91,9 % [m] [l]
+## grund ng-05-hyrcyklar tabell | Stadens hyrcyklar | Tabellen visar uthyrningen av hyrcyklar vid fyra stationer i en stad under juni. Juni har 30 dagar. En uthyrning kostar 25 kr.
+T Hyrcyklar per station i juni: Station;Cyklar;Uthyrningar i juni / Centralen;40;2 760 / Hamnen;25;1 350 / Universitetet;35;2 310 / Parken;20;940
+- Hur många uthyrningar gjordes i genomsnitt per dag vid Centralen? | 45 uthyrningar / *92 uthyrningar / 69 uthyrningar / 77 uthyrningar [m] [l]
+- Hur många gånger hyrdes varje cykel vid Hamnen ut i genomsnitt per dag? | 54,0 gånger / 1,6 gånger / 2,3 gånger / *1,8 gånger [m] [l]
+- Hur stora var intäkterna från uthyrningarna vid Universitetet och Parken tillsammans, i kr? | *81 250 kr / 92 500 kr / 57 750 kr / 130 kr [m] [l]
+- Hur många uthyrningar gjordes sammanlagt vid de fyra stationerna i juni? | 6 420 uthyrningar / 6 010 uthyrningar / *7 360 uthyrningar / 120 uthyrningar [m] [l]
+## grund ng-06-kontorsmaterial tabell | Kontorets förbrukningsmaterial | Tabellen visar ett kontors beställningar av förbrukningsmaterial under ett år. Priserna gäller per förpackning och är utan moms. 1 tkr är 1 000 kr.
+T Beställningar under året: Vara;Pris per förpackning (kr);Beställda förpackningar;Lagersaldo vid årets slut / Kopieringspapper;52;120;14 / Pennor;38;45;9 / Anteckningsblock;18;80;25 / Kuvert;64;22;6 / Tonerkassetter;680;16;3
+- Hur mycket kostade årets beställningar av kopieringspapper, i kr? | *6 240 kr / 1 710 kr / 172 kr / 728 kr [m] [l]
+- Hur mycket kostade årets beställningar av tonerkassetter, i tkr? | 1,4 tkr / 2,0 tkr / *10,9 tkr / 6,2 tkr [m] [l]
+- Hur många förpackningar pennor och anteckningsblock beställdes sammanlagt? | 67 förpackningar / *125 förpackningar / 56 förpackningar / 200 förpackningar [m] [l]
+- Kontoret får 12 % rabatt på pennor nästa år. Vad kostar då lika många förpackningar pennor som i år, i kr? | 1 710 kr / 205 kr / 1 267 kr / *1 505 kr [m] [l]
+## grund ng-07-parkeringshuset bar | Parkeringshuset | Diagrammet visar hur många bilar som stod i ett parkeringshus under olika delar av en vardag. Parkeringshuset har 240 platser. Det kostar 20 kr per timme att parkera.
+C Parkerade bilar under en vardag Morgon=186, Förmiddag=214, Lunch=228, Eftermiddag=172, Kväll=64 [] 
+- Hur många procent av platserna var upptagna vid lunch? | 89 % / 105 % / *95 % / 72 % [m] [l]
+- Hur många fler bilar stod i parkeringshuset på förmiddagen än på kvällen? | *150 bilar / 164 bilar / 278 bilar / 42 bilar [m] [l]
+- Hur många bilar stod i genomsnitt i parkeringshuset per del av dagen? | 864 bilar / 216 bilar / 200 bilar / *173 bilar [m] [l]
+- Varje bil står i genomsnitt 3 timmar. Hur mycket betalar bilarna som stod där på morgonen sammanlagt, i kr? | 3 720 kr / *11 160 kr / 12 840 kr / 3 840 kr [m] [l]
+## grund ng-08-overtid tabell | Övertid per avdelning | Tabellen visar övertiden i timmar per avdelning under årets första kvartal. Övertid ersätts med 310 kr per timme.
+T Övertid första kvartalet: Avdelning;Anställda;Januari (timmar);Februari (timmar);Mars (timmar) / Ekonomi;12;46;38;64 / Lager;28;132;118;156 / Försäljning;16;54;72;60 / IT;9;30;26;41
+- Hur många timmar övertid hade Lager sammanlagt under kvartalet? | 186 timmar / *406 timmar / 250 timmar / 148 timmar [m] [l]
+- Hur mycket kostade övertiden på Ekonomi under hela kvartalet, i kr? | 30 070 kr / 19 840 kr / 458 kr / *45 880 kr [m] [l]
+- Med hur många procent ökade övertiden på IT från februari till mars? | *58 % / 37 % / 68 % / 158 % [m] [l]
+- Hur många timmar övertid hade Lager per anställd i mars? | 5,3 timmar / 4,2 timmar / *5,6 timmar / 0,2 timmar [m] [l]
+## grund ng-17-hemtjanst-besok tabell | Hemtjänstens besök | Tabellen visar hemtjänstens planerade besök under en vecka i fyra områden. Ett besök tar i genomsnitt 25 minuter. 1 timme är 60 minuter.
+T Planerade besök under en vecka: Område;Brukare;Besök per vecka;Personal i tjänst / Centrum;51;612;14 / Norr;35;455;11 / Söder;52;598;15 / Väster;29;348;9
+- Hur många besök gör hemtjänsten sammanlagt i Norr och Söder under en vecka? | 1 210 besök / 803 besök / 143 besök / *1 053 besök [m] [l]
+- Hur många besök får en brukare i Centrum i genomsnitt per vecka? | 11,5 besök / 43,7 besök / *12,0 besök / 13,0 besök [m] [l]
+- Hur många timmar tar besöken i Väster sammanlagt under en vecka? | *145 timmar / 8 700 timmar / 190 timmar / 12 timmar [m] [l]
+- Hur många procent av alla besök under veckan görs i Söder? | *29,7 % / 42,3 % / 30,4 % / 31,1 % [m] [l]
+## grund ng-18-lagrets-inleveranser tabell | Lagrets inleveranser | Tabellen visar ett lagers inleveranser från fyra leverantörer under oktober. En pall väger i genomsnitt 420 kg. 1 ton är 1 000 kg.
+T Inleveranser i oktober: Leverantör;Leveranser;Pallar;Försenade leveranser / Nordgods;18;342;3 / Bergs Frukt;24;408;6 / Kustlast;12;276;1 / Mellanfrakt;15;255;4
+- Hur många pallar innehöll en leverans från Kustlast i genomsnitt? | 17 pallar / *23 pallar / 264 pallar / 19 pallar [m] [l]
+- Hur många procent av leveranserna från Bergs Frukt var försenade? | 27 % / 33 % / 1 % / *25 % [m] [l]
+- Hur många ton vägde pallarna från Nordgods sammanlagt i oktober? | 8 ton / 171 ton / *144 ton / 143 640 ton [m] [l]
+- Hur många procent av alla pallar i oktober kom från Mellanfrakt? | *19,9 % / 21,5 % / 24,9 % / 21,7 % [m] [l]
+## grund ng-19-skolans-franvaro tabell | Frånvaro per klass | Tabellen visar frånvaron i fyra klasser på en grundskola under en period med 40 skoldagar. En skoldag har 6 lektioner. En frånvarodag betyder att en elev var borta en hel dag.
+T Frånvaro under 40 skoldagar: Klass;Elever;Frånvarodagar totalt;Varav ogiltig frånvaro / 7A;28;86;12 / 7B;26;121;18 / 8A;30;96;9 / 8B;25;138;21
+- Hur många frånvarodagar hade klasserna i årskurs 7 sammanlagt? | 30 dagar / 259 dagar / 234 dagar / *207 dagar [m] [l]
+- Räkna elevdagar som antal elever gånger antal skoldagar. Hur många procent av elevdagarna i 7B var eleverna frånvarande? | 1,7 % / *11,6 % / 7,7 % / 13,2 % [m] [l]
+- Hur många av frånvarodagarna i årskurs 8 var giltig frånvaro? | 177 dagar / 234 dagar / *204 dagar / 264 dagar [m] [l]
+- Hur många lektioner missade eleverna i 7A sammanlagt? | 86 lektioner / 726 lektioner / *516 lektioner / 72 lektioner [m] [l]
+## grund ng-20-fardtjanst-resor line | Färdtjänstens resor | Diagrammet visar hur många färdtjänstresor som gjordes i en kommun per månad under första halvåret. Kommunen betalar i genomsnitt 290 kr per resa. 1 tkr är 1 000 kr.
+C Färdtjänstresor per månad Jan=640, Feb=590, Mar=710, Apr=760, Maj=820, Jun=680 [] 
+- Hur många fler resor gjordes i maj än i januari? | 1 460 resor / *180 resor / 60 resor / 120 resor [m] [l]
+- Med hur många procent ökade antalet resor från februari till april? | 22 % / 20 % / *29 % / 129 % [m] [l]
+- Hur mycket betalade kommunen för resorna i juni, i tkr? | 197 200,0 tkr / *197,2 tkr / 237,8 tkr / 205,9 tkr [m] [l]
+- Hur många resor gjordes i genomsnitt per månad under halvåret? | 4 200 resor / 840 resor / 647 resor / *700 resor [m] [l]
+## grund ng-21-snorojning tabell | Snöröjning i januari | Tabellen visar kommunens snöröjning under januari i fyra distrikt. Entreprenören tar 1 150 kr per maskintimme. 1 tkr är 1 000 kr.
+T Snöröjning i januari: Distrikt;Vägar (km);Utryckningar;Maskintimmar / Centrum;42;14;186 / Öster;65;11;232 / Väster;58;9;174 / Landsbygd;120;7;315
+- Hur mycket kostade snöröjningen i Öster i januari, i tkr? | 266 800,0 tkr / *266,8 tkr / 213,9 tkr / 200,1 tkr [m] [l]
+- Hur många maskintimmar gick det i genomsnitt åt per utryckning i Landsbygd? | 3 timmar / 21 timmar / 19 timmar / *45 timmar [m] [l]
+- Hur många procent av alla maskintimmar i januari gick till Landsbygd? | 53,2 % / 25,6 % / *34,7 % / 42,1 % [m] [l]
+- Nästa vinter höjer entreprenören priset per maskintimme med 8 %. Vad hade snöröjningen i Väster kostat i januari med det nya priset, i tkr? | *216,1 tkr / 200,1 tkr / 201,5 tkr / 231,0 tkr [m] [l]
+## grund ng-22-bageriets-limpor bar | Bageriets limpor | Diagrammet visar hur många limpor ett bageri bakade per dag under en vecka. Bageriet har stängt på söndagar. Varje limpa kräver 450 gram mjöl, och 1 kg är 1 000 gram. En limpa säljs för 48 kr.
+C Bakade limpor per dag Måndag=320, Tisdag=280, Onsdag=300, Torsdag=340, Fredag=460, Lördag=520 [] 
+- Hur många kg mjöl gick åt till fredagens limpor? | *207 kg / 207 000 kg / 234 kg / 153 kg [m] [l]
+- Hur många procent fler limpor bakades på lördagen än på torsdagen? | 13 % / 153 % / 35 % / *53 % [m] [l]
+- Hur mycket mer sålde bageriet limpor för på lördagen än på måndagen, i kr? Räkna med att alla limpor såldes. | 40 320 kr / 200 kr / *9 600 kr / 2 880 kr [m] [l]
+- Hur många limpor bakade bageriet i genomsnitt per öppetdag? | *370 limpor / 317 limpor / 2 220 limpor / 340 limpor [m] [l]
+## grund ng-23-sjukhustvatt tabell | Sjukhusets tvätt | Tabellen visar hur mycket tvätt fyra avdelningar på ett sjukhus skickade till tvätteriet under en månad med 30 dagar. Tvätteriet tar 18 kr per kg. 1 tkr är 1 000 kr.
+T Tvätt per avdelning: Avdelning;Vårdplatser;Tvätt (kg);Tvätt föregående månad (kg) / Kirurgi;32;4 860;4 520 / Medicin;40;5 520;5 610 / Ortopedi;24;3 150;2 980 / Barn;18;1 980;2 040
+- Hur många kg tvätt skickade Medicin per vårdplats under månaden? | *138 kg / 152 kg / 140 kg / 131 kg [m] [l]
+- Med hur många procent ökade Ortopedis tvätt jämfört med föregående månad? | 5,4 % / 105,7 % / *5,7 % / 7,5 % [m] [l]
+- Vad kostade tvätten för Kirurgi under månaden, i tkr? | 81,4 tkr / *87,5 tkr / 99,4 tkr / 87 480,0 tkr [m] [l]
+- Hur många kg tvätt skickade de fyra avdelningarna sammanlagt i genomsnitt per dag under månaden? | 15 510 kg / 505 kg / 451 kg / *517 kg [m] [l]
+## grund ng-24-vardcentral-samtal bar | Vårdcentralens telefonrådgivning | Diagrammet visar hur många samtal en vårdcentrals telefonrådgivning tog emot per dag under en vecka. Ett samtal tar i genomsnitt 6 minuter. 1 timme är 60 minuter.
+C Samtal per dag Måndag=380, Tisdag=290, Onsdag=260, Torsdag=270, Fredag=240 [] 
+- Hur många timmar tog måndagens samtal sammanlagt? | 63 timmar / 29 timmar / 2 280 timmar / *38 timmar [m] [l]
+- Hur många procent av veckans samtal kom på måndagen? | 16,7 % / 20,1 % / 35,8 % / *26,4 % [m] [l]
+- Hur många färre samtal kom på fredagen än på tisdagen? | 530 samtal / 30 samtal / 140 samtal / *50 samtal [m] [l]
+- På onsdagen delade 5 sjuksköterskor lika på samtalen. Hur många minuter talade varje sjuksköterska i telefon den dagen? | 1 560 minuter / *312 minuter / 324 minuter / 5 minuter [m] [l]
+## grund ng-25-byggets-material tabell | Materialbeställning till ett radhusbygge | Tabellen visar materialbeställningen till ett radhusbygge och hur mycket som har levererats hittills. Priserna är utan moms. Momsen är 25 %.
+T Beställt och levererat material: Material;Enhet;Beställt antal;Pris per enhet (kr);Levererat hittills / Gipsskivor;skiva;640;89;480 / Reglar;meter;2 400;24;2 400 / Isolering;rulle;180;315;120 / Takpannor;styck;5 200;14;3 900
+- Vad kostar alla beställda gipsskivor sammanlagt, utan moms? | 729 kr / 72 800 kr / 42 720 kr / *56 960 kr [m] [l]
+- Hur många procent av den beställda isoleringen har levererats? | 33 % / 75 % / *67 % / 40 % [m] [l]
+- Vad kostar alla beställda takpannor inklusive moms? | *91 000 kr / 18 200 kr / 68 250 kr / 72 800 kr [m] [l]
+- Vad kostar de gipsskivor som ännu inte har levererats, utan moms? | 42 720 kr / *14 240 kr / 56 960 kr / 18 900 kr [m] [l]
+## grund ng-26-paketombud line | Paketombudets utlämningar | Diagrammet visar hur många paket ett paketombud i en mataffär lämnade ut per månad under årets första åtta månader. Ombudet får 9 kr i ersättning per utlämnat paket.
+C Utlämnade paket per månad Jan=410, Feb=390, Mar=450, Apr=470, Maj=430, Jun=520, Jul=560, Aug=610 [] 
+- Med hur många procent ökade antalet utlämnade paket från maj till augusti? | 142 % / 17 % / *42 % / 30 % [m] [l]
+- Hur mycket ersättning fick ombudet för juni och juli sammanlagt? | 1 080 kr / 10 530 kr / 8 550 kr / *9 720 kr [m] [l]
+- Hur många paket lämnade ombudet i genomsnitt ut per månad under januari till april? | 530 paket / 573 paket / *430 paket / 1 720 paket [m] [l]
+- Hur många fler paket lämnades ut i augusti än i januari? | 50 paket / 1 020 paket / 150 paket / *200 paket [m] [l]
+## grund ng-27-hotellets-belaggning tabell | Hotellets beläggning | Tabellen visar ett hotells uthyrda rum under fyra sommarmånader. Hotellet har 85 rum. En rumsnatt är ett rum uthyrt en natt, och snittpriset är priset per uthyrd rumsnatt. Beläggningen är uthyrda rumsnätter i procent av alla möjliga rumsnätter. 1 tkr är 1 000 kr.
+T Uthyrda rum maj till augusti: Månad;Dagar;Uthyrda rumsnätter;Snittpris (kr);Avbokningar / Maj;31;1 870;1 140;64 / Juni;30;2 160;1 290;81 / Juli;31;2 380;1 350;97 / Augusti;31;1 950;1 180;58
+- Hur stor var beläggningen i juni? | *84,7 % / 82,0 % / 3,2 % / 90,3 % [m] [l]
+- Hur stora var rumsintäkterna i juli, i tkr? | *3 213 tkr / 3 213 000 tkr / 2 786 tkr / 2 301 tkr [m] [l]
+- Med hur många procent sjönk snittpriset från juli till augusti? | 14,4 % / *12,6 % / 18,1 % / 4,4 % [m] [l]
+- Hur många rumsnätter hyrdes ut i genomsnitt per dag i maj? | 62 rumsnätter / 72 rumsnätter / 37 rumsnätter / *60 rumsnätter [m] [l]
+## grund ng-28-folktandvarden bar | Folktandvårdens patienter | Diagrammet visar hur många patienter fyra kliniker inom folktandvården tog emot under ett kvartal. Ett kvartal är 3 månader, och varje klinik hade öppet 60 dagar under kvartalet.
+C Patienter per klinik under kvartalet Ekbacken=840, Hagaby=690, Strand=960, Åsen=510 [] 
+- Hur många patienter tog kliniken Strand emot i genomsnitt per månad under kvartalet? | *320 patienter / 2 880 patienter / 280 patienter / 16 patienter [m] [l]
+- Hur många procent fler patienter tog Ekbacken emot än Hagaby? | *21,7 % / 121,7 % / 39,1 % / 17,9 % [m] [l]
+- Hur många procent av alla patienter under kvartalet tog Åsen emot? | 28,0 % / *17,0 % / 23,0 % / 20,5 % [m] [l]
+- Regionen räknar med att antalet patienter vid Hagaby ökar med 12 % nästa kvartal. Hur många patienter blir det då? | 571 patienter / 702 patienter / *773 patienter / 83 patienter [m] [l]
+## grund ng-29-flyttfirman tabell | Flyttfirmans uppdrag | Tabellen visar fyra uppdrag som en flyttfirma utförde under en vecka. Firman tar 595 kr per arbetad timme och flyttare, utan moms. Alla flyttare är på plats hela tiden.
+T Veckans uppdrag: Uppdrag;Flyttare;Timmar på plats;Körsträcka (km);Kartonger / Lägenhet Söder;3;5;18;64 / Villa Ängby;4;7;42;120 / Kontor Hamnen;6;6;12;210 / Radhus Berga;3;8;66;95
+- Vad kostade uppdraget Villa Ängby, utan moms? | 14 280 kr / 21 420 kr / *16 660 kr / 4 165 kr [m] [l]
+- Hur många kartonger bar varje flyttare i genomsnitt på uppdraget Kontor Hamnen? | *35 kartonger / 30 kartonger / 32 kartonger / 204 kartonger [m] [l]
+- Hur många procent av veckans körsträcka gällde uppdraget Radhus Berga? | 19 % / 92 % / *48 % / 30 % [m] [l]
+- Hur många timmar arbetade flyttarna sammanlagt under veckan, alla flyttare inräknade? | 416 timmar / *103 timmar / 26 timmar / 79 timmar [m] [l]
+## grund ng-30-tjansteresor tabell | Tjänsteresor med egen bil | Tabellen visar tjänsteresor med egen bil för fyra avdelningar under ett kvartal. Arbetsgivaren betalar 25 kr i milersättning per mil. 1 mil är 10 km.
+T Tjänsteresor under kvartalet: Avdelning;Resor;Körda km;Parkeringsavgifter (kr) / Ekonomi;14;860;1 120 / Fastighet;38;3 240;2 560 / Försäljning;52;6 180;4 890 / IT;9;410;380
+- Hur mycket milersättning betalades till Fastighet under kvartalet? | 2 150 kr / 6 400 kr / *8 100 kr / 81 000 kr [m] [l]
+- Hur många km var en resa för Försäljning i genomsnitt? | 12 km / *119 km / 94 km / 85 km [m] [l]
+- Hur många procent av alla körda km under kvartalet stod Försäljning för? | 46,0 % / 137,0 % / 30,3 % / *57,8 % [m] [l]
+- Vad kostade IT:s tjänsteresor sammanlagt, milersättning och parkeringsavgifter inräknade? | 1 025 kr / *1 405 kr / 10 630 kr / 3 270 kr [m] [l]
+## grund ng-31-forskolans-barn line | Förskolans inskrivna barn | Diagrammet visar hur många barn som var inskrivna på en förskola den första dagen i varje månad från januari till juni. Förskolan har plats för 120 barn. Kommunen betalar förskolan 11 400 kr per inskrivet barn och månad. 1 tkr är 1 000 kr.
+C Inskrivna barn per månad Jan=96, Feb=98, Mar=103, Apr=108, Maj=112, Jun=104 [] 
+- Hur många procent av platserna var fyllda i april? | *90 % / 93 % / 111 % / 10 % [m] [l]
+- Med hur många procent ökade antalet inskrivna barn från januari till maj? | *16,7 % / 14,3 % / 16,0 % / 8,3 % [m] [l]
+- Hur mycket betalade kommunen förskolan för mars, i tkr? | *1 174,2 tkr / 1 174 200,0 tkr / 1 117,2 tkr / 1 368,0 tkr [m] [l]
+- Hur många barn var i genomsnitt inskrivna per månad under januari till mars? | 74 barn / *99 barn / 103 barn / 297 barn [m] [l]
+## grund ng-32-stadbolaget tabell | Städbolagets lokaler | Tabellen visar fyra lokaler som ett städbolag städar. Städtiden anges i minuter per städtillfälle. 1 timme är 60 minuter. Bolaget tar 480 kr per städtimme.
+T Lokaler och städtid: Lokal;Yta (kvm);Städtillfällen per vecka;Minuter per tillfälle / Kontoret;640;5;150 / Tandläkaren;220;5;75 / Gymmet;900;7;180 / Butiken;380;6;96
+- Hur många timmar städar bolaget på Gymmet under en vecka? | 1 260 timmar / *21 timmar / 3 timmar / 10 timmar [m] [l]
+- Vad kostar en veckas städning av Butiken? | 3 000 kr / *4 608 kr / 768 kr / 276 480 kr [m] [l]
+- Hur många procent större yta har Gymmet än Kontoret? | 28,9 % / 140,6 % / 136,8 % / *40,6 % [m] [l]
+- Hur många kvm städar bolaget sammanlagt under en vecka på Tandläkaren och Butiken? | 600 kvm / 5 480 kvm / *3 380 kvm / 6 600 kvm [m] [l]
+## avancerad numv2-p01 bar | Sammansatt omsättningstillväxt | Stapeldiagrammet visar ett SaaS-bolags omsättning över sex månader (i miljoner kronor). Bolaget rapporterar att man har "över 70% tillväxt sedan januari". Investerarna vill verifiera tillväxttakten och bedöma om bolaget kommer slå sin årsprognos på 250 MSEK.
+C Omsättning per månad (MSEK) Jan=12.5, Feb=14, Mar=15.8, Apr=17.6, Maj=19.5, Jun=21.5 [ MSEK] 
+- Vad är den genomsnittliga månatliga tillväxttakten i procent från januari till juni? | Cirka 8% / *Cirka 11% / Cirka 14% / Cirka 18% [l]
+- Bolaget hävdar "över 70% tillväxt sedan januari". Är det korrekt? | *Ja, exakt 72% / Nej, bara 56% / Ja, hela 95% / Nej, 41% [l]
+- Om tillväxttakten på 11% per månad fortsätter, vilken blir omsättningen i december (6 månader senare)? | Cirka 32 MSEK / Cirka 36 MSEK / *Cirka 40 MSEK / Cirka 48 MSEK [l]
+- Total omsättning första halvåret är 100.9 MSEK. Om varje månad i andra halvåret växer med 11%, vad blir total årsomsättning? | Cirka 215 MSEK / Cirka 245 MSEK / *Cirka 290 MSEK / Cirka 350 MSEK [l]
+## avancerad numv2-p02 pie | Marknadsandelar och förändring | Cirkeldiagrammet visar marknadsandelarna i den svenska e-handelsmarknaden 2024. Total marknadsstorlek är 18.5 miljarder kronor. Beta Corp planerar en kampanj som beräknas öka deras andel med 5 procentenheter under 2025.
+C Marknadsandelar 2024 Alpha AB=28, Beta Corp=22, Gamma Ltd=18, Delta Inc=15, Övriga=17 [%] 18.5 mdr
+- Hur stor omsättning har Alpha AB 2024 (i miljarder kronor)? | 4.07 mdr / 4.62 mdr / *5.18 mdr / 5.92 mdr [l]
+- Vilken blir Beta Corps marknadsandel efter 2025-kampanjen? | 25% / *27% / 29% / 32% [l]
+- Med hur många procent ökar Beta Corps marknadsandel relativt sett (procentuellt)? | Cirka 18% / *Cirka 23% / Cirka 28% / Cirka 35% [l]
+- Om totala marknaden växer med 6% under 2025, hur stor blir Beta Corps omsättning 2025 (i miljarder kronor)? | Cirka 4.45 mdr / Cirka 4.85 mdr / *Cirka 5.30 mdr / Cirka 5.95 mdr [l]
+## avancerad numv2-p03 line | Avdelningens tillväxt | Linjediagrammet visar antalet anställda på företagets största avdelning över fyra kvartal under 2024. Företaget vill bedöma tillväxttakten och planerar nästa års rekrytering. Snittlönen är 45 000 kr/månad.
+C Antal anställda per kvartal 2024 Q1=45, Q2=52, Q3=58, Q4=65 [] 
+- Med hur stor procent har avdelningen vuxit från Q1 till Q4? | Cirka 35% / *Cirka 44% / Cirka 52% / Cirka 60% [l]
+- Hur stor är avdelningens månadslön-kostnad i Q4 (i miljoner kronor)? | 1.95 MSEK / 2.25 MSEK / *2.93 MSEK / 3.45 MSEK [l]
+- Vilken är den genomsnittliga kvartalsvisa nettoökningen i antal anställda? | Cirka 5 personer / *Cirka 7 personer / Cirka 9 personer / Cirka 12 personer [l]
+- Om årstillväxten på 44% från Q1 till Q4 fortsätter, hur många anställda har avdelningen efter ytterligare 2 år? | Cirka 105 / *Cirka 135 / Cirka 175 / Cirka 210 [l]
+## avancerad numv2-p04 text | Investeringsstrategi och avkastning | Du investerar 100 000 kr i en fond som ger 12% årlig avkastning. Avkastningen återinvesteras (ränta-på-ränta). En kollega satsar samma 100 000 kr i ett sparkonto som ger 4% årligen. Båda håller pengarna i 8 år. Inflationen är 2.5% per år under perioden.
+- Hur mycket är fonden värd efter 5 år? | Cirka 152 000 kr / Cirka 162 000 kr / *Cirka 176 000 kr / Cirka 195 000 kr [l]
+- Hur stor är skillnaden mellan fonden och sparkontot efter 8 år? | Cirka 75 000 kr / *Cirka 110 000 kr / Cirka 145 000 kr / Cirka 175 000 kr [l]
+- Vad är fondens reala avkastning per år (efter inflation)? | Cirka 7.0% / Cirka 8.5% / *Cirka 9.3% / Cirka 11.2% [l]
+- Hur många år tar det innan fondens värde har dubblats? | Cirka 5 år / *Cirka 6 år / Cirka 8 år / Cirka 10 år
+## avancerad numv2-p05 text | Komplex prissättning och rabatter | En butik säljer en produkt för 4 000 kr exkl moms. Standardmoms är 25%. Företagskunder får 15% rabatt på pris exkl moms. Privatkunder får 10% rabatt på pris inkl moms. Just nu pågår en kampanj som ger ytterligare 5% rabatt på det rabatterade priset (oavsett kund-typ).
+- Vad betalar en företagskund efter rabatt och kampanj (exkl moms)? | 3 040 kr / *3 230 kr / 3 400 kr / 3 600 kr [l]
+- Vad betalar en privatkund efter rabatt och kampanj (inkl moms)? | 4 050 kr / *4 275 kr / 4 500 kr / 4 750 kr [l]
+- Vilken kund får mest värde (lägst totalt pris jämfört med ordinarie inkl-moms-pris på 5 000 kr)? | *Företagskund — 19.25% rabatt / Privatkund — 14.5% rabatt / Båda får exakt samma rabatt / Privatkund — 16% rabatt [l]
+- Med vilken sammanlagd procent har företagskundens pris exkl moms minskat jämfört med ordinarie? | 20% / *19.25% / 15% / 21.5% [l]
+## avancerad numv2-p06 text | Avancerade talmönster | Avancerade talserier där mönstret kan vara sammansatt — exempelvis kombinationer av två operationer, alternerande mönster eller kvadratbaserade samband.
+- Vilket är nästa tal: 1, 4, 9, 16, 25, 36, ? | 42 / 45 / *49 / 64 [l]
+- Vilket är nästa tal i serien: 2, 5, 11, 23, 47, ? | 82 / 94 / *95 / 108 [l]
+- Vilket är nästa tal: 1, 2, 4, 7, 11, 16, 22, ? | 27 / *29 / 30 / 33 [l]
+- Vilket är nästa tal i serien: 3, 7, 15, 31, 63, ? | 95 / 111 / *127 / 129 [l]
+## avancerad numv2-p07 bar | Skalfördelar i produktionen | Stapeldiagrammet visar en fabriks producerade volym per kvartal under 2024 (antal enheter). Fabriken har en fast kostnad på 1,2 MSEK per kvartal oavsett volym, plus en rörlig kostnad på 95 kr per producerad enhet. Ledningen vill förstå hur styckkostnaden påverkas när volymen ökar och sätta ett pris för 2025.
+C Producerade enheter per kvartal 2024 Q1=8200, Q2=9100, Q3=10400, Q4=11800 [ st] 
+- Med hur många procent ökade produktionsvolymen från Q1 till Q4? | Cirka 36% / *Cirka 44% / Cirka 52% / Cirka 60% [l]
+- Vad är styckkostnaden (total kostnad per enhet) i Q1? | Cirka 95 kr / Cirka 146 kr / *Cirka 241 kr / Cirka 295 kr [l]
+- Hur mycket lägre är styckkostnaden i Q4 jämfört med Q1? | Cirka 25 kr / *Cirka 45 kr / Cirka 65 kr / Cirka 80 kr [l]
+- Om hela årets volym säljs till ett pris som ger 20% påslag på årets genomsnittliga styckkostnad, vilket blir priset per enhet? | Cirka 236 kr / *Cirka 260 kr / Cirka 217 kr / Cirka 290 kr [l]
+## avancerad numv2-p08 tabell | Valutaexponering i internationell omsättning | Tabellen visar ett exportbolags omsättning i fyra valutor under 2024 (i miljoner av respektive lokal valuta) samt växelkursen mot SEK vid årets slut. Bolaget redovisar koncernen i SEK och vill förstå hur känslig totalomsättningen är för kursrörelser.
+T Omsättning per valuta och växelkurs 2024: Valuta;Omsättning (lokal, miljoner);Kurs mot SEK / EUR;4,2;11,40 / USD;3,8;10,60 / GBP;1,5;13,20 / NOK;8,0;0,98
+- Hur stor är USD-omsättningen omräknad till SEK (i miljoner kronor)? | Cirka 36,3 MSEK / *Cirka 40,3 MSEK / Cirka 44,5 MSEK / Cirka 47,9 MSEK [l]
+- Hur stor är bolagets totala omsättning i SEK (i miljoner kronor)? | Cirka 108,0 MSEK / *Cirka 115,8 MSEK / Cirka 124,5 MSEK / Cirka 132,2 MSEK [l]
+- Hur stor andel av den totala SEK-omsättningen kommer från euroområdet (EUR)? | Cirka 35% / *Cirka 41% / Cirka 46% / Cirka 52% [l]
+- Om euron stärks så att EUR-kursen stiger från 11,40 till 12,00 (allt annat lika), med hur många procent ökar den totala SEK-omsättningen? | Cirka 1,3% / *Cirka 2,2% / Cirka 5,3% / Cirka 9,0% [l]
+## avancerad numv2-p09 text | Beläggningsgrad och lönsamhet hos en konsultbyrå | En konsultbyrå har två team. Team A består av 12 konsulter som debiterar 950 kr/timme. Team B består av 8 konsulter som debiterar 1 250 kr/timme. Vid full beläggning fakturerar varje konsult 130 timmar per månad. Varje konsult kostar byrån 62 000 kr per månad i lön och omkostnader.
+- Vad är byråns totala fakturering per månad vid full beläggning (i miljoner kronor)? | Cirka 2,48 MSEK / *Cirka 2,78 MSEK / Cirka 3,12 MSEK / Cirka 3,40 MSEK [l]
+- Vad är den genomsnittliga debiterade timpriset över alla fakturerade timmar? | *Cirka 1 070 kr / Cirka 1 100 kr / Cirka 1 125 kr / Cirka 1 150 kr [l]
+- Vad är byråns vinstmarginal vid full beläggning? | Cirka 45% / Cirka 50% / *Cirka 55% / Cirka 62% [l]
+- Vid vilken beläggningsgrad (andel av de 130 timmarna som faktiskt faktureras) går byrån break-even, alltså täcker exakt sina kostnader? | Cirka 38% / *Cirka 45% / Cirka 55% / Cirka 62% [l]
+## avancerad numv2-p10 bar | Sammansatt avkastning i en investeringsportfölj | Stapeldiagrammet visar marknadsvärdet på en investeringsportfölj vid utgången av varje år 2020-2024 (i tusen kronor). Förvaltaren vill förstå den årliga tillväxttakten och jämföra med en separat ränteplacering. Notera skillnaden mellan sammansatt (ränta-på-ränta) och enkel tillväxt, samt att den totala procentuella tillväxten inte är samma sak som den genomsnittliga årliga takten.
+C Portföljens marknadsvärde vid årets slut 2020=500, 2021=560, 2022=610, 2023=702, 2024=800 [ kkr] 
+- Med hur många procent växte portföljen totalt från slutet av 2020 till slutet av 2024? | Cirka 50% / *Cirka 60% / Cirka 38% / Cirka 75% [l]
+- Vilket enskilt år hade den högsta procentuella värdeökningen? | 2021 (cirka 12%) / 2022 (cirka 9%) / *2023 (cirka 15%) / 2024 (cirka 14%) [l]
+- Förvaltaren placerar separat 200 000 kr till 5% årlig ränta med ränta-på-ränta i 3 år. Hur mycket är placeringen värd efter 3 år? | Cirka 230 000 kr / *Cirka 231 500 kr / Cirka 215 000 kr / Cirka 243 100 kr [l]
+- Vad var portföljens genomsnittliga årliga tillväxttakt (CAGR) mellan slutet av 2020 och slutet av 2024? | *Cirka 12,5% / Cirka 15,0% / Cirka 10,0% / Cirka 16,0% [l]
+## avancerad numv2-p11 bar | Valutaomräkning i en inköpsbudget | Ett tillverkningsbolag köper komponenter från fyra leverantörer, var och en fakturerar i sin egen valuta. Stapeldiagrammet visar fakturabeloppet per leverantör i lokal valuta. Växelkurserna mot SEK är: EUR 11,40, USD 10,60, GBP 13,20 och PLN 2,65. Inköpschefen vill jämföra den verkliga kostnaden i kronor och bedöma hur känslig budgeten är för kursrörelser.
+C Fakturabelopp per leverantör (lokal valuta) Leverantör 1 (EUR)=120000, Leverantör 2 (USD)=150000, Leverantör 3 (GBP)=85000, Leverantör 4 (PLN)=480000 [] 
+- Hur stor andel av den totala inköpskostnaden i SEK utgörs av USD-fakturan? | *Cirka 29,7% / Cirka 25,0% / Cirka 25,6% / Cirka 37,5% [l]
+- Vad blir den totala inköpskostnaden i SEK för alla fyra leverantörer? | Cirka 4,23 MSEK / *Cirka 5,35 MSEK / Cirka 4,08 MSEK / Cirka 5,46 MSEK [l]
+- Vilken leverantör är billigast räknat i kronor? | *Leverantör 3 (GBP) / Leverantör 1 (EUR) / Leverantör 4 (PLN) / Leverantör 2 (USD) [l]
+- Om PLN försvagas så att kursen faller från 2,65 till 2,50 (allt annat lika), med hur många procent minskar den totala inköpskostnaden i SEK? | *Cirka 1,3% / Cirka 5,7% / Cirka 2,4% / Cirka 0,6% [l]
+## avancerad numv2-p12 bar | Staplade rabatter och marginal i en offert | Stapeldiagrammet visar listpriset per produktlinje (kr exklusive moms). En storkund får två rabatter som beräknas i tur och ordning på det redan rabatterade priset: först 20% volymrabatt, sedan 10% lojalitetsrabatt. Tänk på skillnaden mellan multiplikativa rabatter och en enkel summering, samt mellan procent och procentenheter.
+C Listpris per produktlinje (exkl. moms) Produkt A=2000, Produkt B=3500, Produkt C=1200, Produkt D=5000 [ kr] 
+- Vad blir priset på Produkt A efter både volym- och lojalitetsrabatten? | 1 400 kr / *1 440 kr / 1 460 kr / 1 600 kr [l]
+- Vad är den sammanlagda effektiva rabatten när 20% och 10% läggs på efter varandra? | 30% / *28% / 26% / 29% [l]
+- På Produkt D höjer kunden senare bruttomarginalen från 40% till 46%. Hur stor är förändringen uttryckt i procentenheter respektive relativt i procent? | *6 procentenheter, vilket är en relativ ökning på cirka 15% / 6 procentenheter, vilket är en relativ ökning på cirka 6% / 15 procentenheter, vilket är en relativ ökning på cirka 6% / 6 procent, vilket är en relativ ökning på cirka 13% [l]
+- Vad blir det totala fakturabeloppet inklusive 25% moms om kunden köper en av varje produkt med båda rabatterna? | *Cirka 10 530 kr / Cirka 8 424 kr / Cirka 10 238 kr / Cirka 14 625 kr [l]
+## avancerad na-09-bemanning-skift tabell | Bemanning per skift | Tabellen visar bemanningen på ett centrallager under en vanlig vecka. Varje skift är 8 timmar långt, och bemanningen anges i personer per skift. Lönekostnaden inklusive sociala avgifter är i genomsnitt 385 kr per arbetad timme. 1 tkr är 1 000 kr.
+T Bemanning och plockade order per skift under en vecka: Skift;Skift per vecka;Planerad bemanning;Faktisk bemanning;Plockade order per skift;Sjukanmälningar under veckan / Dagskift;5;24;22;1 860;11 / Kvällsskift;5;18;17;1 420;7 / Nattskift;5;10;9;640;6 / Helgskift;2;14;12;1 090;3
+- Hur stor var lönekostnaden för kvällsskiftens faktiska bemanning under veckan, i tkr? | 277,2 tkr / 52,4 tkr / *261,8 tkr / 338,8 tkr [m] [l]
+- Räkna i personskift över hela veckan och alla fyra skifttyper. Hur många procent lägre var den faktiska bemanningen än den planerade? | *8,3 % / 9,1 % / 7,7 % / 91,7 % [m] [l]
+- Hur många order plockades per arbetad timme på ett dagskift, räknat på den faktiska bemanningen? | 9,7 order / 84,5 order / 10,4 order / *10,6 order [m] [l]
+- Ledningen vill att nattskiftets faktiska bemanning ska nå den planerade varje natt. Hur mycket ökar lönekostnaden per vecka då, i tkr? | 3,1 tkr / *15,4 tkr / 12,3 tkr / 154,0 tkr [m] [l]
+## avancerad na-10-rekryteringskostnad tabell | Rekryteringskostnad per tjänst | Tabellen visar ett regionalt bolags rekryteringar under 2025 per yrkesgrupp. Annonser och konsultarvoden anges i tkr. Intern tid är de timmar som chefer och HR lade på urval och intervjuer. Bolaget värderar en intern timme till 650 kr, och 1 tkr är 1 000 kr.
+T Rekryteringar och kostnader per yrkesgrupp 2025: Yrkesgrupp;Tillsatta tjänster;Annonser (tkr);Konsultarvode (tkr);Intern tid (timmar);Avbrutna rekryteringar / Sjuksköterskor;18;126;540;1 280;2 / Undersköterskor;32;96;0;1 920;3 / Ingenjörer;9;81;702;810;1 / Ekonomer;6;42;0;450;0 / Chefer;4;28;480;640;1
+- Vad kostade en tillsatt ingenjörstjänst i genomsnitt i annonser och konsultarvode, i tkr? | 78,0 tkr / *87,0 tkr / 37,0 tkr / 127,0 tkr [m] [l]
+- Räkna även in den interna tiden. Vad kostade en tillsatt sjuksköterska i genomsnitt, i tkr? | 37,0 tkr / 108,1 tkr / 42,0 tkr / *83,2 tkr [m] [l]
+- Hur stor andel av bolagets samlade konsultarvoden gick till rekryteringen av chefer? | *27,9 % / 7,5 % / 38,6 % / 40,8 % [m] [l]
+- Hur många timmar intern tid lades i genomsnitt per tillsatt tjänst, räknat över alla yrkesgrupper? | 91 timmar / 69 timmar / *74 timmar / 48 timmar [m] [l]
+## avancerad na-11-fakturering-kvartal line | Fakturering per kvartal | Diagrammet visar ett konsultbolags fakturering per kvartal under 2024 och 2025, i mkr och utan moms. Bolaget hade 45 debiterande konsulter under hela perioden. 1 mkr är 1 000 tkr.
+C Fakturering per kvartal K1 2024=12.4, K2 2024=13.8, K3 2024=9.6, K4 2024=15.2, K1 2025=13.2, K2 2025=14.6, K3 2025=10.3, K4 2025=16.9 [mkr] 
+- Hur mycket fakturerade bolaget per konsult under hela år 2025, i tkr? | *1 222 tkr / 376 tkr / 306 tkr / 1 133 tkr [m] [l]
+- Med hur många procent ökade faktureringen från K3 2025 till K4 2025? | 39,1 % / 58,3 % / *64,1 % / 164,1 % [m] [l]
+- Hur stor var den genomsnittliga faktureringen per kvartal under andra halvåret 2025, i mkr? | 6,8 mkr / *13,6 mkr / 13,9 mkr / 12,4 mkr [m] [l]
+- Bolaget räknar med att faktureringen 2026 blir 8 % högre än samma kvartal 2025. Hur mycket blir då faktureringen under första halvåret 2026, i mkr? | 27,8 mkr / 35,8 mkr / 29,4 mkr / *30,0 mkr [m] [l]
+## avancerad na-12-fordonsbransle tabell | Fordonsflottans bränsle | Tabellen visar körsträcka och bränsleförbrukning för en kommuns fordonsflotta under 2025. Körsträckan anges per fordon och förbrukningen i liter per mil. 1 mil är 10 km. Diesel kostade i genomsnitt 19,20 kr per liter och bensin 18,10 kr per liter.
+T Fordonsflottan 2025: Fordonstyp;Antal fordon;Bränsle;Körsträcka per fordon (mil);Förbrukning (liter per mil);Servicekostnad per fordon (kr) / Personbil;24;Bensin;1 450;0,62;4 800 / Lätt lastbil;12;Diesel;1 820;0,85;7 200 / Tung lastbil;5;Diesel;2 640;2,40;21 500 / Minibuss;4;Diesel;2 100;1,05;9 600
+- Hur många liter diesel förbrukade de lätta lastbilarna sammanlagt under 2025? | 1 547 liter / 185 640 liter / *18 564 liter / 8 820 liter [m] [l]
+- Vad kostade dieseln för en tung lastbil per körd kilometer, i kr? | *4,61 kr / 46,08 kr / 4,34 kr / 1,63 kr [m] [l]
+- Hur stor andel av flottans samlade körsträcka kördes av personbilarna? | 18,1 % / 53,3 % / 80,1 % / *44,5 % [m] [l]
+- Kommunen byter de fem tunga lastbilarna mot fordon som förbrukar 1,90 liter per mil vid samma körsträcka. Hur mycket minskar dieselkostnaden per år, i tkr? | 25,3 tkr / *126,7 tkr / 481,5 tkr / 119,5 tkr [m] [l]
+## avancerad na-13-vardplatser tabell | Vårdplatser per avdelning | Tabellen visar vårdplatser och belagda vårddygn på fem avdelningar vid ett sjukhus i oktober, som har 31 dagar. Beläggningsgraden är belagda vårddygn i procent av vårdplatser gånger antal dagar. Ett vårddygn kostar i genomsnitt 9 800 kr, och 1 mkr är 1 000 000 kr.
+T Vårdplatser och vårddygn i oktober: Avdelning;Vårdplatser;Belagda vårddygn;Utskrivna patienter;Överbeläggningar / Medicin;32;1 066;248;41 / Kirurgi;28;744;292;12 / Ortopedi;24;690;156;18 / Geriatrik;20;589;74;9 / Infektion;14;356;102;5
+- Hur hög var beläggningsgraden på Kirurgi i oktober? | 92,7 % / *85,7 % / 26,6 % / 116,7 % [m] [l]
+- Medelvårdtiden räknas som belagda vårddygn delat med utskrivna patienter. Hur lång var medelvårdtiden på Medicin, i dagar? | 2,5 dagar / 33,3 dagar / 8,0 dagar / *4,3 dagar [m] [l]
+- Vad kostade de belagda vårddygnen på Ortopedi och Geriatrik sammanlagt i oktober, i mkr? | *12,5 mkr / 6,8 mkr / 10,3 mkr / 13,4 mkr [m] [l]
+- Hur stor andel av sjukhusets utskrivna patienter i oktober kom från Kirurgi och Infektion tillsammans? | 82,4 % / 51,4 % / *45,2 % / 33,5 % [m] [l]
+## avancerad na-14-skolskjuts tabell | Skolskjutsens linjer | Tabellen visar kommunens skolskjutslinjer läsåret 2025/26. Läsåret har 178 skoldagar. Varje linje körs två turer per skoldag, en på morgonen och en på eftermiddagen. Buss- och taxibolagen får ersättning per körd km, och 1 tkr är 1 000 kr.
+T Skolskjuts per linje läsåret 2025/26: Linje;Elever;Km per tur;Ersättning (kr per km);Fordon / Norra slingan;46;38;31,50;Buss / Södra slingan;52;44;31,50;Buss / Västra byarna;18;27;24,80;Minibuss / Fjällvägen;9;62;18,60;Taxi / Älvdalen;23;35;31,50;Buss
+- Hur många km körs på Norra slingan under ett helt läsår? | *13 528 km / 6 764 km / 15 664 km / 16 376 km [m] [l]
+- Vad kostar skolskjutsen på Fjällvägen per elev och läsår, i tkr? | 410,5 tkr / 60,8 tkr / *45,6 tkr / 22,8 tkr [m] [l]
+- Bussbolaget går med på att sänka ersättningen med 6 %. Hur mycket sparar kommunen då per läsår på Norra slingan och Södra slingan tillsammans, i tkr? | 27,6 tkr / *55,2 tkr / 864,4 tkr / 49,1 tkr [m] [l]
+- Hur många km körs per elev och skoldag på Västra byarna? | 1,5 km / 1,7 km / 0,3 km / *3,0 km [m] [l]
+## avancerad na-15-kundtjanst-arenden bar | Kundtjänstens ärenden | Diagrammet visar hur många ärenden en kundtjänst tog emot per kanal i september. Kundtjänsten hade 14 handläggare på heltid, och var och en arbetade 21 dagar under månaden. Ett telefonärende tar i genomsnitt 7 minuter att hantera och ett e-postärende 11 minuter. En timme har 60 minuter.
+C Ärenden per kanal i september Telefon=6840, E-post=3920, Chatt=2760, Formulär=1180, Brev=140 [] 
+- Hur många timmar lade kundtjänsten sammanlagt på telefonärenden i september? | 47 880 timmar / 1 254 timmar / *798 timmar / 457 timmar [m] [l]
+- Hur många telefon- och e-postärenden tog en handläggare i genomsnitt emot per arbetsdag? | *36,6 ärenden / 768,6 ärenden / 32,7 ärenden / 25,6 ärenden [m] [l]
+- Hur många procent fler ärenden kom via e-post än via chatt? | 29,6 % / 142,0 % / 232,2 % / *42,0 % [m] [l]
+- Hur många arbetsdagar om 8 timmar motsvarar tiden för septembers e-postärenden? | 718,7 dagar / *89,8 dagar / 57,2 dagar / 6,4 dagar [m] [l]
+## avancerad na-16-energieffektivisering bar | Energieffektivisering | En bostadsrättsförening har genomfört fem energiåtgärder. Diagrammet visar den beräknade besparingen per år för varje åtgärd, i MWh. 1 MWh är 1 000 kWh, och föreningen betalar 1,25 kr per kWh. Tilläggsisoleringen kostade 1,4 mkr, de nya fönstren 2,1 mkr och värmeåtervinningen 0,9 mkr att genomföra.
+C Beräknad besparing per år Tilläggsisolering=86, Nya fönster=64, Värmeåtervinning=118, Solceller=48, Smarta termostater=23 [MWh] 
+- Hur många kr per år sparar föreningen på värmeåtervinningen? | 94 400 kr / *147 500 kr / 80 000 kr / 107 500 kr [m] [l]
+- Hur många år tar det innan besparingen från tilläggsisoleringen har betalat investeringen? | 16,3 år / 8,4 år / 7,7 år / *13,0 år [m] [l]
+- Hur stor andel av den sammanlagda besparingen från tilläggsisolering, nya fönster och värmeåtervinning står värmeåtervinningen för? | *44,0 % / 78,7 % / 37,3 % / 227,1 % [m] [l]
+- Föreningen räknar med att elpriset stiger till 1,40 kr per kWh. Hur många kr mer per år sparar då de nya fönstren? | 89 600 kr / 12 900 kr / *9 600 kr / 80 000 kr [m] [l]
+## avancerad na-01-kommunbudget tabell | Kommunens driftbudget | Tabellen visar driftbudget och utfall för 2025 samt beslutad budget för 2026 för fem förvaltningar i en kommun. Alla belopp anges i tkr (tusen kronor). 1 000 tkr är 1 mkr.
+T Driftbudget och utfall per förvaltning, tkr: Förvaltning;Budget 2025 (tkr);Utfall 2025 (tkr);Budget 2026 (tkr);Antal anställda / Barn och utbildning;842 600;861 300;874 900;1 120 / Vård och omsorg;694 200;712 800;731 500;980 / Samhällsbyggnad;118 400;109 700;124 300;160 / Kultur och fritid;46 800;47 900;48 200;85 / Kommunledning;72 500;70 100;75 600;120
+- Hur många mkr översteg utfallet budgeten 2025 sammanlagt för Barn och utbildning och Vård och omsorg? | 18,7 mkr / 69,6 mkr / *37,3 mkr / 27,4 mkr [m] [l]
+- Med hur många procent ökar budgeten för Samhällsbyggnad från 2025 till 2026? | *5,0 % / 4,7 % / 13,3 % / 105,0 % [m] [l]
+- Kommunledningens budget för 2026 fördelas jämnt över årets 12 månader. Hur många mkr är det per månad? | 6,0 mkr / *6,3 mkr / 75,6 mkr / 5,8 mkr [m] [l]
+- Hur stor andel av den sammanlagda budgeten 2025 för Barn och utbildning och Vård och omsorg gick till Vård och omsorg? | 82,4 % / 54,8 % / 7,7 % / *45,2 % [m] [l]
+## avancerad na-02-lagersvinn tabell | Lagersaldo och svinn | Tabellen visar ett grossistlagers rörelser för fem artiklar under ett år. Bokfört saldo är ingående saldo plus inleverans minus utleverans. Svinnet är skillnaden mellan bokfört saldo och det saldo som räknades fram vid inventeringen, mätt i antal.
+T Lagerrörelser och inventering per artikel: Artikel;Ingående saldo (st);Inleverans (st);Utleverans (st);Inventerat saldo (st);Styckpris (kr) / Skruv, låda;1 240;3 600;3 980;812;85 / Kabel, rulle;410;900;1 020;276;640 / Lampa;2 150;4 800;5 230;1 662;120 / Handske, par;3 600;7 200;8 450;2 268;45 / Verktygslåda;95;140;150;81;1 450
+- Hur stort var svinnet för Lampa i procent av det bokförda saldot? | 2,7 % / *3,4 % / 22,7 % / 4,8 % [m] [l]
+- Hur mycket var svinnet för Handske, par värt i tkr, räknat med styckpriset? | *3,7 tkr / 36,9 tkr / 4,1 tkr / 102,1 tkr [m] [l]
+- Hur många procent av utleveransen av Kabel, rulle motsvarar svinnet? | 4,8 % / 5,1 % / 1,1 % / *1,4 % [m] [l]
+- Leverantören räknar med ett normalt svinn för Lampa på 0,5 % av inleveransen. Hur många lampor, i antal, översteg det faktiska svinnet den normala nivån? | 24 st / 32 st / *34 st / 58 st [m] [l]
+## avancerad na-03-personalomsattning bar | Personalomsättning per avdelning | Diagrammet visar personalomsättningen 2025 i procent för fem avdelningar i ett företag, alltså hur stor andel av medelantalet anställda som slutade under året. Medelantalet anställda var 140 på kundtjänst, 85 på lager, 25 på ekonomi och 60 på försäljning. Svaren om personer anges i antal.
+C Personalomsättning 2025 per avdelning Kundtjänst=18.5, Lager=12.4, Ekonomi=6.4, IT=9.5, Försäljning=15.2 [%] 
+- Hur många fler personer slutade på kundtjänst än på lager under 2025? Avrunda till heltal. | *15 personer / 26 personer / 24 personer / 9 personer [m] [l]
+- Hur många personer slutade sammanlagt på ekonomi och försäljning under 2025? Avrunda till heltal. | 12 personer / 22 personer / *11 personer / 18 personer [m] [l]
+- Vad blir den sammanlagda personalomsättningen i procent för kundtjänst och lager tillsammans? | 26,0 % / *16,2 % / 17,5 % / 30,9 % [m] [l]
+- Hur många procentenheter högre var personalomsättningen på kundtjänst än på ekonomi? | 2,9 procentenheter / 6,1 procentenheter / 189,1 procentenheter / *12,1 procentenheter [m] [l]
+## avancerad na-04-elforbrukning line | Elförbrukning per kvartal | Diagrammet visar elförbrukningen i en kontorsfastighet per kvartal under två år, mätt i MWh. 1 MWh är 1 000 kWh. Elpriset inklusive nätavgift var i genomsnitt 1,45 kr per kWh under 2025.
+C Elförbrukning per kvartal K1 2024=412, K2 2024=298, K3 2024=236, K4 2024=384, K1 2025=398, K2 2025=281, K3 2025=224, K4 2025=373 [MWh] 
+- Hur stor var den genomsnittliga elförbrukningen per kvartal under år 2025? | 1 276 MWh / *319 MWh / 106 MWh / 301 MWh [m] [l]
+- Med hur många procent minskade elförbrukningen från K1 2025 till K3 2025? | 77,7 % / 29,4 % / *43,7 % / 56,3 % [m] [l]
+- Vad kostade elen för K4 2025, i mkr, räknat med genomsnittspriset per kWh? | 5,41 mkr / 0,56 mkr / 0,26 mkr / *0,54 mkr [m] [l]
+- Fastighetsägaren vill att förbrukningen för hela år 2026 ska bli 6 % lägre än för år 2025. Hur stor får förbrukningen då vara i genomsnitt per kvartal? Avrunda till hela MWh. | *300 MWh / 1 199 MWh / 313 MWh / 338 MWh [m] [l]
+## avancerad na-05-biljettintakter tabell | Biljettintäkter per linje | Tabellen visar resor och biljettintäkter för fem busslinjer i en region. Resorna anges i tusental och intäkterna i tkr (tusen kronor).
+T Resor och biljettintäkter per linje: Linje;Resor 2025 (tusental);Intäkt 2025 (tkr);Intäkt 2024 (tkr);Turer per vardag / Linje 1;2 840;31 240;29 860;96 / Linje 4;1 620;18 470;18 910;64 / Linje 7;960;10 080;9 420;40 / Linje 12;410;4 510;4 130;22 / Linje 15;1 150;12 880;12 200;48
+- Hur stor var den genomsnittliga biljettintäkten per resa på linje 7 under 2025, i kr? | *10,50 kr / 11,00 kr / 9,81 kr / 11,40 kr [m] [l]
+- Hur många mkr ökade de sammanlagda biljettintäkterna för linje 7 och linje 12 från 2024 till 2025? | 10,40 mkr / *1,04 mkr / 1,34 mkr / 0,66 mkr [m] [l]
+- Med hur många procent minskade biljettintäkten för linje 4 från 2024 till 2025? | 2,4 % / 4,6 % / *2,3 % / 97,7 % [m] [l]
+- Hur stor andel av de fem linjernas sammanlagda biljettintäkter 2025 kom från linje 1? | 23,9 % / 68,0 % / 48,6 % / *40,5 % [m] [l]
+## avancerad na-06-byggkostnader tabell | Byggprojektets kostnader mot plan | Tabellen visar budget, utfall hittills och prognos för slutkostnaden i ett skolbygge, fördelat på fyra entreprenader och projektledning. Beloppen anges i tkr. Kolumnen Färdigställt visar hur stor del av arbetet som är utfört.
+T Kostnader mot plan per post, tkr: Post;Budget (tkr);Utfall hittills (tkr);Prognos slutkostnad (tkr);Färdigställt (%) / Mark och grund;4 850;5 120;5 120;100 / Stomme;12 600;9 380;13 240;70 / Installationer;8 400;3 150;8 820;35 / Ytskikt;5 200;860;5 050;15 / Projektledning;2 950;1 840;3 260;55
+- Med hur många mkr beräknas de fyra entreprenaderna (mark och grund, stomme, installationer, ytskikt) sammanlagt överskrida budgeten enligt prognosen? | 11,80 mkr / *1,18 mkr / 12,54 mkr / 1,49 mkr [m] [l]
+- Hur många procent över budget ligger prognosen för Stomme? | *5,1 % / 4,8 % / 25,6 % / 105,1 % [m] [l]
+- Utfallet hittills för Stomme motsvarar den andel av arbetet som är färdigställd. Vad blir slutkostnaden för Stomme i mkr om kostnaden fortsätter i samma takt? | 6,6 mkr / 134,0 mkr / *13,4 mkr / 9,4 mkr [m] [l]
+- Hur stor del av den sammanlagda budgeten för de fyra entreprenaderna har förbrukats hittills, i procent? | 57,4 % / 40,4 % / 83,1 % / *59,6 % [m] [l]
+## avancerad na-07-atervinning bar | Återvinningsgrad per fraktion | Diagrammet visar hur stor andel av det insamlade avfallet i en kommun som gick till materialåtervinning 2025, per fraktion. Den insamlade mängden var 1 240 ton papper, 860 ton glas, 310 ton metall, 720 ton plast och 2 150 ton matavfall. Kommunen har 48 000 invånare. 1 ton är 1 000 kg.
+C Återvinningsgrad 2025 per fraktion Papper=86, Glas=92, Metall=78, Plast=41, Matavfall=63, Trä=70 [%] 
+- Hur många ton av den insamlade plasten gick inte till materialåtervinning? Avrunda till hela ton. | *425 ton / 295 ton / 68 ton / 679 ton [m] [l]
+- Hur många kg glas materialåtervanns per invånare under 2025? | 1,6 kg / 17,9 kg / *16,5 kg / 22,2 kg [m] [l]
+- Vad blir den sammanlagda återvinningsgraden för papper och matavfall tillsammans, viktad efter insamlad mängd? | 74,5 % / *71,4 % / 88,5 % / 45,9 % [m] [l]
+- Hur många procentenheter högre var återvinningsgraden för metall än för plast? | 90 procentenheter / 22 procentenheter / 2 procentenheter / *37 procentenheter [m] [l]
+## avancerad na-08-sjukfranvaro tabell | Sjukfrånvaro per månad | Tabellen visar sjukfrånvaron i ett företag under första halvåret. Sjukfrånvaron anges i procent av den planerade arbetstiden, och korttidsfrånvaro är den del som gäller sjukfall kortare än 15 dagar. Räkna med 21 arbetsdagar per anställd och månad.
+T Sjukfrånvaro per månad, januari till juni: Månad;Anställda;Sjukfrånvaro (%);Varav korttid (%);Sjuklönekostnad (tkr) / Januari;240;6,2;3,8;412 / Februari;238;7,4;4,6;486 / Mars;242;5,8;3,1;391 / April;245;4,9;2,4;335 / Maj;250;4,1;1,9;288 / Juni;256;3,6;1,5;247
+- Hur många arbetsdagar gick förlorade på grund av sjukfrånvaro i februari? Avrunda till hela dagar. | 230 dagar / 312 dagar / *370 dagar / 18 dagar [m] [l]
+- Hur stor andel av sjukfrånvaron i april var annan frånvaro än korttidsfrånvaro? | *51,0 % / 49,0 % / 104,2 % / 2,5 % [m] [l]
+- Med hur många procent minskade antalet förlorade arbetsdagar från januari till juni? | 2,6 % / 41,9 % / 61,5 % / *38,1 % [m] [l]
+- Hur många fler anställda var i genomsnitt korttidsfrånvarande en arbetsdag i februari än i maj? | 7,4 personer / *6,2 personer / 2,7 personer / 4,4 personer [m] [l]
+## avancerad na-17-ambulansuppdrag tabell | Ambulansens uppdrag per station | Tabellen visar ambulansverksamheten i en region under ett år med fyra stationer. Medeltiden är tiden från larm till att ambulansen är ledig igen. Responstiden är tiden från larm till att ambulansen är på plats. En ambulanstimme kostar regionen 2 850 kr. 1 timme är 60 minuter, och 1 mkr är 1 000 000 kr. Året räknas som 52 veckor.
+T Uppdrag under året per station: Station;Uppdrag;Varav prio 1;Medeltid per uppdrag (min);Medianrespons prio 1 (min);Ambulanser / Norrby;6 240;1 810;74;11;4 / Åstad;4 380;1 150;96;17;3 / Kustvik;2 910;640;118;23;2 / Centrala;9 860;3 420;57;9;6
+- Vad kostade Åstads uppdrag regionen under året, räknat i ambulanstimmar? Svara i mkr. | 12,5 mkr / 16,3 mkr / 1 198,4 mkr / *20,0 mkr [m] [l]
+- Hur många procent av alla uppdrag i regionen var prio 1? | 28,0 % / 34,7 % / *30,0 % / 42,9 % [m] [l]
+- Hur många uppdrag gjorde varje ambulans i Kustvik i genomsnitt per vecka? | *28,0 uppdrag / 56,0 uppdrag / 31,6 uppdrag / 6,2 uppdrag [m] [l]
+- Hur många procent längre var medeltiden per uppdrag i Kustvik än i Centrala? | 52 % / 207 % / 156 % / *107 % [m] [l]
+## avancerad na-18-vattenforbrukning tabell | Vattenförbrukning per område | Tabellen visar vattenförbrukningen i fyra delar av en kommun. Förbrukningen anges i kubikmeter, och 1 kubikmeter är 1 000 liter. År 2025 hade 365 dagar. Kommunens taxa är 32 kr per kubikmeter, och 1 mkr är 1 000 000 kr.
+T Vattenförbrukning per område: Område;Invånare;Hushåll;Förbrukning 2024 (kubikmeter);Förbrukning 2025 (kubikmeter);Ledningsnät (km) / Strandby;8 400;3 900;486 000;471 000;62 / Bergsäng;12 200;5 300;742 000;812 000;88 / Gamla stan;5 200;3 100;298 000;305 000;41 / Mossen;3 900;1 600;251 000;247 000;57
+- Hur många liter vatten förbrukade en invånare i Bergsäng i genomsnitt per dag under 2025? | 420 liter / 167 liter / 66 557 liter / *182 liter [m] [l]
+- Med hur många procent ökade förbrukningen i Bergsäng från 2024 till 2025? | *9,4 % / 8,6 % / 2,3 % / 109,4 % [m] [l]
+- Hur stora var kommunens vattenintäkter från Gamla stan och Mossen sammanlagt 2025, i mkr? | 9,8 mkr / 24,8 mkr / *17,7 mkr / 17 664,0 mkr [m] [l]
+- Hur mycket betalade ett hushåll i Gamla stan i genomsnitt för vattnet under 2025? | 3 076 kr / 1 877 kr / 3 865 kr / *3 148 kr [m] [l]
+## avancerad na-19-vuxenutbildning tabell | Yrkesutbildningar inom vuxenutbildningen | Tabellen visar fyra yrkesutbildningar inom kommunens vuxenutbildning under ett läsår. Andelen godkända avser de som påbörjade utbildningen. Kostnaden anges i tkr per utbildningsplats för hela läsåret. Kommunen betalar för alla platser, även de som inte fylls. 1 mkr är 1 000 tkr.
+T Yrkesutbildningar under läsåret: Utbildning;Platser;Sökande;Påbörjade;Godkända (%);Kostnad per plats (tkr);Veckor / Undersköterska;60;214;55;80;86;40 / Barnskötare;32;96;30;70;64;34 / Lagerlogistik;28;61;25;76;72;20 / Elektriker;20;118;20;85;148;60
+- Hur många deltagare blev godkända på de fyra utbildningarna sammanlagt? Räkna om procenten till antal personer. | 109 personer / *101 personer / 130 personer / 311 personer [m] [l]
+- Vad kostade utbildningsplatserna för undersköterskor och elektriker sammanlagt, i mkr? | *8,1 mkr / 7,2 mkr / 7,7 mkr / 8 120,0 mkr [m] [l]
+- Räkna i sökande per plats. Hur många procent fler sökande per plats hade elektrikerutbildningen än barnskötarutbildningen? | 23 % / 84 % / 49 % / *97 % [m] [l]
+- Hur mycket kostade varje godkänd undersköterska i genomsnitt, i tkr? | *117 tkr / 94 tkr / 86 tkr / 98 tkr [m] [l]
+## avancerad na-20-hamnens-containrar bar | Hamnens containrar | Diagrammet visar hur många containrar som lastades och lossades vid hamnens tre kajer under 2024 och 2025. Värdena anges i tusental containrar. Hamnen har öppet 360 dagar per år och tar ut en avgift på 1 360 kr per container. 1 mkr är 1 000 000 kr.
+C Containrar per kaj och år (tusental) Norr 2024=46, Norr 2025=52, Syd 2024=38, Syd 2025=35, Väst 2024=21, Väst 2025=27 [] 
+- Hur mycket fick hamnen i avgifter för containrarna vid kaj Norr under 2025, i mkr? | 70 720,0 mkr / 62,6 mkr / 47,6 mkr / *70,7 mkr [m] [l]
+- Med hur många procent ökade antalet containrar vid kaj Väst från 2024 till 2025? | 22,2 % / *28,6 % / 128,6 % / 13,0 % [m] [l]
+- Hur många containrar hanterade hamnen i genomsnitt per öppetdag under 2025, alla tre kajer? | 292 containrar / *317 containrar / 114 000 containrar / 219 containrar [m] [l]
+- Hur många procent av hamnens containrar under 2025 hanterades vid kaj Norr? | 83,9 % / *45,6 % / 43,8 % / 30,7 % [m] [l]
+## avancerad na-21-lonerevision tabell | Årets lönerevision | Tabellen visar resultatet av årets lönerevision i en region för fyra yrkesgrupper. Lönerna är månadslöner i kr före skatt. Arbetsgivaren betalar dessutom sociala avgifter på 31,42 % av lönen. Ett år har 12 månadslöner, och 1 mkr är 1 000 000 kr.
+T Medellön före och efter revisionen: Yrkesgrupp;Anställda;Medellön före (kr);Medellön efter (kr);Sjukfrånvaro (%) / Undersköterskor;420;31 800;32 900;7,4 / Sjuksköterskor;260;42 600;44 300;5,1 / Läkare;85;78 400;80 900;3,2 / Administratörer;140;33 500;34 500;4,6
+- Med hur många procent höjdes medellönen för sjuksköterskor? | 3,5 % / 104,0 % / *4,0 % / 3,8 % [m] [l]
+- Hur mycket ökade regionens lönekostnad för undersköterskor under ett år, sociala avgifter inräknade? Svara i mkr. | 5,5 mkr / *7,3 mkr / 0,6 mkr / 1,7 mkr [m] [l]
+- Hur många procent högre var läkarnas medellön än undersköterskornas efter revisionen? | *146 % / 83 % / 246 % / 59 % [m] [l]
+- Vad blev medellönen efter revisionen för alla anställda i de fyra yrkesgrupperna tillsammans? | 36 788 kr / *40 931 kr / 39 543 kr / 48 150 kr [m] [l]
+## avancerad na-22-influensavaccin line | Influensavaccinationer per månad | Diagrammet visar hur många influensavaccinationer en vårdcentral gav per månad under två säsonger. Av alla vaccinationer gick 70 % till patienter som är 65 år eller äldre, och vårdcentralen har 4 700 listade patienter i den åldern. En vaccination tar 8 minuter för sjuksköterskan, och 1 timme är 60 minuter. Regionen betalar vårdcentralen 310 kr per vaccination. 1 tkr är 1 000 kr.
+C Influensavaccinationer per månad Okt 2024=920, Nov 2024=640, Dec 2024=330, Jan 2025=120, Okt 2025=980, Nov 2025=710, Dec 2025=290, Jan 2026=140 [] 
+- Hur många procent av de listade patienterna som är 65 år eller äldre vaccinerades under säsongen oktober 2025 till januari 2026? | *31,6 % / 45,1 % / 29,9 % / 29,5 % [m] [l]
+- Med hur många procent fler vaccinationer gav vårdcentralen i november 2025 än i november 2024? | 110,9 % / 6,5 % / *10,9 % / 9,9 % [m] [l]
+- Hur många timmar lade sjuksköterskorna på vaccinationer i oktober 2025? | 7 840 timmar / *131 timmar / 123 timmar / 95 timmar [m] [l]
+- Hur mycket betalade regionen för vaccinationerna från oktober till december 2024, i tkr? | 613,8 tkr / 585 900,0 tkr / 623,1 tkr / *585,9 tkr [m] [l]
+## avancerad na-23-skadearenden bar | Försäkringsbolagets skadeärenden | Diagrammet visar hur många skadeärenden ett regionalt försäkringsbolag hanterade per skadetyp under 2024 och 2025. Den genomsnittliga ersättningen per ärende 2025 var 47 tkr för vattenskada, 28 tkr för inbrott, 212 tkr för brand och 19 tkr för storm. 1 mkr är 1 000 tkr. En handläggare på heltid hanterar i genomsnitt 160 ärenden per år.
+C Skadeärenden per typ och år Vattenskada 2024=840, Vattenskada 2025=910, Inbrott 2024=360, Inbrott 2025=310, Brand 2024=95, Brand 2025=110, Storm 2024=420, Storm 2025=180 [] 
+- Hur mycket betalade bolaget i ersättning för vattenskador under 2025, i mkr? | 42 770,0 mkr / 8,7 mkr / *42,8 mkr / 39,5 mkr [m] [l]
+- Hur många procent av bolagets samlade ersättning under 2025 gick till brandskador? | *29,8 % / 25,8 % / 7,3 % / 42,5 % [m] [l]
+- Med hur många procent minskade antalet inbrottsärenden från 2024 till 2025? | 86,1 % / 16,1 % / 15,8 % / *13,9 % [m] [l]
+- Hur många heltidstjänster som handläggare krävdes för alla skadeärenden under 2025? | *9,4 heltidstjänster / 7,5 heltidstjänster / 8,3 heltidstjänster / 10,7 heltidstjänster [m] [l]
+## avancerad na-24-gatubelaggning tabell | Ny beläggning på kommunens gator | Tabellen visar kommunens plan för ny asfalt på fyra typer av gator under nästa år. Bredden är den genomsnittliga körbanebredden i meter, och priset anges i kr per kvadratmeter ny asfalt. 1 km är 1 000 meter, och 1 mkr är 1 000 000 kr.
+T Plan för ny beläggning: Gatutyp;Gatunät (km);Planerad beläggning (km);Bredd (m);Pris (kr per kvm);Klagomål förra året / Huvudgator;46;6,4;9,5;285;212 / Lokalgator;138;11,2;6,0;240;341 / Gång och cykel;92;8,5;3,5;195;128 / Industrigator;24;2,6;7,5;310;47
+- Vad kostar den planerade beläggningen av huvudgatorna, i mkr? | 124,5 mkr / 1,8 mkr / *17,3 mkr / 17 328,0 mkr [m] [l]
+- Hur många procent av lokalgatornas gatunät får ny beläggning? | 13,9 % / *8,1 % / 0,1 % / 8,8 % [m] [l]
+- Hur många procent av den totala ytan ny asfalt nästa år hamnar på lokalgator? | 61,1 % / 46,0 % / *37,9 % / 34,3 % [m] [l]
+- Vad kostar hela beläggningsplanen för nästa år, i mkr? | 45 302,3 mkr / 39,3 mkr / *45,3 mkr / 441,9 mkr [m] [l]
+## expert numexp-p01 tabell | Nuvärdesanalys av investeringsprojekt | Ett bolag överväger en investering på 900 tkr i ny produktionsutrustning. Kalkylränta (avkastningskrav) är 10 procent per år. Tabellen visar prognostiserade nettokassaflöden samt tillhörande diskonteringsfaktorer. Nuvärdet av ett kassaflöde beräknas som kassaflöde gånger diskonteringsfaktor. Nettonuvärde (NPV) är summan av nuvärdena minus grundinvesteringen.
+T Nettokassaflöden och diskonteringsfaktorer vid 10 procent kalkylränta (tkr): År;Nettokassaflöde (tkr);Diskonteringsfaktor / 1;300;0,9091 / 2;400;0,8264 / 3;500;0,7513
+- Vad är nuvärdet av kassaflödet i år 2? | *Cirka 330,6 tkr / Cirka 363,6 tkr / Cirka 400,0 tkr / Cirka 300,5 tkr [l]
+- Vad blir det totala nuvärdet av de tre årens kassaflöden (före grundinvesteringen)? | *Cirka 979 tkr / Cirka 1 200 tkr / Cirka 900 tkr / Cirka 1 091 tkr [l]
+- Vad blir investeringens nettonuvärde (NPV)? | *Cirka +79 tkr / Cirka +300 tkr / Cirka −21 tkr / Cirka +191 tkr [l]
+- Om grundinvesteringen i stället hade varit 1 000 tkr, vad gäller då för projektet? | *NPV blir negativt (cirka −21 tkr) och projektet bör avvisas / NPV blir cirka +79 tkr och projektet bör genomföras / NPV blir cirka +200 tkr och projektet bör genomföras / NPV blir exakt 0 och projektet är neutralt [l]
+## expert numexp-p02 tabell | Täckningsbidrag och nollpunkt under bivillkor | En tillverkare säljer en produkt och vill analysera lönsamheten. Täckningsbidrag per enhet (TB) är försäljningspris minus rörlig kostnad per enhet. Nollpunkten (break-even) i antal enheter är fasta kostnader delat med TB per enhet. Täckningsgraden (TB-marginalen) är TB per enhet delat med försäljningspriset. Företagets produktionskapacitet är 7 000 enheter per år.
+T Kostnads- och prisdata per år: Post;Värde / Försäljningspris per enhet;260 kr / Rörlig kostnad per enhet;152 kr / Fasta kostnader per år;486 000 kr / Produktionskapacitet;7 000 enheter
+- Hur många enheter måste säljas för att nå nollpunkten? | *4 500 enheter / 3 197 enheter / 1 869 enheter / 6 000 enheter [l]
+- Ägaren kräver ett resultat (vinst) på 270 000 kr per år. Hur många enheter måste säljas vid priset 260 kr för att nå det resultatkravet? | *7 000 enheter / 4 500 enheter / 2 500 enheter / 7 560 enheter [l]
+- Bolaget överväger att sänka priset till 233 kr för att öka volymen. Vid oförändrade fasta kostnader och rörlig kostnad, hur många enheter krävs då för nollpunkt? | *6 000 enheter / 4 500 enheter / 5 333 enheter / 7 000 enheter [l]
+- Hur förändras täckningsgraden (TB-marginalen) när priset sänks från 260 kr till 233 kr, med rörlig kostnad 152 kr i båda fallen? | *Den minskar med cirka 6,8 procentenheter / Den minskar med cirka 6,8 procent / Den minskar med cirka 16 procentenheter / Den minskar med cirka 27 procentenheter [l]
+## expert numexp-p03 tabell | Diskonterad återbetalningstid | Ett företag investerar 1 000 tkr i ett projekt som väntas ge 400 tkr i nettokassaflöde varje år. Kalkylränta är 8 procent. Diskonterad återbetalningstid är den tidpunkt då summan av de diskonterade (nuvärdesberäknade) kassaflödena når upp till grundinvesteringen. Tabellen visar nuvärdet och det ackumulerade nuvärdet per år.
+T Diskonterade kassaflöden vid 8 procent (tkr): År;Nuvärde av kassaflöde (tkr);Ackumulerat nuvärde (tkr) / 1;370,37;370,37 / 2;342,94;713,31 / 3;317,53;1 030,84 / 4;294,01;1 324,85
+- Vad är nuvärdet av kassaflödet i år 1? | *Cirka 370,4 tkr / Cirka 432,0 tkr / Cirka 400,0 tkr / Cirka 342,9 tkr [l]
+- Hur stort belopp av investeringen återstår att täcka efter slutet av år 2? | *Cirka 286,7 tkr / Cirka 200,0 tkr / Cirka 317,5 tkr / Cirka 629,6 tkr [l]
+- Vad blir den diskonterade återbetalningstiden (avrundat)? | *Cirka 2,9 år / Cirka 2,5 år / Cirka 3,2 år / Cirka 2,0 år [l]
+- Hur mycket längre blir den diskonterade återbetalningstiden jämfört med den enkla (odiskonterade) återbetalningstiden? | *Cirka 0,4 år längre / Cirka 0,9 år längre / Lika lång, ingen skillnad / Cirka 1,4 år längre [l]
+## expert numexp-p04 tabell | Internränta och lönsamhetströskel | Ett företag utvärderar en investering på 1 000 tkr som ger nettokassaflödet 600 tkr i vart och ett av två år. Internräntan (IRR) är den kalkylränta där nettonuvärdet (NPV) blir exakt noll. Om IRR överstiger avkastningskravet är projektet lönsamt. Tabellen visar NPV beräknat vid tre olika kalkylräntor.
+T NPV vid olika kalkylräntor (tkr): Kalkylränta;NPV (tkr) / 10 %;+41,3 / 13 %;+0,9 / 15 %;−24,6
+- Verifiera NPV vid 10 procent. Vad blir nettonuvärdet? | *Cirka +41 tkr / Cirka +200 tkr / Cirka +91 tkr / Cirka −41 tkr [l]
+- Utifrån tabellen, var ligger projektets internränta (IRR) ungefär? | *Strax över 13 procent / Exakt 15 procent / Cirka 10 procent / Cirka 20 procent [l]
+- Med linjär interpolation mellan 13 procent (+0,9) och 15 procent (−24,6), vad blir den uppskattade internräntan? | *Cirka 13,1 procent / Cirka 14,0 procent / Cirka 13,9 procent / Cirka 13,5 procent [l]
+- Företagets avkastningskrav är 12 procent. Vad är slutsatsen om projektet? | *Projektet är lönsamt eftersom IRR (cirka 13 procent) överstiger avkastningskravet 12 procent / Projektet bör avvisas eftersom IRR är lägre än avkastningskravet / Projektet är exakt neutralt eftersom IRR är lika med avkastningskravet / Det går inte att avgöra utan att veta de fasta kostnaderna [l]
+## expert numexp-p05 text | Produktionsmix med flera bivillkor | En verkstad tillverkar två produkter, Standard och Pro. Standard ger 400 kr i täckningsbidrag per enhet, Pro ger 700 kr. Varje Standard kräver 2 kg råmaterial och 3 timmar montering. Varje Pro kräver 5 kg råmaterial och 4 timmar montering. Under veckan finns 100 kg råmaterial och 96 monteringstimmar tillgängligt. Marknaden tar dessutom som mest emot 15 Pro per vecka. Verkstadschefen vill hitta den mix som maximerar veckans totala täckningsbidrag och förstå vilka bivillkor som verkligen begränsar resultatet.
+- Vilket är det högsta totala täckningsbidraget verkstaden kan nå per vecka? | 12 800 kr / *15 300 kr / 15 500 kr / 16 100 kr [l]
+- I den optimala mixen (12 Standard, 15 Pro) — hur mycket råmaterial blir oanvänt? | 0 kg, materialet är fullt utnyttjat / *1 kg / 4 kg / 9 kg [l]
+- Om verkstaden lägger till 12 monteringstimmar (totalt 108 h) men allt annat är oförändrat, hur mycket ökar det maximala täckningsbidraget? | Det ökar med 200 kr / Det ökar med 500 kr / *Det ökar med 1 100 kr / Det ökar inte alls [l]
+- Anta att efterfrågetaket på Pro tas bort helt (övriga bivillkor kvar) och att planen gäller som genomsnitt per vecka över en längre period, så att delar av enheter är tillåtna. Vilket blir ungefär det nya maximala täckningsbidraget per vecka? | Cirka 15 300 kr / *Cirka 15 371 kr / Cirka 15 500 kr / Cirka 16 100 kr [l]
+## expert numexp-p06 tabell | Känslighetsanalys av rörelseresultat | Ett tillverkande bolag budgeterar nästa år utifrån ett basscenario. Controllern vill veta vilken variabel resultatet är känsligast för, så att man kan rikta riskhanteringen rätt. Tabellen visar basantagandena. Rörelseresultatet beräknas som volym × (pris − rörlig kostnad per enhet) − fasta kostnader. I basläget blir det 10 000 × (250 − 150) − 600 000 = 400 000 kr.
+T Basscenario nästa år: Variabel;Basvärde / Volym (enheter);10 000 / Pris per enhet;250 kr / Rörlig kostnad per enhet;150 kr / Fasta kostnader;600 000 kr
+- Om endast EN variabel försämras med 10 procent, vilken slår hårdast mot rörelseresultatet? | *Ett 10 % lägre pris / En 10 % lägre volym / En 10 % högre rörlig kostnad per enhet / En 10 % högre fast kostnad [l]
+- Hur mycket sjunker rörelseresultatet i procent om den rörliga kostnaden per enhet stiger 10 procent (allt annat lika)? | Cirka 15 % / Cirka 25 % / *Cirka 37,5 % / Cirka 62,5 % [l]
+- Rangordna variablerna efter hur mycket en förändring på ±10 % påverkar resultatet, från störst till minst påverkan. | *Pris, rörlig kostnad, volym, fast kostnad / Volym, pris, rörlig kostnad, fast kostnad / Pris, volym, rörlig kostnad, fast kostnad / Rörlig kostnad, pris, fast kostnad, volym [l]
+- Med övriga basvärden oförändrade, hur mycket kan priset som mest falla (i procent) innan rörelseresultatet blir noll? | *Cirka 16 % / Cirka 20 % / Cirka 24 % / Cirka 40 % [l]
+## expert numexp-p07 tabell | Fördelning av gemensamma omkostnader | En koncern ska fördela 1 800 000 kr i gemensamma omkostnader på tre avdelningar (A, B och C). Idag fördelas allt efter antal anställda, men ekonomichefen överväger att istället fördela efter maskintimmar, som speglar resursförbrukningen bättre. Tabellen visar underlaget. Vid fördelning efter antal anställda används totalt 80 anställda; efter maskintimmar används totalt 8 000 timmar.
+T Fördelningsunderlag per avdelning: Avdelning;Antal anställda;Maskintimmar / A;24;3 000 / B;40;1 000 / C;16;4 000
+- Hur stora omkostnader fördelas till avdelning B om fördelningen sker efter antal anställda? | 540 000 kr / 720 000 kr / *900 000 kr / 225 000 kr [l]
+- Med hur många procentenheter förändras avdelning C:s andel av omkostnaderna om man byter från fördelning efter anställda till fördelning efter maskintimmar? | *Ökar med 30 procentenheter / Ökar med 150 procent / Ökar med 30 procent / Ökar med 50 procentenheter [l]
+- Avdelning A tillverkade 13 500 enheter. Hur mycket högre blir den fördelade omkostnaden per enhet om man byter från fördelning efter anställda till fördelning efter maskintimmar? | *10 kr per enhet / 50 kr per enhet / 40 kr per enhet / 5 kr per enhet [l]
+- Koncernen beslutar fördela med en kombinerad nyckel: 60 % av varje avdelnings andel sätts efter maskintimmar och 40 % efter anställda. Vilken omkostnad får då avdelning A? | *621 000 kr / 607 500 kr / 594 000 kr / 675 000 kr [l]
+## expert numexp-p08 text | Prissättning mot målmarginal | Ett bolag lanserar en ny produkt. De fasta kostnaderna är 480 000 kr per år och den rörliga kostnaden är 80 kr per enhet. Bolaget räknar med att sälja 8 000 enheter per år och vill att produkten ska ge en nettomarginal på 20 procent av omsättningen. Produktchefen ska sätta ett pris som når detta mål och förstå hur känsligt målet är för volymen.
+- Vilket pris per enhet krävs för att nå en nettomarginal på 20 procent vid 8 000 sålda enheter? | 168 kr / *175 kr / 180 kr / 200 kr [l]
+- Hur stort blir årets resultat (vinst) vid priset 175 kr och 8 000 enheter? | 224 000 kr / *280 000 kr / 320 000 kr / 360 000 kr [l]
+- Om volymen faller till 6 000 enheter men priset hålls kvar på 175 kr, vad blir då nettomarginalen? | Cirka 5,0 % / *Cirka 8,6 % / Cirka 12,0 % / Cirka 15,0 % [l]
+- Vilket pris krävs för att ändå nå 20 procents nettomarginal om volymen blir 6 000 enheter? | 185 kr / 192 kr / *200 kr / 210 kr [l]
+## expert numexp-p09 text | Real avkastning efter skatt och inflation | En förmögenhetsrådgivare på en svensk kapitalförvaltare utvärderar avkastning för långsiktiga sparare. För att jämföra fonder rättvist räknar hon alltid om nominell avkastning till real avkastning efter skatt. Skatten på kapitalavkastning tas ut på den nominella avkastningen (schablon 30 procent) och appliceras innan inflationen räknas av. Real avkastning beräknas exakt med Fisher-sambandet: (1 + avkastning efter skatt) delat med (1 + inflation), minus 1. En aktiefond gav 9,0 procent nominell avkastning under året medan inflationen var 3,5 procent.
+- Vad blev aktiefondens nominella avkastning efter 30 procent skatt? | *6,3 procent / 2,7 procent / 5,5 procent / 6,8 procent [l]
+- Vad blev aktiefondens reala avkastning efter både skatt och inflation, exakt enligt Fisher? | *Cirka 2,7 procent / Cirka 2,8 procent / Cirka 5,3 procent / Cirka 3,9 procent [l]
+- En räntefond gav 7,5 procent nominellt samma år, men inflationen för dess jämförelseperiod var 2,0 procent. Vad blev dess reala avkastning efter 30 procent skatt? | *Cirka 3,2 procent / Cirka 5,25 procent / Cirka 5,5 procent / Cirka 3,9 procent [l]
+- En kund kräver minst 4,0 procent real avkastning efter skatt vid 3,0 procent inflation och 30 procent skatt. Hur hög nominell avkastning krävs (exakt enligt Fisher)? | *Cirka 10,2 procent / Cirka 7,1 procent / Cirka 7,0 procent / Cirka 9,1 procent [l]
+## expert numexp-p10 tabell | Viktad portföljavkastning och spridning | En investeringskommitté för en svensk pensionsstiftelse granskar fjolårets utfall för sin trefördelade portfölj. Portföljens avkastning beräknas som ett viktat medelvärde av tillgångsslagens avkastning, där vikterna är andelen av kapitalet. Som riskmått använder kommittén den viktade standardavvikelsen kring den viktade avkastningen, alltså roten ur summan av vikt gånger kvadrerad avvikelse från portföljens viktade avkastning.
+T Portföljens tillgångsslag, vikt och avkastning under året: Tillgångsslag;Vikt;Avkastning / Aktier;50 %;11 % / Räntor;30 %;3 % / Fastigheter;20 %;6 %
+- Vad blev portföljens viktade avkastning under året? | *7,6 procent / 6,7 procent / 6,0 procent / 7,0 procent [l]
+- Vad blir portföljens risk mätt som viktad standardavvikelse kring den viktade avkastningen 7,6 procent? Avrunda till en decimal. | *Cirka 3,6 procentenheter / Cirka 12,6 procentenheter / Cirka 8,0 procentenheter / Cirka 4,2 procentenheter [l]
+- Kommittén överväger att ändra vikterna till 60 procent aktier, 25 procent räntor och 15 procent fastigheter (avkastningarna oförändrade). Vad blir den nya viktade avkastningen? | *8,25 procent / 7,60 procent / 6,67 procent / 8,55 procent [l]
+- Kommittén vill att portföljens viktade avkastning ska bli exakt 8,0 procent. Fastigheter behålls på 20 procent (6 procent avkastning) och de återstående 80 procentenheterna fördelas mellan aktier (11 procent) och räntor (3 procent). Hur stor vikt måste aktier ha? | *55 procent / 50 procent / 60 procent / 44 procent [l]
+## expert numexp-p11 bar | Sammansatt tillväxt med taktbyte | Ett svenskt SaaS-bolag redovisar sin omsättningsresa över sex år för en due diligence. Under de tre första åren växte omsättningen med 15 procent per år (sammansatt). Därefter mognade marknaden och de tre följande åren växte omsättningen med 6 procent per år (sammansatt). Startomsättningen år 0 var 40 MSEK. Stapeldiagrammet visar omsättningen vid de tre kontrollpunkterna.
+C Omsättning vid kontrollpunkter År 0=40, År 3=60.8, År 6=72.5 [MSEK] 
+- Vad var omsättningen efter de tre första åren (år 3)? | *Cirka 60,8 MSEK / 58,0 MSEK / Cirka 70,0 MSEK / Cirka 52,9 MSEK [l]
+- Vad var omsättningen efter alla sex åren (år 6)? | *Cirka 72,5 MSEK / Cirka 71,8 MSEK / Cirka 64,5 MSEK / Cirka 68,4 MSEK [l]
+- Vad blev den genomsnittliga årliga tillväxttakten (CAGR) över hela sexårsperioden? | *Cirka 10,4 procent / Cirka 13,5 procent / Cirka 6,0 procent / Cirka 8,9 procent [l]
+- Hur mycket växte omsättningen totalt över de sex åren, uttryckt i procent av startvärdet? | *Cirka 81 procent / Cirka 52 procent / Cirka 42 procent / Cirka 63 procent [l]
+## expert numexp-p12 tabell | Kundnöjdhet: vägt medel och percentiler | En analytiker på en svensk detaljhandelskedja sammanställer kundnöjdhet (NKI på skala 0 till 10) från fem regioner. Eftersom regionerna har olika många svarande beräknas kedjans samlade snitt som ett vägt medelvärde, där varje regions betyg vägs med antalet svarande. För svarstider i kundtjänst (i sekunder) använder analytikern percentiler enligt nearest-rank-metoden på den ordnade datamängden: 45, 52, 58, 61, 67, 70, 74, 79, 83, 90. Föregående år låg det vägda NKI-snittet på 7,55.
+T Kundnöjdhet (NKI) och antal svarande per region: Region;NKI;Antal svarande / Nord;7,8;120 / Syd;8,4;200 / Öst;7,2;90 / Väst;8,0;160 / Mitt;7,6;80
+- Hur många svarande ingår totalt i undersökningen? | *650 / 640 / 130 / 660 [l]
+- Vad blev kedjans vägda genomsnittliga NKI, avrundat till två decimaler? | *Cirka 7,93 / 7,80 / Cirka 7,73 / Cirka 7,92 [l]
+- Med hur många betygsenheter ökade det vägda NKI-snittet jämfört med föregående års 7,55, och vad motsvarar det i relativ förändring? | *Cirka 0,38 betygsenheter, vilket är en ökning på cirka 5,0 procent / Cirka 0,38 betygsenheter, vilket är en ökning på cirka 0,38 procent / Cirka 5,0 betygsenheter, vilket är en ökning på cirka 5,0 procent / Cirka 0,38 betygsenheter, vilket är en ökning på cirka 4,7 procent [l]
+- Vad är medianen respektive 25:e percentilen (nearest-rank) av svarstiderna? | *Median 68,5 sekunder och 25:e percentilen 58 sekunder / Median 67 sekunder och 25:e percentilen 58 sekunder / Median 68,5 sekunder och 25:e percentilen 61 sekunder / Median 70 sekunder och 25:e percentilen 52 sekunder [l]

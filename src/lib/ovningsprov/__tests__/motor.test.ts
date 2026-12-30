@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest'
 import { giltigtSvar, ovningsvy, punkterFor, raknaResultat, rubrikUtanNummer, valjDelar } from '../motor.server'
 import { POOL_V1 as VERBAL_V1, POOL_V2 as VERBAL_V2 } from '@/lib/verbalTestProv/selectProv'
-import { POOL_EXPERT, POOL_V1 as NUM_V1, POOL_V2 as NUM_V2 } from '@/lib/numericalTestProv/selectProv'
+import { POOL_V1 as NUM_V1 } from '@/lib/numericalTestProv/selectProv'
 import { ovningsformat } from '../format'
 
 describe('urvalet', () => {
@@ -19,12 +19,9 @@ describe('urvalet', () => {
     expect(punkterFor('verbal', delar)).toHaveLength(ovningsformat('verbal', null).antal)
   })
 
-  it('numeriskt: fem underlag, två grund, två avancerad och ett expert, 20 frågor', () => {
-    const delar = valjDelar('numerisk', 'seed-b')
-    expect(delar).toHaveLength(5)
-    expect(NUM_V1.some((p) => p.id === delar[0])).toBe(true)
-    expect(NUM_V2.some((p) => p.id === delar[2])).toBe(true)
-    expect(POOL_EXPERT.some((p) => p.id === delar[4])).toBe(true)
+  it('numeriskt: fyra underlag, ett grund, två avancerad och ett expert, 20 frågor', () => {
+    const delar = valjDelar('numerisk', 'seed-b', new Set(), 6)
+    expect(delar.map((id) => id.slice(0, 5))).toEqual(['nm-g-', 'nm-a-', 'nm-a-', 'nm-e-'])
     expect(punkterFor('numerisk', delar)).toHaveLength(ovningsformat('numerisk', null).antal)
   })
 
@@ -104,7 +101,7 @@ describe('resultatet', () => {
 
 describe('klientens form', () => {
   it('inget facit under provet, genomgången först efter avslutet', () => {
-    const delar = valjDelar('numerisk', 'klient')
+    const delar = valjDelar('numerisk', 'klient', new Set(), 6)
     const meta = {
       ovningsprov: 1,
       typ: 'numerisk',
@@ -121,7 +118,7 @@ describe('klientens form', () => {
     }
     const pagar = ovningsvy({ id: 's', test_type: 'numerisk-general', meta, answers: [], created_at: '2026-10-11T10:00:00Z', completed_at: null })!
     const json = JSON.stringify(pagar.delar)
-    expect(json).not.toMatch(/isCorrect|correctAnswerId|explanation/)
+    expect(json).not.toMatch(/isCorrect|correctAnswerId|explanation|facit6|"steg"|"losning"/)
     expect(pagar.genomgang).toBeNull()
     expect(pagar.resultat).toBeNull()
     const klar = ovningsvy({ id: 's', test_type: 'numerisk-general', meta, answers: [], created_at: '2026-10-11T10:00:00Z', completed_at: '2026-10-11T10:25:00Z' })!

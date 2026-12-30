@@ -10,10 +10,10 @@ import 'server-only';
 import type { Jamfor5 } from '@/lib/verbalV5/typer';
 import { POOL_V5 as VERBAL_GRUND } from '@/lib/verbalTestV1/selectPassages.v1';
 import { POOL_V5 as VERBAL_AVANCERAD } from '@/lib/verbalTestV2/selectPassages.v2';
-import { getAllPassages as numGrund } from '@/lib/numericalTest/validator';
-import { getAllPassages as numAvancerad } from '@/lib/numericalTestV2/validator';
 import { PROV_MERGED_BANK as VERBAL_ALLA } from '@/lib/verbalTestProv/selectProv';
 import { PROV_MERGED_BANK as NUM_ALLA } from '@/lib/numericalTestProv/selectProv';
+import { familj6, familjer6, giltigt6, hittaFraga6, plats6, POOL6, type Question6 } from '@/lib/numeriskV6/bank';
+import type { Facit6, Fraga6, Underlag6 } from '@/lib/numeriskV6/typer';
 import { alternativSeed, blandaAlternativ } from '@/lib/logicTestV7/blanda';
 import { visningstitel } from './titel';
 import type { NumeriskLosning } from '@/lib/numericalTest/types';
@@ -62,6 +62,8 @@ export interface NumFraga {
   losning?: NumeriskLosning;
   /** Verbalt expert: meningarna som avgör svaret. */
   stod?: string[];
+  /** Underlagsversion 6: svarssättet, utan facit. */
+  fraga6?: Fraga6;
 }
 export interface NumUnderlag {
   id: string;
@@ -71,19 +73,20 @@ export interface NumUnderlag {
   contextText?: string;
   dataTable?: VnUnderlag['tabell'];
   chartData?: unknown;
+  num6?: Underlag6;
   questions: NumFraga[];
 }
 
 const POOLER: Record<VnKind, Record<VnNiva, readonly { id: string }[]>> = {
   verbal: { grund: VERBAL_GRUND as unknown as VerbalText[], avancerad: VERBAL_AVANCERAD as unknown as VerbalText[] },
-  numerisk: { grund: numGrund(3) as unknown as NumUnderlag[], avancerad: numAvancerad(3) as unknown as NumUnderlag[] },
+  numerisk: { grund: POOL6.grund as unknown as NumUnderlag[], avancerad: POOL6.avancerad as unknown as NumUnderlag[] },
 };
 
 const VERBAL_PER_ID = new Map<string, VerbalText>((VERBAL_ALLA as unknown as VerbalText[]).map((p) => [p.id, p]));
 const NUM_PER_ID = new Map<string, NumUnderlag>((NUM_ALLA as unknown as NumUnderlag[]).map((p) => [p.id, p]));
 const NUM_FRAGA = new Map<string, NumFraga>([...NUM_PER_ID.values()].flatMap((p) => p.questions.map((q) => [q.id, q] as const)));
 
-/** Passets pool: nivåns underlag i underlagsversion 5 (numeriskt som version 3). */
+/** Passets pool: nivåns texter i underlagsversion 5 och underlag i version 6. */
 export function passPool(kind: VnKind, niva: VnNiva): readonly { id: string }[] {
   return POOLER[kind][niva];
 }
@@ -107,7 +110,7 @@ export function finnsUnderlag(kind: VnKind, id: string): boolean {
  */
 export function familjerPerUppgift(kind: VnKind, id: string): string[][] {
   if (kind === 'verbal') return (verbalText(id)?.statements ?? []).map((s) => [s.typ ?? 'okand']);
-  return (numUnderlag(id)?.questions ?? []).map((q) => [
+  return (numUnderlag(id)?.questions ?? []).map((q) => q.fraga6 ? familjer6(q as unknown as Question6) : [
     ...new Set(q.options.map((o) => o.misstag?.typ).filter((t): t is string => typeof t === 'string')),
   ]);
 }
@@ -130,6 +133,8 @@ export function familjForSvar(kind: VnKind, nyckel: string, svar: string | null)
     return typ && VN_FAMILJER.verbal.includes(typ) ? typ : null;
   }
   const q = NUM_FRAGA.get(nyckel);
+  const q6 = hittaFraga6(nyckel);
+  if (q6) return svar === null ? null : svar === q6.correctAnswerId ? familjer6(q6)[0] ?? null : familj6(q6, svar);
   if (q) {
     const vald = q.options.find((o) => o.id === svar);
     const typ = vald?.misstag?.typ;
@@ -180,11 +185,13 @@ export function klientform(kind: VnKind, id: string, sessionId: string, familj: 
       kontext: p.contextText ?? '',
       tabell: p.dataTable ?? null,
       diagram: p.chartData ?? null,
+      ...(p.num6 ? { num6: p.num6 } : {}),
     },
     punkter: p.questions.map((q) => ({
       nyckel: q.id,
       text: q.questionText,
-      alternativ: blandaAlternativ(alternativSeed(sessionId, q.id), q).options.map((o) => ({ id: o.id, text: o.text })),
+      alternativ: (q.fraga6 ? q : blandaAlternativ(alternativSeed(sessionId, q.id), q)).options.map((o) => ({ id: o.id, text: o.text })),
+      ...(q.fraga6 ? { fraga6: q.fraga6 } : {}),
     })),
   };
 }
@@ -200,14 +207,15 @@ export function nycklarFor(kind: VnKind, id: string): string[] {
  * finns i banken, null när inget finns. Avslöjar svaret, så det får bara
  * följa med rättningen.
  */
-export function vnFacitData(q: { losning?: NumeriskLosning; stod?: string[]; narmast?: string; jamfor?: Jamfor5 } | null | undefined): VnFacitData | null {
+export function vnFacitData(q: { losning?: NumeriskLosning; stod?: string[]; narmast?: string; jamfor?: Jamfor5; facit6?: Facit6 } | null | undefined): VnFacitData | null {
   if (!q) return null;
   const ut: VnFacitData = {};
   if (q.losning && Array.isArray(q.losning.steg)) ut.losning = q.losning;
   if (Array.isArray(q.stod)) ut.stod = q.stod.filter((s) => typeof s === 'string');
   if (typeof q.narmast === 'string' && q.narmast.trim()) ut.narmast = q.narmast;
   if (q.jamfor) ut.jamfor = q.jamfor;
-  return ut.losning || ut.stod?.length || ut.narmast || ut.jamfor ? ut : null;
+  if (q.facit6) ut.num6 = q.facit6;
+  return ut.num6 || ut.losning || ut.stod?.length || ut.narmast || ut.jamfor ? ut : null;
 }
 
 /**
@@ -233,6 +241,12 @@ export function ratta(
   }
   const q = numUnderlag(underlagId)?.questions.find((x) => x.id === nyckel);
   if (!q) return null;
+  if (q.fraga6) {
+    const q6 = q as unknown as Question6;
+    if (!giltigt6(q6, svar)) return null;
+    const plats = plats6(q6, svar);
+    return { correct: svar === q6.correctAnswerId, ratt: q6.correctAnswerId, forklaring: q6.explanation, vnFacit: vnFacitData(q6), selected: plats, visat: plats };
+  }
   const selected = q.options.findIndex((o) => o.id === svar);
   if (selected < 0) return null;
   const { permutation } = blandaAlternativ(alternativSeed(sessionId, q.id), q);

@@ -1,0 +1,827 @@
+@tabell Kaféets lördag
+i Ett kafé räknar ihop vad det sålde en lördag.
+k Vara | Pris (kr) | Sålda (st)
+Bullar | 35 | 120
+Kaffe | 40 | 210
+Smörgåsar | 75 | 64
+Juice | 45 | 52
+v a1*b1 kr | Hur många kronor fick kaféet in på bullar?
+v b2-b3 st | Hur många fler kaffe än smörgåsar sålde kaféet?
+s a2+a3 kr | Vad kostar en kaffe och en smörgås tillsammans?
+w a?*b? max | Vilken vara gav kaféet mest pengar?
+v a3*b3;a4*b4;#1-#2 kr | Hur många kronor mer gav smörgåsar än juice?
+
+@stapel Lunchgäster per dag
+i Diagrammet visar hur många som åt lunch på en restaurang under en vecka.
+f En lunch kostar [125] kr.
+k Dag | Gäster (gäster)
+Måndag | 80
+Tisdag | 96
+Onsdag | 104
+Torsdag | 120
+Fredag | 150
+t a5=a4*25u gäster | På fredagen kom 25 % fler gäster än på torsdagen. Ställ in stapeln för fredag.
+v a4-a1 gäster | Hur många fler gäster kom på torsdagen än på måndagen?
+s a1+a2+a3+a4;#1/4 gäster | Hur många gäster kom i genomsnitt per dag från måndag till torsdag?
+v a2-a1;#1%a1 % | Med hur många procent ökade antalet gäster från måndag till tisdag?
+v a3*f1 kr | Hur många kronor fick restaurangen in på luncherna på onsdagen?
+
+@tabell Personalen per avdelning
+i Tabellen visar hur många som arbetar på fyra avdelningar på ett sjukhus.
+k Avdelning | Heltid (personer) | Deltid (personer)
+Akuten | 48 | 12
+Kirurgen | 36 | 24
+Röntgen | 20 | 5
+Barnkliniken | 31 | 19
+= Totalt | * | *
+f a2=a1+a3+a4;aT-#1 personer | Hur många på Kirurgen arbetar heltid?
+v a1+b1 personer | Hur många personer arbetar på Akuten sammanlagt?
+v a3+b3;b3%#1 % | Hur många procent av personerna på Röntgen arbetar deltid?
+s b2-b1 personer | Hur många fler arbetar deltid på Kirurgen än på Akuten?
+r b? max | Rangordna avdelningarna efter antalet som arbetar deltid. Börja med flest.
+
+@cirkel Så tar sig de anställda till jobbet
+i Ett företag har frågat sina anställda hur de tar sig till jobbet.
+f [300] anställda svarade. Alla valde ett svar.
+k Färdsätt | Andel (%)
+Bil | 35
+Buss eller tåg | 30
+Cykel | 25
+Till fots | 10
+t a3=100-(a1+a2+a4) % | De fyra delarna är 100 % tillsammans. Ställ in delen för cykel.
+v f1*a1p anställda | Hur många av de anställda tar bilen till jobbet?
+s f1*a4p anställda | Hur många av de anställda går till fots till jobbet?
+v a1-a4 procentenheter | Hur många procentenheter större är andelen som tar bilen än andelen som går till fots?
+v a1+a2;f1*#1p anställda | Hur många av de anställda åker bil, buss eller tåg till jobbet?
+
+@linje Medlemmar i idrottsföreningen
+i Diagrammet visar hur många medlemmar en förening hade vid slutet av varje år.
+f Medlemsavgiften är [450] kr per år.
+k År | Medlemmar (medlemmar)
+2021 | 400
+2022 | 460
+2023 | 500
+2024 | 480
+2025 | 600
+v a5-a4;#1%a4 % | Med hur många procent ökade antalet medlemmar från 2024 till 2025?
+v a3-a4;#1%a3 % | Med hur många procent minskade antalet medlemmar från 2023 till 2024?
+s a5-a1 medlemmar | Hur många fler medlemmar hade föreningen 2025 än 2021?
+v a4*f1 kr | Hur många kronor får föreningen in om alla medlemmar från 2024 betalar medlemsavgiften?
+v a5*10u medlemmar | Föreningen räknar med 10 % fler medlemmar 2026 än 2025. Hur många medlemmar blir det?
+
+@prislista Hyra verktyg
+i En byggvaruhandel hyr ut verktyg. Priserna är med moms.
+k Verktyg | Första dagen (kr) | Varje dag till (kr)
+Slagborr | 280 | 140
+Kakelskärare | 320 | 180
+Högtryckstvätt | 390 | 210
+Markvibrator | 640 | 360
+v b1*2;a1+#1 kr | Vad kostar det att hyra en slagborr i tre dagar?
+v a3+b3 kr | Vad kostar det att hyra en högtryckstvätt i två dagar?
+s a4-a2 kr | Hur många kronor dyrare är en markvibrator än en kakelskärare den första dagen?
+v b2*4;a2+#1;#2*10n kr | En stamkund får 10 % rabatt på hela priset. Vad betalar stamkunden för en kakelskärare i fem dagar?
+r b? min | Rangordna verktygen efter priset för varje dag till. Börja med det billigaste.
+
+@schema Bussen till flygplatsen
+i Tidtabellen visar en buss mellan stationen och flygplatsen.
+f Resan tar [35] minuter.
+k Avgång | Stationen (kl) | Passagerare (personer)
+Tur 1 | 05:40 | 24
+Tur 2 | 06:25 | 48
+Tur 3 | 07:10 | 45
+Tur 4 | 07:55 | 33
+v b: personer | Hur många passagerare åkte med de fyra turerna sammanlagt?
+s b2-b1 personer | Hur många fler passagerare hade tur 2 än tur 1?
+v b2-b1;#1%b1 % | Hur många procent fler passagerare hade tur 2 än tur 1?
+v f1*4 minuter | Hur många minuter tar de fyra resorna sammanlagt?
+v b:;#1/4 personer | Hur många passagerare hade varje tur i genomsnitt?
+
+@tabell Utlån på biblioteket
+i Tabellen visar antalet utlån på ett bibliotek under två år.
+k Sort | Förra året (utlån) | I år (utlån)
+Romaner | 4 000 | 4 200
+Barnböcker | 5 500 | 6 600
+Ljudböcker | 1 200 | 1 800
+Fackböcker | 2 500 | 2 000
+f b2=a2*20u utlån | Utlånen av barnböcker har ökat med 20 % från förra året till i år. Hur många utlån är det i år?
+v b3-a3;#1%a3 % | Med hur många procent har utlånen av ljudböcker ökat från förra året till i år?
+v a4-b4;#1%a4 % | Med hur många procent har utlånen av fackböcker minskat från förra året till i år?
+s a: utlån | Hur många utlån hade biblioteket förra året sammanlagt?
+w b?-a? max | ~
+v a2-a1;#1%a1 % | Hur många procent fler utlån av barnböcker än av romaner hade biblioteket förra året?
+
+@grupp Sålda cyklar per kvartal
+i Diagrammet visar hur många cyklar en butik sålde under två år.
+k Kvartal | Förra året (cyklar) | I år (cyklar)
+Kvartal 1 | 60 | 75
+Kvartal 2 | 180 | 216
+Kvartal 3 | 140 | 126
+Kvartal 4 | 50 | 63
+t b1=a1*25u cyklar | Under kvartal 1 såldes 25 % fler cyklar i år än förra året. Ställ in stapeln för i år.
+v b2-a2;#1%a2 % | Hur många procent fler cyklar sålde butiken i kvartal 2 i år än i kvartal 2 förra året?
+v a: cyklar | Hur många cyklar sålde butiken förra året sammanlagt?
+s a3-b3 cyklar | Hur många färre cyklar sålde butiken i kvartal 3 i år än i kvartal 3 förra året?
+v b2+b3+b4 cyklar | Hur många cyklar sålde butiken i år sammanlagt i kvartal 2, kvartal 3 och kvartal 4?
+
+@tabell Städfirmans uppdrag
+i Tabellen visar en städfirmas uppdrag under en vecka.
+f Firman tar [420] kr per timme.
+k Kund | Besök (besök) | Tid per besök (timmar)
+Kontoret | 5 | 3
+Skolan | 5 | 8
+Butiken | 6 | 1,5
+Vårdcentralen | 7 | 4
+v a1*b1;#1*f1 kr | Hur många kronor kostar veckans städning av kontoret?
+s a2*b2 timmar | Hur många timmar städar firman på skolan under veckan?
+v a4*b4;a3*b3;#1-#2 timmar | Hur många fler timmar städar firman på vårdcentralen än i butiken under veckan?
+r a?*b? max | Rangordna kunderna efter hur många timmar firman städar under veckan. Börja med flest.
+v b2*f1 kr | Hur många kronor kostar ett besök på skolan?
+
+@tabell Klassernas skolresa
+i Tre klasser samlar in pengar till en skolresa.
+k Klass | Elever (elever) | Mål (kr) | Insamlat (kr)
+8A | 25 | 40 000 | 30 000
+8B | 28 | 42 000 | 25 200
+8C | 24 | 36 000 | 28 800
+f c1=b1*75p kr | 8A har samlat in 75 % av målet. Hur många kronor är det?
+v c2%b2 % | Hur många procent av målet har 8B samlat in?
+v b2-c2 kr | Hur många kronor har 8B kvar att samla in för att nå målet?
+s c3/a3 kr | Hur många kronor har 8C samlat in per elev?
+w c?%b? max | ~
+v b2/a2 kr | Hur många kronor per elev är målet för 8B?
+
+@stapel Ärenden till supporten
+i Diagrammet visar hur många ärenden en it-support fick under en vecka.
+f Ett ärende tar i genomsnitt [12] minuter.
+k Dag | Ärenden (ärenden)
+Måndag | 90
+Tisdag | 70
+Onsdag | 60
+Torsdag | 55
+Fredag | 45
+t a5=a2-25 ärenden | På fredagen kom 25 färre ärenden än på tisdagen. Ställ in stapeln för fredag.
+v a1*f1;#1/60 timmar | Hur många timmar tog ärendena från måndagen sammanlagt?
+v a1-a3;#1%a3 % | Hur många procent fler ärenden kom på måndagen än på onsdagen?
+s a1+a2 ärenden | Hur många ärenden fick supporten sammanlagt på måndagen och tisdagen?
+v a1-a2;#1*f1 minuter | Hur många fler minuter tog måndagens ärenden än tisdagens?
+
+@prislista Frukt och grönt i lösvikt
+i Prislistan gäller en butik i grossisthallen. Priserna är utan moms.
+k Vara | Pris (kr per kg) | Vikt per låda (kg)
+Äpplen | 22 | 12
+Morötter | 14 | 10
+Tomater | 34 | 6
+Potatis | 9 | 20
+v a1*b1 kr | Vad kostar en låda äpplen utan moms?
+v a4*b4;#1*5 kr | Vad kostar fem lådor potatis utan moms?
+s a3*b3 kr | Vad kostar en låda tomater utan moms?
+r a?*b? min | Rangordna varorna efter vad en låda kostar. Börja med den billigaste lådan.
+v a2*20n kr | Priset på morötter sänks med 20 %. Hur mycket kostar ett kilo morötter då?
+
+@tabell Föreningens budget
+i Tabellen visar en förenings budget och vad som har betalats hittills i år.
+k Post | Budget (kr) | Betalt (kr)
+Lokalhyra | 60 000 | 45 000
+Material | 24 000 | 18 000
+Resor | 30 000 | 12 000
+Försäkring | 8 000 | 8 000
+= Totalt | * | *
+f b3=b1+b2+b4;bT-#1 kr | Hur många kronor har föreningen betalat för resor?
+v b1%a1 % | Hur många procent av budgeten för lokalhyra är betald?
+v a1-b1 kr | Hur många kronor är kvar av budgeten för lokalhyra?
+v a2-b2;#1%a2 % | Hur många procent av budgeten för material är kvar?
+s aT-bT kr | Hur många kronor är kvar av hela budgeten?
+
+@linje Bostadsföreningens elförbrukning
+i Diagrammet visar elförbrukningen i ett flerbostadshus under årets första halva.
+f Elen kostar [1,50] kr per kWh.
+k Månad | El (kWh)
+Januari | 9 000
+Februari | 8 000
+Mars | 7 200
+April | 6 000
+Maj | 4 800
+Juni | 4 200
+v a1-a4 kWh | Hur många fler kWh förbrukade huset i januari än i april?
+v a2-a3;#1%a2 % | Med hur många procent minskade elförbrukningen från februari till mars?
+v a5*f1 kr | Hur många kronor kostade elen i maj?
+s a4+a5+a6 kWh | Hur många kWh förbrukade huset sammanlagt i april, maj och juni?
+v a4+a5+a6;#1/3 kWh | Hur många kWh förbrukade huset i genomsnitt per månad i april, maj och juni?
+
+@tabell Gymmets medlemskap
+i Tabellen visar ett gyms medlemskap och hur många som har dem.
+k Medlemskap | Pris per månad (kr) | Medlemmar (medlemmar)
+Dagtid | 249 | 100
+Bas | 349 | 400
+Alla gym | 449 | 260
+Student | 299 | 240
+= Totalt | - | *
+v b2%bT % | Hur många procent av alla medlemmar har medlemskapet Bas?
+v a1*b1 kr | Hur många kronor per månad får gymmet in från medlemskapet Dagtid?
+s a3-a4 kr | Hur många kronor dyrare per månad är medlemskapet Alla gym än medlemskapet Student?
+v a2*12 kr | Hur många kronor kostar medlemskapet Bas för ett år?
+f b3=b1+b2+b4;bT-#1 medlemmar | Hur många medlemmar har medlemskapet Alla gym?
+
+@cirkel Kommunens avfall
+i Diagrammet visar hur hushållens avfall i en kommun fördelades under ett år.
+f Hushållen lämnade [8 000] ton avfall.
+k Sort | Andel (%)
+Matavfall | 30
+Förpackningar | 28
+Restavfall | 26
+Tidningar | 6
+Övrigt | 10
+v f1*a1p ton | Hur många ton matavfall lämnade hushållen?
+v a2+a4;f1*#1p ton | Hur många ton förpackningar och tidningar lämnade hushållen sammanlagt?
+t a3=100-(a1+a2+a4+a5) % | De fem delarna är 100 % tillsammans. Ställ in delen för restavfall.
+s f1*a5p ton | Hur många ton av avfallet hör till delen Övrigt?
+v a2-a4 procentenheter | Hur många procentenheter större är andelen förpackningar än andelen tidningar?
+
+@tabell Hotellets rum
+i Tabellen visar ett hotells rum och hur många som var bokade en fredag.
+k Rumstyp | Rum (rum) | Bokade (rum) | Pris (kr per natt)
+Enkelrum | 40 | 30 | 895
+Dubbelrum | 60 | 54 | 1 250
+Familjerum | 20 | 9 | 1 690
+Svit | 5 | 4 | 3 200
+v b2%a2 % | Hur många procent av hotellets dubbelrum var bokade?
+v b4*c4 kr | Hur många kronor gav de bokade sviterna den fredagen?
+s a3-b3 rum | Hur många familjerum var lediga?
+r b?%a? max | Rangordna rumstyperna efter hur stor andel av rummen som var bokade. Börja med störst andel.
+v c1*3;#1*10n kr | En gäst får 10 % rabatt på hela priset. Vad betalar gästen för ett enkelrum i tre nätter?
+
+@stapel Paket per bil
+i Diagrammet visar hur många paket fem budbilar lämnade ut under en dag.
+f Varje bil körde i [8] timmar.
+k Bil | Paket (paket)
+Bil 1 | 144
+Bil 2 | 120
+Bil 3 | 168
+Bil 4 | 96
+Bil 5 | 132
+v a1/f1 paket | Hur många paket lämnade bil 1 ut i genomsnitt per timme?
+v a3-a2;#1%a2 % | Hur många procent fler paket lämnade bil 3 ut än bil 2?
+s a1+a2+a3 paket | Hur många paket lämnade bil 1, bil 2 och bil 3 ut sammanlagt?
+t a4=a2*20n paket | Bil 4 lämnade ut 20 % färre paket än bil 2. Ställ in stapeln för bil 4.
+v a3-a5;#1/f1 paket | Hur många fler paket per timme lämnade bil 3 ut i genomsnitt än bil 5?
+
+@tabell Museets besökare
+i Tabellen visar besökarna på ett museum under två månader.
+k Biljett | Pris (kr) | Juni (besökare) | Juli (besökare)
+Vuxen | 140 | 1 500 | 2 100
+Student | 100 | 400 | 300
+Barn | 0 | 800 | 1 400
+Årskort | 0 | 300 | 200
+= Totalt | - | * | *
+v b2-c2;#1%b2 % | Med hur många procent minskade besökarna med studentbiljett från juni till juli?
+v a1*b1 kr | Hur många kronor gav vuxenbiljetterna i juni?
+v c1-b1;#1%b1 % | Med hur många procent ökade besökarna med vuxenbiljett från juni till juli?
+s cT-bT besökare | Hur många fler besökare hade museet i juli än i juni?
+v c3%cT % | Hur många procent av besökarna i juli hade barnbiljett?
+
+@tabell Byggets virke
+i Tabellen visar virke som har beställts och levererats till ett bygge.
+k Virke | Beställt (m) | Levererat (m) | Pris (kr per m)
+Regel | 800 | 600 | 28
+Panel | 1 500 | 900 | 34
+Bjälke | 200 | 200 | 115
+Läkt | 1 200 | 300 | 12
+v b2%a2 % | Hur många procent av den beställda panelen har levererats?
+v a1-b1;#1*c1 kr | Hur många kronor kostar den regel som inte har levererats än?
+s a4-b4 m | Hur många meter läkt har inte levererats än?
+v a3*c3 kr | Hur många kronor kostar alla beställda bjälkar?
+w a?-b? max | Vilket virke har flest meter som inte har levererats än?
+
+@grupp Frånvaro på två kontor
+i Diagrammet visar sjukdagar per månad på ett företags två kontor.
+k Månad | Umeå (dagar) | Lund (dagar)
+Januari | 40 | 50
+Februari | 48 | 65
+Mars | 36 | 45
+April | 30 | 40
+v b2-b1;#1%b1 % | Med hur många procent ökade sjukdagarna i Lund från januari till februari?
+v a1+a2 dagar | Hur många sjukdagar hade kontoret i Umeå sammanlagt i januari och februari?
+v b: dagar | Hur många sjukdagar hade kontoret i Lund under de fyra månaderna?
+s b2-a2 dagar | Hur många fler sjukdagar hade Lund än Umeå i februari?
+t a3=a2*25n dagar | I mars hade Umeå 25 % färre sjukdagar än i februari. Ställ in stapeln för Umeå i mars.
+
+@prislista Kontorets beställning
+i Tabellen visar en beställning av kontorsmaterial. Priserna är utan moms.
+f Momsen är [25] %.
+k Vara | Antal (st) | Pris (kr per st)
+Kopieringspapper | 40 | 60
+Pärm | 30 | 24
+Whiteboardpenna | 50 | 18
+Skrivbordslampa | 4 | 450
+v a1*b1 kr | Hur många kronor kostar allt kopieringspapper utan moms?
+v a4*b4;#1*f1u kr | Hur många kronor kostar alla skrivbordslampor med moms?
+s a2*b2 kr | Hur många kronor kostar alla pärmar utan moms?
+r a?*b? max | Rangordna varorna efter vad hela raden kostar. Börja med den dyraste raden.
+v a3*b3;#1*f1p kr | Hur många kronor är momsen på alla whiteboardpennor?
+
+@tabell Odlingens skörd
+i Tabellen visar skörden på en gård under två år.
+k Gröda | Förra året (ton) | I år (ton)
+Vete | 120 | 150
+Korn | 80 | 72
+Havre | 50 | 60
+Ärter | 25 | 30
+f b4=a4*20u ton | Skörden av ärter har ökat med 20 % från förra året till i år. Hur många ton är den i år?
+v b1-a1;#1%a1 % | Med hur många procent har skörden av vete ökat från förra året till i år?
+v a2-b2;#1%a2 % | Med hur många procent har skörden av korn minskat från förra året till i år?
+v b: ton | ~
+s b3-a3 ton | Hur många fler ton havre har gården skördat i år än förra året?
+v b1/a3 gånger | Hur många gånger så stor är årets skörd av vete som förra årets skörd av havre?
+
+@linje Besök på webbplatsen
+i Diagrammet visar antalet besök på en webbplats, i tusental.
+k Vecka | Besök (tusen)
+Vecka 1 | 20
+Vecka 2 | 25
+Vecka 3 | 30
+Vecka 4 | 24
+Vecka 5 | 36
+v a2-a1;#1%a1 % | Med hur många procent ökade besöken från vecka 1 till vecka 2?
+v a5-a4;#1%a4 % | Med hur många procent ökade besöken från vecka 4 till vecka 5?
+s a: tusen | Hur många tusen besök hade webbplatsen under de fem veckorna sammanlagt?
+v a:;#1/5 tusen | Hur många tusen besök hade webbplatsen i genomsnitt per vecka?
+v a3-a4;#1%a3 % | Med hur många procent minskade besöken från vecka 3 till vecka 4?
+
+@schema Kvällspassen på vårdboendet
+i Schemat visar tre anställdas kvällspass under en vecka.
+f Kvällstillägget är [62] kr per timme.
+k Namn | Pass (pass) | Timmar per pass (timmar)
+Alma | 3 | 6
+Bilal | 4 | 5
+Celia | 2 | 7
+v a1*b1;#1*f1 kr | Hur många kronor får Alma i kvällstillägg för veckan?
+s a2*b2 timmar | Hur många timmar arbetar Bilal på kvällspassen under veckan?
+v a1*b1;a2*b2;a3*b3;#1+#2+#3 timmar | Hur många timmar arbetar de tre sammanlagt på kvällspassen?
+v a2*b2;a3*b3;#1-#2 timmar | Hur många fler timmar arbetar Bilal än Celia på kvällspassen?
+v b3*f1 kr | Hur många kronor får Celia i kvällstillägg för ett pass?
+
+@tabell Vattenmätaren
+i Tabellen visar mätarställningen i fyra lägenheter vid årets början och slut.
+f En kubikmeter vatten kostar [45] kr.
+k Lägenhet | Januari (m³) | December (m³)
+1101 | 420 | 540
+1102 | 385 | 465
+1201 | 610 | 760
+1202 | 298 | 388
+v b1-a1;#1*f1 kr | Hur många kronor kostade vattnet under året i lägenhet 1101?
+s b3-a3 m³ | Hur många kubikmeter vatten använde lägenhet 1201 under året?
+v b2-a2;#1*f1 kr | Hur många kronor kostade vattnet under året i lägenhet 1102?
+r b?-a? max | Rangordna lägenheterna efter hur mycket vatten de använde under året. Börja med mest.
+v b4-a4;b2-a2;#1-#2 m³ | ~
+v b3-a3;b1-a1;#1-#2;#3%#2 % | Hur många procent mer vatten använde lägenhet 1201 än lägenhet 1101 under året?
+
+@stapel Sålda glassar
+i Diagrammet visar hur många glassar en kiosk sålde per månad.
+f En glass kostar [30] kr.
+k Månad | Glassar (glassar)
+Maj | 400
+Juni | 900
+Juli | 1 600
+Augusti | 1 100
+September | 200
+v a3*f1 kr | Hur många kronor sålde kiosken glass för i juli?
+v a1-a5;#1%a1 % | Hur många procent färre glassar sålde kiosken i september än i maj?
+s a2+a3 glassar | Hur många glassar sålde kiosken sammanlagt i juni och juli?
+v a3*10p glassar | Av glassarna i juli var 10 % sockerfria. Hur många sockerfria glassar såldes i juli?
+t a4=a1+700 glassar | I augusti såldes 700 fler glassar än i maj. Ställ in stapeln för augusti.
+
+@tabell Tågresor för jobbet
+i Tabellen visar tre anställdas tjänsteresor under en månad.
+k Namn | Resor (resor) | Biljettpris (kr per resa) | Hotellnätter (nätter)
+Dina | 6 | 480 | 3
+Elias | 4 | 740 | 2
+Farah | 5 | 560 | 4
+f En hotellnatt kostar [1 150] kr.
+v a1*b1 kr | Hur många kronor kostade biljetterna till de resor som Dina gjorde?
+v c3*f1 kr | Hur många kronor kostade hotellnätterna för Farah?
+s a: resor | Hur många resor gjorde de tre sammanlagt?
+v a2*b2;c2*f1;#1+#2 kr | Hur många kronor kostade biljetter och hotell sammanlagt för Elias?
+r a?*b? max | Rangordna de anställda efter vad biljetterna kostade. Börja med dyrast.
+
+@cirkel Hushållets utgifter
+i Diagrammet visar hur en familj fördelar sina utgifter en månad.
+f Familjens utgifter är [36 000] kr.
+k Utgift | Andel (%)
+Boende | 40
+Mat | 25
+Bil och resor | 15
+Försäkringar | 5
+Övrigt | 15
+v f1*a1p kr | Hur många kronor lägger familjen på boende?
+v f1*a2p;f1*a4p;#1-#2 kr | Hur många kronor mer lägger familjen på mat än på försäkringar?
+s f1*a4p kr | Hur många kronor lägger familjen på försäkringar?
+v f1*a3p;#1*12 kr | Hur många kronor lägger familjen på bil och resor på ett år, om alla månader är likadana?
+v a1+a2;100-#1;f1*#2p kr | Hur många kronor lägger familjen sammanlagt på allt utom boende och mat?
+
+@tabell Sökande till fyra kurser
+i Tabellen visar platser och sökande till fyra kurser på en folkhögskola.
+k Kurs | Platser (platser) | Sökande (sökande)
+Keramik | 16 | 40
+Foto | 20 | 30
+Skrivande | 24 | 42
+Spanska | 30 | 24
+w b?/a? max | Vilken kurs har flest sökande per plats?
+v b1/a1 sökande | Hur många sökande per plats har kursen Keramik?
+v b4%a4 % | Alla sökande till kursen Spanska får plats. Hur många procent av platserna blir fyllda?
+s b: sökande | Hur många sökande har de fyra kurserna sammanlagt?
+v b2-a2 sökande | Hur många av de sökande till kursen Foto får inte plats?
+
+@tabell Lagret av arbetskläder
+i Tabellen visar lagret av arbetskläder på ett företag.
+k Plagg | I lager (st) | Minsta lager (st) | Pris (kr)
+Jacka | 35 | 50 | 890
+Byxor | 80 | 60 | 650
+Skor | 22 | 40 | 1 100
+Handskar | 210 | 150 | 75
+v b3-a3;#1*c3 kr | Hur många kronor kostar det att köpa in skor så att lagret når minsta lager?
+s b1-a1 st | Hur många fler jackor behövs för att nå minsta lager?
+v a2*c2 kr | Hur många kronor är alla byxor i lager värda?
+v a4-b4;#1%b4 % | Hur många procent över minsta lager ligger lagret av handskar?
+v a1%b1 % | Hur stort är lagret av jackor, i procent av minsta lager?
+
+@grupp Personbilar och lastbilar över bron
+i Diagrammet visar hur många fordon som körde över en bro under fyra timmar.
+k Klockslag | Personbilar (fordon) | Lastbilar (fordon)
+Klockan 06 | 240 | 60
+Klockan 07 | 520 | 80
+Klockan 08 | 650 | 100
+Klockan 09 | 380 | 95
+v a1+b1;b1%#1 % | Hur många procent av fordonen klockan 06 var lastbilar?
+v a4+b4;b4%#1 % | Hur många procent av fordonen klockan 09 var lastbilar?
+s a3+b3 fordon | Hur många fordon körde över bron klockan 08 sammanlagt?
+v a3-a2;#1%a2 % | Med hur många procent ökade antalet personbilar från klockan 07 till klockan 08?
+v b: fordon | Hur många lastbilar körde över bron under de fyra timmarna?
+
+@tabell Tryckeriets beställningar
+i Tabellen visar tre beställningar på ett tryckeri.
+k Beställning | Antal (st) | Pris (kr) | Trycktid (minuter)
+Affischer | 200 | 5 000 | 80
+Broschyrer | 1 000 | 9 000 | 150
+Visitkort | 500 | 1 500 | 25
+v b1/a1 kr | Hur många kronor kostar en affisch?
+v b3/a3 kr | Hur många kronor kostar ett av de beställda visitkorten?
+s c1+c2+c3 minuter | Hur många minuter tar de tre beställningarna att trycka sammanlagt?
+r b?/a? max | Rangordna beställningarna efter priset per styck. Börja med högst pris per styck.
+v b2*15n kr | Tryckeriet ger 15 % rabatt på broschyrer. Hur många kronor kostar beställningen då?
+
+@linje Kön till bostad
+i Diagrammet visar hur många som stod i en kommuns bostadskö vid årets slut.
+k År | I kö (personer)
+2020 | 5 000
+2021 | 5 500
+2022 | 6 600
+2023 | 6 000
+2024 | 7 500
+2025 | 8 000
+v a2-a1;#1%a1 % | Med hur många procent ökade kön från 2020 till 2021?
+v a3-a2;#1%a2 % | Med hur många procent ökade kön från 2021 till 2022?
+s a6-a4 personer | Hur många fler stod i kön 2025 än 2023?
+v a6-a1;#1/5 personer | Med hur många personer per år ökade kön i genomsnitt från 2020 till 2025?
+v a5-a4;#1%a4 % | Med hur många procent ökade kön från 2023 till 2024?
+
+@tabell Catering till konferensen
+i Tabellen visar maten till en konferens. Priserna är med moms.
+k Rätt | Portioner (portioner) | Pris (kr per portion)
+Kött | 90 | 145
+Fisk | 60 | 155
+Vegetarisk | 75 | 120
+Vegansk | 25 | 120
+= Totalt | * | -
+v a1%aT % | Hur många procent av portionerna är med kött?
+v a2*b2 kr | Hur många kronor kostar alla portioner med fisk?
+f a3=a1+a2+a4;aT-#1 portioner | Hur många vegetariska portioner är beställda?
+v a2+a4;#1%aT % | Hur många procent av portionerna är antingen med fisk eller veganska?
+s a4*b4 kr | Hur många kronor kostar alla veganska portioner?
+
+@tabell Returer i nätbutiken
+i Tabellen visar sålda varor och returer i en nätbutik under en månad. En retur är en vara som kunden skickar tillbaka.
+k Grupp | Sålda (st) | Returer (st)
+Skor | 1 200 | 300
+Tröjor | 2 000 | 240
+Byxor | 1 500 | 270
+Väskor | 400 | 20
+f b4=a4*5p st | Av de sålda väskorna kom 5 % tillbaka som returer. Hur många returer är det?
+v b1%a1 % | Hur många procent av de sålda skorna kom tillbaka som returer?
+v b2%a2 % | Hur många procent av de sålda tröjorna kom tillbaka som returer?
+s a3-b3 st | Hur många av de sålda byxorna behöll kunderna?
+r b?%a? max | ~
+v b1+b2+b3 st | Hur många returer av skor, tröjor och byxor fick butiken sammanlagt?
+
+@stapel Nederbörd per månad
+i Diagrammet visar hur mycket det regnade på en ort under fem månader.
+k Månad | Regn (mm)
+April | 30
+Maj | 45
+Juni | 60
+Juli | 75
+Augusti | 90
+v a3-a2;#1%a2 % | Hur många procent mer regnade det i juni än i maj?
+v a1+a2+a3;#1/3 mm | Hur många millimeter regnade det i genomsnitt per månad i april, maj och juni?
+s a5-a1 mm | Hur många millimeter mer regnade det i augusti än i april?
+v a5/a1 gånger | Hur många gånger så mycket regnade det i augusti som i april?
+t a4=a3*25u mm | I juli regnade det 25 % mer än i juni. Ställ in stapeln för juli.
+
+@prislista Telefonabonnemang för företag
+i Priserna gäller per abonnemang och månad, utan moms.
+k Abonnemang | Pris (kr) | Surf (GB)
+Liten | 149 | 10
+Mellan | 199 | 30
+Stor | 299 | 80
+Max | 399 | 200
+v a2*12 kr | Hur många kronor kostar abonnemanget Mellan för ett år?
+v a1*8;a3*2;#1+#2 kr | Hur många kronor per månad kostar åtta abonnemang av sorten Liten och två av sorten Stor sammanlagt?
+
+v a4-a3;#1*12 kr | Hur många kronor dyrare per år är abonnemanget Max än abonnemanget Stor?
+s b4-b2 GB | Hur många fler GB surf ger abonnemanget Max än abonnemanget Mellan?
+v a4*25n kr | Abonnemanget Max får 25 % rabatt. Hur många kronor kostar det då per månad?
+
+@tabell Insamlingen till välgörenhet
+i Tabellen visar en insamling på fyra kontor.
+k Kontor | Anställda (personer) | Insamlat (kr)
+Gävle | 40 | 6 000
+Malmö | 75 | 9 000
+Kiruna | 20 | 3 600
+Borås | 65 | 5 200
+= Totalt | * | *
+r a? max | Rangordna kontoren efter antalet anställda. Börja med flest.
+v b2/a2 kr | Hur många kronor samlade kontoret i Malmö in per anställd?
+v b1%bT % | Hur många procent av det insamlade kom från Gävle?
+f b3=b1+b2+b4;bT-#1 kr | Hur många kronor samlade kontoret i Kiruna in?
+s bT/aT kr | Hur många kronor samlades in per anställd på de fyra kontoren sammanlagt?
+
+@tabell Simhallens besökare
+i Tabellen visar hur många som besökte en simhall under fyra dagar.
+k Dag | Vuxna (besökare) | Barn (besökare)
+Fredag | 140 | 60
+Lördag | 230 | 190
+Söndag | 180 | 220
+Måndag | 95 | 35
+v a2+b2 besökare | Hur många besökare hade simhallen på lördagen sammanlagt?
+v a3+b3;b3%#1 % | Hur många procent av besökarna på söndagen var barn?
+s b3-b2 besökare | Hur många fler barn kom på söndagen än på lördagen?
+v a: besökare | Hur många vuxna besökte simhallen under de fyra dagarna?
+r a?+b? max | Rangordna dagarna efter antalet besökare, vuxna och barn tillsammans. Börja med flest.
+
+@prislista Fika till mötet
+i Ett kafé levererar fika till möten. Alla på mötet får samma sak.
+k Fika | Pris per person (kr) | Minsta antal (personer)
+Bulle | 45 | 10
+Smörgås | 85 | 8
+Fruktfat | 38 | 5
+Tårta | 65 | 12
+v a1*25 kr | Vad kostar bulle till 25 personer?
+v a4*b4 kr | Vad kostar tårta till det minsta antalet personer som går att beställa för?
+s a2-a3 kr | Hur många kronor dyrare per person är smörgås än fruktfat?
+v a2*20;#1*10n kr | Den som beställer till minst 20 personer får 10 % rabatt. Vad kostar smörgås till 20 personer?
+r a? min | Rangordna fikat efter pris per person. Börja med det billigaste.
+
+@stapel Resor med lånecykel
+i Diagrammet visar hur många resor som gjordes med en stads lånecyklar.
+f En resa tar i genomsnitt [18] minuter.
+k Månad | Resor (resor)
+April | 300
+Maj | 500
+Juni | 750
+Juli | 600
+Augusti | 700
+t a5=a4+100 resor | I augusti gjordes 100 fler resor än i juli. Ställ in stapeln för augusti.
+v a3-a2;#1%a2 % | Med hur många procent ökade antalet resor från maj till juni?
+v a1*f1;#1/60 timmar | Hur många timmar tog resorna i april sammanlagt?
+s a1+a2+a3 resor | Hur många resor gjordes sammanlagt i april, maj och juni?
+v a3-a4;#1%a3 % | Med hur många procent minskade antalet resor från juni till juli?
+
+@cirkel Böckerna i skolans bibliotek
+i Diagrammet visar vilka sorters böcker som finns i ett skolbibliotek.
+f Biblioteket har [4 000] böcker.
+k Sort | Andel (%)
+Faktaböcker | 35
+Romaner | 40
+Bilderböcker | 15
+Serier | 10
+t a2=100-(a1+a3+a4) % | De fyra delarna är 100 % tillsammans. Ställ in delen för romaner.
+v f1*a1p böcker | Hur många faktaböcker har biblioteket?
+s f1*a4p böcker | Hur många serier har biblioteket?
+v a1-a3;f1*#1p böcker | Hur många fler faktaböcker än bilderböcker har biblioteket?
+v a3+a4 % | Hur många procent av böckerna är antingen bilderböcker eller serier?
+
+@linje Vattnet i dammen
+i Diagrammet visar hur högt vattnet stod i en damm varje vecka.
+f Dammen är full vid [300] cm.
+k Vecka | Nivå (cm)
+Vecka 1 | 240
+Vecka 2 | 225
+Vecka 3 | 210
+Vecka 4 | 230
+Vecka 5 | 255
+v a1-a3 cm | Hur många centimeter sjönk vattnet från vecka 1 till vecka 3?
+v a5%f1 % | Hur många procent av den fulla nivån når vattnet vecka 5?
+s f1-a4 cm | Hur många centimeter fattades till full damm vecka 4?
+v a:;#1/5 cm | Hur många centimeter högt stod vattnet i genomsnitt under de fem veckorna?
+v a5-a3 cm | Hur många centimeter steg vattnet från vecka 3 till vecka 5?
+
+@schema Tåget mellan två städer
+i Tidtabellen visar fyra tåg på samma sträcka och vad en biljett kostar.
+k Tåg | Avgår (kl) | Restid (minuter) | Biljett (kr)
+Tåg 1 | 06:15 | 95 | 180
+Tåg 2 | 08:30 | 80 | 260
+Tåg 3 | 12:00 | 110 | 150
+Tåg 4 | 17:20 | 85 | 240
+v c2-c3 kr | Hur många kronor dyrare är en biljett till tåg 2 än till tåg 3?
+s b3-b2 minuter | Hur många minuter längre tid tar tåg 3 än tåg 2?
+v c4*3 kr | Vad kostar tre biljetter till tåg 4?
+v c1*20n kr | Den som köper biljetten i förväg får 20 % rabatt. Vad kostar en biljett till tåg 1 då?
+r b? min | Rangordna tågen efter restid. Börja med den kortaste restiden.
+
+@grupp Tidningar och böcker i kiosken
+i Diagrammet visar vad en kiosk sålde under fyra dagar.
+k Dag | Tidningar (st) | Böcker (st)
+Måndag | 80 | 20
+Tisdag | 75 | 25
+Onsdag | 90 | 30
+Torsdag | 60 | 15
+t b4=a4*25p st | På torsdagen var antalet sålda böcker 25 % av antalet sålda tidningar. Ställ in stapeln för böcker på torsdagen.
+v a: st | Hur många tidningar sålde kiosken sammanlagt under de fyra dagarna?
+v a3/b3 gånger | Hur många gånger så många tidningar som böcker sålde kiosken på onsdagen?
+s a1-b1 st | Hur många fler tidningar än böcker sålde kiosken på måndagen?
+v b1+b2 st | Hur många böcker sålde kiosken sammanlagt på måndagen och tisdagen?
+
+@tabell Träningen inför loppet
+i Tabellen visar fyra löppass, hur långa de var och hur lång tid de tog.
+k Pass | Sträcka (km) | Tid (minuter)
+Pass 1 | 5 | 35
+Pass 2 | 8 | 52
+Pass 3 | 10 | 60
+Pass 4 | 12 | 75
+v b1/a1 minuter | Hur många minuter per kilometer tog pass 1 i genomsnitt?
+v a: km | Hur många kilometer var de fyra passen sammanlagt?
+s b4-b3 minuter | Hur många minuter längre tid tog pass 4 än pass 3?
+v b2/a2;#1*10 minuter | Hur många minuter tar tio kilometer med samma fart som på pass 2?
+r b?/a? min | Rangordna passen efter tiden per kilometer. Börja med det snabbaste passet.
+
+@tabell Borden på loppisen
+i Tabellen visar vad fyra bord på en loppis betalade i hyra och vad de sålde för.
+k Bord | Hyra (kr) | Sålt för (kr)
+Bord 1 | 150 | 900
+Bord 2 | 150 | 1 250
+Bord 3 | 200 | 1 600
+Bord 4 | 200 | 750
+= Totalt | * | *
+f b4=b1+b2+b3;bT-#1 kr | Hur många kronor sålde bord 4 för?
+v b3-a3 kr | Hur många kronor hade bord 3 kvar när hyran var betald?
+v a2%b2 % | Hur många procent av det som bord 2 sålde för gick till hyran?
+s b3-b1 kr | Hur många kronor mer sålde bord 3 för än bord 1?
+v b1%bT % | Hur många procent av hela försäljningen kom från bord 1?
+
+@stapel Matkassar per vecka
+i Diagrammet visar hur många matkassar ett företag lämnade ut.
+f En kasse kostar [600] kr.
+k Vecka | Kassar (kassar)
+Vecka 10 | 250
+Vecka 11 | 300
+Vecka 12 | 270
+Vecka 13 | 330
+Vecka 14 | 350
+t a3=a2*10n kassar | Vecka 12 lämnade företaget ut 10 % färre kassar än vecka 11. Ställ in stapeln för vecka 12.
+v a2-a1;#1%a1 % | Med hur många procent ökade antalet kassar från vecka 10 till vecka 11?
+v a1*f1 kr | Hur många kronor kostade kassarna sammanlagt vecka 10?
+s a5-a1 kassar | Hur många fler kassar lämnade företaget ut vecka 14 än vecka 10?
+v a4+a5 kassar | Hur många kassar lämnade företaget ut sammanlagt vecka 13 och vecka 14?
+
+@prislista Parkering i centrum
+i Prislistan visar vad det kostar att parkera på fyra platser.
+k Plats | Första timmen (kr) | Varje timme till (kr)
+Torget | 30 | 20
+Stationen | 25 | 25
+Hamnen | 20 | 15
+Garaget | 40 | 10
+v b1*2;a1+#1 kr | Vad kostar det att parkera i tre timmar på platsen Torget?
+v b4*4;a4+#1 kr | Vad kostar det att parkera i fem timmar på platsen Garaget?
+s a4-a3 kr | Hur många kronor dyrare är den första timmen på platsen Garaget än på platsen Hamnen?
+r a?+3*b? min | Rangordna platserna efter vad fyra timmar kostar. Börja med den billigaste.
+v a2+b2;#1*5 kr | En person parkerar två timmar om dagen i fem dagar på platsen Stationen. Vad kostar det sammanlagt?
+
+@tabell Lägenhetens rum
+i Tabellen visar måtten på fyra rum. Alla rum är rektanglar.
+f Nytt golv kostar [350] kr per m².
+k Rum | Längd (m) | Bredd (m)
+Kök | 4 | 3
+Sovrum | 3,5 | 4
+Vardagsrum | 6 | 5
+Hall | 2 | 3
+v a3*b3 m² | Hur många kvadratmeter är golvet i rummet Vardagsrum?
+s a1*b1 m² | Hur många kvadratmeter är golvet i rummet Kök?
+v a2*b2;a4*b4;#1-#2 m² | Hur många kvadratmeter större är golvet i rummet Sovrum än i rummet Hall?
+v a3*b3;#1*f1 kr | Vad kostar nytt golv i rummet Vardagsrum?
+r a?*b? max | Rangordna rummen efter hur stort golvet är. Börja med det största.
+
+@cirkel Lagringen i telefonen
+i Diagrammet visar vad som tar plats i en telefon.
+f Telefonen rymmer [200] GB.
+k Innehåll | Andel (%)
+Bilder | 45
+Appar | 25
+Musik | 12
+Ledigt | 18
+t a2=100-(a1+a3+a4) % | De fyra delarna är 100 % tillsammans. Ställ in delen för appar.
+v f1*a1p GB | Hur många GB tar bilderna i telefonen?
+v f1*a4p GB | Hur många GB är lediga i telefonen?
+s f1*a3p GB | Hur många GB tar musiken i telefonen?
+v a1-a3 procentenheter | Hur många procentenheter större är andelen bilder än andelen musik?
+
+@linje Priset på jordgubbar
+i Diagrammet visar vad en liter jordgubbar kostade på ett torg.
+k Vecka | Pris (kr per liter)
+Vecka 24 | 80
+Vecka 25 | 60
+Vecka 26 | 49
+Vecka 27 | 40
+Vecka 28 | 46
+v a1-a2;#1%a1 % | Med hur många procent sjönk priset från vecka 24 till vecka 25?
+v a3*4 kr | Vad kostade fyra liter jordgubbar vecka 26?
+s a1-a4 kr | Hur många kronor lägre var priset för en liter vecka 27 än vecka 24?
+v a5-a4;#1%a4 % | Med hur många procent steg priset från vecka 27 till vecka 28?
+v a:;#1/5 kr | Hur många kronor kostade en liter i genomsnitt under de fem veckorna?
+
+@tabell Poängen i lagtävlingen
+i Tabellen visar poängen för fyra lag i tre omgångar.
+k Lag | Omgång 1 (poäng) | Omgång 2 (poäng) | Omgång 3 (poäng)
+Röd | 24 | 30 | 27
+Blå | 28 | 22 | 34
+Grön | 19 | 33 | 26
+Gul | 25 | 24 | 26
+v a1+b1+c1 poäng | Hur många poäng fick lag Röd sammanlagt?
+v a2+b2+c2;#1/3 poäng | Hur många poäng fick lag Blå i genomsnitt per omgång?
+s b3-a3 poäng | Hur många fler poäng fick lag Grön i omgång 2 än i omgång 1?
+r a?+b?+c? max | Rangordna lagen efter poängen i alla tre omgångarna tillsammans. Börja med flest poäng.
+v a:;#1/4 poäng | Hur många poäng fick varje lag i genomsnitt i omgång 1?
+
+@tabell Hundar på pensionatet
+i Tabellen visar hur många hundar som bor på ett hundpensionat och vad det kostar.
+k Storlek | Hundar (hundar) | Pris per dygn (kr)
+Liten | 12 | 250
+Mellan | 9 | 300
+Stor | 6 | 350
+= Totalt | * | -
+f a2=a1+a3;aT-#1 hundar | Hur många hundar har storleken Mellan?
+v a1*b1 kr | Hur många kronor per dygn får pensionatet in från hundar med storleken Liten?
+v b3*7 kr | Vad kostar sju dygn för en hund med storleken Stor?
+s b3-b1 kr | Hur många kronor dyrare per dygn är storleken Stor än storleken Liten?
+v b2*4;#1*10n kr | En ägare får 10 % rabatt. Vad kostar fyra dygn för en hund med storleken Mellan?
+
+@grupp Kaffe och te i automaten
+i Diagrammet visar hur många koppar en automat sålde per vecka.
+k Vecka | Kaffe (koppar) | Te (koppar)
+Vecka 1 | 340 | 60
+Vecka 2 | 260 | 65
+Vecka 3 | 200 | 80
+Vecka 4 | 220 | 70
+t a4=a3*10u koppar | Vecka 4 sålde automaten 10 % fler koppar kaffe än vecka 3. Ställ in stapeln för kaffe vecka 4.
+v a1+b1;b1%#1 % | Hur många procent av kopparna vecka 1 var te?
+v b: koppar | Hur många koppar te sålde automaten under de fyra veckorna?
+s a2-b2 koppar | Hur många fler koppar kaffe än te sålde automaten vecka 2?
+v b3-b1;#1%b1 % | Hur många procent fler koppar te sålde automaten vecka 3 än vecka 1? Avrunda till hela procent.
+
+@tabell Fritidsgårdens utflykter
+i Tabellen visar fyra utflykter. Alla deltagare åker med bussen.
+k Utflykt | Deltagare (personer) | Buss (kr) | Inträde per person (kr)
+Djurparken | 40 | 6 000 | 220
+Badet | 25 | 2 750 | 90
+Museet | 30 | 3 000 | 0
+Klätterparken | 20 | 2 800 | 310
+v b1/a1 kr | Hur många kronor per deltagare kostar bussen till djurparken?
+v a2*c2 kr | Hur många kronor kostar inträdet till badet för alla deltagare sammanlagt?
+s b1-b4 kr | Hur många kronor dyrare är bussen till djurparken än bussen till klätterparken?
+v a4*c4;b4+#1 kr | Hur många kronor kostar utflykten till klätterparken sammanlagt, med både buss och inträde?
+w b?/a? max | Vilken utflykt har den dyraste bussen, räknat per deltagare?
+
+@prislista Tvätt av kläder
+i Prislistan visar vad en kemtvätt tar för fyra plagg.
+k Plagg | Vanlig (kr) | Express (kr)
+Skjorta | 45 | 70
+Kostym | 240 | 350
+Kappa | 280 | 420
+Klänning | 190 | 285
+v a1*6 kr | Vad kostar vanlig tvätt av sex skjortor?
+v b3-a3;#1%a3 % | Hur många procent dyrare är express än vanlig tvätt för en kappa?
+s b2-a2 kr | Hur många kronor dyrare är express än vanlig tvätt för en kostym?
+v a2+a4 kr | Vad kostar vanlig tvätt av en kostym och en klänning sammanlagt?
+v b4*20n kr | En kund får 20 % rabatt på express. Vad kostar det att tvätta en klänning med express då?
+
+@schema Grupperna i simskolan
+i Schemat visar fyra grupper i en simskola.
+f En plats kostar [900] kr per barn.
+k Grupp | Börjar (kl) | Längd (minuter) | Barn (barn)
+Grupp A | 15:00 | 30 | 8
+Grupp B | 15:45 | 45 | 12
+Grupp C | 16:45 | 40 | 10
+Grupp D | 17:30 | 60 | 15
+v c2*f1 kr | Hur många kronor får simskolan in från grupp B?
+s c: barn | Hur många barn går i simskolan sammanlagt?
+v b: minuter | Hur många minuter tar de fyra grupperna sammanlagt?
+v b2-b1;#1%b1 % | Hur många procent längre är passet för grupp B än för grupp A?
+r c? max | Rangordna grupperna efter antalet barn. Börja med flest.

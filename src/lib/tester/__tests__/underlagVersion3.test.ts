@@ -28,11 +28,11 @@ const B = baslinje as Record<string, string[]>
 const S = [...new Set(Object.keys(B).map((k) => k.split(':').slice(2).join(':')))]
 
 describe('underlagsversion 3', () => {
-  it('läser 1, 2 och 3 ur meta; nya sessioner får 5 (underlagVersion5.test.ts)', () => {
-    expect(UNDERLAG_VERSION).toBe(5)
+  it('läser 1, 2 och 3 ur meta; nya sessioner får 6 (underlagVersion6.test.ts)', () => {
+    expect(UNDERLAG_VERSION).toBe(6)
     expect(underlagsVersion({ underlag_version: 3 })).toBe(3)
     expect(underlagsVersion({ underlag_version: 2 })).toBe(2)
-    expect(underlagsVersion({ underlag_version: 6 })).toBe(1)
+    expect(underlagsVersion({ underlag_version: 7 })).toBe(1)
     expect(underlagsVersion(null)).toBe(1)
   })
 

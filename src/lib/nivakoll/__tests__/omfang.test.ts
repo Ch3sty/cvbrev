@@ -15,9 +15,9 @@ describe('Nivåkollens omfång', () => {
     expect(NIVAKOLL_OMFANG.matris.uppgifter).toBe(MATNING_ANTAL)
     expect(NIVAKOLL_OMFANG.figurserie.uppgifter).toBe(summa(NIVAKOLL_URVAL.figurserie))
     expect(NIVAKOLL_OMFANG.deduktiv.uppgifter).toBe(summa(NIVAKOLL_URVAL.deduktiv))
-    // Verbalt och numeriskt: en text eller ett underlag per nivå, fyra påståenden eller frågor var.
+    // Verbalt och numeriskt: en text eller ett underlag per nivå, fyra påståenden eller fem frågor var.
     expect(NIVAKOLL_OMFANG.verbal.uppgifter).toBe(summa(NIVAKOLL_URVAL.underlag) * 4)
-    expect(NIVAKOLL_OMFANG.numerisk.uppgifter).toBe(summa(NIVAKOLL_URVAL.underlag) * 4)
+    expect(NIVAKOLL_OMFANG.numerisk.uppgifter).toBe(summa(NIVAKOLL_URVAL.underlag) * 5)
     // Etapp 6: talserier, spatial och ordförråd.
     expect(NIVAKOLL_OMFANG.talserie.uppgifter).toBe(summa(NIVAKOLL_URVAL.talserie))
     expect(NIVAKOLL_OMFANG.spatial.uppgifter).toBe(summa(NIVAKOLL_URVAL.spatial))
@@ -42,7 +42,7 @@ describe('Nivåkollens omfång', () => {
     expect(nivakollKortRad(NIVAKOLL_OMFANG.verbal)).toBe('Nivåkoll, 5 min')
     expect(nivakollMinuterOrd('figurserie')).toBe('Sju minuter')
     expect(nivakollMinuterOrd('matris')).toBe('Åtta minuter')
-    expect(MAT_DIG.nivakollText('numerisk')).toBe('Åtta uppgifter, cirka tio minuter. Högst en om dagen räknas.')
+    expect(MAT_DIG.nivakollText('numerisk')).toBe('Tio uppgifter, cirka tio minuter. Högst en om dagen räknas.')
   })
 
   it('alla åtta typer har Nivåkollen, med typens egen tid (etapp 6)', () => {

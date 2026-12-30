@@ -92,7 +92,7 @@ type VnPublik = { kind: 'verbal' | 'numerisk'; nyckel: string; data: NivakollUpp
 function vnPoster(lista: { p: VnPublik; ul: VnUnderlag }[]): Map<string, VnU> {
   const utan: VnUtanNummer[] = lista.map(({ p, ul }) => {
     const d = p.data as Extract<NivakollUppgift, { kind: 'verbal' | 'numerisk' }>
-    return vnUppgiftFran(p.kind, { nyckel: p.nyckel, text: d.text, alternativ: d.alternativ }, vnUnderlagFran(p.kind, ul))
+    return vnUppgiftFran(p.kind, { nyckel: p.nyckel, text: d.text, alternativ: d.alternativ, fraga6: d.fraga6 }, vnUnderlagFran(p.kind, ul))
   })
   return new Map(numrera(utan).map((u) => [u.nyckel, u]))
 }

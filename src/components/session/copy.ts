@@ -72,8 +72,10 @@ function tidText(sek: number): string {
 export const BYGGD_FIGUR = 'din figur'
 /** Svarets namn på brädet i deduktivt, där användaren lägger ut svaret själv. */
 export const EGEN_LOSNING = 'din lösning'
+/** Svarets namn i Ordna (numeriskt), där svaret är hela ordningen. */
+export const EGEN_ORDNING = 'din ordning'
 /** Svar som är något eget och inte ett av alternativen: det rätta heter likadant. */
-export const arEget = (etikett: string): boolean => etikett === BYGGD_FIGUR || etikett === EGEN_LOSNING
+export const arEget = (etikett: string): boolean => etikett === BYGGD_FIGUR || etikett === EGEN_LOSNING || etikett === EGEN_ORDNING
 
 export const SESSION = {
   /** Undertiteln: "Nivåtest, grundnivå", "Träna, avancerad nivå", "Nivåkollen". */

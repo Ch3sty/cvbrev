@@ -337,7 +337,7 @@ export const HEM = {
     /** Ersätter metan när hon sitter på avancerad. */
     expertRad: 'Du är på expertnivå. Gör nivåtestet i stället.',
     textMeta: 'En text, fyra påståenden. Cirka tre minuter.',
-    sifferMeta: 'Ett underlag, fyra frågor. Cirka fem minuter.',
+    sifferMeta: 'Ett underlag, fem frågor. Cirka fem minuter.',
     /** Deduktivpasset (testplanen steg 1). */
     deduktivpass: 'Deduktiv slutledning',
     deduktivMeta: 'Fyra uppgifter med villkor att hålla reda på. Cirka sex minuter.',

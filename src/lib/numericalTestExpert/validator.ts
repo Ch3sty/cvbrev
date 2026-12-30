@@ -1,7 +1,10 @@
 import type { TestAnswer, QuestionType, Passage } from '@/lib/numericalTest/types';
 import questionBank from './questionBank.json';
+import { EXPERT6 } from '@/lib/numeriskV6/bank';
 
-const passages = questionBank as unknown as Passage[];
+const frysta = questionBank as unknown as Passage[];
+// Rättningen hittar alla underlag, oavsett sessionens underlagsversion.
+const passages = [...frysta, ...(EXPERT6 as unknown as Passage[])];
 
 export function validateAnswer(
   passageId: string,
@@ -53,6 +56,7 @@ export function getScoreByType(answers: TestAnswer[]) {
   return breakdown;
 }
 
-export function getAllPassages(): Passage[] {
-  return passages;
+/** Urvalets pool: den frysta banken till och med version 5, den nya från version 6. */
+export function getAllPassages(version: 1 | 2 | 3 | 4 | 5 | 6 = 1): Passage[] {
+  return version >= 6 ? (EXPERT6 as unknown as Passage[]) : frysta;
 }

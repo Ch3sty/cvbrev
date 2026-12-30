@@ -30,11 +30,11 @@ describe('nivån', () => {
 describe('urvalet och karensen', () => {
   const pool = passPool('verbal', 'grund')
 
-  it('pools i version 5: 75 texter grund, 75 avancerad, 36 underlag per nivå i numeriskt', () => {
+  it('pools i version 6: 75 texter och 60 numeriska underlag per nivå', () => {
     expect(pool.length).toBe(75)
     expect(passPool('verbal', 'avancerad').length).toBe(75)
-    expect(passPool('numerisk', 'grund').length).toBe(36)
-    expect(passPool('numerisk', 'avancerad').length).toBe(36)
+    expect(passPool('numerisk', 'grund').length).toBe(60)
+    expect(passPool('numerisk', 'avancerad').length).toBe(60)
   })
 
   it('väljer ett osett underlag, annars det äldst sedda och markerar upprepat', () => {
@@ -83,7 +83,7 @@ describe('urvalet och karensen', () => {
 
 describe('riktade pass', () => {
   it('numeriskt kräver två frågor med typen i underlaget', () => {
-    const id = passPool('numerisk', 'avancerad').find((p) => p.id === 'na-09-bemanning-skift')!.id
+    const id = passPool('numerisk', 'avancerad')[8].id
     const fam = familjerPerUppgift('numerisk', id)
     for (const f of VN_FAMILJER.numerisk) expect(harFamilj('numerisk', id, f)).toBe(fam.filter((x) => x.includes(f)).length >= 2)
   })

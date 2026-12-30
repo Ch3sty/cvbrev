@@ -6,8 +6,10 @@
 import { getAllPassages } from './validator';
 import type { UnderlagVersion } from '@/lib/tester/underlagVersion';
 import type { Passage } from './types';
+import { underlagFor6 } from '@/lib/numeriskV6/urval';
 import { blandaPassagernasAlternativ } from '@/lib/numericalTest/blandaAlternativ';
 
+/** Version 1 till 5: fem underlag med fyra frågor. Version 6: fyra med fem (numeriskV6/bank.ts). */
 export const PASSAGES_PER_SESSION = 5; // Kortat 2026-10-11 (riktlinjer-tester-v2 2.5).
 export const QUESTIONS_PER_PASSAGE = 4;
 export const TOTAL_QUESTIONS = PASSAGES_PER_SESSION * QUESTIONS_PER_PASSAGE;
@@ -34,8 +36,11 @@ function mulberry32(seed: number) {
 export function selectPassagesForSession(
   sessionId: string,
   count: number = PASSAGES_PER_SESSION,
-  version: UnderlagVersion = 1
+  version: UnderlagVersion = 1,
+  delar?: readonly string[] | null
 ): Passage[] {
+  // Version 6: rätt svars plats är utjämnad i banken, så svaren blandas inte.
+  if (version >= 6) return underlagFor6('grund', sessionId, delar) as unknown as Passage[];
   const shuffled = [...getAllPassages(version)];
   const rng = mulberry32(hashString(sessionId));
   for (let i = shuffled.length - 1; i > 0; i--) {

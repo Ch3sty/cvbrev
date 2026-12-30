@@ -19,17 +19,17 @@ import { selectProvPassagesForSession as numProv } from '@/lib/numericalTestProv
 import { fragorUnderlag, type ResultatFraga } from './resultat'
 import { sparadeDelar, underlagsVersion, type UnderlagVersion } from './underlagVersion'
 
-// Alla utom numeriskt expert tar sessionens underlagsversion (underlagVersion.ts).
+// Alla tar sessionens underlagsversion (underlagVersion.ts).
 const URVAL: Record<string, { valj: (id: string, v: UnderlagVersion, delar: string[] | null) => unknown[]; gruppera: 'svarstyp' | 'uppgiftstyp' | 'ingen' }> = {
   'verbal-resonemang': { valj: (id, v, d) => verbalGrund(id, undefined, v, d), gruppera: 'svarstyp' },
   'verbal-resonemang-v2': { valj: (id, v, d) => verbalAvancerad(id, undefined, v, d), gruppera: 'svarstyp' },
   'verbal-resonemang-prov': { valj: (id, v, d) => verbalProv(id, v, d), gruppera: 'svarstyp' },
   // Argumentationsanalysen har ingen typindelning som säger något.
   'verbal-resonemang-expert': { valj: (id, v, d) => verbalExpert(id, undefined, v, d), gruppera: 'ingen' },
-  'numeriskt-test': { valj: (id, v) => numGrund(id, undefined, v), gruppera: 'uppgiftstyp' },
-  'numeriskt-test-v2': { valj: (id, v) => numAvancerad(id, undefined, v), gruppera: 'uppgiftstyp' },
-  'numeriskt-test-expert': { valj: (id) => numExpert(id), gruppera: 'uppgiftstyp' },
-  'numeriskt-test-prov': { valj: (id, v) => numProv(id, v), gruppera: 'uppgiftstyp' },
+  'numeriskt-test': { valj: (id, v, d) => numGrund(id, undefined, v, d), gruppera: 'uppgiftstyp' },
+  'numeriskt-test-v2': { valj: (id, v, d) => numAvancerad(id, undefined, v, d), gruppera: 'uppgiftstyp' },
+  'numeriskt-test-expert': { valj: (id, v, d) => numExpert(id, undefined, v, d), gruppera: 'uppgiftstyp' },
+  'numeriskt-test-prov': { valj: (id, v, d) => numProv(id, v, d), gruppera: 'uppgiftstyp' },
 }
 
 export function fragorForUnderlag(slug: string, sessionId: string, answers: unknown, meta?: unknown): ResultatFraga[] {

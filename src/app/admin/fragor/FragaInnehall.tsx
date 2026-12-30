@@ -12,6 +12,7 @@ import FigurserieReview from '@/components/tests/serie/FigurserieReview';
 import Figurfraga6 from '@/components/tests/serie/Figurfraga6';
 import Deduktivfraga6 from '@/components/tests/deduktiv/Deduktivfraga6';
 import { DeduktivGenomgang } from '@/components/tests/deduktiv/DeduktivReview';
+import Sifferfraga6 from '@/components/tests/numerical-shared/Sifferfraga6';
 import { SpatialUppgift, Steg2Genomgang } from '@/components/tests/steg2/Uppgifter';
 import { ALLA_MATRISFRAGOR } from '@/lib/logicTestV7/selectQuestions.v7';
 import { genomgaFraga } from '@/lib/logicTestV7/visning';
@@ -72,6 +73,7 @@ export default function FragaInnehall({ kind, id }: { kind: VisaKind; id: string
   }
   const u = hittaUnderlagsfraga(kind, id);
   if (!u) return <EmptyState bare title="Frågan finns inte i banken." />;
+  if (u.num6) return <Sifferfraga6 underlag={u.num6.underlag} fraga={u.num6.fraga} />;
   return (
     <>
       <div>

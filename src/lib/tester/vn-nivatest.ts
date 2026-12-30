@@ -9,6 +9,9 @@
 // Ren typfil plus små rena hjälpare, går att importera från klienten.
 // =============================================================================
 
+import { arKod } from '@/lib/numeriskV6/kod';
+import type { Fraga6, Underlag6 } from '@/lib/numeriskV6/typer';
+
 export type VnTestKind = 'verbal' | 'numerisk';
 
 /** Ett underlag: texten, argumentet eller tabellen och diagrammet. */
@@ -25,6 +28,8 @@ export interface VnVisatUnderlag {
   kontext?: string | null;
   tabell?: { headers: string[]; rows: (string | number)[][]; caption?: string; highlightLastRow?: boolean } | null;
   diagram?: unknown | null;
+  /** Numeriskt från underlagsversion 6: hela underlaget, med den dolda rutan borttagen. */
+  num6?: Underlag6;
 }
 
 /** En uppgift: ett påstående eller en fråga, utan facit. */
@@ -42,6 +47,8 @@ export interface VnVisadUppgift {
   /** Ettbaserat nummer i underlaget och antal i underlaget. */
   iDel: number;
   delAntal: number;
+  /** Numeriskt från underlagsversion 6: svarssättet. Fria svar har inga alternativ. */
+  fraga6?: Fraga6;
 }
 
 export interface VnNivatestInnehall {
@@ -106,9 +113,16 @@ export function sparadeVnSvar(answers: unknown, uppgifter: readonly VnVisadUppgi
   return ut;
 }
 
-/** Svarsvärdet till visat index, null när det saknas. */
-export function vnIndex(u: VnVisadUppgift, varde: string | null | undefined): number | null {
+/** Svarsvärdet till visat index, null när det saknas. Utan alternativ är svaret en kod (numeriskV6/kod.ts). */
+export function vnIndex(u: Pick<VnVisadUppgift, 'alternativ'>, varde: string | null | undefined): number | null {
   if (varde == null) return null;
+  if (u.alternativ.length === 0) return arKod(varde) ? Number(varde) : null;
   const i = u.alternativ.findIndex((a) => a.id === varde);
   return i < 0 ? null : i;
+}
+
+/** Visat index till svarsvärdet: alternativets id, eller koden när svaret är fritt. */
+export function vnVarde(u: Pick<VnVisadUppgift, 'alternativ'>, index: number | null | undefined): string | null {
+  if (index == null) return null;
+  return u.alternativ.length === 0 ? String(index) : u.alternativ[index]?.id ?? null;
 }

@@ -3,11 +3,13 @@ import questionBank from './questionBank.json';
 import parti02 from './underlagParti02.json';
 import parti03 from './underlagParti03.json';
 import type { Passage } from './types';
+import { AVANCERAD6 } from '@/lib/numeriskV6/bank';
 
 const frysta = questionBank as Passage[];
 // Rättningen hittar alla underlag, oavsett sessionens underlagsversion.
 const medParti02 = [...frysta, ...(parti02 as unknown as Passage[])];
-const passages = [...medParti02, ...(parti03 as unknown as Passage[])];
+const fore6 = [...medParti02, ...(parti03 as unknown as Passage[])];
+const passages = [...fore6, ...(AVANCERAD6 as unknown as Passage[])];
 
 export function validateAnswer(
   passageId: string,
@@ -103,8 +105,9 @@ export function getPassageById(passageId: string): Passage | undefined {
   return passages.find((p) => p.id === passageId);
 }
 
-/** Urvalets pool: version 1 de frysta underlagen, version 2 plus parti 02, version 3 plus parti 03 (src/lib/tester/underlagVersion.ts). */
-export function getAllPassages(version: 1 | 2 | 3 | 4 | 5 = 1): Passage[] {
-  // Version 4 ändrar bara verbalt; numeriskt är som version 3.
-  return version >= 3 ? passages : version === 2 ? medParti02 : frysta;
+/** Urvalets pool: version 1 de frysta underlagen, version 2 plus parti 02, version 3 till 5 plus parti 03, version 6 den nya banken (src/lib/tester/underlagVersion.ts). */
+export function getAllPassages(version: 1 | 2 | 3 | 4 | 5 | 6 = 1): Passage[] {
+  if (version >= 6) return AVANCERAD6 as unknown as Passage[];
+  // Version 4 och 5 ändrar bara verbalt; numeriskt är som version 3.
+  return version >= 3 ? fore6 : version === 2 ? medParti02 : frysta;
 }

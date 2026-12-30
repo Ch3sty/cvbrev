@@ -7,7 +7,7 @@
 //
 // Antalen följer motorerna: matrisen MATNING_ANTAL (traning/niva.ts), övriga
 // NIVAKOLL_URVAL (nivakoll/motor.server.ts), där verbalt och numeriskt tar
-// två underlag med fyra påståenden eller frågor var. Testet
+// två underlag: fyra påståenden eller fem frågor var. Testet
 // __tests__/omfang.test.ts faller om de glider isär.
 //
 // Ren, inga beroenden, går att importera från klienten.
@@ -26,7 +26,7 @@ export const NIVAKOLL_OMFANG: Readonly<Record<NivakollTypId, NivakollOmfang>> = 
   figurserie: { uppgifter: 9, minuter: 7 },
   deduktiv: { uppgifter: 6, minuter: 9 },
   verbal: { uppgifter: 8, minuter: 5 },
-  numerisk: { uppgifter: 8, minuter: 10 },
+  numerisk: { uppgifter: 10, minuter: 10 },
   // Etapp 6: talserier 9 à 60 s, spatial 9 (tre former per nivå, 30 + 45 + 45 s), ordförråd 12 à 20 s.
   talserie: { uppgifter: 9, minuter: 9 },
   spatial: { uppgifter: 9, minuter: 6 },

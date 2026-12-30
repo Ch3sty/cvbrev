@@ -8,7 +8,7 @@
 //
 // - Urval, fast och med det lättaste först: figurserier 3 + 3 + 3 (en av varje sort),
 //   deduktivt 2 + 2 + 2, verbalt och numeriskt en text eller ett underlag ur
-//   grund och ett ur avancerad (fyra uppgifter var; expert har ingen
+//   grund och ett ur avancerad (fyra påståenden eller fem frågor var; expert har ingen
 //   passform). Det hon haft de senaste 30 dagarna väljs sist.
 // - Servern dömer. Klienten får uppgifterna utan facit; facit, förklaring och
 //   lösning kommer i vyn först när Nivåkollen är avslutad.
@@ -54,6 +54,7 @@ import {
 } from '@/lib/tester/sedda.server';
 import { settInomFonstret } from '@/lib/tester/pass-urval';
 import type { VnUnderlag } from '@/lib/tester/pass-typer';
+import type { Fraga6 } from '@/lib/numeriskV6/typer';
 import { arSteg2NivakollKind, NIVAKOLL_TEST_TYPE, passNivaUrNiva, vantadAndel, type NivakollKind } from './niva';
 import { bedomSteg2, lasSeddaSteg2, steg2Budget, steg2Grupp, steg2Uppgift, STEG2_NIVAKOLL_URVAL, valjSteg2Nivakoll } from './steg2.server';
 import { pFor, pGrund, pNiva } from './las.server';
@@ -64,11 +65,11 @@ type Klient = SupabaseClient<any, any, any>;
 
 /**
  * Provets tid per uppgift: figurserier 45, deduktivt 90, en text 150 på fyra
- * påståenden, ett underlag 300 på fyra frågor, talserier 60, ordförråd 20.
+ * påståenden, ett underlag 300 på fem frågor, talserier 60, ordförråd 20.
  * Spatial varierar per form (30 eller 45, snittet för urvalets former är 40);
  * Nivåkollen sparar då tiden per uppgift i metan (budgetar).
  */
-export const NIVAKOLL_BUDGET_S: Readonly<Record<NivakollKind, number>> = { figurserie: 45, deduktiv: 90, verbal: 37, numerisk: 75, talserie: 60, spatial: 40, ordforrad: 20 };
+export const NIVAKOLL_BUDGET_S: Readonly<Record<NivakollKind, number>> = { figurserie: 45, deduktiv: 90, verbal: 37, numerisk: 60, talserie: 60, spatial: 40, ordforrad: 20 };
 
 /** Antal uppgifter per banknivå (figurserier, deduktivt) och antal underlag per nivå (verbalt, numeriskt). */
 export const NIVAKOLL_URVAL = {
@@ -226,7 +227,7 @@ export function uppgiftFor(kind: NivakollKind, nyckel: string, niva: BankNiva, s
   const form = klientform(kind, underlag, sessionId);
   const p = form?.punkter.find((x) => x.nyckel === nyckel);
   if (!p) return null;
-  return { kind, nyckel, niva, underlag, text: p.text, alternativ: p.alternativ };
+  return { kind, nyckel, niva, underlag, text: p.text, alternativ: p.alternativ, ...(p.fraga6 ? { fraga6: p.fraga6 } : {}) };
 }
 
 /** Rättningen av ett svar (null = "Vet inte"): selected i originalindex, och genomgången. */
@@ -259,13 +260,18 @@ export function bedom(kind: NivakollKind, u: NivakollUppgift, svar: string | nul
   if (u.kind !== 'verbal' && u.kind !== 'numerisk') return null;
   if (svar === null) {
     // "Vet inte": rätt svar ur rättningen av ett giltigt svar.
-    const r = ratta(kind, u.underlag, u.nyckel, u.alternativ[0]?.id, sessionId);
+    const r = ratta(kind, u.underlag, u.nyckel, u.alternativ[0]?.id ?? reservSvar(u.fraga6), sessionId);
     if (!r) return null;
     return { selected: -1, correct: false, genomgang: { correct: false, ratt: r.ratt, valt: null, forklaring: r.forklaring, misstag: null, ...(r.vnFacit ? { data: r.vnFacit } : {}) } };
   }
   const r = ratta(kind, u.underlag, u.nyckel, svar, sessionId);
   if (!r) return null;
   return { selected: r.selected, correct: r.correct, genomgang: { correct: r.correct, ratt: r.ratt, valt: svar, forklaring: r.forklaring, misstag: null, ...(r.vnFacit ? { data: r.vnFacit } : {}) } };
+}
+
+/** Ett giltigt svar på en fråga utan alternativ, för att få facit när hon inte svarade. */
+function reservSvar(f: Fraga6 | undefined): string {
+  return f?.form === 'r' ? `1${(f.namn ?? []).map((_, i) => i).join('')}` : '0';
 }
 
 function familjNamn(kind: NivakollKind, u: NivakollUppgift, svar: string | null): string | null {

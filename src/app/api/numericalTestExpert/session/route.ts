@@ -6,9 +6,8 @@ import { testSkrivKlient } from '@/lib/tests/skrivKlient';
 import { checkTestSessionAccess } from '@/lib/tests/sessionGate';
 import { checkDailyTestQuota, quotaExceededBody } from '@/lib/quota/quotaService';
 import { signalQuotaWall } from '@/lib/quota/quotaWallSignal';
-// meta.antal: sessionens antal frågor, så att procenten räknas rätt när testet kortas (testConfig.totalForSession).
-import { TOTAL_QUESTIONS as ANTAL } from '@/lib/numericalTestExpert/selectPassages';
-import { vnInnehall } from '@/lib/tester/vn-nivatest.server';
+import { nyNumeriskMeta } from '@/lib/tester/verbalstart.server';
+import { vnGenomgang, vnInnehall } from '@/lib/tester/vn-nivatest.server';
 
 const TEST_TYPE = 'numerical-reasoning-expert';
 const QUOTA_MESSAGE = TEST_KVOT_MEDDELANDE;
@@ -46,7 +45,7 @@ export async function POST() {
 
     const { data: session, error: createError } = await testSkrivKlient()
       .from('logic_test_v4_sessions')
-      .insert({ user_id: user.id, test_type: TEST_TYPE, answers: [], meta: { antal: ANTAL } })
+      .insert({ user_id: user.id, test_type: TEST_TYPE, answers: [], meta: await nyNumeriskMeta(testSkrivKlient(), user.id, 'expert') })
       .select()
       .single();
 
@@ -90,7 +89,7 @@ export async function GET(request: Request) {
 
       // Sessionsramen (plan-testflode-2026-11-20 etapp 2): reservvägen får
       // uppgifterna utan facit i samma svar, så att banken lämnar klienten.
-      return NextResponse.json({ session, vn: session.completed_at ? null : vnInnehall('numeriskt-test-expert', session.id, session.meta) });
+      return NextResponse.json({ session, vn: session.completed_at ? null : vnInnehall('numeriskt-test-expert', session.id, session.meta), ...(session.completed_at ? { genomgang: vnGenomgang('numeriskt-test-expert', session.id, session.meta, session.answers) } : {}) });
     }
 
     const { data: sessions, error: fetchError } = await supabase

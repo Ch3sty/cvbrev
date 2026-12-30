@@ -65,6 +65,7 @@ const SUMMA = /^(totalt|total|summa)\b/i
 export type Slag = 'tabell' | 'stapel' | 'cirkel' | 'linje' | 'text' | 'blandat'
 
 export function slagFor(ul: VnVisatUnderlag): Slag {
+  if (ul.num6) return ul.num6.slag === 'stapel' || ul.num6.slag === 'grupp' ? 'stapel' : ul.num6.slag === 'cirkel' || ul.num6.slag === 'linje' ? ul.num6.slag : 'tabell'
   if (ul.tabell && ul.diagram) return 'blandat'
   if (ul.tabell) return 'tabell'
   const d = ul.diagram as { chartType?: string } | null | undefined

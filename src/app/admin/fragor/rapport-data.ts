@@ -5,6 +5,7 @@ import 'server-only';
  * skickades, hur alla andra har svarat och övriga rapporter på frågan.
  */
 
+import { med, tal } from '@/lib/numeriskV6/rita';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { ALLA_MATRISFRAGOR } from '@/lib/logicTestV7/selectQuestions.v7';
 import type { LayeredQuestion } from '@/lib/logicTestV7/layered.v7';
@@ -42,6 +43,18 @@ export function fragaFakta(kind: VisaKind, id: string): FragaFakta | null {
   if (kind === 'verbal' || kind === 'numerisk') {
     const u = hittaUnderlagsfraga(kind, id);
     if (!u) return null;
+    if (u.num6) {
+      const q = u.num6.fraga;
+      if (q.options.length) return { etiketter: q.options.map((o) => o.text), ratt: q.options.findIndex((o) => o.id === q.correctAnswerId), misstag: q.facit6.fel.map((x) => x?.text ?? '') };
+      // Fria svar: statistiken räknar det rätta, upp till åtta kända fel och övriga (numeriskV6/bank.ts plats6).
+      const kanda = q.facit6.form === 'r' ? [] : q.facit6.fel.slice(0, 8);
+      const luckor = Array.from({ length: 8 - kanda.length }, () => null);
+      return {
+        etiketter: [q.facit6.facittext, ...kanda.map((x) => med(tal(x?.v ?? 0), q.facit6.enhet)), ...luckor.map(() => ''), 'Annat svar'],
+        ratt: 0,
+        misstag: ['', ...kanda.map((x) => x?.text ?? ''), ...luckor.map(() => ''), ''],
+      };
+    }
     // Platserna är desamma som i klassiskStatistik: Sant 0, Falskt 1, Går inte att avgöra 2.
     if (!u.alternativ) return { etiketter: ['Sant', 'Falskt', 'Går inte att avgöra'], ratt: ['true', 'false', 'cannot_say'].indexOf(u.facit ?? ''), misstag: [] };
     return { etiketter: u.alternativ.map((a) => a.text), ratt: u.alternativ.findIndex((a) => a.ratt), misstag: [] };

@@ -7,7 +7,7 @@
 // =============================================================================
 
 import type { VnUnderlag } from '@/lib/tester/pass-typer'
-import type { VnVisatUnderlag } from '@/lib/tester/vn-nivatest'
+import { vnIndex, type VnVisatUnderlag } from '@/lib/tester/vn-nivatest'
 import type { VnU } from '../typer/Vn'
 
 export type VnKind = 'verbal' | 'numerisk'
@@ -16,7 +16,7 @@ export type VnKind = 'verbal' | 'numerisk'
 export function vnUnderlagFran(kind: VnKind, ul: VnUnderlag): VnVisatUnderlag {
   return kind === 'verbal'
     ? { id: ul.id, typ: 'text', titel: ul.titel, amne: ul.amne, text: ul.text ?? '' }
-    : { id: ul.id, typ: 'siffror', titel: ul.titel, amne: ul.amne, kontext: ul.kontext ?? null, tabell: ul.tabell ?? null, diagram: ul.diagram ?? null }
+    : { id: ul.id, typ: 'siffror', titel: ul.titel, amne: ul.amne, kontext: ul.kontext ?? null, tabell: ul.tabell ?? null, diagram: ul.diagram ?? null, ...(ul.num6 ? { num6: ul.num6 } : {}) }
 }
 
 /** En uppgift utan nummer i underlaget; numrera() sätter iDel och delAntal. */
@@ -37,7 +37,7 @@ export function numrera(lista: VnUtanNummer[]): VnU[] {
 /** En uppgift ur en punkt med alternativ (passen, Nivåkollen). */
 export function vnUppgiftFran(
   kind: VnKind,
-  p: { nyckel: string; text: string; alternativ: { id: string; text: string }[] },
+  p: { nyckel: string; text: string; alternativ: { id: string; text: string }[]; fraga6?: VnU['fraga6'] },
   underlag: VnVisatUnderlag,
   punkt?: string
 ): VnUtanNummer {
@@ -50,12 +50,9 @@ export function vnUppgiftFran(
     text: p.text,
     alternativ: p.alternativ,
     form: kind === 'verbal' ? 'tre' : 'rader',
+    ...(p.fraga6 ? { fraga6: p.fraga6 } : {}),
   }
 }
 
 /** Svarsvärdet (alternativets id) till visat index. */
-export function indexFor(u: Pick<VnU, 'alternativ'>, varde: string | null | undefined): number | null {
-  if (varde == null) return null
-  const i = u.alternativ.findIndex((a) => a.id === varde)
-  return i < 0 ? null : i
-}
+export const indexFor: (u: Pick<VnU, 'alternativ'>, varde: string | null | undefined) => number | null = vnIndex

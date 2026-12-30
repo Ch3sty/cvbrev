@@ -24,7 +24,7 @@ interface Bas {
 export type NivakollUppgift =
   | (Bas & { kind: 'figurserie'; form: SerieForm; rad: V7Cell[]; options: V7Cell[]; v6?: import('@/lib/figurserierV1/f6/rita').Visad6 })
   | (Bas & { kind: 'deduktiv'; intro: string | null; villkor: string[]; fraga: string; options: string[]; premisser: boolean; platser?: number | null; struktur?: import('@/lib/deduktivV1/struktur').DeduktivStruktur | null; dv6?: import('@/lib/deduktivV1/d6/typer').Visad6 })
-  | (Bas & { kind: 'verbal' | 'numerisk'; underlag: string; text: string; alternativ: { id: string; text: string }[] })
+  | (Bas & { kind: 'verbal' | 'numerisk'; underlag: string; text: string; alternativ: { id: string; text: string }[]; fraga6?: import('@/lib/numeriskV6/typer').Fraga6 })
   /** Talserier, spatial förmåga och ordförråd (etapp 6): steg2-motorns visade uppgift, utan facit. */
   | (Bas & { kind: 'talserie' | 'spatial' | 'ordforrad'; v: Record<string, unknown> });
 
