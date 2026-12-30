@@ -24,10 +24,10 @@ export async function POST(request: NextRequest) {
   if (!v.ok) return v.svar
   const { ids, dagar } = v.body
   if (!Array.isArray(ids) || ids.length === 0 || !ids.every((x) => typeof x === 'string' && UUID.test(x))) {
-    return fel(400, 'Markera minst en kund.')
+    return fel(400, 'Markera minst en användare.')
   }
   const unika = [...new Set(ids as string[])]
-  if (unika.length > MAX_KONTON) return fel(400, `Högst ${MAX_KONTON} kunder åt gången.`)
+  if (unika.length > MAX_KONTON) return fel(400, `Högst ${MAX_KONTON} användare åt gången.`)
   if (unika.includes(v.adminId)) return fel(400, 'Ditt eget konto kan inte vara med.')
   if (!DAGAR_VAL.includes(dagar as (typeof DAGAR_VAL)[number])) return fel(400, 'Välj 7, 14 eller 30 dagar.')
 

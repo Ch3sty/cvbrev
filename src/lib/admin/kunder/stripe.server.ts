@@ -188,10 +188,10 @@ export async function kollaDebitering(chargeId: string, kund: string): Promise<D
       ? { ok: false, status: 404, fel: 'Köpet finns inte i Stripe.' }
       : { ok: false, status: 502, fel: 'Stripe svarar inte. Inget har betalats tillbaka.' }
   }
-  if (idAv(charge.customer) !== kund) return { ok: false, status: 403, fel: 'Köpet hör inte till den här kunden.' }
+  if (idAv(charge.customer) !== kund) return { ok: false, status: 403, fel: 'Köpet hör inte till den här användaren.' }
   if (!charge.paid || charge.status !== 'succeeded') return { ok: false, status: 400, fel: 'Köpet är inte betalt.' }
   if (charge.disputed) {
-    return { ok: false, status: 400, fel: 'Kunden har bestridit köpet hos sin bank. Hantera det i Stripe.' }
+    return { ok: false, status: 400, fel: 'Användaren har bestridit köpet hos sin bank. Hantera det i Stripe.' }
   }
   const kvar = charge.amount - charge.amount_refunded
   if (kvar <= 0) return { ok: false, status: 409, fel: 'Hela köpet är redan återbetalt.' }

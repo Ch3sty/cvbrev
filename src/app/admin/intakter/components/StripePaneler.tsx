@@ -110,7 +110,7 @@ export default async function StripePaneler({ flodetStartat, vattenfallRad }: Pr
               <li key={m.id} className="px-4 py-3">
                 <div className="flex items-baseline justify-between gap-3">
                   <span className="min-w-0 truncate text-sm text-ink-1">
-                    {m.kund ?? 'kund utan e-post'}
+                    {m.kund ?? 'användare utan e-post'}
                   </span>
                   <span className="shrink-0 text-sm tabular-nums text-ink-1">{kronor(m.belopp)}</span>
                 </div>

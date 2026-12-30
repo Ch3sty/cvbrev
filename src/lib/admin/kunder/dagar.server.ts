@@ -82,7 +82,7 @@ async function flyttaDragningen(sub: Stripe.Subscription, dagar: number, nyckel:
   // Stripe ska ha flyttat slutet framåt och behållit en uppsägning.
   const efter = subscriptionPeriodEnd(s) ?? 0
   if (efter < nyDragning - 60) throw new Error('Stripe flyttade inte dragningen. Kontrollera prenumerationen i Stripe')
-  if (saUpp && !uppsagd(s)) throw new Error('Dagarna gick in men uppsägningen försvann. Säg upp igen med Avsluta åt kunden')
+  if (saUpp && !uppsagd(s)) throw new Error('Dagarna gick in men uppsägningen försvann. Säg upp igen med Avsluta åt användaren')
   if (typeof s.cancel_at === 'number' && s.cancel_at < nySista - 60) {
     throw new Error('Dragningen flyttades men sista dagen är kvar. Kontrollera prenumerationen i Stripe')
   }

@@ -115,9 +115,9 @@ export function uppsagtText(antal: number, kvarKr: number | null, sista: string 
 
 /** "Fem kunder slutar i januari", eller "slutar snart" över flera månader. */
 export function slutarRubrik(dagar: string[]): string {
-  if (!dagar.length) return 'Ingen kund slutar just nu';
+  if (!dagar.length) return 'Ingen användare slutar just nu';
   const manader = new Set(dagar.map((d) => d.slice(0, 7)));
-  const vem = `${antalOrd(dagar.length)} ${dagar.length === 1 ? 'kund' : 'kunder'}`;
+  const vem = `${antalOrd(dagar.length)} användare`;
   return manader.size === 1 ? `${vem} slutar i ${MANADER[middag(dagar[0]).getUTCMonth()]}` : `${vem} slutar snart`;
 }
 
@@ -538,7 +538,7 @@ export function behoverRader(u: BehoverUnderlag): BehoverRad[] {
     ut.push({
       nyckel: 'svar',
       ikon: 'penna',
-      rubrik: `${n} ${n === 1 ? 'kund' : 'kunder'} har skrivit varför`,
+      rubrik: `${n} användare har skrivit varför`,
       text: n === 1 ? 'Läs svaret' : 'Läs vad de svarade',
       href: kundkort(u.svar, '/admin/intakter'),
     });

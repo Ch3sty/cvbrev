@@ -37,6 +37,7 @@ import Anteckningar from './Anteckningar'
 import Atgardsknapp, { type Dialogval } from './Atgardsknapp'
 import type { DialogKund } from './Dialoger'
 import ForsokIgen from './ForsokIgen'
+import Inne from './Inne'
 import Resan from './Resan'
 import TesterPerDag from './TesterPerDag'
 import { KNAPP, KortRubrik, Tal } from './delar'
@@ -66,12 +67,12 @@ export default function KundVy({ k, stripe, laddar, tillbaka, nu }: KundVyProps)
         ? `Konto sedan ${datumLangt(rad.skapad)}`
         : 'Gratiskonto'
       : l.lage === 'tidigare'
-        ? 'Tidigare kund'
+        ? 'Har betalat tidigare'
         : paketNamnForKund(rad, nu)
 
   return (
     <>
-      <AdminVagg namn="Kunder">
+      <AdminVagg namn="Användare">
         <Link href={tillbaka} className={`${LANK_VAGG} inline-flex min-h-11 items-center`}>
           Tillbaka till listan
         </Link>
@@ -101,6 +102,8 @@ export default function KundVy({ k, stripe, laddar, tillbaka, nu }: KundVyProps)
           </div>
         ) : null}
 
+        <Inne k={k} nu={nu} />
+
         <div className="grid gap-4 lg:grid-cols-[minmax(0,9fr)_minmax(0,5fr)] lg:gap-5">
           <TesterPerDag tester={k.tester} nu={nu} />
           <GorNagot kund={kund} l={l} stripeOk={stripeOk} laddar={laddar} />
@@ -112,6 +115,7 @@ export default function KundVy({ k, stripe, laddar, tillbaka, nu }: KundVyProps)
               uppsagningar: k.uppsagningar,
               brev: k.brev,
               cv: k.cv,
+              inloggad: k.inloggad,
               skapad: rad.skapad,
               betalningar: stripe?.betalningar ?? [],
             })}
@@ -206,7 +210,7 @@ function Laget({
   const urStripe = (nod: ReactNode) => (laddar ? vantar : stripeOk ? nod : okant)
   const manader = (till: string | null) => {
     const n = manaderSomKund(start, till, nu)
-    return n === null ? null : <Tal tal={n} ord={n === 1 ? 'månad som kund' : 'månader som kund'} />
+    return n === null ? null : <Tal tal={n} ord={n === 1 ? 'månad som betalande' : 'månader som betalande'} />
   }
 
   let tal: ReactNode = null
@@ -265,8 +269,8 @@ function Laget({
   )
   const betallank = l.lage === 'misslyckad' && stripeOk && Boolean(stripe?.obetald)
   let andra: ReactNode = null
-  if (l.lage === 'uppsagd') andra = stripeOk ? knapp({ typ: 'angra', pris }, 'Kunden ångrar sig') : null
-  else if (l.lage === 'betalar') andra = stripeOk ? knapp({ typ: 'avsluta' }, 'Avsluta åt kunden') : null
+  if (l.lage === 'uppsagd') andra = stripeOk ? knapp({ typ: 'angra', pris }, 'Användaren ångrar sig') : null
+  else if (l.lage === 'betalar') andra = stripeOk ? knapp({ typ: 'avsluta' }, 'Avsluta åt användaren') : null
   else if (l.lage === 'tidigare') {
     andra = (
       <a href="#kop" className={KNAPP.replace('h-11', 'h-12')}>

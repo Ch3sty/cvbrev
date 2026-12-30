@@ -17,7 +17,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   const v = await kundVakt(request, params)
   if (!v.ok) return v.svar
   const hur = typeof v.body.hur === 'string' ? v.body.hur.trim() : ''
-  if (hur.length < 5 || hur.length > 500) return fel(400, 'Skriv hur kunden bad om det, till exempel "Mejl den 29 december".')
+  if (hur.length < 5 || hur.length > 500) return fel(400, 'Skriv hur användaren bad om det, till exempel "Mejl den 29 december".')
   if (!v.kund.stripeKund) return fel(400, 'Kontot har ingen prenumeration.')
 
   let sub: Awaited<ReturnType<typeof levandePrenumeration>>
@@ -26,7 +26,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   } catch {
     return fel(502, 'Stripe svarar inte. Inget har ändrats.')
   }
-  if (!sub) return fel(409, 'Prenumerationen har redan tagit slut. Kunden behöver köpa på nytt.')
+  if (!sub) return fel(409, 'Prenumerationen har redan tagit slut. Användaren behöver köpa på nytt.')
   if (!uppsagd(sub)) return fel(409, 'Prenumerationen är inte uppsagd.')
 
   const aktiv = sub
@@ -36,7 +36,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       adminId: v.adminId,
       typ: 'angra_uppsagning',
       userId: v.kund.id,
-      beskrivning: 'Tog bort uppsägningen på kundens begäran',
+      beskrivning: 'Tog bort uppsägningen på användarens begäran',
       nyckel: v.nyckel,
     },
     () => angraUppsagning(aktiv, v.nyckel)
@@ -51,6 +51,6 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   return NextResponse.json({
     ok: true,
     ...u.varde,
-    ...(error ? { varning: 'Prenumerationen fortsätter, men anteckningen om hur kunden bad om det sparades inte.' } : {}),
+    ...(error ? { varning: 'Prenumerationen fortsätter, men anteckningen om hur användaren bad om det sparades inte.' } : {}),
   })
 }

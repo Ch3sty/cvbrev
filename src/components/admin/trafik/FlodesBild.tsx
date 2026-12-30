@@ -18,7 +18,7 @@ export default function FlodesBild({ data }: { data: KallData }) {
   return (
     <figure className="mt-6 hidden lg:block">
       <figcaption className="sr-only">
-        Från källa till kund. {data.kallor.map((k) => `${k.namn}: ${k.konton} konton, ${k.kunder} kunder.`).join(' ')}
+        Från källa till betalande. {data.kallor.map((k) => `${k.namn}: ${k.konton} konton, ${k.kunder} betalande.`).join(' ')}
       </figcaption>
       <div aria-hidden="true" className="grid grid-cols-[150px_8px_minmax(0,1fr)_8px_210px] gap-x-1" style={{ height: f.hojd }}>
         <div className="relative">
@@ -55,7 +55,7 @@ export default function FlodesBild({ data }: { data: KallData }) {
         </div>
         <div className="relative text-vagg-ink">
           {[
-            { n: data.kunder, text: data.kunder === 1 ? 'blev kund' : 'blev kunder', b: f.kundBlock, klass: 'text-koppar-ljus' },
+            { n: data.kunder, text: 'blev betalande', b: f.kundBlock, klass: 'text-koppar-ljus' },
             { n: gratis, text: 'har gratiskonto', b: f.gratisBlock, klass: 'text-vagg-ink' },
           ].map((r) => (
             <p key={r.text} className="absolute left-4 flex items-baseline gap-2 whitespace-nowrap" style={{ top: r.b.y + Math.max(r.b.h, 40) / 2 - 22 }}>

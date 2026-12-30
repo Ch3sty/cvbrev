@@ -73,7 +73,7 @@ describe('remsan', () => {
   })
 
   it('rubriken klarar ingen, en och alla', () => {
-    expect(remsaRubrik(0, 0)).toBe('Ingen ny kund har sagt upp')
+    expect(remsaRubrik(0, 0)).toBe('Ingen ny betalande användare har sagt upp')
     expect(remsaRubrik(1, 1)).toBe('Den enda som sa upp hade slutat komma innan')
     expect(remsaRubrik(0, 3)).toBe('Ingen av tre hade slutat komma innan de sa upp')
     expect(remsaRubrik(2, 2)).toBe('Båda hade slutat komma innan de sa upp')
@@ -83,7 +83,7 @@ describe('remsan', () => {
 
   it('texten nämner frånvaron bara när någon varit borta', () => {
     const r = rad(['2026-12-01'], '2026-12-10')
-    expect(remsaText(r)).toMatch(/^Kunden hade varit borta i minst fem dagar\. /)
+    expect(remsaText(r)).toMatch(/^Användaren hade varit borta i minst fem dagar\. /)
     expect(remsaText({ ...r, tysta: 0 })).toMatch(/^Bilden visar/)
     expect(utanDagText(0)).toBeNull()
     expect(utanDagText(1)).toContain('En till har slutat, men saknar')
@@ -144,7 +144,7 @@ describe('kvar mot slutat', () => {
     expect(rad(underlag(), 'vecka2').not).toBe(null)
   })
 
-  it('rubriken kräver 25 procentenheter och fem kunder i båda grupperna', () => {
+  it('rubriken kräver 25 procentenheter och fem användare i båda grupperna', () => {
     const r = (a: number, b: number, c: number, d: number) => ({ kvar: { antal: a, av: b }, slutat: { antal: c, av: d } })
     expect(valjRad([r(3, 4, 0, 12)])).toBeNull()
     expect(valjRad([r(5, 8, 3, 8)])).not.toBeNull()
@@ -187,17 +187,17 @@ describe('kvar mot slutat', () => {
   it('för små grupper sägs vara för små, inte lika', () => {
     const j = byggJamforelse(underlag({ kunder: tio().slice(1), pass: testade(['b', 'c', 'd', 'e']) }), NU)
     expect(j.pekar).toBeNull()
-    expect(jamforRubrik(j)).toBe('För få kunder för att jämföra än')
+    expect(jamforRubrik(j)).toBe('För få användare för att jämföra än')
     expect(j.osaker).toBe('Gjorde klart minst ett test')
-    expect(jamforRubrik(byggJamforelse(underlag({ kunder: [] }), NU))).toBe('För få kunder för att jämföra än')
+    expect(jamforRubrik(byggJamforelse(underlag({ kunder: [] }), NU))).toBe('För få användare för att jämföra än')
   })
 
   it('förbehållen', () => {
     const bas = { kvar: 5, slutat: 12, osaker: null, aldre: 11, pekar: null }
-    expect(forbehall(bas)).toEqual(['Fem kunder är få. Läs det som en ledtråd, inte som ett bevis.', 'Elva äldre köp är inte med.'])
-    expect(forbehall({ ...bas, osaker: 'Kom tillbaka andra veckan' })[1]).toContain('för få kunder')
+    expect(forbehall(bas)).toEqual(['Fem användare är få. Läs det som en ledtråd, inte som ett bevis.', 'Elva äldre köp är inte med.'])
+    expect(forbehall({ ...bas, osaker: 'Kom tillbaka andra veckan' })[1]).toContain('för få användare')
     expect(forbehall({ ...bas, kvar: 20, slutat: 20, aldre: 0 })).toEqual([])
-    expect([seDemText(1), seDemText(11)]).toEqual(['Se kunden', 'Se de elva'])
+    expect([seDemText(1), seDemText(11)]).toEqual(['Se användaren', 'Se de elva'])
   })
 })
 
@@ -206,7 +206,7 @@ describe('tester per vecka', () => {
     expect([median([20, 2, 13]), median([7, 11]), median([])]).toEqual([13, 9, null])
   })
 
-  it('räknar bara kunder vars hela vecka har gått', () => {
+  it('räknar bara användare vars hela vecka har gått', () => {
     const kunder = [kund({ kopt: '2026-12-15T12:00:00Z' }), kund({ id: 'b', kopt: '2026-12-15T12:00:01Z' })]
     const v = byggJamforelse(underlag({ kunder }), NU).veckor
     expect(v.map((x) => x.slutat.av)).toEqual([2, 1, 0, 0])
@@ -225,7 +225,7 @@ describe('tester per vecka', () => {
     expect(t(0, 0, 0, 0)).toBeNull()
     expect(t(0, 1, 0, 1)).toBe('Båda testade även andra veckan.')
     expect(t(2, 2, 3, 3)).toBe('Ingen av fem testade andra veckan.')
-    expect(t(1, 1, 0, 0)).toBe('Den enda kunden gjorde inget test andra veckan.')
+    expect(t(1, 1, 0, 0)).toBe('Den enda användaren gjorde inget test andra veckan.')
   })
 })
 
@@ -235,7 +235,7 @@ describe('före köpet', () => {
     const t = byggKoptid([k(1), k(1.1), k(24), k(25), k(168), k(169)])
     expect(t.delar.map((d) => d.antal)).toEqual([1, 2, 2, 1])
     expect(koptidRubrik(t)).toBe('Tre av sex köpte första dygnet')
-    expect(koptidRubrik(byggKoptid([k(30)]))).toBe('Den enda kunden köpte senare än första dygnet')
+    expect(koptidRubrik(byggKoptid([k(30)]))).toBe('Den enda användaren köpte senare än första dygnet')
     expect(koptidRubrik(byggKoptid([k(30), k(31)]))).toBe('Ingen av två köpte första dygnet')
     expect(koptidRubrik(byggKoptid([]))).toBe('Inga köp att visa än')
   })

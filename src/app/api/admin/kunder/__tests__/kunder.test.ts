@@ -124,13 +124,13 @@ describe('export, antal och sök', () => {
   it('en formel i namnet blir text i filen', async () => {
     const svar = await hamta(exportera)
     const csv = await svar.text()
-    expect(svar.headers.get('content-disposition')).toMatch(/kunder-\d{4}-\d\d-\d\d\.csv/)
+    expect(svar.headers.get('content-disposition')).toMatch(/anvandare-\d{4}-\d\d-\d\d\.csv/)
     expect(csv).toContain(`"'=HYPERLINK(""http://x"")"`)
     expect(csv).toContain(`"'+anna@exempel.se"`)
     expect(csv).toContain('"Bo; ""B"""')
   })
 
-  it('filen har samma kunder som filtret, och bara de markerade med ids', async () => {
+  it('filen har samma användare som filtret, och bara de markerade med ids', async () => {
     const rader = async (q: string) => (await (await hamta(exportera, q)).text()).trim().split('\r\n').length - 1
     expect(await rader('')).toBe(2)
     expect(await rader('?grupp=betalar')).toBe(1)
@@ -138,7 +138,7 @@ describe('export, antal och sök', () => {
     expect((await (await hamta(antal, '?grupp=betalar')).json()).antal).toBe(1)
   })
 
-  it('söket ger kunder och deras kvitton, även på belopp', async () => {
+  it('söket ger användare och deras kvitton, även på belopp', async () => {
     const a = await (await hamta(sok, '?q=anna')).json()
     expect(a.kunder.map((k: { id: string }) => k.id)).toEqual([KUND])
     expect(a.kvitton.map((k: { id: string }) => k.id)).toEqual(['ch_1'])

@@ -6,7 +6,7 @@ import LyftKort from '@/components/rum/LyftKort'
 export default function KundFel({ rubrik }: { rubrik: string }) {
   return (
     <>
-      <AdminVagg namn="Kunder">
+      <AdminVagg namn="Användare">
         <h1 className="pb-4 pt-3 text-h1 text-vagg-ink">{rubrik}</h1>
       </AdminVagg>
       <Golv lyft>

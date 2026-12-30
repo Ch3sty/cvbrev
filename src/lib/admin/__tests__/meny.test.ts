@@ -8,8 +8,8 @@ describe('adminens meny', () => {
     expect(arAktiv('/admin/trafik', '/admin')).toBe(false)
   })
 
-  it('kundkortet hör till Kunder', () => {
-    expect(aktivSida('/admin/anvandare/abc')?.etikett).toBe('Kunder')
+  it('användarens sida hör till Användare', () => {
+    expect(aktivSida('/admin/anvandare/abc')?.etikett).toBe('Användare')
     expect(rumForAdmin('/admin/anvandare/abc?flik=1')).toBe('cv')
   })
 

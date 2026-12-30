@@ -24,7 +24,7 @@ export async function GET(request: NextRequest) {
     return new NextResponse(kunderSomCsv(rader, nu), {
       headers: {
         'Content-Type': 'text/csv; charset=utf-8',
-        'Content-Disposition': `attachment; filename="kunder-${dagISverige(nu)}.csv"`,
+        'Content-Disposition': `attachment; filename="anvandare-${dagISverige(nu)}.csv"`,
         'Cache-Control': 'no-store',
       },
     })

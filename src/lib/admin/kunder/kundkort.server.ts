@@ -26,6 +26,12 @@ export interface Kundkort {
   brev: string[]
   cv: string[]
   prisbesok: number
+  /** Tidpunkter i loggen de senaste 31 dagarna. */
+  besok: string[]
+  /** Alla inloggningar sedan kontot skapades. */
+  inloggningar: number
+  /** De senaste inloggningarna, nyast först. */
+  inloggad: string[]
   /** Null när tabellen inte finns än. */
   anteckningar: { id: string; text: string; tid: string; egen: boolean }[] | null
 }
@@ -40,7 +46,7 @@ export async function hamtaKundkort(id: string, adminId: string | null): Promise
   if (!UUID.test(id)) return null
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const admin = getSupabaseAdmin() as any
-  const [vy, profil, plan, logik, personlighet, smak, upp, mejl, atg, brev, cv, pris, ant] = await Promise.all([
+  const [vy, profil, plan, logik, personlighet, smak, upp, mejl, atg, brev, cv, pris, ant, besok, inlogg] = await Promise.all([
     admin.from('admin_user_rows').select(VY_KOLUMNER).eq('id', id).maybeSingle(),
     admin.from('profiles').select(`${PROFIL_KOLUMNER}, stripe_customer_id`).eq('id', id).maybeSingle(),
     admin.from('test_planer').select('provdatum, leverantor, mitt_test').eq('user_id', id).maybeSingle(),
@@ -82,6 +88,20 @@ export async function hamtaKundkort(id: string, adminId: string | null): Promise
       .eq('user_id', id)
       .order('created_at', { ascending: false })
       .limit(50),
+    admin
+      .from('user_activities')
+      .select('created_at')
+      .eq('user_id', id)
+      .gte('created_at', new Date(Date.now() - 31 * 86_400_000).toISOString())
+      .order('created_at', { ascending: false })
+      .limit(1000),
+    admin
+      .from('user_activities')
+      .select('created_at', { count: 'exact' })
+      .eq('user_id', id)
+      .eq('activity_type', 'login')
+      .order('created_at', { ascending: false })
+      .limit(40),
   ])
   if (vy.error) throw new Error(`admin_user_rows: ${vy.error.message}`)
   if (!vy.data) return null
@@ -139,6 +159,9 @@ export async function hamtaKundkort(id: string, adminId: string | null): Promise
     brev: tider(brev),
     cv: tider(cv),
     prisbesok: pris.count ?? 0,
+    besok: tider(besok),
+    inloggningar: inlogg.count ?? 0,
+    inloggad: tider(inlogg),
     anteckningar: ant.error
       ? null
       : ((ant.data ?? []) as Rad[]).map((a) => ({

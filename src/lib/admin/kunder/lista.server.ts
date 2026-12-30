@@ -17,6 +17,7 @@ import {
   matchar,
   perVecka,
   raknaGrupper,
+  senaste,
   sortera,
   type Grupp,
   type KundFilter,
@@ -24,12 +25,13 @@ import {
   type ListRad,
   type Mottagare,
 } from './urval'
+import { nyaKonton, type NyaKonton, type Period } from './utveckling'
 
 type Rad = Record<string, unknown>
 const text = (v: unknown): string | null => (typeof v === 'string' && v ? v : null)
 
 export const VY_KOLUMNER =
-  'id, email, full_name, created_at, last_activity_at, subscription_status, premium_until, premium_source, premium_scope, acquisition_source, undantag, letter_count, cv_count'
+  'id, email, full_name, created_at, last_active, last_activity_at, subscription_status, premium_until, premium_source, premium_scope, acquisition_source, undantag, letter_count, cv_count'
 export const PROFIL_KOLUMNER =
   'id, price_id, current_period_end, cancel_at_period_end, paket_started_at, quota_emails_opt_out, erbjudanden_mejl'
 
@@ -41,7 +43,8 @@ export function tillRad(r: Rad, p: Rad, provdatum: string | null): KundRad {
     epost: text(r.email),
     namn: text(r.full_name),
     skapad: text(r.created_at),
-    senast: text(r.last_activity_at),
+    // Loggen missar besök där inget gjordes. last_active skrivs vid varje besök.
+    senast: senaste(text(r.last_activity_at), text(r.last_active)),
     status: text(r.subscription_status),
     uppsagd: p.cancel_at_period_end === true,
     periodSlut: text(p.current_period_end),
@@ -113,6 +116,11 @@ export interface KundSida {
   /** De första i urvalet, för "Markera alla". Lika många som ett utskick tar. */
   markerbara: Mottagare[]
   kallor: { kalla: string; antal: number }[]
+}
+
+/** Nya konton per dag, vecka eller månad. */
+export async function hamtaNyaKonton(period: Period, nu: number): Promise<NyaKonton> {
+  return nyaKonton(await hamtaKunder(), period, nu)
 }
 
 export async function hamtaKundSida(f: KundFilter, nu: number = Date.now()): Promise<KundSida> {

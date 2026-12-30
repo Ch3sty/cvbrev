@@ -210,7 +210,7 @@ export function remsaBredd(rader: readonly RemsRad[]): number {
 }
 
 export function remsaRubrik(tysta: number, totalt: number): string {
-  if (totalt === 0) return 'Ingen ny kund har sagt upp'
+  if (totalt === 0) return 'Ingen ny betalande användare har sagt upp'
   if (totalt === 1) {
     return tysta ? 'Den enda som sa upp hade slutat komma innan' : 'Den enda som sa upp hade varit inne dagarna innan'
   }
@@ -221,10 +221,10 @@ export function remsaRubrik(tysta: number, totalt: number): string {
 
 export function remsaText(r: Remsa): string {
   const fran = datumUt(r.fran)
-  if (!r.rader.length) return `Gäller kunder som har köpt sedan den ${fran} och sagt upp hos oss.`
-  const vem = r.tysta === 1 ? 'Kunden' : 'De'
+  if (!r.rader.length) return `Gäller användare som har köpt sedan den ${fran} och sagt upp hos oss.`
+  const vem = r.tysta === 1 ? 'Användaren' : 'De'
   const borta = r.tysta ? `${vem} hade varit borta i minst ${gemen(TYST_DAGAR)} dagar. ` : ''
-  return `${borta}Bilden visar kunder som har köpt sedan den ${fran} och sagt upp hos oss.`
+  return `${borta}Bilden visar användare som har köpt sedan den ${fran} och sagt upp hos oss.`
 }
 
 export function utanDagText(n: number): string | null {
@@ -473,7 +473,7 @@ export function jamforRubrik(j: Pick<Jamforelse, 'kvar' | 'slutat' | 'pekar'>): 
     if (p.ingen) return `Ingen av ${gemen(p.slutat)} som slutade ${p.vad}`
     return `${n === p.slutat ? samtliga(n) : `${antalOrd(n)} av ${gemen(p.slutat)}`} som slutade ${p.vad}`
   }
-  if (Math.min(j.kvar, j.slutat) < MINST_KUNDER) return 'För få kunder för att jämföra än'
+  if (Math.min(j.kvar, j.slutat) < MINST_KUNDER) return 'För få användare för att jämföra än'
   return 'Första veckan gjorde båda grupperna ungefär lika mycket'
 }
 
@@ -486,7 +486,7 @@ export function jamforText(j: Pick<Jamforelse, 'pekar'>): string {
 }
 
 export function seDemText(n: number): string {
-  return n === 1 ? 'Se kunden' : `Se de ${gemen(n)}`
+  return n === 1 ? 'Se användaren' : `Se de ${gemen(n)}`
 }
 
 /** Förbehållen under jämförelsen. */
@@ -496,11 +496,11 @@ export function forbehall(j: Pick<Jamforelse, 'kvar' | 'slutat' | 'osaker' | 'al
   if (minst > 0 && minst < FA_KUNDER) {
     ut.push(
       minst === 1
-        ? 'En enda kund säger inte mycket. Läs det som en ledtråd, inte som ett bevis.'
-        : `${antalOrd(minst)} kunder är få. Läs det som en ledtråd, inte som ett bevis.`
+        ? 'En enda användare säger inte mycket. Läs det som en ledtråd, inte som ett bevis.'
+        : `${antalOrd(minst)} användare är få. Läs det som en ledtråd, inte som ett bevis.`
     )
   }
-  if (j.osaker && !j.pekar) ut.push(`Raden "${j.osaker}" skiljer mer, men har för få kunder för att lita på.`)
+  if (j.osaker && !j.pekar) ut.push(`Raden "${j.osaker}" skiljer mer, men har för få användare för att lita på.`)
   if (j.aldre > 0) ut.push(`${antalOrd(j.aldre)} äldre köp är inte med.`)
   return ut
 }
@@ -511,7 +511,7 @@ export function andraVeckanText(veckor: readonly VeckaTester[]): string | null {
   const av = v ? v.kvar.av + v.slutat.av : 0
   if (!v || av === 0) return null
   const utan = v.kvar.utan + v.slutat.utan
-  if (av === 1) return utan ? 'Den enda kunden gjorde inget test andra veckan.' : 'Den enda kunden testade även andra veckan.'
+  if (av === 1) return utan ? 'Den enda användaren gjorde inget test andra veckan.' : 'Den enda användaren testade även andra veckan.'
   if (utan === 0) return `${samtliga(av)} testade även andra veckan.`
   if (utan === av) return `Ingen av ${gemen(av)} testade andra veckan.`
   return `${antalOrd(utan)} av ${gemen(av)} gjorde inget test andra veckan.`
@@ -554,7 +554,7 @@ function andelRubrik(antal: number, av: number, vad: string): string {
 export function koptidRubrik(k: Koptid): string {
   const forsta = k.delar[0].antal + k.delar[1].antal
   if (k.totalt === 1)
-    return forsta ? 'Den enda kunden köpte första dygnet' : 'Den enda kunden köpte senare än första dygnet'
+    return forsta ? 'Den enda användaren köpte första dygnet' : 'Den enda användaren köpte senare än första dygnet'
   return andelRubrik(forsta, k.totalt, 'köpte första dygnet')
 }
 

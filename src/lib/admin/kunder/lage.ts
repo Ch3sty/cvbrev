@@ -3,7 +3,7 @@
 // Kundkortets läge, resan, händelserna och rutnätet med tester. Ren modul:
 // allt som avgör vad kundkortet säger går att testa utan Stripe och databas.
 
-import { kronor } from '@/lib/admin/tomt'
+import { klockslag, kronor } from '@/lib/admin/tomt'
 import type { Betalning, StripeKund } from './stripe.server'
 import { SKAL, arTidigare, dagISverige, dagarTill, harDagspass, narDag, type KundRad } from './urval'
 
@@ -62,7 +62,7 @@ export function lagesRubrik(l: KundLage, skal: string | null, nu: number): strin
     case 'bonus':
       return l.slut ? `Har Premium till ${narDag(l.slut, nu)}` : 'Har Premium utan slutdatum'
     case 'tidigare':
-      return skal ? `Slutade: ${skal.charAt(0).toLowerCase()}${skal.slice(1)}` : 'Tidigare kund'
+      return skal ? `Slutade: ${skal.charAt(0).toLowerCase()}${skal.slice(1)}` : 'Har betalat tidigare'
     default:
       return 'Har aldrig köpt'
   }
@@ -278,6 +278,7 @@ export function byggHandelser(d: {
   uppsagningar: readonly { id: string; skal: string; tid: string }[]
   brev: readonly string[]
   cv: readonly string[]
+  inloggad?: readonly string[]
   skapad: string | null
   betalningar: readonly Betalning[]
 }): Handelse[] {
@@ -333,7 +334,15 @@ export function byggHandelser(d: {
   }
   d.brev.forEach((tid, i) => ut.push({ id: `brev-${i}`, tid, ikon: 'penna', rubrik: 'Skrev ett personligt brev', detalj: null }))
   d.cv.forEach((tid, i) => ut.push({ id: `cv-${i}`, tid, ikon: 'penna', rubrik: 'Lade in ett CV', detalj: null }))
-  if (d.skapad) ut.push({ id: 'konto', tid: d.skapad, ikon: 'kunder', rubrik: 'Skapade konto', detalj: null })
+  // En rad per dag, med den senaste inloggningen.
+  const inne = new Set<string>()
+  for (const tid of d.inloggad ?? []) {
+    const dag = dagISverige(tid)
+    if (inne.has(dag)) continue
+    inne.add(dag)
+    ut.push({ id: `inlogg-${dag}`, tid, ikon: 'las', rubrik: 'Loggade in', detalj: `Klockan ${klockslag(tid)}` })
+  }
+  if (d.skapad) ut.push({ id: 'konto', tid: d.skapad, ikon: 'kunder', rubrik: 'Skapade konto', detalj: `Klockan ${klockslag(d.skapad)}` })
 
   return ut.sort((a, b) => Date.parse(b.tid) - Date.parse(a.tid))
 }

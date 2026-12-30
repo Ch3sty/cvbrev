@@ -114,7 +114,7 @@ export function kopHandelser(rader: KopRad[], franMs: number): Handelse[] {
       const text = r.aterbetalning
         ? `Återbetalning: ${r.paketNamn}, ${konto}`
         : `Köp: ${r.paketNamn}, ${konto}, ${
-            r.ny ? 'ny kund' : r.typ === 'lopande' ? 'förnyelse' : 'återkommande kund'
+            r.ny ? 'ny betalande användare' : r.typ === 'lopande' ? 'förnyelse' : 'har betalat förut'
           }`;
       return { id: r.id, typ: 'kop' as const, tid: r.tid, heldag: false, text, beloppOre: r.beloppOre };
     });
@@ -271,7 +271,7 @@ const PAKET_KOLUMNER: Array<{ nyckel: PaketNyckel; kolumn: keyof DagligaMetrik }
  * engångsköp och har ingen MRR, så den står inte med.
  */
 export function mrrPaketText(rad: DagligaMetrik | null | undefined): string {
-  if (!rad) return 'inga löpande kunder';
+  if (!rad) return 'inga betalande användare';
   const delar: string[] = [];
   for (const { nyckel, kolumn } of PAKET_KOLUMNER) {
     const n = Number(rad[kolumn] ?? 0);
@@ -280,7 +280,7 @@ export function mrrPaketText(rad: DagligaMetrik | null | undefined): string {
     if (!plan) continue;
     delar.push(`${n} × ${paketMedLangd(plan.key)} ${plan.amount} kr`);
   }
-  return delar.length ? delar.join(', ') : 'inga löpande kunder';
+  return delar.length ? delar.join(', ') : 'inga betalande användare';
 }
 
 // ---------------------------------------------------------------------------

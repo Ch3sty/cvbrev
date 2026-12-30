@@ -86,8 +86,8 @@ describe('skälen', () => {
   })
 
   it('säger inte att någon stannade när hen har slutat', () => {
-    expect(skalMening(data)).toContain('en av dem är fortfarande kund')
-    expect(skalMening({ ...data, avbrutna: data.avbrutna.filter((a) => !a.kundIdag) })).toContain('är inte kund i dag')
+    expect(skalMening(data)).toContain('en av dem betalar fortfarande')
+    expect(skalMening({ ...data, avbrutna: data.avbrutna.filter((a) => !a.kundIdag) })).toContain('betalar inte i dag')
     expect(skalMening({ ...data, uppsagda: 0 })).toBe('Ingen har sagt upp sedan september.')
   })
 

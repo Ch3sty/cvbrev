@@ -202,7 +202,7 @@ export default async function VeckorVy({
         </table>
         <p className="mt-3 text-meta text-ink-3">
           Besökare, spårval och köpsteg är unika personer per vecka ur PostHog. Nya konton ur
-          databasen, köp är nya betalande ur Stripe (kundens första lyckade betalning). Grått
+          databasen, köp är nya betalande ur Stripe (användarens första lyckade betalning). Grått
           &quot;mäts från&quot; betyder att händelsen inte fanns den veckan, inte att ingen gjorde det.
         </p>
       </Panel>

@@ -36,10 +36,10 @@ describe('uppsagt', () => {
   });
 
   it('nämner månaden bara när alla slutar i samma', () => {
-    expect(slutarRubrik(['2027-01-04', '2027-01-14'])).toBe('Två kunder slutar i januari');
-    expect(slutarRubrik(['2027-01-04'])).toBe('En kund slutar i januari');
-    expect(slutarRubrik(['2027-01-30', '2027-02-02'])).toBe('Två kunder slutar snart');
-    expect(slutarRubrik([])).toBe('Ingen kund slutar just nu');
+    expect(slutarRubrik(['2027-01-04', '2027-01-14'])).toBe('Två användare slutar i januari');
+    expect(slutarRubrik(['2027-01-04'])).toBe('En användare slutar i januari');
+    expect(slutarRubrik(['2027-01-30', '2027-02-02'])).toBe('Två användare slutar snart');
+    expect(slutarRubrik([])).toBe('Ingen användare slutar just nu');
   });
 });
 
@@ -190,11 +190,11 @@ describe('Behöver dig', () => {
       ['2 förnyas i morgon', 'Har inte varit inne på två veckor'],
       ['Google: 451 till 248 klick', 'Vecka 51 mot vecka 50'],
       ['6 rapporter om testfrågor', 'Tre säger att facit är fel'],
-      ['2 kunder har skrivit varför', 'Läs vad de svarade'],
+      ['2 användare har skrivit varför', 'Läs vad de svarade'],
     ]);
   });
 
-  it('sätter obetalt och driftfel först och länkar en ensam kund till kortet', () => {
+  it('sätter obetalt och driftfel först och länkar en ensam användare till kortet', () => {
     const r = behoverRader({ ...tomt, obetalda: ['x'], misslyckade7: 2, fel24: 1, timmarSedanInsamling: 40, svar: ['y'] });
     expect(r.map((x) => x.nyckel)).toEqual(['obetalda', 'insamling', 'fel', 'svar']);
     expect(r[0].href).toBe('/admin/anvandare/x');

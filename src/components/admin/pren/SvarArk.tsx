@@ -32,9 +32,9 @@ export default function SvarArk({ data }: { data: Pick<SkalData, 'svar' | 'avbru
   return (
     <>
       <button type="button" onClick={() => setOppen(true)} className={`${KNAPP_PRIMAR} lg:w-auto`}>
-        Läs kundernas svar
+        Läs användarnas svar
       </button>
-      <Sheet open={oppen} onClose={() => setOppen(false)} title="Kundernas svar" description="Allt som har skrivits sedan september." size="lg">
+      <Sheet open={oppen} onClose={() => setOppen(false)} title="Användarnas svar" description="Allt som har skrivits sedan september." size="lg">
         <div className="flex flex-col gap-6 pb-2">
           <Del rubrik="Med egna ord">
             {data.svar.length ? (
@@ -62,7 +62,7 @@ export default function SvarArk({ data }: { data: Pick<SkalData, 'svar' | 'avbru
                   <li key={a.id} className="flex flex-wrap items-center justify-between gap-x-3">
                     <KundLank p={a} />
                     <span>
-                      {a.skal}, {datumKort(a.tid)}. {a.kundIdag ? 'Fortfarande kund.' : 'Inte kund i dag.'}
+                      {a.skal}, {datumKort(a.tid)}. {a.kundIdag ? 'Betalar fortfarande.' : 'Betalar inte i dag.'}
                     </span>
                   </li>
                 ))}
