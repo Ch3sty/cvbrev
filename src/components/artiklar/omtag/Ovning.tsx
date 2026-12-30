@@ -44,6 +44,7 @@ import OvningSvar from './OvningSvar'
 import OvningRegler from './OvningRegler'
 import TalLosning from './TalLosning'
 import FigurLosning from './FigurLosning'
+import Fs6Figur from './Fs6Figur'
 
 const BOKSTAV = (i: number) => String.fromCharCode(65 + i)
 
@@ -79,9 +80,9 @@ function figurdata(id: string): Figurdata | null {
     return {
       form: f.udda ? 'udda' : 'serie',
       kolumner: f.celler.length,
-      celler: f.celler.map((c, i) => (c ? <FigurV7 key={i} cell={c} /> : null)),
+      celler: f.celler.map((c, i) => (c ? <Fs6Figur key={i} c={c} /> : null)),
       lucka: f.celler.findIndex((c) => !c),
-      alternativ: f.alternativ.map((c, i) => <FigurV7 key={i} cell={c} />),
+      alternativ: f.alternativ.map((c, i) => <Fs6Figur key={i} c={c} />),
       ratt: f.ratt,
       beskrivning: f.beskrivning,
       fel: f.fel,
@@ -304,7 +305,15 @@ export function Ovning(p: OvningProps & { figur?: Figurdata | null }) {
           <div className="ov-los-kropp">
             {fig?.regler ? <OvningRegler nyckel={p.id} regler={fig.regler} slug={slug} /> : null}
             {facit ? <TalLosning g={facit} /> : null}
-            {fig?.facit6 ? <FigurLosning g={fig.facit6} /> : null}
+            {fig?.facit6 ? (
+              <FigurLosning id={p.id}>
+                {fig.facit6.steg.map((s, i) => (
+                  <li key={i}>
+                    <strong>{s.rubrik}.</strong> {s.text}
+                  </li>
+                ))}
+              </FigurLosning>
+            ) : null}
             {p.children}
             {form !== 'udda' && fig?.fel?.some(Boolean) ? (
               <>
