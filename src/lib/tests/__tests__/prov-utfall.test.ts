@@ -28,7 +28,7 @@ describe('hamtaProvUtfall', () => {
     const sidor = [new Array(1000).fill({ ratt: 4 }), [{ ratt: 5 }, { ratt: 2 }]]
     const anrop: unknown[][] = []
     const kedja: Record<string, unknown> = {}
-    for (const m of ['select', 'order']) kedja[m] = () => kedja
+    for (const m of ['select', 'order', 'neq']) kedja[m] = () => kedja
     kedja.eq = (...a: unknown[]) => (anrop.push(['eq', ...a]), kedja)
     kedja.range = (fran: number) => Promise.resolve({ data: sidor[fran / 1000], error: null })
     const from = vi.fn(() => kedja)
@@ -38,5 +38,8 @@ describe('hamtaProvUtfall', () => {
     expect(anrop).toContainEqual(['eq', 'totalt', 5])
     expect(utfall).toHaveLength(1002)
     expect(utfall?.slice(-2)).toEqual([5, 2])
+    // Bankversion 4 är svårare och jämförs bara med sig själv.
+    await hamtaProvUtfall({ from } as unknown as SupabaseClient<any>, 'matris', 5, 4)
+    expect(anrop).toContainEqual(['eq', 'version', 'v4'])
   })
 })

@@ -2712,6 +2712,8 @@ html {
 .sess-alt-matris .sess-kloss[data-tillstand="vald"] { background: var(--sess-ruta-vald); }
 .sess-alt-matris .sess-kloss[data-tillstand="ratt"] { background: var(--sess-ruta-ratt); }
 .sess-alt-matris .sess-kloss[data-tillstand="fel"] { background: var(--sess-ruta-fel); }
+/* Smal kloss: märket står under bokstaven, så att det aldrig täcker figuren. */
+@media (max-width: 1023.98px) { .sess-alt-matris [data-ruta-marke] { top: auto; right: auto; bottom: 7px; left: 9px; } }
 /* Genomgången regel för regel på brädet (session/matris/regelspel.tsx). */
 .sess-matrisbrade g[data-a] { transition: opacity .3s; }
 .sess-matrisbrade [data-lys] { position: relative; transition: opacity .3s; }

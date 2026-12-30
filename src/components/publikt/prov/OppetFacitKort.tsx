@@ -76,9 +76,14 @@ function DomTva({ post }: { post: ListPost<ProvU> }) {
       <div className="prov3-dom-kolumner">
         <div>
           <p className="prov3-dom-ey">{PROV3.dom.regeln}</p>
-          <p className="mt-1 text-[15px] font-semibold leading-[22px]" data-regel>
-            {post.facit.regel}
-          </p>
+          {post.facit.regel ? (
+            <p className="mt-1 text-[15px] font-semibold leading-[22px]" data-regel>
+              {post.facit.regel}
+            </p>
+          ) : (
+            // Matrisernas regler steg för steg står i spalten i stället för en färdig mening.
+            <div className="mt-2">{innehall}</div>
+          )}
         </div>
         <div>
           <p className="prov3-dom-ey">{C.misstag}</p>
@@ -104,7 +109,7 @@ function DomTva({ post }: { post: ListPost<ProvU> }) {
           ) : null}
         </div>
       </div>
-      {innehall ? <div className="mt-3">{innehall}</div> : null}
+      {innehall && post.facit.regel ? <div className="mt-3">{innehall}</div> : null}
     </section>
   )
 }
@@ -157,7 +162,7 @@ export default function OppetFacitKort({
   const UL = ritare.underlag
   const ratt = post.facit.correct
   const utfall = post.valt == null ? 'obesvarad' : ratt ? 'ratt' : 'fel'
-  const tva = !ritare.forklaringIUppgift && Boolean(post.facit.regel && post.facit.misstag)
+  const tva = !ritare.forklaringIUppgift && Boolean((post.facit.regel || (ritare.kind === 'matris' && post.facit.detalj)) && post.facit.misstag)
   const forklaringen: ReactNode = tva ? (
     <DomTva post={post} />
   ) : (

@@ -27,7 +27,12 @@ export function utfallMeta(meta: Record<string, unknown> | null | undefined): { 
   return typeof a === 'string' && SLUG.test(a) ? { artikel: a } : {}
 }
 
-export async function sparaProvUtfall(admin: SupabaseClient<any>, token: string): Promise<void> {
+/**
+ * Matrisens utfall. Databasfunktionen känner bankversion 1 till 3; från
+ * version 4 skrivs raden här, med samma undantag, så att versionen blir rätt.
+ */
+export async function sparaProvUtfall(admin: SupabaseClient<any>, token: string, version = 3): Promise<void> {
+  if (version > 3) return sparaProvUtfallTyp(admin, token, 'matris', `v${version}`)
   try {
     const { error } = await admin.rpc('spara_prov_utfall', { p_token: token })
     if (error) console.error('[prov-utfall] Kunde inte spara utfallet:', error.message)
@@ -43,7 +48,7 @@ export async function sparaProvUtfall(admin: SupabaseClient<any>, token: string)
  * undantagna. Skriver test_kind, så att typernas fördelningar aldrig blandas
  * med matrisens. Databasfunktionen lämnas orörd och skriver matrisens som förut.
  */
-export async function sparaProvUtfallTyp(admin: SupabaseClient<any>, token: string, testKind: string): Promise<void> {
+export async function sparaProvUtfallTyp(admin: SupabaseClient<any>, token: string, testKind: string, version = 'v1'): Promise<void> {
   try {
     const { data: rad } = await admin
       .from('anon_test_sessions')
@@ -68,7 +73,7 @@ export async function sparaProvUtfallTyp(admin: SupabaseClient<any>, token: stri
     const totalt = Array.isArray(r.questions) && r.questions.length > 0 ? r.questions.length : 5
     const skapad = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockholm' }).format(new Date(r.created_at))
     // D18 (plan v3, avsnitt 6): sidan provet startades från, bara slugen.
-    const nyRad = { skapad, testtyp: `${testKind}-prova`, ratt: r.score, totalt, version: 'v1', test_kind: testKind }
+    const nyRad = { skapad, testtyp: `${testKind}-prova`, ratt: r.score, totalt, version, test_kind: testKind }
     const artikel = utfallMeta(r.meta)
     let { error } = await admin.from('prov_utfall').insert({ ...nyRad, meta: artikel })
     // Kolumnen meta kommer med migreringen 20261228120000. Saknas den ännu

@@ -20,8 +20,8 @@ const TV: number = TRANINGSVERSION
 const franVersion = (q: unknown) => (q as { fran_version?: number }).fran_version
 
 describe('träningsversionen', () => {
-  it('klassiska test står på version 3 med 110 / 95 / 95 valbara', () => {
-    expect(BANK_VERSION).toBe(3)
+  it('klassiska test står på version 4, och version 3 har kvar sina 110 / 95 / 95', () => {
+    expect(BANK_VERSION).toBe(4)
     expect([poolFor('grund', 3).length, poolFor('avancerad', 3).length, poolFor('expert', 3).length]).toEqual([110, 95, 95])
   })
 

@@ -119,7 +119,8 @@ export async function POST(request: Request) {
     }
 
     const seed = provSeed(session)
-    const questions = questionsForToken(seed, bankVersion(session.meta))
+    const version = bankVersion(session.meta)
+    const questions = questionsForToken(seed, version)
     // Klienten skickar positionerna hon klickade på. Servern räknar om till
     // originalindex med provets permutation; det är dem som lagras och rättas.
     const answers: number[] = redanRattad
@@ -135,7 +136,7 @@ export async function POST(request: Request) {
     })
 
     let utfall: Awaited<ReturnType<typeof hamtaProvUtfall>>
-    if (redanRattad) utfall = await hamtaProvUtfall(admin)
+    if (redanRattad) utfall = await hamtaProvUtfall(admin, 'matris', questions.length, version)
     else {
       await admin
         .from('anon_test_sessions')
@@ -146,7 +147,7 @@ export async function POST(request: Request) {
       // Utfallet sparas anonymt i prov_utfall, en gång per prov (ägarens
       // beslut 2026-11-09). Databasfunktionen undantar ägaren och testkontona.
       // Utfallen läses samtidigt; det egna provet räknas in vid nästa cache.
-      const [, lasta] = await Promise.all([sparaProvUtfall(admin, token), hamtaProvUtfall(admin)])
+      const [, lasta] = await Promise.all([sparaProvUtfall(admin, token, version), hamtaProvUtfall(admin, 'matris', questions.length, version)])
       utfall = lasta
     }
 

@@ -97,11 +97,11 @@ const VALBARA_V4 = {
  * TRANINGSBANK). Slås till 3 av scripts/befordra-bank-v3.mjs när de
  * granskade frågorna ligger i V3-filerna och kontrollerna är gröna.
  *
- * Version 4 är byggd och testad men inte påslagen: passen och övningsproven
- * byter en vecka före de vanliga testen och det fria provet (ägarens beslut
- * 2026-12-30). Slå på den 2027-01-06 genom att sätta 4 här.
+ * Version 4 (påslagen 2026-12-30, ägarens beslut): de vanliga testen och det
+ * fria provet drar ur samma 900 frågor som träningen. Påbörjade och gamla
+ * test läser sin egen version.
  */
-export const BANK_VERSION: BankVersion = 3;
+export const BANK_VERSION: BankVersion = 4;
 export type BankVersion = 1 | 2 | 3 | 4;
 /**
  * Versionen testmotorn väljer ur (bank 3.1, beställning omgång 2 C1):

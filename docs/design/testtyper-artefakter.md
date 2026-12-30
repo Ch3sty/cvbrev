@@ -4,7 +4,7 @@ Före och efter för åtta testtyper. Artefakterna är privata och öppnas av ä
 
 | Testtyp | Artefakt | Läge |
 |---|---|---|
-| Matriser | https://claude.ai/artifact/6wxLeWuBfXojAPAx3zM6rz | Godkänd. Träning, Nivåkollen och övningsprov: införd 2026-12-30. Vanliga test och fria provet: 2027-01-06 |
+| Matriser | https://claude.ai/artifact/6wxLeWuBfXojAPAx3zM6rz | Införd överallt 2026-12-30: träning, Nivåkollen, övningsprov, vanliga test och fria provet |
 | Figurserier | https://claude.ai/artifact/GmyVTs5gj9zPkRLbLJyBhU | Väntar på ägaren |
 | Deduktivt | https://claude.ai/artifact/FZBKaBjDp3CFfSJKNc8kvc | Väntar på ägaren |
 | Talserier | https://claude.ai/artifact/RNzEr3XHevqj9fBbPpNDoy | Väntar på ägaren |
@@ -13,13 +13,9 @@ Före och efter för åtta testtyper. Artefakterna är privata och öppnas av ä
 | Numeriskt | https://claude.ai/artifact/TNzYHYVChg3aq8VfXC97cb | Väntar på ägaren |
 | Kroppar | https://claude.ai/artifact/DBSTMxeQMPW8jU2W7P33WZ | Väntar på ägaren |
 
-## Matriserna: steget den 6 januari 2027
+## Matriserna: att göra senare
 
-Version 4 för de vanliga testen och det fria provet är byggd och testad men avstängd.
+- Räkna om `src/data/prov-utfall.json` och siffrorna i `logiska-tester.mdx` på version 4 när minst några hundra har gjort det nya provet. Ändra då också texterna som säger att siffrorna gäller den förra omgången.
+- Jämförelsen med andra börjar om av sig själv: 25 slutförda test per nivå, 200 för det fria provet.
 
-1. Sätt `BANK_VERSION = 4` i `src/lib/logicTestV7/selectQuestions.v7.ts`. Artiklarnas fasta första uppgift följer med i samma deploy.
-2. Uppdatera `ProvUtfall` (versionen och texten om antalet uppgifter) och testerna som räknar med version 3: `m8.test.ts`, `traningsversion.test.ts`, `prov-utfall.test.tsx`.
-3. Läs igenom sidorna om det fria provet: det går då från två lätta till en svår uppgift.
-4. Jämförelsen med andra börjar om av sig själv och visas först vid 25 slutförda test.
-
-Tillbaka: sätt `BANK_VERSION = 3` (och `TRANINGSVERSION = 7` för träningen). Låt bankfilerna ligga kvar, påbörjade test läser dem.
+Tillbaka: sätt `BANK_VERSION = 3` och `TRANINGSVERSION = 7` i `selectQuestions.v7.ts`. Låt bankfilerna ligga kvar, påbörjade test läser dem.

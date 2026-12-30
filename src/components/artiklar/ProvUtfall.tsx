@@ -20,7 +20,8 @@
  * IP och ingen token; ägaren och testkontona undantas. Uppgifterna väljs ur
  * grundpoolen (poolFor('grund', 3), 110 uppgifter i dag), seedat på provet
  * eller, när provet startas i en artikel, på artikeln. Alla får alltså inte
- * samma fem. Testet prov-utfall.test.ts håller "drygt hundra" sant.
+ * samma fem. Siffrorna gäller version 3; provet står på version 4 sedan
+ * 2026-12-30 och får egna siffror när underlaget räknas om.
  *
  * Kortet bär .prov-rum (tokens i ljust och mörkt läge, som artikelns provruta);
  * introraden ovanför står i sidans egna färger.
@@ -91,7 +92,7 @@ export default function ProvUtfall({ matning }: { matning: ProvUtfallMatning }) 
   const storst = Math.max(...fordelning.map((r) => r.prov), 1)
   const vanligast = vanligastResultat(fordelning)
   const period = periodText(fran, till)
-  const knappText = 'Gör samma prov'
+  const knappText = 'Gör dagens prov'
 
   const artikelData =
     matning.yta === 'artikel'
@@ -105,7 +106,7 @@ export default function ProvUtfall({ matning }: { matning: ProvUtfallMatning }) 
 
   return (
     <div className="not-prose pu" {...artikelData}>
-      <p className="pu-intro">Så många rätt hade de som gjort vårt matrisprov utan konto.</p>
+      <p className="pu-intro">Så många rätt hade de som gjorde den förra versionen av vårt matrisprov utan konto.</p>
 
       <div className="pu-kort prov-rum">
         <p className="pu-huvud">
@@ -171,7 +172,7 @@ export default function ProvUtfall({ matning }: { matning: ProvUtfallMatning }) 
 
         <p className="pu-metod">
           Underlaget är {antal} avslutade prov från {period}. Provet är vårt eget och inte Assessios eller Alvas test:
-          fem matrisuppgifter som väljs ur en bank med drygt hundra, så alla har inte fått samma fem. Vi räknar prov och
+          fem matrisuppgifter som väljs ur en bank med drygt hundra, så alla har inte fått samma fem. Uppgifterna byttes ut den 30 december 2026, och dagens prov går från lätt till svårt. Vi räknar prov och
           inte personer, eftersom samma person kan ha gjort provet flera gånger. Våra egna testkonton är inte med.
         </p>
       </div>

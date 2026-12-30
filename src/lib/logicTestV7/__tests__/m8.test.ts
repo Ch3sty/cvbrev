@@ -2,7 +2,7 @@
  * Matrisernas bankversion 8 (m8/): varje uppgift har ett enda rätt svar som
  * går att räkna fram, stegen stryker alla fel svar och aldrig det rätta, och
  * inget av det når klienten före svaret. Bankversion 4 (vanliga test och det
- * fria provet) prövas här innan den slås på.
+ * fria provet) prövas här.
  */
 import { describe, expect, it } from 'vitest'
 import { AVANCERAD_V8, EXPERT_V8, GRUND_V8, PENSIONERADE_8, type M8Fraga } from '../m8/bank.server'
@@ -91,9 +91,9 @@ describe('bankversion 8', () => {
   })
 })
 
-describe('bankversion 4, byggd men inte påslagen', () => {
-  it('vanliga test står kvar på version 3 till den 6 januari 2027', () => {
-    expect(BANK_VERSION).toBe(3)
+describe('bankversion 4, vanliga test och fria provet', () => {
+  it('vanliga test och fria provet står på version 4, 300 per nivå', () => {
+    expect(BANK_VERSION).toBe(4)
     expect(bankVersion({ bank_version: 4 })).toBe(4)
     expect(underlagsVersion({ bank_version: 4 })).toBe(4)
     expect([poolFor('grund', 4).length, poolFor('avancerad', 4).length, poolFor('expert', 4).length]).toEqual([300, 300, 300])

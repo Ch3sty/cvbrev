@@ -11,14 +11,15 @@ describe('prov-utfall.json', () => {
     expect(PROV_UTFALL.fordelning.reduce((s, r) => s + r.prov, 0)).toBe(PROV_UTFALL.antal)
   })
 
-  it('gäller dagens prov: fem frågor och dagens bankversion', () => {
+  it('gäller förra bankversionen, och fem frågor som i dag', () => {
     expect(PROV_UTFALL.antalFragor).toBe(ANON_QUESTION_COUNT)
-    expect(PROV_UTFALL.version).toBe(`v${BANK_VERSION}`)
+    expect(PROV_UTFALL.version).toBe('v3')
+    expect(BANK_VERSION).toBe(4)
     expect(PROV_UTFALL.testtyp).toBe('matris-prova')
   })
 
   it('metodradens "drygt hundra" uppgifter håller', () => {
-    const n = poolFor('grund', BANK_VERSION).length
+    const n = poolFor('grund', 3).length
     expect(n).toBeGreaterThan(100)
     expect(n).toBeLessThan(150)
   })
@@ -53,7 +54,8 @@ describe('ProvUtfall', () => {
     expect(html).toContain('href="/verktyg/rekryteringstester/prova"')
     expect(html).toContain('data-cta-klick="/verktyg/rekryteringstester/prova"')
     expect(html).toContain('data-cta-variant="prov-utfall"')
-    expect(html).toContain('Gör samma prov')
+    expect(html).toContain('Gör dagens prov')
+    expect(html).toContain('den förra versionen av vårt matrisprov')
   })
 
   it('säljer inget annat och har inga tankstreck', () => {
