@@ -114,7 +114,7 @@ export default async function IntakterPage() {
         </div>
         {summa.utanPris ? (
           <p className="mt-3 text-sm text-vagg-mjuk">
-            {summa.utanPris} av kunderna har ett pris vi inte känner igen, så de räknas inte i kronor.
+            {summa.utanPris} av användarna har ett pris vi inte känner igen, så de räknas inte i kronor.
           </p>
         ) : null}
         <KalenderRad dagar={kalender} />
@@ -163,7 +163,7 @@ export default async function IntakterPage() {
         Aktiva kunder per paket, ur de sex kolumnerna i admin_daily_metrics.
         Per manad ar normaliserad: ett veckopaket ar 52/12 veckor i manaden.
       */}
-      <SectionCard rubrik="Aktiva kunder per paket" naken>
+      <SectionCard rubrik="Betalande användare per paket" naken>
         {medKunder.length ? (
           <ul className="divide-y divide-kant">
             {medKunder.map((p) => (
@@ -179,7 +179,7 @@ export default async function IntakterPage() {
                   </span>
                 </span>
                 <span className="shrink-0 text-sm tabular-nums text-ink-1">
-                  {tal(p.aktiva)} {p.aktiva === 1 ? 'kund' : 'kunder'}
+                  {tal(p.aktiva)} användare
                   <span className="text-ink-3">
                     {', '}
                     {p.nyckel === 'all_day'
@@ -192,12 +192,12 @@ export default async function IntakterPage() {
           </ul>
         ) : (
           <p className="px-4 py-3 text-sm text-ink-2">
-            {senaste ? `0 aktiva kunder ${datumKort(senaste.dag)}.` : '0 aktiva kunder.'}
+            {senaste ? `0 betalande användare ${datumKort(senaste.dag)}.` : '0 betalande användare.'}
           </p>
         )}
         {utan.length ? (
           <p className="border-t border-kant px-4 py-3 text-meta text-ink-3">
-            Inga kunder på {uppraknat(utan.map((p) => p.namn))}.
+            Inga betalande användare på {uppraknat(utan.map((p) => p.namn))}.
           </p>
         ) : null}
       </SectionCard>

@@ -29,7 +29,7 @@ function SidRad({ s }: { s: Rad }) {
       </div>
       <p className="flex shrink-0 items-baseline justify-end gap-2 lg:w-[120px]">
         <span className={`font-display text-[22px] font-extrabold leading-7 lg:text-[26px] ${s.kunder ? 'text-koppar-ink' : 'text-ink-3'}`}>{s.kunder}</span>
-        <span className="text-sm text-ink-2">{s.kunder === 1 ? 'kund' : 'kunder'}</span>
+        <span className="text-sm text-ink-2">betalande</span>
       </p>
     </li>
   )
@@ -38,13 +38,13 @@ function SidRad({ s }: { s: Rad }) {
 export default function SidorKort({ data }: { data: KallData }) {
   const resten = data.sidor.slice(VISA)
   return (
-    <LyftKort label="Sidorna som ger kunder" utanOverlapp className="lg:-mt-[30px] lg:p-7">
+    <LyftKort label="Sidorna som ger betalande användare" utanOverlapp className="lg:-mt-[30px] lg:p-7">
       <div className="flex flex-wrap items-center justify-between gap-3 pb-2">
         <h2 className="font-display text-[22px] font-extrabold leading-[27px] tracking-[-.02em] text-ink-1 lg:text-[28px] lg:leading-[34px]">
-          Sidorna som ger kunder
+          Sidorna som ger betalande användare
         </h2>
         <div className="flex gap-4 text-ink-2">
-          <Prick hel farg="var(--koppar)">Blev kund</Prick>
+          <Prick hel farg="var(--koppar)">Började betala</Prick>
           <Prick hel={false} farg="var(--rum)">Gratiskonto</Prick>
         </div>
       </div>

@@ -25,6 +25,9 @@ const kort = (rad: Parameters<typeof kundRad>[0] = {}, over: Partial<Kundkort> =
   brev: [],
   cv: [],
   prisbesok: 2,
+  besok: ['2026-12-28T10:00:00Z'],
+  inloggningar: 3,
+  inloggad: ['2026-12-28T10:00:00Z'],
   anteckningar: [],
   ...over,
 })
@@ -46,11 +49,11 @@ beforeEach(() => {
   vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }))
 })
 
-describe('kundkortets lägen', () => {
+describe('användarsidans lägen', () => {
   it.each([
-    ['uppsagd', stripe('active', {}, true), 'Slutar om 16 dagar', ['Skicka mejl', 'Kunden ångrar sig', 'Betala tillbaka']],
-    ['betalar', stripe('active'), 'Förnyas den 14 januari', ['Skicka mejl', 'Avsluta åt kunden']],
-    ['tidigare', stripe('canceled'), 'Tidigare kund', ['Skicka mejl']],
+    ['uppsagd', stripe('active', {}, true), 'Slutar om 16 dagar', ['Skicka mejl', 'Användaren ångrar sig', 'Betala tillbaka']],
+    ['betalar', stripe('active'), 'Förnyas den 14 januari', ['Skicka mejl', 'Avsluta åt användaren']],
+    ['tidigare', stripe('canceled'), 'Har betalat tidigare', ['Skicka mejl']],
     ['misslyckad', stripe('past_due', { obetald: { belopp: 14900, forsok: 2, nasta: '2027-01-02T10:00:00Z', skapad: null } }), 'Kortet nekades', ['Mejla betalningslänk', 'Ge fler dagar']],
     ['gratis', stripe(null, { betalningar: [] }), 'Har aldrig köpt', ['Skicka mejl', 'Ge fler dagar']],
   ])('%s', (_n, s, rubrik, knappar) => {
@@ -64,13 +67,13 @@ describe('kundkortets lägen', () => {
 
   it('innan Stripe har svarat finns inga knappar som ändrar något', () => {
     visa(kort(), null, true)
-    for (const n of ['Radera konto', 'Skicka mejl', 'Betala tillbaka', 'Avsluta åt kunden']) expect(knapp(n)).toBe(0)
+    for (const n of ['Radera konto', 'Skicka mejl', 'Betala tillbaka', 'Avsluta åt användaren']) expect(knapp(n)).toBe(0)
   })
 
   it('svarar inte Stripe går det att läsa men inte ändra betalningar', () => {
     visa(kort({ status: 'active', periodSlut: '2027-01-14T10:00:00Z' }), { ...stripe(null, { betalningar: [] }), fel: true })
     expect(screen.getByText(/Stripe svarar inte just nu/)).toBeTruthy()
-    expect(knapp('Avsluta åt kunden')).toBe(0)
+    expect(knapp('Avsluta åt användaren')).toBe(0)
     expect(knapp('Försök igen')).toBe(1)
   })
 })
@@ -126,13 +129,13 @@ describe('listan', () => {
     expect(container.querySelector('a[href="/api/admin/kunder/export?ids=a,b"]')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Mejla två' }))
     const ruta = await screen.findByRole('dialog')
-    expect(ruta.textContent).toContain('En kund är borttagen')
+    expect(ruta.textContent).toContain('En användare är borttagen')
     expect(within(ruta).queryByRole('button', { name: 'Ta bort Bo Exempel' })).toBeNull()
   })
 
   it('tomt läge', () => {
     lista([], { ...STANDARDFILTER, sok: 'zzz' })
-    expect(screen.getByText('Ingen kund matchar ”zzz”')).toBeTruthy()
+    expect(screen.getByText('Ingen användare matchar ”zzz”')).toBeTruthy()
   })
 })
 

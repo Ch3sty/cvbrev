@@ -41,7 +41,7 @@ describe('mönstren', () => {
     expect(arTestEpost('QA-stor@firma.se')).toBe(true);
   });
 
-  it('räknar gomer@gomer.se och vanliga kunder som riktiga kunder', () => {
+  it('räknar gomer@gomer.se och vanliga användare som riktiga användare', () => {
     expect(arTestEpost('gomer@gomer.se')).toBe(false);
     expect(arTestEpost('anna.qvist@gmail.com')).toBe(false);
     expect(arTestEpost('test@testbolaget.se')).toBe(false);
@@ -134,7 +134,7 @@ describe('hogqlUteslutning', () => {
 
 import { raknaNyaBetalande, kundId } from '../collect';
 
-describe('nya betalande = kundens första lyckade debitering', () => {
+describe('nya betalande = användarens första lyckade debitering', () => {
   const stripe = (tidigare: Record<string, boolean>) =>
     ({
       charges: {
@@ -152,7 +152,7 @@ describe('nya betalande = kundens första lyckade debitering', () => {
     expect(await raknaNyaBetalande(stripe({ cus_mnd: true }), lyckade)).toBe(1);
   });
 
-  it('räknar samma kund en gång per dag', async () => {
+  it('räknar samma användare en gång per dag', async () => {
     const lyckade = [
       { customer: 'cus_a', created: 100 },
       { customer: { id: 'cus_a' }, created: 50 },

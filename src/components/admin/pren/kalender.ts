@@ -112,5 +112,5 @@ export function perVecka(dagar: readonly KalenderDag[]): KalenderVecka[] {
 
 /** Namnet vi visar: förnamnet, annars e-posten. */
 export function visaNamn(k: { namn: string | null; epost: string | null }): string {
-  return k.namn?.trim().split(/\s+/)[0] || k.epost || 'Kund utan namn'
+  return k.namn?.trim().split(/\s+/)[0] || k.epost || 'Användare utan namn'
 }

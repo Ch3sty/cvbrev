@@ -117,7 +117,7 @@ export function skalMening(d: SkalData): string {
     const n = d.avbrutna.length
     delar.push(
       `${storBokstav(talOrd(n))} till började säga upp i appen utan att göra klart, och ${
-        kvar === n ? (n === 1 ? 'är fortfarande kund' : 'alla är fortfarande kunder') : kvar === 0 ? (n === 1 ? 'är inte kund i dag' : 'ingen av dem är kund i dag') : `${talOrd(kvar)} av dem är fortfarande kund`
+        kvar === n ? (n === 1 ? 'betalar fortfarande' : 'alla betalar fortfarande') : kvar === 0 ? (n === 1 ? 'betalar inte i dag' : 'ingen av dem betalar i dag') : `${talOrd(kvar)} av dem betalar fortfarande`
       }.`,
     )
   }

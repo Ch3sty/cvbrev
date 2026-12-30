@@ -23,6 +23,8 @@ import {
   arTidigare,
   betalar,
   dagarTill,
+  narMedTid,
+  narVar,
   franText,
   kallaText,
   prisKronor,
@@ -50,13 +52,15 @@ export interface ListanProps {
   filter: KundFilter
   kallor: { kalla: string; antal: number }[]
   rubrik: string
+  /** Listan står under diagrammen i stället för direkt under väggen. */
+  utanOverlapp?: boolean
   /** Serverns tid, så att datumen blir samma i webbläsaren. */
   nu: number
 }
 
 const namnet = (r: Mottagare) => r.namn?.trim() || r.epost || 'Utan namn'
 
-export default function Listan({ rader, markerbara, total, sida, antalSidor, filter, kallor, rubrik, nu }: ListanProps) {
+export default function Listan({ rader, markerbara, total, sida, antalSidor, filter, kallor, rubrik, utanOverlapp, nu }: ListanProps) {
   const router = useRouter()
   const [valdId, setValdId] = useState<string | null>(null)
   const [markerar, setMarkerar] = useState(false)
@@ -101,7 +105,7 @@ export default function Listan({ rader, markerbara, total, sida, antalSidor, fil
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_364px]">
-      <section aria-label="Kunder" className="relative z-[2] -mt-[30px] rounded-2xl border border-[color:var(--lyft-kant)] bg-papper p-4 shadow-lyft lg:p-7">
+      <section aria-label="Användare" className={`relative z-[2] rounded-2xl border border-[color:var(--lyft-kant)] bg-papper p-4 shadow-lyft lg:p-7 ${utanOverlapp ? '' : '-mt-[30px]'}`}>
         {markerar ? (
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 aria-live="polite" className="font-display text-kort-t text-ink-1">
@@ -161,7 +165,14 @@ export default function Listan({ rader, markerbara, total, sida, antalSidor, fil
         {rader.length === 0 ? (
           <Tomt sok={filter.sok} filtrerat={antalVal > 0 || filter.grupp !== 'alla'} />
         ) : (
-          <ul className="mt-3 max-lg:divide-y max-lg:divide-kant lg:-mx-4">
+          <>
+          <div aria-hidden={markerar || undefined} className="mt-4 hidden items-center gap-4 text-[13px] text-ink-2 md:flex">
+            <span className="flex-1">Användare</span>
+            <Kolumn namn="Skapat" sortering="skapad" filter={filter} />
+            <Kolumn namn="Senast inne" sortering="senast" filter={filter} />
+            <span className="w-[124px] text-right">Paket</span>
+          </div>
+          <ul className="mt-3 md:mt-1 max-lg:divide-y max-lg:divide-kant lg:-mx-4">
             {rader.map((r) => {
               const e = radEtikett(r, nu)
               const aktiv = !markerar && vald?.id === r.id
@@ -171,8 +182,12 @@ export default function Listan({ rader, markerbara, total, sida, antalSidor, fil
                   <span className="min-w-0 flex-1 text-left">
                     <span className="block truncate font-display text-[17px] font-bold leading-[22px] text-ink-1">{namnet(r)}</span>
                     {r.namn && r.epost ? <span className="block truncate text-sm leading-5 text-ink-2">{r.epost}</span> : null}
+                    <span className="block truncate text-[13px] leading-[18px] text-ink-2 md:hidden">
+                      {[r.skapad ? `Skapat ${narVar(r.skapad, nu).toLowerCase()}` : null, r.senast ? `inne ${narVar(r.senast, nu).toLowerCase()}` : null].filter(Boolean).join(', ')}
+                    </span>
                   </span>
-                  <VeckoStaplar veckor={r.veckor} className="mx-2 hidden md:block" />
+                  <span className="hidden w-[92px] shrink-0 text-left text-sm text-ink-1 md:block">{r.skapad ? narVar(r.skapad, nu) : 'Okänt'}</span>
+                  <span className="hidden w-[92px] shrink-0 text-left text-sm text-ink-1 md:block">{r.senast ? narVar(r.senast, nu) : 'Aldrig'}</span>
                   <span className="flex shrink-0 justify-end sm:min-w-[124px]">
                     <Pill e={e} />
                   </span>
@@ -216,13 +231,14 @@ export default function Listan({ rader, markerbara, total, sida, antalSidor, fil
               )
             })}
           </ul>
+          </>
         )}
 
         {rader.length > 0 ? (
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <p className="max-w-[52ch] text-[13px] leading-[18px] text-ink-2">
-              <span className="md:hidden">Datumet visar nästa betalning eller sista dagen (rött). Orange: tyst i minst två veckor.</span>
-              <span className="hidden md:inline">Staplarna visar tester per vecka i åtta veckor. Orange: tyst i minst två veckor.</span>
+              <span className="md:hidden">Datumet visar nästa betalning eller sista dagen (rött). Orange: betalar men har inte varit inne på två veckor.</span>
+              <span className="hidden md:inline">Orange: betalar men har inte varit inne på minst två veckor.</span>
             </p>
             {antalSidor > 1 ? (
               <nav aria-label="Sidor" className="flex items-center gap-2.5">
@@ -262,7 +278,7 @@ export default function Listan({ rader, markerbara, total, sida, antalSidor, fil
       </section>
 
       {vald && !markerar ? (
-        <Panel r={vald} nu={nu} href={kort(vald.id)} mejla={() => setArk('enmejl')} />
+        <Panel r={vald} nu={nu} utanOverlapp={utanOverlapp} href={kort(vald.id)} mejla={() => setArk('enmejl')} />
       ) : (
         <div className="hidden lg:block" />
       )}
@@ -302,29 +318,46 @@ function Tomt({ sok, filtrerat }: { sok: string; filtrerat: boolean }) {
       <span className="flex h-20 w-20 items-center justify-center rounded-full bg-ton text-ton-ink">
         <AdminIkonen namn={sok ? 'sok' : 'kunder'} size={34} />
       </span>
-      <p className="mt-4 font-display text-kort-t text-ink-1">{sok ? `Ingen kund matchar ”${sok}”` : 'Inga kunder här just nu'}</p>
+      <p className="mt-4 font-display text-kort-t text-ink-1">{sok ? `Ingen användare matchar ”${sok}”` : 'Inga användare här just nu'}</p>
       <p className="mt-1 max-w-[40ch] text-sm leading-[21px] text-ink-2">
         {sok ? 'Prova en del av namnet eller adressen.' : filtrerat ? 'Ta bort ett filter för att se fler.' : 'Nya konton hamnar här direkt.'}
       </p>
       {sok || filtrerat ? (
         <Link href="/admin/anvandare" className={`${KNAPP} mt-5`}>
-          Visa alla konton
+          Visa alla användare
         </Link>
       ) : null}
     </div>
   )
 }
 
-function Panel({ r, nu, href, mejla }: { r: ListRad; nu: number; href: string; mejla: () => void }) {
+function Kolumn({ namn, sortering, filter }: { namn: string; sortering: KundFilter['sortering']; filter: KundFilter }) {
+  const vald = filter.sortering === sortering
+  return (
+    <Link
+      href={`/admin/anvandare${sokFranFilter({ ...filter, sortering, sida: 1 })}`}
+      prefetch={false}
+      scroll={false}
+      title={`Sortera på ${namn.toLowerCase()}`}
+      aria-current={vald ? 'true' : undefined}
+      className={`inline-flex min-h-11 w-[92px] shrink-0 items-center gap-1 whitespace-nowrap hover:text-ink-1 ${vald ? 'font-semibold text-ink-1' : ''}`}
+    >
+      {namn}
+      {vald ? <span aria-hidden="true">↓</span> : null}
+    </Link>
+  )
+}
+
+function Panel({ r, nu, href, mejla, utanOverlapp }: { r: ListRad; nu: number; utanOverlapp?: boolean; href: string; mejla: () => void }) {
   const kund = betalar(r, nu)
   const slut = slutdatum(r, nu)
   const pris = prisKronor(r, nu)
   const sedan = kund ? (r.kundSedan ?? null) : null
   const n = sedan ? Math.max(1, -dagarTill(sedan, nu)) : 0
   const under = sedan
-    ? `Kund i ${n} ${n === 1 ? 'dag' : 'dagar'}`
+    ? `Betalande i ${n} ${n === 1 ? 'dag' : 'dagar'}`
     : arTidigare(r, nu)
-      ? 'Tidigare kund'
+      ? 'Har betalat tidigare'
       : r.skapad
         ? `Konto sedan ${datumLangt(r.skapad)}`
         : 'Konto'
@@ -337,12 +370,13 @@ function Panel({ r, nu, href, mejla }: { r: ListRad; nu: number; href: string; m
   if (r.provdatum) rader.push({ ikon: 'flagga', titel: `Prov den ${datumLangt(r.provdatum)}`, text: null })
   rader.push({
     ikon: 'klocka',
-    titel: r.senast ? `Inne senast ${datumLangt(r.senast)}` : 'Har inte varit inne',
+    titel: r.senast ? `Inne senast: ${narMedTid(r.senast, nu).toLowerCase()}` : 'Har inte varit inne',
     text: r.senasteTest ? `Senaste testet: ${testOrd(r.senasteTest.typ, 1).replace(/^ett? /, '')}` : null,
   })
+  if (r.skapad) rader.push({ ikon: 'kunder', titel: `Skapade kontot: ${narMedTid(r.skapad, nu).toLowerCase()}`, text: null })
 
   return (
-    <aside aria-label={namnet(r)} className="sticky top-6 z-[2] -mt-[30px] hidden overflow-hidden rounded-2xl border border-[color:var(--lyft-kant)] bg-papper shadow-lyft lg:block">
+    <aside aria-label={namnet(r)} className={`sticky top-6 z-[2] hidden overflow-hidden rounded-2xl border border-[color:var(--lyft-kant)] bg-papper shadow-lyft lg:block ${utanOverlapp ? '' : '-mt-[30px]'}`}>
       <div className="flex items-center gap-4 bg-[linear-gradient(160deg,var(--vagg-2),var(--vagg-3))] p-6">
         <KundAvatar id={r.id} namn={r.namn} epost={r.epost} storlek={56} />
         <div className="min-w-0">
@@ -367,9 +401,15 @@ function Panel({ r, nu, href, mejla }: { r: ListRad; nu: number; href: string; m
             </li>
           ))}
         </ul>
+        {r.antalTester ? (
+          <div className="mt-5">
+            <p className="text-[13px] leading-[18px] text-ink-2">Tester per vecka, åtta veckor</p>
+            <VeckoStaplar veckor={r.veckor} className="mt-2" />
+          </div>
+        ) : null}
         <div className="mt-5 flex flex-col gap-2.5">
           <Link href={href} className={KNAPP_PRIMAR}>
-            Öppna kundkortet
+            Öppna användaren
           </Link>
           <button type="button" onClick={mejla} className={`${KNAPP} w-full`}>
             Skicka mejl
@@ -409,7 +449,7 @@ function DagarTillFlera({ till, avbryt, klar }: { till: Mottagare[]; avbryt: () 
   return (
     <DialogRam
       titel="Ge fler dagar"
-      text={`${antalOrd(till.length).replace(/^./, (c) => c.toUpperCase())} ${till.length === 1 ? 'kund' : 'kunder'} får Premium längre. Den som betalar får nästa betalning flyttad.`}
+      text={`${antalOrd(till.length).replace(/^./, (c) => c.toUpperCase())} användare får Premium längre. Den som betalar får nästa betalning flyttad.`}
       stang={avbryt}
       vantar={vantar}
       fel={fel}
@@ -426,7 +466,7 @@ function DagarTillFlera({ till, avbryt, klar }: { till: Mottagare[]; avbryt: () 
         },
       }}
     >
-      {forManga ? <Notis>Högst {MAX_DAGAR_KONTON} kunder åt gången. Avmarkera några.</Notis> : <DagarVal dagar={dagar} setDagar={setDagar} />}
+      {forManga ? <Notis>Högst {MAX_DAGAR_KONTON} användare åt gången. Avmarkera några.</Notis> : <DagarVal dagar={dagar} setDagar={setDagar} />}
     </DialogRam>
   )
 }

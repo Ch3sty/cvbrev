@@ -19,7 +19,7 @@ export interface AdminSida {
 /** Huvudsidorna, i menyns ordning. */
 export const ADMIN_SIDOR: readonly AdminSida[] = [
   { etikett: 'Översikt', href: '/admin', rum: 'tran', ikon: 'oversikt' },
-  { etikett: 'Kunder', href: '/admin/anvandare', rum: 'cv', ikon: 'kunder' },
+  { etikett: 'Användare', href: '/admin/anvandare', rum: 'cv', ikon: 'kunder' },
   { etikett: 'Prenumerationer', href: '/admin/intakter', rum: 'jobb', ikon: 'pren' },
   { etikett: 'Köp och avhopp', href: '/admin/resan', rum: 'jobb', ikon: 'vag' },
   { etikett: 'Trafik', href: '/admin/trafik', rum: 'brev', ikon: 'trafik' },

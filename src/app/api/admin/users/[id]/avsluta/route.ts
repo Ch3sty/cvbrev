@@ -35,7 +35,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     async () => {
       if (direkt) return avslutaDirekt(v.admin, kund, v.nyckel)
       const s = await avslutaPrenumeration(kund.stripeKund as string, false, v.nyckel)
-      if (!s) throw new Error('Kunden har ingen prenumeration att avsluta')
+      if (!s) throw new Error('Användaren har ingen prenumeration att avsluta')
       return { slut: s.slut, fanns: true }
     }
   )

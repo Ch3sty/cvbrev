@@ -28,7 +28,7 @@ export default async function KundkortSida({
     k = await hamtaKundkort(id, await getSuperAdminUserId())
   } catch (e) {
     console.error('[admin/kundkort]', e instanceof Error ? e.message : String(e))
-    return <KundFel rubrik="Kundkortet gick inte att läsa" />
+    return <KundFel rubrik="Användaren gick inte att läsa" />
   }
   if (!k) notFound()
 

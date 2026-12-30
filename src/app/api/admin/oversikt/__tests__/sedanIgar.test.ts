@@ -122,9 +122,9 @@ describe('tidEtikett', () => {
 });
 
 describe('kopHandelser', () => {
-  it('skriver paket, kort konto-id och ny kund', () => {
+  it('skriver paket, kort konto-id och ny betalande användare', () => {
     const [h] = kopHandelser([kop()], 0);
-    expect(h.text).toBe('Köp: Dagspasset, konto 580ee411, ny kund');
+    expect(h.text).toBe('Köp: Dagspasset, konto 580ee411, ny betalande användare');
     expect(h.beloppOre).toBe(4900);
   });
 
@@ -224,8 +224,8 @@ describe('mrrPaketText', () => {
   });
 
   it('säger det när ingen betalar löpande', () => {
-    expect(mrrPaketText(rad({}))).toBe('inga löpande kunder');
-    expect(mrrPaketText(null)).toBe('inga löpande kunder');
+    expect(mrrPaketText(rad({}))).toBe('inga betalande användare');
+    expect(mrrPaketText(null)).toBe('inga betalande användare');
   });
 });
 

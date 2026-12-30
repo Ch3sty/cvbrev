@@ -38,18 +38,18 @@ const n = (kalla: NyttKonto['kalla'], sida: string | null, kund = false): NyttKo
 describe('sammanställningen', () => {
   const d = sammanstallKallor([n('google', '/a/x', true), n('google', '/a/x'), n('google', '/'), n('google', '/'), n('google', '/'), n('direkt', null), n('okand', null, true)])
 
-  it('räknar konton och kunder per källa och sida', () => {
+  it('räknar konton och användare per källa och sida', () => {
     expect(d).toMatchObject({ konton: 7, kunder: 2, utanSida: 2 })
     expect(d.kallor[0]).toMatchObject({ nyckel: 'google', konton: 5, kunder: 1 })
     expect(d.sidor.map((s) => s.nyckel)).toEqual(['/a/x', '/'])
   })
 
   it('skriver rubriken efter vad som hände', () => {
-    expect(kallRubrik(d, 60)).toBe('1 av 2 kunder kom från Google')
+    expect(kallRubrik(d, 60)).toBe('1 av 2 betalande användare kom från Google')
     expect(kallRubrik(sammanstallKallor([]), 7)).toBe('Inga nya konton på 7 dagar')
     expect(kallRubrik(sammanstallKallor([n('google', null)]), 7)).toBe('Ingen av de nya har köpt än')
-    expect(kallRubrik(sammanstallKallor([n('google', null, true)]), 7)).toBe('Den nya kunden kom från Google')
-    expect(kallRubrik(sammanstallKallor([n('google', null, true), n('bing', null, true)]), 7)).toBe('2 nya kunder på 7 dagar')
+    expect(kallRubrik(sammanstallKallor([n('google', null, true)]), 7)).toBe('Den nya betalande användaren kom från Google')
+    expect(kallRubrik(sammanstallKallor([n('google', null, true), n('bing', null, true)]), 7)).toBe('2 nya betalande användare på 7 dagar')
   })
 
   it('ritar alla konton en gång och håller etiketterna isär', () => {

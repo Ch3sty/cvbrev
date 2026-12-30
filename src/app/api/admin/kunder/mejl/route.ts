@@ -38,10 +38,10 @@ export async function POST(request: NextRequest) {
     return fel(
       400,
       unika.length > 1
-        ? 'Ingen av kunderna kan få mejl. De har tackat nej eller saknar adress.'
+        ? 'Ingen av användarna kan få mejl. De har tackat nej eller saknar adress.'
         : lista.avbojda.length
-          ? 'Kunden har tackat nej till mejl.'
-          : 'Kunden saknar en giltig e-postadress.',
+          ? 'Användaren har tackat nej till mejl.'
+          : 'Användaren saknar en giltig e-postadress.',
       bort
     )
   }

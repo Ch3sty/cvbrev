@@ -30,11 +30,11 @@ export default function AdminVagg({ namn, children, tat }: AdminVaggProps) {
         <form action="/admin/anvandare" method="get" role="search" className="hidden w-80 lg:block">
           <label className="flex h-11 items-center gap-2.5 rounded-xl border border-vagg-kant bg-white/[.08] px-3.5 text-vagg-mjuk focus-within:border-vagg-mjuk">
             <AdminIkonen namn="sok" size={18} />
-            <span className="sr-only">Sök kund</span>
+            <span className="sr-only">Sök användare</span>
             <input
               type="search"
               name="sok"
-              placeholder="Sök kund"
+              placeholder="Sök användare"
               className="w-full min-w-0 bg-transparent text-sm text-vagg-ink placeholder:text-vagg-mjuk focus:outline-none"
             />
           </label>
@@ -43,7 +43,7 @@ export default function AdminVagg({ namn, children, tat }: AdminVaggProps) {
           <LamnaAdmin />
           <Link
             href="/admin/anvandare#sok"
-            aria-label="Sök kund"
+            aria-label="Sök användare"
             className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-vagg-kant bg-white/[.08] text-vagg-ink"
           >
             <AdminIkonen namn="sok" />

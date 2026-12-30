@@ -41,7 +41,7 @@ export default function MejlDialog({ till, stang }: { till: Mottagare[]; stang: 
     return (
       <DialogRam titel={klart.skickade === 1 ? 'Mejlet är skickat' : `${klart.skickade} mejl är skickade`} stang={stang}>
         {klart.misslyckade ? <Notis>{klart.misslyckade} mejl gick inte iväg. Skicka till dem igen om en stund.</Notis> : null}
-        {klart.loggFel ? <Notis>Utskicket sparades inte i kundens historik.</Notis> : null}
+        {klart.loggFel ? <Notis>Utskicket sparades inte i användarens historik.</Notis> : null}
         <p className="text-sm leading-[21px] text-ink-2">Svar kommer till support@jobbcoach.ai.</p>
       </DialogRam>
     )
@@ -51,7 +51,7 @@ export default function MejlDialog({ till, stang }: { till: Mottagare[]; stang: 
     return (
       <DialogRam
         titel="Skicka mejl"
-        text={flera ? 'Ingen av kunderna kan få mejl. De har tackat nej eller saknar adress.' : till[0]?.epost ? 'Kunden har tackat nej till mejl från oss.' : 'Kontot har ingen e-postadress.'}
+        text={flera ? 'Ingen av användarna kan få mejl. De har tackat nej eller saknar adress.' : till[0]?.epost ? 'Användaren har tackat nej till mejl från oss.' : 'Kontot har ingen e-postadress.'}
         stang={stang}
       />
     )
@@ -75,7 +75,7 @@ export default function MejlDialog({ till, stang }: { till: Mottagare[]; stang: 
 
   return (
     <DialogRam
-      titel={flera ? `Mejla ${antalOrd(kvar.length)} ${kvar.length === 1 ? 'kund' : 'kunder'}` : 'Skicka mejl'}
+      titel={flera ? `Mejla ${antalOrd(kvar.length)} användare` : 'Skicka mejl'}
       text={flera ? 'Alla får var sitt mejl. De ser inte varandra.' : `Går till ${namnet(kvar[0] ?? till[0])}.`}
       stang={stang}
       stor
@@ -112,7 +112,7 @@ export default function MejlDialog({ till, stang }: { till: Mottagare[]; stang: 
       ) : null}
       {borttagna ? (
         <p className="text-[13px] leading-[18px] text-ink-2">
-          {borttagna === 1 ? 'En kund är borttagen' : `${borttagna} kunder är borttagna`} från listan, för att de har tackat nej till mejl eller saknar adress.
+          {borttagna === 1 ? 'En användare är borttagen' : `${borttagna} användare är borttagna`} från listan, för att de har tackat nej till mejl eller saknar adress.
         </p>
       ) : null}
       <label className="block text-sm font-semibold text-ink-1">
@@ -128,7 +128,7 @@ export default function MejlDialog({ till, stang }: { till: Mottagare[]; stang: 
           rows={7}
           className={`${FALT} mt-1.5 py-3 font-normal leading-[22px]`}
         />
-        <span className="mt-1.5 block text-[13px] font-normal text-ink-2">Mejlet börjar med Hej och kundens förnamn.</span>
+        <span className="mt-1.5 block text-[13px] font-normal text-ink-2">Mejlet börjar med Hej och användarens förnamn.</span>
       </label>
     </DialogRam>
   )

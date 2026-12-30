@@ -8,6 +8,7 @@ import 'server-only';
  * minuter. Namn och e-post hämtas alltid färska och läggs aldrig i cachen.
  */
 
+import { senaste } from '@/lib/admin/kunder/urval';
 import { unstable_cache } from 'next/cache';
 import Stripe from 'stripe';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
@@ -98,7 +99,7 @@ export async function hamtaVyData(periodDagar: number): Promise<VyData> {
     // Google och tratten behöver fyra hela veckor även när perioden är kort.
     hamtaDagligaMetrik(Math.max(45, periodDagar + 1)),
     las<ProfilRad>(
-      'kundernas prenumerationer',
+      'användarnas prenumerationer',
       uteslut(
         admin
           .from('profiles')
@@ -159,12 +160,12 @@ export async function hamtaVyData(periodDagar: number): Promise<VyData> {
   const nara = fornyas.filter((p) => dagarMellan(idag, p.dag) <= FORNYAS_DAGAR);
   let tysta: typeof nara = [];
   if (nara.length) {
-    const aktivitet = await las<{ id: string; last_activity_at: string | null }>(
-      'när kunderna senast var inne',
-      admin.from('admin_user_rows').select('id, last_activity_at').in('id', nara.map((n) => n.id))
+    const aktivitet = await las<{ id: string; last_activity_at: string | null; last_active: string | null }>(
+      'när användarna senast var inne',
+      admin.from('admin_user_rows').select('id, last_activity_at, last_active').in('id', nara.map((n) => n.id))
     );
     const grans = nu - TYST_DAGAR * DYGN_MS;
-    const aktiv = new Map(aktivitet.map((a) => [a.id, a.last_activity_at]));
+    const aktiv = new Map(aktivitet.map((a) => [a.id, senaste(a.last_activity_at, a.last_active)]));
     // Saknas raden vet vi inget, och då påstår vi inget om kunden.
     tysta = nara.filter((n) => {
       if (!aktiv.has(n.id)) return false;

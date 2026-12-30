@@ -67,7 +67,7 @@ function Veckor({ veckor }: { veckor: VeckaTester[] }) {
     <div className="mt-6 border-t border-kant pt-5">
       <h3 className="text-[17px] font-bold leading-6 text-ink-1">Tester per vecka efter köpet</h3>
       <p className="mt-1 text-sm leading-5 text-ink-2">
-        {text ? `${text} ` : ''}Staplarna visar medianen, alltså kunden i mitten av varje grupp.
+        {text ? `${text} ` : ''}Staplarna visar medianen, alltså användaren i mitten av varje grupp.
       </p>
       <ol className="mt-4 grid grid-cols-4 gap-2 lg:gap-6">
         {veckor.map((v) => (
@@ -99,7 +99,7 @@ function Veckor({ veckor }: { veckor: VeckaTester[] }) {
           </li>
         ))}
       </ol>
-      <p className="mt-3 text-[13px] leading-[18px] text-ink-2">En kund räknas först när hela veckan har gått.</p>
+      <p className="mt-3 text-[13px] leading-[18px] text-ink-2">En användare räknas först när hela veckan har gått.</p>
     </div>
   )
 }
@@ -137,7 +137,7 @@ export default function ForstaVeckan({
   stang: string
   personer: Record<string, Person>
 }) {
-  const kunder = (n: number) => `${n} ${n === 1 ? 'kund' : 'kunder'}`
+  const kunder = (n: number) => `${n} användare`
   const antal = j.pekar?.kunder.length ?? 0
   const rubrik = jamforRubrik(j)
   const noter = forbehall(j)
@@ -189,7 +189,7 @@ export default function ForstaVeckan({
 
       {oppen && j.pekar ? (
         <div id="kunderna" className="mt-6 scroll-mt-6">
-          <h3 className="pb-3 text-[17px] font-bold text-ink-1">Kunderna i rubriken</h3>
+          <h3 className="pb-3 text-[17px] font-bold text-ink-1">Användarna i rubriken</h3>
           <ul className="grid lg:grid-cols-2 lg:gap-x-8">
             {j.pekar.kunder.map((k) => (
               <Kunden key={k.id} k={k} person={personer[k.id]} />

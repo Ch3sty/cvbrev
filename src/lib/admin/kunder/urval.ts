@@ -9,7 +9,8 @@
 // Ren modul, används av både server och klient.
 
 import { PLAN_BY_KEY, type PlanKey } from '@/lib/plans/plans'
-import { datumKort } from '@/lib/admin/tomt'
+import { datumKort, klockslag } from '@/lib/admin/tomt'
+import { periodUr, type Period } from './utveckling'
 import { paketEtikett } from '@/app/admin/anvandare/format'
 
 const DYGN = 86_400_000
@@ -31,7 +32,7 @@ export interface KundRad {
   epost: string | null
   namn: string | null
   skapad: string | null
-  /** Senaste aktiviteten, null när inget är loggat. */
+  /** Senaste besöket eller aktiviteten, null när inget är loggat. */
   senast: string | null
   status: string | null
   /** Uppsagd men löper till periodens slut (cancel_at_period_end). */
@@ -71,12 +72,12 @@ export const MAX_DAGAR_KONTON = 20
 export type Mottagare = Pick<KundRad, 'id' | 'namn' | 'epost' | 'avbojt'>
 
 export const GRUPPER = [
-  { nyckel: 'alla', etikett: 'Alla konton' },
-  { nyckel: 'betalar', etikett: 'Betalar' },
+  { nyckel: 'alla', etikett: 'Alla användare' },
+  { nyckel: 'betalar', etikett: 'Betalande användare' },
   { nyckel: 'slutar', etikett: 'Slutar snart' },
-  { nyckel: 'tysta', etikett: 'Tysta kunder' },
-  { nyckel: 'tidigare', etikett: 'Tidigare kunder' },
-  { nyckel: 'nya', etikett: 'Nya konton' },
+  { nyckel: 'tysta', etikett: 'Tysta betalande' },
+  { nyckel: 'tidigare', etikett: 'Har betalat tidigare' },
+  { nyckel: 'nya', etikett: 'Nya på sju dagar' },
 ] as const
 
 export type Grupp = (typeof GRUPPER)[number]['nyckel']
@@ -119,6 +120,11 @@ export interface KundFilter {
   /** acquisition_source.kalla, exakt. */
   kalla: string
   prov: boolean
+  /** Kontot skapat från och med, till och med. YYYY-MM-DD i svensk tid. */
+  skapatFran: string
+  skapatTill: string
+  /** Diagrammens period. Påverkar inte listan. */
+  period: Period
   sok: string
   sortering: Sortering
   sida: number
@@ -131,6 +137,9 @@ export const STANDARDFILTER: KundFilter = {
   fran: '',
   kalla: '',
   prov: false,
+  skapatFran: '',
+  skapatTill: '',
+  period: '30',
   sok: '',
   sortering: 'senast',
   sida: 1,
@@ -141,6 +150,8 @@ type SokParametrar = Record<string, string | string[] | undefined>
 function ur<T extends string>(lista: readonly { nyckel: T }[], v: string): T | '' {
   return lista.find((x) => x.nyckel === v)?.nyckel ?? ''
 }
+
+const dagUr = (v: string): string => (/^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v)) ? v : '')
 
 /** Läser filtret ur adressen. Okända värden faller till standard. */
 export function filterFranSok(sp: SokParametrar): KundFilter {
@@ -158,6 +169,9 @@ export function filterFranSok(sp: SokParametrar): KundFilter {
     fran: ur(FRAN, en('fran')),
     kalla: en('kalla').slice(0, 120),
     prov: en('prov') === '1',
+    skapatFran: dagUr(en('skapat')),
+    skapatTill: dagUr(en('till')),
+    period: periodUr(en('period')),
     sok: en('sok').trim().slice(0, 80),
     sortering: ur(SORTERINGAR, en('sortering')) || 'senast',
     sida: Number.isFinite(sida) && sida > 0 ? Math.min(sida, 10_000) : 1,
@@ -173,6 +187,9 @@ export function sokFranFilter(f: KundFilter): string {
   if (f.fran) p.set('fran', f.fran)
   if (f.kalla) p.set('kalla', f.kalla)
   if (f.prov) p.set('prov', '1')
+  if (f.skapatFran) p.set('skapat', f.skapatFran)
+  if (f.skapatTill) p.set('till', f.skapatTill)
+  if (f.period !== '30') p.set('period', f.period)
   if (f.sok) p.set('sok', f.sok)
   if (f.sortering !== 'senast') p.set('sortering', f.sortering)
   if (f.sida > 1) p.set('sida', String(f.sida))
@@ -182,8 +199,12 @@ export function sokFranFilter(f: KundFilter): string {
 
 /** Antalet val i filterarket, för knappens siffra. */
 export function antalFilter(f: KundFilter): number {
-  return [f.paket, f.inne, f.fran, f.kalla, f.prov].filter(Boolean).length
+  return [f.paket, f.inne, f.fran, f.kalla, f.prov, f.skapatFran || f.skapatTill].filter(Boolean).length
 }
+
+/** Den senare av två tidpunkter. */
+export const senaste = (a: string | null, b: string | null): string | null =>
+  a && b ? (Date.parse(a) >= Date.parse(b) ? a : b) : (a ?? b)
 
 const tidpunkt = (iso: string | null | undefined): number => (iso ? Date.parse(iso) : Number.NaN)
 const framtid = (iso: string | null, nu: number): boolean => tidpunkt(iso) > nu
@@ -266,6 +287,10 @@ export function matchar(r: KundRad, f: KundFilter, nu: number): boolean {
       if (t >= nu - TYST_DAGAR * DYGN) return false
     } else if (!(t >= nu - Number(f.inne) * DYGN)) return false
   }
+  if (f.skapatFran || f.skapatTill) {
+    const dag = r.skapad ? dagISverige(r.skapad) : ''
+    if (!dag || (f.skapatFran && dag < f.skapatFran) || (f.skapatTill && dag > f.skapatTill)) return false
+  }
   if (f.fran && varifran(r) !== f.fran) return false
   if (f.kalla && r.kalla !== f.kalla) return false
   if (f.prov) {
@@ -321,6 +346,29 @@ export function dagarTill(iso: string, nu: number): number {
 export function narDag(iso: string, nu: number): string {
   const n = dagarTill(iso, nu)
   return n === 0 ? 'i dag' : n === 1 ? 'i morgon' : datumKort(iso)
+}
+
+/** "I dag", "I går", "27 dec" eller "12 nov 2025". */
+export function narVar(iso: string, nu: number): string {
+  const n = dagarTill(iso, nu)
+  if (n === 0) return 'I dag'
+  if (n === -1) return 'I går'
+  const ar = dagISverige(iso).slice(0, 4)
+  return ar === dagISverige(nu).slice(0, 4) ? datumKort(iso) : `${datumKort(iso)} ${ar}`
+}
+
+/** Samma dag, med klockslag när det är nära: "I dag 14.12". */
+export function narMedTid(iso: string, nu: number): string {
+  const n = dagarTill(iso, nu)
+  return n > -7 ? `${narVar(iso, nu)} ${klockslag(iso)}` : narVar(iso, nu)
+}
+
+/** Rubriken över de konton som skapades under dagarna i filtret. */
+export function skapadeRubrik(f: Pick<KundFilter, 'skapatFran' | 'skapatTill'>): string {
+  const d = (x: string) => datumKort(`${x}T12:00:00Z`)
+  if (f.skapatFran && f.skapatFran === f.skapatTill) return `Skapade ${d(f.skapatFran)}`
+  if (f.skapatFran && f.skapatTill) return `Skapade ${d(f.skapatFran)} till ${d(f.skapatTill)}`
+  return f.skapatFran ? `Skapade från ${d(f.skapatFran)}` : `Skapade till och med ${d(f.skapatTill)}`
 }
 
 export interface Etikett {

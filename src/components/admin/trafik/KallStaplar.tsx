@@ -3,7 +3,7 @@
 import type { Rad } from './kallor'
 
 export const kontonText = (n: number) => `${n} ${n === 1 ? 'konto' : 'konton'}`
-export const kunderText = (n: number) => `${n} ${n === 1 ? 'kund' : 'kunder'}`
+export const kunderText = (n: number) => `${n} betalande`
 
 export default function KallStaplar({ kallor }: { kallor: readonly Rad[] }) {
   const max = Math.max(1, ...kallor.map((k) => k.konton))

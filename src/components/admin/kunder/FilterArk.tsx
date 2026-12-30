@@ -68,7 +68,7 @@ export default function FilterArk({ filter, kallor, stang }: { filter: KundFilte
       footer={
         <div className="flex flex-wrap gap-2.5">
           <button type="button" onClick={() => visa(f)} className={KNAPP_PRIMAR_SMAL}>
-            {antal === null ? 'Visa kunder' : `Visa ${antal.toLocaleString('sv-SE')} ${antal === 1 ? 'kund' : 'kunder'}`}
+            {antal === null ? 'Visa användare' : `Visa ${antal.toLocaleString('sv-SE')} användare`}
           </button>
           <button
             type="button"
@@ -88,6 +88,19 @@ export default function FilterArk({ filter, kallor, stang }: { filter: KundFilte
             </Chipval>
           ))}
         </Grupp>
+        <fieldset>
+          <legend className="text-sm font-semibold text-ink-1">Konto skapat</legend>
+          <div className="mt-2 grid grid-cols-2 gap-3">
+            <label className="block text-[13px] text-ink-2">
+              Från
+              <input type="date" value={f.skapatFran} max={f.skapatTill || undefined} onChange={(e) => setF({ ...f, skapatFran: e.target.value })} className={`${FALT} mt-1 h-12`} />
+            </label>
+            <label className="block text-[13px] text-ink-2">
+              Till
+              <input type="date" value={f.skapatTill} min={f.skapatFran || undefined} onChange={(e) => setF({ ...f, skapatTill: e.target.value })} className={`${FALT} mt-1 h-12`} />
+            </label>
+          </div>
+        </fieldset>
         <Grupp rubrik="Senast inne">
           {INNE.map((p) => (
             <Chipval key={p.nyckel} vald={f.inne === p.nyckel} valj={() => setF({ ...f, inne: f.inne === p.nyckel ? '' : p.nyckel })}>

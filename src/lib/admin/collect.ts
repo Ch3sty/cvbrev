@@ -1026,8 +1026,17 @@ export async function samlaSupabase(
     'user_id',
     u
   ).limit(50000);
+  // Den som var inne utan att gora nagot syns bara i last_active.
+  const { data: besokt } = await uteslut(
+    admin.from('profiles').select('id').gte('last_active', franIso).lt('last_active', tillIso),
+    'id',
+    u
+  ).limit(1000);
   const active_users = new Set(
-    (aktiva ?? []).map((r: { user_id: string | null }) => r.user_id).filter(Boolean)
+    [
+      ...(aktiva ?? []).map((r: { user_id: string | null }) => r.user_id),
+      ...(besokt ?? []).map((r: { id: string }) => r.id),
+    ].filter(Boolean)
   ).size;
 
   // Mejl: utskicken for dygnet, och av dem hur manga som oppnats nagon gang.

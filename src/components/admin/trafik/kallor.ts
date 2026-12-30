@@ -138,11 +138,11 @@ export function kallRubrik(d: KallData, dagar: number): string {
   if (!d.konton) return `Inga nya konton på ${dagar} dagar`
   if (!d.kunder) return `Ingen av de nya har köpt än`
   const kanda = d.kallor.filter((k) => k.nyckel !== 'okand' && k.kunder > 0).sort((a, b) => b.kunder - a.kunder)
-  const kund = d.kunder === 1 ? 'ny kund' : 'nya kunder'
+  const kund = d.kunder === 1 ? 'ny betalande användare' : 'nya betalande användare'
   if (!kanda.length || (kanda[1] && kanda[1].kunder === kanda[0].kunder)) return `${d.kunder} ${kund} på ${dagar} dagar`
   const fran = KALLOR.find((k) => k.nyckel === kanda[0].nyckel)!.fran
-  if (d.kunder === 1) return `Den nya kunden kom ${fran}`
-  return `${kanda[0].kunder} av ${d.kunder} kunder kom ${fran}`
+  if (d.kunder === 1) return `Den nya betalande användaren kom ${fran}`
+  return `${kanda[0].kunder} av ${d.kunder} betalande användare kom ${fran}`
 }
 
 /* ------------------------------------------------------------- flödesbilden */

@@ -23,7 +23,7 @@ export default function Resan({ steg }: { steg: Steg[] }) {
 
   return (
     <>
-      <ol aria-label="Kundens resa" className="hidden pb-7 pt-8 md:flex">
+      <ol aria-label="Användarens resa" className="hidden pb-7 pt-8 md:flex">
         {bred.map((p, i) => {
           const nasta = bred[i + 1]
           return (
@@ -49,7 +49,7 @@ export default function Resan({ steg }: { steg: Steg[] }) {
         })}
       </ol>
 
-      <ol aria-label="Kundens resa" className="py-5 md:hidden">
+      <ol aria-label="Användarens resa" className="py-5 md:hidden">
         {lang.map((p, i) => {
           const nasta = lang[i + 1]
           return (

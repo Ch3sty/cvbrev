@@ -79,7 +79,7 @@ export const hamtaPrenData = unstable_cache(
     ]);
 
     const fel: string[] = [];
-    if (profilRes.error) fel.push('Kunderna gick inte att läsa.');
+    if (profilRes.error) fel.push('Användarna gick inte att läsa.');
     if (intentRes.error) fel.push('Skälen gick inte att läsa.');
     if (metrikRes.error) fel.push('Antalet nya och uppsagda gick inte att läsa.');
     for (const r of [profilRes, intentRes, metrikRes]) {

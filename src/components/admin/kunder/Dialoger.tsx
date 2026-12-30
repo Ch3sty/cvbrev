@@ -58,7 +58,7 @@ export function AterbetalaDialog({ kund, stang, kop }: Props & { kop: Betalning 
     ) : (
       <DialogRam titel="Pengarna är på väg" stang={stang}>
         <p className="text-sm leading-[21px] text-ink-2">
-          {iKronor(klart.belopp)} betalas tillbaka till samma kort eller konto som kunden betalade med. Det tar oftast fem till tio dagar.
+          {iKronor(klart.belopp)} betalas tillbaka till samma kort eller konto som användaren betalade med. Det tar oftast fem till tio dagar.
           {klart.avslutat ? ' Premium är avslutat.' : ''}
         </p>
       </DialogRam>
@@ -137,7 +137,7 @@ export function AterbetalaDialog({ kund, stang, kop }: Props & { kop: Betalning 
           vald={avsluta}
           valj={() => setAvsluta(!avsluta)}
           titel="Avsluta Premium samtidigt"
-          text="Kunden förlorar tillgången direkt"
+          text="Användaren förlorar tillgången direkt"
         />
       ) : null}
     </DialogRam>
@@ -166,10 +166,10 @@ function FortsattAvsluta({ kund, stang, belopp, detalj }: Props & { belopp: numb
       }
     >
       {klart ? (
-        <p className="text-sm leading-[21px] text-ink-2">Kunden dras inte igen.</p>
+        <p className="text-sm leading-[21px] text-ink-2">Användaren dras inte igen.</p>
       ) : (
         <Notis>
-          {iKronor(belopp)} är återbetalt, men prenumerationen lever fortfarande och kunden kan dras igen. Avsluta den nu. Pengarna betalas inte tillbaka en gång till.
+          {iKronor(belopp)} är återbetalt, men prenumerationen lever fortfarande och användaren kan dras igen. Avsluta den nu. Pengarna betalas inte tillbaka en gång till.
           {detalj ? <span className="mt-1.5 block text-[13px] text-ink-2">{detalj}</span> : null}
         </Notis>
       )}
@@ -184,7 +184,7 @@ export function AvslutaDialog({ kund, stang }: Props) {
   const { kor, vantar, fel } = useAtgard()
   return (
     <DialogRam
-      titel="Avsluta åt kunden"
+      titel="Avsluta åt användaren"
       text="Inga pengar betalas tillbaka. Det gör du under Köp och kvitton."
       stang={stang}
       vantar={vantar}
@@ -204,10 +204,10 @@ export function AvslutaDialog({ kund, stang }: Props) {
             vald={!direkt}
             valj={() => setDirekt(false)}
             titel={kund.slut ? `Den ${datumLangt(kund.slut)}` : 'När perioden tar slut'}
-            text="Kunden har kvar Premium till dess och dras inte igen"
+            text="Användaren har kvar Premium till dess och dras inte igen"
           />
         ) : null}
-        <Val namn="nar" vald={direkt} valj={() => setDirekt(true)} titel="Nu" text="Kunden förlorar tillgången direkt" />
+        <Val namn="nar" vald={direkt} valj={() => setDirekt(true)} titel="Nu" text="Användaren förlorar tillgången direkt" />
       </fieldset>
     </DialogRam>
   )
@@ -226,8 +226,8 @@ export function AngraDialog({ kund, stang, pris }: Props & { pris: number | null
   }
   return (
     <DialogRam
-      titel="Kunden ångrar sig"
-      text={`Prenumerationen fortsätter${pris ? `, och ${pris} kr dras` : ' och förnyas'}${kund.slut ? ` den ${datumLangt(kund.slut)}` : ''}. Gör det bara när kunden själv har bett om det.`}
+      titel="Användaren ångrar sig"
+      text={`Prenumerationen fortsätter${pris ? `, och ${pris} kr dras` : ' och förnyas'}${kund.slut ? ` den ${datumLangt(kund.slut)}` : ''}. Gör det bara när användaren själv har bett om det.`}
       stang={stang}
       vantar={vantar}
       fel={fel}
@@ -243,7 +243,7 @@ export function AngraDialog({ kund, stang, pris }: Props & { pris: number | null
       }}
     >
       <label className="block text-sm font-semibold text-ink-1">
-        Hur bad kunden om det?
+        Hur bad användaren om det?
         <input
           value={hur}
           onChange={(e) => setHur(e.target.value)}
@@ -269,11 +269,11 @@ export function DagarDialog({ kund, stang }: Props) {
   const nu: Record<Lage, string> = {
     betalar: kund.slut ? `Nästa betalning är den ${datumLangt(kund.slut)} och flyttas fram.` : 'Nästa betalning flyttas fram.',
     uppsagd: kund.slut ? `Sista dagen är nu den ${datumLangt(kund.slut)}.` : 'Sista dagen flyttas fram.',
-    misslyckad: 'Kunden får Premium under dagarna. Den obetalda fakturan finns kvar.',
+    misslyckad: 'Användaren får Premium under dagarna. Den obetalda fakturan finns kvar.',
     dagspass: 'Dagarna läggs efter dagspasset.',
     bonus: kund.slut ? `Har Premium till den ${datumLangt(kund.slut)}.` : 'Kontot har Premium utan slutdatum.',
-    tidigare: 'Kunden får Premium igen från i dag.',
-    gratis: 'Kunden får Premium från i dag.',
+    tidigare: 'Användaren får Premium igen från i dag.',
+    gratis: 'Användaren får Premium från i dag.',
   }
   return (
     <DialogRam
@@ -292,7 +292,7 @@ export function DagarDialog({ kund, stang }: Props) {
     >
       <DagarVal dagar={dagar} setDagar={setDagar} fran={bas0} />
       <p className="text-[13px] leading-[18px] text-ink-2">
-        {kund.lage === 'betalar' ? 'Kunden betalar inget för de extra dagarna. Därefter dras priset som vanligt.' : 'Kunden betalar inget för de extra dagarna.'}
+        {kund.lage === 'betalar' ? 'Användaren betalar inget för de extra dagarna. Därefter dras priset som vanligt.' : 'Användaren betalar inget för de extra dagarna.'}
       </p>
     </DialogRam>
   )
@@ -325,8 +325,8 @@ export function LosenordDialog({ kund, stang }: Props) {
       titel={klart ? 'Länken är skickad' : 'Skicka ny lösenordslänk'}
       text={
         klart
-          ? 'Kunden väljer ett nytt lösenord via länken i mejlet.'
-          : `Ett mejl med en länk går till ${kund.epost ?? 'kontots adress'}. Det gamla lösenordet gäller tills kunden har valt ett nytt.`
+          ? 'Användaren väljer ett nytt lösenord via länken i mejlet.'
+          : `Ett mejl med en länk går till ${kund.epost ?? 'kontots adress'}. Det gamla lösenordet gäller tills användaren har valt ett nytt.`
       }
       stang={stang}
       vantar={vantar}
@@ -353,7 +353,7 @@ export function BetalningslankDialog({ kund, stang }: Props) {
       titel={klart ? 'Mejlet är skickat' : 'Mejla betalningslänk'}
       text={
         klart
-          ? 'Kunden kan betala fakturan och byta kort via länken.'
+          ? 'Användaren kan betala fakturan och byta kort via länken.'
           : `${kund.namn} får ett mejl med en länk till den obetalda fakturan, där det också går att byta kort.`
       }
       stang={stang}
@@ -410,7 +410,7 @@ export function UppgifterDialog({ kund, stang }: Props) {
       titel={saknas === null ? 'Hämta uppgifter' : 'Filen är hämtad'}
       text={
         saknas === null
-          ? 'Du får en fil med det som är sparat om kontot: profil, CV, brev, tester, mejl och betalningar. Skicka den bara till kunden själv.'
+          ? 'Du får en fil med det som är sparat om kontot: profil, CV, brev, tester, mejl och betalningar. Skicka den bara till användaren själv.'
           : undefined
       }
       stang={stang}
@@ -436,7 +436,7 @@ export function RaderaDialog({ kund, stang, tillbaka }: Props & { tillbaka: stri
   return (
     <DialogRam
       titel="Radera konto"
-      text="CV, brev, tester och anteckningar försvinner för gott. Prenumerationen avslutas i Stripe först, och kunden förlorar resten av tiden."
+      text="CV, brev, tester och anteckningar försvinner för gott. Prenumerationen avslutas i Stripe först, och användaren förlorar resten av tiden."
       stang={stang}
       vantar={vantar}
       fel={fel}
@@ -451,7 +451,7 @@ export function RaderaDialog({ kund, stang, tillbaka }: Props & { tillbaka: stri
       }}
     >
       <label className="block text-sm font-semibold text-ink-1">
-        {kund.epost ? 'Skriv kundens e-post för att bekräfta' : `Kontot saknar e-post. Skriv ${facit} för att bekräfta`}
+        {kund.epost ? 'Skriv användarens e-post för att bekräfta' : `Kontot saknar e-post. Skriv ${facit} för att bekräfta`}
         <input
           value={skrivet}
           onChange={(e) => setSkrivet(e.target.value)}

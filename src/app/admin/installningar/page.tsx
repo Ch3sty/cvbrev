@@ -312,7 +312,7 @@ export default async function InstallningarSida() {
       <SectionCard rubrik="Modellpriser från LiteLLM">
         <p className="text-sm text-ink-2">
           Synkar AI-modellernas tokenpriser till model_pricing, alltså vad
-          genereringen kostar oss. Den har ingenting med Stripe eller kundens pris att
+          genereringen kostar oss. Den har ingenting med Stripe eller användarens pris att
           göra, trots att rutten heter pricing/sync. Körs annars av cronen i
           midnattsslotten.
         </p>

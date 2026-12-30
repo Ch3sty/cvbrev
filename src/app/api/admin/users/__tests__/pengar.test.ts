@@ -117,7 +117,7 @@ describe('betala tillbaka', () => {
   })
 
   it.each([
-    ['en annan kunds köp', { customer: 'cus_2' }, {}, 403],
+    ['en annan användares köp', { customer: 'cus_2' }, {}, 403],
     ['för högt belopp', {}, { belopp: 14901 }, 400],
     ['mer än som är kvar', { amount_refunded: 10000 }, { belopp: 5000, redanAterbetalt: 10000 }, 400],
     ['köpet har ändrats sedan dialogen', { amount_refunded: 5000 }, { belopp: 5000 }, 409],
@@ -208,7 +208,7 @@ describe('avsluta och ångra', () => {
     expect(stripe.subscriptions.cancel).not.toHaveBeenCalled()
   })
 
-  it('ångra kräver hur kunden bad om det', async () => {
+  it('ångra kräver hur användaren bad om det', async () => {
     sub = { ...sub, cancel_at_period_end: true }
     expect((await kor(angra, { hur: '  ' })).status).toBe(400)
     expect((await kor(angra)).status).toBe(400)

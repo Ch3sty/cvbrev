@@ -76,9 +76,9 @@ export function SlutarKort({ kunder, idag }: { kunder: SlutarKund[]; idag: strin
   const fler = kunder.length - VISAS
   return (
     <LyftKort
-      label="Kunder som slutar"
+      label="Betalande användare som slutar"
       titel={slutarRubrik(kunder.map((k) => k.dag))}
-      text={kunder.length ? 'Ringen visar tiden som är kvar.' : 'Här står kunderna som har sagt upp, tills deras tid är slut.'}
+      text={kunder.length ? 'Ringen visar tiden som är kvar.' : 'Här står användarna som har sagt upp, tills deras tid är slut.'}
       utanOverlapp
       className="flex flex-col lg:!-mt-[30px] lg:!p-6"
     >

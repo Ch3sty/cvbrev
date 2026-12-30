@@ -7,9 +7,11 @@ import Link from 'next/link'
 import { Suspense } from 'react'
 import AdminVagg from '@/components/admin/ny/AdminVagg'
 import Listan from '@/components/admin/kunder/Listan'
+import Utveckling from '@/components/admin/kunder/Utveckling'
 import Golv from '@/components/rum/Golv'
-import { hamtaKundSida, type KundSida } from '@/lib/admin/kunder/lista.server'
-import { GRUPPER, STANDARDFILTER, antalFilter, filterFranSok, sokFranFilter } from '@/lib/admin/kunder/urval'
+import type { NyaKonton } from '@/lib/admin/kunder/utveckling'
+import { hamtaKundSida, hamtaNyaKonton, type KundSida } from '@/lib/admin/kunder/lista.server'
+import { GRUPPER, STANDARDFILTER, antalFilter, filterFranSok, skapadeRubrik, sokFranFilter } from '@/lib/admin/kunder/urval'
 import { tal } from '@/lib/admin/tomt'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { hamtaAvslut } from './avslut'
@@ -22,23 +24,29 @@ export default async function KunderSida({ searchParams }: { searchParams: Promi
   const filter = filterFranSok(await searchParams)
   const nu = Date.now()
   let d: KundSida
+  let nya: NyaKonton
   try {
-    d = await hamtaKundSida(filter, nu)
+    ;[d, nya] = await Promise.all([hamtaKundSida(filter, nu), hamtaNyaKonton(filter.period, nu)])
   } catch (e) {
     console.error('[admin/kunder]', e instanceof Error ? e.message : String(e))
-    return <KundFel rubrik="Kunderna gick inte att läsa" />
+    return <KundFel rubrik="Användarna gick inte att läsa" />
   }
 
   const smalnat = Boolean(filter.sok) || antalFilter(filter) > 0
-  const rubrik = smalnat
+  const baraSkapat = !filter.sok && antalFilter(filter) === 1 && Boolean(filter.skapatFran || filter.skapatTill)
+  // Diagrammen gäller alla användare och står kvar när en stapel har valts.
+  const diagram = filter.grupp === 'alla' && d.sida === 1 && (!smalnat || baraSkapat)
+  const rubrik = baraSkapat
+    ? skapadeRubrik(filter)
+    : smalnat
     ? `${tal(d.total)} ${d.total === 1 ? 'träff' : 'träffar'}`
-    : (GRUPPER.find((g) => g.nyckel === filter.grupp)?.etikett ?? 'Kunder')
+    : (GRUPPER.find((g) => g.nyckel === filter.grupp)?.etikett ?? 'Användare')
 
   return (
     <>
-      <AdminVagg namn="Kunder">
+      <AdminVagg namn="Användare">
         <h1 className="pt-3 text-h1 text-vagg-ink">
-          {tal(d.antal.betalar)} av {tal(d.antal.alla)} konton betalar
+          {tal(d.antal.betalar)} av {tal(d.antal.alla)} användare betalar
         </h1>
         <nav aria-label="Urval" className="mt-5 grid grid-cols-3 gap-2 pb-3 lg:grid-cols-6 lg:gap-3">
           {GRUPPER.map((g) => {
@@ -46,7 +54,7 @@ export default async function KunderSida({ searchParams }: { searchParams: Promi
             return (
               <Link
                 key={g.nyckel}
-                href={`/admin/anvandare${sokFranFilter({ ...STANDARDFILTER, grupp: g.nyckel, sortering: filter.sortering })}`}
+                href={`/admin/anvandare${sokFranFilter({ ...STANDARDFILTER, grupp: g.nyckel, sortering: filter.sortering, period: filter.period })}`}
                 prefetch={false}
                 scroll={false}
                 aria-current={vald ? 'true' : undefined}
@@ -65,7 +73,9 @@ export default async function KunderSida({ searchParams }: { searchParams: Promi
       </AdminVagg>
 
       <Golv lyft className="pb-10 lg:!gap-6">
+        {diagram ? <Utveckling nya={nya} filter={filter} nu={nu} /> : null}
         <Listan
+          utanOverlapp={diagram}
           rader={d.rader}
           markerbara={d.markerbara}
           total={d.total}

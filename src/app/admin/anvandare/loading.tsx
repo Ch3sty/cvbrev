@@ -4,9 +4,9 @@ import Golv from '@/components/rum/Golv'
 export default function Laddar() {
   return (
     <>
-      <AdminVagg namn="Kunder">
+      <AdminVagg namn="Användare">
         <div role="status" className="animate-pulse pb-1 pt-3 motion-reduce:animate-none">
-          <span className="sr-only">Läser kunderna</span>
+          <span className="sr-only">Läser användarna</span>
           <span className="block h-11 w-3/4 max-w-md rounded-xl bg-white/[.08]" />
           <span className="mt-6 block h-[98px] rounded-2xl bg-white/[.06]" />
         </div>

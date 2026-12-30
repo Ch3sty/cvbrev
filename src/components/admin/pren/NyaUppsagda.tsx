@@ -41,7 +41,7 @@ export default function NyaUppsagda({ manader }: { manader: ManadRad[] }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-kort-t text-ink-1">Nya och uppsagda</h2>
         <div className="flex gap-4 text-ink-2">
-          <Prick hel farg="var(--rum)">Ny kund</Prick>
+          <Prick hel farg="var(--rum)">Ny betalande</Prick>
           <Prick hel={false} farg="var(--koppar)">Uppsagd</Prick>
         </div>
       </div>

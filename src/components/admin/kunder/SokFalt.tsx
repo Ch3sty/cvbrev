@@ -99,7 +99,7 @@ export default function SokFalt({ sok }: { sok: string }) {
             <p className="text-sm text-ink-2">Sökningen svarade inte. Tryck Enter för att söka i listan.</p>
           ) : (
             <>
-              <p className="text-[13px] font-semibold text-ink-3">Kunder</p>
+              <p className="text-[13px] font-semibold text-ink-3">Användare</p>
               {traffar.kunder.length === 0 ? <p className="mt-1.5 text-sm text-ink-2">Inga träffar</p> : null}
               <ul>
                 {traffar.kunder.map((k) => (
