@@ -5,6 +5,8 @@ module.exports = {
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+    // Tärningarnas och vikningens vyer ligger hos sina motorer.
+    './src/lib/spatialV1/*.tsx',
   ],
   theme: {
     extend: {

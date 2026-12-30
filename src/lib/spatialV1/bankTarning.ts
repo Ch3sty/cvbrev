@@ -28,7 +28,7 @@ const FRAGA: Record<TarningSort, string> = {
   par: 'Kan tärningarna vara lika?',
   tre: 'Vilka tärningar kan vara lika?',
   fyra: 'Vilken tärning kan vara samma som den här?',
-  nat: 'Vilken tärning får du när du viker ihop den?',
+  nat: 'Vilken tärning får du när du viker ihop rutorna?',
 };
 
 /**

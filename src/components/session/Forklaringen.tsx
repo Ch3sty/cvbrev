@@ -156,6 +156,26 @@ export default function Forklaringen({
   const ref = useRef<HTMLElement | null>(null)
   useForklaringTid(matning, utfall)
 
+  // Dator: tärningarnas bräde följer med bredvid förklaringen när den är längre än fönstret.
+  useEffect(() => {
+    const el = ref.current
+    const main = el?.closest('main')
+    const brade = panel && el?.querySelector('[data-tarning-steg]') ? main?.querySelector<HTMLElement>('[data-spatial-referens]') : null
+    if (!el || !main || !brade) return
+    const folj = () => {
+      brade.style.transform = ''
+      if (!window.matchMedia?.('(min-width: 1024px)').matches) return
+      const b = brade.getBoundingClientRect()
+      const dy = Math.min(main.getBoundingClientRect().top + 24 - b.top, el.getBoundingClientRect().bottom - b.bottom)
+      if (dy > 0) brade.style.transform = `translateY(${dy}px)`
+    }
+    main.addEventListener('scroll', folj, { passive: true })
+    return () => {
+      main.removeEventListener('scroll', folj)
+      brade.style.transform = ''
+    }
+  }, [panel])
+
   useEffect(() => {
     const el = ref.current
     if (!rullaFram || !el) return
@@ -167,6 +187,12 @@ export default function Forklaringen({
       const mainRect = main.getBoundingClientRect()
       const stilFast = panel && typeof window !== 'undefined' && window.getComputedStyle(el).position === 'sticky'
       let delta: number
+      // Tärningarna: förklaringen visas på brädet, så brädet ska stå kvar ovanför panelen (.tarn i globals.css).
+      const brade = stilFast && el.querySelector('[data-tarning-steg]') ? main.querySelector<HTMLElement>('[data-spatial-referens]') : null
+      if (brade) {
+        main.scrollBy({ top: brade.getBoundingClientRect().top - mainRect.top - 6, behavior: lugn ? 'auto' : 'smooth' })
+        return
+      }
       if (stilFast) {
         // Mobil: panelen står fast nedtill. Rulla bara så mycket som den
         // täcker av svaren (rörelsen räknas inte: offsetHeight, inte rect).

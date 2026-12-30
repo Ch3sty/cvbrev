@@ -248,7 +248,7 @@ export function TarningsUppgift({ id }: { id: string }) {
           ))}
         </div>
       </div>
-      <figcaption className="sr-only">Tärningar: två tärningar med olika symboler på sidorna. Kan de vara samma tärning, bara vriden? Svaren är lika eller olika.</figcaption>
+      <figcaption className="sr-only">Tärningar: två tärningar med olika symboler på sidorna. Kan de vara samma tärning, bara vriden? Svaren är ja, lika eller nej, olika.</figcaption>
     </figure>
   )
 }

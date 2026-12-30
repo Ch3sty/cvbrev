@@ -40,7 +40,7 @@ export interface Metod {
 }
 
 /** Svaren i ord. Ordningen är fast i alla lägen. */
-export const PAR_SVAR = ['Lika', 'Olika'] as const;
+export const PAR_SVAR = ['Ja, lika', 'Nej, olika'] as const;
 export const TRE_SVAR = ['1 och 2', '2 och 3', '1 och 3', 'Alla kan vara lika', 'Alla är olika'] as const;
 /** Paren i samma ordning som svaren. */
 export const TRE_PAR: readonly (readonly [number, number])[] = [[0, 1], [1, 2], [0, 2]];
@@ -183,7 +183,7 @@ export function forklara(a: Vy, b: Vy, A = 'den första', B = 'den andra'): Meto
       steg.push(['Grannar', `Läs medurs runt hörnet: ${N(s)}, ${N(t)} och sedan ${N(P)} på ${A}. På ${B} kommer ${N(R)} på samma plats.`]);
       return klar('plats', 'En sida kan inte ha två symboler. Tärningarna är olika.', [R]);
     }
-    steg.push(['Grannar', `${stor(N(s))} och ${N(t)} kommer i omvänd ordning runt hörnet, så vi ser dem från andra hållet. ${stor(N(R))} är då sidan mittemot ${N(P)}.`]);
+    steg.push(['Grannar', `${stor(N(s))} och ${N(t)} har bytt plats, för här ser vi dem från andra hållet. Den tredje sidan är därför en annan: ${N(R)} sitter mittemot ${N(P)}.`]);
   } else {
     const s = g[0];
     const [p, q] = runt(a, s).slice(1);

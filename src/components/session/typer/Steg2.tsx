@@ -600,8 +600,8 @@ function TarningBrade({ nyckel, v, vald, facit, ton, ledtrad }: { nyckel: string
               </span>
             ) : (
               vyer.map((x, i) => (
-                <figure key={i} className={`m-0 min-w-0 ${vyer.length === 1 ? 'aspect-square h-full' : tre ? 'flex-1 lg:w-[43%] lg:flex-none' : 'flex-1'}`}>
-                  <span className={`mx-auto block aspect-square w-full ${vyer.length === 1 ? '' : tre ? 'lg:max-w-[196px]' : 'max-w-[168px] lg:max-w-[250px]'}`}>
+                <figure key={i} className={`m-0 min-w-0 ${vyer.length === 1 ? 'h-full' : tre ? 'flex-1 lg:w-[43%] lg:flex-none' : 'flex-1'}`}>
+                  <span className={`mx-auto block aspect-square ${vyer.length === 1 ? 'h-full' : tre ? 'w-full lg:max-w-[196px]' : 'w-full max-w-[168px] lg:max-w-[250px]'}`}>
                     <TarningSvg html={ritaVy(x, ton)} text={beskrivTarning(x)} />
                   </span>
                   {vyer.length > 1 ? <figcaption className="tarn-namn">{i + 1}</figcaption> : null}
@@ -853,7 +853,7 @@ function SpatialUppgift({ u, vald, facit, efterFel, onValj, last, facitData }: U
         </Rubrik>
         {tarning ? (
           <p className="mt-1.5 text-[13px] leading-[18px] text-ink-2" role="status" data-ledtrad-text={led ? '' : undefined}>
-            {led?.text ?? 'Varje tärning har sex olika symboler.'}
+            {led?.text ?? `${ordSvar ? 'Lika betyder samma tärning, bara vriden. ' : ''}Varje tärning har sex olika symboler.`}
           </p>
         ) : null}
         {v.form === 'D' ? <p className="mt-1.5 text-[13px] leading-[18px] text-ink-2">Hål och klipp syns bara där de går genom alla lager.</p> : null}

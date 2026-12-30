@@ -6054,4 +6054,10 @@ html[data-flow-active='true'] .cv3-remsa { display: none; }
 .tarn-steg > span { display: block; font-size: 14px; line-height: 20px; }
 .tarn-steg:hover { background: color-mix(in srgb, currentColor 6%, transparent); }
 .tarn-steg[aria-pressed="true"] { background: color-mix(in srgb, currentColor 8%, transparent); box-shadow: inset 0 0 0 2px var(--koppar); }
+/* Mobil: panelen lämnar plats åt brädet, slutsatsen står först och stegen rullar. */
+@media (max-width: 1023.98px) {
+  .sess-dom[data-panel] [data-forklaring-kropp]:has([data-tarning-steg]) { max-height: max(150px, calc(100dvh - 556px)); overflow-y: auto; overscroll-behavior: contain; }
+  .sess-dom[data-panel] [data-tarning-steg] > [role="group"] { order: -2; }
+  .sess-dom[data-panel] [data-tarning-slut] { order: -1; margin: 0 0 6px; }
+}
 :is(.tarn-flik, .tarn-steg):focus-visible { outline: 2px solid var(--koppar-ink); outline-offset: 2px; }

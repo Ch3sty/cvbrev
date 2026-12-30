@@ -176,7 +176,7 @@ export function TarningScen({ nyckel, par, start, auto = false, ytan = '' }: Tar
           <figcaption className="tarn-namn">{stor(p.B)}</figcaption>
         </figure>
       </div>
-      <div className="flex h-11 items-center gap-3">
+      <div className={`flex h-11 items-center gap-3 ${ytan ? '' : 'mt-2'}`}>
         <button type="button" className="tarn-knapp" onClick={() => (lage.steg !== null ? satt(nyckel, { steg: null, spela: true }) : spela())} data-tarning-spela>
           {slut ? `${verb} igen` : verb}
         </button>
@@ -192,7 +192,7 @@ export function TarningSteg({ nyckel, par, start }: TarningVal) {
   const nu = lage.par ?? start;
   const m = useMemo(() => berakna(par[nu] ?? par[0]), [par, nu]);
   return (
-    <div data-tarning-steg>
+    <div className="flex flex-col" data-tarning-steg>
       {par.length > 1 ? (
         <div role="group" aria-label="Jämför" className="mb-2 flex flex-wrap gap-1.5">
           {par.map((p, i) => (
