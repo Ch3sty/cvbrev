@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { afterEach, expect, it } from 'vitest'
 import { cleanup, fireEvent, render } from '@testing-library/react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -22,4 +23,11 @@ it('ett svar gäller bara sitt påstående', () => {
   fireEvent.click(del[1].querySelectorAll('button')[1])
   expect(del[1].querySelector('.ov-dom')?.getAttribute('data-dom')).toBe('ratt')
   expect(del[0].querySelector('.ov-dom')?.getAttribute('data-dom')).toBe('tom')
+})
+
+it('CSS: en öppnad lösning visar bara facit för sitt eget påstående', () => {
+  const css = readFileSync('src/app/globals.css', 'utf8')
+  for (const rad of css.split('\n').filter((r) => /^\.ov[:.[].*has\(details\[open\]\).*(ov-kloss|ov-dom)/.test(r) && !r.includes('sess-alt-matris'))) {
+    expect(rad).toContain(':not([data-form="verbal"])')
+  }
 })

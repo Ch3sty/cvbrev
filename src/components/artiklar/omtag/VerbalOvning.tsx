@@ -76,10 +76,25 @@ export default function VerbalOvning({ id, slug = '' }: { id: string; slug?: str
                 <LosningSummary />
                 <div className="ov-los-kropp">
                   <ol>
-                    <li>{p.saknas ? `Ingen mening i texten säger något om ${p.saknas}. Närmast kommer ”${p.mening}”` : `Meningen som avgör: ”${p.mening}”`}</li>
-                    <li>{`Jämför: ”${p.iTexten}” i texten mot ”${p.iPastaendet}” i påståendet.`}</li>
                     <li>
-                      <strong>{SVAR[ratt]}.</strong> {p.varfor}
+                      <b>Hitta stället</b>
+                      <span>{p.saknas ? `Ingen mening i texten säger något om ${p.saknas}. Närmast kommer den här, som är markerad i texten:` : 'Den här meningen avgör. Den är markerad i texten:'}</span>
+                      <q>{p.mening}</q>
+                    </li>
+                    <li>
+                      <b>Jämför orden</b>
+                      <span className="ov-jamfor">
+                        <span>
+                          <small>Texten säger </small>”{p.iTexten}”
+                        </span>
+                        <span>
+                          <small>Påståendet säger </small>”{p.iPastaendet}”
+                        </span>
+                      </span>
+                    </li>
+                    <li>
+                      <b>Svaret: {SVAR[ratt]}</b>
+                      <span>{p.varfor}</span>
                     </li>
                   </ol>
                 </div>

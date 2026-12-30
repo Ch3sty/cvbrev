@@ -6486,9 +6486,12 @@ html[data-flow-active='true'] .cv3-remsa { display: none; }
 .ov-alt[data-alt="rad"] .ov-kloss::after { top: 50%; margin-top: -12px; right: 12px; }
 .ov-alt[data-alt="rad"] .ov-kloss[data-tillstand="ratt"] .ov-text, .ov-alt[data-alt="rad"] .ov-kloss[data-tillstand="fel"] .ov-text { padding-right: 46px; }
 /* Lösningen öppen utan svar: rätt kloss markeras, övriga dämpas. */
-.ov:not([data-facit]):has(details[open]) .ov-kloss[data-ratt] { background: var(--sess-ratt-yta); border-color: var(--sess-ratt); box-shadow: 0 4px 0 var(--sess-ratt); }
-.ov:not([data-facit]):has(details[open]) .ov-kloss[data-ratt] .ov-tangent { background: var(--sess-ratt); border-color: var(--sess-ratt); color: var(--papper); }
-.ov:not([data-facit]):has(details[open]) .ov-kloss:not([data-ratt]) { opacity: .45; }
+.ov:where(:not([data-form="verbal"])):not([data-facit]):has(details[open]) .ov-kloss[data-ratt],
+.ov-del:not([data-facit]):has(details[open]) .ov-kloss[data-ratt] { background: var(--sess-ratt-yta); border-color: var(--sess-ratt); box-shadow: 0 4px 0 var(--sess-ratt); }
+.ov:where(:not([data-form="verbal"])):not([data-facit]):has(details[open]) .ov-kloss[data-ratt] .ov-tangent,
+.ov-del:not([data-facit]):has(details[open]) .ov-kloss[data-ratt] .ov-tangent { background: var(--sess-ratt); border-color: var(--sess-ratt); color: var(--papper); }
+.ov:where(:not([data-form="verbal"])):not([data-facit]):has(details[open]) .ov-kloss:not([data-ratt]),
+.ov-del:not([data-facit]):has(details[open]) .ov-kloss:not([data-ratt]) { opacity: .45; }
 
 /* Domplatsen: fast höjd före och efter svar (CLS 0), tom i serverns HTML (V4). */
 /* Uppgiften på brädet: Svara under kortlådan, domen först när läsaren har svarat. */
@@ -6503,11 +6506,25 @@ html[data-flow-active='true'] .cv3-remsa { display: none; }
 .ov:has([data-ov-del="2"] > details[open]) .ov-mening[data-nr="2"],
 .ov:has([data-ov-del="3"] > details[open]) .ov-mening[data-nr="3"] { background: var(--sess-markor); }
 .ov .ov-del { margin-top: 18px; padding-top: 18px; border-top: 2px solid var(--sess-kant); }
-.ov[data-form="verbal"] .ov-los-kropp ol { margin: 0; padding-left: 20px; list-style: decimal; }
+.ov[data-form="verbal"] .ov-los-kropp ol { margin: 0; padding: 0; list-style: none; counter-reset: steg; }
+.ov[data-form="verbal"] .ov-los-kropp li { position: relative; counter-increment: steg; padding: 0 0 14px 38px; margin: 0; }
+.ov[data-form="verbal"] .ov-los-kropp li::before { content: counter(steg); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--sess-brade-2); color: var(--sess-lucka-ink); font: 800 14px/26px var(--font-sess-display); text-align: center; }
+.ov[data-form="verbal"] .ov-los-kropp li:not(:last-child)::after { content: ""; position: absolute; left: 12px; top: 30px; bottom: 4px; width: 2px; background: var(--sess-kant); }
+.ov[data-form="verbal"] .ov-los-kropp li > b { display: block; font-weight: 700; }
+.ov[data-form="verbal"] .ov-los-kropp li > span:not(.ov-jamfor) { display: block; }
+.ov .ov-los-kropp q { display: block; margin-top: 6px; padding: 8px 12px; border-radius: 10px; background: var(--sess-markor); quotes: "”" "”"; }
+.ov .ov-los-kropp .ov-jamfor { display: grid; gap: 8px; margin-top: 6px; }
+.ov-jamfor > span { display: block; padding: 8px 12px; border-radius: 10px; background: var(--papper); }
+.ov-jamfor small { display: block; font-size: 13px; line-height: 17px; font-weight: 600; color: var(--ink-2); }
+@media (min-width: 640px) { .ov .ov-los-kropp .ov-jamfor { grid-template-columns: 1fr 1fr; } }
 .d6-fraga p[data-uppgift-rubrik] { font-family: var(--font-sess-display); font-size: 19px; line-height: 25px; font-weight: 800; color: var(--ink-1); margin: 4px 0; }
 .ov-dom { margin-top: 14px; min-height: 58px; border-radius: 16px; border: 2px solid transparent; display: flex; align-items: center; gap: 10px; padding: 8px 12px; transition: background-color 160ms ease-out, border-color 160ms ease-out; }
 .ov-dom[data-dom="tom"] { background: var(--papper-2); border-color: var(--papper-2); color: var(--ink-3); font-size: 14px; line-height: 18px; font-weight: 600; }
 .ov-dom[data-dom="tom"]::before { content: "?"; width: 26px; height: 26px; border-radius: 8px; border: 2px dashed var(--sess-lucka); background: var(--sess-brade-2); color: var(--sess-lucka-ink); font: 800 15px/1 var(--font-sess-display); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ov-dom[data-dom="tom"]::after { content: "Välj ditt svar."; }
+/* Lösningen öppen utan svar: platsen för domen behövs inte. */
+.ov:where(:not([data-form="verbal"])):has(details[open]) .ov-dom[data-dom="tom"],
+.ov-del:has(details[open]) .ov-dom[data-dom="tom"] { display: none; }
 .ov[data-vanta] .ov-dom[data-dom="tom"]::after { content: "Lös först, öppna sedan."; }
 .ov-dom[data-dom="ratt"] { background: var(--sess-ratt-yta); border-color: var(--sess-ratt-kant); }
 .ov-dom[data-dom="fel"] { background: var(--sess-fel-yta); border-color: var(--sess-fel-kant); }
