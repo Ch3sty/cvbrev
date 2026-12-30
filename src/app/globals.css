@@ -5965,6 +5965,7 @@ html[data-flow-active='true'] .cv3-remsa { display: none; }
 .ov:not([data-facit]):has(details[open]) .sess-alt-matris > .ov-kloss[data-ratt] { background: var(--sess-ruta-ratt); }
 /* Figuren till höger om bokstaven, så att bokstaven aldrig täcker den. */
 .ov .sess-alt-matris .ov-fig { padding-left: 20px; }
+.ov-brade[data-matris-nyckel] { scroll-margin-top: 76px; }
 .ov-regler { margin: 0 0 16px; }
 /* Kortets rutor är små också på dator: märket får inte täcka figuren. */
 .ov-brade .m8-marke { bottom: 2px; padding: 0 5px; font-size: 10.5px; line-height: 15px; }

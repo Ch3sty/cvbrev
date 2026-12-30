@@ -97,7 +97,10 @@ export function RegelSteg({ nyckel, regler, misstag }: { nyckel: string; regler:
   const framMedBradet = () => {
     const brade = [...document.querySelectorAll<HTMLElement>('[data-matris-nyckel]')].find((e) => e.dataset.matrisNyckel === nyckel)
     const b = brade?.getBoundingClientRect()
-    if (!brade || !b || (b.top >= 0 && b.bottom <= window.innerHeight)) return
+    if (!brade || !b) return
+    // I artiklarna ligger sidhuvudet fast överst: brädets scroll-margin är dess höjd.
+    const huvud = parseFloat(getComputedStyle(brade).scrollMarginTop) || 0
+    if (b.top >= huvud && b.bottom <= window.innerHeight) return
     brade.scrollIntoView?.({ block: 'nearest', behavior: lugn() ? 'auto' : 'smooth' })
   }
 
