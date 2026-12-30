@@ -32,6 +32,13 @@ import type { SpatialFigur, SpatialFraga } from './types';
 export const FORBJUDNA = ['text', 'image', 'use', 'symbol', 'filter', 'mask', 'clipPath', 'linearGradient', 'radialGradient', 'pattern', 'foreignObject'];
 
 export const figurSvg = (fig: SpatialFigur) => renderToStaticMarkup(<SpatialSvg fig={fig} />);
+/** Tärningarnas ytor är skrivna med relativa mått (M följt av l). Här blir de punkter i rutan igen. */
+export const absolut = (d: string) =>
+  d.replace(/M(-?[\d.]+) (-?[\d.]+)((?:l-?[\d.]+ -?[\d.]+)+)/g, (_, x0: string, y0: string, resten: string) => {
+    let [x, y] = [Number(x0), Number(y0)];
+    return `M${x} ${y}` + resten.replace(/l(-?[\d.]+) (-?[\d.]+)/g, (_l, dx: string, dy: string) => `L${(x += Number(dx)).toFixed(2)} ${(y += Number(dy)).toFixed(2)}`);
+  });
+
 export const taggar = (markup: string) => markup.match(/<[a-zA-Z][^>]*>/g) ?? [];
 const attr = (t: string, namn: string) => {
   const m = new RegExp(`\\s${namn}="([^"]*)"`).exec(t);
@@ -64,7 +71,7 @@ export function maladRam(t: string): Ram | null {
     return { x0: Math.min(x1, x2) - sw, y0: Math.min(y1, y2) - sw, x1: Math.max(x1, x2) + sw, y1: Math.max(y1, y2) + sw };
   }
   if (n === 'path') {
-    const tal = (attr(t, 'd') ?? '').match(/-?\d+(\.\d+)?/g)?.map(Number) ?? [];
+    const tal = absolut(attr(t, 'd') ?? '').match(/-?\d+(\.\d+)?/g)?.map(Number) ?? [];
     const xs = tal.filter((_, i) => i % 2 === 0);
     const ys = tal.filter((_, i) => i % 2 === 1);
     return { x0: Math.min(...xs) - sw, y0: Math.min(...ys) - sw, x1: Math.max(...xs) + sw, y1: Math.max(...ys) + sw };

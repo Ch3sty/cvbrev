@@ -395,7 +395,12 @@ function holje(punkter: P2[]): P2[] {
   };
   return [...halva(p), ...halva([...p].reverse())];
 }
-const bana = (p: P2[]) => 'M' + p.map(([x, y]) => `${r2(x)} ${r2(y)}`).join('L') + 'Z';
+/** Relativa mått i steg om 0,05: syns inte för ögat, och artiklarna blir flera kB lättare. */
+const bana = (p: P2[]) => {
+  const q = p.map((x) => x.map((v) => Math.round(v * 20)));
+  const t = (v: number) => String(r2(v / 20));
+  return `M${t(q[0][0])} ${t(q[0][1])}${q.slice(1).map((x, i) => `l${t(x[0] - q[i][0])} ${t(x[1] - q[i][1])}`).join('')}z`;
+};
 const HORN: V3[] = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => [i & 1 ? 0.95 : -0.95, i & 2 ? 0.95 : -0.95, i & 4 ? 0.95 : -0.95]);
 
 /** Symbolen med en ljus kant under. En gissad sida ritas blekare. */

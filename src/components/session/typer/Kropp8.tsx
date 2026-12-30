@@ -270,7 +270,8 @@ export function Kropp8Forklaring({ nyckel, k, valt, misstag, ettITaget }: { nyck
   const ord = ORDLISTA.filter(([r]) => r.test(alltText))
   return (
     <div ref={ref} className="v5-los k8-los" data-kropp8-steg={nu + 1} data-ett-i-taget={ettITaget ? '' : undefined}>
-      {misstag ? (
+      {/* Det sista steget efter ett fel svar börjar med samma mening. */}
+      {misstag && !(ettITaget && S[nu]?.text.startsWith(misstag)) ? (
         <p className="k8-varfor" data-kropp8-fel>
           {misstag}
         </p>
