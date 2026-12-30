@@ -14260,7 +14260,7 @@
    "Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta.",
    "",
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet.",
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp."
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp."
   ],
   "forklaring": "Arket viks en gång. Följ hålen genom vikningarna. Där hål hamnar på varandra i alla lager syns de, och det ger ett hål i det vikta arket. Ett hål går bara genom en del av lagren och täcks av papperet.",
   "hopvikning": [
@@ -14820,7 +14820,7 @@
   "misstag": [
    "",
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet.",
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp.",
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp.",
    "Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta."
   ],
   "forklaring": "Arket viks en gång. Följ hålen genom vikningarna. Där hål hamnar på varandra i alla lager syns de, och det ger ett hål i det vikta arket. Ett hål går bara genom en del av lagren och täcks av papperet.",
@@ -15095,7 +15095,7 @@
   ],
   "misstag": [
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet.",
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp.",
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp.",
    "",
    "Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta."
   ],
@@ -15372,7 +15372,7 @@
   "misstag": [
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet.",
    "",
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp.",
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp.",
    "Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta."
   ],
   "forklaring": "Arket viks en gång. Följ hålen genom vikningarna. Där hål hamnar på varandra i alla lager syns de, och det ger ett hål i det vikta arket. Ett hål går bara genom en del av lagren och täcks av papperet.",
@@ -15936,7 +15936,7 @@
   ],
   "misstag": [
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet.",
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp.",
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp.",
    "",
    "Ett hål för mycket. Hålet går bara genom ett av lagren, och papperet i de andra lagren täcker det."
   ],
@@ -16240,7 +16240,7 @@
    "Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta.",
    "",
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet.",
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp."
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp."
   ],
   "forklaring": "Arket viks en gång. Följ hålen genom vikningarna. Där hål hamnar på varandra i alla lager syns de, och det ger två hål i det vikta arket. Ett hål går bara genom en del av lagren och täcks av papperet.",
   "hopvikning": [
@@ -16557,7 +16557,7 @@
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet.",
    "Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta.",
    "",
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp."
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp."
   ],
   "forklaring": "Arket viks en gång. Följ hålen genom vikningarna. Där hål hamnar på varandra i alla lager syns de, och det ger två hål i det vikta arket. Ett hål går bara genom en del av lagren och täcks av papperet.",
   "hopvikning": [
@@ -16852,7 +16852,7 @@
   "misstag": [
    "Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta.",
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet.",
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp.",
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp.",
    ""
   ],
   "forklaring": "Arket viks en gång. Följ hålen genom vikningarna. Där hål hamnar på varandra i alla lager syns de, och det ger ett hål i det vikta arket. Ett hål går bara genom en del av lagren och täcks av papperet.",
@@ -17437,7 +17437,7 @@
    "hal_saknas"
   ],
   "misstag": [
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp.",
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp.",
    "",
    "Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta.",
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet."
@@ -17762,7 +17762,7 @@
    "Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta.",
    "",
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet.",
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp."
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp."
   ],
   "forklaring": "Arket viks en gång. Följ hålen genom vikningarna. Där hål hamnar på varandra i alla lager syns de, och det ger två hål i det vikta arket. Ett hål går bara genom en del av lagren och täcks av papperet.",
   "hopvikning": [
@@ -18369,7 +18369,7 @@
    "hal_extra"
   ],
   "misstag": [
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp.",
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp.",
    "",
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet.",
    "Ett hål för mycket. Hålet går bara genom ett av lagren, och papperet i de andra lagren täcker det."
@@ -18702,7 +18702,7 @@
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet.",
    "",
    "Ett hål för mycket. Hålet går bara genom ett av lagren, och papperet i de andra lagren täcker det.",
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp."
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp."
   ],
   "forklaring": "Arket viks en gång. Följ hålen genom vikningarna. Där hål hamnar på varandra i alla lager syns de, och det ger två hål i det vikta arket. Ett hål går bara genom en del av lagren och täcks av papperet.",
   "hopvikning": [
@@ -18997,7 +18997,7 @@
   "misstag": [
    "",
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet.",
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp.",
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp.",
    "Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta."
   ],
   "forklaring": "Arket viks en gång. Följ hålen genom vikningarna. Där hål hamnar på varandra i alla lager syns de, och det ger ett hål i det vikta arket. Ett hål går bara genom en del av lagren och täcks av papperet.",
@@ -19276,7 +19276,7 @@
    "hal_saknas"
   ],
   "misstag": [
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp.",
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp.",
    "Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta.",
    "",
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet."
@@ -19843,7 +19843,7 @@
   "misstag": [
    "Ett hål för mycket. Hålet går bara genom ett av lagren, och papperet i de andra lagren täcker det.",
    "",
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp.",
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp.",
    "Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta."
   ],
   "forklaring": "Arket viks en gång. Följ hålen genom vikningarna. Där hål hamnar på varandra i alla lager syns de, och det ger ett hål i det vikta arket. Ett hål går bara genom en del av lagren och täcks av papperet.",
@@ -20127,7 +20127,7 @@
   ],
   "misstag": [
    "",
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp.",
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp.",
    "Ett hål för mycket. Hålet går bara genom ett av lagren, och papperet i de andra lagren täcker det.",
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet."
   ],
@@ -20403,7 +20403,7 @@
   ],
   "misstag": [
    "Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta.",
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp.",
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp.",
    "",
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet."
   ],
@@ -20714,7 +20714,7 @@
   "misstag": [
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet.",
    "Ett hål för mycket. Hålet går bara genom ett av lagren, och papperet i de andra lagren täcker det.",
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp.",
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp.",
    ""
   ],
   "forklaring": "Arket viks en gång. Följ hålen genom vikningarna. Där hål hamnar på varandra i alla lager syns de, och det ger två hål i det vikta arket. Ett hål går bara genom en del av lagren och täcks av papperet.",
@@ -21017,7 +21017,7 @@
    "hal_extra"
   ],
   "misstag": [
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp.",
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp.",
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet.",
    "",
    "Ett hål för mycket. Hålet går bara genom ett av lagren, och papperet i de andra lagren täcker det."
@@ -26243,7 +26243,7 @@
    "Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta.",
    "",
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet.",
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp."
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp."
   ],
   "forklaring": "Arket viks en gång. Följ hålen genom vikningarna. Där hål hamnar på varandra i alla lager syns de, och det ger två hål i det vikta arket. Ett hål går bara genom en del av lagren och täcks av papperet.",
   "hopvikning": [
@@ -26552,7 +26552,7 @@
   "misstag": [
    "",
    "Ett hål för mycket. Hålet går bara genom ett av lagren, och papperet i de andra lagren täcker det.",
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp.",
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp.",
    "Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta."
   ],
   "forklaring": "Arket viks en gång. Följ hålen genom vikningarna. Där hål hamnar på varandra i alla lager syns de, och det ger ett hål i det vikta arket. Ett hål går bara genom en del av lagren och täcks av papperet.",
@@ -26826,7 +26826,7 @@
    "hal_saknas"
   ],
   "misstag": [
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp.",
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp.",
    "",
    "Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta.",
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet."
@@ -27110,7 +27110,7 @@
    "Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta.",
    "",
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet.",
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp."
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp."
   ],
   "forklaring": "Arket viks en gång. Följ hålen genom vikningarna. Där hål hamnar på varandra i alla lager syns de, och det ger ett hål i det vikta arket. Ett hål går bara genom en del av lagren och täcks av papperet.",
   "hopvikning": [
@@ -27420,7 +27420,7 @@
    "Ett hål för mycket. Hålet går bara genom ett av lagren, och papperet i de andra lagren täcker det.",
    "",
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet.",
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp."
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp."
   ],
   "forklaring": "Arket viks en gång. Följ hålen genom vikningarna. Där hål hamnar på varandra i alla lager syns de, och det ger två hål i det vikta arket. Ett hål går bara genom en del av lagren och täcks av papperet.",
   "hopvikning": [
@@ -28034,7 +28034,7 @@
    "fel_linje"
   ],
   "misstag": [
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp.",
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp.",
    "",
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet.",
    "Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta."
@@ -28327,7 +28327,7 @@
    "Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta.",
    "",
    "Ett hål för mycket. Hålet går bara genom ett av lagren, och papperet i de andra lagren täcker det.",
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp."
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp."
   ],
   "forklaring": "Arket viks en gång. Följ hålen genom vikningarna. Där hål hamnar på varandra i alla lager syns de, och det ger ett hål i det vikta arket. Ett hål går bara genom en del av lagren och täcks av papperet.",
   "hopvikning": [
@@ -33655,7 +33655,7 @@
    "hal_saknas"
   ],
   "misstag": [
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp.",
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp.",
    "Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta.",
    "",
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet."
@@ -33974,7 +33974,7 @@
   "misstag": [
    "Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta.",
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet.",
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp.",
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp.",
    ""
   ],
   "forklaring": "Arket viks en gång. Följ hålen genom vikningarna. Där hål hamnar på varandra i alla lager syns de, och det ger två hål i det vikta arket. Ett hål går bara genom en del av lagren och täcks av papperet.",
@@ -34270,7 +34270,7 @@
   "misstag": [
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet.",
    "",
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp.",
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp.",
    "Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta."
   ],
   "forklaring": "Arket viks en gång. Följ hålen genom vikningarna. Där hål hamnar på varandra i alla lager syns de, och det ger ett hål i det vikta arket. Ett hål går bara genom en del av lagren och täcks av papperet.",
@@ -34873,7 +34873,7 @@
    "",
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet.",
    "Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta.",
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp."
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp."
   ],
   "forklaring": "Arket viks en gång. Följ hålen genom vikningarna. Där hål hamnar på varandra i alla lager syns de, och det ger ett hål i det vikta arket. Ett hål går bara genom en del av lagren och täcks av papperet.",
   "hopvikning": [
@@ -35504,7 +35504,7 @@
    "Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta.",
    "",
    "Ett hål för mycket. Hålet går bara genom ett av lagren, och papperet i de andra lagren täcker det.",
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp."
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp."
   ],
   "forklaring": "Arket viks en gång. Följ hålen genom vikningarna. Där hål hamnar på varandra i alla lager syns de, och det ger två hål i det vikta arket. Ett hål går bara genom en del av lagren och täcks av papperet.",
   "hopvikning": [
@@ -35825,7 +35825,7 @@
   "misstag": [
    "Ett hål för lite. Där hålen hamnar på varandra i alla lager syns hålet.",
    "Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta.",
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp.",
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp.",
    ""
   ],
   "forklaring": "Arket viks en gång. Följ hålen genom vikningarna. Där hål hamnar på varandra i alla lager syns de, och det ger två hål i det vikta arket. Ett hål går bara genom en del av lagren och täcks av papperet.",
@@ -36131,7 +36131,7 @@
    "Ett hål för mycket. Hålet går bara genom ett av lagren, och papperet i de andra lagren täcker det.",
    "Du vek längs fel linje. Följ den streckade viklinjen och pilen i varje ruta.",
    "",
-   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Den grå delen viks över den vita, och arket ligger kvar med samma sida upp."
+   "Spegelvänd. Du vek fel del över linjen, eller ser arket från baksidan. Pilen visar vilken del som viks, och arket ligger kvar med samma sida upp."
   ],
   "forklaring": "Arket viks en gång. Följ hålen genom vikningarna. Där hål hamnar på varandra i alla lager syns de, och det ger ett hål i det vikta arket. Ett hål går bara genom en del av lagren och täcks av papperet.",
   "hopvikning": [

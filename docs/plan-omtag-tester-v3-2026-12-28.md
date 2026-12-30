@@ -661,3 +661,5 @@ Efter släppet ändras inget i omtagets sidor förrän nästa kärnuppdatering �
 **Version 2 (2026-12-28):** godkänd av A, B och C. Se docs/plan-omtag-tester-2026-12-28.md.
 
 - 2026-12-28 kväll, ägarbeslut: fördelningströskeln sänks från 100 till 80, så D9 (89 planer) publiceras. D4 publiceras i släppet med v7g-q25-poly-rotate-walk (46 test, 42 personer), som tas ur banken i samma commit.
+
+- 2026-12-30, händelse att räkna med vid avläsningen 2 feb: pappersvikningens bilder ritades om, och det frivilliga exemplet "Så funkar pappersvikning" lades till på /artiklar/i-prov, /artiklar/rotation-test-guide och /verktyg/rekryteringstester/prova (typ=spatial och iprov, noindex). Ingen befintlig text, rubrik, länk, metadata eller updated ändrades. Avviker någon av de två artiklarna från klustret prövas den här händelsen först. Även övningskortens mått på de tre sidorna (baslinje-ovningskort-2026-12-29.csv) ska läsas med datumet i minnet. Commit: feat(tester): riktigt papper i pappersvikningen.

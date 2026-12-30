@@ -6025,3 +6025,18 @@ html[data-flow-active='true'] .cv3-remsa { display: none; }
   .ov .ov-lucka, .ov-kloss::after, .ov-los-kropp { animation: none !important; }
   .ov .ov-lucka, .ov-dom, .ov-knapp, .ov-knapp > svg { transition: none !important; }
 }
+
+/* Vikt papper: stegen, namnen under och spelaren i facit. */
+.sess-vik-rad { display: grid; align-items: center; grid-template-columns: var(--vik-kol); }
+.sess-vik-namn { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 22px; padding-top: 6px; text-align: center; font-size: 11px; line-height: 14px; font-weight: 700; color: var(--sess-brade-ink); }
+.sess-vik-namn[data-ton="ratt"] { color: var(--sess-brade-ratt-ink); }
+.sess-vik-namn[data-ton="fel"] { color: var(--sess-brade-fel); }
+.sess-vik-knapp { position: relative; height: 32px; padding: 0 12px; border-radius: 10px; background: var(--sess-lucka); color: var(--sess-skala-vald-ink); font-size: 13px; line-height: 16px; font-weight: 700; white-space: nowrap; touch-action: manipulation; }
+.sess-vik-knapp::after { content: ''; position: absolute; inset: -6px 0; }
+.sess-vik-spelare { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; }
+.sess-vik-spelare > svg { height: 100%; width: auto; max-width: 100%; aspect-ratio: 1; }
+@media (min-width: 1024px) {
+  .sess-vik-namn { font-size: 13px; line-height: 16px; }
+  .sess-vik-rad[data-tva-rader] { grid-template-columns: minmax(0,1fr) 14px minmax(0,1fr); row-gap: 8px; }
+  .sess-vik-rad[data-tva-rader] > [data-vik-pil]:nth-child(4) { display: none; }
+}

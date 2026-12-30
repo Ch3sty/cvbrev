@@ -22,7 +22,8 @@ import { useRubrikTagg } from '@/components/tests/RubrikTagg'
 
 import type { ReactNode } from 'react'
 import { SpatialSvg } from '@/lib/spatialV1/ritare'
-import type { GenomgangSpatial, KubFigur, SpatialFigur, VisadSpatial } from '@/lib/spatialV1/types'
+import { LosningBild, SekvensBild } from '@/lib/spatialV1/VikPapper'
+import type { ArkUtFigur, GenomgangSpatial, KubFigur, SpatialFigur, VisadSpatial } from '@/lib/spatialV1/types'
 import type { GenomgangTalserie, TalserieBage, VisadTalserie } from '@/lib/talserierV1/types'
 import { visaTal } from '@/lib/talserierV1/layout'
 import type { Steg2Kind } from '@/app/dashboard/tester/testConfig'
@@ -200,6 +201,13 @@ function Figur({ fig, className = '' }: { fig: SpatialFigur; className?: string 
   return <SpatialSvg fig={fig} className={`block h-full w-full ${className}`} />
 }
 
+/** Pappersvikningen: samma papper som i testet. */
+const Papper = ({ children }: { children: ReactNode }) => (
+  <svg viewBox="0 0 100 100" aria-hidden="true" className="block h-full w-full" data-papper>
+    {children}
+  </svg>
+)
+
 const FORM_ETIKETT: Record<string, string> = { A: 'Figuren', C: 'Tärningen' }
 /** Bankversion 5: kroppar i form C och spegling i två linjer i form A får egen rubrik och etikett. */
 const arKropp = (u: Pick<VisadSpatial, 'referens'>) => u.referens?.kind === 'kropp'
@@ -266,7 +274,7 @@ export function SpatialAlternativ({
 }
 
 /** Pappersvikningens sekvens: tre eller fyra små rutor med pil mellan (skissen). */
-function Sekvens({ figurer, etiketter }: { figurer: SpatialFigur[]; etiketter?: string[] }) {
+function Sekvens({ figurer, etiketter }: { figurer: ReactNode[]; etiketter?: string[] }) {
   return (
     <div className="matrisyta flex items-stretch gap-1 lg:max-w-[400px]" data-spatial-sekvens>
       {figurer.map((f, i) => (
@@ -279,7 +287,7 @@ function Sekvens({ figurer, etiketter }: { figurer: SpatialFigur[]; etiketter?: 
           {/* En eller två rutor (pappersvikning med en vikning) får samma bredd som tre, annars blir figuren större än alternativen */}
           <div className={`flex min-w-0 flex-col items-center rounded-xl border border-kant bg-papper-2 px-1 pb-1 pt-1 ${figurer.length < 3 ? 'w-[calc((100%-2.5rem)/3)] flex-none' : 'flex-1'}`}>
             <span className="block [aspect-ratio:1/1] w-full">
-              <Figur fig={f} />
+              <Papper>{f}</Papper>
             </span>
             <span className="text-[11px] font-semibold leading-4 text-ink-3">
               {etiketter?.[i] ?? (i === figurer.length - 1 ? STEG_ETIKETT[3] : STEG_ETIKETT[i])}
@@ -317,7 +325,7 @@ export function SpatialUppgift({
     <div className="flex flex-col gap-3" data-steg2-uppgift="spatial" data-form={u.form}>
       {(u.form === 'B' || u.form === 'D') && u.sekvens ? (
         <>
-          <Sekvens figurer={u.sekvens} etiketter={u.form === 'D' ? vikEtiketter(u.sekvens.length) : undefined} />
+          <Sekvens figurer={u.sekvens.map((_, i) => <SekvensBild key={i} form={u.form as 'B' | 'D'} sekvens={u.sekvens!} i={i} />)} etiketter={u.form === 'D' ? vikEtiketter(u.sekvens.length) : undefined} />
           {fraga}
         </>
       ) : u.referens ? (
@@ -342,10 +350,13 @@ export function SpatialUppgift({
 export function SpatialGenomgangVy({ g, valt }: { g: GenomgangSpatial; valt: number | null }) {
   const facit = g.options[g.rattVisat]
   let bild: ReactNode
-  if (g.form === 'D' && g.hopvikning?.length) {
-    bild = <Sekvens figurer={g.hopvikning} etiketter={g.hopvikning.map((_, i, a) => (i === 0 ? 'Arket' : i === a.length - 1 ? 'Ihopvikt' : `Vik ${i}`))} />
-  } else if (g.form === 'B' && g.uppvikning?.length) {
-    bild = <Sekvens figurer={g.uppvikning} etiketter={g.uppvikning.map((_, i, a) => (i === a.length - 1 ? 'Uppvikt' : 'Vik upp'))} />
+  // Lösningen räknas ur samma vikningar som uppgiften, från det hela arket med facits hål.
+  // Uppvikningen börjar efter första steget, ihopvikningen med det hela arket.
+  const vikt = (steg: number, ark: ArkUtFigur) => Array.from({ length: steg }, (_, i) => <LosningBild key={i} form={g.form as 'B' | 'D'} sekvens={g.sekvens!} ark={ark} t={g.form === 'B' ? i + 1 : i} />)
+  if (g.form === 'D' && g.sekvens && g.hopvikning?.length) {
+    bild = <Sekvens figurer={vikt(g.hopvikning.length, g.hopvikning[0] as ArkUtFigur)} etiketter={g.hopvikning.map((_, i, a) => (i === 0 ? 'Arket' : i === a.length - 1 ? 'Ihopvikt' : `Vik ${i}`))} />
+  } else if (g.form === 'B' && g.sekvens && g.uppvikning?.length) {
+    bild = <Sekvens figurer={vikt(g.uppvikning.length, g.uppvikning[g.uppvikning.length - 1] as ArkUtFigur)} etiketter={g.uppvikning.map((_, i, a) => (i === a.length - 1 ? 'Uppvikt' : 'Vik upp'))} />
   } else if (g.referens) {
     const markera = g.form === 'C' && valt !== null && valt !== g.rattVisat ? g.avslojande?.[valt] ?? [] : []
     const ref: SpatialFigur = g.referens.kind === 'kub' ? ({ ...(g.referens as KubFigur), markera } as KubFigur) : g.referens
@@ -537,6 +548,9 @@ export function Steg2Miniatyr({ g }: { g: unknown }) {
         <span className="truncate text-[11px] font-bold uppercase tracking-[.02em] text-ink-1">{ord}</span>
       </span>
     )
+  }
+  if ((t.form === 'B' || t.form === 'D') && t.sekvens?.length) {
+    return <span className="matrisyta block [aspect-ratio:1/1]"><Papper><SekvensBild form={t.form} sekvens={t.sekvens} i={t.form === 'D' ? 0 : t.sekvens.length - 1} /></Papper></span>
   }
   const fig = t.referens ?? t.sekvens?.[t.sekvens.length - 1] ?? (t.options?.[0] as SpatialFigur | undefined)
   return <span className="matrisyta block [aspect-ratio:1/1]">{fig ? <Figur fig={fig} /> : null}</span>
