@@ -41,6 +41,7 @@ const MATRIS_OVA: Readonly<Record<string, string>> = {
   overlagring: 'Öva på rutor som läggs ihop',
   spegling: 'Öva på speglingar',
   'antal-andras': 'Öva på antal som ökar eller minskar',
+  vaxling: 'Öva på det som byter varannan ruta',
 };
 
 const FIGURSERIE_OVA: Readonly<Record<string, string>> = {

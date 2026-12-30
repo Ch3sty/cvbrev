@@ -96,7 +96,8 @@ describe('versionsfälten', () => {
     // (fran_version 5, scripts/befordra-matris-parti-04.mjs, efter granskning)
     // och parti 05 (fran_version 6, scripts/befordra-matris-parti-05.mjs)
     // och parti 06 (fran_version 7, scripts/befordra-matris-parti-06.mjs).
-    for (const q of alla) if (q.fran_version !== undefined) expect([3, 4, 5, 6, 7], q.id).toContain(q.fran_version)
+    for (const q of alla) if (q.fran_version !== undefined) expect([3, 4, 5, 6, 7, 8], q.id).toContain(q.fran_version)
+    // Version 8 är de 840 med egen ritare (m8/, se m8.test.ts).
   })
 })
 
@@ -119,8 +120,10 @@ describe('version 3', () => {
   // av omgång 2 och kommer i 3.1. Riktade pass i familjen tar grundfrågor.
   it.runIf(pafylld)('minst 80 per nivå, alla elva familjer i grund, minst tio på avancerad, minst sex på expert', () => {
     const familjer = (p: Q[]) => new Set(p.map((q) => q.family))
-    expect(familjer(pool3.grund).size).toBe(FAMILJER.length)
-    expect(familjer(pool3.avancerad).size).toBeGreaterThanOrEqual(FAMILJER.length - 1)
+    // "Varannan ruta byter" kom med version 8.
+    const aldre = FAMILJER.filter((f) => f.id !== 'vaxling').length
+    expect(familjer(pool3.grund).size).toBe(aldre)
+    expect(familjer(pool3.avancerad).size).toBeGreaterThanOrEqual(aldre - 1)
     for (const p of Object.values(pool3)) expect(p.length).toBeGreaterThanOrEqual(80)
     expect(familjer(pool3.expert).size).toBeGreaterThanOrEqual(6)
     expect(pool3.expert.filter((q) => (q as unknown as { band?: string }).band === 'plus').length).toBeGreaterThanOrEqual(38)

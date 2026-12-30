@@ -31,7 +31,7 @@ export const BANK_TYPER: readonly BankTyp[] = [
 
 /** Aktiva uppgifter per typ. Vaktas av bankbredd.test.ts, som räknar ur bankerna (specen avsnitt 2.2). */
 export const BANK_PER_TYP: Readonly<Record<BankTyp, number>> = {
-  matris: 499,
+  matris: 900,
   figurer: 386,
   deduktiv: 354,
   talserier: 504,
@@ -41,7 +41,7 @@ export const BANK_PER_TYP: Readonly<Record<BankTyp, number>> = {
   numeriskt: 288,
 }
 
-/** Summan av alla aktiva uppgifter (4 313 den 2026-12-30). */
+/** Summan av alla aktiva uppgifter (4 714 den 2026-12-30). */
 export const BANK_TOTAL: number = BANK_TYPER.reduce((a, t) => a + BANK_PER_TYP[t], 0)
 
 /** Största banken, skalans topp: staplarnas höjd är antal / BANK_MAX, linjärt från noll. */
@@ -55,5 +55,5 @@ export function bankTal(n: number): string {
   return String(Math.trunc(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
 }
 
-/** "över 4 300 uppgifter", för copy som nämner talet i text (mejl, FAQ, registreringen). */
+/** "över 4 700 uppgifter", för copy som nämner talet i text (mejl, FAQ, registreringen). */
 export const BANK_TEXT = `över ${bankTal(BANK_VISAT)} uppgifter`

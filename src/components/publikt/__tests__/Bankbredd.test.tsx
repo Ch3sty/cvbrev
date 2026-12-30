@@ -73,7 +73,7 @@ describe('Bankbredd', () => {
 
   it('aria-label bär hela talen, och "låst" när något är markerat', () => {
     const lista =
-      'matrislogik 499, figurserier 386, deduktiv slutledning 354, talserier 504, spatial förmåga 1 357, ordförråd 557, verbalt resonemang 368, numeriskt resonemang 288'
+      'matrislogik 900, figurserier 386, deduktiv slutledning 354, talserier 504, spatial förmåga 1 357, ordförråd 557, verbalt resonemang 368, numeriskt resonemang 288'
     const utan = html(<Bankbredd form="rad" />).querySelector('figure')!.getAttribute('aria-label')
     expect(utan).toBe(`Över 4 300 uppgifter i åtta testtyper: ${lista}.`)
     expect(bankbreddLabel('deduktiv')).toBe(`Över 4 300 uppgifter i åtta testtyper: ${lista}, deduktiv slutledning låst.`)

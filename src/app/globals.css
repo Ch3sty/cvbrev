@@ -2706,6 +2706,39 @@ html {
 @media (min-width: 1024px) { .sess-matrisbrade { gap: 12px; padding: 26px; } }
 .sess-matrisbrade[data-kolumner="4"] { gap: 6px; }
 @media (min-width: 1024px) { .sess-matrisbrade[data-kolumner="4"] { gap: 10px; } }
+/* Svarsklossarna är ljusa även i mörkt läge: förklaringarna säger "mörk" och "vit" om figurerna. */
+.sess-alt-matris { --m-ink: var(--sess-figur); --m-gra: var(--sess-figur-gra); --m-vit: var(--sess-ruta); --m-ram: var(--sess-figur-ram); }
+.sess-alt-matris .sess-kloss { background: var(--sess-ruta); color: var(--sess-figur); }
+.sess-alt-matris .sess-kloss[data-tillstand="vald"] { background: var(--sess-ruta-vald); }
+.sess-alt-matris .sess-kloss[data-tillstand="ratt"] { background: var(--sess-ruta-ratt); }
+.sess-alt-matris .sess-kloss[data-tillstand="fel"] { background: var(--sess-ruta-fel); }
+/* Genomgången regel för regel på brädet (session/matris/regelspel.tsx). */
+.sess-matrisbrade g[data-a] { transition: opacity .3s; }
+.sess-matrisbrade [data-lys] { position: relative; transition: opacity .3s; }
+.sess-matrisbrade [data-lys="ja"] { box-shadow: 0 0 0 4px #F08A3C; }
+.sess-matrisbrade .sess-brade-ruta[data-lys="nej"] { opacity: .72; }
+.sess-matrisbrade [data-lys]:has(> .m8-tecken) { z-index: 2; }
+.m8-marke { position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%); max-width: calc(100% - 4px); padding: 0 6px; border-radius: 9px; background: #1B2246; color: #fff; font: 700 11px/18px var(--font-sess-display); white-space: nowrap; }
+.m8-tecken { position: absolute; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 13px; background: #C74A06; color: #fff; font: 800 15px/26px var(--font-sess-display); text-align: center; white-space: nowrap; }
+.m8-tecken[data-ax="r"] { top: 50%; right: -4px; transform: translate(50%, -50%); }
+.m8-tecken[data-ax="k"] { left: 50%; bottom: -4px; transform: translate(-50%, 50%); }
+.m8-lucka { flex-direction: column; gap: 3px; padding: 2px; }
+.m8-lucka > i { font: 700 12px/15px var(--font-sess-display); color: #fff; text-align: center; overflow-wrap: anywhere; }
+.m8-lucka > i[data-tecken] { font-size: 22px; line-height: 22px; }
+.tarn-flik.m8-spela { background: #1B2246; color: #F5F6FC; }
+/* Figurerna i version 8 fyller sin ruta: större i klossen, till höger om bokstaven. */
+.sess-alt-matris .sess-svar-ruta > span:last-child > svg[data-m8] { width: 66px; height: 66px; margin-left: 24px; }
+.sess-kloss.m8-inne { opacity: 1; }
+.sess-kloss.m8-ut { opacity: .28; }
+@media (min-width: 1024px) {
+  .m8-marke { bottom: 6px; font-size: 13px; line-height: 21px; }
+  .m8-tecken[data-ax="r"] { right: -6px; }
+  .m8-tecken[data-ax="k"] { bottom: -6px; }
+  .m8-lucka > i { font-size: 14px; line-height: 18px; }
+  .m8-lucka > i[data-tecken] { font-size: 28px; line-height: 28px; }
+  .sess-alt-matris .sess-svar-ruta > span:last-child > svg[data-m8] { width: 88px; height: 88px; margin-left: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .sess-matrisbrade g[data-a], .sess-matrisbrade [data-lys] { transition: none; } }
 /* Figuren i klossen: bara figurens svg (inte märket), utan V7-luften. */
 .sess-alt-brade .sess-svar-ruta { aspect-ratio: auto; height: 86px; }
 .sess-alt-brade .sess-svar-ruta > span:last-child > svg { width: 56px; height: 56px; padding: 0 !important; }
@@ -6063,6 +6096,7 @@ html[data-flow-active='true'] .cv3-remsa { display: none; }
 .tarn-steg[aria-pressed="true"] { background: color-mix(in srgb, currentColor 8%, transparent); box-shadow: inset 0 0 0 2px var(--koppar); }
 /* Mobil: panelen lämnar plats åt brädet, slutsatsen står först och stegen rullar. */
 @media (max-width: 1023.98px) {
+  .sess-dom[data-panel] [data-forklaring-kropp]:has([data-matris-steg]) { max-height: max(150px, calc(100dvh - 600px)); overflow-y: auto; overscroll-behavior: contain; }
   .sess-dom[data-panel] [data-forklaring-kropp]:has([data-tarning-steg]) { max-height: max(150px, calc(100dvh - 556px)); overflow-y: auto; overscroll-behavior: contain; }
   .sess-dom[data-panel] [data-tarning-steg] > [role="group"] { order: -2; }
   .sess-dom[data-panel] [data-tarning-slut] { order: -1; margin: 0 0 6px; }

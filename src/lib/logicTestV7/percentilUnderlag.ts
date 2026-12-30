@@ -27,9 +27,9 @@ export function arMatrisTyp(testType: string | null | undefined): boolean {
 }
 
 /** Bankversionen ur meta, som bankVersion i selectQuestions.v7 (utan att dra in bankerna). */
-export function underlagsVersion(meta: unknown): 1 | 2 | 3 {
+export function underlagsVersion(meta: unknown): 1 | 2 | 3 | 4 {
   const v = !!meta && typeof meta === 'object' ? (meta as Record<string, unknown>).bank_version : undefined;
-  return v === 3 ? 3 : v === 2 ? 2 : 1;
+  return v === 4 ? 4 : v === 3 ? 3 : v === 2 ? 2 : 1;
 }
 
 /**
@@ -38,7 +38,7 @@ export function underlagsVersion(meta: unknown): 1 | 2 | 3 {
  */
 export type Underlag =
   | { matris: false; nyckel: string }
-  | { matris: true; version: 1 | 2 | 3; nyckel: string };
+  | { matris: true; version: 1 | 2 | 3 | 4; nyckel: string };
 
 export function percentilUnderlag(testType: string, meta: unknown): Underlag | null {
   if (!arMatrisTyp(testType)) return { matris: false, nyckel: testType };

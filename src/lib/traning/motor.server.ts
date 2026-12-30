@@ -21,10 +21,10 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { arBlandad, BLANDAD_META } from '@/lib/logicTestV7/blanda';
 import { bedomSvar, rattaMatrisSvar } from '@/lib/logicTestV7/fragor.server';
 import { genomgaFraga, visaFraga } from '@/lib/logicTestV7/visning';
-import type { GenomgangsFraga, VisadFraga } from '@/lib/logicTestV7/layered.v7';
+import type { GenomgangsFraga, MatrisRegler, VisadFraga } from '@/lib/logicTestV7/layered.v7';
 import { sparaTestsvar, unikaSvar, SVARSNYCKLAR } from '@/lib/tests/sparaSvar';
 import { provSeed, questionsForToken } from '@/lib/tests/anon-session';
-import { bankVersion } from '@/lib/logicTestV7/selectQuestions.v7';
+import { BANK_VERSION, bankVersion, valbarI } from '@/lib/logicTestV7/selectQuestions.v7';
 import { getUserScope } from '@/lib/supabase/premiumAccess';
 import { scopeHasFeature, type Feature } from '@/lib/access/features';
 import { captureServer } from '@/lib/analytics/server';
@@ -32,6 +32,7 @@ import {
   arValbarTraningsfraga,
   bankInfo,
   hittaTraningsfraga,
+  infoForId,
   misstagFor,
   familjFor,
   type TraningsFraga,
@@ -363,6 +364,8 @@ export interface Aterkoppling {
   regel: string;
   /** Vad det valda alternativet "stämde på" (misstag[] på originalindex). Null när fältet saknas. */
   misstag: string | null;
+  /** Bankversion 8: reglerna steg för steg. */
+  regler?: MatrisRegler | null;
   tid_s: number;
   /** Frågans fack i passet (spec 19.2 fråga 1). Null utanför pass och riktat pass. */
   band: 'under' | 'nara' | 'over' | null;
@@ -413,6 +416,7 @@ function aterkopplingFor(q: TraningsFraga, sessionId: string, blandade: boolean,
     rattVisat: g.rattVisat,
     regel: q.rule,
     misstag: s.selected >= 0 && !s.correct ? misstagFor(q, s.selected) : null,
+    regler: g.regler ?? null,
     tid_s: s.time_spent,
     band: meta.band?.[q.id] ?? null,
   };
@@ -522,7 +526,8 @@ export function tolkaSmakprov(
   fragor.forEach((q, i) => {
     const orig = (rad.answers as unknown[])[i];
     if (typeof orig !== 'number' || !Number.isInteger(orig) || orig < 0) return;
-    if (!arValbarTraningsfraga(q.id)) return;
+    // Det fria provet kan stå på den förra bankversionen: dess frågor räknas också.
+    if (!arValbarTraningsfraga(q.id) && !valbarI(q, BANK_VERSION)) return;
     svar.push({ q_id: q.id, correct: orig === q.correctAnswer });
   });
   return svar.length >= SMAKPROV_MINST ? { token: rad.token, dag, svar } : null;
@@ -1092,7 +1097,7 @@ export async function slutforTraning(args: {
   const smakprov = meta.typ === 'matning' ? (meta.smakprov?.svar ?? []) : [];
   const smakprovNiva: typeof nivaSvar = [];
   for (const s of smakprov) {
-    const info = perId.get(s.q_id);
+    const info = perId.get(s.q_id) ?? infoForId(s.q_id);
     if (!info) continue;
     smakprovNiva.push({ p: info.p, correct: s.correct, tid_s: 0, prior: info.prior, family: info.family });
   }

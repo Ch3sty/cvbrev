@@ -31,11 +31,17 @@ import {
   AVANCERAD_V3,
   EXPERT_V3,
   EXPERT_PLUS,
+  ALLA_MATRISFRAGOR,
+  BANK_VERSION,
   BANK_VERSION_META,
+  QUESTIONS_PER_SESSION,
+  poolFor,
   bankVersion,
   type BankVersion,
 } from './selectQuestions.v7';
-import { selectProvQuestionsForSession } from './selectProv.v7';
+import { PROV_PER_LEVEL, selectProvQuestionsForSession } from './selectProv.v7';
+import { AVANCERAD_V8, EXPERT_V8, GRUND_V8 } from './m8/bank.server';
+import { sparatUrval, valjUr } from './urval4';
 import {
   arBlandad,
   BLANDAD_META,
@@ -61,6 +67,28 @@ const URVAL: Record<MatrisSlug, (sessionId: string, version: BankVersion) => Lay
   'matrislogik-expert': (id, v) => selectExpertQuestionsForSession(id, undefined, v),
   'matrislogik-prov': (id, v) => selectProvQuestionsForSession(id, v),
 };
+
+const PER_ID = new Map(ALLA_MATRISFRAGOR.map((q) => [q.id, q]));
+
+/** Sessionens frågor: det sparade urvalet (bankversion 4), annars det seedade. */
+function fragorFor(slug: MatrisSlug, sessionId: string, version: BankVersion, meta: unknown): LayeredQuestion[] {
+  const urval = sparatUrval(meta)?.map((id) => PER_ID.get(id));
+  if (urval?.every((q) => q !== undefined)) return urval as LayeredQuestion[];
+  return URVAL[slug](sessionId, version);
+}
+
+/** Bankversion 4: testets frågor, osedda först. Sparas i meta.urval när sessionen skapas. */
+export function valjUrval4(slug: MatrisSlug, fro: string, sedda: ReadonlySet<string>): string[] {
+  if (slug !== 'matrislogik-prov') {
+    const niva = slug === 'matrislogik-expert' ? 'expert' : slug === 'matrislogik-avancerad' ? 'avancerad' : 'grund';
+    return valjUr(poolFor(niva, 4), fro, QUESTIONS_PER_SESSION, { sedda }).map((q) => q.id);
+  }
+  const ut: LayeredQuestion[] = [];
+  for (const niva of ['grund', 'avancerad', 'expert'] as const) {
+    ut.push(...valjUr(poolFor(niva, 4), `${fro}:${niva}`, PROV_PER_LEVEL, { sedda, redan: ut }));
+  }
+  return valjUr(ut, `${fro}:order`, ut.length, { perSort: Infinity }).map((q) => q.id);
+}
 
 export function arMatrisSlug(slug: string): slug is MatrisSlug {
   return slug in URVAL;
@@ -88,9 +116,10 @@ export function visadeFragor(
   slug: MatrisSlug,
   sessionId: string,
   blandade: boolean,
-  version: BankVersion = 1
+  version: BankVersion = 1,
+  meta?: unknown
 ): VisadFraga[] {
-  return URVAL[slug](sessionId, version).map((q) => visaFraga(q, sessionId, blandade));
+  return fragorFor(slug, sessionId, version, meta).map((q) => visaFraga(q, sessionId, blandade));
 }
 
 /** Genomgångens frågor. Anropas bara för avslutade sessioner. */
@@ -98,9 +127,10 @@ export function genomgangsFragor(
   slug: MatrisSlug,
   sessionId: string,
   blandade: boolean,
-  version: BankVersion = 1
+  version: BankVersion = 1,
+  meta?: unknown
 ): GenomgangsFraga[] {
-  return URVAL[slug](sessionId, version).map((q) => genomgaFraga(q, sessionId, blandade));
+  return fragorFor(slug, sessionId, version, meta).map((q) => genomgaFraga(q, sessionId, blandade));
 }
 
 /**
@@ -118,8 +148,8 @@ export function matrisInnehall(session: {
   // Test- och resultatsida läser bankversionen ur samma meta (spec 15).
   const version = bankVersion(session.meta);
   return {
-    fragor: visadeFragor(slug, session.id, blandade, version),
-    genomgang: session.completed_at ? genomgangsFragor(slug, session.id, blandade, version) : null,
+    fragor: visadeFragor(slug, session.id, blandade, version, session.meta),
+    genomgang: session.completed_at ? genomgangsFragor(slug, session.id, blandade, version, session.meta) : null,
   };
 }
 
@@ -140,6 +170,10 @@ const E3 = EXPERT_3C as unknown as BankFraga[];
 const GV3 = GRUND_V3 as unknown as BankFraga[];
 const AV3 = AVANCERAD_V3 as unknown as BankFraga[];
 const EV3 = [...EXPERT_V3, ...EXPERT_PLUS] as unknown as BankFraga[];
+// Bankversion 8 (träningen) och 4 (de vanliga testen).
+const G8 = GRUND_V8 as unknown as BankFraga[];
+const A8 = AVANCERAD_V8 as unknown as BankFraga[];
+const E8 = EXPERT_V8 as unknown as BankFraga[];
 
 /**
  * Bankerna varje svar-rutt slår upp facit i. V5 ligger kvar för sessioner
@@ -147,11 +181,11 @@ const EV3 = [...EXPERT_V3, ...EXPERT_PLUS] as unknown as BankFraga[];
  */
 export const BANK_FOR_RUTT = {
   /** /api/logicTestV4/answer: grund och expert (plus V5). */
-  v4: [...V5, ...G, ...E, ...G3, ...E3, ...GV3, ...EV3],
+  v4: [...V5, ...G, ...E, ...G3, ...E3, ...GV3, ...EV3, ...G8, ...E8],
   /** /api/logicTestV6/answer: avancerad. */
-  v6: [...A, ...A3, ...AV3],
+  v6: [...A, ...A3, ...AV3, ...A8],
   /** /api/logicTestProv/answer: alla nivåer. */
-  prov: [...V5, ...G, ...A, ...E, ...G3, ...A3, ...E3, ...GV3, ...AV3, ...EV3],
+  prov: [...V5, ...G, ...A, ...E, ...G3, ...A3, ...E3, ...GV3, ...AV3, ...EV3, ...G8, ...A8, ...E8],
 } as const;
 
 export function hittaFraga(
@@ -226,6 +260,26 @@ export type { BankVersion };
 
 /* ---------------------------- Nya sessioner ---------------------------- */
 
+/**
+ * Urvalet till en ny vanlig session i bankversion 4, annars tomt. Kan
+ * historiken inte läsas väljs frågorna utan den: testet ska alltid starta.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function urvalMeta(client: SupabaseClient<any>, table: string, row: Record<string, unknown>): Promise<{ urval?: string[] }> {
+  if ((BANK_VERSION as number) < 4 || table !== 'logic_test_v4_sessions' || typeof row.user_id !== 'string') return {};
+  const { data } = await client
+    .from(table)
+    .select('answers')
+    .eq('user_id', row.user_id)
+    .order('created_at', { ascending: false })
+    .limit(100);
+  const sedda = new Set<string>();
+  for (const r of (data ?? []) as { answers?: unknown }[]) {
+    if (Array.isArray(r.answers)) for (const s of r.answers) if (typeof s?.q_id === 'string') sedda.add(s.q_id);
+  }
+  return { urval: valjUrval4(slugForTestType(row.test_type as string | undefined), crypto.randomUUID(), sedda) };
+}
+
 /** PostgREST/Postgres-koderna för en kolumn som inte finns. */
 function saknarKolumn(error: { code?: string; message?: string } | null): boolean {
   if (!error) return false;
@@ -250,11 +304,12 @@ export async function skapaMedBlandning<T = Record<string, unknown>>(
   row: Record<string, unknown>,
   select = '*'
 ): Promise<{ data: T | null; error: { code?: string; message?: string } | null }> {
+  const meta = { ...BLANDAD_META, ...BANK_VERSION_META, ...(await urvalMeta(client, table, row)) };
   const forsta = await client
     .from(table)
     // Nya klassiska sessioner (grund, avancerad, expert, provet, smakprovet)
     // får både blandningen och bankversion 2 (spec-rummen 15).
-    .insert({ ...row, meta: { ...BLANDAD_META, ...BANK_VERSION_META } })
+    .insert({ ...row, meta })
     .select(select)
     .single();
   if (!forsta.error || !saknarKolumn(forsta.error)) {

@@ -22,6 +22,7 @@ import type {
   Quad,
 } from './types.v7';
 import { GEOMETRI } from './geometri';
+import { rita8 } from './m8/ritare';
 
 // =============================================================================
 // PREMIUM SVG-RENDERARE för matrislogik-avancerad
@@ -104,6 +105,9 @@ export const SvgCellV7: React.FC<{ cell: V7Cell }> = ({ cell }) => {
       return <KlockaRenderer cell={cell} />;
     case 'grupp':
       return <GruppRenderer cell={cell} />;
+    case 'm8':
+      // Strängen kommer ur ritaren och bankens egna värden, aldrig ur något en användare skrivit.
+      return <g dangerouslySetInnerHTML={{ __html: rita8(cell.v, cell.c) }} />;
     case 'streckfigur':
       return <StreckfigurRenderer cell={cell} />;
   }

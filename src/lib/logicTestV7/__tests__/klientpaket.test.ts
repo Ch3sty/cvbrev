@@ -26,6 +26,7 @@ const FORBJUDNA = [
   /logicTestV7\/selectQuestions\.v7['"]/,
   /logicTestV7\/selectProv\.v7['"]/,
   /logicTestV7\/fragor\.server['"]/,
+  /logicTestV7\/(urval4|m8\/(bank\.server|regler\.server|bank-[a-z]+(\.json)?))['"]/,
   /logicTestV5\/questionBank\.v5(\.json)?['"]/,
 ]
 

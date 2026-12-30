@@ -33,6 +33,7 @@ import { typNamnSmall } from '@/lib/tester/v4/copy'
 import { MATRIS, type MatrisU } from '../typer/Matris'
 import { SESSION } from '../copy'
 import { MatrisMiniatyrer } from './delar'
+import { matrisFacit } from './regelspel'
 import { skapaMatris, slutforMatris, svarKropp, type MatrisVy } from './api'
 import type { ResultatListaVidare } from '../lagen/gemensamt'
 import type { RamFacit } from '../typ'
@@ -64,7 +65,7 @@ export function lasMatrisKoll(m: MatrisVy): NivakollSession<MatrisU> {
     facit = {}
     for (const g of vy.genomgang) {
       const valt = besvarade[g.id]?.valt ?? null
-      facit[g.id] = { ratt: g.rattVisat, correct: valt === g.rattVisat, regel: g.rule || null, misstag: valt != null && valt !== g.rattVisat ? g.misstag : null }
+      facit[g.id] = matrisFacit(g.id, { ...g, regel: g.rule, misstag: valt != null ? g.misstag : null }, valt)
     }
   }
   return {

@@ -4,12 +4,12 @@
 // id), och servern dömer.
 //
 // GET  -> {fragor: VisadFraga[]} (utan facit)
-// POST {questionId, selectedIndex} -> {correct, rattVisat, regel}
+// POST {questionId, selectedIndex} -> {correct, rattVisat, regel, regler, misstag}
 
 import { NextResponse } from 'next/server';
 import { bedomSvar } from '@/lib/logicTestV7/fragor.server';
 import { genomgaFraga, visaFraga } from '@/lib/logicTestV7/visning';
-import { bankInfo, hittaTraningsfraga } from '@/lib/traning/bank.server';
+import { bankInfo, hittaTraningsfraga, misstagFor } from '@/lib/traning/bank.server';
 import { dagSthlm } from '@/lib/traning/datum';
 import { uppvarmningsSeed } from '@/lib/traning/motor.server';
 import { valjUppvarmning } from '@/lib/traning/passgenerator';
@@ -42,9 +42,12 @@ export async function POST(request: Request) {
   if (!q) return fel(404, 'fraga_saknas');
   const bedomt = bedomSvar(q, seed, true, k.selectedIndex);
   if (!bedomt) return fel(400, 'ogiltigt_svar');
+  const g = genomgaFraga(q, seed, true);
   return NextResponse.json({
     correct: bedomt.correct,
-    rattVisat: genomgaFraga(q, seed, true).rattVisat,
+    rattVisat: g.rattVisat,
     regel: q.rule,
+    regler: g.regler ?? null,
+    misstag: bedomt.correct ? null : misstagFor(q, bedomt.selected),
   });
 }

@@ -22,6 +22,7 @@ import Forklaringen from '../Forklaringen'
 import { ForsokIgen, Meddelande } from '../lagen/gemensamt'
 import { SESSION } from '../copy'
 import { MATRIS } from '../typer/Matris'
+import { matrisFacit } from './regelspel'
 
 type Fas =
   | { typ: 'laddar' }
@@ -101,6 +102,7 @@ export default function MatrisUppvarmning({ api = fetchUppvarmningApi, fragor: i
   const u = { nyckel: q.id, grid: q.grid, options: q.options }
   const sista = idx >= fragor.length - 1
   const svar = fas.typ === 'svar' ? fas.svar : null
+  const facit = svar ? matrisFacit(q.id, { ...svar, misstag: svar.misstag ?? null }, null, svar.correct) : null
   const vald = fas.typ === 'fraga' ? markerad : fas.vald
   const nasta = () => {
     if (sista) setFas({ typ: 'klar' })
@@ -146,12 +148,13 @@ export default function MatrisUppvarmning({ api = fetchUppvarmningApi, fragor: i
           nr={idx + 1}
           antal={antal}
           vald={vald}
-          facit={svar ? svar.rattVisat : null}
+          facit={facit ? facit.ratt : null}
+          facitData={facit?.data}
           efterFel={Boolean(svar && !svar.correct)}
           last={fas.typ !== 'fraga'}
           onValj={setMarkerad}
         />
-        {svar ? <Forklaringen utfall={svar.correct ? 'ratt' : 'fel'} regel={svar.regel} rullaFram /> : null}
+        {facit ? <Forklaringen utfall={facit.correct ? 'ratt' : 'fel'} regel={facit.regel} misstag={facit.misstag} detalj={facit.detalj} rullaFram /> : null}
       </div>
     </SessionsRam>
   )

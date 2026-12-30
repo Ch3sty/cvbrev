@@ -26,6 +26,7 @@ import type { VnFacitData, VnUnderlag } from '@/lib/tester/pass-typer'
 import type { NivakollUppgift } from '@/lib/nivakoll/typer'
 import type { Rutnat } from '@/lib/tests/prova-lokalt'
 import { MATRIS, type MatrisU } from '@/components/session/typer/Matris'
+import { matrisFacit } from '@/components/session/matris/regelspel'
 import { FIGURSERIE, type FigurserieU } from '@/components/session/typer/Figurserie'
 import { DEDUKTIV, type DeduktivU } from '@/components/session/typer/Deduktiv'
 import { steg2Facit, steg2Ritare, tillSteg2U, type Steg2U } from '@/components/session/typer/Steg2'
@@ -190,7 +191,7 @@ export function oppenPost(of: OppetFacit | null | undefined, underlag: Record<st
     return {
       u: p.u,
       valt: m.valt,
-      facit: { ratt: m.data.rattVisat, correct: m.correct, regel: m.data.rule || null, misstag: m.misstag },
+      facit: matrisFacit(m.nyckel, { ...m.data, regel: m.data.rule, misstag: m.misstag }, m.valt, m.correct),
       ritare: p.ritare,
     }
   }

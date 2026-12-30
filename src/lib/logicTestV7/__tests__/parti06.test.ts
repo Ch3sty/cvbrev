@@ -37,7 +37,8 @@ describe('parti 06', () => {
     const bank = new Map(ALLA_MATRISFRAGOR.map((q) => [q.id, q]))
     for (const q of KANDIDATER) {
       const b = bank.get(q.id)
-      if (b) expect(b).toEqual(q)
+      // Version 8 tar de flesta ur bruk: bara det fältet får skilja.
+      if (b) expect({ ...b, pensionerad_fran: undefined }).toEqual({ ...q, pensionerad_fran: undefined })
     }
   })
 

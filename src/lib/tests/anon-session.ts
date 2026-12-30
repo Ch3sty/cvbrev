@@ -14,7 +14,8 @@
  */
 
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { selectQuestionsForSession, type BankVersion } from '@/lib/logicTestV7/selectQuestions.v7'
+import { poolFor, selectQuestionsForSession, type BankVersion } from '@/lib/logicTestV7/selectQuestions.v7'
+import { valjFriaProvet } from '@/lib/logicTestV7/urval4'
 import type { LayeredCell, LayeredQuestion } from '@/lib/logicTestV7/layered.v7'
 import { permutationForSession, tillOriginal } from '@/lib/logicTestV7/blanda'
 
@@ -70,9 +71,13 @@ export function tillOriginalSvar(
 /**
  * Fem frågor ur grundpoolen, seedade på sessionstoken. `version` ur radens
  * meta.bank_version (bankVersion): 1 drar ur de 28 frusna som förut, 2 ur
- * alla valbara grundfrågor, aldrig pensionerade (spec-rummen 15).
+ * alla valbara grundfrågor, aldrig pensionerade (spec-rummen 15). Version 4:
+ * två Grund, två Avancerad och en Expert, lättast först.
  */
 export function questionsForToken(token: string, version: BankVersion = 1): LayeredQuestion[] {
+  if (version === 4) {
+    return valjFriaProvet({ grund: poolFor('grund', 4), avancerad: poolFor('avancerad', 4), expert: poolFor('expert', 4) }, token)
+  }
   return selectQuestionsForSession(token, ANON_QUESTION_COUNT, version)
 }
 

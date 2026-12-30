@@ -15,6 +15,8 @@ import React from 'react';
 import type { V7Cell } from './types.v7';
 import type { MatrisFamilj } from './familjer';
 import { LuckaFigurV7, SvgCellV7 } from './renderers.v7';
+import { rita8 } from './m8/ritare';
+import type { M8Steg } from './m8/regler.server';
 
 // En cell kan vara EN primitiv (som idag) ELLER en stack av primitiver.
 export type LayeredCell = V7Cell | V7Cell[];
@@ -60,7 +62,21 @@ export type VisadFraga = Omit<LayeredQuestion, 'correctAnswer' | 'misstag' | 'mi
  * genomgången visar i stället för svårigheten (spec-rummen 15.9). Saknas för
  * V5-frågor.
  */
-export type GenomgangsFraga = VisadFraga & { rattVisat: number; family?: MatrisFamilj | null };
+export type GenomgangsFraga = VisadFraga & {
+  rattVisat: number;
+  family?: MatrisFamilj | null;
+  /** Misstaget per visat svar, tomt för rätt svar. Saknas när banken inte har texter. */
+  misstagVisat?: string[];
+  /** Bankversion 8: ett steg per regel, med de strukna svaren i visad ordning. */
+  regler?: MatrisRegler | null;
+};
+
+/** Genomgången regel för regel (bankversion 8). Skickas aldrig före svaret. */
+export interface MatrisRegler {
+  steg: M8Steg[];
+  /** Det som är lika i alla nio rutorna, null när inget är det. */
+  lika: string | null;
+}
 
 export const isStack = (cell: LayeredCell): cell is V7Cell[] => Array.isArray(cell);
 
@@ -75,7 +91,18 @@ export const isStack = (cell: LayeredCell): cell is V7Cell[] => Array.isArray(ce
  */
 const FIGUR_LUFT: React.CSSProperties = { padding: '10%' };
 
-export const FigurV7: React.FC<{ cell: LayeredCell; className?: string }> = ({ cell, className }) => (
+/** `visa` (bara bankversion 8): tona ner delarna som regeln inte handlar om. */
+export const FigurV7: React.FC<{ cell: LayeredCell; className?: string; visa?: string | null }> = ({ cell, className, visa }) => !isStack(cell) && cell.kind === 'm8' ? (
+  // Figurerna i version 8 fyller sin ruta, så de har ingen egen luft.
+  <svg
+    viewBox="0 0 100 100"
+    className={`block h-full w-full ${className ?? ''}`}
+    data-m8=""
+    aria-hidden="true"
+    focusable="false"
+    dangerouslySetInnerHTML={{ __html: rita8(cell.v, cell.c, visa) }}
+  />
+) : (
   <svg
     viewBox="0 0 100 100"
     className={`block h-full w-full ${className ?? ''}`}

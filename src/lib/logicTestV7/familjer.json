@@ -64,5 +64,11 @@
     "namn": "Antalet ökar eller minskar",
     "kort": "Antalet växer, minskar eller läggs ihop från ruta till ruta.",
     "format": ["streck", "streck från mitten", "sektorer"]
+  },
+  {
+    "id": "vaxling",
+    "namn": "Varannan ruta byter",
+    "kort": "En egenskap växlar mellan varannan ruta, som färgerna på ett schackbräde.",
+    "format": ["form i form", "form över form", "form och prick"]
   }
 ]

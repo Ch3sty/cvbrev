@@ -13,6 +13,7 @@ import { visatForSvar } from '@/lib/logicTestV7/blanda'
 import KlassiskNivatest, { type KlassiskNivatestProps } from '../delat/KlassiskNivatest'
 import type { GenomgangPost } from '../lagen/Genomgang'
 import { MATRIS, type MatrisU } from '../typer/Matris'
+import { matrisFacit } from './regelspel'
 
 export function tillMatrisU(q: Pick<VisadFraga, 'id' | 'grid' | 'options'>): MatrisU {
   return { nyckel: q.id, grid: q.grid, options: q.options }
@@ -34,7 +35,7 @@ export function matrisPoster(genomgang: GenomgangsFraga[], answers: unknown): Ge
     return {
       u: tillMatrisU(q),
       valt,
-      facit: { ratt: q.rattVisat, correct: valt === q.rattVisat, regel: q.rule || null, misstag: null },
+      facit: matrisFacit(q.id, { ...q, regel: q.rule, misstag: valt != null ? q.misstagVisat?.[valt] ?? null : null }, valt),
       tid_s: typeof a?.time_spent === 'number' ? a.time_spent : null,
     }
   })

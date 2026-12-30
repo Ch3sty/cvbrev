@@ -78,6 +78,9 @@ export interface ForklaringenProps {
 }
 
 const LUFT = 12
+/** Förklaringar som visas på uppgiftens bräde (tärningarna och matriserna), och brädena. */
+const STEG = ':is([data-tarning-steg], [data-matris-steg])'
+const BRADE = ':is([data-spatial-referens], [data-matris])'
 
 /** Tiden domen stod framme, en gång per visning. */
 function useForklaringTid(matning: ForklaringMatning | null | undefined, utfall: Utfall) {
@@ -156,11 +159,11 @@ export default function Forklaringen({
   const ref = useRef<HTMLElement | null>(null)
   useForklaringTid(matning, utfall)
 
-  // Dator: tärningarnas bräde följer med bredvid förklaringen när den är längre än fönstret.
+  // Dator: tärningarnas och matrisernas bräde följer med bredvid förklaringen när den är längre än fönstret.
   useEffect(() => {
     const el = ref.current
     const main = el?.closest('main')
-    const brade = panel && el?.querySelector('[data-tarning-steg]') ? main?.querySelector<HTMLElement>('[data-spatial-referens]') : null
+    const brade = panel && el?.querySelector(STEG) ? main?.querySelector<HTMLElement>(BRADE) : null
     if (!el || !main || !brade) return
     const folj = () => {
       brade.style.transform = ''
@@ -187,8 +190,8 @@ export default function Forklaringen({
       const mainRect = main.getBoundingClientRect()
       const stilFast = panel && typeof window !== 'undefined' && window.getComputedStyle(el).position === 'sticky'
       let delta: number
-      // Tärningarna: förklaringen visas på brädet, så brädet ska stå kvar ovanför panelen (.tarn i globals.css).
-      const brade = stilFast && el.querySelector('[data-tarning-steg]') ? main.querySelector<HTMLElement>('[data-spatial-referens]') : null
+      // Tärningarna och matriserna: förklaringen visas på brädet, så brädet ska stå kvar ovanför panelen (.tarn i globals.css).
+      const brade = stilFast && el.querySelector(STEG) ? main.querySelector<HTMLElement>(BRADE) : null
       if (brade) {
         main.scrollBy({ top: brade.getBoundingClientRect().top - mainRect.top - 6, behavior: lugn ? 'auto' : 'smooth' })
         return
@@ -209,6 +212,8 @@ export default function Forklaringen({
         const fotTopp = fotRect && fotRect.top > rect.top ? fotRect.top : mainRect.bottom
         // Domen ritas 10 px nedanför sin plats när den börjar glida in.
         delta = rect.bottom - 10 - (Math.min(mainRect.bottom, fotTopp) - LUFT)
+        // Matrisernas steg kan vara högre än fönstret: då börjar domen överst, så att hon läser från början.
+        if (el.querySelector('[data-matris-steg]')) delta = Math.min(delta, rect.top - 10 - mainRect.top - LUFT)
       }
       if (delta > 0) main.scrollBy({ top: delta, behavior: lugn ? 'auto' : 'smooth' })
     }, lugn ? 0 : 60)

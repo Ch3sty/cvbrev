@@ -42,6 +42,7 @@ import { MATRIS, type MatrisU } from '../typer/Matris'
 import { antalOrd, SESSION } from '../copy'
 import type { RamFacit } from '../typ'
 import { MatrisMiniatyrer } from './delar'
+import { matrisFacit } from './regelspel'
 import { skapaMatris, slutforMatris, svarKropp, type MatrisVy } from './api'
 import type { ResultatListaVidare } from '../lagen/gemensamt'
 import type { MatrisStartlage } from '@/app/dashboard/tester/pass/start-etapp3.server'
@@ -79,9 +80,9 @@ export function lasMatrisPass(m: MatrisVy): TranaSession<MatrisU> {
   const facit: Record<string, RamFacit> = {}
   for (const g of vy.genomgang ?? []) {
     const valt = besvarade[g.id]?.valt ?? null
-    facit[g.id] = { ratt: g.rattVisat, correct: valt === g.rattVisat, regel: g.rule || null, misstag: valt != null && valt !== g.rattVisat ? g.misstag : null }
+    facit[g.id] = matrisFacit(g.id, { ...g, regel: g.rule, misstag: valt != null ? g.misstag : null }, valt)
   }
-  for (const [k, a] of Object.entries(vy.aterkoppling ?? {})) facit[k] = { ratt: a.rattVisat, correct: a.correct, regel: a.regel || null, misstag: a.misstag }
+  for (const [k, a] of Object.entries(vy.aterkoppling ?? {})) facit[k] = matrisFacit(k, a, null, a.correct)
   return {
     id: vy.id,
     uppgifter: vy.fragor.map((q) => ({ nyckel: q.id, grid: q.grid, options: q.options })),

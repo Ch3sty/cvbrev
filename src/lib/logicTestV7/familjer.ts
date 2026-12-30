@@ -21,7 +21,8 @@ export type MatrisFamilj =
   | 'latin-flera'
   | 'overlagring'
   | 'spegling'
-  | 'antal-andras';
+  | 'antal-andras'
+  | 'vaxling';
 
 export interface FamiljInfo {
   id: MatrisFamilj;

@@ -4,9 +4,9 @@
  * sparas. Kropparna är oförändrade sedan våg 3b; kontrakttestet låser dem.
  */
 
-import type { VisadFraga } from '@/lib/logicTestV7/layered.v7'
+import type { MatrisRegler, VisadFraga } from '@/lib/logicTestV7/layered.v7'
 
-export type UppvarmningSvar = { correct: boolean; rattVisat: number; regel: string }
+export type UppvarmningSvar = { correct: boolean; rattVisat: number; regel: string; regler?: MatrisRegler | null; misstag?: string | null }
 
 export interface UppvarmningApi {
   hamta(): Promise<VisadFraga[] | null>

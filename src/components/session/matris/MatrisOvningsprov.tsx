@@ -47,6 +47,7 @@ import OvningsprovStart from '../delat/OvningsprovStart'
 import type { SparrProv } from '@/components/paywall/TestSparr'
 import { MATRIS, type MatrisU } from '../typer/Matris'
 import { MatrisMiniatyrer } from './delar'
+import { matrisFacit } from './regelspel'
 import { KurvKort } from './MatrisNivakoll'
 import { skapaMatris, slutforMatris, svarKropp, type MatrisVy } from './api'
 
@@ -125,7 +126,7 @@ function poster(vy: Sessionsvy): GenomgangPost<MatrisU>[] {
     return {
       u: { nyckel: g.id, grid: g.grid, options: g.options },
       valt,
-      facit: { ratt: g.rattVisat, correct: valt === g.rattVisat, regel: g.rule || null, misstag: valt != null && valt !== g.rattVisat ? g.misstag : null },
+      facit: matrisFacit(g.id, { ...g, regel: g.rule, misstag: valt != null ? g.misstag : null }, valt),
       tid_s: b?.tid_s ?? null,
     }
   })

@@ -214,6 +214,14 @@ export type StreckfigurCell = {
 // =============================================================================
 // HUVUDTYP
 // =============================================================================
+/** Bankversion 8 (m8/ritare.ts): sorten (v) och dess värden (c). */
+export type M8Cell = {
+  kind: 'm8';
+  v: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  c: Record<string, any>;
+};
+
 export type V7Cell =
   | GlyphCell
   | OrbitalCell
@@ -231,7 +239,8 @@ export type V7Cell =
   | DuoCell
   | KlockaCell
   | GruppCell
-  | StreckfigurCell;
+  | StreckfigurCell
+  | M8Cell;
 
 export type Question = {
   id: string;

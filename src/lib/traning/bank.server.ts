@@ -101,12 +101,23 @@ const PRIMITIV: Record<string, string> = {
 export function primitivFor(q: { grid: unknown }): string {
   const c = (q.grid as unknown[][])?.[0]?.[0] as { kind?: string } | unknown[] | null | undefined;
   if (!c || Array.isArray(c)) return 'lager';
+  // Bankversion 8: sorten, så att ett pass har högst två av samma figur.
+  if (c.kind === 'm8') return `m8-${(c as { v?: string }).v}`;
   return PRIMITIV[c.kind ?? ''] ?? c.kind ?? 'okand';
 }
 
 /** Bankens frågor med p ur statistiken (30 svar) eller priorn. */
 export function bankInfo(statistik?: ReadonlyMap<string, FragaStatistik>): BankFragaInfo[] {
-  return TRANINGSBANK.map((q) => {
+  return TRANINGSBANK.map((q) => infoFor(q, statistik));
+}
+
+/** Samma uppgifter för en fråga utanför TRANINGSBANK, till exempel ur det fria provet på en äldre bankversion. */
+export function infoForId(id: string): BankFragaInfo | undefined {
+  const q = PER_ID.get(id);
+  return q ? infoFor(q) : undefined;
+}
+
+function infoFor(q: TraningsFraga, statistik?: ReadonlyMap<string, FragaStatistik>): BankFragaInfo {
     const prior = priorFor(q);
     const family = familjFor(q);
     return {
@@ -119,7 +130,6 @@ export function bankInfo(statistik?: ReadonlyMap<string, FragaStatistik>): BankF
       recept: typeof q.recept === 'string' && q.recept ? q.recept : family,
       primitiv: primitivFor(q),
     };
-  });
 }
 
 /** Familjerna banken har, med antal frågor. Tom tills våg 3c fyllt i fältet. */
