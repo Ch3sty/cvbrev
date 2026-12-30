@@ -47,6 +47,6 @@ Deduktivt, efter slutkontrollen samma dag: hubbens text om övningsprovet säger
 - Orörda: i-prov, krav-for-att-bli-polis, arbetspsykologiska-tester, logiska-tester.
 ## 2026-12-30, numeriskt
 - Ny bank (underlagsversion 6): 180 underlag och 900 frågor på tre nivåer, sex svarssätt och uträkningen steg för steg på brädet. Nivåtestet har fyra underlag med fem frågor. Påbörjade test behåller sina gamla frågor.
-- numeriskt-test-guide: två nya övningskort med hela lösningen i HTML, en tabell efter arbetsgången och ett stapeldiagram efter stycket om diagram. Titel, H1, beskrivning, H2-id, FAQ, tabeller och strukturerad data är oförändrade.
+- numeriskt-test-guide: två nya övningskort med hela lösningen i HTML, en tabell efter arbetsgången och ett stapeldiagram efter stycket om diagram. Titel, H1, beskrivning, H2-id, FAQ, tabeller och strukturerad data är oförändrade. Nytt gzip-tak för sidan: 44,2 kB (tidigare 42,3), godkänt av SEO-agenten.
 - cubiks-logiks-test: första meningen under provet är omskriven. shl-test: en mening tillagd om svarssätten.
 - verktyg/rekryteringstester: ny provuppgift för numeriskt, ny text på kortet och i featureList.
