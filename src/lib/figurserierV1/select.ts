@@ -28,6 +28,11 @@ import parti4Expert from './bankParti4Expert.json';
 import parti5Grund from './bankParti5Grund.json';
 import parti5Avancerad from './bankParti5Avancerad.json';
 import parti5Expert from './bankParti5Expert.json';
+import bank6 from './bank6.json';
+import { meta } from './f6/motor';
+import type { Fraga6 } from './f6/genomgang';
+import { tillSerie } from './f6/tillSerie';
+import { nivatest6 } from './urval6';
 import { hashString, mulberry32 } from '@/lib/logicTestV7/blanda';
 import type { SerieFraga, SerieNiva } from './types';
 
@@ -48,13 +53,19 @@ export const FRAGOR_PER_SESSION = 15;
  * 2026-11-19-omg2.md): parti 4 (bankParti4*.json, fran_version 4) går in i
  * poolen på alla tre nivåerna. Sessioner med version 1 till 3 drar som förut.
  */
-export const SERIE_VERSION = 5;
-export type SerieVersion = 1 | 2 | 3 | 4 | 5;
+/**
+ * Version 6 (2026-12-30): en helt ny bank, 900 frågor i sex former
+ * (bank6.json, f6/). Allt äldre är pensionerat: det väljs aldrig mer, men
+ * sessioner som har det ritas och rättas som förut. Från version 6 sparas
+ * urvalet i meta.fragor, så att frågor hon nyss har fått kan väljas bort.
+ */
+export const SERIE_VERSION = 6;
+export type SerieVersion = 1 | 2 | 3 | 4 | 5 | 6;
 
 /** Sessionens version ur meta; saknas den, eller äldre: version 1. */
 export function serieVersion(meta: unknown): SerieVersion {
   const v = (meta as { serie_version?: unknown } | null)?.serie_version;
-  return v === 5 ? 5 : v === 4 ? 4 : v === 3 ? 3 : v === 2 ? 2 : 1;
+  return v === 6 ? 6 : v === 5 ? 5 : v === 4 ? 4 : v === 3 ? 3 : v === 2 ? 2 : 1;
 }
 
 const BANK: Record<SerieNiva, SerieFraga[]> = {
@@ -84,7 +95,19 @@ const PARTI5: Record<SerieNiva, SerieFraga[]> = {
   expert: parti5Expert as unknown as SerieFraga[],
 };
 
+/** Allt före version 6 är pensionerat. Den som redan har en tidigare version behåller den. */
+const gammal = (q: SerieFraga): SerieFraga => (q.pensionerad_fran ? q : { ...q, pensionerad_fran: 6 });
+const BANK6 = (bank6 as unknown as Fraga6[]).map((q) => tillSerie(q, (f, j) => meta(f, f.delar[j])));
+const POOL6: Record<SerieNiva, SerieFraga[]> = {
+  grund: BANK6.filter((q) => q.niva === 'grund'),
+  avancerad: BANK6.filter((q) => q.niva === 'avancerad'),
+  expert: BANK6.filter((q) => q.niva === 'expert'),
+};
+/** Alla aktiva frågor på nivån. */
+export const pool6 = (niva: SerieNiva): SerieFraga[] => POOL6[niva];
+
 export function poolFor(niva: SerieNiva, version: SerieVersion = 1): SerieFraga[] {
+  if (version === 6) return POOL6[niva];
   if (version === 1) return BANK[niva];
   const aktiva = BANK[niva].filter((q) => !q.pensionerad_fran || q.pensionerad_fran > version);
   return [...aktiva, ...(version >= 3 ? PARTI3[niva] : []), ...(version >= 4 ? PARTI4[niva] : []), ...(version >= 5 ? PARTI5[niva] : [])];
@@ -104,22 +127,10 @@ const BRYTER: Record<PassNiva, SerieFraga[]> = {
   grund: bryterGrund as unknown as SerieFraga[],
   avancerad: bryterAvancerad as unknown as SerieFraga[],
 };
-/** Golvet (A5): färre godkända bryter-uppgifter på nivån och passet och provet kör bara härnäst. */
-export const BRYTER_GOLV = 12;
-
-/** Härnäst för pass och prov: nivåtestets bank (parti 3 från version 3, parti 4 från version 4) plus parti 2. */
-export function harnastPool(niva: SerieNiva): SerieFraga[] {
-  return niva === 'expert' ? poolFor('expert', SERIE_VERSION) : [...poolFor(niva, SERIE_VERSION), ...PARTI2[niva]];
-}
-
-/** Bryter mönstret på nivån, tom under golvet. */
-export function bryterPool(niva: PassNiva): SerieFraga[] {
-  return BRYTER[niva].length >= BRYTER_GOLV ? BRYTER[niva] : [];
-}
-
 /** Allt figurpasset och övningsprovet kan visa, för uppslag och rättning. */
+const ALLA_FIGURER: { lista?: SerieFraga[] } = {};
 export function allaFigurFragor(): SerieFraga[] {
-  return [...allaFragor(), ...PARTI2.grund, ...PARTI2.avancerad, ...BRYTER.grund, ...BRYTER.avancerad];
+  return (ALLA_FIGURER.lista ??= [...allaFragor(), ...[...PARTI2.grund, ...PARTI2.avancerad, ...BRYTER.grund, ...BRYTER.avancerad].map(gammal)]);
 }
 
 /**
@@ -127,11 +138,13 @@ export function allaFigurFragor(): SerieFraga[] {
  * här: rattaSerieSvar, hittaSerieFraga och FIGUR_PER_ID slår upp i den, och en
  * fråga som saknas rättas som fel.
  */
+const ALLA: { lista?: SerieFraga[] } = {};
 export function allaFragor(): SerieFraga[] {
-  return (['grund', 'avancerad', 'expert'] as const).flatMap((n) => [...BANK[n], ...PARTI3[n], ...PARTI4[n], ...PARTI5[n]]);
+  return (ALLA.lista ??= [...(['grund', 'avancerad', 'expert'] as const).flatMap((n) => [...BANK[n], ...PARTI3[n], ...PARTI4[n], ...PARTI5[n]].map(gammal)), ...BANK6]);
 }
 
 export function valjFragor(niva: SerieNiva, sessionId: string, antal = FRAGOR_PER_SESSION, version: SerieVersion = 1): SerieFraga[] {
+  if (version === 6) return nivatest6(POOL6[niva], antal, sessionId);
   const a = [...poolFor(niva, version)];
   const rng = mulberry32(hashString(sessionId));
   for (let i = a.length - 1; i > 0; i--) {

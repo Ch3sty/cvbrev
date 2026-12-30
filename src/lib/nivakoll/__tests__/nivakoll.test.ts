@@ -110,7 +110,7 @@ describe('meningen', () => {
   it('säger vad modellen väntar sig på bankens nivåer, utan procent och utan jämförelse med andra', () => {
     const m = nivaMening('deduktiv', { grund: 0.9, avancerad: 0.5, expert: 0.3 })
     expect(m).toBe('Grundnivån sitter. På avancerad nivå, fem villkor, blir det rätt ungefär varannan gång.')
-    expect(nivaMening('figurserie', { grund: 0.5, avancerad: 0.2, expert: 0.1 })).toBe('På grundnivå, en regel, blir det rätt ungefär varannan gång.')
+    expect(nivaMening('figurserie', { grund: 0.5, avancerad: 0.2, expert: 0.1 })).toBe('På grundnivå, enkla regler, blir det rätt ungefär varannan gång.')
     expect(nivaMening('verbal', { grund: 0.95, avancerad: 0.9, expert: null })).toBe('Grundnivån sitter. Avancerad nivå sitter också. Det som är kvar att träna är tempot.')
     for (const t of [m]) expect(t).not.toMatch(/%|procent|andra|genomsnitt|—|·/)
   })

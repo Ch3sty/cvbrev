@@ -10,7 +10,7 @@ vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn(), replace: 
 vi.mock('@/contexts/DashboardDataContext', () => ({ useDashboardData: () => ({ summary: null }) }))
 vi.mock('@/components/traning/FragaRapport', () => ({ default: () => null }))
 
-const { harnastPool } = await import('@/lib/figurserierV1/select')
+const { pool6 } = await import('@/lib/figurserierV1/select')
 const { bedomFigur, genomgaFigur, visaFigur } = await import('@/lib/figurserierV1/fragor.server')
 const { default: FigurserieTrana } = await import('../figurserie/FigurserieTrana')
 import type { FigurPassApi } from '@/lib/tester/pass-klient'
@@ -25,7 +25,7 @@ window.matchMedia = ((q: string) => ({ matches: false, media: q, addEventListene
 
 function fixtur() {
   const id = '00000000-0000-4000-8000-0000000000bb'
-  const fragor = harnastPool('grund').slice(0, 4)
+  const fragor = pool6('grund').filter((q) => q.fraga6!.format === 'nast').slice(0, 4)
   let vy: FigurPassVy = {
     id,
     niva: 'grund',
@@ -36,7 +36,7 @@ function fixtur() {
     expertRad: false,
     uppgifter: fragor.map((q) => {
       const v = visaFigur(q, id)
-      return { nyckel: q.id, form: 'harnast' as const, rad: v.rad, options: v.options }
+      return { nyckel: q.id, form: 'harnast' as const, rad: v.rad, options: v.options, v6: v.v6 }
     }),
     besvarade: {},
     aterkoppling: {},
@@ -49,8 +49,8 @@ function fixtur() {
       svar.push({ visat: inp.visat })
       const q = fragor.find((f) => f.id === inp.nyckel)!
       const b = bedomFigur(q, id, inp.visat)!
-      const g = genomgaFigur(q, id)
-      const at = { correct: b.correct, rattVisat: g.rattVisat, valtVisat: b.visat, regel: q.rule, misstag: !b.correct && b.visat != null ? g.misstag[b.visat] || null : null, familj: q.family }
+      const g = genomgaFigur(q, id, b.visat)
+      const at = { correct: b.correct, rattVisat: g.rattVisat, valtVisat: b.visat, regel: q.rule, misstag: g.valtMisstag ?? null, data: g.data, familj: q.family }
       vy = { ...vy, besvarade: { ...vy.besvarade, [inp.nyckel]: { visat: inp.visat, tid_s: inp.tid } }, aterkoppling: { ...vy.aterkoppling, [inp.nyckel]: at } }
       const n = Object.keys(vy.besvarade).length
       return { ok: true as const, nyckel: inp.nyckel, aterkoppling: at, besvarade: n, antal: 4, klar: n >= 4 }

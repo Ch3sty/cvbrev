@@ -26,6 +26,7 @@ const unik = (id) => {
 // ---------------------------------------------------------------- talserier
 // Egen lösare och egna regler sedan bankversion 6: rätt svar, feltexter och inget ur banken.
 fel.push(...createRequire(import.meta.url)('./talserier6/artiklar.cjs')('.'));
+fel.push(...createRequire(import.meta.url)('./figurserier6/artiklar.cjs').artikelFel('.'));
 for (const q of las('src/lib/artikelfigurer/talserier.json')) unik(q.id);
 
 // ---------------------------------------------------------- spatial förmåga

@@ -27,8 +27,9 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { sparaTestsvar, unikaSvar, SVARSNYCKLAR } from '@/lib/tests/sparaSvar';
 import { captureServer } from '@/lib/analytics/server';
 import { dagSthlm, type Dag } from '@/lib/traning/datum';
-import { bedomFigur, genomgaFigur, hittaFigurFraga, visaFigur } from '@/lib/figurserierV1/fragor.server';
-import { bryterPool, harnastPool, SERIE_VERSION } from '@/lib/figurserierV1/select';
+import { bedomFigur, figurMisstag, genomgaFigur, hittaFigurFraga, visaFigur } from '@/lib/figurserierV1/fragor.server';
+import { pool6, SERIE_VERSION } from '@/lib/figurserierV1/select';
+import { pass6 } from '@/lib/figurserierV1/urval6';
 import { harVnPass } from './pass.server';
 import { passNivaFor, senasteNivakollNiva } from '@/lib/nivakoll/las.server';
 import { passNiva, tappadeFamiljer } from './pass-urval';
@@ -37,7 +38,6 @@ import {
   FIGURPASS_TEST_TYPE,
   FIGUR_BUDGET_PER_UPPGIFT_S,
   bastaFigurGrundProcent,
-  valjFigurpass,
   type FigurAterkoppling,
   type FigurNiva,
   type FigurPassVy,
@@ -138,14 +138,15 @@ function tappadeAckumulerat(rader: readonly FigurRad[], extra: FigurRad | null):
 function aterkopplingFor(rad: FigurRad, s: FigurSvar): FigurAterkoppling | null {
   const q = hittaFigurFraga(s.q_id);
   if (!q) return null;
-  const g = genomgaFigur(q, rad.id);
+  const g = genomgaFigur(q, rad.id, s.visat);
   return {
     correct: s.correct,
     rattVisat: g.rattVisat,
     valtVisat: s.visat,
     regel: q.rule,
-    misstag: !s.correct && s.visat !== null ? g.misstag[s.visat] || null : null,
+    misstag: s.correct ? null : figurMisstag(q, rad.id, s.visat),
     familj: q.family,
+    ...(g.data ? { data: g.data } : {}),
   };
 }
 
@@ -172,7 +173,7 @@ export function figurPassVy(rad: FigurRad): FigurPassVy | null {
     expertRad: meta.expert_rad,
     uppgifter: fragor.map((q) => {
       const v = visaFigur(q!, rad.id);
-      return { nyckel: q!.id, form: v.form ?? 'harnast', rad: v.rad, options: v.options };
+      return { nyckel: q!.id, form: v.form ?? 'harnast', rad: v.rad, options: v.options, ...(v.v6 ? { v6: v.v6 } : {}) };
     }),
     besvarade,
     aterkoppling,
@@ -207,7 +208,7 @@ export async function skapaFigurPass(args: { supabase: Klient; admin: Klient; us
   }
 
   const seed = `${args.userId}:${idag}:${lage.rader.length}:figurserie`;
-  const val = valjFigurpass({ harnast: harnastPool(lage.niva), bryter: bryterPool(lage.niva), sedda: lage.sedda, idag, seed });
+  const val = pass6(pool6(lage.niva), seed, { sedda: lage.sedda, idag });
   if (val.ids.length === 0) return { ok: false, status: 422, fel: 'banken_tom' };
 
   const meta: FigurPassMeta = {

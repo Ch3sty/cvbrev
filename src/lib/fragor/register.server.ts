@@ -136,7 +136,7 @@ export function register(): RegisterRad[] {
 
 /** Testtypen för ett id som inte står i registret: prefixet avgör, annars matris. */
 export function kindForId(id: string): TestKind {
-  if (id.startsWith('fs-')) return 'figurserie';
+  if (/^fs(b|6)?-/.test(id)) return 'figurserie';
   if (id.startsWith('dd-')) return 'deduktiv';
   const r = register().find((x) => x.id === id);
   return r?.test_kind ?? 'matris';

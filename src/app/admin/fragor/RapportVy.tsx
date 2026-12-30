@@ -143,7 +143,7 @@ export default async function RapportVy({ id }: { id: string }) {
                 <>
                   <p>
                     Användaren svarade{' '}
-                    <span className="font-semibold text-ink-1">{svar.valt < 0 ? 'Vet inte' : (fakta.etiketter[svar.valt] ?? 'ett okänt alternativ')}</span>
+                    <span className="font-semibold text-ink-1">{svar.valt < 0 ? 'Vet inte' : (fakta.etiketter[svar.valt] ?? (fakta.bygg ? 'en egen figur' : 'ett okänt alternativ'))}</span>
                     {svar.valt < 0 ? '' : svar.ratt ? ', som är facit' : ', som inte är facit'}
                     {svar.sekunder !== null ? `, efter ${svar.sekunder} sekunder` : ''}.
                   </p>
@@ -167,7 +167,7 @@ export default async function RapportVy({ id }: { id: string }) {
             <h3 className="mb-3 mt-5 text-[15px] font-semibold text-ink-1">Så har alla svarat</h3>
             {statistik?.antal && fakta ? (
               <>
-                <SvarsBild rader={svarsfordelning(statistik.val, fakta.etiketter, fakta.ratt, svar?.valt ?? null)} />
+                {fakta.bygg ? null : <SvarsBild rader={svarsfordelning(statistik.val, fakta.etiketter, fakta.ratt, svar?.valt ?? null)} />}
                 <p className="mt-4 text-sm leading-5 text-ink-2">
                   {statistik.ratt} av {statistik.antal} svarade rätt.{svar ? ' Användarens eget svar kan vara inräknat.' : ''}
                   {statistik.antal < 10 ? ' Det är för få svar för att dra en slutsats av.' : ''}

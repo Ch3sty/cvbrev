@@ -1,0 +1,34 @@
+/* Kontrollen av den färdiga banken. Läser bara filerna, inte generatorn. node kontroll.cjs */
+const fs=require('fs'),F=require('./motor.cjs'),L=require('./losare.cjs'),sharp=require('C:/Users/chris/cvbrev-vikning/node_modules/sharp');
+const B=['grund','avancerad','expert'].flatMap(n=>JSON.parse(fs.readFileSync(`bank-${n}.json`)));const id=JSON.stringify,ut={antal:B.length,fel:[]},fel=(q,t)=>ut.fel.push(q.id+': '+t);
+const grupp=(f)=>{const m={};B.forEach(q=>{const k=f(q);m[k]=(m[k]||0)+1});return m};ut.perNiva=grupp(q=>q.niva);ut.perForm=grupp(q=>q.format);ut.perNivaForm=grupp(q=>q.niva+' '+q.format);ut.perFigur=grupp(q=>q.varld);ut.regler={};B.forEach(q=>q.delar.forEach(d=>{if(!['fast','fri'].includes(d.r[0]))ut.regler[d.r[0]]=(ut.regler[d.r[0]]||0)+1}));
+const val=B.filter(q=>q.alt);
+// 1. exakt ett försvarbart svar
+let ratt=0;for(const q of B){let ok;if(q.format==='bryter'){const l=L.losBryter(q);ok=l.length===1&&l[0][0]===q.svar}else if(q.format==='klass'){const l=L.losKlass(q);ok=l.size===1&&l.has(q.svar)}else{const vis=q.op?null:Array.from({length:q.n},(_,i)=>[i,F.lage(q,i)]).filter(([i])=>i!==q.lucka);const l=L.los({...q,visade:vis});ok=q.alt?l.ratt.length===1&&l.ratt[0]===q.svar:l.per.every((m,j)=>m.size===1&&m.has(F.lage(q,q.lucka)[j]))}if(ok)ratt++;else fel(q,'inte exakt ett svar')}ut.ettSvar=`${ratt} av ${B.length}`;
+// 2. dubbletter
+ut.sammaNyckel=B.length-new Set(B.map(q=>q.key)).size;ut.sammaBild=B.length-new Set(B.map(q=>id([q.varld,q.rad||q.mang||Array.from({length:q.n},(_,i)=>F.lage(q,i)),q.val]))).size;
+// 3. facits plats
+ut.platsAlternativ=[0,1,2,3,4,5].map(i=>val.filter(q=>q.svar===i).length);const bry=B.filter(q=>q.rad);ut.platsBryter=[...Array(9).keys()].map(i=>bry.filter(q=>q.svar===i).length);
+// 4. gissa utan att lösa
+const bit=(m)=>m.toString(2).replace(/0/g,'').length,avst=(q,a,b)=>q.op?bit(a[0]^b[0]):a.reduce((s,v,j)=>{const m=F.meta(q,q.delar[j]);return s+(m.typ==='cyk'?Math.min(F.mod(v-b[j],m.n),F.mod(b[j]-v,m.n))/(m.n/2):m.typ==='lin'?Math.min(1,Math.abs(v-b[j])/3):v===b[j]?0:1)},0);
+const reg={
+'mest likt de andra':(q,A)=>A.map(a=>-A.reduce((s,b)=>s+avst(q,a,b),0)),'minst likt de andra':(q,A)=>A.map(a=>A.reduce((s,b)=>s+avst(q,a,b),0)),
+'vanligast del för del':(q,A)=>q.op?A.map(a=>[...Array(16).keys()].reduce((s,b)=>s+(A.filter(x=>((x[0]>>b)&1)===((a[0]>>b)&1)).length>3),0)):A.map(a=>a.reduce((s,v,j)=>s+A.filter(b=>b[j]===v).length,0)),
+'mest i figuren':(q,A)=>A.map(a=>q.op?bit(a[0]):a.reduce((s,v,j)=>s+(F.meta(q,q.delar[j]).typ==='lin'?v:0),0)),'minst i figuren':(q,A)=>A.map(a=>-(q.op?bit(a[0]):a.reduce((s,v,j)=>s+(F.meta(q,q.delar[j]).typ==='lin'?v:0),0)))};
+const visad=(q)=>q.rad?null:q.op?q.mang.slice(0,5).map(x=>[x]):Array.from({length:q.n},(_,i)=>i).filter(i=>i!==q.lucka).map(i=>F.lage(q,i));
+reg['mest likt figuren före luckan']=(q,A)=>{const v=visad(q),f=q.op?v[4]:F.lage(q,q.lucka-1);return A.map(a=>-avst(q,a,f))};reg['mest olikt figuren före luckan']=(q,A)=>reg['mest likt figuren före luckan'](q,A).map(x=>-x);reg['mest likt alla visade']=(q,A)=>{const v=visad(q);return A.map(a=>-v.reduce((s,b)=>s+avst(q,a,b),0))};
+const prov=(lista,f,A)=>{let s=0;for(const q of lista){const p=f(q,A(q)).map(x=>+x.toFixed(6)),m=Math.max(...p),v=p.map((x,i)=>x===m?i:-1).filter(i=>i>=0);if(v.includes(q.svar))s+=1/v.length}return Math.round(s/lista.length*100)};
+ut.gissa={slump:17};for(const[n,f]of Object.entries(reg))ut.gissa[n]={alla:prov(val,f,q=>q.alt),serier:prov(val.filter(q=>!q.op),f,q=>q.alt),ihop:prov(val.filter(q=>q.op),f,q=>q.alt)};
+ut.gissaBryter={slump:11};for(const n of['mest likt de andra','minst likt de andra'])for(const fo of['bryter','klass'])ut.gissaBryter[n+' '+fo]=prov(bry.filter(q=>q.format===fo),reg[n],q=>q.rad);
+// 5. fel svar: förklaring och feltyp
+let nf=0,utan=0;const typ={};for(const q of val)q.alt.forEach((a,i)=>{if(i===q.svar)return;nf++;const t=F.varfor(q,a);if(!t||/undefined|NaN/.test(t)){utan++;fel(q,'fel svar utan förklaring')}if(!q.op)a.forEach((v,j)=>{const x=F.felslag(q,j,v,q.lucka);if(x)typ[x]=(typ[x]||0)+1})});ut.felSvar={antal:nf,utanForklaring:utan,typer:typ};
+// 6. förklaringen mot facit: reglerna räknade en gång till ur texten är inte möjligt, men stegen byggs av samma delar som svaret. Här: varje steg har text och delen finns.
+let steg=0;const texter=[];for(const q of B){const f=F.forklara(q);if(!f.steg.length)fel(q,'saknar förklaring');for(const s of f.steg){steg++;texter.push([q.id,s.text]);if(s.j!==undefined&&!q.delar[s.j])fel(q,'steg utan del')}if(q.alt)q.alt.forEach((a,i)=>i!==q.svar&&texter.push([q.id,F.varfor(q,a)]))}ut.forklaringssteg=steg;
+const daligt=/undefined|NaN|null|[\u2013\u2014]|ett plats|ett ruta|\bett steg\b hörn|  |\.\.|är ett? .* alla figurer figurer/;ut.texter={antal:texter.length,unika:new Set(texter.map(t=>t[1])).size,daliga:texter.filter(t=>daligt.test(t[1])||!/[.]$/.test(t[1].trim())||!/^[A-ZÅÄÖ]/.test(t[1])).slice(0,8)};
+// 7. bilderna: alternativen ska gå att skilja åt, i telefonstorlek
+const fyll=(s)=>s.replace(/class="fs"/g,'fill="#1B2246" stroke="#1B2246"').replace(/class="fv"/g,'fill="#fff" stroke="#1B2246"').replace(/class="fl"/g,'fill="none" stroke="#1B2246"').replace(/class="fr"/g,'fill="none" stroke="#8088BB" stroke-width="1.6"').replace(/class="fp"/g,'fill="#fff"').replace(/class="fd"/g,'fill="#8088BB"').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" ');
+(async()=>{let minst=[1e9],par=0,yta=[];const cache=new Map();const rs=async(q,s)=>{const k=fyll(F.rita(q,s));if(!cache.has(k))cache.set(k,await sharp(Buffer.from(k)).flatten({background:'#fff'}).greyscale().raw().toBuffer());return cache.get(k)};
+for(const q of B){const S=q.alt||q.rad;if(!S)continue;const b=[];for(const s of S)b.push(await rs(q,s));for(let i=0;i<b.length;i++)for(let j=i+1;j<b.length;j++){if(id(S[i])===id(S[j])){if(q.alt)fel(q,'två lika alternativ');continue}let d=0;for(let p=0;p<4096;p++)if(Math.abs(b[i][p]-b[j][p])>90)d++;par++;if(d<minst[0])minst=[d,q.id,i,j];if(d<24)fel(q,`alternativ ${i} och ${j} skiljer bara ${d} bildpunkter`)}const x=b[0];let lo=64,hi=0;for(let p=0;p<4096;p++)if(x[p]<120){lo=Math.min(lo,p%64);hi=Math.max(hi,p%64)}yta.push((hi-lo)/64)}
+ut.bilder={parJamforda:par,minstaSkillnadAv4096:minst,medelbredd:+(yta.reduce((a,b)=>a+b)/yta.length).toFixed(2)};
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]},ko=(a,b)=>{const[x,y]=[lum(a),lum(b)].sort((p,q)=>q-p);return +((x+.05)/(y+.05)).toFixed(1)};ut.kontrast={'figur mot bricka':ko('#1B2246','#FFFFFF'),'rutnät mot bricka':ko('#8088BB','#FFFFFF'),'markering mot bricka':ko('#C24A06','#FFFFFF'),'bricka mot bräde':ko('#FFFFFF','#1B2246'),'bricka mot bräde, mörkt läge':ko('#EEF0F8','#1B2246')};
+ut.fragetexter=F.FORMAT;fs.writeFileSync('rapport.json',JSON.stringify(ut,null,1));console.log(JSON.stringify(ut,null,1).slice(0,9000))})();

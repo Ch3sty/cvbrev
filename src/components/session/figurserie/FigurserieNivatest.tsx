@@ -37,7 +37,7 @@ export interface FigurserieNivatestProps {
 }
 
 export function tillFigurserieU(q: VisadSerie): FigurserieU {
-  return { nyckel: q.id, form: q.form ?? 'harnast', rad: q.rad, options: q.options }
+  return { nyckel: q.id, form: q.form ?? 'harnast', rad: q.rad, options: q.options, v6: q.v6 }
 }
 
 function sparadeSvar(fragor: VisadSerie[], sparade: SavedAnswer[]): (number | null)[] {

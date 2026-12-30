@@ -23,7 +23,7 @@ import { useCallback, useId, useMemo, useRef, useState, type KeyboardEvent, type
 import type { RapportTestKind } from '@/lib/traning/fragaRapport'
 import Forklaringen, { type Utfall } from '../Forklaringen'
 import { BOKSTAV } from '../Svarskort'
-import { antalOrd, SESSION } from '../copy'
+import { antalOrd, BYGGD_FIGUR, SESSION } from '../copy'
 import { basFor, sessionHandelser } from '../handelser'
 import type { Lage } from '../lagesregler'
 import { forklaringInnehall, type GenomgangPost, type RamUppgift } from '../typ'
@@ -137,7 +137,9 @@ export default function Genomgangen<U extends RamUppgift>(p: GenomgangenProps<U>
     // Underlagets typer: ikonbrickan för underlagets slag, aldrig en beskuren textbit (steg 3b).
     const Mini = ritare.RadIkon ?? ritare.Miniatyr
     const huvud =
-      u === 'ratt'
+      rattEt === BYGGD_FIGUR
+        ? { ratt: 'Rätt. Din figur stämmer', fel: 'Fel. Din figur stämmer inte', obesvarad: p.lage === 'trana' ? 'Vet inte' : 'Obesvarad' }[u]
+        : u === 'ratt'
         ? `Rätt. Du svarade ${post.valt != null ? etikett(post.valt) : rattEt}`
         : u === 'fel'
           ? `Fel. Du svarade ${post.valt != null ? etikett(post.valt) : ''}, rätt var ${rattEt}`

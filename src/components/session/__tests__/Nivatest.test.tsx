@@ -9,7 +9,7 @@ import { describe, expect, it, vi } from 'vitest'
 const push = vi.fn()
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push, replace: vi.fn(), prefetch: vi.fn() }), usePathname: () => '/x' }))
 
-const { harnastPool } = await import('@/lib/figurserierV1/select')
+const { pool6 } = await import('@/lib/figurserierV1/select')
 const { visaFigur } = await import('@/lib/figurserierV1/fragor.server')
 const { default: Nivatest } = await import('../lagen/Nivatest')
 const { FIGURSERIE } = await import('../typer/Figurserie')
@@ -23,11 +23,12 @@ window.scrollTo = (() => {}) as typeof window.scrollTo
 describe('nivåtestet i ramen', () => {
   it('markera, Nästa, hoppa, tillbaka, ändra, Lämna in med dialog', async () => {
     const id = 's-1'
-    const uppgifter = harnastPool('grund')
+    const uppgifter = pool6('grund')
+      .filter((q) => q.fraga6!.format === 'nast')
       .slice(0, 3)
       .map((q) => {
         const v = visaFigur(q, id)
-        return { nyckel: q.id, form: 'harnast' as const, rad: v.rad, options: v.options }
+        return { nyckel: q.id, form: 'harnast' as const, rad: v.rad, options: v.options, v6: v.v6 }
       })
     const skickat: [string, number][] = []
     const skicka = vi.fn(async (u: { nyckel: string }, index: number) => {
@@ -85,7 +86,7 @@ describe('nivåtestet i ramen', () => {
   it('X frågar först; Fortsätt stänger dialogen, Avbryt lämnar', async () => {
     push.mockClear()
     const id = 's-2'
-    const q = harnastPool('grund')[0]
+    const q = pool6('grund')[0]
     const v = visaFigur(q, id)
     render(
       <Nivatest
@@ -93,7 +94,7 @@ describe('nivåtestet i ramen', () => {
         bas={{ test_kind: 'figurserie', lage: 'nivatest', niva: 'grund', format: null }}
         undertitel="Nivåtest, grundnivå"
         sessionId={id}
-        uppgifter={[{ nyckel: q.id, form: 'harnast' as const, rad: v.rad, options: v.options }]}
+        uppgifter={[{ nyckel: q.id, form: 'harnast' as const, rad: v.rad, options: v.options, v6: v.v6 }]}
         sparade={[null]}
         startad={new Date().toISOString()}
         budgetS={1200}

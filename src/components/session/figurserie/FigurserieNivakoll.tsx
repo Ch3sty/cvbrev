@@ -26,7 +26,8 @@ import { nivakollSaljkort } from '../delat/Saljkort'
 import { FIGURSERIE, type FigurserieU } from '../typer/Figurserie'
 import { SESSION } from '../copy'
 import type { ResultatListaVidare } from '../lagen/gemensamt'
-import { Miniatyrer } from './delar'
+import type { Facit6 } from '@/lib/figurserierV1/f6/rita'
+import { figurFacit, Miniatyrer } from './delar'
 
 export interface FigurserieNivakollProps {
   start?: { last: boolean; fortsatt: boolean; kvar: number | null } | null
@@ -40,13 +41,13 @@ export interface FigurserieNivakollProps {
 
 export function lasNivakoll(vy: NivakollVy): NivakollSession<FigurserieU> {
   const uppgifter: FigurserieU[] = []
-  for (const u of vy.uppgifter) if (u.kind === 'figurserie') uppgifter.push({ nyckel: u.nyckel, form: u.form, rad: u.rad, options: u.options })
+  for (const u of vy.uppgifter) if (u.kind === 'figurserie') uppgifter.push({ nyckel: u.nyckel, form: u.form, rad: u.rad, options: u.options, v6: u.v6 })
   const besvarade: NivakollSession<FigurserieU>['besvarade'] = {}
   for (const [k, b] of Object.entries(vy.besvarade)) besvarade[k] = { valt: b.svar == null ? null : Number(b.svar), tid_s: b.tid_s }
   let facit: NivakollSession<FigurserieU>['facit'] = null
   if (vy.genomgang) {
     facit = {}
-    for (const [k, g] of Object.entries(vy.genomgang)) facit[k] = { ratt: Number(g.ratt), correct: g.correct, regel: g.forklaring, misstag: g.misstag }
+    for (const [k, g] of Object.entries(vy.genomgang)) facit[k] = figurFacit(Number(g.ratt), g.correct, g.forklaring, g.misstag, g.data as Facit6 | undefined)
   }
   return { id: vy.id, uppgifter, besvarade, facit, avslutad: vy.avslutad, harResultat: Boolean(vy.resultat), budgetPerUppgift: vy.budget_s }
 }

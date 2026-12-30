@@ -23,6 +23,7 @@ import type {
 } from './types.v7';
 import { GEOMETRI } from './geometri';
 import { rita8 } from './m8/ritare';
+import { ritaFs6Fast } from '@/lib/figurserierV1/f6/rita';
 
 // =============================================================================
 // PREMIUM SVG-RENDERARE för matrislogik-avancerad
@@ -108,6 +109,8 @@ export const SvgCellV7: React.FC<{ cell: V7Cell }> = ({ cell }) => {
     case 'm8':
       // Strängen kommer ur ritaren och bankens egna värden, aldrig ur något en användare skrivit.
       return <g dangerouslySetInnerHTML={{ __html: rita8(cell.v, cell.c) }} />;
+    case 'fs6':
+      return <g dangerouslySetInnerHTML={{ __html: ritaFs6Fast(cell) }} />;
     case 'streckfigur':
       return <StreckfigurRenderer cell={cell} />;
   }

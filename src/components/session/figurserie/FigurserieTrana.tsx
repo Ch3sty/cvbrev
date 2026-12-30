@@ -27,7 +27,7 @@ import { antalOrd, SESSION } from '../copy'
 import { testTypForKind } from '@/components/illustrations/TestGlyfer'
 import { NIVAKOLL_OMFANG, nivakollAntalTid } from '@/lib/nivakoll/omfang'
 import type { ResultatListaVidare } from '../lagen/gemensamt'
-import { Miniatyrer, TempoStapel } from './delar'
+import { figurFacit, Miniatyrer, TempoStapel } from './delar'
 
 export interface FigurserieTranaProps {
   /** Startskärmen (/pass?typ=figurpass). Utelämnad på /pass/<id>. */
@@ -43,10 +43,10 @@ export function lasFigurPass(vy: FigurPassVy): TranaSession<FigurserieU> {
   const besvarade: TranaSession<FigurserieU>['besvarade'] = {}
   for (const [k, b] of Object.entries(vy.besvarade)) besvarade[k] = { valt: b.visat, tid_s: b.tid_s }
   const facit: TranaSession<FigurserieU>['facit'] = {}
-  for (const [k, a] of Object.entries(vy.aterkoppling)) facit[k] = { ratt: a.rattVisat, correct: a.correct, regel: a.regel, misstag: a.misstag }
+  for (const [k, a] of Object.entries(vy.aterkoppling)) facit[k] = figurFacit(a.rattVisat, a.correct, a.regel, a.misstag, a.data)
   return {
     id: vy.id,
-    uppgifter: vy.uppgifter.map((u) => ({ nyckel: u.nyckel, form: u.form, rad: u.rad, options: u.options })),
+    uppgifter: vy.uppgifter.map((u) => ({ nyckel: u.nyckel, form: u.form, rad: u.rad, options: u.options, v6: u.v6 })),
     besvarade,
     facit,
     avslutad: vy.avslutad,
@@ -65,7 +65,7 @@ function tranaApi(a: FigurPassApi): TranaApi<FigurPassVy> {
       const r = await a.svara({ sessionId, nyckel, visat: valt, tid })
       if (!r.ok) return { ok: false, status: r.status }
       const at = r.aterkoppling
-      return { ok: true, klar: r.klar, facit: { ratt: at.rattVisat, correct: at.correct, regel: at.regel, misstag: at.misstag }, niva: lasRamNiva(r) }
+      return { ok: true, klar: r.klar, facit: figurFacit(at.rattVisat, at.correct, at.regel, at.misstag, at.data), niva: lasRamNiva(r) }
     },
     hamta: (id) => a.session(id),
     async slutfor(id) {

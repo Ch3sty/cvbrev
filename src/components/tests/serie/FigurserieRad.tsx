@@ -16,6 +16,7 @@
  */
 
 import { cn } from '@/lib/utils'
+import type { SerieForm } from '@/lib/figurserierV1/types'
 import { FigurV7, LuckaV7, type LayeredCell } from '@/lib/logicTestV7/layered.v7'
 
 const B = (i: number) => String.fromCharCode(65 + i)
@@ -164,16 +165,32 @@ export function SerieMiniatyr({
   rad,
   className,
   form = 'harnast',
+  lucka,
   ratt = null,
   fast = false,
 }: {
   rad: LayeredCell[]
   className?: string
-  form?: 'harnast' | 'bryter'
+  form?: SerieForm
+  /** Bankversion 6: luckans plats, null när figurerna är svaren. */
+  lucka?: number | null
   /** Brytarens index i raden (bryter). */
   ratt?: number | null
   fast?: boolean
 }) {
+  if (fast && lucka !== undefined) {
+    const rutor: (LayeredCell | null)[] = [...rad]
+    if (lucka !== null) rutor.splice(lucka, 0, null)
+    return (
+      <span className={cn('matrisyta minifig', className)} style={{ gridTemplateColumns: `repeat(${rutor.length}, ${rutor.length > 6 ? 19 : 24}px)` }} aria-hidden="true" data-minifig={form}>
+        {rutor.map((c, i) => (
+          <i key={i} className={c === null ? 'lucka' : i === ratt ? 'bryter' : undefined}>
+            {c === null ? <LuckaV7 /> : <FigurV7 cell={c} />}
+          </i>
+        ))}
+      </span>
+    )
+  }
   if (fast) {
     return (
       <span className={cn('matrisyta minifig', className)} aria-hidden="true" data-minifig={form}>

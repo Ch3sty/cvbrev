@@ -13,6 +13,10 @@
 | 2026-12-30 | Talserien är ett övningskort med spelad lösning, en länkad mening till talserier | i-prov |
 | 2026-12-30 | Uppgift 1 till 3 får spelad lösning, en inledande mening med länk till talserier | logiktest-exempel-med-losningar |
 | 2026-12-30 | Talserieprovet: nya uppgifter i tre former (bankversion 6, 900 uppgifter) | talserier, i-prov, krav-for-att-bli-polis, stanine-testresultat |
+| 2026-12-30 | De åtta lösta figurserierna bytta mot nya i testernas ritning, med samma rätta bokstav. Svaren går att trycka på, domen förklarar felet och lösningen spelas steg för steg. Två nya uppgifter under "Två uppgifter i andra former", fyra nya regler i tabellen, mening om att provsiffrorna gäller den förra omgången, updated 2026-12-30 | logiskt-test-figurer (5 + 2), logiktest-exempel-med-losningar (3) |
+| 2026-12-30 | Ett nytt övningskort var: figuren som inte hör ihop med de andra, och en löst figurserie med länk till logiskt-test-figurer. updated 2026-12-30 | aon-cut-e-test, deduktivt-induktivt-test |
+| 2026-12-30 | Provbilden för figurserier bytt till en egen uppgift, beskrivningen av figurserierna omskriven | verktyg/rekryteringstester |
+| 2026-12-30 | Figurserieprovet: nya uppgifter i sex former (bankversion 6, 900 uppgifter) | logiskt-test-figurer |
 
 ## Ägarens beslut 2026-12-30
 

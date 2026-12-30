@@ -31,7 +31,7 @@ import Resultatskarm from '../Resultatskarm'
 import { FIGURSERIE, type FigurserieU } from '../typer/Figurserie'
 import { SESSION } from '../copy'
 import type { GenomgangPost } from '../lagen/Genomgang'
-import { Miniatyrer } from './delar'
+import { figurFacit, Miniatyrer } from './delar'
 import { ovningsprovApi } from './api'
 
 function bas(format: Ovningsformat) {
@@ -136,7 +136,7 @@ function uppgifterFor(vy: Ovningsvy): FigurserieU[] {
   const per = new Map((vy.delar as FigurDel[]).map((d) => [d.id, d]))
   return vy.punkter.map((p) => {
     const d = per.get(p.del)!
-    return { nyckel: p.nyckel, form: d.form, rad: d.rad, options: d.options }
+    return { nyckel: p.nyckel, form: d.form, rad: d.rad, options: d.options, v6: d.v6 }
   })
 }
 
@@ -147,7 +147,7 @@ function poster(vy: Ovningsvy): GenomgangPost<FigurserieU>[] {
     return {
       u,
       valt: g?.svar == null ? null : Number(g.svar),
-      facit: { ratt: g ? Number(g.ratt) : -1, correct: Boolean(g?.korrekt), regel: g?.forklaring ?? null, misstag: g?.misstag ?? null },
+      facit: figurFacit(g ? Number(g.ratt) : -1, Boolean(g?.korrekt), g?.forklaring ?? null, g?.misstag ?? null, g?.figurFacit),
       tid_s: g?.tid_s ?? null,
     }
   })

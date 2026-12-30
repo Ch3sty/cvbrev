@@ -8,7 +8,7 @@
 
 import lista from './familjer.json';
 
-export type SerieFamilj = 'vridning' | 'vandring' | 'antal' | 'fyllning' | 'vaxande' | 'vaxelvis' | 'flera';
+export type SerieFamilj = 'vridning' | 'vandring' | 'antal' | 'fyllning' | 'vaxande' | 'vaxelvis' | 'flera' | 'vaxlande' | 'styr' | 'byte' | 'ihop' | 'gemensamt';
 
 export interface SerieFamiljInfo {
   id: SerieFamilj;

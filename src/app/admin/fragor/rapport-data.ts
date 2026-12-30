@@ -9,6 +9,7 @@ import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { ALLA_MATRISFRAGOR } from '@/lib/logicTestV7/selectQuestions.v7';
 import type { LayeredQuestion } from '@/lib/logicTestV7/layered.v7';
 import { hittaFigurFraga } from '@/lib/figurserierV1/fragor.server';
+import type { SerieFraga } from '@/lib/figurserierV1/types';
 import { hittaDeduktivFraga } from '@/lib/deduktivV1/fragor.server';
 import { hittaTalserie, talserieMisstag } from '@/lib/talserierV1/fragor.server';
 import { arV6 } from '@/lib/talserierV1/select';
@@ -26,6 +27,8 @@ const bokstaver = (n: number) => BOKSTAV.slice(0, n);
 export interface FragaFakta {
   /** Alternativens etiketter i bankens ordning. */
   etiketter: string[];
+  /** Bygg själv i figurserierna: inga alternativ. */
+  bygg?: boolean;
   /** Facits plats. */
   ratt: number;
   /** Vad som är fel med varje alternativ, tomt för facit. */
@@ -63,6 +66,16 @@ export function fragaFakta(kind: VisaKind, id: string): FragaFakta | null {
           ? hittaDeduktivFraga(id)
           : hittaSpatial(id);
   if (!q) return null;
+  if ('fraga6' in q && q.fraga6) {
+    const f = q as SerieFraga;
+    // Bygg själv: svaret är en egen figur, så det finns inga alternativ att räkna, bara den rätta.
+    if (f.form === 'bygg') {
+      const etiketter: string[] = [];
+      etiketter[f.correctAnswer] = 'den rätta figuren';
+      return { etiketter, ratt: f.correctAnswer, misstag: [], bygg: true };
+    }
+    if (f.form === 'bryter') return { etiketter: f.rad.map((_, i) => `Figur ${i + 1}`), ratt: f.correctAnswer, misstag: f.misstag ?? [] };
+  }
   const antal = 'form' in q && q.form === 'bryter' && 'rad' in q ? q.rad.length : q.options.length;
   return { etiketter: bokstaver(antal), ratt: q.correctAnswer, misstag: q.misstag ?? [] };
 }

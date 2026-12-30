@@ -1,6 +1,6 @@
 /**
  * Bankbredden (art director 2026-11-19, docs/design/bankbredd-2026-11-19.md
- * avsnitt 3): ett stort tal och åtta staplar. "Över 5 100 uppgifter" i
+ * avsnitt 3): ett stort tal och åtta staplar. "Över 5 600 uppgifter" i
  * display, bredvid en stapel per testtyp med Nio-glyfen under. Talen per typ
  * står aldrig på ytan, bara i figurens aria-label och i stapelns title.
  *
@@ -35,7 +35,7 @@ export type BankbreddProps = {
 
 const versal = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
-/** "Över 5 100 uppgifter i åtta testtyper: matrislogik 900, …, numeriskt resonemang 288", plus ", {typ} låst" när något är markerat. */
+/** "Över 5 600 uppgifter i åtta testtyper: matrislogik 900, …, numeriskt resonemang 288", plus ", {typ} låst" när något är markerat. */
 export function bankbreddLabel(markerad?: BankTyp): string {
   const lista = BANK_TYPER.map((t) => `${TEST_TYP_NAMN[t]} ${bankTal(BANK_PER_TYP[t])}`).join(', ')
   return `Över ${bankTal(BANK_VISAT)} uppgifter i åtta testtyper: ${lista}${markerad ? `, ${TEST_TYP_NAMN[markerad]} låst` : ''}.`

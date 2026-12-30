@@ -333,7 +333,7 @@ export const HEM = {
     sifferpass: 'Siffror och tabeller',
     /** Figurpasset (copy-omgang3 2.1). */
     figurpass: 'Figurserier',
-    figurMeta: 'Tre rader att fortsätta och en som bryter mönstret. Cirka tre minuter.',
+    figurMeta: 'Fyra uppgifter: tre där en figur saknas och en där en figur inte hör dit. Cirka tre minuter.',
     /** Ersätter metan när hon sitter på avancerad. */
     expertRad: 'Du är på expertnivå. Gör nivåtestet i stället.',
     textMeta: 'En text, fyra påståenden. Cirka tre minuter.',

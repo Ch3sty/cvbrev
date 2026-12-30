@@ -46,7 +46,7 @@ export const START = {
   efterFigurer: 'Genomgången med regeln och rätt svar vid varje uppgift visas direkt efteråt.',
   /** Testplanen steg 1. */
   efterDeduktiv: 'Genomgången med lösningen steg för steg vid varje miss visas direkt efteråt.',
-  tvaFormer: 'Två sorters uppgifter: fortsätt raden, eller hitta figuren som bryter mönstret. Frågan står över varje uppgift.',
+  tvaFormer: 'Hälften av uppgifterna: hitta figuren som saknas i raden. Hälften: hitta figuren som inte hör dit. Frågan står över varje uppgift.',
   knapp: 'Starta övningsprovet',
   startar: 'Startar provet',
   avbryt: 'Avbryter du sparas inget resultat.',

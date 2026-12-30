@@ -205,7 +205,7 @@ export const TEST_CONFIGS: TestConfig[] = [
 
   /* ------------------------------ Figurserier ------------------------------- */
   // Beställningen omgång 2, avsnitt A: tre klassiska nivåtest, 15 uppgifter
-  // ur en pool per nivå, minuter som matrisnivåerna. Inga pass, ingen
+  // ur bankversion 6, minuter som matrisnivåerna. Inga pass, ingen
   // Nivåkoll och inget övningsprov i den här omgången. Sessionerna ligger i
   // logic_test_v4_sessions med test_type = slugen.
   {
@@ -213,9 +213,9 @@ export const TEST_CONFIGS: TestConfig[] = [
     kind: 'figurserie',
     level: 'grund',
     title: 'Figurserier, grundnivå',
-    description: 'Fem figurer i rad och en lucka sist. Nivån där raden följer en regel.',
+    description: 'En rad figurer som följer en regel. Nivån där reglerna är enkla, en eller två åt gången.',
     levelBlurb:
-      'Raden följer en enda regel, till exempel en vridning eller ett antal som växer. Läs raden från vänster och välj figuren som kommer härnäst.',
+      'Reglerna är enkla, till exempel en vridning eller ett antal som ökar med ett. Du hittar figuren som saknas, figuren som bryter mönstret eller bygger figuren själv. Frågan står över varje uppgift.',
     api: '/api/figurserier',
     startBody: { test_type: 'figurserier-grund' },
     sessionQuery: 'test_type=figurserier-grund',
@@ -229,9 +229,9 @@ export const TEST_CONFIGS: TestConfig[] = [
     kind: 'figurserie',
     level: 'avancerad',
     title: 'Figurserier, avancerad nivå',
-    description: 'Fem figurer i rad och en lucka sist. Nivån där två regler verkar samtidigt.',
+    description: 'En rad figurer som följer flera regler. Nivån där oftast två regler gäller samtidigt.',
     levelBlurb:
-      'Två regler i samma rad, med olika takt, eller två serier som turas om. Alternativen är byggda så att halva regeln leder fel.',
+      'Oftast två regler i samma rad, med olika takt. Alternativen är byggda så att du behöver hitta båda. Frågan står över varje uppgift.',
     api: '/api/figurserier',
     startBody: { test_type: 'figurserier-avancerad' },
     sessionQuery: 'test_type=figurserier-avancerad',
@@ -246,9 +246,9 @@ export const TEST_CONFIGS: TestConfig[] = [
     kind: 'figurserie',
     level: 'expert',
     title: 'Figurserier, expertnivå',
-    description: 'Fem figurer i rad och en lucka sist. Nivån med tre regler i samma figur.',
+    description: 'En rad figurer som följer flera regler. Nivån med två eller tre regler i samma figur.',
     levelBlurb:
-      'Tre regler i samma figur, och minst en av dem växer eller går varannan gång. Alternativen stämmer på två av tre.',
+      'Två eller tre regler i samma figur, och steget är inte alltid lika stort. Flera alternativ stämmer på alla regler utom en. Frågan står över varje uppgift.',
     api: '/api/figurserier',
     startBody: { test_type: 'figurserier-expert' },
     sessionQuery: 'test_type=figurserier-expert',

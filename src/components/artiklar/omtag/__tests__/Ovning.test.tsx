@@ -47,7 +47,7 @@ const dom = (s: string) => new DOMParser().parseFromString(s, 'text/html')
 
 describe('korten på de sex sidorna', () => {
   it('antalet kort per sida', () => {
-    expect(SIDOR.map((s) => kortPa(s).length)).toEqual([10, 3, 20, 3, 5, 1])
+    expect(SIDOR.map((s) => kortPa(s).length)).toEqual([10, 3, 20, 3, 7, 1])
   })
 
   it.each(SIDOR)('%s: serverns HTML har alternativen, tom dom, "Visa lösning" och inga rubriker', (slug) => {

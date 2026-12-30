@@ -61,7 +61,7 @@ import { TESTGLYFER, type TestTyp } from '@/components/illustrations/TestGlyfer'
 import { SpatialSvg } from '@/lib/spatialV1/ritare'
 import type { SpatialFigur } from '@/lib/spatialV1/types'
 import { FigurV7 } from '@/lib/logicTestV7/layered.v7'
-import type { V7Cell } from '@/lib/logicTestV7/types.v7'
+import { artikelFigur } from '@/lib/artikelfigurer/figurer6.server'
 import { provAntal, type ProvTyp } from '@/lib/tests/prov-typer'
 import type { MittTest } from '@/lib/traning/mittTest'
 import type { BigFiveScores } from '@/lib/personalityTest/types'
@@ -142,19 +142,8 @@ const DEDUKTIV = {
   ratt: 0,
 }
 
-/** figurserierV1/bankGrund.json, fs-g-vrid-01 ("Pilen vrids 45 grader medurs i varje steg"). */
-const FIGURSERIE: { rad: V7Cell[]; svar: V7Cell[]; ratt: number } = {
-  rad: ([315, 0, 45, 90, 135] as const).map((angle): V7Cell => ({ kind: 'vector', angle, length: 'short', head: 'filled' })),
-  svar: [
-    { kind: 'vector', angle: 270, length: 'short', head: 'filled' },
-    { kind: 'vector', angle: 180, length: 'short', head: 'filled' },
-    { kind: 'vector', angle: 0, length: 'long', head: 'filled' },
-    { kind: 'vector', angle: 135, length: 'short', head: 'open' },
-    { kind: 'vector', angle: 90, length: 'short', head: 'open' },
-    { kind: 'vector', angle: 225, length: 'short', head: 'open' },
-  ],
-  ratt: 1,
-}
+/** Provbildens figurserie är artiklarnas egen (figurer6.json) och finns inte i testerna. */
+const FIGURSERIE = artikelFigur('hubb-u1')!
 
 /** spatialV1/bankGrund.json, sp-g-a-01. */
 const SPATIAL: { fraga: string; referens: SpatialFigur; svar: SpatialFigur[]; ratt: number } = {
@@ -348,7 +337,7 @@ const TESTTYPER: {
   {
     rubrik: 'Figurserier',
     glyf: 'figurer',
-    text: 'En rad figurer som följer en regel, och du väljer nästa. Pilar, former och klockor med två visare. Induktiv logik i samma format som Aon scales ix och SHL Inductive Reasoning.',
+    text: 'En rad figurer som följer en eller flera regler. Du hittar figuren som saknas eller figuren som bryter mönstret. Induktiv logik i samma format som Aon scales ix och SHL Inductive Reasoning.',
     fakta: [
       { niva: 'Grundnivå', text: `${T.figurGrund.fragor} frågor, cirka ${T.figurGrund.minuter} minuter`, gratis: true },
       { niva: 'Avancerad och expert', text: `I ${PREMIUM}`, gratis: false },
@@ -360,10 +349,10 @@ const TESTTYPER: {
         av={T.figurGrund.fragor}
         tid={null}
         knapp={null}
-        brade={[...FIGURSERIE.rad.map((c, i) => <FigurV7 key={i} cell={c} />), null]}
-        bradeKolumner={FIGURSERIE.rad.length + 1}
-        fraga="Vilken figur kommer härnäst?"
-        svar={FIGURSERIE.svar.map((c, i) => ({ figur: <FigurV7 cell={c} />, tillstand: i === FIGURSERIE.ratt ? ('vald' as const) : undefined }))}
+        brade={FIGURSERIE.celler.map((c, i) => (c ? <FigurV7 key={i} cell={c} /> : null))}
+        bradeKolumner={FIGURSERIE.celler.length}
+        fraga={FIGURSERIE.fraga}
+        svar={FIGURSERIE.alternativ.map((c, i) => ({ figur: <FigurV7 cell={c} />, tillstand: i === FIGURSERIE.ratt ? ('vald' as const) : undefined }))}
         className="rt-liten"
       />
     ),
@@ -676,7 +665,7 @@ export default function RekryteringstesterSida() {
       description: 'Fem uppgifter utan konto, ett grundnivåtest om dagen i alla testtyper med gratiskonto, utan kortuppgift',
     },
     featureList:
-      `Matrislogik i rutnät om tre gånger tre med former, teckengrupper, streckfigurer och klockor, figurserier med pilar, former och klockor med två visare, deduktiv slutledning med villkorskedjor, syllogismer, sanningssägare och lögnare, tabellpussel och ordningsuppgifter samt övningsprov i SHL:s antal uppgifter och tid, verbalt resonemang med sant, falskt eller går inte att avgöra, numeriskt resonemang med tabeller och procent, talserier där ett eller två tal saknas, spatial förmåga med vridna och speglade figurer, pappersvikning, tärningar och kroppar av kuber, ordförråd med synonymer och motsatsord, övningsprov inför I-provet med de sex deltesterna i provets ordning, personlighetsprofil enligt Big Five med ${T.personlighetGrund.fragor} eller ${T.personlighetFordjupad.fragor} påståenden, resultat och tid direkt efter varje test, genomgång uppgift för uppgift med rätt svar, träning utan tak med ${paketNamn(SALD_PLAN)}`,
+      `Matrislogik i rutnät om tre gånger tre med former, teckengrupper, streckfigurer och klockor, figurserier där en figur saknas eller bryter mönstret, deduktiv slutledning med villkorskedjor, syllogismer, sanningssägare och lögnare, tabellpussel och ordningsuppgifter samt övningsprov i SHL:s antal uppgifter och tid, verbalt resonemang med sant, falskt eller går inte att avgöra, numeriskt resonemang med tabeller och procent, talserier där ett eller två tal saknas, spatial förmåga med vridna och speglade figurer, pappersvikning, tärningar och kroppar av kuber, ordförråd med synonymer och motsatsord, övningsprov inför I-provet med de sex deltesterna i provets ordning, personlighetsprofil enligt Big Five med ${T.personlighetGrund.fragor} eller ${T.personlighetFordjupad.fragor} påståenden, resultat och tid direkt efter varje test, genomgång uppgift för uppgift med rätt svar, träning utan tak med ${paketNamn(SALD_PLAN)}`,
   }
 
   // Stegens namn är de synliga h3:orna och texten deras brödtext.

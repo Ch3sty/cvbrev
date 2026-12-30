@@ -32,19 +32,19 @@ describe('figurseriernas frågor', () => {
     expect(a.fragor.map((q) => q.id)).toEqual(b.fragor.map((q) => q.id))
     const c = F.serieInnehall({ id: '00000000-0000-4000-8000-000000000001', test_type: 'figurserier-grund', meta: F.SERIE_META })
     expect(c.fragor.map((q) => q.id)).not.toEqual(a.fragor.map((q) => q.id))
-    expect(a.fragor.every((q) => q.id.startsWith('fs-g-'))).toBe(true)
+    expect(a.fragor.every((q) => q.id.startsWith('fs6-'))).toBe(true)
   })
 
   it('under testet: inget facit, ingen regel, inga misstag; genomgången bara när testet är avslutat', async () => {
     const F = await las()
     const pagaende = F.serieInnehall({ id: SESSION, test_type: 'figurserier-expert', meta: F.SERIE_META })
     expect(pagaende.genomgang).toBeNull()
-    for (const q of pagaende.fragor) expect(Object.keys(q).sort()).toEqual(['difficulty', 'id', 'options', 'rad'])
+    for (const q of pagaende.fragor) expect(Object.keys(q).sort()).toEqual(['difficulty', 'form', 'id', 'options', 'rad', 'v6'])
     const klar = F.serieInnehall({ id: SESSION, test_type: 'figurserier-expert', meta: F.SERIE_META, completed_at: '2026-10-12T10:00:00Z' })
     expect(klar.genomgang).toHaveLength(15)
     for (const [i, g] of klar.genomgang!.entries()) {
       expect(g.options).toEqual(klar.fragor[i].options)
-      expect(g.misstag[g.rattVisat]).toBe('')
+      expect(g.misstag[g.rattVisat] || '').toBe('')
     }
   })
 
@@ -59,7 +59,7 @@ describe('figurseriernas frågor', () => {
     })
     expect(svar.filter((s) => s.correct)).toHaveLength(10)
     expect(F.rattaSerieSvar(svar)).toBe(10)
-    expect(F.bedomSerieSvar(F.hittaSerieFraga(svar[0].q_id)!, SESSION, true, 6)).toBeNull()
+    expect(F.bedomSerieSvar(F.hittaSerieFraga(svar[0].q_id)!, SESSION, true, 99)).toBeNull()
   })
 
   it('en matrisfråga finns inte i figurseriernas pool', async () => {

@@ -123,7 +123,9 @@ export function seddaFigurTestTyper(): string[] {
 /** Frågorna en session visade. Ren, för tester. */
 export function figurerForSession(rad: SeddRad): string[] {
   const t = rad.test_type ?? '';
-  if ((FIGUR_KLASSISKA as readonly string[]).includes(t)) {
+  // Från bankversion 6 sparar även nivåtestet sitt urval.
+  const sparat = Array.isArray((rad.meta as { fragor?: unknown } | null)?.fragor);
+  if (!sparat && (FIGUR_KLASSISKA as readonly string[]).includes(t)) {
     const niva = t.slice('figurserier-'.length) as 'grund' | 'avancerad' | 'expert';
     return valjFigurserier(niva, rad.id, FIGUR_PER_SESSION, serieVersion(rad.meta)).map((q) => q.id);
   }
@@ -144,6 +146,19 @@ export function seddaFigurerUrRader(rader: readonly SeddRad[]): Map<string, Dag>
     }
   }
   return ut;
+}
+
+/** Läser hennes senaste 300 sessioner med figurserier. */
+export async function lasSeddaFigurer(admin: Klient, userId: string): Promise<Map<string, Dag>> {
+  const { data, error } = await admin
+    .from('logic_test_v4_sessions')
+    .select('id, test_type, meta, created_at')
+    .eq('user_id', userId)
+    .in('test_type', seddaFigurTestTyper())
+    .order('created_at', { ascending: false })
+    .limit(300);
+  if (error) throw error;
+  return seddaFigurerUrRader((data ?? []) as SeddRad[]);
 }
 
 /* ------------------------------ Deduktivt ------------------------------- */

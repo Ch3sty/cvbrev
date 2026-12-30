@@ -9,11 +9,12 @@ import EmptyState from '@/components/shell/EmptyState';
 import NumericalTable from '@/components/tests/numerical-shared/NumericalTable';
 import MatrixQuestionReview from '@/components/tests/shared/reviews/MatrixQuestionReview';
 import FigurserieReview from '@/components/tests/serie/FigurserieReview';
+import Figurfraga6 from '@/components/tests/serie/Figurfraga6';
 import { DeduktivGenomgang } from '@/components/tests/deduktiv/DeduktivReview';
 import { SpatialUppgift, Steg2Genomgang } from '@/components/tests/steg2/Uppgifter';
 import { ALLA_MATRISFRAGOR } from '@/lib/logicTestV7/selectQuestions.v7';
 import { genomgaFraga } from '@/lib/logicTestV7/visning';
-import { genomgaSerie, hittaFigurFraga } from '@/lib/figurserierV1/fragor.server';
+import { genomgaFigur, genomgaSerie, hittaFigurFraga } from '@/lib/figurserierV1/fragor.server';
 import type { GenomgangSerie } from '@/lib/figurserierV1/types';
 import { genomgaDeduktiv, hittaDeduktivFraga } from '@/lib/deduktivV1/fragor.server';
 import { genomgaTalserie, hittaTalserie } from '@/lib/talserierV1/fragor.server';
@@ -34,6 +35,7 @@ export default function FragaInnehall({ kind, id }: { kind: VisaKind; id: string
   if (kind === 'figurserie') {
     const q = hittaFigurFraga(id);
     if (!q) return <EmptyState bare title="Frågan finns inte i banken." />;
+    if (q.fraga6) return <Figurfraga6 q={genomgaFigur(q, 'admin')} />;
     // Bryter mönstret har figurerna i raden som alternativ, inte i options.
     const g: GenomgangSerie =
       q.form === 'bryter'

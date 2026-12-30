@@ -78,7 +78,7 @@ export default function OvningSvar({ uppgiftId, ratt, form, slug, fel, tva, tvaF
         b.setAttribute('aria-pressed', j === i ? 'true' : 'false')
         b.setAttribute('aria-disabled', 'true')
         if (b.getAttribute('aria-label')) {
-          b.setAttribute('aria-label', `Alternativ ${BOKSTAV(j)}${t === 'ratt' ? ', rätt svar' : ''}${j === i ? ', ditt svar' : ''}`)
+          b.setAttribute('aria-label', `${form === 'udda' ? `Figur ${j + 1}` : `Alternativ ${BOKSTAV(j)}`}${t === 'ratt' ? ', rätt svar' : ''}${j === i ? ', ditt svar' : ''}`)
         }
         b.querySelector('.sess-tangent')?.setAttribute('data-tangent', t === 'dampad' ? 'neutral' : t)
       })
@@ -146,7 +146,7 @@ export default function OvningSvar({ uppgiftId, ratt, form, slug, fel, tva, tvaF
     }
   }, [uppgiftId, ratt, form, slug, facitPar])
 
-  const etikett = (i: number) => (form === 'pastaende' ? `${BOKSTAV(i)}, ${TRE[i] ?? ''}` : BOKSTAV(i))
+  const etikett = (i: number) => (form === 'udda' ? `figur ${i + 1}` : form === 'pastaende' ? `${BOKSTAV(i)}, ${TRE[i] ?? ''}` : BOKSTAV(i))
   const rattSvar = valt !== null && (facitPar ? par.join() === facitPar : valt === ratt)
   const varfor = valt === null || rattSvar ? null : facitPar ? tvaFel?.[par.join()] : fel?.[valt]
 

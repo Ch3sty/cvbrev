@@ -1,8 +1,8 @@
 // src/lib/tester/pass-figur.ts
 // =============================================================================
 // Figurpasset (beställning omgång 3, A3): den tredje passraden under dagens
-// pass, bredvid textpasset och sifferpasset. Fyra figurserier, tre härnäst
-// och en bryter mönstret, regeln förklarad efter varje svar. Inte i
+// pass, bredvid textpasset och sifferpasset. Fyra figurserier, två härnäst,
+// en med lucka, ihop eller bygg och en där en figur inte hör dit (urval6.ts), regeln förklarad efter varje svar. Inte i
 // Nivåkollen och inte på skalan: matrisnivån och kurvan läser aldrig passet.
 //
 // Typerna, konstanterna och urvalet här är rena och får importeras av
@@ -11,14 +11,13 @@
 
 import type { V7Cell } from '@/lib/logicTestV7/types.v7';
 import type { SerieFamilj } from '@/lib/figurserierV1/familjer';
+import type { Facit6, Visad6 } from '@/lib/figurserierV1/f6/rita';
 import type { SerieForm } from '@/lib/figurserierV1/types';
 import type { Dag } from '@/lib/traning/datum';
 import { arOsett, settInomFonstret, type Sedda } from './pass-urval';
 
 export const FIGURPASS_TEST_TYPE = 'figurserie-pass';
 export const FIGUR_ANTAL = 4;
-/** Härnäst per pass när bryter mönstret når golvet; annars alla fyra. */
-export const FIGUR_HARNAST = 3;
 /** Provets tid per uppgift (A3: tempot mot budgeten 45 s per uppgift). */
 export const FIGUR_BUDGET_PER_UPPGIFT_S = 45;
 export const FIGUR_KARENS_DAGAR = 30;
@@ -35,6 +34,7 @@ export interface FigurUppgift {
   form: SerieForm;
   rad: V7Cell[];
   options: V7Cell[];
+  v6?: Visad6;
 }
 
 export interface FigurAterkoppling {
@@ -46,6 +46,8 @@ export interface FigurAterkoppling {
   regel: string;
   misstag: string | null;
   familj: SerieFamilj;
+  /** Bankversion 6: lösningen steg för steg. */
+  data?: Facit6 | null;
 }
 
 export interface FigurTappad {
@@ -146,19 +148,4 @@ export function valjFigurer(
     });
   const ids = [...osedda, ...sett].slice(0, n).map((p) => p.id);
   return { ids, upprepad: ids.some((id) => settInomFonstret(id, sedda, idag)) };
-}
-
-/** Passets fyra: tre härnäst och en bryter sist, eller fyra härnäst under golvet. */
-export function valjFigurpass(args: {
-  harnast: readonly { id: string }[];
-  bryter: readonly { id: string }[];
-  sedda: Sedda;
-  idag: Dag;
-  seed: string;
-}): { ids: string[]; upprepad: boolean } {
-  const medBryter = args.bryter.length > 0;
-  const h = valjFigurer(args.harnast, medBryter ? FIGUR_HARNAST : FIGUR_ANTAL, args.sedda, args.idag, `${args.seed}:h`);
-  if (!medBryter) return h;
-  const b = valjFigurer(args.bryter, 1, args.sedda, args.idag, `${args.seed}:b`);
-  return { ids: [...h.ids, ...b.ids], upprepad: h.upprepad || b.upprepad };
 }

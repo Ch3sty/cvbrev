@@ -7,27 +7,66 @@
  */
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { valjFigurpass, valjFigurer, bastaFigurGrundProcent, FIGUR_HARNAST } from '../pass-figur'
-import { valjFragor, poolFor, harnastPool, bryterPool, allaFragor, serieVersion, BRYTER_GOLV, SERIE_VERSION } from '@/lib/figurserierV1/select'
+import { valjFigurer, bastaFigurGrundProcent } from '../pass-figur'
+import { valjFragor, poolFor, pool6, allaFragor, serieVersion, SERIE_VERSION } from '@/lib/figurserierV1/select'
+import { nivakoll6, nivatest6, ovningsprov6, pass6, friaProvet6 } from '@/lib/figurserierV1/urval6'
 import { rattaSerieSvar } from '@/lib/figurserierV1/fragor.server'
-import { valjFigurDelar, FIGUR_URVAL } from '@/lib/ovningsprov/motor.server'
+import { valjFigurDelar } from '@/lib/ovningsprov/motor.server'
 import { ovningsformat, provradTexter } from '@/lib/ovningsprov/format'
 import { featureForTestType } from '@/lib/tests/sessionGate'
 import { visaFigurpass } from '@/lib/traning/hemvy'
 
 const IDAG = '2026-10-12'
+const per = new Map(allaFragor().map((q) => [q.id, q]))
+const format = (id: string) => per.get(id)!.fraga6!.format
 const pool = (prefix: string, n: number) => Array.from({ length: n }, (_, i) => ({ id: `${prefix}-${i}` }))
 
 describe('figurpassets urval', () => {
-  it('tre härnäst och en bryter sist; fyra härnäst när bryter saknas', () => {
-    const a = valjFigurpass({ harnast: pool('h', 20), bryter: pool('b', 14), sedda: new Map(), idag: IDAG, seed: 's' })
-    expect(a.ids).toHaveLength(4)
-    expect(a.ids.slice(0, FIGUR_HARNAST).every((id) => id.startsWith('h-'))).toBe(true)
-    expect(a.ids[3].startsWith('b-')).toBe(true)
-    expect(a.upprepad).toBe(false)
-    const b = valjFigurpass({ harnast: pool('h', 20), bryter: [], sedda: new Map(), idag: IDAG, seed: 's' })
-    expect(b.ids.every((id) => id.startsWith('h-'))).toBe(true)
-    expect(b.ids).toHaveLength(4)
+  it('två härnäst, en med lucka, ihop eller bygg, och en där en figur inte hör dit', () => {
+    for (const n of ['grund', 'avancerad', 'expert'] as const)
+      for (let s = 0; s < 40; s++) {
+        const a = pass6(pool6(n), `s${s}`)
+        expect(a.upprepad).toBe(false)
+        const f = a.ids.map(format)
+        expect(f.slice(0, 2)).toEqual(['nast', 'nast'])
+        expect(['saknas', 'ihop', 'bygg']).toContain(f[2])
+        expect(['bryter', 'klass']).toContain(f[3])
+        expect(a.ids).toHaveLength(4)
+      }
+  })
+
+  it('frågor som liknar varandra hamnar aldrig i samma test', () => {
+    const p = (n: 'grund' | 'avancerad' | 'expert') => pool6(n)
+    for (let s = 0; s < 40; s++) {
+      for (const ids of [nivatest6(pool6('avancerad'), 15, `s${s}`).map((q) => q.id), nivakoll6(p, `s${s}`).ids, ovningsprov6(p, `s${s}`), friaProvet6(p, `s${s}`).map((x) => x.id)]) {
+        const g = ids.map((id) => per.get(id)!.fraga6!.g).filter((x) => x !== undefined)
+        expect(new Set(g).size).toBe(g.length)
+        expect(new Set(ids).size).toBe(ids.length)
+      }
+    }
+  })
+
+  it('nivåtestet: femton frågor med alla vanliga former, lättast först', () => {
+    for (const n of ['grund', 'avancerad', 'expert'] as const)
+      for (let s = 0; s < 40; s++) {
+        const v = nivatest6(pool6(n), 15, `s${s}`)
+        expect(v).toHaveLength(15)
+        const f = v.map((q) => q.fraga6!.format)
+        for (const m of ['nast', 'saknas', 'ihop', 'bryter', 'bygg'] as const) expect(f).toContain(m)
+        for (let i = 1; i < v.length; i++) expect(v[i].p_prior).toBeLessThanOrEqual(v[i - 1].p_prior)
+      }
+  })
+
+  it('tre nivåtest i rad ger bara nya frågor', () => {
+    for (const n of ['grund', 'avancerad', 'expert'] as const) {
+      const sedda = new Map<string, string>()
+      for (let k = 0; k < 3; k++) {
+        const v = nivatest6(pool6(n), 15, `r${k}`, { sedda, idag: IDAG })
+        expect(v).toHaveLength(15)
+        expect(v.some((q) => sedda.has(q.id))).toBe(false)
+        for (const q of v) sedda.set(q.id, IDAG)
+      }
+    }
   })
 
   it('karensen: sedda inom en vecka väljs sist; sedda inom 30 dagar markerar passet upprepat (räknas inte i nivån)', () => {
@@ -51,12 +90,13 @@ describe('figurpassets urval', () => {
 })
 
 describe('bankerna efter omgång 3', () => {
-  it('bryter når golvet på båda nivåerna; härnäst i pass är nivåtestets bank, parti 3, parti 4, parti 5 och parti 2', () => {
-    expect(bryterPool('grund').length).toBeGreaterThanOrEqual(BRYTER_GOLV)
-    expect(bryterPool('avancerad').length).toBeGreaterThanOrEqual(BRYTER_GOLV)
-    expect(harnastPool('grund').length).toBe(128)
-    expect(harnastPool('avancerad').length).toBe(160)
-    expect(harnastPool('expert').length).toBe(122)
+  it('version 6 har 900 frågor och ingen fråga ur de gamla versionerna', () => {
+    expect((['grund', 'avancerad', 'expert'] as const).reduce((s, n) => s + pool6(n).length, 0)).toBe(900)
+    for (const n of ['grund', 'avancerad', 'expert'] as const) {
+      expect(pool6(n).every((q) => q.id.startsWith('fs6-') && q.fraga6)).toBe(true)
+      expect(poolFor(n, SERIE_VERSION).map((q) => q.id)).toEqual(pool6(n).map((q) => q.id))
+      for (const v of [1, 2, 3, 4, 5] as const) expect(poolFor(n, v).some((q) => q.fraga6)).toBe(false)
+    }
   })
 
   it('klassiska urvalet per sessions-id är oförändrat i grund och avancerad; de pensionerade väljs aldrig i version 2', () => {
@@ -71,7 +111,7 @@ describe('bankerna efter omgång 3', () => {
     const bank = JSON.parse(readFileSync('src/lib/figurserierV1/bankExpert.json', 'utf8'))
     expect(poolFor('expert', 1)).toHaveLength(bank.length)
     expect(poolFor('expert', 2)).toHaveLength(bank.length - 2)
-    expect(SERIE_VERSION).toBe(5)
+    expect(SERIE_VERSION).toBe(6)
     // Version 3 (2026-11-19): parti 3 läggs till, version 1 och 2 är oförändrade.
     // Version 4 (2026-11-19, omgång 2): parti 4 läggs till, version 1 till 3 är oförändrade.
     for (const n of ['grund', 'avancerad', 'expert'] as const) {
@@ -114,9 +154,10 @@ describe('figurseriernas övningsprov', () => {
     const ids = valjFigurDelar('seed-1')
     expect(ids).toHaveLength(20)
     expect(new Set(ids).size).toBe(20)
-    const niva = (id: string) => (id.includes('-g-') ? 'g' : id.includes('-a-') ? 'a' : 'e')
-    expect(ids.map(niva).join('')).toBe('g'.repeat(6) + 'a'.repeat(10) + 'e'.repeat(4))
-    expect(ids.filter((id) => id.startsWith('fsb-'))).toHaveLength(FIGUR_URVAL.medBryter.bryter.grund + FIGUR_URVAL.medBryter.bryter.avancerad)
+    expect(ids.map((id) => per.get(id)!.niva[0]).join('')).toBe('g'.repeat(6) + 'a'.repeat(10) + 'e'.repeat(4))
+    expect(ids.filter((id) => ['bryter', 'klass'].includes(format(id)))).toHaveLength(10)
+    // Bygg själv finns bara i träningen och nivåtestet, aldrig på tid.
+    expect(ids.some((id) => format(id) === 'bygg')).toBe(false)
     expect(valjFigurDelar('seed-1')).toEqual(ids)
   })
 

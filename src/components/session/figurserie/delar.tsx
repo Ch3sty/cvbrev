@@ -4,7 +4,13 @@
 // tempostapeln mot provets tid. Samma i alla fyra lägen.
 
 import { SerieMiniatyr } from '@/components/tests/serie/FigurserieRad'
+import type { Facit6 } from '@/lib/figurserierV1/f6/rita'
+import type { RamFacit } from '../typ'
 import type { FigurserieU } from '../typer/Figurserie'
+
+/** Facit i ramens form. Bankversion 6 visar regeln steg för steg i uppgiften, så då står den inte en gång till i domen. */
+export const figurFacit = (ratt: number, correct: boolean, regel: string | null, misstag: string | null, data?: Facit6 | null): RamFacit =>
+  data ? { ratt, correct, regel: null, misstag, data } : { ratt, correct, regel, misstag }
 
 /** Upp till sex missar som små remsor; tre på mobil. */
 export function Miniatyrer({ poster }: { poster: { u: FigurserieU; ratt: number | null }[] }) {
@@ -13,7 +19,7 @@ export function Miniatyrer({ poster }: { poster: { u: FigurserieU; ratt: number 
     <ul className="flex flex-col items-start gap-2 lg:flex-row lg:flex-wrap lg:gap-3" aria-hidden="true" data-miniatyrer>
       {poster.slice(0, 6).map((p, i) => (
         <li key={p.u.nyckel} className={i >= 3 ? 'hidden lg:block' : undefined}>
-          <SerieMiniatyr rad={p.u.rad} form={p.u.form} ratt={p.u.form === 'bryter' ? p.ratt : null} fast />
+          <SerieMiniatyr rad={p.u.rad} form={p.u.form} lucka={p.u.v6?.lucka} ratt={p.u.form === 'bryter' ? p.ratt : null} fast />
         </li>
       ))}
     </ul>

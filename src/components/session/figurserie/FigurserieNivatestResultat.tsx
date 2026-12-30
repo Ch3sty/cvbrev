@@ -17,7 +17,7 @@ import Genomgang, { type GenomgangKalla, type GenomgangPost } from '../lagen/Gen
 import { FIGURSERIE, type FigurserieU } from '../typer/Figurserie'
 import { SESSION, type NivaNamn } from '../copy'
 import { tillFigurserieU } from './FigurserieNivatest'
-import { Miniatyrer } from './delar'
+import { figurFacit, Miniatyrer } from './delar'
 
 interface Svar {
   q_id?: string
@@ -56,7 +56,7 @@ export function nivatestPoster(serie: GenomgangSerie[], answers: unknown): Genom
     return {
       u: tillFigurserieU(q),
       valt,
-      facit: { ratt: q.rattVisat, correct: valt === q.rattVisat, regel: q.rule, misstag: valt != null ? q.misstag[valt] || null : null },
+      facit: figurFacit(q.rattVisat, valt === q.rattVisat, q.rule, q.data ? (q.valtMisstag ?? null) : valt != null ? q.misstag[valt] || null : null, q.data),
       tid_s: typeof a?.time_spent === 'number' ? a.time_spent : null,
     }
   })

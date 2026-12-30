@@ -152,14 +152,14 @@ describe('trappan: steg och nål', () => {
   it('grundnivåtestet: tre steg med regelorden, "nästa" när grunden sitter, ingen båge annars', () => {
     const sitter = trappGeometri({ lage: 'nivatest', ratt: 7, antal: 8, sitter: true, regler: regelord('figurserie'), idPrefix: 'a' })
     expect(sitter.stegAntal).toBe(3)
-    expect(sitter.etiketter.map((e) => `${e.namn} ${e.spann}`)).toEqual(['Grund en regel', 'Avancerad två regler', 'Expert tre regler'])
+    expect(sitter.etiketter.map((e) => `${e.namn} ${e.spann}`)).toEqual(['Grund enkla regler', 'Avancerad oftast två regler', 'Expert två eller tre regler'])
     expect(sitter.tal).toMatchObject({ text: '7 av 8', storlek: 26 })
     expect(sitter.tal.x - 70).toBeGreaterThanOrEqual(0)
     expect(sitter.bage?.text).toBe('nästa')
-    expect(sitter.aria).toBe('Trappa i tre nivåer. Du klarade grundnivån, en regel, med 7 av 8 rätt. Nästa är avancerad nivå, två regler, provets nivå. Överst expertnivå, tre regler.')
+    expect(sitter.aria).toBe('Trappa i tre nivåer. Du klarade grundnivån, enkla regler, med 7 av 8 rätt. Nästa är avancerad nivå, oftast två regler, provets nivå. Överst expertnivå, två eller tre regler.')
     const inte = trappGeometri({ lage: 'nivatest', ratt: 5, antal: 8, sitter: false, regler: regelord('figurserie'), idPrefix: 'a' })
     expect(inte.bage).toBeNull()
-    expect(inte.aria).toBe('Trappa i tre nivåer. Du har 5 av 8 rätt på grundnivån, en regel. Nästa är avancerad nivå, två regler, provets nivå. Överst expertnivå, tre regler.')
+    expect(inte.aria).toBe('Trappa i tre nivåer. Du har 5 av 8 rätt på grundnivån, enkla regler. Nästa är avancerad nivå, oftast två regler, provets nivå. Överst expertnivå, två eller tre regler.')
   })
 
   it('grundnivåtestet i verbal: två steg och viewBox 236 bred', () => {

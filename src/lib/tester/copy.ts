@@ -14,7 +14,7 @@ import { ordTal, versal } from './resultat'
 /** Testets fråga på lyftkortet, samma som testkorten på Alla tester. */
 export const TESTETS_FRAGA: Record<Exclude<TestKind, 'personlighet'>, string> = {
   matris: 'Vilken figur kommer härnäst?',
-  figurserie: 'Vilken figur kommer härnäst i raden?',
+  figurserie: 'Vilken figur saknas i raden?',
   deduktiv: 'Vad måste gälla när alla villkor gäller?',
   talserie: 'Vilka tal kommer härnäst?',
   spatial: 'Vrida, vika och se i tre dimensioner',

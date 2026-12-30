@@ -1,0 +1,15 @@
+[
+{"id":"figurer-u1","format":"nast","varld":"vrid","val":{"form":"pil"},"delar":[{"k":"g","r":["steg",-1],"s":0},{"k":"f","r":["fast"],"s":1}],"n":6,"lucka":5,"svar":1,"alt":[[5,1],[3,1],[2,1],[4,1],[3,0],[5,0]]},
+{"id":"figurer-u2","format":"nast","varld":"sol","val":{"former":["cirkel"]},"delar":[{"k":"n","r":["steg",1],"s":3},{"k":"f","r":["fast"],"s":0},{"k":"l","r":["fast"],"s":1}],"n":6,"lucka":5,"svar":3,"alt":[[7,0,1],[8,1,1],[6,0,1],[8,0,1],[8,0,0],[7,0,0]]},
+{"id":"figurer-u3","format":"nast","varld":"brade","val":{"N":4,"former":["cirkel"],"mitt":"kvadrat"},"delar":[{"k":"p0","r":["vaxa",1,1],"s":0},{"k":"m","r":["fast"],"s":1}],"n":6,"lucka":5,"svar":0,"alt":[[3,1],[2,1],[11,1],[4,1],[3,0],[2,0]]},
+{"id":"figurer-u4","format":"nast","varld":"vrid","val":{"form":"pil"},"delar":[{"k":"g","r":["steg",3],"s":5},{"k":"f","r":["period",[1,0]],"s":1}],"n":6,"lucka":5,"svar":4,"alt":[[2,0],[4,1],[1,0],[2,1],[4,0],[1,1]]},
+{"id":"figurer-u5","format":"saknas","varld":"tarta","val":{"N":8},"delar":[{"k":"a","r":["tva",-3,3],"s":1,"s2":4},{"k":"m","r":["fast"],"s":1}],"n":8,"lucka":5,"svar":2,"alt":[[0,1],[3,1],[2,1],[2,0],[5,1],[0,0]]},
+{"id":"figurer-u6","format":"saknas","varld":"trio","val":{"former":["triangel","cirkel","kvadrat"]},"delar":[{"k":"o","r":["byte",[[0,1],[1,2]]],"s":0},{"k":"x","r":["fast"],"s":0}],"n":7,"lucka":3,"svar":2,"alt":[[1,0],[4,0],[5,0],[2,1],[3,0],[0,0]]},
+{"id":"figurer-u7","format":"ihop","varld":"rutor","val":{},"op":"M","delar":[{"k":"m","r":["ihop"]}],"n":6,"lucka":5,"svar":1,"mang":[151,26,133,457,152,321],"alt":[[337],[321],[473],[136],[320],[329]]},
+{"id":"logik-u4","format":"nast","varld":"tarta","val":{"N":8},"delar":[{"k":"n","r":["steg",1],"s":1},{"k":"m","r":["fast"],"s":1}],"n":6,"lucka":5,"svar":0,"alt":[[6,1],[7,1],[5,1],[6,0],[4,1],[7,0]]},
+{"id":"logik-u5","format":"nast","varld":"vrid","val":{"form":"pil"},"delar":[{"k":"g","r":["steg",-1],"s":2},{"k":"f","r":["period",[0,1]],"s":0}],"n":6,"lucka":5,"svar":2,"alt":[[4,1],[5,0],[5,1],[6,1],[4,0],[6,0]]},
+{"id":"logik-u6","format":"nast","varld":"brade","val":{"N":4,"former":["cirkel"],"mitt":"kvadrat"},"delar":[{"k":"p0","r":["vaxa",1,1],"s":5},{"k":"m","r":["period",[1,0]],"s":1}],"n":6,"lucka":5,"svar":3,"alt":[[4,0],[8,1],[2,0],[8,0],[7,0],[4,1]]},
+{"id":"hubb-u1","format":"nast","varld":"vrid","val":{"form":"flagga"},"delar":[{"k":"g","r":["steg",1],"s":7},{"k":"f","r":["period",[0,1]],"s":0}],"n":6,"lucka":5,"svar":1,"alt":[[4,0],[4,1],[5,1],[5,0],[3,1],[3,0]]},
+{"id":"aon-u1","format":"klass","varld":"antal","val":{"delat":1,"former":["cirkel","kvadrat","triangel"]},"rel":"halften","c":0,"delar":[{"k":"n","r":["fri"]},{"k":"b","r":["fri"]},{"k":"o","r":["fri"]}],"n":9,"rad":[[6,3,0],[2,1,1],[4,2,2],[8,4,1],[6,3,2],[6,2,0],[2,1,0],[4,2,1],[8,4,0]],"svar":5},
+{"id":"induktiv-u1","format":"nast","varld":"sicksack","val":{"af":["cirkel","kvadrat"],"bf":["triangel"]},"delar":[{"k":"n","r":["steg",1],"s":2},{"k":"a","r":["period",[0,1]],"s":0},{"k":"b","r":["fast"],"s":0}],"n":6,"lucka":5,"svar":2,"alt":[[6,1,0],[7,0,0],[7,1,0],[6,0,0],[5,1,0],[5,0,0]]}
+]

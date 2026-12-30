@@ -23,7 +23,7 @@ export function visaKind(testKind: unknown, qId: string): VisaKind {
   if (qId.startsWith('ts-')) return 'talserie';
   if (qId.startsWith('sp-')) return 'spatial';
   if (qId.startsWith('of-')) return 'ordforrad';
-  if (/^fsb?-/.test(qId)) return 'figurserie';
+  if (/^fs(b|6)?-/.test(qId)) return 'figurserie';
   const fran = kindForId(qId);
   if (fran !== 'matris') return fran;
   return arTestKind(testKind) ? testKind : 'matris';

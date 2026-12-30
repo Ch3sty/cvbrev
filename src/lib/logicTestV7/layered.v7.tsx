@@ -16,6 +16,7 @@ import type { V7Cell } from './types.v7';
 import type { MatrisFamilj } from './familjer';
 import { LuckaFigurV7, SvgCellV7 } from './renderers.v7';
 import { rita8 } from './m8/ritare';
+import { ritaFs6 } from '@/lib/figurserierV1/f6/rita';
 import type { M8Steg } from './m8/regler.server';
 
 // En cell kan vara EN primitiv (som idag) ELLER en stack av primitiver.
@@ -101,6 +102,15 @@ export const FigurV7: React.FC<{ cell: LayeredCell; className?: string; visa?: s
     aria-hidden="true"
     focusable="false"
     dangerouslySetInnerHTML={{ __html: rita8(cell.v, cell.c, visa) }}
+  />
+) : !isStack(cell) && cell.kind === 'fs6' ? (
+  <svg
+    viewBox="0 0 100 100"
+    className={`block h-full w-full ${className ?? ''}`}
+    data-fs6=""
+    aria-hidden="true"
+    focusable="false"
+    dangerouslySetInnerHTML={{ __html: ritaFs6(cell) }}
   />
 ) : (
   <svg

@@ -23,7 +23,6 @@
 import { cn } from '@/lib/utils'
 import { FigurV7, LuckaV7, type LayeredCell } from '@/lib/logicTestV7/layered.v7'
 import matriser from '@/lib/artikelfigurer/matriser.json'
-import serier from '@/lib/artikelfigurer/serier.json'
 import analogier from '@/lib/artikelfigurer/analogier.json'
 // De lösta matriserna i testartiklarna, i testens ritning och med regelsteg (2026-12-30).
 import { MATRISER8 } from '@/lib/artikelfigurer/matriser8.server'
@@ -60,7 +59,7 @@ function tillUppgift(q: Rad): Uppgift {
 }
 
 const UPPGIFTER = new Map<string, Uppgift>(
-  ([...matriser, ...analogier, ...serier] as unknown as Rad[]).map((q) => [q.id, tillUppgift(q)])
+  ([...matriser, ...analogier] as unknown as Rad[]).map((q) => [q.id, tillUppgift(q)])
 )
 
 /**

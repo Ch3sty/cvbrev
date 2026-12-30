@@ -34,10 +34,11 @@ import { visningstitel } from '@/lib/tester/titel';
 import { vnFacitData } from '@/lib/tester/pass-bank.server';
 import type { VnFacitData } from '@/lib/tester/pass-typer';
 import { lasSeddaUnderlag, seddaFigurerUrRader, seddaFigurTestTyper, type SeddRad } from '@/lib/tester/sedda.server';
-import { genomgaFigur, hittaFigurFraga, visaFigur, figurPermutation } from '@/lib/figurserierV1/fragor.server';
-import { bryterPool, harnastPool } from '@/lib/figurserierV1/select';
+import { genomgaFigur, hittaFigurFraga, visaFigur, figurMisstag, bedomFigur } from '@/lib/figurserierV1/fragor.server';
+import { pool6 } from '@/lib/figurserierV1/select';
+import { ovningsprov6 } from '@/lib/figurserierV1/urval6';
 import { serieFamiljNamn } from '@/lib/figurserierV1/familjer';
-import { tillOriginal } from '@/lib/logicTestV7/blanda';
+import {  } from '@/lib/logicTestV7/blanda';
 import { genomgaDeduktiv, hittaDeduktivFraga, visaDeduktiv } from '@/lib/deduktivV1/fragor.server';
 import { DEDUKTIV_VERSION, poolFor as deduktivPool } from '@/lib/deduktivV1/select';
 import { deduktivFamiljNamn } from '@/lib/deduktivV1/familjer';
@@ -170,29 +171,13 @@ export function valjDelar(typ: OvningsTyp, seed: string, sedda: ReadonlySet<stri
 }
 
 /**
- * Figurseriernas 20 (beställning omgång 3, A4): räknat över hela provet 6
- * grund, 10 avancerad och 4 expert, hälften bryter mönstret när bryterbanken
- * når golvet (härnäst 2 + 4 + 4, bryter 4 + 6), annars 20 härnäst. Fast
- * ordning, de svåraste sist; inom en nivå blandas formerna seedat. Det hon
- * haft (klassiska test, figurpass, övningsprov) väljs sist.
+ * Figurseriernas 20: 6 grund, 10 avancerad och 4 expert, hälften om den tomma
+ * rutan och hälften om figuren som inte hör dit (urval6.ts). De svåraste
+ * sist. Det hon har haft (nivåtest, pass, Nivåkollen, övningsprov) väljs sist.
  */
-export const FIGUR_URVAL = {
-  medBryter: { harnast: { grund: 2, avancerad: 4, expert: 4 }, bryter: { grund: 4, avancerad: 6 } },
-  utanBryter: { harnast: { grund: 6, avancerad: 10, expert: 4 }, bryter: { grund: 0, avancerad: 0 } },
-} as const;
-
 export function valjFigurDelar(seed: string, sedda: ReadonlySet<string> = new Set()): string[] {
-  const bryterFinns = bryterPool('grund').length > 0 && bryterPool('avancerad').length > 0;
-  const u = bryterFinns ? FIGUR_URVAL.medBryter : FIGUR_URVAL.utanBryter;
-  const niva = (n: 'grund' | 'avancerad') =>
-    blanda(
-      [
-        ...valj(harnastPool(n), u.harnast[n], `${seed}:${n}:h`, sedda),
-        ...(u.bryter[n] ? valj(bryterPool(n), u.bryter[n], `${seed}:${n}:b`, sedda) : []),
-      ],
-      `${seed}:${n}:ordning`
-    );
-  return [...niva('grund'), ...niva('avancerad'), ...valj(harnastPool('expert'), u.harnast.expert, `${seed}:expert`, sedda)].map((q) => q.id);
+  const dag = '2000-01-01' as Dag;
+  return ovningsprov6(pool6, seed, { sedda: new Map([...sedda].map((id) => [id, dag])), idag: dag });
 }
 
 /**
@@ -254,7 +239,7 @@ function klientDelar(typ: OvningsTyp, delar: readonly string[], seed: string): V
       .filter((q): q is NonNullable<typeof q> => !!q)
       .map((q) => {
         const v = visaFigur(q, seed);
-        return { id: q.id, form: v.form ?? 'harnast', rad: v.rad, options: v.options };
+        return { id: q.id, form: v.form ?? 'harnast', rad: v.rad, options: v.options, ...(v.v6 ? { v6: v.v6 } : {}) };
       });
   }
   if (typ === 'verbal') {
@@ -307,8 +292,7 @@ export function giltigtSvar(typ: OvningsTyp, p: Punkt, svar: unknown): svar is s
   }
   if (typ === 'figurer') {
     const q = hittaFigurFraga(p.del);
-    const n = q ? (q.form === 'bryter' ? q.rad.length : q.options.length) : 0;
-    return /^\d$/.test(svar) && Number(svar) < n;
+    return !!q && /^\d{1,8}$/.test(svar) && bedomFigur(q, '', Number(svar)) !== null;
   }
   if (typ === 'verbal') return (VERBALA_SVAR as readonly string[]).includes(svar);
   const q = NUM_PER_ID.get(p.del)?.questions.find((x) => x.id === p.punkt);
@@ -368,7 +352,7 @@ export function raknaResultat(args: {
     const dg = dq ? genomgaDeduktiv(dq, meta.seed ?? '', true) : null;
     const misstag =
       fq && s && !korrekt
-        ? fq.misstag[tillOriginal(figurPermutation(fq, meta.seed ?? ''), Number(s.svar))] || null
+        ? figurMisstag(fq, meta.seed ?? '', Number(s.svar))
         : dg && s && !korrekt
           ? dg.misstag[Number(s.svar)] || null
           : null;
@@ -380,6 +364,7 @@ export function raknaResultat(args: {
       forklaring: f.forklaring,
       tid_s: s?.tid ?? 0,
       ...(typ === 'figurer' || typ === 'deduktiv' ? { misstag } : {}),
+      ...(fq?.fraga6 ? { figurFacit: genomgaFigur(fq, meta.seed ?? '', s ? Number(s.svar) : null).data } : {}),
       ...(dg ? { losning: dg.losning, ledNamn: dg.ledNamn ?? null } : {}),
       ...(f.vnFacit ? { vnFacit: f.vnFacit } : {}),
       // Omgång 3 (steg 4): mönstrets namn per uppgift, aldrig ett id.

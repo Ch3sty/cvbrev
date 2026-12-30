@@ -47,12 +47,17 @@ const MATRIS_OVA: Readonly<Record<string, string>> = {
 
 const FIGURSERIE_OVA: Readonly<Record<string, string>> = {
   vridning: 'Öva på figurer som vrider sig',
-  vandring: 'Öva på pricken som flyttar sig',
-  antal: 'Öva på antal som ändras',
+  vandring: 'Öva på delar som flyttar sig',
+  antal: 'Öva på antal och storlek',
   fyllning: 'Öva på form och fyllning',
   vaxande: 'Öva på växande steg',
   vaxelvis: 'Öva på två serier varannan gång',
   flera: 'Öva på två saker som rör sig',
+  vaxlande: 'Öva på steg som växlar',
+  styr: 'Öva på delar som styr varandra',
+  byte: 'Öva på former som byter plats',
+  ihop: 'Öva på figurer som läggs ihop',
+  gemensamt: 'Öva på det gemensamma',
 };
 
 const DEDUKTIV_OVA: Readonly<Record<string, string>> = {

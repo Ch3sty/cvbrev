@@ -136,7 +136,7 @@ export const HJALP_RUTOR: Record<HjalpId, HjalpRutaText> = {
     id: 'B10',
     grupp: 'B',
     rubrik: 'Figurserier: vad är det?',
-    text: 'Du ser fem figurer i rad och en lucka sist. Figurerna följer en eller flera regler, som en vridning, ett antal som växer eller två serier som turas om, och du väljer figuren som kommer härnäst. I en del uppgifter är det tvärtom: sex figurer, ingen lucka, och du letar efter den som bryter mot regeln de andra fem följer. Där spelar ordningen ingen roll. Samma format som figurserierna i SHL Verify och Aon scales ix. Läs raden från vänster och sätt ord på regeln innan du tittar på alternativen.',
+    text: 'Du ser en rad figurer som följer en eller flera regler, till exempel en vridning eller ett antal som ökar. Oftast saknas en figur, sist eller mitt i raden, och du väljer den som passar. I en del uppgifter ser du nio figurer och trycker på den som inte hör dit. I andra läggs två figurer ihop till en tredje, eller så bygger du nästa figur själv med knappar. Frågan står alltid över uppgiften. Samma format som figurserierna i SHL Verify och Aon scales ix. Läs raden från vänster och sätt ord på regeln innan du tittar på alternativen.',
   },
 
   // Deduktiv slutledning (copy-omgang3.md 4.2).

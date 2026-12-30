@@ -52,7 +52,7 @@ export const KALLAS: Readonly<Record<TestTypId, string>> = {
 /** Testa dig-kortets tre nivårader per typ (skissens nivaer). */
 export const NIVA_RADER: Readonly<Record<TestTypId, Readonly<Record<Zon, string>>>> = {
   matris: { grund: 'Lär dig reglerna: en regel', avancerad: 'Provets normala nivå: två regler', expert: 'Svårare än de flesta prov: tre regler' },
-  figurserie: { grund: 'Lär dig reglerna: en regel', avancerad: 'Provets normala nivå: två regler', expert: 'Svårare än de flesta prov: tre regler' },
+  figurserie: { grund: 'Lär dig reglerna: en eller två åt gången', avancerad: 'Provets normala nivå: oftast två regler', expert: 'Svårare än de flesta prov: två eller tre regler' },
   deduktiv: { grund: 'Lär dig reglerna: tre villkor', avancerad: 'Provets normala nivå: fem villkor', expert: 'Svårare än de flesta prov: villkor i rörelse' },
   verbal: { grund: 'Lär dig reglerna: svaret står i texten', avancerad: 'Provets normala nivå: två ståndpunkter', expert: 'Svårare än de flesta prov: argument' },
   numerisk: { grund: 'Lär dig reglerna: läs av och räkna', avancerad: 'Provets normala nivå: flera räknesteg', expert: 'Svårare än de flesta prov: prognos, marginal' },

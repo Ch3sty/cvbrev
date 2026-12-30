@@ -61,9 +61,10 @@ export interface NumeriskDel {
  */
 export interface FigurDel {
   id: string;
-  form: 'harnast' | 'bryter';
+  form: import('@/lib/figurserierV1/types').SerieForm;
   rad: import('@/lib/logicTestV7/types.v7').V7Cell[];
   options: import('@/lib/logicTestV7/types.v7').V7Cell[];
+  v6?: import('@/lib/figurserierV1/f6/rita').Visad6;
 }
 
 /**
@@ -107,6 +108,8 @@ export interface Genomgangspunkt {
   tid_s: number;
   /** Figurserier och deduktivt: misstaget för hennes val, null när rätt eller obesvarad. */
   misstag?: string | null;
+  /** Figurserier i bankversion 6: lösningen steg för steg. */
+  figurFacit?: import('@/lib/figurserierV1/f6/rita').Facit6 | null;
   /** Deduktivt: lösningsgången och remsan efter avslutet. */
   losning?: import('@/lib/deduktivV1/types').DeduktivLosning | null;
   /** Deduktivt: kedjans namn på leden (omgång 3, steg 2b). */

@@ -68,6 +68,9 @@ function tidText(sek: number): string {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
+/** Svarets namn i Bygg själv, där användaren ställer in en egen figur. */
+export const BYGGD_FIGUR = 'din figur'
+
 export const SESSION = {
   /** Undertiteln: "Nivåtest, grundnivå", "Träna, avancerad nivå", "Nivåkollen". */
   undertitel: (lage: Lage, niva?: NivaNamn | null, format?: string | null): string => {
@@ -177,6 +180,8 @@ export const SESSION = {
     oppna: 'Öppna i genomgången',
     /** Radens svar: "A, rätt", "B, rätt C", "Obesvarad, rätt C", "Vet inte, rätt C". */
     radSvar: (valt: string | null, ratt: string, correct: boolean, vetInte = false): string =>
+      // Bygg själv (figurserier): svaret är en figur, inte en bokstav, så båda heter likadant.
+      ratt === BYGGD_FIGUR ? (valt == null ? (vetInte ? 'Vet inte' : 'Obesvarad') : `Din figur, ${correct ? 'rätt' : 'fel'}`) :
       valt == null ? `${vetInte ? 'Vet inte' : 'Obesvarad'}, rätt ${ratt}` : correct ? `${valt}, rätt` : `${valt}, rätt ${ratt}`,
     radLast: (correct: boolean) => (correct ? 'Rätt' : 'Fel'),
     las: 'Rätt svar och regeln',

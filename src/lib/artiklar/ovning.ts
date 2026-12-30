@@ -11,7 +11,7 @@ import { arProvTyp, provAntal, type ProvTyp } from '@/lib/tests/prov-typer'
 export const OVNING_PROV_ANKARE = 'prova'
 
 /** Kortets form. Figurtyperna läses ur datan, textformerna ur MDX. */
-export type OvningForm = 'matris' | 'analogi' | 'serie' | 'tal' | 'pastaende' | 'text'
+export type OvningForm = 'matris' | 'analogi' | 'serie' | 'udda' | 'tal' | 'pastaende' | 'text'
 
 /**
  * Bron står bara där provets typ är samma som uppgiftens (V7). På
@@ -22,6 +22,7 @@ const BRO_FOR: Record<OvningForm, readonly ProvTyp[]> = {
   matris: ['matris', 'spatial'],
   analogi: [],
   serie: ['figurserie'],
+  udda: ['figurserie'],
   tal: ['talserie'],
   pastaende: ['verbal'],
   text: [],

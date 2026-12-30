@@ -21,7 +21,8 @@
 
 import 'server-only'
 import { blandaSeedat, valjFigurer } from '@/lib/tester/pass-figur'
-import { harnastPool } from '@/lib/figurserierV1/select'
+import { pool6 } from '@/lib/figurserierV1/select'
+import { friaProvet6 } from '@/lib/figurserierV1/urval6'
 import { DEDUKTIV_VERSION, poolFor as deduktivPool } from '@/lib/deduktivV1/select'
 import { klientform, nycklarFor, passPool } from '@/lib/tester/pass-bank.server'
 import { bedom as bedomNivakoll, uppgiftFor } from '@/lib/nivakoll/motor.server'
@@ -97,6 +98,7 @@ export function lasSvar(answers: unknown): ProvSvar[] {
 /* ----------------------------------------------------------------- Urvalet */
 
 function figurUrval(kind: 'figurserie' | 'deduktiv', seed: string): ProvRef[] {
+  if (kind === 'figurserie') return friaProvet6(pool6, seed).map((q) => ({ k: kind, n: q.id, s: seed, v: q.niva }))
   const antal: [BankNiva, number][] = [
     ['grund', 2],
     ['avancerad', 2],
@@ -105,7 +107,7 @@ function figurUrval(kind: 'figurserie' | 'deduktiv', seed: string): ProvRef[] {
   const ut: ProvRef[] = []
   const tagna = new Set<string>()
   for (const [niva, n] of antal) {
-    const pool = kind === 'figurserie' ? harnastPool(niva) : deduktivPool(niva, DEDUKTIV_VERSION)
+    const pool = deduktivPool(niva, DEDUKTIV_VERSION)
     const val = valjFigurer(pool, n, TOM_SEDDA, IDAG, `${seed}:${niva}`, tagna)
     for (const id of val.ids) {
       tagna.add(id)

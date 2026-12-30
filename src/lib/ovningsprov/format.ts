@@ -102,7 +102,7 @@ export const ANMARKNING = {
   },
   /** Copy-omgang3 3.2. */
   figurer: {
-    aon: 'Aon scales ix blandar rader att fortsätta med figurer som bryter mönstret. Övningsprovet gör samma sak, hälften var.',
+    aon: 'Aon scales ix låter dig hitta figuren som bryter mönstret bland nio figurer. Övningsprovet har hälften sådana uppgifter och hälften där en figur saknas i raden.',
     shl: 'SHL Verify G+ blandar siffror, slutledning och figurer. Övningsprovet övar figurdelen.',
     matrigma: 'Assessio har inga figurserier. Får du bara Matrigma behöver du inte öva det här.',
     alva: 'Alva har inga figurserier. Får du bara Alva Logic behöver du inte öva det här.',

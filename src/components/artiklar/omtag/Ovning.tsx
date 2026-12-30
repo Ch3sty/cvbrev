@@ -17,6 +17,10 @@
  *   <Ovning id="ts-art-01">                 artikelns egen talserie ur talserier.json,
  *     med samma förklaring i tre steg som testerna (TalLosning)
  *
+ *   <Ovning id="figurer-u1">                artikelns egen figurserie ur figurer6.json,
+ *     ritad och förklarad som i testerna (FigurLosning). Hör inte ihop har figurerna
+ *     själva som svar, med nummer i stället för bokstav
+ *
  * Figuruppgifter (id i matriser8, matriser, serier eller analogier)
  * läser figur, alternativ och facit ur datan, aldrig ur MDX (V14).
  * Textuppgifter har facit i MDX-attributet ratt, som är datan där.
@@ -33,10 +37,13 @@ import { hamta, uttagen } from '@/components/artiklar/MatrisUppgift'
 import { MATRISER8 } from '@/lib/artikelfigurer/matriser8.server'
 import { artikelFacit, artikelTalserie, talserieFraga, talserieText, tvaAvFem } from '@/lib/artikelfigurer/talserier.server'
 import { m } from '@/lib/talserierV1/m6/rita'
+import { artikelFigur } from '@/lib/artikelfigurer/figurer6.server'
+import type { Facit6 as FigurFacit6 } from '@/lib/figurserierV1/f6/rita'
 import { broStar, broText, OVNING_PROV_ANKARE, VANTETEXT_SIDOR, type OvningForm } from '@/lib/artiklar/ovning'
 import OvningSvar from './OvningSvar'
 import OvningRegler from './OvningRegler'
 import TalLosning from './TalLosning'
+import FigurLosning from './FigurLosning'
 
 const BOKSTAV = (i: number) => String.fromCharCode(65 + i)
 
@@ -47,7 +54,7 @@ const dela = (s: string | undefined): string[] => (s ? s.split('|').map((x) => x
 
 /** En figuruppgift ur datan, oavsett ritare. */
 type Figurdata = {
-  form: 'matris' | 'analogi' | 'serie'
+  form: 'matris' | 'analogi' | 'serie' | 'udda'
   kolumner: number
   celler: ReactNode[]
   /** Index för luckan i cellerna. */
@@ -59,9 +66,31 @@ type Figurdata = {
   regler?: MatrisRegler
   /** Varför varje fel svar är fel, i svarens ordning. */
   fel?: string[]
+  /** Figurserierna: frågan, förklaringen steg för steg och + och = mellan figurerna. */
+  fraga?: string
+  hjalp?: string | null
+  facit6?: FigurFacit6
+  ihop?: boolean
 }
 
 function figurdata(id: string): Figurdata | null {
+  const f = artikelFigur(id)
+  if (f) {
+    return {
+      form: f.udda ? 'udda' : 'serie',
+      kolumner: f.celler.length,
+      celler: f.celler.map((c, i) => (c ? <FigurV7 key={i} cell={c} /> : null)),
+      lucka: f.celler.findIndex((c) => !c),
+      alternativ: f.alternativ.map((c, i) => <FigurV7 key={i} cell={c} />),
+      ratt: f.ratt,
+      beskrivning: f.beskrivning,
+      fel: f.fel,
+      fraga: f.fraga,
+      hjalp: f.hjalp,
+      facit6: f.facit,
+      ihop: f.ihop,
+    }
+  }
   let u: ReturnType<typeof hamta>
   try {
     u = hamta(id)
@@ -132,16 +161,19 @@ export function LosningSummary({ text = 'Visa lösning' }: { text?: string }) {
 /** Brädet: figurerna, talserien eller påståendet. */
 function Brade({ id, form, fig, serie, pastaende, facitText }: { id: string; form: OvningForm; fig: Figurdata | null; serie?: string; pastaende?: string; facitText?: string | string[] }) {
   if (fig) {
+    // Figurerna är svaren: de står bland alternativen.
+    if (!fig.celler.length) return null
+    const tecken = (i: number) => (fig.ihop ? ['+', '=', undefined][i % 3] : undefined)
     return (
-      <div className="sess-brade ov-brade" data-kol={form === 'serie' ? 'serie' : String(fig.kolumner)} data-matris-nyckel={fig.regler ? id : undefined} aria-hidden="true">
+      <div className="sess-brade ov-brade" data-kol={form === 'serie' ? 'serie' : String(fig.kolumner)} data-n={fig.facit6 ? fig.celler.length : undefined} data-ihop={fig.ihop ? '' : undefined} data-matris-nyckel={fig.regler ? id : undefined} aria-hidden="true">
         {fig.celler.map((c, i) =>
           i === fig.lucka ? (
-            <div key={i} className="sess-lucka ov-lucka">
+            <div key={i} className="sess-lucka ov-lucka" data-tecken={tecken(i)}>
               <span className="ov-fragetecken">?</span>
               <span className="ov-facit sess-fig-ruta">{fig.alternativ[fig.ratt]}</span>
             </div>
           ) : (
-            <div key={i} className="sess-brade-ruta sess-fig-ruta ov-ruta">
+            <div key={i} className="sess-brade-ruta sess-fig-ruta ov-ruta" data-tecken={tecken(i)}>
               {c}
             </div>
           )
@@ -188,7 +220,7 @@ function Brade({ id, form, fig, serie, pastaende, facitText }: { id: string; for
 
 /** Svarsalternativens utseende: figur, tal, tre fasta eller rader. */
 function altForm(form: OvningForm, texter: string[]): 'fig' | 'tal' | 'tre' | 'rad' {
-  if (form === 'matris' || form === 'analogi' || form === 'serie') return 'fig'
+  if (form === 'matris' || form === 'analogi' || form === 'serie' || form === 'udda') return 'fig'
   if (form === 'pastaende') return 'tre'
   if (texter.every((t) => t.length <= 10)) return 'tal'
   return 'rad'
@@ -232,9 +264,10 @@ export function Ovning(p: OvningProps & { figur?: Figurdata | null }) {
   const antal = fig ? fig.alternativ.length : texter.length
   if (!(ratt >= 0 && ratt < antal)) throw new Error(`Ovning: ${p.id} har inget giltigt facit`)
   const alt = egen ? 'tal' : altForm(form, texter)
-  const fraga = p.fraga ?? (fig ? FIGUR_FRAGA : egen ? talserieFraga(egen) : undefined)
+  const fraga = p.fraga ?? (fig ? (fig.fraga ?? FIGUR_FRAGA) : egen ? talserieFraga(egen) : undefined)
   const sida = form === 'matris' || form === 'analogi'
   const slug = p.slug ?? ''
+  const etikett = (i: number) => (form === 'udda' ? String(i + 1) : BOKSTAV(i))
   const bro = broStar(form, p.provovanfor) && (!egen || p.bro) ? p.provovanfor : null
 
   return (
@@ -243,7 +276,8 @@ export function Ovning(p: OvningProps & { figur?: Figurdata | null }) {
       <div className="ov-kropp" data-sida={sida ? '' : undefined}>
         <Brade id={p.id} form={form} fig={fig} serie={egen ? egen.rad.map((v) => (v === null ? '?' : m(v))).join(', ') : p.serie} pastaende={p.pastaende} facitText={egen ? egen.facit.map(m) : texter[ratt]} />
         {fraga ? <p className="ov-fraga">{fraga}</p> : null}
-        <div className={`ov-alt${alt === 'fig' ? ' sess-fig' : ''}${fig?.regler ? ' sess-alt-matris' : ''}`} data-alt={alt} data-n={antal} data-par={egen && !tva && egen.facit.length === 2 ? '' : undefined} role="group" aria-label="Svarsalternativ">
+        {fig?.hjalp ? <p className="ov-hjalp">{fig.hjalp}</p> : null}
+        <div className={`ov-alt${alt === 'fig' ? ' sess-fig' : ''}${fig?.regler || fig?.facit6 ? ' sess-alt-matris' : ''}`} data-alt={alt} data-n={antal} data-par={egen && !tva && egen.facit.length === 2 ? '' : undefined} role="group" aria-label="Svarsalternativ">
           {Array.from({ length: antal }, (_, i) => (
             <button
               key={i}
@@ -254,24 +288,25 @@ export function Ovning(p: OvningProps & { figur?: Figurdata | null }) {
               data-ratt={(tva ? tva.includes(i) : i === ratt) ? '' : undefined}
               data-tillstand="neutral"
               aria-pressed="false"
-              aria-label={alt === 'fig' ? `Alternativ ${BOKSTAV(i)}` : undefined}
+              aria-label={alt === 'fig' ? (form === 'udda' ? `Figur ${i + 1}` : `Alternativ ${BOKSTAV(i)}`) : undefined}
             >
               <span className="sess-tangent ov-tangent" data-tangent="neutral" aria-hidden={alt === 'fig' ? 'true' : undefined}>
-                {BOKSTAV(i)}
+                {etikett(i)}
                 {alt === 'fig' ? null : <span className="sr-only">. </span>}
               </span>
               {alt === 'fig' ? <span className="ov-fig">{fig!.alternativ[i]}</span> : <span className="ov-text">{texter[i]}</span>}
             </button>
           ))}
         </div>
-        <OvningSvar uppgiftId={p.id} ratt={ratt} form={form} slug={slug} fel={egen?.fel} tva={tva} tvaFel={tva ? tvaAvFem(egen!) : undefined} />
+        <OvningSvar uppgiftId={p.id} ratt={ratt} form={form} slug={slug} fel={egen?.fel ?? (fig?.facit6 ? fig.fel : undefined)} tva={tva} tvaFel={tva ? tvaAvFem(egen!) : undefined} />
         <details className="ov-losning" data-losning="">
           <LosningSummary />
           <div className="ov-los-kropp">
             {fig?.regler ? <OvningRegler nyckel={p.id} regler={fig.regler} slug={slug} /> : null}
             {facit ? <TalLosning g={facit} /> : null}
+            {fig?.facit6 ? <FigurLosning g={fig.facit6} /> : null}
             {p.children}
-            {fig?.fel?.some(Boolean) ? (
+            {form !== 'udda' && fig?.fel?.some(Boolean) ? (
               <>
                 <p>
                   <strong>Därför är de andra fel</strong>

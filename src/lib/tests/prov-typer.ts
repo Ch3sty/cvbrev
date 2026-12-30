@@ -119,7 +119,7 @@ export const PROV_COPY: Readonly<Record<NyProvTyp, ProvTypCopy>> = {
     kick: 'Figurserier, fem uppgifter',
     h1: 'Prova ett test i figurserier',
     ingressFet: 'En rad figurer som följer en regel.',
-    ingress: ' Du väljer figuren som kommer härnäst. Fem uppgifter, inget konto, ingen tidtagning.',
+    ingress: ' Du hittar figuren som saknas, och till sist figuren som bryter mönstret. Fem uppgifter, inget konto, ingen tidtagning.',
     fragaKick: 'Figurserier, provet',
     forklaring: 'regeln',
     nivakollMinuter: 7,

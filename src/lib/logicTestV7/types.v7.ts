@@ -222,6 +222,16 @@ export type M8Cell = {
   c: Record<string, any>;
 };
 
+/** Figurserierna i bankversion 6 (figurserierV1/f6): världen, dess inställningar, delarna och deras värden. */
+export type Fs6Cell = {
+  kind: 'fs6';
+  w: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  val: Record<string, any>;
+  k: string[];
+  s: number[];
+};
+
 export type V7Cell =
   | GlyphCell
   | OrbitalCell
@@ -240,7 +250,8 @@ export type V7Cell =
   | KlockaCell
   | GruppCell
   | StreckfigurCell
-  | M8Cell;
+  | M8Cell
+  | Fs6Cell;
 
 export type Question = {
   id: string;

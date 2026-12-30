@@ -20,21 +20,26 @@
  */
 
 import { FigurV7 } from '@/lib/logicTestV7/layered.v7'
+import type { Visad6 } from '@/lib/figurserierV1/f6/rita'
+import type { SerieForm } from '@/lib/figurserierV1/types'
 import type { V7Cell } from '@/lib/logicTestV7/types.v7'
 import { FIGUR_PASS_COPY } from '@/lib/tester/pass-copy'
 import { useRubrikTagg } from '@/components/tests/RubrikTagg'
 import { BOKSTAV, Pill, SvarRuta, Tangent, tillstandFor } from '../Svarskort'
 import type { RamUppgift, TypRitare, UppgiftProps } from '../typ'
 import { SerieMiniatyr } from '@/components/tests/serie/FigurserieRad'
+import Figurserie6Uppgift, { etikett6 } from './Figurserie6'
 import { BradeLucka } from './Matris'
 
 /** Etiketten på den figur som bryter mönstret, efter facit (skissen). */
 const BRYTER_ETIKETT = 'Bryter'
 
 export interface FigurserieU extends RamUppgift {
-  form: 'harnast' | 'bryter'
+  form: SerieForm
   rad: V7Cell[]
   options: V7Cell[]
+  /** Bankversion 6: frågan i ord, luckans plats och reglagen (Figurserie6.tsx). */
+  v6?: Visad6
 }
 
 /** Pilen mellan brickorna i tvåradsbrädet. */
@@ -149,7 +154,12 @@ function BryterBrade({ u, vald, facit, onValj, last }: Pick<UppgiftProps<Figurse
   )
 }
 
-export function FigurserieUppgift({ u, vald, facit, efterFel, onValj, last }: UppgiftProps<FigurserieU>) {
+export function FigurserieUppgift(p: UppgiftProps<FigurserieU>) {
+  return p.u.v6 ? <Figurserie6Uppgift key={p.u.nyckel} {...p} /> : <Aldre {...p} />
+}
+
+/** Frågorna före bankversion 6, i sessioner som redan har dem. */
+function Aldre({ u, vald, facit, efterFel, onValj, last }: UppgiftProps<FigurserieU>) {
   const bryter = u.form === 'bryter'
   // p i artiklarnas provruta (RubrikTagg, omgång 2 steg C), annars h2.
   const Rubrik = useRubrikTagg()
@@ -195,7 +205,8 @@ export const FIGURSERIE: TypRitare<FigurserieU> = {
   kind: 'figurserie',
   namn: 'Figurserier',
   form: 'remsa',
-  antalAlternativ: (u) => (u.form === 'bryter' ? u.rad.length : u.options.length),
+  antalAlternativ: (u) => (u.form === 'bygg' ? 0 : u.form === 'bryter' ? u.rad.length : u.options.length),
   Uppgift: FigurserieUppgift,
-  Miniatyr: ({ u }) => <SerieMiniatyr rad={u.rad} form={u.form} ratt={null} fast />,
+  Miniatyr: ({ u }) => <SerieMiniatyr rad={u.rad} form={u.form} lucka={u.v6?.lucka} ratt={null} fast />,
+  svarEtikett: (u, i) => (u.v6 ? etikett6(u.v6, i) : BOKSTAV(i)),
 }

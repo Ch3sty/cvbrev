@@ -6,6 +6,7 @@
 import 'server-only';
 import { BANK_FOR_RUTT, hittaFraga } from '@/lib/logicTestV7/fragor.server';
 import { hittaFigurFraga } from '@/lib/figurserierV1/fragor.server';
+import { byggMisstag } from '@/lib/figurserierV1/f6/tillSerie';
 import { hittaTalserie, talserieMisstag, talserieRegel } from '@/lib/talserierV1/fragor.server';
 import { arV6 } from '@/lib/talserierV1/select';
 import { m } from '@/lib/talserierV1/m6/rita';
@@ -48,6 +49,11 @@ function forklara(kind: StartKind, id: string, valt: number): Missad | null {
     }
     case 'figurserie': {
       const q = hittaFigurFraga(id);
+      // Bankversion 6: alla former går att visa som bild, och Bygg själv har inga alternativ att slå upp.
+      if (q?.fraga6) {
+        const misstag = q.form === 'bygg' ? byggMisstag(q.fraga6, valt) : q.misstag[valt];
+        return misstag ? { regel: q.rule, misstag, figur: { sort: 'figurserie', id } } : null;
+      }
       const b = med(q, q?.rule);
       return b && (q?.form === 'bryter' ? b : { ...b, figur: { sort: 'figurserie', id } });
     }

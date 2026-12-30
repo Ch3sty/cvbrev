@@ -1,9 +1,14 @@
 [
-  { "id": "vridning", "namn": "Figuren vrider sig", "kort": "Pilen, strecken eller sektorerna vrider sig lika mycket för varje steg." },
-  { "id": "vandring", "namn": "Pricken flyttar sig", "kort": "En prick eller en ruta flyttar sig steg för steg runt en bana eller kanten." },
-  { "id": "antal", "namn": "Antalet ändras", "kort": "Hur många streck, sektorer eller rutor som är med, och hur antalet ändras." },
-  { "id": "fyllning", "namn": "Form och fyllning byter", "kort": "Vilken form som har vilken fyllning, och i vilken ordning de byter." },
-  { "id": "vaxande", "namn": "Steget växer", "kort": "Rörelsen blir större för varje steg." },
-  { "id": "vaxelvis", "namn": "Två serier varannan gång", "kort": "Varannan figur följer en serie och varannan en annan. Luckan hör till en av dem." },
-  { "id": "flera", "namn": "Två saker rör sig", "kort": "Både det yttre och det inre i figuren betyder något." }
+  {"id":"vridning","namn":"Figuren vrider sig","kort":"Pilen, strecken eller en annan del vrider sig lika mycket för varje steg."},
+  {"id":"vandring","namn":"Något flyttar sig","kort":"En prick, en form eller en ruta flyttar sig lika långt för varje steg."},
+  {"id":"antal","namn":"Antal och storlek ändras","kort":"Hur många prickar, former eller streck som är med, eller hur stort något är."},
+  {"id":"fyllning","namn":"Form och fyllning byter","kort":"Vilken form eller fyllning en del har, och i vilken ordning den byter."},
+  {"id":"vaxande","namn":"Steget växer","kort":"Rörelsen eller ökningen blir större för varje steg."},
+  {"id":"vaxlande","namn":"Steget växlar","kort":"Stegen är olika och återkommer i samma ordning, eller vänder i ändarna."},
+  {"id":"vaxelvis","namn":"Två serier varannan gång","kort":"Varannan figur följer en serie och varannan en annan. Luckan hör till en av dem."},
+  {"id":"flera","namn":"Två saker rör sig","kort":"Både det yttre och det inre i figuren betyder något."},
+  {"id":"styr","namn":"En del styr en annan","kort":"Hur en del ser ut beror på var en annan del står."},
+  {"id":"byte","namn":"Former byter plats","kort":"Två former i taget byter plats med varandra."},
+  {"id":"ihop","namn":"Två figurer blir en tredje","kort":"Figurerna läggs ihop, och en regel säger vilka streck eller rutor som blir kvar."},
+  {"id":"gemensamt","namn":"Hitta det gemensamma","kort":"Åtta av nio figurer har något gemensamt, till exempel ett antal eller en riktning."}
 ]

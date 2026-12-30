@@ -6,7 +6,7 @@
 // med samma räkning (src/lib/traning/niva.ts, se kalibreringen i niva.ts här
 // bredvid), genomgången efteråt, och dagens pass väljs efter nivån.
 //
-// - Urval, fast och med det lättaste först: figurserier 3 + 3 + 3 (härnäst),
+// - Urval, fast och med det lättaste först: figurserier 3 + 3 + 3 (en av varje sort),
 //   deduktivt 2 + 2 + 2, verbalt och numeriskt en text eller ett underlag ur
 //   grund och ett ur avancerad (fyra uppgifter var; expert har ingen
 //   passform). Det hon haft de senaste 30 dagarna väljs sist.
@@ -32,8 +32,9 @@ import { matningsNiva } from '@/lib/traning/niva';
 import { beslutaTillgang } from '@/lib/traning/tillgang';
 import { lasBehorighet } from '@/lib/traning/motor.server';
 import type { FragaStatistik } from '@/lib/traning/svarighet';
-import { bedomFigur, genomgaFigur, hittaFigurFraga, visaFigur } from '@/lib/figurserierV1/fragor.server';
-import { harnastPool } from '@/lib/figurserierV1/select';
+import { bedomFigur, figurMisstag, genomgaFigur, hittaFigurFraga, visaFigur } from '@/lib/figurserierV1/fragor.server';
+import { pool6 } from '@/lib/figurserierV1/select';
+import { nivakoll6 } from '@/lib/figurserierV1/urval6';
 import { serieFamiljNamn } from '@/lib/figurserierV1/familjer';
 import { bedomDeduktivSvar, genomgaDeduktiv, hittaDeduktivFraga, visaDeduktiv } from '@/lib/deduktivV1/fragor.server';
 import { DEDUKTIV_VERSION, poolFor as deduktivPool } from '@/lib/deduktivV1/select';
@@ -156,10 +157,19 @@ export function valjNivakoll(kind: NivakollKind, sedda: Sedda, idag: Dag, seed: 
   const fragor: string[] = [];
   const upprepade: string[] = [];
   if (arSteg2NivakollKind(kind)) return valjSteg2Nivakoll(kind, sedda, idag, seed);
-  if (kind === 'figurserie' || kind === 'deduktiv') {
+  if (kind === 'figurserie') {
+    const val = nivakoll6(pool6, seed, { sedda, idag });
+    for (const id of val.ids) {
+      nivaer[id] = hittaFigurFraga(id)!.niva;
+      fragor.push(id);
+      if (settInomFonstret(id, sedda, idag)) upprepade.push(id);
+    }
+    return { fragor, nivaer, upprepade };
+  }
+  if (kind === 'deduktiv') {
     const antal = NIVAKOLL_URVAL[kind];
     for (const n of ['grund', 'avancerad', 'expert'] as const) {
-      const pool = kind === 'figurserie' ? harnastPool(n) : deduktivPool(n, DEDUKTIV_VERSION);
+      const pool = deduktivPool(n, DEDUKTIV_VERSION);
       const val = valjFigurer(pool, antal[n], sedda, idag, `${seed}:${n}`);
       for (const id of val.ids) {
         nivaer[id] = n;
@@ -207,7 +217,7 @@ export function uppgiftFor(kind: NivakollKind, nyckel: string, niva: BankNiva, s
     const q = hittaFigurFraga(nyckel);
     if (!q) return null;
     const v = visaFigur(q, sessionId);
-    return { kind, nyckel, niva, form: v.form ?? 'harnast', rad: v.rad, options: v.options };
+    return { kind, nyckel, niva, form: v.form ?? 'harnast', rad: v.rad, options: v.options, ...(v.v6 ? { v6: v.v6 } : {}) };
   }
   if (kind === 'deduktiv') {
     const q = hittaDeduktivFraga(nyckel);
@@ -231,11 +241,11 @@ export function bedom(kind: NivakollKind, u: NivakollUppgift, svar: string | nul
     if (!q) return null;
     const b = bedomFigur(q, sessionId, svar === null ? null : Number(svar));
     if (!b) return null;
-    const g = genomgaFigur(q, sessionId);
+    const g = genomgaFigur(q, sessionId, b.visat);
     return {
       selected: b.selected,
       correct: b.correct,
-      genomgang: { correct: b.correct, ratt: String(g.rattVisat), valt: svar, forklaring: q.rule, misstag: !b.correct && b.visat !== null ? g.misstag[b.visat] || null : null },
+      genomgang: { correct: b.correct, ratt: String(g.rattVisat), valt: svar, forklaring: q.rule, misstag: figurMisstag(q, sessionId, b.visat), ...(g.data ? { data: g.data } : {}) },
     };
   }
   if (kind === 'deduktiv') {
@@ -466,7 +476,9 @@ async function fyllSmakprov(admin: Klient, userId: string, rad: Rad, meta: Nivak
     if (!u) continue;
     let visat: string | null = null;
     if (u.kind === 'figurserie' || u.kind === 'deduktiv') {
-      for (let v = 0; v < u.options.length && visat === null; v++) {
+      // Bryter mönstret: figurerna i raden är svaren.
+      const antal = u.options.length || (u.kind === 'figurserie' ? u.rad.length : 0);
+      for (let v = 0; v < antal && visat === null; v++) {
         if (bedom(meta.test_kind, u, String(v), rad.id)?.selected === s.selected) visat = String(v);
       }
     } else {

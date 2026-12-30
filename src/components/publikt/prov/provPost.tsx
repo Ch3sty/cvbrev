@@ -114,7 +114,7 @@ export function franPublika(uppgifter: readonly PublikUppgift[], underlag: Recor
   for (const p of uppgifter) {
     if (p.kind === 'figurserie') {
       const d = p.data as Extract<NivakollUppgift, { kind: 'figurserie' }>
-      ut.push({ ritare: FIGURSERIE, u: { nyckel: p.nyckel, form: d.form, rad: d.rad as V7Cell[], options: d.options as V7Cell[] }, varde: (i) => String(i) })
+      ut.push({ ritare: FIGURSERIE, u: { nyckel: p.nyckel, form: d.form, rad: d.rad as V7Cell[], options: d.options as V7Cell[], v6: d.v6 }, varde: (i) => String(i) })
     } else if (p.kind === 'deduktiv') {
       const d = p.data as Extract<NivakollUppgift, { kind: 'deduktiv' }>
       ut.push({ ritare: DEDUKTIV, u: { nyckel: p.nyckel, intro: d.intro, villkor: d.villkor, fraga: d.fraga, options: d.options, platser: d.platser ?? null, struktur: d.struktur ?? null }, varde: (i) => String(i) })
@@ -164,9 +164,11 @@ export function genomgangPoster(uppgifter: readonly GenomgangUppgift[], underlag
       facit = {
         ratt: Number(g.genomgang.ratt),
         correct: g.genomgang.correct,
-        regel: g.kind === 'figurserie' ? g.genomgang.forklaring : null,
+        // Bankversion 6 visar regeln steg för steg i uppgiften (data).
+        regel: g.kind === 'figurserie' && !g.genomgang.data ? g.genomgang.forklaring : null,
         misstag: g.genomgang.misstag,
         detalj: g.kind === 'deduktiv' && g.genomgang.losning ? <Losningsgang losning={g.genomgang.losning} /> : null,
+        ...(g.kind === 'figurserie' && g.genomgang.data ? { data: g.genomgang.data } : {}),
         // Omgång 3 steg 2b: lösningen som typens data, så att villkorskortet fyller platserna och kedjan.
         ...(g.kind === 'deduktiv' && g.genomgang.losning ? { data: { ...g.genomgang.losning, ledNamn: g.genomgang.ledNamn ?? null } } : {}),
       }

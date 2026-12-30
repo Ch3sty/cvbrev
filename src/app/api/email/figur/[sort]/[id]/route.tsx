@@ -10,6 +10,7 @@ import type { ReactElement } from 'react'
 import { signeraFigur } from '@/lib/email/figurlank'
 import { unsubscribeSecret } from '@/lib/email/unsubscribe'
 import { BANK_FOR_RUTT, hittaFraga } from '@/lib/logicTestV7/fragor.server'
+import { cell, figurer } from '@/lib/figurserierV1/f6/genomgang'
 import { hittaFigurFraga } from '@/lib/figurserierV1/fragor.server'
 import { SvgLayeredCell, type LayeredCell } from '@/lib/logicTestV7/layered.v7'
 import { hittaSpatial } from '@/lib/spatialV1/fragor.server'
@@ -20,8 +21,8 @@ export const dynamic = 'force-dynamic'
 const RUTA = 150
 const LUFT = 12
 
-/** Rutorna i ordning, den sista är rätt svar (utom när svaret är ord). */
-function celler(sort: string, id: string): { rutor: ReactElement[]; kolumner: number; utanSvar?: boolean } | null {
+/** Rutorna i ordning. Den sista är rätt svar, om inte `svar` säger en annan plats (eller svaret är ord). */
+function celler(sort: string, id: string): { rutor: ReactElement[]; kolumner: number; utanSvar?: boolean; svar?: number } | null {
   const lager = (l: LayeredCell[]) => l.map((cell, i) => <SvgLayeredCell key={i} cell={cell} />)
   if (sort === 'matris') {
     const q = hittaFraga(BANK_FOR_RUTT.prov, id) as { grid: (LayeredCell | null)[][]; options: LayeredCell[]; correctAnswer: number } | undefined
@@ -42,6 +43,11 @@ function celler(sort: string, id: string): { rutor: ReactElement[]; kolumner: nu
     return { rutor: figurer.map((fig, i) => <SpatialFigurElement key={i} fig={fig} />), kolumner: figurer.length === 3 ? 3 : 2 }
   }
   const q = sort === 'figurserie' ? hittaFigurFraga(id) : undefined
+  // Bankversion 6: hela raden med den rätta figuren på sin plats, eller de nio figurerna med den som inte hör dit.
+  if (q?.fraga6) {
+    const alla = figurer(q.fraga6).map((s) => cell(q.fraga6!, s))
+    return { rutor: lager(alla), kolumner: alla.length === 8 ? 4 : 3, svar: q.fraga6.rad ? q.fraga6.svar! : q.fraga6.lucka! }
+  }
   if (!q || q.form === 'bryter') return null
   return { rutor: lager([...q.rad, q.options[q.correctAnswer]]), kolumner: 3 }
 }
@@ -63,7 +69,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ sort
   const svg: ReactElement = (
     <svg xmlns="http://www.w3.org/2000/svg" width={bredd} height={hojd} viewBox={`0 0 ${bredd} ${hojd}`}>
       {alla.map((cell, i) => {
-        const sist = !c.utanSvar && i === alla.length - 1
+        const sist = !c.utanSvar && i === (c.svar ?? alla.length - 1)
         return (
           <g key={i} transform={`translate(${LUFT + (i % c.kolumner) * (RUTA + LUFT)} ${LUFT + Math.floor(i / c.kolumner) * (RUTA + LUFT)})`}>
             <rect width={RUTA} height={RUTA} rx={16} fill="#FFFFFF" stroke={sist ? '#E27A2C' : '#FFFFFF'} strokeWidth={sist ? 8 : 0} />
