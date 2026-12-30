@@ -6,7 +6,8 @@ vi.mock('@/lib/supabase/admin', () => ({ getSupabaseAdmin: () => ({}) }))
 import { fragaFakta, hittaSvar } from '../rapport-data'
 import { visaKind } from '../visaKind'
 import { allaSpatial } from '@/lib/spatialV1/select'
-import { allaTalserier } from '@/lib/talserierV1/select'
+import { allaTalserier, gamlaTalserier } from '@/lib/talserierV1/select'
+import { m } from '@/lib/talserierV1/m6/rita'
 import { allaFigurFragor } from '@/lib/figurserierV1/select'
 
 describe('testtypen ur en rapport', () => {
@@ -32,8 +33,12 @@ describe('frågans alternativ och facit', () => {
   })
 
   it('stämmer för talserier, spatiala och bryter mönstret', () => {
-    const ts = allaTalserier()[0]
+    const ts = gamlaTalserier()[0]
     expect(fragaFakta('talserie', ts.id)).toMatchObject({ ratt: ts.correctAnswer })
+    // Version 6, två tal: etiketten på rätt plats är facit.
+    const par = allaTalserier().find((q) => 'rad' in q && q.form === 'par')!
+    const f = fragaFakta('talserie', par.id)!
+    expect(f.etiketter[f.ratt]).toBe('facit' in par ? par.facit.map(m).join(' och ') : '')
     const sp = allaSpatial()[0]
     expect(fragaFakta('spatial', sp.id)!.etiketter).toHaveLength(sp.options.length)
     const br = allaFigurFragor().find((q) => q.form === 'bryter')!

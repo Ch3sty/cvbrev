@@ -8,7 +8,7 @@
 import { describe, expect, it } from 'vitest'
 // @ts-ignore ren JavaScript
 import { forskjutnaPar, sammaStegPar } from '../../../../scripts/talserier-verifiera.mjs'
-import { valjTalserier, poolFor, allaTalserier, MAX_PER_FAMILJ } from '../select'
+import { valjTalserier, poolFor, gamlaTalserier, MAX_PER_FAMILJ } from '../select'
 
 const NIVAER = ['grund', 'avancerad', 'expert'] as const
 const PENSIONERADE = ['ts-e-affin-16', 'ts-a-affin-08', 'ts-a-affin-06', 'ts-e-affin-14', 'ts-a-affin-16', 'ts-e-affin-06', 'ts-g-andra-09', 'ts-g-vaxel-09']
@@ -33,7 +33,7 @@ describe('talseriernas bankversion 3', () => {
   })
 
   it('version 3 lägger till 100 uppgifter, ungefär en tredjedel per nivå, och håller familjetaket', () => {
-    const nya = allaTalserier().filter((q) => q.fran_version === 3)
+    const nya = gamlaTalserier().filter((q) => q.fran_version === 3)
     expect(nya.length).toBe(100)
     for (const niva of NIVAER) {
       const n = nya.filter((q) => q.niva === niva).length
@@ -51,7 +51,7 @@ describe('talseriernas bankversion 3', () => {
 
   it('de förskjutna raderna från version 1 är pensionerade från version 3, inte tidigare', () => {
     for (const id of PENSIONERADE) {
-      const q = allaTalserier().find((x) => x.id === id)!
+      const q = gamlaTalserier().find((x) => x.id === id)!
       expect(q.fran_version).toBe(1)
       expect(q.pensionerad_fran).toBe(3)
       expect(poolFor(q.niva, 2).map((x) => x.id)).toContain(id)
@@ -60,18 +60,18 @@ describe('talseriernas bankversion 3', () => {
   })
 
   it('ingen rad i version 3 är en förskjutning av en annan rad (V7)', () => {
-    const par = (forskjutnaPar(allaTalserier()) as { a: { fran_version: number }; b: { fran_version: number } }[]).filter(
+    const par = (forskjutnaPar(gamlaTalserier()) as { a: { fran_version: number }; b: { fran_version: number } }[]).filter(
       (p) => p.a.fran_version === 3 || p.b.fran_version === 3
     )
     expect(par).toEqual([])
   })
 
   it('ingen rad i version 3 har samma stegföljd som en annan rad på någon nivå (V8)', () => {
-    const par = sammaStegPar(allaTalserier(), 3) as { a: { id: string }; b: { id: string } }[]
+    const par = sammaStegPar(gamlaTalserier(), 3) as { a: { id: string }; b: { id: string } }[]
     expect(par.map((p) => `${p.a.id}/${p.b.id}`)).toEqual([])
   })
 
   it('inget tal upprepas i en ny rad', () => {
-    for (const q of allaTalserier().filter((x) => x.fran_version === 3)) expect(new Set(q.visade).size, q.id).toBe(q.visade.length)
+    for (const q of gamlaTalserier().filter((x) => x.fran_version === 3)) expect(new Set(q.visade).size, q.id).toBe(q.visade.length)
   })
 })

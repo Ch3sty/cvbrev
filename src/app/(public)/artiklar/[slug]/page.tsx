@@ -80,7 +80,7 @@ import AiExponeringTabell from '@/components/artiklar/AiExponeringTabell';
 // Matris- och serieuppgifterna i testartiklarna, testernas figurritare (2026-11-09).
 import { MatrisUppgift, MatrisFacit } from '@/components/artiklar/MatrisUppgift';
 // Talserier, spatial förmåga och ordförråd som lösta uppgifter (SEO-planen 2026-11-10).
-import { TalserieUppgift, SpatialUppgift, SpatialFacit, OrdUppgift, VikningExempel, TarningsUppgift, TarningsFacit, TarningExempel, TarningVand } from '@/components/artiklar/Steg2Uppgift';
+import { SpatialUppgift, SpatialFacit, OrdUppgift, VikningExempel, TarningsUppgift, TarningsFacit, TarningExempel, TarningVand } from '@/components/artiklar/Steg2Uppgift';
 import { KLUSTER_ETIKETT, arPersonlighetsArtikel, artikelProvTyp, harPersonlighetsprov, hjalteKnapp, PERSONLIGHET_ANKARE, provHjalte } from '@/components/publikt/innehall/artikel-kluster';
 // Omtaget av testklustret (plan v3, 3.1 och 3.2): mallen styrs av frontmatter mall.
 import { arOmtagsMall, OMTAG_PROV_ANKARE, omtagHjalte } from '@/lib/artiklar/omtagMall';
@@ -594,7 +594,6 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         MatrisFacit: MatrisFacit,
         // D4: uppgiften som är tagen ur banken, med facit (omtaget v3, avsnitt 6).
         UttagenUppgift: (p: { id: string; provovanfor?: string }) => <UttagenOvning id={p.id} provovanfor={p.provovanfor} slug={slug} />,
-        TalserieUppgift: TalserieUppgift,
         SpatialUppgift: SpatialUppgift,
         SpatialFacit: SpatialFacit,
         VikningExempel: VikningExempel,

@@ -27,6 +27,8 @@ import { TarningGenomgang, arTarning, startPar, tarningPar } from '@/lib/spatial
 import type { ArkUtFigur, GenomgangSpatial, SpatialFigur, VisadSpatial } from '@/lib/spatialV1/types'
 import type { GenomgangTalserie, TalserieBage, VisadTalserie } from '@/lib/talserierV1/types'
 import { visaTal } from '@/lib/talserierV1/layout'
+import { FORM_FRAGA, m, misstag6, type Facit6 } from '@/lib/talserierV1/m6/rita'
+import { arF6, arG6, Facit6Vy, miniRad } from '@/components/session/typer/Talserie6'
 import type { Steg2Kind } from '@/app/dashboard/tester/testConfig'
 import { FORM_NAMN, SPATIAL_TYP_NAMN } from '@/lib/tester/steg2/namn'
 
@@ -502,7 +504,28 @@ export function Facitkort({
   )
 }
 
-export function TalserieGenomgangVy({ g, valt }: { g: GenomgangTalserie; valt: number | null }) {
+/** Version 6: samma förklaring som i testet, och varför det egna svaret blev fel. */
+function Talserie6GenomgangVy({ g, valt }: { g: Facit6; valt: number | null }) {
+  const fel = misstag6(g, valt)
+  return (
+    <div className="flex flex-col gap-3" data-steg2-genomgang="talserie">
+      <p className="text-[15px] font-semibold leading-[22px] text-ink-1">
+        {FORM_FRAGA[g.form]} Rätt svar är {g.facit.map(m).join(' och ')}.
+      </p>
+      <p className="text-[14px] leading-5 text-ink-2">Att välja bland: {g.val.map(m).join(', ')}.</p>
+      <Facit6Vy g={g} />
+      {fel.map((f) => (
+        <p key={f.dom} className="text-[15px] leading-[22px] text-ink-1">
+          <b className="block font-semibold">{f.dom}</b>
+          {f.varfor}
+        </p>
+      ))}
+    </div>
+  )
+}
+
+export function TalserieGenomgangVy({ g, valt }: { g: GenomgangTalserie | Facit6; valt: number | null }) {
+  if (arG6(g)) return <Talserie6GenomgangVy g={g} valt={valt} />
   return (
     <div className="flex flex-col gap-3" data-steg2-genomgang="talserie">
       <TalserieUppgift u={g} valt={valt} ratt={g.rattVisat} genomgang={g} />
@@ -514,7 +537,7 @@ export function TalserieGenomgangVy({ g, valt }: { g: GenomgangTalserie; valt: n
 
 /** Genomgången av en uppgift, per typ. */
 export function Steg2Genomgang({ kind, g, valt }: { kind: Steg2Kind; g: unknown; valt: number | null }) {
-  if (kind === 'talserie') return <TalserieGenomgangVy g={g as GenomgangTalserie} valt={valt} />
+  if (kind === 'talserie') return <TalserieGenomgangVy g={g as GenomgangTalserie | Facit6} valt={valt} />
   if (kind === 'spatial') return <SpatialGenomgangVy g={g as GenomgangSpatial} valt={valt} />
   if (kind === 'ordforrad') return <OrdGenomgangVy g={g as OrdGenomgangData} valt={valt} />
   return null
@@ -522,22 +545,24 @@ export function Steg2Genomgang({ kind, g, valt }: { kind: Steg2Kind; g: unknown;
 
 /** Antal alternativ, för tangentbordet. */
 export function antalAlternativ(u: unknown): number {
+  if (arF6(u)) return u.form === 'par' ? 0 : u.val.length
   return ((u as { options?: unknown[] })?.options ?? []).length
 }
 
 /** Miniatyren i resultatets genomgångskort: talraden i små rutor, eller spatial förmågas referensfigur. */
 export function Steg2Miniatyr({ g }: { g: unknown }) {
   const t = g as Partial<VisadTalserie> & Partial<VisadSpatial>
-  if (Array.isArray(t.visade)) {
-    const n = t.visade.length + (t.luckor ?? 1)
+  if (arF6(g) || Array.isArray(t.visade)) {
+    const rad = miniRad(arF6(g) ? g : { visade: t.visade!, luckor: t.luckor ?? 1 })
+    const n = rad.length
     return (
       <span className="grid [aspect-ratio:1/1] content-center gap-[2px]" style={{ gridTemplateColumns: `repeat(${Math.min(n, 4)}, minmax(0, 1fr))` }} aria-hidden="true">
         {Array.from({ length: n }, (_, i) => (
           <span
             key={i}
-            className={`flex h-5 items-center justify-center rounded-[4px] border text-[9px] font-bold tabular-nums ${i >= t.visade!.length ? 'border-dashed border-koppar text-koppar-ink' : 'border-kant text-ink-1'}`}
+            className={`flex h-5 items-center justify-center rounded-[4px] border text-[9px] font-bold tabular-nums ${rad[i] === null ? 'border-dashed border-koppar text-koppar-ink' : 'border-kant text-ink-1'}`}
           >
-            {i >= t.visade!.length ? '?' : visaTal(t.visade![i])}
+            {rad[i] === null ? '?' : visaTal(rad[i]!)}
           </span>
         ))}
       </span>

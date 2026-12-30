@@ -169,8 +169,8 @@ export const PROV_COPY: Readonly<Record<NyProvTyp, ProvTypCopy>> = {
   talserie: {
     kick: 'Talserier, fem uppgifter',
     h1: 'Prova ett test i talserier',
-    ingressFet: 'En rad tal och en eller två tomma rutor sist.',
-    ingress: ' Du väljer talen som fortsätter raden. Fem uppgifter, inget konto, ingen tidtagning.',
+    ingressFet: 'En rad tal där ett eller två tal saknas.',
+    ingress: ' Du väljer talen som passar i raden. Fem uppgifter, inget konto, ingen tidtagning.',
     fragaKick: 'Talserier, provet',
     forklaring: 'regeln',
     nivakollMinuter: null,

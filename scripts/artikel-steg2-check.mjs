@@ -2,7 +2,7 @@
 // =============================================================================
 // Kontrollerar artiklarnas egna uppgifter i talserier, spatial förmåga och
 // ordförråd (src/lib/artikelfigurer/{talserier,spatial,ordforrad}.json):
-//   1. samma spärrar som testernas banker (talserier TS, spatial SP-B och SP-C)
+//   1. samma spärrar som testernas banker (talserier scripts/talserier6/artiklar.cjs, spatial SP-B och SP-C)
 //   2. ingen artikeluppgift finns i en bank, så att facit i artikeln aldrig
 //      är facit i ett prov (SEO-planen 2026-11-10, avsnitt 4.2 krav 3)
 //   3. inga av Plikt- och prövningsverkets övningsord (planens risk 4)
@@ -11,7 +11,7 @@
 // =============================================================================
 
 import { readFileSync } from 'node:fs';
-import { sparrFel } from './lib/talserie/sparrar.mjs';
+import { createRequire } from 'node:module';
 import { FORMER, laddaFormer } from './gen-spatial.mjs';
 
 const las = (f) => JSON.parse(readFileSync(f, 'utf8'));
@@ -24,14 +24,9 @@ const unik = (id) => {
 };
 
 // ---------------------------------------------------------------- talserier
-const tsBank = NIV.flatMap((n) => las(`src/lib/talserierV1/bank${n}.json`));
-const tsBankRad = new Set(tsBank.map((q) => q.visade.join(',')));
-for (const q of las('src/lib/artikelfigurer/talserier.json')) {
-  unik(q.id);
-  fel.push(...sparrFel(q).map((f) => `${q.id}: ${f}`));
-  if (tsBankRad.has(q.visade.join(','))) fel.push(`${q.id}: raden finns i en bank`);
-  if (q.options.length !== 5) fel.push(`${q.id}: ${q.options.length} alternativ`);
-}
+// Egen lösare och egna regler sedan bankversion 6: rätt svar, feltexter och inget ur banken.
+fel.push(...createRequire(import.meta.url)('./talserier6/artiklar.cjs')('.'));
+for (const q of las('src/lib/artikelfigurer/talserier.json')) unik(q.id);
 
 // ---------------------------------------------------------- spatial förmåga
 await laddaFormer();

@@ -1,18 +1,18 @@
 /**
- * Talserier, spatial förmåga och ordförråd som lösta uppgifter i artiklarna
+ * Spatial förmåga och ordförråd som lösta uppgifter i artiklarna
  * (SEO-planen för de nya testerna 2026-11-10, U1, N1 till N3). Samma ritare
- * och samma uttryck som testerna (src/lib/spatialV1/ritare.tsx, visaTal), men
+ * och samma uttryck som testerna (src/lib/spatialV1/ritare.tsx), men
  * ritat på servern utan rubriker, så att artikelns rubrikträd inte påverkas.
  * Pappersvikningen har dessutom två små klientöar: spelaren i lösningen
  * (VikSpelare) och exemplet före första uppgiften (VikExempel).
  *
- * Uppgifterna står i src/lib/artikelfigurer/{talserier,spatial,ordforrad}.json.
+ * Uppgifterna står i src/lib/artikelfigurer/{spatial,ordforrad}.json.
+ * Talserierna är övningskort (omtag/Ovning.tsx).
  * De är artiklarnas egna och finns inte i någon bank; facit i artikeln får
- * aldrig vara facit i provet. Talserier och spatial byggs av
+ * aldrig vara facit i provet. Spatial byggs av
  * scripts/gen-artikel-steg2.mjs med testernas generatorer och spärrar, och
  * allt kontrolleras av scripts/artikel-steg2-check.mjs.
  *
- *   <TalserieUppgift id="ts-art-01" />    raden med luckor och fem alternativ
  *   <SpatialUppgift id="sp-art-u1-vik" />  vikningen eller tärningen och A till D
  *   <SpatialFacit id="sp-art-u1-vik" />    uppvikningen steg för steg, eller rätt tärning
  *   <TarningsUppgift id="sp-art-iprov-kub2" />  två tärningar, svaret lika eller olika
@@ -32,9 +32,6 @@ import { PAR_SVAR, kanVaraLika, type Vy } from '@/lib/spatialV1/tarning'
 import dynamic from 'next/dynamic'
 import type { ReactNode } from 'react'
 import type { ArkUtFigur, SpatialFigur, SpatialFraga } from '@/lib/spatialV1/types'
-import { visaTal } from '@/lib/talserierV1/layout'
-import Talrad, { type TalradRuta } from '@/components/session/Talrad'
-import talserier from '@/lib/artikelfigurer/talserier.json'
 import spatial from '@/lib/artikelfigurer/spatial.json'
 import ordforrad from '@/lib/artikelfigurer/ordforrad.json'
 import tarningar from '@/lib/artikelfigurer/tarningar.json'
@@ -45,10 +42,8 @@ const Losning = dynamic(() => import('@/lib/spatialV1/TarningLosning'))
 
 const BOKSTAV = ['A', 'B', 'C', 'D', 'E']
 
-type Talserie = { id: string; visade: number[]; luckor: number; options: number[][]; correctAnswer: number; regel: string }
 type Ord = { id: string; typ: 'synonym' | 'antonym'; ord: string; options: string[]; correctAnswer: number }
 
-const TS = new Map((talserier as unknown as Talserie[]).map((q) => [q.id, q]))
 const SP = new Map((spatial as unknown as SpatialFraga[]).map((q) => [q.id, q]))
 const OF = new Map((ordforrad as unknown as Ord[]).map((q) => [q.id, q]))
 
@@ -56,49 +51,6 @@ function hamta<T>(m: Map<string, T>, id: string, namn: string): T {
   const u = m.get(id)
   if (!u) throw new Error(`${namn}: okänt id ${id}`)
   return u
-}
-
-/* ---------------------------------------------------------------- talserier */
-
-/**
- * Raden: den gemensamma Talrad (omgång 2), som krymper med artikelrutan så
- * att hela serien alltid står på en rad, också på 300 px. Lösningen fyller
- * luckan med rätt tal på positiv, som facit i testerna.
- */
-function Rad({ visade, luckor, facit }: { visade: number[]; luckor: number; facit?: number[] }) {
-  const rutor: TalradRuta[] = [
-    ...visade.map((t) => ({ text: visaTal(t) })),
-    ...Array.from({ length: luckor }, (_, i) => (facit ? { text: visaTal(facit[i]), lucka: true, facit: true } : { text: null, lucka: true })),
-  ]
-  return <Talrad rutor={rutor} liten />
-}
-
-export function TalserieUppgift({ id, facit = false }: { id: string; facit?: boolean }) {
-  const u = hamta(TS, id, 'TalserieUppgift')
-  const text = u.luckor === 2 ? 'Vilka två tal kommer härnäst, i ordning?' : 'Vilket tal kommer härnäst?'
-  return (
-    <figure className="not-prose my-6" data-talserieuppgift={u.id}>
-      <div aria-hidden="true" className="mx-auto w-full max-w-[560px] rounded-2xl border border-kant bg-papper p-3 shadow-lyft">
-        <p className="mb-2.5 text-[12px] font-semibold uppercase tracking-[.06em] text-ink-3">{facit ? 'Lösningen' : text}</p>
-        <Rad visade={u.visade} luckor={u.luckor} facit={facit ? u.options[u.correctAnswer] : undefined} />
-        {facit ? null : (
-          <div className="mt-3 flex flex-wrap justify-center gap-1.5">
-            {u.options.map((o, i) => (
-              <span key={i} className="rounded-full border border-kant bg-papper px-3 py-1 text-[14px] tabular-nums text-ink-2">
-                <b className="mr-1 text-[12px] text-ink-3">{BOKSTAV[i]}</b>
-                {o.map(visaTal).join(' och ')}
-              </span>
-            ))}
-          </div>
-        )}
-      </div>
-      <figcaption className="sr-only">
-        {`Talserie: ${u.visade.map(visaTal).join(', ')}, ${u.luckor === 2 ? 'två tal saknas' : 'ett tal saknas'}. Alternativ: ${u.options
-          .map((o, i) => `${BOKSTAV[i]}, ${o.map(visaTal).join(' och ')}`)
-          .join('; ')}.`}
-      </figcaption>
-    </figure>
-  )
 }
 
 /* ---------------------------------------------------------- spatial förmåga */

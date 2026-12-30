@@ -2701,6 +2701,50 @@ html {
   [data-ram-uppgift]:has(> .serie-kolumn :is([data-brade-layout="tal"], [data-brade-layout="serie"])) > .sess-dom > [data-dom-fot] > [data-nasta-rad] { position: absolute; left: 0; top: calc(100% + 14px); }
 }
 
+/* Talserierna i bankversion 6 (typer/Talserie6.tsx). Bredden är brädets egen, inte fönstrets: under
+   560 px står raden på två rader och lösningen steg för steg i brädet. */
+.t6, .t6-facit, .t6-hall { container: t6 / inline-size; min-width: 0; }
+.t6-brade { padding: clamp(12px, 3cqi, 28px) clamp(10px, 3cqi, 30px); }
+.t6-brade svg { display: block; width: 100%; height: auto; margin-inline: auto; font-family: var(--font-sess-display); }
+.t6-brade [data-lucka] { cursor: pointer; }
+.t6-smal { display: none; }
+@container t6 (max-width: 559.98px) { .t6-bred { display: none; } .t6-smal { display: block; } }
+.t6-svar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(6px, 1.5cqi, 12px); }
+.t6-svar > .sess-kloss { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 64px; padding: 6px 2px; font: 800 clamp(18px, 3.4cqi + 5px, 26px)/1.15 var(--font-sess-display); font-variant-numeric: tabular-nums; }
+.t6-svar small { margin-top: 2px; font-size: clamp(11px, 1cqi + 8px, 13px); line-height: 1.2; font-weight: 700; text-align: center; }
+.t6-rad { display: flex; flex-wrap: wrap; gap: 8px; }
+.t6-rad[data-tom] { display: none; }
+.t6-lugn { min-height: 44px; padding: 0 16px; border-radius: 12px; background: color-mix(in srgb, var(--ink-1) 7%, transparent); color: var(--ink-1); font-size: 15px; line-height: 20px; font-weight: 600; touch-action: manipulation; }
+.t6-lugn:disabled { opacity: .45; }
+.t6-skriv { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px 28px; align-items: start; }
+.t6-falt { display: flex; gap: 12px; }
+.t6-falt label { flex: 0 1 190px; min-width: 0; font-size: 14px; line-height: 20px; font-weight: 700; color: var(--ink-1); }
+.t6-falt input { display: block; width: 100%; height: 64px; margin-top: 4px; border: 3px solid var(--sess-kant); border-radius: 16px; background: var(--papper); color: var(--ink-1); text-align: center; font: 800 28px/1 var(--font-sess-display); font-variant-numeric: tabular-nums; }
+.t6-falt input[data-akt] { border-color: var(--sess-lucka); }
+.t6-siff { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.t6-siff button { min-height: 50px; border: 2px solid var(--sess-kant); border-radius: 14px; background: var(--papper); box-shadow: 0 3px 0 var(--sess-kant); color: var(--ink-1); font: 800 22px/1 var(--font-sess-display); touch-action: manipulation; }
+.t6-siff button[data-ord] { font-size: 16px; }
+@container t6 (max-width: 559.98px) { .t6-skriv { grid-template-columns: minmax(0, 1fr); } .t6-falt label { flex: 1; } }
+.t6-styr { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+.t6-steg { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; color: var(--ink-1); }
+.t6-steg > li { margin: 0; padding: 0; }
+.t6-steg .tarn-steg { height: 100%; box-shadow: inset 0 0 0 1px var(--sess-kant); }
+.t6-steg .tarn-steg[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--koppar); }
+:is(.t6-steg, .t6-stegs) em { font-style: normal; font-weight: 700; white-space: nowrap; }
+:is(.t6-steg, .t6-stegs) em::before { content: ""; display: inline-block; width: .62em; height: .62em; margin-right: .35em; border-radius: 50%; background: var(--sess-bage); }
+:is(.t6-steg, .t6-stegs) em[data-s="2"]::before { background: var(--sess-bage-2); }
+.t6-stegs { list-style: none; margin: 14px 0 0; padding: 0; display: grid; }
+.t6-stegs > li { grid-area: 1 / 1; margin: 0; padding: 0; visibility: hidden; }
+.t6-stegs > li[data-nu] { visibility: visible; }
+.t6-stegs b { display: block; font-size: 18px; line-height: 1.3; font-weight: 700; color: #fff; }
+.t6-stegs span { display: block; font-size: 16px; line-height: 1.42; color: #DDE1F6; }
+.t6-styr2 { display: flex; gap: 10px; margin-top: 12px; }
+.t6-styr2 button { min-height: 46px; padding: 0 16px; border-radius: 13px; background: var(--sess-brade-2); color: var(--sess-brade-ink); font-size: 16px; line-height: 20px; font-weight: 700; touch-action: manipulation; }
+.t6-styr2 [data-tal6-fram] { flex: 1; background: #F5F6FC; color: #1B2246; }
+.t6-styr2 button:disabled { opacity: .4; }
+:is(.t6-lugn, .t6-siff button, .t6-falt input):focus-visible { outline: 3px solid var(--koppar-ink); outline-offset: 2px; }
+.t6-styr2 button:focus-visible { outline: 3px solid #FF9A4D; outline-offset: 2px; }
+
 /* Figurer och mönster: brädet med vita brickor och luckan. */
 .sess-matrisbrade { display: grid; gap: 8px; padding: 14px; width: 100%; max-width: 420px; margin-inline: auto; }
 @media (min-width: 1024px) { .sess-matrisbrade { gap: 12px; padding: 26px; } }
@@ -6059,6 +6103,22 @@ html[data-flow-active='true'] .cv3-remsa { display: none; }
 .ov-bro:hover { text-decoration: underline; }
 .ov-bro > svg { flex-shrink: 0; }
 
+/* Talserierna: upp till tio rutor, talpar som svar, två av fem tal, och
+   lösningen i tre steg (TalLosning). */
+.ov-talbrade:is([data-n="9"], [data-n="10"]) { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.ov-talbrade:is([data-n="9"], [data-n="10"]) > .ov-talruta, .ov-talbrade:is([data-n="9"], [data-n="10"]) .ov-facit { font-size: 19px; }
+@media (max-width: 359.98px) { .ov .ov-talbrade .ov-facit, .ov .ov-talbrade .ov-talruta { font-size: 18px; } }
+.ov-alt[data-par] .ov-text { font-size: 17px; letter-spacing: 0; padding-top: 22px; }
+.ov-kloss[data-ruta]::before { content: "ruta " attr(data-ruta); position: absolute; left: 0; right: 0; bottom: 5px; font-size: 12px; line-height: 14px; font-weight: 700; }
+.ov-kloss[data-ruta] .ov-text { padding-bottom: 14px; }
+.ov-d3 { display: block; margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--ink-1); }
+.ov-tallosning { margin: 0 0 14px; }
+.ov .ov-tallosning ol { list-style: none; padding: 0; margin: 0; }
+.ov .ov-tallosning li { margin: 0 0 6px; }
+.ov .ov-tallosning .t6-steg { margin-top: 12px; }
+.ov .ov-tallosning .t6-stegs { margin-top: 14px; }
+.ov .ov-tallosning :is(.t6-steg, .t6-stegs) em { font-style: normal; }
+
 /* Dator: brädet till vänster och svaren till höger för matriser, som i provet
    (data-brade-layout="sida"); serier, tal och text i en kolumn. */
 @media (min-width: 1024px) {
@@ -6077,7 +6137,11 @@ html[data-flow-active='true'] .cv3-remsa { display: none; }
   .ov-talbrade[data-n="6"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .ov-talbrade[data-n="7"] { grid-template-columns: repeat(7, minmax(0, 1fr)); }
   .ov-talbrade[data-n="8"] { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .ov-talbrade[data-n="9"] { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+  .ov-talbrade[data-n="10"] { grid-template-columns: repeat(10, minmax(0, 1fr)); }
   .ov-alt[data-alt="tal"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ov-alt[data-alt="tal"][data-n="5"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ov-alt[data-par] .ov-text { font-size: 16px; padding-inline: 4px; }
   .ov-kropp:not([data-sida]) .ov-alt[data-alt="fig"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .ov-fig { height: 78px; }
   .ov-fraga { font-size: 19px; line-height: 25px; }

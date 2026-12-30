@@ -6,7 +6,9 @@
 import 'server-only';
 import { BANK_FOR_RUTT, hittaFraga } from '@/lib/logicTestV7/fragor.server';
 import { hittaFigurFraga } from '@/lib/figurserierV1/fragor.server';
-import { hittaTalserie } from '@/lib/talserierV1/fragor.server';
+import { hittaTalserie, talserieMisstag, talserieRegel } from '@/lib/talserierV1/fragor.server';
+import { arV6 } from '@/lib/talserierV1/select';
+import { m } from '@/lib/talserierV1/m6/rita';
 import { hittaSpatial } from '@/lib/spatialV1/fragor.server';
 import { hittaOrd } from '@/lib/ordforradV1/fragor.server';
 import { hittaDeduktivFraga } from '@/lib/deduktivV1/fragor.server';
@@ -17,7 +19,8 @@ export interface Missad {
   regel: string | null;
   /** Varför just det svaret inte stämmer. */
   misstag: string;
-  serie?: { tal: number[]; ratt: string[] };
+  /** Raden: null där svaret ska stå. Gamla frågor har bara de visade talen, svaret kommer sist. */
+  serie?: { tal: (number | null)[]; ratt: string[] };
   /** Logikuppgiftens påståenden: utan dem går förklaringen inte att följa. */
   villkor?: string[];
   ord?: { ord: string; ratt: string; motsats: boolean };
@@ -50,9 +53,11 @@ function forklara(kind: StartKind, id: string, valt: number): Missad | null {
     }
     case 'talserie': {
       const q = hittaTalserie(id);
-      const b = med(q, q?.regel);
-      if (!b || !q) return b;
-      return { ...b, serie: { tal: q.visade, ratt: q.options[q.correctAnswer].map(String) } };
+      const misstag = q ? talserieMisstag(q, valt) : null;
+      if (!q || !misstag) return null;
+      const b = { regel: talserieRegel(q), misstag };
+      if (!arV6(q)) return { ...b, serie: { tal: q.visade, ratt: q.options[q.correctAnswer].map(String) } };
+      return { ...b, serie: { tal: q.rad, ratt: q.facit.map(m) } };
     }
     case 'spatial': {
       const q = hittaSpatial(id);

@@ -27,9 +27,10 @@ export interface Steg2Svar {
 const tid = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 
 /** Gruppens namn ur genomgången: talseriens familj eller spatial förmågas form. */
-export function gruppNamn(g: { family?: string; form?: 'A' | 'B' | 'C' | 'D'; klipp?: boolean }): string | null {
+export function gruppNamn(g: { family?: string; sort?: string; form?: string; klipp?: boolean }): string | null {
+  if (g.sort) return FAMILJ_NAMN[g.sort] ?? null
   if (g.family) return FAMILJ_NAMN[g.family] ?? null
-  if (g.form) return g.form === 'B' && g.klipp ? FORM_NAMN.Bklipp : FORM_NAMN[g.form]
+  if (g.form) return g.form === 'B' && g.klipp ? FORM_NAMN.Bklipp : (FORM_NAMN[g.form as 'A' | 'B' | 'C' | 'D'] ?? null)
   return null
 }
 
@@ -59,7 +60,7 @@ export default function Steg2Review({
   return (
     <section aria-label="Uppgift för uppgift">
       <ul className="divide-y divide-kant rounded-xl border border-kant bg-panel" data-steg2-review>
-        {(fragor as { id: string; family?: string; form?: 'A' | 'B' | 'C' | 'D'; klipp?: boolean }[]).map((q, i) => {
+        {(fragor as { id: string; family?: string; sort?: string; form?: string; klipp?: boolean }[]).map((q, i) => {
           const svar = answers.find((a) => a.q_id === q.id)
           const isOpen = oppna.has(i)
           return (
@@ -76,7 +77,7 @@ export default function Steg2Review({
                 <ChevronDown aria-hidden="true" strokeWidth={1.75} className={`h-5 w-5 shrink-0 text-ink-3 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
               </button>
               {isOpen ? (
-                <div className="mx-auto max-w-[420px] px-4 pb-6">
+                <div className="mx-auto max-w-[420px] px-4 pb-6 has-[[data-tal6-facit]]:max-w-[760px]">
                   <Steg2Genomgang kind={kind} g={q} valt={visatForSvar(svar)} />
                   <FragaRapport qId={q.id} sessionId={sessionId ?? null} testKind={kind} />
                 </div>

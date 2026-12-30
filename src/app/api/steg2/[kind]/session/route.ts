@@ -14,12 +14,26 @@ import { testSkrivKlient } from '@/lib/tests/skrivKlient';
 import { checkTestSessionAccess } from '@/lib/tests/sessionGate';
 import { checkDailyTestQuota, quotaExceededBody } from '@/lib/quota/quotaService';
 import { signalQuotaWall } from '@/lib/quota/quotaWallSignal';
-import { steg2Motor } from '@/lib/tester/steg2/motor.server';
+import { steg2Motor, type Steg2Motor } from '@/lib/tester/steg2/motor.server';
+import { lasSeddaSteg2 } from '@/lib/nivakoll/steg2.server';
+import { dagSthlm } from '@/lib/traning/datum';
 import { steg2Synlig } from '@/lib/tester/steg2Status';
 
 const QUOTA_MESSAGE = TEST_KVOT_MEDDELANDE;
 
 type Ctx = { params: Promise<{ kind: string }> };
+
+/** Typer med eget urval: osedda frågor först, sparade i sessionen. Kan historiken inte läsas dras urvalet ur sessionens id, som förut. */
+async function urval(motor: Steg2Motor, userId: string, testType: string): Promise<{ fragor: string[] } | null> {
+  if (!motor.valj) return null;
+  try {
+    const sedda = await lasSeddaSteg2(testSkrivKlient(), userId, motor.kind);
+    return { fragor: motor.valj({ niva: motor.nivaFor(testType), sedda, idag: dagSthlm(), seed: `${userId}:${Date.now()}` }).ids };
+  } catch (e) {
+    console.error(`[steg2 ${motor.kind}] sedda frågor`, e);
+    return null;
+  }
+}
 
 async function motorFor(ctx: Ctx) {
   const { kind } = await ctx.params;
@@ -53,7 +67,7 @@ export async function POST(request: Request, ctx: Ctx) {
 
     const { data, error } = await testSkrivKlient()
       .from('logic_test_v4_sessions')
-      .insert({ user_id: user.id, answers: [], test_type: testType, meta: motor.meta(testType) })
+      .insert({ user_id: user.id, answers: [], test_type: testType, meta: { ...motor.meta(testType), ...(await urval(motor, user.id, testType)) } })
       .select('*')
       .single();
     if (error || !data) {

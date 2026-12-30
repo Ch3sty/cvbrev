@@ -40,7 +40,7 @@ export const NIVA_GOR: Record<NivakollKind, Partial<Record<BankNiva, string>>> =
   deduktiv: { grund: 'tre villkor', avancerad: 'fem villkor', expert: 'villkor i rörelse' },
   verbal: { grund: 'svaret står i texten', avancerad: 'två ståndpunkter' },
   numerisk: { grund: 'läs av och räkna', avancerad: 'flera räknesteg', expert: 'prognos och marginal' },
-  talserie: { grund: 'en lucka', avancerad: 'två luckor', expert: 'blandade regler' },
+  talserie: { grund: 'mest ett tal', avancerad: 'mest två tal', expert: 'svårare regler' },
   spatial: { grund: 'en vikning', avancerad: 'två vikningar', expert: 'speglingar och klipp' },
   ordforrad: { grund: 'vardagsord', avancerad: 'formella ord', expert: 'lånord' },
 };

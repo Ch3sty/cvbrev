@@ -27,8 +27,8 @@ export interface UppgiftProps<U extends RamUppgift> {
   facit: number | null
   /** Sant när hon valde fel: rätt kort kommer 120 ms efter felet. */
   efterFel?: boolean
-  /** Ett tryck markerar (ramen bekräftar med knappen). Saknas när låst. */
-  onValj?: (i: number) => void
+  /** Ett tryck markerar (ramen bekräftar med knappen), null tar bort markeringen. Saknas när låst. */
+  onValj?: (i: number | null) => void
   /** Låst: under sparning, efter facit och i genomgången. */
   last: boolean
   /**

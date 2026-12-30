@@ -9,6 +9,10 @@
 | 2026-12-30 | De 20 lösta matriserna omritade, med ny uppgift bakom samma rätta bokstav. Lösningen spelas regel för regel på brädet, och skälen till att de andra svaren är fel står i serverns HTML. Lösningstexten omskriven så att den stämmer med de nya figurerna. En mening om lösningarna per sida, ny description (inte på logiktest-exempel) och updated 2026-12-30 | matrigma-test (10), logiktest-exempel-med-losningar (3), alva-labs-logiktest (3), matrislogik-test-guide (3), rotation-test-guide (1) |
 | 2026-12-30 | Tärning som vänds i lösningen till "Tärningen", mening om de rörliga lösningarna | rotation-test-guide, i-prov |
 | 2026-12-30 | En länkad mening till Matrigma-exemplen, updated 2026-12-30 | logiska-tester |
+| 2026-12-30 | De 21 talserierna är övningskort: svaren går att trycka på, domen förklarar felet, och lösningen spelas i tre steg på raden. Två uppgifter bytta (ts-art-10 och den sista, som nu är två av fem tal). Nytt avsnitt "Nio ovanligare regler i talserier" med tabell, ny description, meningar om formerna rättade, FAQ-svaret om gratis övning uppdaterat | talserier |
+| 2026-12-30 | Talserien är ett övningskort med spelad lösning, en länkad mening till talserier | i-prov |
+| 2026-12-30 | Uppgift 1 till 3 får spelad lösning, en inledande mening med länk till talserier | logiktest-exempel-med-losningar |
+| 2026-12-30 | Talserieprovet: nya uppgifter i tre former (bankversion 6, 900 uppgifter) | talserier, i-prov, krav-for-att-bli-polis, stanine-testresultat |
 
 ## Ägarens beslut 2026-12-30
 

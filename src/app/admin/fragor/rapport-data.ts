@@ -10,7 +10,9 @@ import { ALLA_MATRISFRAGOR } from '@/lib/logicTestV7/selectQuestions.v7';
 import type { LayeredQuestion } from '@/lib/logicTestV7/layered.v7';
 import { hittaFigurFraga } from '@/lib/figurserierV1/fragor.server';
 import { hittaDeduktivFraga } from '@/lib/deduktivV1/fragor.server';
-import { hittaTalserie } from '@/lib/talserierV1/fragor.server';
+import { hittaTalserie, talserieMisstag } from '@/lib/talserierV1/fragor.server';
+import { arV6 } from '@/lib/talserierV1/select';
+import { m, talUrSvar } from '@/lib/talserierV1/m6/rita';
 import { hittaSpatial } from '@/lib/spatialV1/fragor.server';
 import { hittaOrd } from '@/lib/ordforradV1/fragor.server';
 import { hittaUnderlagsfraga } from '@/lib/fragor/visning.server';
@@ -43,6 +45,15 @@ export function fragaFakta(kind: VisaKind, id: string): FragaFakta | null {
     const q = hittaOrd(id);
     return q ? { etiketter: q.options, ratt: q.correctAnswer, misstag: q.misstag } : null;
   }
+  if (kind === 'talserie') {
+    const t = hittaTalserie(id);
+    if (!t) return null;
+    if (!arV6(t)) return { etiketter: bokstaver(t.options.length), ratt: t.correctAnswer, misstag: t.misstag };
+    // Två tal: varje svar är 5 × första platsen + andra platsen.
+    const tal = (kod: number) => talUrSvar(t, kod);
+    const koder = Array.from({ length: t.form === 'par' ? 25 : 5 }, (_, i) => i);
+    return { etiketter: koder.map((i) => tal(i)?.map(m).join(' och ') ?? ''), ratt: koder.findIndex((i) => tal(i)?.every((v, j) => v === t.facit[j])), misstag: koder.map((i) => talserieMisstag(t, i) ?? '') };
+  }
   const q =
     kind === 'matris'
       ? (ALLA_MATRISFRAGOR as LayeredQuestion[]).find((x) => x.id === id)
@@ -50,9 +61,7 @@ export function fragaFakta(kind: VisaKind, id: string): FragaFakta | null {
         ? hittaFigurFraga(id)
         : kind === 'deduktiv'
           ? hittaDeduktivFraga(id)
-          : kind === 'talserie'
-            ? hittaTalserie(id)
-            : hittaSpatial(id);
+          : hittaSpatial(id);
   if (!q) return null;
   const antal = 'form' in q && q.form === 'bryter' && 'rad' in q ? q.rad.length : q.options.length;
   return { etiketter: bokstaver(antal), ratt: q.correctAnswer, misstag: q.misstag ?? [] };

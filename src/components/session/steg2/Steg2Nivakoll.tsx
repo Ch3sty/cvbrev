@@ -49,7 +49,7 @@ const GEMEN: Record<Steg2NivakollKind, string> = { talserie: 'talserier', spatia
 
 /** Vad Nivåkollen tar i typen, för startskärmens första regel. */
 const INNEHALL: Record<Steg2NivakollKind, string> = {
-  talserie: 'Tre talserier på varje nivå, från en lucka till blandade regler.',
+  talserie: 'Tre talserier på varje nivå. Ibland saknas ett tal, ibland två.',
   spatial: 'Tre uppgifter på varje nivå: vriden figur, vikning och tärningar.',
   ordforrad: 'Fyra ord på varje nivå, synonymer och motsatsord om vartannat.',
 }

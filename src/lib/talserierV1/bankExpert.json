@@ -118,7 +118,8 @@
     "text": "+20"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-01",
@@ -244,7 +245,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-01",
@@ -366,7 +368,8 @@
     "text": "×2 +4"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-01",
@@ -486,7 +489,8 @@
     "text": "summa"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-02",
@@ -608,7 +612,8 @@
     "text": "×2 −7"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-02",
@@ -728,7 +733,8 @@
     "text": "summa +1"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-02",
@@ -852,7 +858,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-02",
@@ -974,7 +981,8 @@
     "text": "−15"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-03",
@@ -1095,7 +1103,8 @@
     "text": "×2 +5"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-03",
@@ -1216,7 +1225,8 @@
     "text": "+16"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-03",
@@ -1340,7 +1350,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-03",
@@ -1460,7 +1471,8 @@
     "text": "summa −3"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-04",
@@ -1581,7 +1593,8 @@
     "text": "+16"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-04",
@@ -1705,7 +1718,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-04",
@@ -1826,7 +1840,8 @@
     "text": "summa"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-04",
@@ -1949,7 +1964,8 @@
     "text": "×(−2) +9"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-05",
@@ -2070,7 +2086,8 @@
     "text": "+24"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-05",
@@ -2195,7 +2212,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-05",
@@ -2316,7 +2334,8 @@
     "text": "summa −3"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-05",
@@ -2437,7 +2456,8 @@
     "text": "×3 +1"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-06",
@@ -2558,7 +2578,8 @@
     "text": "+11"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-06",
@@ -2808,7 +2829,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-06",
@@ -2929,7 +2951,8 @@
     "text": "summa −2"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-07",
@@ -3050,7 +3073,8 @@
     "text": "−32"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-07",
@@ -3171,7 +3195,8 @@
     "text": "summa −2"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-07",
@@ -3296,7 +3321,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-07",
@@ -3417,7 +3443,8 @@
     "text": "×(−2) +6"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-08",
@@ -3660,7 +3687,8 @@
     "text": "+24"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-08",
@@ -3784,7 +3812,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-08",
@@ -3905,7 +3934,8 @@
     "text": "summa +1"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-09",
@@ -4025,7 +4055,8 @@
     "text": "summa −1"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-09",
@@ -4149,7 +4180,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-09",
@@ -4270,7 +4302,8 @@
     "text": "−23"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-09",
@@ -4392,7 +4425,8 @@
     "text": "×2 +2"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-10",
@@ -4517,7 +4551,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-10",
@@ -4638,7 +4673,8 @@
     "text": "−23"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-10",
@@ -4759,7 +4795,8 @@
     "text": "summa −1"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-10",
@@ -4881,7 +4918,8 @@
     "text": "×2 −5"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-11",
@@ -5002,7 +5040,8 @@
     "text": "+21"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-11",
@@ -5127,7 +5166,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-11",
@@ -5247,7 +5287,8 @@
     "text": "summa +2"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-11",
@@ -5492,7 +5533,8 @@
     "text": "−10"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-12",
@@ -5617,7 +5659,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-12",
@@ -5738,7 +5781,8 @@
     "text": "×2 +3"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-12",
@@ -5860,7 +5904,8 @@
     "text": "summa +3"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-13",
@@ -5981,7 +6026,8 @@
     "text": "−29"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-13",
@@ -6105,7 +6151,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-13",
@@ -6226,7 +6273,8 @@
     "text": "summa +2"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-13",
@@ -6347,7 +6395,8 @@
     "text": "×2 +6"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-14",
@@ -6468,7 +6517,8 @@
     "text": "+27"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-14",
@@ -6592,7 +6642,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-14",
@@ -6836,7 +6887,8 @@
     "text": "summa +3"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-15",
@@ -6960,7 +7012,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-15",
@@ -7082,7 +7135,8 @@
     "text": "−25"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-15",
@@ -7204,7 +7258,8 @@
     "text": "×(−2) −9"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-16",
@@ -7326,7 +7381,8 @@
     "text": "+26"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-16",
@@ -7450,7 +7506,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-16",
@@ -7698,7 +7755,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-17",
@@ -7820,7 +7878,8 @@
     "text": "−34"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-17",
@@ -7942,7 +8001,8 @@
     "text": "×2 −4"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-18",
@@ -8063,7 +8123,8 @@
     "text": "−27"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-18",
@@ -8187,7 +8248,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-18",
@@ -8310,7 +8372,8 @@
     "text": "×2 +1"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-19",
@@ -8432,7 +8495,8 @@
     "text": "+19"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-19",
@@ -8556,7 +8620,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-19",
@@ -8677,7 +8742,8 @@
     "text": "×2 +7"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-20",
@@ -8801,7 +8867,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-15",
@@ -8922,7 +8989,8 @@
     "text": "summa +5"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-20",
@@ -9043,7 +9111,8 @@
     "text": "−18"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-21",
@@ -9169,7 +9238,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-20",
@@ -9291,7 +9361,8 @@
     "text": "×(−2) +2"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-21",
@@ -9413,7 +9484,8 @@
     "text": "×(−2) +6"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-16",
@@ -9533,7 +9605,8 @@
     "text": "summa −4"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-21",
@@ -9655,7 +9728,8 @@
     "text": "−34"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-22",
@@ -9780,7 +9854,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-22",
@@ -9902,7 +9977,8 @@
     "text": "×(−2) −2"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-22",
@@ -10023,7 +10099,8 @@
     "text": "−24"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-17",
@@ -10145,7 +10222,8 @@
     "text": "summa +5"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-23",
@@ -10269,7 +10347,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-23",
@@ -10391,7 +10470,8 @@
     "text": "×(−2) +3"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-18",
@@ -10511,7 +10591,8 @@
     "text": "summa +4"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-23",
@@ -10632,7 +10713,8 @@
     "text": "+21"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-24",
@@ -10757,7 +10839,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-24",
@@ -10878,7 +10961,8 @@
     "text": "×2 −6"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-25",
@@ -11003,7 +11087,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-19",
@@ -11124,7 +11209,8 @@
     "text": "summa −5"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-24",
@@ -11245,7 +11331,8 @@
     "text": "+16"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-25",
@@ -11367,7 +11454,8 @@
     "text": "×(−3) +1"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-20",
@@ -11488,7 +11576,8 @@
     "text": "summa −5"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-26",
@@ -11613,7 +11702,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-25",
@@ -11735,7 +11825,8 @@
     "text": "+13"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-26",
@@ -11856,7 +11947,8 @@
     "text": "×2 −5"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-27",
@@ -11980,7 +12072,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-26",
@@ -12101,7 +12194,8 @@
     "text": "+38"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-21",
@@ -12222,7 +12316,8 @@
     "text": "summa −4"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-27",
@@ -12344,7 +12439,8 @@
     "text": "×2 −1"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-27",
@@ -12465,7 +12561,8 @@
     "text": "−26"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-28",
@@ -12590,7 +12687,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-22",
@@ -12710,7 +12808,8 @@
     "text": "summa +4"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-28",
@@ -12833,7 +12932,8 @@
     "text": "×2 +9"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-28",
@@ -12956,7 +13056,8 @@
     "text": "+27"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-29",
@@ -13080,7 +13181,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-23",
@@ -13201,7 +13303,8 @@
     "text": "summa +7"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-30",
@@ -13326,7 +13429,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-29",
@@ -13448,7 +13552,8 @@
     "text": "+33"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-29",
@@ -13572,7 +13677,8 @@
     "text": "+6"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-30",
@@ -13695,7 +13801,8 @@
     "text": "−11"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-24",
@@ -13816,7 +13923,8 @@
     "text": "summa −6"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-25",
@@ -13936,7 +14044,8 @@
     "text": "summa +8"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-30",
@@ -14058,7 +14167,8 @@
     "text": "−2"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-31",
@@ -14182,7 +14292,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-31",
@@ -14306,7 +14417,8 @@
     "text": "−69"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-26",
@@ -14428,7 +14540,8 @@
     "text": "summa −8"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-27",
@@ -14548,7 +14661,8 @@
     "text": "summa +8"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-31",
@@ -14671,7 +14785,8 @@
     "text": "×3"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-32",
@@ -14794,7 +14909,8 @@
     "text": "−13"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-32",
@@ -14919,7 +15035,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-32",
@@ -15042,7 +15159,8 @@
     "text": "−13"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-33",
@@ -15167,7 +15285,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-34",
@@ -15292,7 +15411,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-33",
@@ -15415,7 +15535,8 @@
     "text": "−5"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-33",
@@ -15537,7 +15658,8 @@
     "text": "−22"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-34",
@@ -15660,7 +15782,8 @@
     "text": "−29"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-35",
@@ -15782,7 +15905,8 @@
     "text": "+28"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-35",
@@ -15909,7 +16033,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-36",
@@ -16033,7 +16158,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-28",
@@ -16154,7 +16280,8 @@
     "text": "summa −8"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-36",
@@ -16277,7 +16404,8 @@
     "text": "−2"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-34",
@@ -16400,7 +16528,8 @@
     "text": "+11"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-35",
@@ -16523,7 +16652,8 @@
     "text": "×(−3)"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-29",
@@ -16644,7 +16774,8 @@
     "text": "summa +6"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-36",
@@ -16767,7 +16898,8 @@
     "text": "×(−3)"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-37",
@@ -16890,7 +17022,8 @@
     "text": "×4"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-30",
@@ -17012,7 +17145,8 @@
     "text": "summa +10"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-31",
@@ -17133,7 +17267,8 @@
     "text": "summa +11"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-32",
@@ -17255,7 +17390,8 @@
     "text": "summa +7"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-33",
@@ -17375,7 +17511,8 @@
     "text": "summa +10"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-34",
@@ -17496,7 +17633,8 @@
     "text": "summa +9"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-37",
@@ -17618,7 +17756,8 @@
     "text": "+29"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-35",
@@ -17738,7 +17877,8 @@
     "text": "summa −10"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-37",
@@ -17863,7 +18003,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-summa-36",
@@ -17984,7 +18125,8 @@
     "text": "summa +11"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-38",
@@ -18107,7 +18249,8 @@
     "text": "+28"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-38",
@@ -18234,7 +18377,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-39",
@@ -18359,7 +18503,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-40",
@@ -18485,7 +18630,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-41",
@@ -18609,7 +18755,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-42",
@@ -18734,7 +18881,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-43",
@@ -18858,7 +19006,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-varv-44",
@@ -18983,7 +19132,8 @@
     "serie": 1
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-38",
@@ -19106,7 +19256,8 @@
     "text": "−14"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-39",
@@ -19228,7 +19379,8 @@
     "text": "−42"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-40",
@@ -19350,7 +19502,8 @@
     "text": "−31"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-41",
@@ -19472,7 +19625,8 @@
     "text": "−41"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-42",
@@ -19594,7 +19748,8 @@
     "text": "−43"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-43",
@@ -19716,7 +19871,8 @@
     "text": "−44"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-39",
@@ -19839,7 +19995,8 @@
     "text": "+10"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-44",
@@ -19961,7 +20118,8 @@
     "text": "+4"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-40",
@@ -20086,7 +20244,8 @@
     "text": "×(−2)"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-andra-45",
@@ -20208,7 +20367,8 @@
     "text": "+15"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-41",
@@ -20333,7 +20493,8 @@
     "text": "+10"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-42",
@@ -20456,7 +20617,8 @@
     "text": "×3"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-43",
@@ -20579,7 +20741,8 @@
     "text": "+4"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-44",
@@ -20703,7 +20866,8 @@
     "text": "×(−2)"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-45",
@@ -20826,7 +20990,8 @@
     "text": "×(−3)"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-e-affin-46",
@@ -20950,6 +21115,7 @@
     "text": "−4"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  }
 ]

@@ -24,6 +24,8 @@ import { captureServer } from '@/lib/analytics/server';
 import { blandaSeedat } from '../pass-figur';
 import { steg2Motor, type Niva, type Steg2Motor } from './motor.server';
 import { hittaSpatial } from '@/lib/spatialV1/fragor.server';
+import { hittaTalserie } from '@/lib/talserierV1/fragor.server';
+import { arV6 } from '@/lib/talserierV1/select';
 import { IPROV_TEST_TYPE, iprovDelar, type IprovDelDef, type IprovDelResultat, type IprovVy } from './iprov';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -68,12 +70,18 @@ function lasMeta(meta: unknown): IprovMeta | null {
 function kalla(d: IprovDelDef): { motor: Steg2Motor | null; nivaer: Niva[]; filter: (m: Steg2Motor, id: string) => boolean } {
   const motor = steg2Motor(d.kind);
   if (d.kind === 'ordforrad') return { motor, nivaer: ['grund', 'avancerad', 'expert'], filter: (m, id) => m.gruppNyckel(id) === d.form };
-  if (d.kind === 'talserie') return { motor, nivaer: ['avancerad', 'expert'], filter: () => true };
+  if (d.kind === 'talserie') return { motor, nivaer: ['avancerad', 'expert'], filter: (_m, id) => arTvaTal(id) };
   if (d.form === 'Bklipp') return { motor, nivaer: ['expert'], filter: (m, id) => m.gruppNyckel(id) === 'B' };
   if (d.form === 'D') return { motor, nivaer: ['grund', 'avancerad', 'expert'], filter: (m, id) => m.gruppNyckel(id) === 'D' };
   // Tärningsdeltestet: två och tre tärningar, frågeformerna i myndighetens övningar.
   return { motor, nivaer: ['grund', 'avancerad', 'expert'], filter: (_m, id) => IPROV_TARNING.includes(hittaSpatial(id)?.tarning) };
 }
+
+/** Talserierna med två tomma rutor, I-provets form. */
+export const arTvaTal = (id: string): boolean => {
+  const q = hittaTalserie(id);
+  return !!q && (arV6(q) ? q.form === 'par' : q.luckor === 2);
+};
 
 const IPROV_TARNING: readonly (string | undefined)[] = ['par', 'tre'];
 

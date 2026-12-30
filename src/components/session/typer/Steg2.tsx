@@ -42,6 +42,8 @@ import { gemensamma, beskrivTarning, ritaVy, type Ton, type Vy } from '@/lib/spa
 import { LedtradKontext } from './ledtrad'
 import type { ArkStansFigur, ArkUtFigur, BrickFigur, GenomgangSpatial, Ruta, SpatialFigur, VisadSpatial } from '@/lib/spatialV1/types'
 import type { GenomgangTalserie, VisadTalserie } from '@/lib/talserierV1/types'
+import { m, talUrSvar, type Visad6 } from '@/lib/talserierV1/m6/rita'
+import Talserie6Uppgift, { Talserie6Dom, arF6, arG6, miniRad } from './Talserie6'
 import { visaTal } from '@/lib/talserierV1/layout'
 import type { Steg2Kind } from '@/app/dashboard/tester/testConfig'
 import { FORM_NAMN, SPATIAL_TYP_NAMN } from '@/lib/tester/steg2/namn'
@@ -75,7 +77,7 @@ interface OrdGenomgang extends OrdVisad {
 }
 
 export type Steg2U =
-  | (RamUppgift & { kind: 'talserie'; v: VisadTalserie })
+  | (RamUppgift & { kind: 'talserie'; v: VisadTalserie | Visad6 })
   | (RamUppgift & { kind: 'spatial'; v: VisadSpatial })
   | (RamUppgift & { kind: 'ordforrad'; v: OrdVisad })
 
@@ -108,6 +110,8 @@ export function steg2Facit(kind: Steg2Kind, g: unknown, valt: number | null, cor
   const fel = valt !== null && valt !== ratt
   const korrekt = correct ?? (valt !== null && valt === ratt)
   if (kind === 'talserie') {
+    // Version 6: stegen står vid brädet och det egna svaret förklaras i domen (Talserie6Dom).
+    if (arG6(g)) return { ratt, correct: korrekt, regel: null, misstag: null, data: g }
     const t = g as GenomgangTalserie
     return { ratt, correct: korrekt, regel: t.regel ?? null, misstag: fel ? t.misstag?.[valt!] || null : null, data: g }
   }
@@ -213,8 +217,14 @@ function TalTvaRader({ u, facit }: { u: VisadTalserie; facit: number | null }) {
   )
 }
 
-function TalserieUppgift({ u, vald, facit, efterFel, onValj, last, facitData }: UppgiftProps<Extract<Steg2U, { kind: 'talserie' }>>) {
-  const v = u.v
+function TalserieUppgift(p: UppgiftProps<Extract<Steg2U, { kind: 'talserie' }>>) {
+  const { u, vald, facit, facitData, last, onValj } = p
+  if (arF6(u.v)) return <Talserie6Uppgift nyckel={u.nyckel} v={u.v} vald={vald} g={facit != null && arG6(facitData) ? facitData : null} last={last} onValj={onValj} />
+  return <TalserieGammal {...p} v={u.v} />
+}
+
+/** Frågorna i bankversion 1 till 5, i gamla genomgångar. */
+function TalserieGammal({ v, vald, facit, efterFel, onValj, last, facitData }: UppgiftProps<Extract<Steg2U, { kind: 'talserie' }>> & { v: VisadTalserie }) {
   const data = facit != null ? ((facitData as GenomgangTalserie | undefined) ?? null) : null
   const par = v.luckor === 2
   const varvad = Boolean(data?.bagar?.some((b) => b.serie !== undefined))
@@ -1052,12 +1062,22 @@ export function Steg2Uppgift(p: UppgiftProps<Steg2U>) {
 const NAMN: Record<Steg2Kind, string> = { talserie: 'Talserier', spatial: 'Spatial förmåga', ordforrad: 'Ordförråd' }
 
 const RITARE: Record<Steg2Kind, TypRitare<Steg2U>> = {
-  talserie: { kind: 'talserie', namn: NAMN.talserie, form: 'smal', antalAlternativ: (u) => u.v.options.length, Uppgift: Steg2Uppgift, Miniatyr: ListMiniatyr },
+  talserie: {
+    kind: 'talserie',
+    namn: NAMN.talserie,
+    form: 'smal',
+    // Två tal: uppgiften tar själv emot tangenterna, ett tal i taget.
+    antalAlternativ: (u) => (u.kind !== 'talserie' ? 0 : arF6(u.v) ? (u.v.form === 'par' ? 0 : u.v.val.length) : u.v.options.length),
+    Uppgift: Steg2Uppgift,
+    Miniatyr: ListMiniatyr,
+    Forklaring: ({ facit, valt }) => (arG6(facit.data) ? <Talserie6Dom facit={facit} valt={valt} /> : (facit.detalj ?? null)),
+    svarEtikett: (u, i) => (u.kind === 'talserie' && arF6(u.v) ? (talUrSvar(u.v, i)?.map(m).join(' och ') ?? '') : BOKSTAV(i)),
+  },
   spatial: {
     kind: 'spatial',
     namn: NAMN.spatial,
     form: 'smal',
-    antalAlternativ: (u) => u.v.options.length,
+    antalAlternativ: (u) => (u.kind === 'spatial' ? u.v.options.length : 0),
     Uppgift: Steg2Uppgift,
     Miniatyr: ListMiniatyr,
     Forklaring: SpatialForklaring,
@@ -1070,7 +1090,7 @@ const RITARE: Record<Steg2Kind, TypRitare<Steg2U>> = {
     kind: 'ordforrad',
     namn: NAMN.ordforrad,
     form: 'smal',
-    antalAlternativ: (u) => u.v.options.length,
+    antalAlternativ: (u) => (u.kind === 'ordforrad' ? u.v.options.length : 0),
     Uppgift: Steg2Uppgift,
     Miniatyr: ListMiniatyr,
     Forklaring: OrdForklaring,
@@ -1084,19 +1104,19 @@ const RITARE: Record<Steg2Kind, TypRitare<Steg2U>> = {
  */
 function ListMiniatyr({ u }: { u: Steg2U }) {
   if (u.kind === 'talserie') {
-    const n = u.v.visade.length + u.v.luckor
+    const rad = miniRad(u.v)
     return (
       <span className="inline-flex gap-[3px]" data-mini="talserie">
-        {Array.from({ length: n }, (_, i) => {
-          const lucka = i >= u.v.visade.length
+        {rad.map((tal, i) => {
+          const lucka = tal === null
           return (
             <i
               key={i}
-              className={`flex h-[22px] w-[22px] items-center justify-center rounded-[5px] font-sess-display text-[10px] font-bold not-italic tabular-nums sm:w-[26px] ${
+              className={`flex h-[22px] w-[22px] items-center justify-center rounded-[5px] font-sess-display text-[10px] font-bold not-italic tabular-nums ${rad.length > 8 ? 'max-sm:w-[17px] max-sm:text-[8.5px]' : ''} sm:w-[26px] ${
                 lucka ? 'border border-dashed border-kant-stark bg-ton text-ink-3' : 'bg-papper-2 text-ink-1'
               }`}
             >
-              {lucka ? '?' : visaTal(u.v.visade[i])}
+              {tal === null ? '?' : visaTal(tal)}
             </i>
           )
         })}
@@ -1140,17 +1160,16 @@ export function Steg2Miniatyrer({ poster }: { poster: Steg2U[] }) {
 
 function Miniatyr({ u }: { u: Steg2U }) {
   if (u.kind === 'talserie') {
-    const n = u.v.visade.length + u.v.luckor
     return (
       <span className="flex h-12 items-center gap-[3px] rounded-xl border border-kant bg-papper px-2">
-        {Array.from({ length: n }, (_, i) => {
-          const lucka = i >= u.v.visade.length
+        {miniRad(u.v).map((tal, i) => {
+          const lucka = tal === null
           return (
             <span
               key={i}
               className={`flex h-7 min-w-[22px] items-center justify-center rounded-md border px-0.5 text-[11px] font-bold tabular-nums ${lucka ? 'border-dashed border-kant-stark text-ink-3' : 'border-kant text-ink-1'}`}
             >
-              {lucka ? '?' : visaTal(u.v.visade[i])}
+              {tal === null ? '?' : visaTal(tal)}
             </span>
           )
         })}

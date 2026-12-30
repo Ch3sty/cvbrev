@@ -109,6 +109,8 @@ describe('delningen stannar i delningen', () => {
     }
     ga(rot)
     expect(traffar.sort()).toEqual([
+      // Admins kundkort räknar bara raderna per konto, innehållet läses aldrig.
+      'lib/admin/kunder/uppgifter.server.ts',
       'lib/konto/avslut.server.ts',
       'lib/konto/raderaKonto.server.ts',
       'lib/personlighet/delning-rad.ts',

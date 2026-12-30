@@ -28,7 +28,7 @@ export default function ProvUppgiftVy({
   nr: number
   antal: number
   vald: number | null
-  onValj?: (i: number) => void
+  onValj?: (i: number | null) => void
   last?: boolean
   /** p i artiklarna: kompakt, med underlaget över uppgiften och utan rubriker. */
   rubrik?: 'h2' | 'p'

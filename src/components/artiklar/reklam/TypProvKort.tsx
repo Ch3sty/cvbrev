@@ -57,7 +57,7 @@ export const TYP_PROVKORT: Record<ProvKortTyp, TypCopy> = {
   talserie: {
     etikett: 'Öva talserier',
     rubrik: 'Talserier i tre nivåer, med lösning efter varje rad',
-    text: 'Grundnivån är gratis med konto: femton talserier på tolv minuter och genomgång av varje rad. Sedan två luckor som i I-provet.',
+    text: 'Grundnivån är gratis med konto: femton talserier på tolv minuter och genomgång av varje rad. Sedan fler rader där två tal saknas, som i I-provet.',
     knapp: 'Gör grundnivån i talserier',
     href: viaKonto('/dashboard/tester/talserier-grund'),
     sekundar: { text: 'I-provet, övningsprov', href: viaKonto('/dashboard/tester/iprov') },

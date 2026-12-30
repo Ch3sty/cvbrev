@@ -152,7 +152,7 @@ export const HJALP_RUTOR: Record<HjalpId, HjalpRutaText> = {
     id: 'B12',
     grupp: 'B',
     rubrik: 'Talserier: vad är det?',
-    text: 'Du ser en rad tal och en eller två tomma rutor sist. Talen följer en regel, till exempel plus fem, gånger två, en skillnad som växer eller två serier som turas om, och du väljer talen som fortsätter raden. Med två luckor väljer du ett talpar i ordning, vänster lucka först. Tränar samma förmåga som talserierna i I-provet. Skriv ner skillnaden mellan talen innan du tittar på alternativen.',
+    text: 'Du ser en rad tal där ett eller två tal saknas, sist eller mitt i raden. Talen följer en regel, till exempel plus fem, gånger två, en skillnad som växer eller två serier som turas om, och du väljer talet som passar bland fem. Saknas två tal väljer du två av fem, talet till den vänstra rutan först. I träningen kan du också skriva svaret själv och ta hjälp av en ledtråd, men då räknas uppgiften inte in i din nivå. Tränar samma förmåga som talserierna i I-provet. Skriv ner skillnaden mellan talen innan du tittar på alternativen.',
   },
   B13: {
     id: 'B13',

@@ -14,6 +14,9 @@
  *     serie="4, 9, 14, 19, ?" alternativ="21|23|24|29" ratt="C">lösningen</Ovning>
  *   <Ovning id="logik-u13" ... typ="pastaende" pastaende="..." alternativ="Sant|Falskt|Går inte att avgöra" ratt="B">
  *
+ *   <Ovning id="ts-art-01">                 artikelns egen talserie ur talserier.json,
+ *     med samma förklaring i tre steg som testerna (TalLosning)
+ *
  * Figuruppgifter (id i matriser8, matriser, serier eller analogier)
  * läser figur, alternativ och facit ur datan, aldrig ur MDX (V14).
  * Textuppgifter har facit i MDX-attributet ratt, som är datan där.
@@ -28,9 +31,12 @@ import { FigurV7, type LayeredCell } from '@/lib/logicTestV7/layered.v7'
 import type { MatrisRegler } from '@/lib/logicTestV7/layered.v7'
 import { hamta, uttagen } from '@/components/artiklar/MatrisUppgift'
 import { MATRISER8 } from '@/lib/artikelfigurer/matriser8.server'
+import { artikelFacit, artikelTalserie, talserieFraga, talserieText, tvaAvFem } from '@/lib/artikelfigurer/talserier.server'
+import { m } from '@/lib/talserierV1/m6/rita'
 import { broStar, broText, OVNING_PROV_ANKARE, VANTETEXT_SIDOR, type OvningForm } from '@/lib/artiklar/ovning'
 import OvningSvar from './OvningSvar'
 import OvningRegler from './OvningRegler'
+import TalLosning from './TalLosning'
 
 const BOKSTAV = (i: number) => String.fromCharCode(65 + i)
 
@@ -124,7 +130,7 @@ export function LosningSummary({ text = 'Visa lösning' }: { text?: string }) {
 }
 
 /** Brädet: figurerna, talserien eller påståendet. */
-function Brade({ id, form, fig, serie, pastaende, facitText }: { id: string; form: OvningForm; fig: Figurdata | null; serie?: string; pastaende?: string; facitText?: string }) {
+function Brade({ id, form, fig, serie, pastaende, facitText }: { id: string; form: OvningForm; fig: Figurdata | null; serie?: string; pastaende?: string; facitText?: string | string[] }) {
   if (fig) {
     return (
       <div className="sess-brade ov-brade" data-kol={form === 'serie' ? 'serie' : String(fig.kolumner)} data-matris-nyckel={fig.regler ? id : undefined} aria-hidden="true">
@@ -146,6 +152,7 @@ function Brade({ id, form, fig, serie, pastaende, facitText }: { id: string; for
   if (form === 'tal' && serie) {
     // Talserien som text med kommatecken (V3): "4, 9, 14, 19, ?".
     const tal = serie.split(',').map((t) => t.trim())
+    let lucka = 0
     return (
       <ol className="sess-brade ov-brade ov-talbrade" data-n={tal.length}>
         {tal.map((t, i) =>
@@ -153,7 +160,7 @@ function Brade({ id, form, fig, serie, pastaende, facitText }: { id: string; for
             <li key={i} className="sess-lucka ov-lucka ov-tallucka">
               <span className="ov-fragetecken">?</span>
               <span className="ov-facit" aria-hidden="true">
-                {facitText}
+                {Array.isArray(facitText) ? facitText[lucka++] : facitText}
               </span>
             </li>
           ) : (
@@ -206,30 +213,37 @@ export interface OvningProps {
   slug?: string
   /** Provets typ när provrutan står ovanför kortet (markeraProvOvanfor). */
   provovanfor?: string
+  /** Talserierna: bron till provet står bara där artikeln ber om den (bro="ja"). */
+  bro?: string
 }
 
 /** Kortet. Används direkt i MDX och av UttagenOvning. */
 export function Ovning(p: OvningProps & { figur?: Figurdata | null }) {
   const fig = p.figur !== undefined ? p.figur : figurdata(p.id)
-  const texter = dela(p.alternativ)
-  const form: OvningForm = fig ? fig.form : p.typ === 'tal' || p.typ === 'pastaende' ? p.typ : 'text'
+  const tal = fig ? undefined : artikelTalserie(p.id)
+  const facit = tal ? artikelFacit(p.id) : null
+  // Uppgifter med svaren i MDX (logik-u1) får bara spelaren ur datan.
+  const egen = tal && (tal.alternativ || tal.val) ? tal : undefined
+  const texter = egen ? (egen.val ? egen.val.map((v) => m(v)) : egen.alternativ!.map((o) => o.map(m).join(' och '))) : dela(p.alternativ)
+  const form: OvningForm = fig ? fig.form : egen ? 'tal' : p.typ === 'tal' || p.typ === 'pastaende' ? p.typ : 'text'
   if (!fig && texter.length === 0) throw new Error(`Ovning: ${p.id} saknar både figurdata och alternativ`)
-  const ratt = fig ? fig.ratt : (p.ratt ?? '').trim().toUpperCase().charCodeAt(0) - 65
+  const tva = egen?.val ? egen.facit.map((v) => egen.val!.indexOf(v)) : undefined
+  const ratt = fig ? fig.ratt : egen ? (tva ? tva[0] : egen.ratt!) : (p.ratt ?? '').trim().toUpperCase().charCodeAt(0) - 65
   const antal = fig ? fig.alternativ.length : texter.length
   if (!(ratt >= 0 && ratt < antal)) throw new Error(`Ovning: ${p.id} har inget giltigt facit`)
-  const alt = altForm(form, texter)
-  const fraga = p.fraga ?? (fig ? FIGUR_FRAGA : undefined)
+  const alt = egen ? 'tal' : altForm(form, texter)
+  const fraga = p.fraga ?? (fig ? FIGUR_FRAGA : egen ? talserieFraga(egen) : undefined)
   const sida = form === 'matris' || form === 'analogi'
   const slug = p.slug ?? ''
-  const bro = broStar(form, p.provovanfor) ? p.provovanfor : null
+  const bro = broStar(form, p.provovanfor) && (!egen || p.bro) ? p.provovanfor : null
 
   return (
     <figure className="not-prose prov-rum ov" data-ovning={p.id} data-form={form} data-vanta={VANTETEXT_SIDOR.has(slug) ? '' : undefined}>
       <Topp nr={p.nr} av={p.av} niva={p.niva} steg={p.steg} />
       <div className="ov-kropp" data-sida={sida ? '' : undefined}>
-        <Brade id={p.id} form={form} fig={fig} serie={p.serie} pastaende={p.pastaende} facitText={texter[ratt]} />
+        <Brade id={p.id} form={form} fig={fig} serie={egen ? egen.rad.map((v) => (v === null ? '?' : m(v))).join(', ') : p.serie} pastaende={p.pastaende} facitText={egen ? egen.facit.map(m) : texter[ratt]} />
         {fraga ? <p className="ov-fraga">{fraga}</p> : null}
-        <div className={`ov-alt${alt === 'fig' ? ' sess-fig' : ''}${fig?.regler ? ' sess-alt-matris' : ''}`} data-alt={alt} data-n={antal} role="group" aria-label="Svarsalternativ">
+        <div className={`ov-alt${alt === 'fig' ? ' sess-fig' : ''}${fig?.regler ? ' sess-alt-matris' : ''}`} data-alt={alt} data-n={antal} data-par={egen && !tva && egen.facit.length === 2 ? '' : undefined} role="group" aria-label="Svarsalternativ">
           {Array.from({ length: antal }, (_, i) => (
             <button
               key={i}
@@ -237,7 +251,7 @@ export function Ovning(p: OvningProps & { figur?: Figurdata | null }) {
               className="sess-kloss ov-kloss"
               data-ov-alt=""
               data-svar={BOKSTAV(i)}
-              data-ratt={i === ratt ? '' : undefined}
+              data-ratt={(tva ? tva.includes(i) : i === ratt) ? '' : undefined}
               data-tillstand="neutral"
               aria-pressed="false"
               aria-label={alt === 'fig' ? `Alternativ ${BOKSTAV(i)}` : undefined}
@@ -250,11 +264,12 @@ export function Ovning(p: OvningProps & { figur?: Figurdata | null }) {
             </button>
           ))}
         </div>
-        <OvningSvar uppgiftId={p.id} ratt={ratt} form={form} slug={slug} />
+        <OvningSvar uppgiftId={p.id} ratt={ratt} form={form} slug={slug} fel={egen?.fel} tva={tva} tvaFel={tva ? tvaAvFem(egen!) : undefined} />
         <details className="ov-losning" data-losning="">
           <LosningSummary />
           <div className="ov-los-kropp">
             {fig?.regler ? <OvningRegler nyckel={p.id} regler={fig.regler} slug={slug} /> : null}
+            {facit ? <TalLosning g={facit} /> : null}
             {p.children}
             {fig?.fel?.some(Boolean) ? (
               <>
@@ -281,7 +296,7 @@ export function Ovning(p: OvningProps & { figur?: Figurdata | null }) {
           </div>
         </details>
       </div>
-      {fig ? <figcaption className="sr-only">{fig.beskrivning}</figcaption> : null}
+      {fig || egen ? <figcaption className="sr-only">{fig ? fig.beskrivning : talserieText(egen!)}</figcaption> : null}
     </figure>
   )
 }

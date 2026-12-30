@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest'
 // @ts-ignore ren JavaScript
 import { verifiera, forskjutnaPar } from '../../../../scripts/talserier-verifiera.mjs'
-import { valjTalserier, poolFor, allaTalserier, talserieVersion, MAX_PER_FAMILJ, TALSERIE_VERSION } from '../select'
+import { valjTalserier, poolFor, gamlaTalserier, talserieVersion, MAX_PER_FAMILJ, TALSERIE_VERSION } from '../select'
 
 const NIVAER = ['grund', 'avancerad', 'expert'] as const
 
@@ -29,7 +29,7 @@ describe('talseriernas bankversion 2', () => {
   })
 
   it('version 2 lägger till cirka 100 uppgifter och håller familjetaket', () => {
-    const nya = allaTalserier().filter((q) => q.fran_version === 2)
+    const nya = gamlaTalserier().filter((q) => q.fran_version === 2)
     expect(nya.length).toBe(100)
     for (const niva of NIVAER) {
       expect(poolFor(niva, 2).length).toBeGreaterThan(poolFor(niva, 1).length)
@@ -54,7 +54,7 @@ describe('talseriernas bankversion 2', () => {
   })
 
   it('ingen ny rad är en förskjutning av en annan rad (V7)', () => {
-    const par = (forskjutnaPar(allaTalserier()) as { a: { fran_version: number }; b: { fran_version: number } }[]).filter(
+    const par = (forskjutnaPar(gamlaTalserier()) as { a: { fran_version: number }; b: { fran_version: number } }[]).filter(
       (p) => p.a.fran_version === 2 || p.b.fran_version === 2
     )
     expect(par).toEqual([])
@@ -67,7 +67,7 @@ describe('talseriernas bankversion 2', () => {
   })
 
   it('den oberoende verifieraren godkänner alla uppgifter', () => {
-    const fel = allaTalserier().flatMap((q) => verifiera(q).fel as string[])
+    const fel = gamlaTalserier().flatMap((q) => verifiera(q).fel as string[])
     expect(fel).toEqual([])
   })
 })

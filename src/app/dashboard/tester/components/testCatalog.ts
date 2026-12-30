@@ -76,7 +76,7 @@ export const NIVA_GOR: Record<Exclude<TestGroupKey, 'personlighet'>, Record<Test
   logik: { Grund: 'en regel', Avancerad: 'två regler', Expert: 'tre regler' },
   figurer: { Grund: 'en regel', Avancerad: 'två regler', Expert: 'tre regler' },
   deduktiv: { Grund: 'tre villkor', Avancerad: 'fem villkor', Expert: 'villkor i rörelse' },
-  talserie: { Grund: 'en lucka', Avancerad: 'två luckor', Expert: 'blandade regler' },
+  talserie: { Grund: 'mest ett tal', Avancerad: 'mest två tal', Expert: 'svårare regler' },
   spatial: { Grund: 'en vikning', Avancerad: 'två vikningar', Expert: 'speglingar, klipp' },
   ordforrad: { Grund: 'vardagsord', Avancerad: 'formella ord', Expert: 'lånord' },
   verbal: { Grund: 'svaret står i texten', Avancerad: 'två ståndpunkter', Expert: 'argument' },

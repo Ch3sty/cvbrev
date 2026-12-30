@@ -61,7 +61,10 @@ export interface TalserieFraga {
   bagar: TalserieBage[];
   /** Bankversionen uppgiften kom med (2: frågebanksomgången 2026-11-19, 3: omgång 2 och 4: omgång 3 samma dag). */
   fran_version: 1 | 2 | 3 | 4;
-  /** Väljs aldrig till nya sessioner från den här talserie_version. */
+  /**
+   * Väljs aldrig till nya sessioner från den här talserie_version. Alla frågor i den här formen slutar i version 6:
+   * de nya, och de 18 gamla som fick vara kvar, ligger i bank6.json (m6/).
+   */
   pensionerad_fran?: number;
 }
 

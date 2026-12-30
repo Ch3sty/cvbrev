@@ -5,13 +5,9 @@
  * pensioneras från version 5. Sessioner i version 4 har samma pool som förut.
  */
 import { describe, expect, it } from 'vitest'
-import { poolFor, TALSERIE_VERSION, valjTalserier } from '../select'
+import { poolFor, valjTalserier } from '../select'
 
 describe('talseriernas bankversion 5', () => {
-  it('version 5 är påslagen', () => {
-    expect(TALSERIE_VERSION).toBe(5)
-  })
-
   it('ts-g-andra-23 dras aldrig i version 5 men finns kvar i version 4', () => {
     expect(poolFor('grund', 5).some((q) => q.id === 'ts-g-andra-23')).toBe(false)
     expect(poolFor('grund', 4).some((q) => q.id === 'ts-g-andra-23')).toBe(true)

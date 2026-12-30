@@ -57,6 +57,8 @@ function startSvar(typ: ProvTyp) {
 
 /** Svarskontrollerna i den aktuella uppgiften: radio om sådana finns, annars knappar utom start och navigering. */
 function svarsknappar(): HTMLElement[] {
+  const tva = document.querySelectorAll<HTMLElement>('[data-form="par"] [data-steg2-alternativ] button')
+  if (tva.length) return [...tva]
   const radio = screen.queryAllByRole('radio')
   const alla = radio.length ? radio : screen.queryAllByRole('button')
   return alla.filter(
@@ -79,6 +81,10 @@ async function svara() {
   })
   const primar = document.querySelector<HTMLButtonElement>('[data-primar]')
   if (!primar) throw new Error('ramens primärknapp saknas')
+  // Talserier där två tal saknas: ett tal till innan svaret går att bekräfta.
+  if (document.querySelector('[data-form="par"]')) await act(async () => {
+    fireEvent.click(document.querySelectorAll<HTMLElement>('[data-steg2-alternativ] button')[1])
+  })
   await act(async () => {
     fireEvent.click(primar)
   })

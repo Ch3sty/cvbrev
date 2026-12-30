@@ -79,6 +79,10 @@ async function svara() {
   })
   const knapp = ruta().querySelector<HTMLButtonElement>('[data-artikel-prov-svara]')
   if (!knapp) throw new Error('Svara saknas i rutan')
+  // Talserier där två tal saknas: ett tal till innan Svara går att trycka på.
+  if (ruta().querySelector('[data-form="par"]')) await act(async () => {
+    fireEvent.click(ruta().querySelectorAll<HTMLElement>('[data-steg2-alternativ] button')[1])
+  })
   await act(async () => {
     fireEvent.click(knapp)
   })

@@ -73,7 +73,7 @@ const AVANCERAD_SATS: Record<string, string> = {
   deduktiv: 'gäller fem villkor',
   verbal: 'står två ståndpunkter mot varandra',
   numerisk: 'krävs flera räknesteg',
-  talserie: 'har serien två luckor',
+  talserie: 'saknas oftare två tal',
   spatial: 'viks figuren två gånger',
   ordforrad: 'är orden formella',
 };

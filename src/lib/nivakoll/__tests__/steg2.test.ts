@@ -110,17 +110,19 @@ describe('facit finns på servern, aldrig i klientens form', () => {
           expect(u.kind).toBe(kind)
           const v = (u as { v: Record<string, unknown> }).v
           // Inget facit, ingen regel, ingen förklaring i det klienten får.
-          for (const f of ['correctAnswer', 'rattVisat', 'misstag', 'regel', 'forklaring', 'facit_betyder', 'bagar', 'p_prior']) expect(v, `${kind} ${u.nyckel} ${f}`).not.toHaveProperty(f)
-          const options = v.options as unknown[]
+          for (const f of ['correctAnswer', 'rattVisat', 'misstag', 'regel', 'forklaring', 'facit', 'steg', 'sort', 'facit_betyder', 'bagar', 'p_prior']) expect(v, `${kind} ${u.nyckel} ${f}`).not.toHaveProperty(f)
+          // Talserierna: fem tal i val, och två tal som 5 × första platsen + andra.
+          const par = v.form === 'par'
+          const options = (v.options ?? v.val) as unknown[]
           expect(Array.isArray(options) && options.length >= 2).toBe(true)
-          const b0 = bedom(kind, u, '0', 'session-1')!
+          const b0 = bedom(kind, u, par ? '1' : '0', 'session-1')!
           const ratt = Number(b0.genomgang.ratt)
           expect(ratt).toBeGreaterThanOrEqual(0)
-          expect(ratt).toBeLessThan(options.length)
+          expect(ratt).toBeLessThan(par ? 25 : options.length)
           const rb = bedom(kind, u, String(ratt), 'session-1')!
           expect(rb.correct, `${kind} ${u.nyckel}`).toBe(true)
           expect(rb.genomgang.data).toBeTruthy()
-          const fel = bedom(kind, u, String((ratt + 1) % options.length), 'session-1')!
+          const fel = bedom(kind, u, String(par ? 5 * (ratt % 5) + Math.floor(ratt / 5) : (ratt + 1) % options.length), 'session-1')!
           expect(fel.correct).toBe(false)
           expect(bedom(kind, u, null, 'session-1')!.selected).toBe(-1)
         }

@@ -35,7 +35,19 @@ const ruta = (t: string, extra: string, bredd: number) =>
   `<td align="center" valign="middle" width="${bredd}" height="${bredd}" style="${extra}border-radius:10px;font-family:Arial,Helvetica,sans-serif;">${escapeHtml(t)}</td>`;
 
 /** Talserien på väggen, med svaret i koppar. Utan svar står ett frågetecken sist. */
-export function talrad(tal: readonly (number | string)[], facit: readonly string[] | null): string {
+export function talrad(tal: readonly (number | string | null)[], facit: readonly string[] | null): string {
+  // null i raden: svaret står där (talserier med ett tal i mitten). Över åtta tal delas raden på två.
+  if (tal.includes(null)) {
+    let k = 0;
+    const alla = tal.map((t) => (t === null ? { t: facit?.[k++] ?? '?', svar: true } : { t: String(t), svar: false }));
+    const per = alla.length > 8 ? Math.ceil(alla.length / 2) : alla.length;
+    const bredd = per > 6 ? 36 : 44;
+    const stil = `font-size:${bredd > 40 ? 18 : 15}px;font-weight:700;`;
+    const rader = Array.from({ length: Math.ceil(alla.length / per) }, (_, i) => alla.slice(i * per, (i + 1) * per));
+    return `<table role="presentation" align="center" cellpadding="0" cellspacing="5" border="0">${rader
+      .map((rad) => `<tr>${rad.map((r) => ruta(r.t, `background-color:${r.svar ? '#E27A2C;color:#1A1206' : '#FFFFFF;color:#1E2654'};${stil}`, bredd)).join('')}</tr>`)
+      .join('')}</table>`;
+  }
   const b = tal.length + (facit?.length ?? 1) > 6 ? 36 : 44;
   const s = `font-size:${b > 40 ? 18 : 15}px;font-weight:700;`;
   return `<table role="presentation" align="center" cellpadding="0" cellspacing="5" border="0"><tr>${tal

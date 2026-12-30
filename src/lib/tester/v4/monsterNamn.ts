@@ -20,7 +20,8 @@ import matrisJson from '@/lib/logicTestV7/familjer.json';
 import { SERIE_FAMILJER } from '@/lib/figurserierV1/familjer';
 import { DEDUKTIV_FAMILJ_NAMN } from '@/lib/deduktivV1/familjer';
 import { VN_FAMILJ_NAMN } from '@/lib/tester/pass-copy';
-import { FAMILJ_NAMN as TALSERIE_NAMN, FORM_NAMN } from '@/lib/tester/steg2/namn';
+import { FORM_NAMN } from '@/lib/tester/steg2/namn';
+import { SORT as TALSERIE_NAMN, sort6 } from '@/lib/talserierV1/m6/sorter';
 import type { TestTypId } from './typer';
 
 type Rad = { namn: string; ova: string };
@@ -89,14 +90,24 @@ const NUMERISK_OVA: Readonly<Record<string, string>> = {
 };
 
 const TALSERIE_OVA: Readonly<Record<string, string>> = {
-  aritmetisk: 'Öva på samma steg varje gång',
-  geometrisk: 'Öva på gånger och delat',
-  andra_ordningen: 'Öva på växande differens',
-  vaxelvis: 'Öva på växelvis plus och minus',
-  varvad: 'Öva på två varvade serier',
-  geodiff: 'Öva på differensen som fördubblas',
-  affin: 'Öva på gånger och plus',
-  summa: 'Öva på summan av de två före',
+  steg: 'Öva på samma steg varje gång',
+  ganger: 'Öva på gånger och delat',
+  vaxer: 'Öva på steg som ändras jämnt',
+  turas2: 'Öva på två steg som turas om',
+  turas3: 'Öva på tre steg som turas om',
+  rakna2: 'Öva på två räknesätt som turas om',
+  dubblas: 'Öva på steg som dubblas eller halveras',
+  serier: 'Öva på två serier som turas om',
+  summa: 'Öva på summan av talen före',
+  hall: 'Öva på steg som växer och byter håll',
+  faktor: 'Öva på gånger med ett tal som ändras',
+  potens: 'Öva på kvadrattal och kubiktal',
+  trappa: 'Öva på steg som kommer två gånger',
+  varannan: 'Öva på rader där vartannat steg ändras',
+  rakna3: 'Öva på två räknesätt där ett ändras',
+  skillnad: 'Öva på skillnaden mellan talen före',
+  stegsumma: 'Öva på steg som läggs ihop',
+  vaxer3: 'Öva på steg som ändras mer och mer',
 };
 
 const SPATIAL_OVA: Readonly<Record<string, string>> = {
@@ -142,6 +153,8 @@ export function monsterId(typ: TestTypId, f: string | null | undefined): string 
   if (!f) return null;
   const t = MONSTER_NAMN[typ];
   if (t[f]) return f;
+  // Talserier före bankversion 6: gamla familjer och sparade namn räknas i sorten de motsvarar.
+  if (typ === 'talserie') return sort6(f);
   const lag = f.trim().toLowerCase();
   for (const [id, r] of Object.entries(t)) if (r.namn.toLowerCase() === lag) return id;
   return null;

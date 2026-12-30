@@ -27,6 +27,9 @@ import { klientform, nycklarFor, passPool } from '@/lib/tester/pass-bank.server'
 import { bedom as bedomNivakoll, uppgiftFor } from '@/lib/nivakoll/motor.server'
 import { steg2Motor, type Niva } from '@/lib/tester/steg2/motor.server'
 import { IPROV_DELAR } from '@/lib/tester/steg2/iprov'
+import { arTvaTal } from '@/lib/tester/steg2/iprov.server'
+import { valjTal6 } from '@/lib/talserierV1/select'
+import type { Form6 } from '@/lib/talserierV1/m6/rita'
 import { hittaSpatial } from '@/lib/spatialV1/fragor.server'
 import type { TarningSort } from '@/lib/spatialV1/types'
 import type { NivakollKind } from '@/lib/nivakoll/niva'
@@ -127,16 +130,17 @@ function vnUrval(kind: 'verbal' | 'numerisk', seed: string): ProvRef[] {
 }
 
 /** `tarning` väljer bland tärningarna i form C: två tärningar i I-provet, fyra svar i spatial förmåga. */
-function steg2Ur(kind: Steg2ProvKind, niva: Niva, grupp: string | null, seed: string, utom: ReadonlySet<string>, tarning: TarningSort | null = null): string | null {
+function steg2Ur(kind: Steg2ProvKind, niva: Niva, grupp: string | null, seed: string, utom: ReadonlySet<string>, tarning: TarningSort | null = null, tvaTal = false): string | null {
   const m = steg2Motor(kind)
   if (!m) return null
-  const pool = m.pool(niva).filter((q) => !utom.has(q.id) && (grupp === null || m.gruppNyckel(q.id) === grupp) && (tarning === null || hittaSpatial(q.id)?.tarning === tarning))
+  const pool = m.pool(niva).filter((q) => !utom.has(q.id) && (grupp === null || m.gruppNyckel(q.id) === grupp) && (tarning === null || hittaSpatial(q.id)?.tarning === tarning) && (!tvaTal || arTvaTal(q.id)))
   return blandaSeedat(pool, seed)[0]?.id ?? null
 }
 
 function steg2Urval(kind: Steg2ProvKind, seed: string): ProvRef[] {
   // Spatial: formerna blandade A, D, C, D, B (D är pappersvikning ihopvikt, I-provets
-  // riktning). Talserier: tre grund, två avancerad.
+  // riktning). Talserier: ett tal sist, ett i mitten och ett sist ur grund,
+  // sedan två tal ur avancerad. Uppgift 1 står i artikelns HTML.
   // Ordförråd: synonymer och motsatsord om vartannat, grundnivån.
   const plan: [Niva, string | null][] =
     kind === 'spatial'
@@ -147,21 +151,17 @@ function steg2Urval(kind: Steg2ProvKind, seed: string): ProvRef[] {
           ['avancerad', 'D'],
           ['avancerad', 'B'],
         ]
-      : kind === 'talserie'
-        ? [
-            ['grund', null],
-            ['grund', null],
-            ['grund', null],
-            ['avancerad', null],
-            ['avancerad', null],
-          ]
-        : [
-            ['grund', 'synonym'],
-            ['grund', 'antonym'],
-            ['grund', 'synonym'],
-            ['grund', 'antonym'],
-            ['grund', 'synonym'],
-          ]
+      : [
+          ['grund', 'synonym'],
+          ['grund', 'antonym'],
+          ['grund', 'synonym'],
+          ['grund', 'antonym'],
+          ['grund', 'synonym'],
+        ]
+  if (kind === 'talserie') {
+    const dra = (niva: Niva, former: readonly Form6[]) => valjTal6({ niva, antal: former.length, former, seed: `${seed}:${niva}` }).ids.map((n) => ({ k: kind, n, s: seed, v: niva }))
+    return [...dra('grund', ['sist', 'mitt', 'sist']), ...dra('avancerad', ['par', 'par'])]
+  }
   const tagna = new Set<string>()
   const ut: ProvRef[] = []
   plan.forEach(([niva, grupp], i) => {
@@ -186,7 +186,7 @@ function iprovUrval(seed: string): ProvRef[] {
           : d.form === 'Bklipp'
             ? ['expert', 'B']
             : ['grund', d.form]
-    const id = steg2Ur(d.kind, niva, grupp, `${seed}:${d.nr}`, tagna, d.form === 'C' ? 'par' : null)
+    const id = steg2Ur(d.kind, niva, grupp, `${seed}:${d.nr}`, tagna, d.form === 'C' ? 'par' : null, d.kind === 'talserie')
     if (!id) continue
     tagna.add(id)
     ut.push({ k: d.kind, n: id, s: seed, v: niva, d: d.nr })

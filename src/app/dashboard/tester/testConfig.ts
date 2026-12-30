@@ -318,10 +318,10 @@ export const TEST_CONFIGS: TestConfig[] = [
   // uppgifter, 12, 15 och 18 minuter. Grund fri, övriga tests_above_base.
   // Sessionerna i logic_test_v4_sessions med test_type = slugen. Syns först
   // när motor och vy är klara (src/lib/tester/steg2Status.ts).
-  ...steg2Nivaer('talserie', 'talserier', 'Talserier', 'En rad tal och en eller två luckor sist. Du väljer talen som fortsätter raden.', [
-    'Fem eller sex tal och en lucka sist. Hitta regeln, ett steg i taget.',
-    'Sex tal och två luckor sist, som i I-provet. Den andra luckan beror ofta på den första.',
-    'Två luckor, negativa tal och regler som blandar gånger och plus. Leta efter två serier om vartannat.',
+  ...steg2Nivaer('talserie', 'talserier', 'Talserier', 'En rad tal där ett eller två tal saknas. Hitta regeln och välj talen som passar.', [
+    'Oftast saknas ett tal, sist eller mitt i raden. Hitta regeln, ett steg i taget.',
+    'I nästan hälften av raderna saknas två tal, som i I-provet. Det andra talet beror ofta på det första.',
+    'Svårare regler och räknesätt som turas om. I nästan hälften av raderna saknas två tal.',
   ]),
   ...steg2Nivaer('spatial', 'spatial', 'Spatial förmåga', 'Rumsuppfattning: vrida, vika och se figurer i tre dimensioner.', [
     'Vriden figur, pappersvikning åt båda hållen och tärningar. Små figurer och en vikning.',

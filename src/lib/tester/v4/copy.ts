@@ -56,7 +56,7 @@ export const NIVA_RADER: Readonly<Record<TestTypId, Readonly<Record<Zon, string>
   deduktiv: { grund: 'Lär dig reglerna: tre villkor', avancerad: 'Provets normala nivå: fem villkor', expert: 'Svårare än de flesta prov: villkor i rörelse' },
   verbal: { grund: 'Lär dig reglerna: svaret står i texten', avancerad: 'Provets normala nivå: två ståndpunkter', expert: 'Svårare än de flesta prov: argument' },
   numerisk: { grund: 'Lär dig reglerna: läs av och räkna', avancerad: 'Provets normala nivå: flera räknesteg', expert: 'Svårare än de flesta prov: prognos, marginal' },
-  talserie: { grund: 'Lär dig reglerna: en lucka', avancerad: 'Provets normala nivå: två luckor', expert: 'Svårare än de flesta prov: blandade regler' },
+  talserie: { grund: 'Lär dig reglerna: mest ett tal', avancerad: 'Provets normala nivå: mest två tal', expert: 'Svårare än de flesta prov: svårare regler' },
   spatial: { grund: 'Lär dig reglerna: en vikning', avancerad: 'Provets normala nivå: två vikningar', expert: 'Svårare än de flesta prov: speglingar, klipp' },
   ordforrad: { grund: 'Lär dig reglerna: vardagsord', avancerad: 'Provets normala nivå: formella ord', expert: 'Svårare än de flesta prov: lånord' },
 };

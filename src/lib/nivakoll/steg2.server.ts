@@ -122,6 +122,8 @@ export function valjSteg2Nivakoll(
         // Expert har få motsatsord: fyll med en synonym.
         val.push(...(v.ids.length ? v.ids : valjFigurer(pool, 1, sedda, idag, `${s}:fyll:${i}`, new Set(val)).ids));
       }
+    } else if (motor.valj) {
+      val = motor.valj({ niva: n, antal, sedda, idag, seed: s }).ids;
     } else {
       const ordning = valjFigurer(pool, pool.length, sedda, idag, s).ids;
       val = plockaOlika(ordning, antal, (id) => motor.gruppNyckel(id), new Set());

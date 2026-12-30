@@ -106,14 +106,14 @@ describe('urvalet', () => {
   it('drar 15 med högst fem per familj, samma urval för samma session', () => {
     for (const niva of ['grund', 'avancerad', 'expert'] as const) {
       for (let s = 0; s < 200; s++) {
-        const u = valjTalserier(niva, `session-${s}`)
+        const u = valjTalserier(niva, `session-${s}`, 15, 5)
         expect(u.length).toBe(15)
         const per = new Map<string, number>()
         for (const q of u) per.set(q.family, (per.get(q.family) ?? 0) + 1)
         expect(Math.max(...per.values())).toBeLessThanOrEqual(MAX_PER_FAMILJ)
       }
-      expect(valjTalserier(niva, 'x').map((q) => q.id)).toEqual(valjTalserier(niva, 'x').map((q) => q.id))
-      expect(poolFor(niva).length).toBeGreaterThanOrEqual(60)
+      expect(valjTalserier(niva, 'x', 15, 5).map((q) => q.id)).toEqual(valjTalserier(niva, 'x', 15, 5).map((q) => q.id))
+      expect(poolFor(niva, 5).length).toBeGreaterThanOrEqual(60)
     }
   })
 

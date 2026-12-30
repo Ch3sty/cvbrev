@@ -33,7 +33,8 @@ export function broStar(form: OvningForm, provOvanfor: string | undefined): prov
 
 /** "Gör fem nya på tid i provet ovanför": antalet följer provets längd. */
 export function broText(prov: ProvTyp): string {
-  return `Gör ${antalOrd(provAntal(prov))} nya på tid i provet ovanför`
+  // Talserieprovet har ingen klocka.
+  return `Gör ${antalOrd(provAntal(prov))} nya${prov === 'talserie' ? '' : ' på tid'} i provet ovanför`
 }
 
 /**

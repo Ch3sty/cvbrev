@@ -96,7 +96,8 @@
     "text": "+5"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-01",
@@ -205,7 +206,8 @@
     "text": "−4"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-geom-01",
@@ -305,7 +307,8 @@
     "text": "×3"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-01",
@@ -413,7 +416,8 @@
     "text": "+11"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-02",
@@ -514,7 +518,8 @@
     "text": "−2"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-02",
@@ -613,7 +618,8 @@
     "text": "+13"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-02",
@@ -721,7 +727,8 @@
     "text": "+19"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-geom-02",
@@ -821,7 +828,8 @@
     "text": "×2"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-03",
@@ -929,7 +937,8 @@
     "text": "+10"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-03",
@@ -1036,7 +1045,8 @@
     "text": "−7"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-03",
@@ -1145,7 +1155,8 @@
     "text": "−3"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-geom-03",
@@ -1245,7 +1256,8 @@
     "text": "×2"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-04",
@@ -1345,7 +1357,8 @@
     "text": "+8"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-04",
@@ -1454,7 +1467,8 @@
     "text": "+5"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-04",
@@ -1553,7 +1567,8 @@
     "text": "+3"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-05",
@@ -1653,7 +1668,8 @@
     "text": "+5"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-05",
@@ -1752,7 +1768,8 @@
     "text": "−5"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-05",
@@ -1853,7 +1870,8 @@
     "text": "−1"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-06",
@@ -1953,7 +1971,8 @@
     "text": "+13"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-06",
@@ -2052,7 +2071,8 @@
     "text": "−5"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-06",
@@ -2161,7 +2181,8 @@
     "text": "+9"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-07",
@@ -2262,7 +2283,8 @@
     "text": "+10"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-07",
@@ -2361,7 +2383,8 @@
     "text": "+13"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-07",
@@ -2461,7 +2484,8 @@
     "text": "+5"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-08",
@@ -2569,7 +2593,8 @@
     "text": "+8"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-08",
@@ -2668,7 +2693,8 @@
     "text": "+6"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-08",
@@ -2777,7 +2803,8 @@
     "text": "−1"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-09",
@@ -2876,7 +2903,8 @@
     "text": "−11"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-09",
@@ -3203,7 +3231,8 @@
     "text": "+15"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-10",
@@ -3304,7 +3333,8 @@
     "text": "+11"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-10",
@@ -3411,7 +3441,8 @@
     "text": "+6"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-11",
@@ -3512,7 +3543,8 @@
     "text": "+11"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-11",
@@ -3611,7 +3643,8 @@
     "text": "−6"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-11",
@@ -3711,7 +3744,8 @@
     "text": "+11"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-12",
@@ -3812,7 +3846,8 @@
     "text": "−5"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-12",
@@ -3920,7 +3955,8 @@
     "text": "+17"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-12",
@@ -4027,7 +4063,8 @@
     "text": "+11"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-13",
@@ -4126,7 +4163,8 @@
     "text": "+7"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-13",
@@ -4226,7 +4264,8 @@
     "text": "+11"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-13",
@@ -4327,7 +4366,8 @@
     "text": "−1"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-14",
@@ -4427,7 +4467,8 @@
     "text": "+12"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-14",
@@ -4536,7 +4577,8 @@
     "text": "−2"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-14",
@@ -4643,7 +4685,8 @@
     "text": "−7"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-15",
@@ -4742,7 +4785,8 @@
     "text": "+11"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-15",
@@ -4843,7 +4887,8 @@
     "text": "−1"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-15",
@@ -4951,7 +4996,8 @@
     "text": "+11"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-16",
@@ -5050,7 +5096,8 @@
     "text": "+12"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-16",
@@ -5158,7 +5205,8 @@
     "text": "+17"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-16",
@@ -5267,7 +5315,8 @@
     "text": "−1"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-17",
@@ -5367,7 +5416,8 @@
     "text": "+16"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-17",
@@ -5474,7 +5524,8 @@
     "text": "+5"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-17",
@@ -5583,7 +5634,8 @@
     "text": "+7"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-18",
@@ -5683,7 +5735,8 @@
     "text": "+7"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-18",
@@ -5782,7 +5835,8 @@
     "text": "+9"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-18",
@@ -5891,7 +5945,8 @@
     "text": "+9"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-19",
@@ -5990,7 +6045,8 @@
     "text": "−8"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-19",
@@ -6099,7 +6155,8 @@
     "text": "+9"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-19",
@@ -6199,7 +6256,8 @@
     "text": "+12"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-20",
@@ -6308,7 +6366,8 @@
     "text": "+7"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-20",
@@ -6407,7 +6466,8 @@
     "text": "+15"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-20",
@@ -6515,7 +6575,8 @@
     "text": "+12"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-21",
@@ -6623,7 +6684,8 @@
     "text": "+10"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-21",
@@ -6732,7 +6794,8 @@
     "text": "−7"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-21",
@@ -6839,7 +6902,8 @@
     "text": "+7"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-22",
@@ -6940,7 +7004,8 @@
     "text": "+10"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-22",
@@ -7039,7 +7104,8 @@
     "text": "−6"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-22",
@@ -7147,7 +7213,8 @@
     "text": "+9"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-23",
@@ -7254,7 +7321,8 @@
     "text": "−9"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-23",
@@ -7363,7 +7431,8 @@
     "text": "+12"
    }
   ],
-  "fran_version": 1
+  "fran_version": 1,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-23",
@@ -7571,7 +7640,8 @@
     "text": "−14"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-24",
@@ -7680,7 +7750,8 @@
     "text": "−7"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-24",
@@ -7788,7 +7859,8 @@
     "text": "+21"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-25",
@@ -7897,7 +7969,8 @@
     "text": "+7"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-25",
@@ -7996,7 +8069,8 @@
     "text": "−9"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-25",
@@ -8096,7 +8170,8 @@
     "text": "+10"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-26",
@@ -8197,7 +8272,8 @@
     "text": "−4"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-26",
@@ -8305,7 +8381,8 @@
     "text": "+17"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-26",
@@ -8412,7 +8489,8 @@
     "text": "−8"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-27",
@@ -8521,7 +8599,8 @@
     "text": "+8"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-27",
@@ -8628,7 +8707,8 @@
     "text": "+4"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-27",
@@ -8728,7 +8808,8 @@
     "text": "+17"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-28",
@@ -8829,7 +8910,8 @@
     "text": "−1"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-28",
@@ -8929,7 +9011,8 @@
     "text": "+19"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-28",
@@ -9028,7 +9111,8 @@
     "text": "−12"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-29",
@@ -9129,7 +9213,8 @@
     "text": "+5"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-29",
@@ -9229,7 +9314,8 @@
     "text": "+16"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-29",
@@ -9328,7 +9414,8 @@
     "text": "−11"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-30",
@@ -9429,7 +9516,8 @@
     "text": "−6"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-30",
@@ -9537,7 +9625,8 @@
     "text": "+23"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-30",
@@ -9644,7 +9733,8 @@
     "text": "+8"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-31",
@@ -9753,7 +9843,8 @@
     "text": "+11"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-31",
@@ -9861,7 +9952,8 @@
     "text": "+20"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-31",
@@ -9968,7 +10060,8 @@
     "text": "+8"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-32",
@@ -10069,7 +10162,8 @@
     "text": "−1"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-32",
@@ -10176,7 +10270,8 @@
     "text": "−3"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-32",
@@ -10276,7 +10371,8 @@
     "text": "+17"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-33",
@@ -10385,7 +10481,8 @@
     "text": "+7"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-33",
@@ -10492,7 +10589,8 @@
     "text": "−13"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-33",
@@ -10600,7 +10698,8 @@
     "text": "+13"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-34",
@@ -10709,7 +10808,8 @@
     "text": "−2"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-34",
@@ -10808,7 +10908,8 @@
     "text": "−10"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-34",
@@ -10908,7 +11009,8 @@
     "text": "+21"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-35",
@@ -11009,7 +11111,8 @@
     "text": "−5"
    }
   ],
-  "fran_version": 2
+  "fran_version": 2,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-35",
@@ -11117,7 +11220,8 @@
     "text": "+2"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-36",
@@ -11217,7 +11321,8 @@
     "text": "+8"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-geom-04",
@@ -11325,7 +11430,8 @@
     "text": "÷2"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-35",
@@ -11424,7 +11530,8 @@
     "text": "+3"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-36",
@@ -11535,7 +11642,8 @@
     "text": "+3"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-36",
@@ -11634,7 +11742,8 @@
     "text": "−16"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-37",
@@ -11741,7 +11850,8 @@
     "text": "+14"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-38",
@@ -11840,7 +11950,8 @@
     "text": "−4"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-37",
@@ -11940,7 +12051,8 @@
     "text": "+9"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-37",
@@ -12051,7 +12163,8 @@
     "text": "+3"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-38",
@@ -12159,7 +12272,8 @@
     "text": "+5"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-39",
@@ -12267,7 +12381,8 @@
     "text": "+8"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-39",
@@ -12366,7 +12481,8 @@
     "text": "−13"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-40",
@@ -12473,7 +12589,8 @@
     "text": "+9"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-40",
@@ -12573,7 +12690,8 @@
     "text": "+6"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-38",
@@ -12684,7 +12802,8 @@
     "text": "+12"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-41",
@@ -12783,7 +12902,8 @@
     "text": "−12"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-39",
@@ -12894,7 +13014,8 @@
     "text": "+12"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-41",
@@ -12994,7 +13115,8 @@
     "text": "+6"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-40",
@@ -13105,7 +13227,8 @@
     "text": "−4"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-41",
@@ -13216,7 +13339,8 @@
     "text": "+7"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-42",
@@ -13316,7 +13440,8 @@
     "text": "+6"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-42",
@@ -13427,7 +13552,8 @@
     "text": "−4"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-43",
@@ -13535,7 +13661,8 @@
     "text": "+6"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-44",
@@ -13643,7 +13770,8 @@
     "text": "+8"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-45",
@@ -13751,7 +13879,8 @@
     "text": "+4"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-43",
@@ -13862,7 +13991,8 @@
     "text": "−2"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-44",
@@ -13973,7 +14103,8 @@
     "text": "+12"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-45",
@@ -14084,7 +14215,8 @@
     "text": "+6"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-46",
@@ -14195,7 +14327,8 @@
     "text": "+8"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-47",
@@ -14306,7 +14439,8 @@
     "text": "+4"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-geom-05",
@@ -14406,7 +14540,8 @@
     "text": "÷2"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-48",
@@ -14517,7 +14652,8 @@
     "text": "−5"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-49",
@@ -14628,7 +14764,8 @@
     "text": "+12"
    }
   ],
-  "fran_version": 3
+  "fran_version": 3,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-46",
@@ -14736,7 +14873,8 @@
     "text": "+5"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-42",
@@ -14843,7 +14981,8 @@
     "text": "+10"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-50",
@@ -14954,7 +15093,8 @@
     "text": "+6"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-47",
@@ -15054,7 +15194,8 @@
     "text": "+18"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-51",
@@ -15165,7 +15306,8 @@
     "text": "+11"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-52",
@@ -15276,7 +15418,8 @@
     "text": "−3"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-vaxel-53",
@@ -15387,7 +15530,8 @@
     "text": "+6"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-geom-06",
@@ -15495,7 +15639,8 @@
     "text": "÷3"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-43",
@@ -15594,7 +15739,8 @@
     "text": "+17"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-44",
@@ -15693,7 +15839,8 @@
     "text": "−15"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-48",
@@ -15793,7 +15940,8 @@
     "text": "+22"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-geom-07",
@@ -15901,7 +16049,8 @@
     "text": "÷4"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-49",
@@ -16001,7 +16150,8 @@
     "text": "+10"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-50",
@@ -16101,7 +16251,8 @@
     "text": "+12"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-45",
@@ -16200,7 +16351,8 @@
     "text": "+16"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-46",
@@ -16299,7 +16451,8 @@
     "text": "−17"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-geom-08",
@@ -16407,7 +16560,8 @@
     "text": "÷3"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-51",
@@ -16507,7 +16661,8 @@
     "text": "+24"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-geom-09",
@@ -16615,7 +16770,8 @@
     "text": "×2"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-geom-10",
@@ -16723,7 +16879,8 @@
     "text": "×3"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-47",
@@ -16822,7 +16979,8 @@
     "text": "−18"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-48",
@@ -16921,7 +17079,8 @@
     "text": "−19"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-52",
@@ -17021,7 +17180,8 @@
     "text": "+23"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-geom-11",
@@ -17129,7 +17289,8 @@
     "text": "÷4"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-andra-53",
@@ -17229,7 +17390,8 @@
     "text": "+25"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-arit-49",
@@ -17328,7 +17490,8 @@
     "text": "+18"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-geom-12",
@@ -17436,7 +17599,8 @@
     "text": "×5"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-geom-13",
@@ -17544,7 +17708,8 @@
     "text": "×2"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-geom-14",
@@ -17660,7 +17825,8 @@
     "text": "×3"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-geom-15",
@@ -17768,7 +17934,8 @@
     "text": "÷5"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-geom-16",
@@ -17876,7 +18043,8 @@
     "text": "×2"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-geom-17",
@@ -17984,7 +18152,8 @@
     "text": "×5"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-geom-18",
@@ -18092,7 +18261,8 @@
     "text": "÷2"
    }
   ],
-  "fran_version": 4
+  "fran_version": 4,
+  "pensionerad_fran": 6
  },
  {
   "id": "ts-g-geom-19",

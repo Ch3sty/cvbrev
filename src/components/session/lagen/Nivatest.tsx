@@ -161,7 +161,7 @@ export default function Nivatest<U extends RamUppgift>(p: NivatestProps<U>) {
   const u = uppgifter[idx]
   if (!u) return null
   const Uppgift = ritare.Uppgift
-  const valj = (i: number) => setMarkerad(i)
+  const valj = (i: number | null) => setMarkerad(i)
 
   return (
     <SessionsRam

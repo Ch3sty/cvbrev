@@ -93,19 +93,19 @@ const PROV_RAD = GRATIS_TESTRAD_PROV
 /* Uppgifterna ur bankerna                                             */
 /* ------------------------------------------------------------------ */
 
-/** src/lib/talserierV1/bankGrund.json, ts-g-arit-01. Följer genom steg 2 till 4. */
+/** Egen uppgift, aldrig ur banken: ts-art-rt-1 i lib/artikelfigurer/talserier.json. Följer genom steg 2 till 4. */
 const TALSERIE = {
-  visade: [26, 31, 36, 41, 46],
-  svar: [49, 50, 51, 52, 56],
+  visade: [17, 23, 29, 35, 41],
+  svar: [45, 46, 47, 48, 53],
   ratt: 2,
-  /** Det exemplet väljer i steg 2 (fel), och misstaget banken skriver för det. */
+  /** Det exemplet väljer i steg 2 (fel), och domen testet skriver för det. */
   valt: 1,
-  regel: 'Varje tal är 5 mer än det förra.',
-  misstag: 'Du tog steget +4, men steget är +5 hela vägen.',
+  steg: ['Från tal till tal: +6, +6, +6 och +6.', 'Varje tal är 6 större än talet före.', '41 + 6 = 47.'],
+  misstag: '46 får du om du tar steget +5. Steget är +6 hela vägen.',
 }
 
-/** talserierV1/bankGrund.json, ts-g-vaxel-01 (testtypens kort). */
-const TALSERIE_KORT = { visade: [21, 30, 26, 35, 31, 40], svar: [36, 44, 45, 49, 62], ratt: 0 }
+/** Egen uppgift till testtypens kort: ts-art-rt-2. */
+const TALSERIE_KORT = { visade: [14, 21, 19, 26, 24, 31], svar: [29, 33, 36, 38, 45], ratt: 0 }
 
 /** verbalTestV2/questionBank.json, v2-p10-aging-population: de två första meningarna och första påståendet (sant). */
 const VERBAL = {
@@ -400,10 +400,10 @@ const TESTTYPER: {
   {
     rubrik: 'Talserier',
     glyf: 'talserier',
-    text: 'En rad tal och en eller två luckor sist. Ett av deltesterna i I-provet, och vanligt i logiktest vid rekrytering.',
+    text: 'En rad tal där ett eller två tal saknas, sist eller mitt i raden. Ett av deltesterna i I-provet, och vanligt i logiktest vid rekrytering.',
     fakta: [
       { niva: 'Grundnivå', text: `${T.talserieGrund.fragor} talserier, cirka ${T.talserieGrund.minuter} minuter`, gratis: true },
-      { niva: 'Avancerad nivå', text: `${T.talserieAvancerad.fragor} talserier med två luckor, ${T.talserieAvancerad.minuter} minuter`, gratis: false },
+      { niva: 'Avancerad nivå', text: `${T.talserieAvancerad.fragor} talserier i tre former, ${T.talserieAvancerad.minuter} minuter`, gratis: false },
     ],
     uppgift: (
       <Testram
@@ -414,7 +414,7 @@ const TESTTYPER: {
         knapp={null}
         brade={talBrade(TALSERIE_KORT.visade)}
         bradeKolumner={TALSERIE_KORT.visade.length + 1}
-        fraga="Vilket tal kommer härnäst?"
+        fraga="Vilket tal ska stå i den tomma rutan?"
         svar={textSvar(TALSERIE_KORT.svar, TALSERIE_KORT.ratt)}
         svarKolumner={3}
         className="rt-liten"
@@ -676,7 +676,7 @@ export default function RekryteringstesterSida() {
       description: 'Fem uppgifter utan konto, ett grundnivåtest om dagen i alla testtyper med gratiskonto, utan kortuppgift',
     },
     featureList:
-      `Matrislogik i rutnät om tre gånger tre med former, teckengrupper, streckfigurer och klockor, figurserier med pilar, former och klockor med två visare, deduktiv slutledning med villkorskedjor, syllogismer, sanningssägare och lögnare, tabellpussel och ordningsuppgifter samt övningsprov i SHL:s antal uppgifter och tid, verbalt resonemang med sant, falskt eller går inte att avgöra, numeriskt resonemang med tabeller och procent, talserier med en eller två luckor, spatial förmåga med vridna och speglade figurer, pappersvikning, tärningar och kroppar av kuber, ordförråd med synonymer och motsatsord, övningsprov inför I-provet med de sex deltesterna i provets ordning, personlighetsprofil enligt Big Five med ${T.personlighetGrund.fragor} eller ${T.personlighetFordjupad.fragor} påståenden, resultat och tid direkt efter varje test, genomgång uppgift för uppgift med rätt svar, träning utan tak med ${paketNamn(SALD_PLAN)}`,
+      `Matrislogik i rutnät om tre gånger tre med former, teckengrupper, streckfigurer och klockor, figurserier med pilar, former och klockor med två visare, deduktiv slutledning med villkorskedjor, syllogismer, sanningssägare och lögnare, tabellpussel och ordningsuppgifter samt övningsprov i SHL:s antal uppgifter och tid, verbalt resonemang med sant, falskt eller går inte att avgöra, numeriskt resonemang med tabeller och procent, talserier där ett eller två tal saknas, spatial förmåga med vridna och speglade figurer, pappersvikning, tärningar och kroppar av kuber, ordförråd med synonymer och motsatsord, övningsprov inför I-provet med de sex deltesterna i provets ordning, personlighetsprofil enligt Big Five med ${T.personlighetGrund.fragor} eller ${T.personlighetFordjupad.fragor} påståenden, resultat och tid direkt efter varje test, genomgång uppgift för uppgift med rätt svar, träning utan tak med ${paketNamn(SALD_PLAN)}`,
   }
 
   // Stegens namn är de synliga h3:orna och texten deras brödtext.
@@ -1041,7 +1041,7 @@ export default function RekryteringstesterSida() {
                   tid="5:26"
                   brade={talBrade(TALSERIE.visade)}
                   bradeKolumner={TALSERIE.visade.length + 1}
-                  fraga="Vilket tal kommer härnäst?"
+                  fraga="Vilket tal ska stå i den tomma rutan?"
                   svar={textSvar(TALSERIE.svar, TALSERIE.valt)}
                   svarKolumner={3}
                   className="rt-liten"
@@ -1086,7 +1086,7 @@ export default function RekryteringstesterSida() {
                       <i>9</i>
                       <div>
                         <b>Det du missade: uppgift 9</b>
-                        <span>{TALSERIE.regel}</span>
+                        <span>{TALSERIE.steg[1]}</span>
                       </div>
                     </div>
                   </div>
@@ -1130,9 +1130,9 @@ export default function RekryteringstesterSida() {
                     </div>
                     <div className="p3-tdom-kropp">
                       <em>Förklaringen</em>
-                      <b>{TALSERIE.regel}</b>
+                      <b>{TALSERIE.steg[1]}</b>
                       <p>
-                        {TALSERIE.visade.join(', ')}, och nästa tal är {TALSERIE.svar[TALSERIE.ratt]}.
+                        {TALSERIE.steg[0]} Räkna ut talet: {TALSERIE.steg[2]}
                       </p>
                       <em>Ditt misstag</em>
                       <p>{TALSERIE.misstag}</p>

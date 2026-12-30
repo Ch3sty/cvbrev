@@ -1,19 +1,16 @@
 // src/lib/tester/steg2/namn.ts
 // =============================================================================
 // Namnen på grupperna i "Var du tappar" för testplanens steg 2: talseriernas
-// regelfamiljer och spatial förmågas uppgiftsformer (skissen, resultaten).
+// sorter och spatial förmågas uppgiftsformer (skissen, resultaten).
 // Ren fil, får importeras från klienten.
 // =============================================================================
 
+import { GAMMAL_SORT, SORT } from '@/lib/talserierV1/m6/sorter';
+
+/** De arton sorterna, och de gamla familjerna under sortens namn så att resultaten räknas ihop. */
 export const FAMILJ_NAMN: Record<string, string> = {
-  aritmetisk: 'Samma steg varje gång',
-  geometrisk: 'Gånger och delat',
-  andra_ordningen: 'Växande differens',
-  vaxelvis: 'Växelvis plus och minus',
-  varvad: 'Två varvade serier',
-  geodiff: 'Differensen fördubblas',
-  affin: 'Gånger och plus',
-  summa: 'Summan av de två före',
+  ...Object.fromEntries(Object.entries(GAMMAL_SORT).map(([f, s]) => [f, SORT[s]])),
+  ...SORT,
 };
 
 export const FORM_NAMN = {
