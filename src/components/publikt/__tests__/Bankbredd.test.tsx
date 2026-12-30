@@ -26,7 +26,7 @@ describe('Bankbredd', () => {
     const fig = d.querySelector('figure')!
     expect(fig.className).toBe('bb bb-rad bb-ljus')
     expect(fig.getAttribute('role')).toBe('img')
-    expect(d.querySelector('.bb-tal')!.textContent).toBe('över4 300uppgifter')
+    expect(d.querySelector('.bb-tal')!.textContent).toBe('över4 700uppgifter')
     const li = staplar(d)
     expect(li).toHaveLength(8)
     expect(li.map((l) => l.dataset.typ)).toEqual([...BANK_TYPER])
@@ -75,8 +75,8 @@ describe('Bankbredd', () => {
     const lista =
       'matrislogik 900, figurserier 386, deduktiv slutledning 354, talserier 504, spatial förmåga 1 357, ordförråd 557, verbalt resonemang 368, numeriskt resonemang 288'
     const utan = html(<Bankbredd form="rad" />).querySelector('figure')!.getAttribute('aria-label')
-    expect(utan).toBe(`Över 4 300 uppgifter i åtta testtyper: ${lista}.`)
-    expect(bankbreddLabel('deduktiv')).toBe(`Över 4 300 uppgifter i åtta testtyper: ${lista}, deduktiv slutledning låst.`)
+    expect(utan).toBe(`Över 4 700 uppgifter i åtta testtyper: ${lista}.`)
+    expect(bankbreddLabel('deduktiv')).toBe(`Över 4 700 uppgifter i åtta testtyper: ${lista}, deduktiv slutledning låst.`)
     const med = html(<Bankbredd form="rad" markerad="deduktiv" />).querySelector('figure')!.getAttribute('aria-label')
     expect(med).toBe(bankbreddLabel('deduktiv'))
     expect(html(<Bankbredd form="rad" label="Egen" />).querySelector('figure')!.getAttribute('aria-label')).toBe('Egen')
