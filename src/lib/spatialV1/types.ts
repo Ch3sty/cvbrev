@@ -163,7 +163,8 @@ export interface SpatialFraga {
   /** 4: frågebanken 2026-11-19 omgång 2 (docs/fragebank/spatial-2026-11-19-omg2.md), aktiveras med SPATIAL_VERSION 4. */
   /** 5: frågebanken 2026-11-19 omgång 3 (docs/fragebank/spatial-2026-11-19-omg3.md), aktiveras med SPATIAL_VERSION 5. */
   /** 6: de nya tärningarna (tarningar-<niva>.json, docs/plan-tarningar-2026-12-30.md), aktiva sedan SPATIAL_VERSION 6. */
-  fran_version: 1 | 2 | 3 | 4 | 5 | 6;
+  /** 7: de platta figurerna på Avancerad och Expert med nya fel svar (platta.json). */
+  fran_version: 1 | 2 | 3 | 4 | 5 | 6 | 7;
   pensionerad_fran?: number;
 }
 

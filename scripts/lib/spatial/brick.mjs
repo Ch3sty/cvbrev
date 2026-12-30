@@ -284,8 +284,12 @@ export function sparrarA(q) {
     if (q.typer[i] === 'spegel' || q.typer[i] === 'spegel_vriden') {
       if (!sp.includes(k)) fel.push(`${id}: alternativ ${i + 1} är märkt spegling men är det inte`);
     }
+    if (q.typer[i] === 'flyttad_spegel' && sp.includes(k)) fel.push(`${id}: SP-A4 den flyttade rutan gav en spegling`);
     if (!q.misstag[i]) fel.push(`${id}: alternativ ${i + 1} saknar misstagstext`);
   });
+
+  // SP-A8 (bankversion 7): när alla tre fel svaren är samma spegelbild syns rätt svar utan att lösa.
+  if (q.fran_version >= 7 && q.typer.filter((t) => t === 'spegel').length !== 1) fel.push(`${id}: SP-A8 mer än ett fel svar är den rena spegelbilden`);
 
   if (q.niva === 'grund' && q.vridning === 180) {
     const halv = vrid(ref, 180);

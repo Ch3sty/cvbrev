@@ -14,6 +14,7 @@
 import grund from './bankGrund.json';
 import avancerad from './bankAvancerad.json';
 import expert from './bankExpert.json';
+import platta from './platta.json';
 import { TARNING_BANK } from './bankTarning';
 import { hashString, mulberry32 } from '@/lib/logicTestV7/blanda';
 import type { SpatialForm, SpatialFraga, SpatialNiva } from './types';
@@ -39,8 +40,12 @@ export const PER_FORM = 5;
  * (bankTarning.ts) ersätter de 119 gamla, som är pensionerade från version 6.
  * Nivåtestets fyra C är två tärningar och två kroppar. Backa genom att sätta
  * versionen till 5, inte genom att ta bort koden: påbörjade test behöver den.
+ *
+ * Bankversion 7 (2026-12-30, scripts/gen-spatial-v7.mjs): de 80 platta figurerna
+ * på Avancerad och Expert har nya fel svar. I de gamla var alla tre samma
+ * spegelbild, så rätt svar syntes utan att lösa. De gamla är pensionerade.
  */
-export const SPATIAL_VERSION = 6;
+export const SPATIAL_VERSION = 7;
 export const FORMER: SpatialForm[] = ['A', 'B', 'C', 'D'];
 /** Antal per form i nivåtestet, per version. */
 export function perFormFor(version: number): Partial<Record<SpatialForm, number>> {
@@ -51,10 +56,15 @@ export const TIDSGRANS_S: Record<SpatialNiva, number> = { grund: 12 * 60, avance
 /** Tid per uppgift i provformat (briefen avsnitt 2.4), läses av passets tidsrad. */
 export const SEKUNDER_PER_UPPGIFT: Record<SpatialForm, number> = { A: 30, B: 45, C: 45, D: 45 };
 
+const PLATTA = platta as unknown as SpatialFraga[];
+/** De platta figurerna från version 1 till 6 på Avancerad och Expert (inte spegling i två linjer). */
+const utanGamlaPlatta = (q: SpatialFraga): SpatialFraga =>
+  q.form === 'A' && q.referens?.kind === 'brick' && !q.referens.axlar ? { ...q, pensionerad_fran: 7 } : q;
+
 const BANK: Record<SpatialNiva, SpatialFraga[]> = {
   grund: [...(grund as unknown as SpatialFraga[]), ...TARNING_BANK.grund],
-  avancerad: [...(avancerad as unknown as SpatialFraga[]), ...TARNING_BANK.avancerad],
-  expert: [...(expert as unknown as SpatialFraga[]), ...TARNING_BANK.expert],
+  avancerad: [...(avancerad as unknown as SpatialFraga[]).map(utanGamlaPlatta), ...PLATTA.filter((q) => q.niva === 'avancerad'), ...TARNING_BANK.avancerad],
+  expert: [...(expert as unknown as SpatialFraga[]).map(utanGamlaPlatta), ...PLATTA.filter((q) => q.niva === 'expert'), ...TARNING_BANK.expert],
 };
 
 export function spatialVersion(meta: unknown): number {
