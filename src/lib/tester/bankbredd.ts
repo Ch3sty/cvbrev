@@ -55,5 +55,5 @@ export function bankTal(n: number): string {
   return String(Math.trunc(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
 }
 
-/** "över 5 100 uppgifter", för copy som nämner talet i text (mejl, FAQ, registreringen). */
+/** "över 5 600 uppgifter", för copy som nämner talet i text (mejl, FAQ, registreringen). */
 export const BANK_TEXT = `över ${bankTal(BANK_VISAT)} uppgifter`
