@@ -43,7 +43,7 @@ Källfiler: docs/design/skiss-tarningar-2026-12-30/. Kodläget är origin/main 7
 - Publika provet: grundfrågan för form C väljs bland två tärningar för I-prov, fyra svar för spatial.
 - Miniatyrer i frågelistan, adminens frågevy, bilder i mejl, reklamkortet i artiklarna.
 - "Var du tappar": tärningarna delas upp på ordning, riktning, plats och motstående sidor.
-- bankbredd.ts och dess test: antalet spatiala uppgifter ändras (se publika sidor).
+- bankbredd.ts: talen står kvar till 3 februari. Testet får ett daterat undantag för spatial.
 
 ### 4. Kontroll före push
 - tsc, berörda tester och bygge i Vercels förhandsvisning.
@@ -72,9 +72,9 @@ Granskat av SEO-agenten 2026-12-30. Slutsats: ja till att släppa före 2 februa
 
   Båda svarsformerna är avstämda mot myndighetens övningar. Rubriker, länkar, metadata och datum rörs inte.
 - **Provsidan (/verktyg/rekryteringstester/prova, noindex):** nya frågor, facit och exemplet före första frågan. Uppgift 1 i artiklarnas provruta är rotation respektive synonym och ändras inte.
-- **/priser och /om-oss:** det visade antalet uppgifter i hela banken räknas om, från 3532 till 4313. Texten "över 3 500 uppgifter" blir "över 4 300 uppgifter". Sidorna ligger utanför testartiklarna. Den här punkten hittades efter SEO-granskningen och stäms av med agenten före push.
 
 ### Väntar till efter 2 februari
+- Antalet uppgifter i hela banken, som visas på /priser, /om-oss, testernas huvudsida och i artiklarnas slutkort. "Över 3 500 uppgifter" är fortfarande sant och står kvar. Från 3 februari blir det "över 4 300" (3 532 blir 4 313). SEO-agenten är med på det, med villkoret att testet som vaktar talen får ett daterat undantag för spatial och att bytet skrivs in som en egen händelse.
 - Löst exempel med "Kan tärningarna vara lika?" i artikeln om I-provet, som tillägg med nytt id.
 - "Så funkar tärningarna" i artiklarna.
 - Utvikt tärning som en rad i tabellen på /artiklar/rotation-test-guide. Inte i artikeln om I-provet, eftersom vi inte vet att den finns i provet.
