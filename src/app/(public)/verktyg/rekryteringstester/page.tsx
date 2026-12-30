@@ -360,7 +360,7 @@ const TESTTYPER: {
   {
     rubrik: 'Deduktiv slutledning',
     glyf: 'deduktiv',
-    text: 'Några villkor som alla måste stämma. Du ordnar, schemalägger och placerar ut på ett bräde, eller väljer svar i om och så, slutsatser och sanningssägare. Övningsprovet har samma antal uppgifter och samma tid som SHL Verify deduktiv.',
+    text: 'Några villkor som alla måste stämma. Du ordnar, schemalägger och placerar ut på ett bräde, eller väljer svar i om och så, slutsatser och sanningssägare. Ska du göra SHL:s interaktiva deduktiva test, Verify Interactive Deductive, får övningsprovet samma antal uppgifter och samma tid.',
     fakta: [
       { niva: 'Grundnivå', text: `${T.deduktivGrund.fragor} uppgifter, cirka ${T.deduktivGrund.minuter} minuter`, gratis: true },
       { niva: 'Avancerad och expert', text: `I ${PREMIUM}`, gratis: false },
