@@ -11,6 +11,7 @@ import { hittaTalserie, talserieMisstag, talserieRegel } from '@/lib/talserierV1
 import { arV6 } from '@/lib/talserierV1/select';
 import { m } from '@/lib/talserierV1/m6/rita';
 import { hittaSpatial } from '@/lib/spatialV1/fragor.server';
+import type { Sort8 } from '@/lib/spatialV1/kropp8/typer';
 import { hittaOrd } from '@/lib/ordforradV1/fragor.server';
 import { hittaDeduktivFraga } from '@/lib/deduktivV1/fragor.server';
 import { arBrade } from '@/lib/deduktivV1/d6/typer';
@@ -36,6 +37,9 @@ interface Svar {
   selected?: number;
   correct?: boolean;
 }
+
+/** Sorterna bland kropparna som mejlet kan visa som en bild. */
+const KROPP8_I_MEJL: readonly Sort8[] = ['vrid', 'antal', 'fattas', 'platt'];
 
 type Fraga = { correctAnswer: number; misstag?: string[]; rule?: string; regel?: string; forklaring?: string };
 
@@ -70,6 +74,16 @@ function forklara(kind: StartKind, id: string, valt: number): Missad | null {
     }
     case 'spatial': {
       const q = hittaSpatial(id);
+      if (q?.kropp8) {
+        // Kropparna: bara de sorter som går att förstå med en stillbild. Svarens bokstäver är blandade i testet och skrivs om.
+        const misstag = q.misstag[valt];
+        if (!misstag || !KROPP8_I_MEJL.includes(q.kropp8.sort)) return null;
+        return {
+          regel: q.forklaring.replace(/precis som svar [A-D]\b/, 'precis som rätt svar').replace(/Det här är bit [A-D], som den ser ut i svaret\./, 'Börja med biten i rätt svar.'),
+          misstag: misstag.replace(/^(Kropp|Bit|Figur) [A-D]\b/, 'Det').replace(/^I figur [A-D]\b/, 'Där'),
+          figur: { sort: 'spatial', id },
+        };
+      }
       const b = med(q as unknown as Fraga | undefined, q?.forklaring);
       return b && { ...b, figur: { sort: 'spatial', id } };
     }

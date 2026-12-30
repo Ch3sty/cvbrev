@@ -32,8 +32,6 @@ import { passNiva, tappadeFamiljer } from '../pass-urval';
 import { blandaSeedat, valjFigurer } from '../pass-figur';
 import { arSkrivet } from '@/lib/talserierV1/m6/rita';
 import { steg2Motor, type Steg2Motor } from './motor.server';
-import { C_ORDNING } from '@/lib/spatialV1/select';
-import { hashString } from '@/lib/logicTestV7/blanda';
 import { passNivaFor, senasteNivakollNiva } from '@/lib/nivakoll/las.server';
 import { NIVAKOLL_TEST_TYPE } from '@/lib/nivakoll/niva';
 import {
@@ -209,41 +207,10 @@ export async function hamtaSteg2Pass(admin: Klient, userId: string, sessionId: s
   return rad && lasSteg2PassMeta(rad.meta) ? rad : null;
 }
 
-/**
- * Passets uppgifter. Spatial: sex i ordningen A, D, C, A, D, B (vriden figur,
- * pappersvikning ihopvikt, tärningar, uppvikning), aldrig två av samma form i
- * följd; övriga seedat ur poolen. Riktat: en grupp.
- */
-export const SPATIAL_PASS_ORDNING = ['A', 'D', 'C', 'A', 'D', 'B'] as const;
+/** Passets uppgifter: motorns eget urval, annars osedda först ur gruppen. */
 function valjUppgifter(m: Steg2Motor, niva: Steg2PassNiva, grupp: string | null, sedda: Map<string, Dag>, idag: Dag, seed: string) {
   if (m.valj) return m.valj({ niva, antal: STEG2_PASS_ANTAL, grupp, sedda, idag, seed });
   const pool = m.pool(niva).filter((q) => !grupp || m.gruppNyckel(q.id) === grupp);
-  if (m.kind === 'spatial' && grupp === 'C') {
-    // Riktat pass på tärningar och kroppar: varannan av varje.
-    const ids: string[] = [];
-    let upprepad = false;
-    for (let i = 0; i < STEG2_PASS_ANTAL; i++) {
-      const del = C_ORDNING[i % C_ORDNING.length];
-      const v = valjFigurer(pool.filter((q) => m.cDel?.(q.id) === del), 1, sedda, idag, `${seed}:${del}`, new Set(ids));
-      ids.push(...v.ids);
-      upprepad = upprepad || v.upprepad;
-    }
-    return { ids, upprepad };
-  }
-  if (m.kind === 'spatial' && !grupp) {
-    const perForm = new Map<string, string[]>();
-    let upprepad = false;
-    for (const form of new Set(SPATIAL_PASS_ORDNING)) {
-      const antal = SPATIAL_PASS_ORDNING.filter((f) => f === form).length;
-      // Form C: tärning eller kropp, lika ofta. Tärningarna är annars så många att kropparna försvinner.
-      const del = form === 'C' ? C_ORDNING[hashString(`${seed}:del`) % C_ORDNING.length] : null;
-      const v = valjFigurer(pool.filter((q) => m.gruppNyckel(q.id) === form && (!del || m.cDel?.(q.id) === del)), antal, sedda, idag, `${seed}:${form}`);
-      perForm.set(form, [...v.ids]);
-      upprepad = upprepad || v.upprepad;
-    }
-    const ordning = SPATIAL_PASS_ORDNING.map((f) => perForm.get(f)?.shift()).filter((x): x is string => !!x);
-    return { ids: ordning, upprepad };
-  }
   const v = valjFigurer(pool, STEG2_PASS_ANTAL, sedda, idag, seed);
   return { ids: blandaSeedat(v.ids, `${seed}:ordning`), upprepad: v.upprepad };
 }

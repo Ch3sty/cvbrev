@@ -324,9 +324,9 @@ export const TEST_CONFIGS: TestConfig[] = [
     'Svårare regler och räknesätt som turas om. I nästan hälften av raderna saknas två tal.',
   ]),
   ...steg2Nivaer('spatial', 'spatial', 'Spatial förmåga', 'Rumsuppfattning: vrida, vika och se figurer i tre dimensioner.', [
-    'Vriden figur, pappersvikning åt båda hållen och tärningar. Små figurer och en vikning.',
-    'Större figurer, två vikningar och tärningar med riktade symboler.',
-    'Speglingar som liknar vridningar, tre vikningar och tärningar som ska vridas i flera steg.',
+    'Kroppar av kuber, vridna figurer, pappersvikning åt båda hållen och tärningar. Små former och en vikning.',
+    'Större kroppar och figurer, två vikningar och tärningar med riktade symboler.',
+    'Kroppar med dolda klossar, fel svar som är spegelbilder, tre vikningar och tärningar som ska vridas i flera steg.',
   ]),
 
   // Ordförråd (briefen avsnitt 4): 20 uppgifter i fyra former (synonym, motsatsord, ord i mening, ordpar),

@@ -131,15 +131,15 @@ const DEDUKTIV = {
 /** Provbildens figurserie är artiklarnas egen (figurer6.json) och finns inte i testerna. */
 const FIGURSERIE = artikelFigur('hubb-u1')!
 
-/** spatialV1/bankGrund.json, sp-g-a-01. */
+/** Artiklarnas egen uppgift, finns inte i testerna. */
 const SPATIAL: { fraga: string; referens: SpatialFigur; svar: SpatialFigur[]; ratt: number } = {
   fraga: 'Vilken figur är samma som den första, bara vriden?',
-  referens: { kind: 'brick', n: 3, cells: [[0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0]] },
+  referens: { kind: 'brick', n: 4, cells: [[0, 3], [1, 0], [1, 1], [1, 2], [1, 3], [2, 1]] },
   svar: [
-    { kind: 'brick', n: 3, cells: [[0, 0], [0, 1], [1, 0], [1, 1], [1, 2], [2, 2]] },
-    { kind: 'brick', n: 3, cells: [[0, 0], [0, 1], [1, 0], [1, 1], [2, 1], [2, 2]] },
-    { kind: 'brick', n: 3, cells: [[0, 0], [0, 1], [1, 0], [1, 1], [2, 0], [2, 1]] },
-    { kind: 'brick', n: 3, cells: [[0, 1], [0, 2], [1, 0], [1, 1], [2, 0], [2, 1]] },
+    { kind: 'brick', n: 4, cells: [[0, 0], [1, 0], [1, 1], [1, 2], [1, 3], [2, 2]] },
+    { kind: 'brick', n: 4, cells: [[0, 2], [1, 0], [1, 1], [1, 2], [1, 3], [2, 0]] },
+    { kind: 'brick', n: 4, cells: [[0, 0], [1, 0], [1, 1], [1, 2], [2, 0], [2, 2]] },
+    { kind: 'brick', n: 4, cells: [[0, 0], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0]] },
   ] as SpatialFigur[],
   ratt: 1,
 }
@@ -399,7 +399,7 @@ const TESTTYPER: {
   {
     rubrik: 'Spatial förmåga',
     glyf: 'spatial',
-    text: 'Rumsuppfattning: vridna och speglade figurer, pappersvikning, tärningar och kroppar av kuber sedda från olika håll. Tre av de sex deltesterna i I-provet bygger på förmågan.',
+    text: 'Rumsuppfattning: vridna figurer, pappersvikning, tärningar och kroppar av kuber som du vrider, ser från olika håll, sågar itu och räknar. Tre av de sex deltesterna i I-provet bygger på förmågan.',
     fakta: [
       { niva: 'Grundnivå', text: `${T.spatialGrund.fragor} uppgifter, cirka ${T.spatialGrund.minuter} minuter`, gratis: true },
       { niva: 'Avancerad nivå', text: `${T.spatialAvancerad.fragor} uppgifter, cirka ${T.spatialAvancerad.minuter} minuter`, gratis: false },
@@ -651,7 +651,7 @@ export default function RekryteringstesterSida() {
       description: 'Fem uppgifter utan konto, ett grundnivåtest om dagen i alla testtyper med gratiskonto, utan kortuppgift',
     },
     featureList:
-      `Matrislogik i rutnät om tre gånger tre med former, teckengrupper, streckfigurer och klockor, figurserier där en figur saknas eller bryter mönstret, deduktiv slutledning med villkorskedjor, syllogismer, sanningssägare och lögnare, och tabellpussel, scheman och ordningsuppgifter som du lägger ut på ett bräde, samt övningsprov i SHL:s antal uppgifter och tid, verbalt resonemang med sant, falskt eller går inte att avgöra, numeriskt resonemang med tabeller, diagram, prislistor och scheman, där du väljer, skriver in eller ställer in svaret, talserier där ett eller två tal saknas, spatial förmåga med vridna och speglade figurer, pappersvikning, tärningar och kroppar av kuber, ordförråd med synonymer, motsatsord, ord i en mening och ordpar, övningsprov inför I-provet med de sex deltesterna i provets ordning, personlighetsprofil enligt Big Five med ${T.personlighetGrund.fragor} eller ${T.personlighetFordjupad.fragor} påståenden, resultat och tid direkt efter varje test, genomgång uppgift för uppgift med rätt svar, träning utan tak med ${paketNamn(SALD_PLAN)}`,
+      `Matrislogik i rutnät om tre gånger tre med former, teckengrupper, streckfigurer och klockor, figurserier där en figur saknas eller bryter mönstret, deduktiv slutledning med villkorskedjor, syllogismer, sanningssägare och lögnare, och tabellpussel, scheman och ordningsuppgifter som du lägger ut på ett bräde, samt övningsprov i SHL:s antal uppgifter och tid, verbalt resonemang med sant, falskt eller går inte att avgöra, numeriskt resonemang med tabeller, diagram, prislistor och scheman, där du väljer, skriver in eller ställer in svaret, talserier där ett eller två tal saknas, spatial förmåga med vridna figurer, pappersvikning, tärningar och kroppar av kuber som ska vridas, ses från olika håll, sågas itu eller räknas, ordförråd med synonymer, motsatsord, ord i en mening och ordpar, övningsprov inför I-provet med de sex deltesterna i provets ordning, personlighetsprofil enligt Big Five med ${T.personlighetGrund.fragor} eller ${T.personlighetFordjupad.fragor} påståenden, resultat och tid direkt efter varje test, genomgång uppgift för uppgift med rätt svar, träning utan tak med ${paketNamn(SALD_PLAN)}`,
   }
 
   // Stegens namn är de synliga h3:orna och texten deras brödtext.

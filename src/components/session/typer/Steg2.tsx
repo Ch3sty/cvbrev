@@ -46,6 +46,7 @@ import { m, talUrSvar, type Visad6 } from '@/lib/talserierV1/m6/rita'
 import Talserie6Uppgift, { Talserie6Dom, arF6, arG6, miniRad } from './Talserie6'
 import { visaTal } from '@/lib/talserierV1/layout'
 import type { Steg2Kind } from '@/app/dashboard/tester/testConfig'
+import { Kropp8Forklaring, Kropp8Mini, Kropp8Uppgift, arKropp8 } from './Kropp8'
 import { FORM_NAMN, SPATIAL_TYP_NAMN } from '@/lib/tester/steg2/namn'
 import Marke from '../Marke'
 import { useRubrikTagg } from '@/components/tests/RubrikTagg'
@@ -123,7 +124,8 @@ export function steg2Facit(kind: Steg2Kind, g: unknown, valt: number | null, cor
   if (kind === 'spatial') {
     const s = g as GenomgangSpatial
     // Tärningarna: stegen i domen (SpatialForklaring) säger allt, räknat ur samma tärningar.
-    if (arTarning(s)) return { ratt, correct: korrekt, regel: null, text: null, misstag: null, data: g }
+    // Kropparna och de platta figurerna i bankversion 8 har sina egna steg och feltexter där.
+    if (s.kropp8 || arTarning(s)) return { ratt, correct: korrekt, regel: null, text: null, misstag: null, data: g }
     return { ratt, correct: korrekt, regel: null, text: [s.forklaring, lagerMening(s)].filter(Boolean).join(' ') || null, misstag: fel ? s.misstag?.[valt!] || null : null, data: g }
   }
   const o = g as OrdGenomgang
@@ -644,7 +646,13 @@ function TarningBrade({ nyckel, v, vald, facit, ton, ledtrad }: { nyckel: string
 }
 
 /** Tärningarnas steg i domen: gemensam sida, grannar, riktning. */
-function SpatialForklaring({ u, facit, valt }: ForklaringInnehallProps<Steg2U>) {
+function SpatialForklaring({ u, facit, valt, plats }: ForklaringInnehallProps<Steg2U>) {
+  if (u.kind === 'spatial' && arKropp8(u.v)) {
+    const g = facit.data as GenomgangSpatial | undefined
+    if (!g?.kropp8) return facit.detalj ?? null
+    const fel = !facit.correct && valt !== null ? g.misstag[valt] || null : null
+    return <Kropp8Forklaring nyckel={u.nyckel} k={g.kropp8} valt={valt} misstag={fel} ettITaget={plats === 'svar'} />
+  }
   if (u.kind !== 'spatial' || !arTarning(u.v) || facit.ratt < 0) return facit.detalj ?? null
   return <TarningSteg nyckel={u.nyckel} par={tarningPar(u.v, facit.ratt)} start={startPar(u.v, valt, facit.ratt)} />
 }
@@ -819,7 +827,14 @@ function Spegellinje() {
   )
 }
 
-function SpatialUppgift({ u, vald, facit, efterFel, onValj, last, facitData }: UppgiftProps<Extract<Steg2U, { kind: 'spatial' }>>) {
+function SpatialUppgift(p: UppgiftProps<Extract<Steg2U, { kind: 'spatial' }>>) {
+  const { u, facit, facitData, kompakt, ...svar } = p
+  if (!arKropp8(u.v)) return <SpatialGammal {...p} />
+  const g = facit != null ? ((facitData as GenomgangSpatial | undefined) ?? null) : null
+  return <Kropp8Uppgift key={u.nyckel} nyckel={u.nyckel} v={u.v} g={g} facit={facit} fri={kompakt} {...svar} />
+}
+
+function SpatialGammal({ u, vald, facit, efterFel, onValj, last, facitData }: UppgiftProps<Extract<Steg2U, { kind: 'spatial' }>>) {
   const v = u.v
   const g = facit != null ? ((facitData as GenomgangSpatial | undefined) ?? null) : null
   // p i artiklarnas provruta (RubrikTagg, omgång 2 steg C), annars h2.
@@ -1148,6 +1163,7 @@ function ListMiniatyr({ u }: { u: Steg2U }) {
       </span>
     )
   }
+  if (arKropp8(u.v)) return <span className="block h-8 w-[55px] overflow-hidden rounded-[6px]" data-mini="spatial"><Kropp8Mini k={u.v.kropp8} /></span>
   const fig = u.v.referens ?? u.v.sekvens?.[u.v.sekvens.length - 1] ?? u.v.options[0]
   if (vikMini(u.v)) return <span className="matrisyta block h-8 w-8 rounded-[6px] bg-papper-2 p-0.5" data-mini="spatial"><svg viewBox="0 0 100 100" aria-hidden="true" className="block h-full w-full"><SekvensBild form={u.v.form as 'B' | 'D'} sekvens={u.v.sekvens as SpatialFigur[]} i={u.v.form === 'D' ? 0 : u.v.sekvens!.length - 1} /></svg></span>
   return <span className="matrisyta block h-8 w-8 rounded-[6px] bg-papper-2 p-0.5" data-mini="spatial">{fig ? <SpatialSvg fig={fig} className="block h-full w-full" /> : null}</span>
@@ -1198,6 +1214,7 @@ function Miniatyr({ u }: { u: Steg2U }) {
       </span>
     )
   }
+  if (arKropp8(u.v)) return <span className="block h-12 w-[82px] overflow-hidden rounded-xl"><Kropp8Mini k={u.v.kropp8} /></span>
   const fig = u.v.referens ?? u.v.sekvens?.[u.v.sekvens.length - 1] ?? u.v.options[0]
   if (vikMini(u.v)) return <span className="matrisyta block h-12 w-12 rounded-xl border border-kant bg-papper p-1"><svg viewBox="0 0 100 100" aria-hidden="true" className="block h-full w-full"><SekvensBild form={u.v.form as 'B' | 'D'} sekvens={u.v.sekvens as SpatialFigur[]} i={u.v.form === 'D' ? 0 : u.v.sekvens!.length - 1} /></svg></span>
   return <span className="matrisyta block h-12 w-12 rounded-xl border border-kant bg-papper p-1">{fig ? <SpatialSvg fig={fig} className="block h-full w-full" /> : null}</span>

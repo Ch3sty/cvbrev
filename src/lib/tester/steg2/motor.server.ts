@@ -27,6 +27,7 @@ import { cDel, type CDel } from '@/lib/spatialV1/select';
 import { tarningFel } from '@/lib/spatialV1/bankTarning';
 import type { Sedda } from '../pass-urval';
 import type { Dag } from '@/lib/traning/datum';
+import { valj8 } from '@/lib/spatialV1/kropp8/valj';
 import { valjOrd5 } from '@/lib/ordforradV1/v5/valj';
 import { FORM_NAMN, ORD_TYP_NAMN } from './namn';
 
@@ -139,6 +140,7 @@ const spatial: Steg2Motor = {
     if (!q) return null;
     const fel = q.tarning ? tarningFel(q) : null;
     if (fel) return FORM_NAMN[`C${fel}`];
+    if (q.kropp8) return FORM_NAMN[q.form === 'A' ? 'A' : 'Ckropp'];
     return q.form === 'B' && q.klipp ? FORM_NAMN.Bklipp : FORM_NAMN[q.form];
   },
   cDel: (id) => {
@@ -147,6 +149,7 @@ const spatial: Steg2Motor = {
   },
   gruppNyckel: (id) => S.hittaSpatial(id)?.form ?? null,
   pool: (n) => spatialPool(n),
+  valj: ({ niva, antal, grupp, sedda, idag, seed }) => valj8(spatialPool(niva), { antal, grupp, sedda, idag, seed }),
   budget: (id) => SPATIAL_S[S.hittaSpatial(id)?.form ?? 'A'],
   version: SPATIAL_VERSION,
 };

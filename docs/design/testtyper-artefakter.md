@@ -11,7 +11,7 @@ Före och efter för åtta testtyper. Artefakterna är privata och öppnas av ä
 | Verbalt | https://claude.ai/artifact/6zy3J6ZhbRXeM4JhMAhVJ5 | Väntar på ägaren |
 | Ordförråd | https://claude.ai/artifact/Gjj6jYwDuJY42v3mqfC676 | Väntar på ägaren |
 | Numeriskt | https://claude.ai/artifact/TNzYHYVChg3aq8VfXC97cb | Väntar på ägaren |
-| Kroppar | https://claude.ai/artifact/DBSTMxeQMPW8jU2W7P33WZ | Väntar på ägaren |
+| Kroppar | https://claude.ai/artifact/DBSTMxeQMPW8jU2W7P33WZ | Live 2026-12-30 |
 
 ## Matriserna: att göra senare
 

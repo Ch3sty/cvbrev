@@ -14,11 +14,13 @@ export const FAMILJ_NAMN: Record<string, string> = {
 };
 
 export const FORM_NAMN = {
-  A: 'Vriden och speglad figur',
+  A: 'Platta figurer',
   /** Form B utan klipp: vikt och stansat ark, välj hur det ser ut uppvikt. */
   B: 'Uppvikning',
   Bklipp: 'Pappersvikning med klipp',
   C: 'Tärningar och kroppar',
+  /** Kropparna i bankversion 8. Tränas i form C. */
+  Ckropp: 'Kroppar',
   /** Tärningarna i bankversion 6 räknas på felet de prövar. Tränas alla i form C. */
   Cordning: 'Tärningar, ordningen runt hörnet',
   Criktning: 'Tärningar, symbolens riktning',

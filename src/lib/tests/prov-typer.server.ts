@@ -34,6 +34,7 @@ import { valjTal6 } from '@/lib/talserierV1/select'
 import type { Form6 } from '@/lib/talserierV1/m6/rita'
 import { hittaSpatial } from '@/lib/spatialV1/fragor.server'
 import type { TarningSort } from '@/lib/spatialV1/types'
+import type { Sort8 } from '@/lib/spatialV1/kropp8/typer'
 import type { NivakollKind } from '@/lib/nivakoll/niva'
 import type { BankNiva } from '@/lib/nivakoll/typer'
 import type { VnUnderlag } from '@/lib/tester/pass-typer'
@@ -116,16 +117,16 @@ function vnUrval(kind: 'verbal' | 'numerisk', seed: string): ProvRef[] {
 }
 
 /** `tarning` väljer bland tärningarna i form C: två tärningar i I-provet, fyra svar i spatial förmåga. */
-function steg2Ur(kind: Steg2ProvKind, niva: Niva, grupp: string | null, seed: string, utom: ReadonlySet<string>, tarning: TarningSort | null = null, tvaTal = false): string | null {
+function steg2Ur(kind: Steg2ProvKind, niva: Niva, grupp: string | null, seed: string, utom: ReadonlySet<string>, tarning: TarningSort | null = null, tvaTal = false, kropp: Sort8 | null = null): string | null {
   const m = steg2Motor(kind)
   if (!m) return null
-  const pool = m.pool(niva).filter((q) => !utom.has(q.id) && (grupp === null || m.gruppNyckel(q.id) === grupp) && (tarning === null || hittaSpatial(q.id)?.tarning === tarning) && (!tvaTal || arTvaTal(q.id)))
+  const pool = m.pool(niva).filter((q) => !utom.has(q.id) && (grupp === null || m.gruppNyckel(q.id) === grupp) && (tarning === null || hittaSpatial(q.id)?.tarning === tarning) && (kropp === null || hittaSpatial(q.id)?.kropp8?.sort === kropp) && (!tvaTal || arTvaTal(q.id)))
   return blandaSeedat(pool, seed)[0]?.id ?? null
 }
 
 function steg2Urval(kind: Steg2ProvKind, seed: string): ProvRef[] {
-  // Spatial: formerna blandade A, D, C, D, B (D är pappersvikning ihopvikt, I-provets
-  // riktning). Talserier: ett tal sist, ett i mitten och ett sist ur grund,
+  // Spatial: en vriden platt figur, pappersvikning ihopvikt (I-provets riktning),
+  // en tärning, en vriden kropp av kuber och pappersvikning uppvikt. Talserier: ett tal sist, ett i mitten och ett sist ur grund,
   // sedan två tal ur avancerad. Uppgift 1 står i artikelns HTML.
   // Ordförråd: synonymer och motsatsord om vartannat, grundnivån.
   const plan: [Niva, string | null][] =
@@ -134,7 +135,7 @@ function steg2Urval(kind: Steg2ProvKind, seed: string): ProvRef[] {
           ['grund', 'A'],
           ['grund', 'D'],
           ['grund', 'C'],
-          ['avancerad', 'D'],
+          ['avancerad', 'Ckropp'],
           ['avancerad', 'B'],
         ]
       : [
@@ -151,7 +152,8 @@ function steg2Urval(kind: Steg2ProvKind, seed: string): ProvRef[] {
   const tagna = new Set<string>()
   const ut: ProvRef[] = []
   plan.forEach(([niva, grupp], i) => {
-    const id = steg2Ur(kind, niva, grupp, `${seed}:${i}`, tagna, kind === 'spatial' && grupp === 'C' ? 'fyra' : null)
+    const kropp: Sort8 | null = kind !== 'spatial' ? null : grupp === 'A' ? 'platt' : grupp === 'Ckropp' ? 'vrid' : null
+    const id = steg2Ur(kind, niva, kropp ? null : grupp, `${seed}:${i}`, tagna, kind === 'spatial' && grupp === 'C' ? 'fyra' : null, false, kropp)
     if (!id) return
     tagna.add(id)
     ut.push({ k: kind, n: id, s: seed, v: niva })

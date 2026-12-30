@@ -125,10 +125,11 @@ const TALSERIE_OVA: Readonly<Record<string, string>> = {
 };
 
 const SPATIAL_OVA: Readonly<Record<string, string>> = {
-  A: 'Öva på vridna och speglade figurer',
+  A: 'Öva på platta figurer',
   B: 'Öva på uppvikning',
   Bklipp: 'Öva på pappersvikning med klipp',
   C: 'Öva på tärningar och kroppar',
+  Ckropp: 'Öva på kroppar av klossar',
   Cordning: 'Öva på ordningen runt tärningens hörn',
   Criktning: 'Öva på symbolernas riktning på tärningar',
   Cplats: 'Öva på vilka symboler som får plats på tärningen',

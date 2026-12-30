@@ -31,6 +31,7 @@ import { visaTal } from '@/lib/talserierV1/layout'
 import { FORM_FRAGA, m, misstag6, type Facit6 } from '@/lib/talserierV1/m6/rita'
 import { arF6, arG6, Facit6Vy, miniRad } from '@/components/session/typer/Talserie6'
 import type { Steg2Kind } from '@/app/dashboard/tester/testConfig'
+import { Kropp8Genomgang, Kropp8Mini, Kropp8Uppgift, arKropp8 } from '@/components/session/typer/Kropp8'
 import { FORM_NAMN, SPATIAL_TYP_NAMN } from '@/lib/tester/steg2/namn'
 
 export const BOKSTAV = ['A', 'B', 'C', 'D', 'E', 'F']
@@ -317,6 +318,7 @@ export function SpatialUppgift({
   disabled?: boolean
 }) {
   const H = useRubrikTagg()
+  if (arKropp8(u)) return <Kropp8Uppgift nyckel={`u:${u.id}`} v={u} g={null} vald={valt} facit={ratt} last={!!disabled || ratt !== null} onValj={onValj} fri />
   const fraga = (
     <div className="min-w-0">
       <p className="text-ey uppercase text-ink-3">{formNamn(u)}</p>
@@ -352,6 +354,7 @@ export function SpatialUppgift({
 
 /** Genomgången av en spatial uppgift (skissen, flikens tre genomgångar). */
 export function SpatialGenomgangVy({ g, valt }: { g: GenomgangSpatial; valt: number | null }) {
+  if (g.kropp8) return <Kropp8Genomgang g={g} valt={valt} />
   const facit = g.options[g.rattVisat]
   let bild: ReactNode
   // Lösningen räknas ur samma vikningar som uppgiften, från det hela arket med facits hål.
@@ -596,6 +599,7 @@ export function Steg2Miniatyr({ g }: { g: unknown }) {
   if ((t.form === 'B' || t.form === 'D') && t.sekvens?.length) {
     return <span className="matrisyta block [aspect-ratio:1/1]"><Papper><SekvensBild form={t.form} sekvens={t.sekvens} i={t.form === 'D' ? 0 : t.sekvens.length - 1} /></Papper></span>
   }
+  if (arKropp8(g)) return <span className="block overflow-hidden rounded-md"><Kropp8Mini k={g.kropp8} /></span>
   const fig = t.referens ?? t.sekvens?.[t.sekvens.length - 1] ?? (t.options?.[0] as SpatialFigur | undefined)
   return <span className="matrisyta block [aspect-ratio:1/1]">{fig ? <Figur fig={fig} /> : null}</span>
 }

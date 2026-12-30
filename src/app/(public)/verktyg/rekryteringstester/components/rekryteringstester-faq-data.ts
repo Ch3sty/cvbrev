@@ -100,7 +100,7 @@ export const REKRYTERINGSTESTER_FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: 'Vilka uppgifter finns i testet i spatial förmåga?',
-    a: 'Spatial förmåga, eller rumsuppfattning, är att vrida, vika och sätta ihop former i huvudet. I vårt test möter du vridna och speglade figurer, pappersvikning med och utan klipp, tärningar som ska kännas igen fast de vridits och kroppar av kuber som du ska se från ett annat håll eller såga itu. Tre av I-provets sex deltester bygger på förmågan: pappersvikning, tärningar och pappersvikning med klipp. Grundnivån är gratis med konto, ett test om dagen, och efter varje uppgift ser du tekniken som löser den. Spatial förmåga går att träna upp, så övningen lönar sig.',
+    a: 'Spatial förmåga, eller rumsuppfattning, är att vrida, vika och sätta ihop former i huvudet. I vårt test möter du vridna figurer och figurer som ska läggas ihop av delar, pappersvikning med och utan klipp, tärningar som ska kännas igen fast de vridits, och kroppar av kuber som du ska vrida, se från olika håll, såga itu eller räkna klossarna i. Tre av I-provets sex deltester bygger på förmågan: pappersvikning, tärningar och pappersvikning med klipp. Grundnivån är gratis med konto, ett test om dagen, och efter varje uppgift ser du tekniken som löser den. Spatial förmåga går att träna upp, så övningen lönar sig.',
   },
   {
     q: 'Vilka uppgifter finns i testet i deduktiv slutledning?',

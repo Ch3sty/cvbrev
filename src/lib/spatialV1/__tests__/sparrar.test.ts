@@ -214,7 +214,7 @@ describe('urvalet och API:t', () => {
   it('version 2: 4 A, 3 B, 4 C och 4 D, och aldrig två av samma form i följd', () => {
     for (const niva of ['grund', 'avancerad', 'expert'] as const) {
       for (let s = 0; s < 100; s++) {
-        const u = valjSpatial(niva, `s-${s}`)
+        const u = valjSpatial(niva, `s-${s}`, 7)
         expect(u.length).toBe(15)
         const antal = Object.fromEntries(FORMER.map((f) => [f, u.filter((q) => q.form === f).length]))
         expect(antal).toEqual(perFormFor(2))

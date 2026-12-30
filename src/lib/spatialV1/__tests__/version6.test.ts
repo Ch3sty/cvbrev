@@ -191,12 +191,12 @@ describe('urvalet', () => {
   it('nivåtestets fyra C är två tärningar och två kroppar, ett svar i ord och ett i bild', () => {
     for (const n of NIVAER)
       for (let i = 0; i < 60; i++) {
-        const u = valjSpatial(n, `v6-${i}`)
+        const u = valjSpatial(n, `v6-${i}`, 7)
         expect(u.length).toBe(15)
         expect(new Set(u.map((q) => q.id)).size).toBe(15)
         expect(u.filter((q) => q.form === 'C').map(cDel).sort()).toEqual(['bild', 'kropp', 'kropp', 'ord'])
         for (let k = 1; k < u.length; k++) expect(u[k].form).not.toBe(u[k - 1].form)
       }
-    expect(valjForm('grund', 'C', 'x', 10_000).length).toBe(322)
+    expect(valjForm('grund', 'C', 'x', 10_000, { version: 7 }).length).toBe(322)
   })
 })

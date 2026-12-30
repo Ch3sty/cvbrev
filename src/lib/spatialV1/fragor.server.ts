@@ -9,6 +9,8 @@
 
 import { BLANDAD_META, identitet, permutationForSession, tillOriginal, tillVisat, arBlandad } from '@/lib/logicTestV7/blanda';
 import { allaSpatial, valjSpatial, spatialVersion, FRAGOR_PER_SESSION, SPATIAL_VERSION, TIDSGRANS_S } from './select';
+import { felText, steg } from './kropp8/motor';
+import { vrid8, visa8 } from './kropp8/visa';
 import type { GenomgangSpatial, SpatialFraga, SpatialNiva, VisadSpatial } from './types';
 
 export const SPATIAL_TEST_TYPER = ['spatial-grund', 'spatial-avancerad', 'spatial-expert'] as const;
@@ -27,9 +29,9 @@ export function spatialMeta(niva: SpatialNiva) {
   return { ...BLANDAD_META, spatial_version: SPATIAL_VERSION, antal: FRAGOR_PER_SESSION, tidsgrans_s: TIDSGRANS_S[niva] } as const;
 }
 
-/** Svar i ord (lika, olika, 1 och 2) står alltid i samma ordning. */
+/** Svar i ord (lika, olika, 1 och 2) och antal klossar står alltid i samma ordning. */
 const perm = (q: SpatialFraga, seed: string, blandade: boolean) =>
-  q.tarning === 'par' || q.tarning === 'tre' ? identitet(q.options.length) : permutationForSession(seed, q, blandade);
+  q.tarning === 'par' || q.tarning === 'tre' || q.kropp8?.sort === 'antal' ? identitet(q.options.length) : permutationForSession(seed, q, blandade);
 
 /** Uppgiften som den visas. `seed` är sessions-id (eller passets/provets id). */
 export function visaSpatial(q: SpatialFraga, seed: string, blandade = true): VisadSpatial {
@@ -41,6 +43,7 @@ export function visaSpatial(q: SpatialFraga, seed: string, blandade = true): Vis
     difficulty: q.difficulty,
     fraga: q.fraga,
     ...(q.tarning ? { tarning: q.tarning } : {}),
+    ...(q.kropp8 ? { kropp8: visa8(q.kropp8, p) } : {}),
     ...(q.referens ? { referens: q.referens } : {}),
     ...(q.sekvens ? { sekvens: q.sekvens } : {}),
     options: p.map((o) => q.options[o]),
@@ -49,8 +52,20 @@ export function visaSpatial(q: SpatialFraga, seed: string, blandade = true): Vis
 
 export function genomgaSpatial(q: SpatialFraga, seed: string, blandade = true): GenomgangSpatial {
   const p = perm(q, seed, blandade);
+  if (q.kropp8) {
+    // Texterna nämner svaren med bokstav och räknas därför ur den visade ordningen.
+    const k = vrid8(q.kropp8, p);
+    return {
+      ...visaSpatial(q, seed, blandade),
+      kropp8: k,
+      rattVisat: k.svar,
+      misstag: p.map((_, i) => (i === k.svar ? '' : felText(k, i))),
+      forklaring: steg(k).map((s) => s.text).join(' '),
+    };
+  }
+  const { kropp8: _utan, ...visad } = visaSpatial(q, seed, blandade);
   return {
-    ...visaSpatial(q, seed, blandade),
+    ...visad,
     rattVisat: tillVisat(p, q.correctAnswer),
     misstag: p.map((o) => q.misstag[o] ?? ''),
     forklaring: q.forklaring,
@@ -67,7 +82,11 @@ export function spatialInnehall(session: { id: string; test_type?: string | null
 } {
   if (!arSpatialTestTyp(session.test_type)) return { fragor: [], genomgang: null };
   const blandade = arBlandad(session.meta);
-  const urval = valjSpatial(nivaForSpatialTestTyp(session.test_type), session.id, spatialVersion(session.meta));
+  // Från version 8 är urvalet sparat i sessionen (osedda först). Saknas det dras det ur sessionens id.
+  const sparade = (session.meta as { fragor?: unknown } | null)?.fragor;
+  const urval = Array.isArray(sparade)
+    ? sparade.map((id) => hittaSpatial(String(id))).filter((q): q is SpatialFraga => !!q)
+    : valjSpatial(nivaForSpatialTestTyp(session.test_type), session.id, spatialVersion(session.meta));
   return {
     fragor: urval.map((q) => visaSpatial(q, session.id, blandade)),
     genomgang: session.completed_at ? urval.map((q) => genomgaSpatial(q, session.id, blandade)) : null,

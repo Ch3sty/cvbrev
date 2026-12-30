@@ -101,7 +101,7 @@ export function valjSteg2Nivakoll(
   const fragor: string[] = [];
   const nivaer: Record<string, BankNiva> = {};
   const upprepade: string[] = [];
-  for (const n of NIVAER) {
+  for (const [nr, n] of NIVAER.entries()) {
     const antal = STEG2_NIVAKOLL_URVAL[kind][n];
     const pool = motor.pool(n);
     const s = `${seed}:${n}`;
@@ -109,8 +109,8 @@ export function valjSteg2Nivakoll(
     if (kind === 'spatial') {
       val = [];
       for (const form of SPATIAL_NIVAKOLL_FORMER[n]) {
-        // Form C: tärning eller kropp, lika ofta.
-        const del = form === 'C' ? C_ORDNING[hashString(`${s}:del`) % C_ORDNING.length] : null;
+        // Form C: varannan tärning, varannan kropp, så att båda alltid är med.
+        const del = form === 'C' ? C_ORDNING[(hashString(`${seed}:del`) + nr) % C_ORDNING.length] : null;
         const v = valjFigurer(pool.filter((q) => motor.gruppNyckel(q.id) === form && (!del || motor.cDel?.(q.id) === del)), 1, sedda, idag, `${s}:${form}`, new Set(val));
         val.push(...v.ids);
       }

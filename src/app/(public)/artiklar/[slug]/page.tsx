@@ -88,6 +88,7 @@ import { rubrikBarn, idUrText } from '@/lib/artiklar/rubrikId';
 import { VisaLosning, FaktaTabell, FaktaRad, Fordelning } from '@/components/artiklar/omtag/OmtagKomponenter';
 import { Ovning, UttagenOvning, type OvningProps } from '@/components/artiklar/omtag/Ovning';
 import NumeriskOvning from '@/components/artiklar/omtag/NumeriskOvning'
+import KroppOvning from '@/components/artiklar/omtag/KroppOvning'
 import VerbalOvning from '@/components/artiklar/omtag/VerbalOvning'
 import OrdOvning from '@/components/artiklar/omtag/OrdOvning'
 import { markeraProvOvanfor, OVNING_PROV_ANKARE } from '@/lib/artiklar/ovning';
@@ -581,6 +582,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         // Övningskortet (våg A, uppgiftsvisning-gemensam-plan-2026-12-29): uppgiften, svaren och lösningen i en ram.
         Ovning: (p: OvningProps) => <Ovning {...p} slug={slug} />,
         NumeriskOvning: (p: { id: string }) => <NumeriskOvning {...p} slug={slug} />,
+        KroppOvning: (p: { id: string }) => <KroppOvning {...p} slug={slug} />,
         VerbalOvning: (p: { id: string }) => <VerbalOvning {...p} slug={slug} />,
         OrdOvning: (p: { id: string; children: React.ReactNode }) => <OrdOvning {...p} slug={slug} />,
         // CV och brev i samma mall (byggordern H), arket och månadsbladet i

@@ -50,3 +50,8 @@ Deduktivt, efter slutkontrollen samma dag: hubbens text om övningsprovet säger
 - numeriskt-test-guide: två nya övningskort med hela lösningen i HTML, en tabell efter arbetsgången och ett stapeldiagram efter stycket om diagram. Titel, H1, beskrivning, H2-id, FAQ, tabeller och strukturerad data är oförändrade. Nytt gzip-tak för sidan: 44,2 kB (tidigare 42,3), godkänt av SEO-agenten.
 - cubiks-logiks-test: första meningen under provet är omskriven. shl-test: en mening tillagd om svarssätten.
 - verktyg/rekryteringstester: ny provuppgift för numeriskt, ny text på kortet och i featureList.
+## 2026-12-30, kroppar och platta figurer
+- Ny bank i spatial förmåga (bankversion 8): 900 frågor i nio sorter ersätter de 212 gamla. Lösningen visas steg för steg i rörelse. Nivåtestet har fem kroppar, två platta figurer, två tärningar och sex pappersvikningar. Påbörjade test behåller sina gamla frågor.
+- rotation-test-guide: två nya övningskort med hela lösningen i HTML (kroppen från framsidan, kroppen vriden), och en ny mening före provet om vad det innehåller. Titel, H1, beskrivning, H2-id, FAQ, tabellen och strukturerad data är oförändrade.
+- verktyg/rekryteringstester: ny provuppgift för spatial förmåga (den gamla kom ur banken), ny text på kortet, i featureList och i ett svar bland vanliga frågor.
+- Orörda: i-prov, krav-for-att-bli-polis, arbetspsykologiska-tester, logiska-tester.

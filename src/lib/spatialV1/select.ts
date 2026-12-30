@@ -16,6 +16,8 @@ import avancerad from './bankAvancerad.json';
 import expert from './bankExpert.json';
 import platta from './platta.json';
 import { TARNING_BANK } from './bankTarning';
+import { KROPP8_BANK } from './kropp8/bank';
+import { valj8 } from './kropp8/valj';
 import { hashString, mulberry32 } from '@/lib/logicTestV7/blanda';
 import type { SpatialForm, SpatialFraga, SpatialNiva } from './types';
 
@@ -44,11 +46,18 @@ export const PER_FORM = 5;
  * Bankversion 7 (2026-12-30, scripts/gen-spatial-v7.mjs): de 80 platta figurerna
  * på Avancerad och Expert har nya fel svar. I de gamla var alla tre samma
  * spegelbild, så rätt svar syntes utan att lösa. De gamla är pensionerade.
+ *
+ * Bankversion 8 (2026-12-30, scripts/kroppar8): 900 nya kroppar och platta
+ * figurer i nio sorter (kropp8/) ersätter alla 60 kroppar och 152 platta
+ * figurer, även speglingen i två linjer. Nivåtestet är fem kroppar av olika
+ * sorter, två platta figurer, två tärningar och sex pappersvikningar, osedda
+ * först (kropp8/valj.ts, sparat i meta.fragor).
  */
-export const SPATIAL_VERSION = 7;
+export const SPATIAL_VERSION = 8;
 export const FORMER: SpatialForm[] = ['A', 'B', 'C', 'D'];
 /** Antal per form i nivåtestet, per version. */
 export function perFormFor(version: number): Partial<Record<SpatialForm, number>> {
+  if (version >= 8) return { A: 2, B: 3, C: 7, D: 3 };
   return version >= 2 ? { A: 4, B: 3, C: 4, D: 4 } : { A: PER_FORM, B: PER_FORM, C: PER_FORM };
 }
 /** Ungefärlig tid för nivåtestet (briefen avsnitt 2). */
@@ -61,10 +70,24 @@ const PLATTA = platta as unknown as SpatialFraga[];
 const utanGamlaPlatta = (q: SpatialFraga): SpatialFraga =>
   q.form === 'A' && q.referens?.kind === 'brick' && !q.referens.axlar ? { ...q, pensionerad_fran: 7 } : q;
 
+/** Kropparna och de platta figurerna från version 1 till 7: alla vilar från version 8. */
+const utanForeAtta = (q: SpatialFraga): SpatialFraga =>
+  !q.pensionerad_fran && (q.form === 'A' || q.referens?.kind === 'kropp') ? { ...q, pensionerad_fran: 8 } : q;
+
 const BANK: Record<SpatialNiva, SpatialFraga[]> = {
-  grund: [...(grund as unknown as SpatialFraga[]), ...TARNING_BANK.grund],
-  avancerad: [...(avancerad as unknown as SpatialFraga[]).map(utanGamlaPlatta), ...PLATTA.filter((q) => q.niva === 'avancerad'), ...TARNING_BANK.avancerad],
-  expert: [...(expert as unknown as SpatialFraga[]).map(utanGamlaPlatta), ...PLATTA.filter((q) => q.niva === 'expert'), ...TARNING_BANK.expert],
+  grund: [...(grund as unknown as SpatialFraga[]).map(utanForeAtta), ...TARNING_BANK.grund, ...KROPP8_BANK.grund],
+  avancerad: [
+    ...(avancerad as unknown as SpatialFraga[]).map(utanGamlaPlatta).map(utanForeAtta),
+    ...PLATTA.filter((q) => q.niva === 'avancerad').map(utanForeAtta),
+    ...TARNING_BANK.avancerad,
+    ...KROPP8_BANK.avancerad,
+  ],
+  expert: [
+    ...(expert as unknown as SpatialFraga[]).map(utanGamlaPlatta).map(utanForeAtta),
+    ...PLATTA.filter((q) => q.niva === 'expert').map(utanForeAtta),
+    ...TARNING_BANK.expert,
+    ...KROPP8_BANK.expert,
+  ],
 };
 
 export function spatialVersion(meta: unknown): number {
@@ -91,9 +114,9 @@ function blanda<T>(a: T[], rng: () => number): T[] {
 
 /** Form C från version 6: tärning med svar i ord, tärning med svar i bild, eller kropp. */
 export type CDel = 'ord' | 'bild' | 'kropp';
-export function cDel(q: Pick<SpatialFraga, 'tarning' | 'referens'>): CDel | null {
+export function cDel(q: Pick<SpatialFraga, 'tarning' | 'referens' | 'kropp8'>): CDel | null {
   if (q.tarning) return q.tarning === 'par' || q.tarning === 'tre' ? 'ord' : 'bild';
-  return q.referens?.kind === 'kropp' ? 'kropp' : null;
+  return q.kropp8 || q.referens?.kind === 'kropp' ? 'kropp' : null;
 }
 /** Ordningen form C tas i: varannan tärning, varannan kropp. */
 export const C_ORDNING: readonly CDel[] = ['ord', 'kropp', 'bild', 'kropp'];
@@ -120,6 +143,10 @@ export function valjForm(
 
 /** Nivåtestet: formerna enligt versionen, aldrig två av samma form i följd. */
 export function valjSpatial(niva: SpatialNiva, sessionId: string, version: number = SPATIAL_VERSION): SpatialFraga[] {
+  if (version >= 8) {
+    const pool = new Map(poolFor(niva, version).map((q) => [q.id, q]));
+    return valj8([...pool.values()], { seed: sessionId }).ids.map((id) => pool.get(id)!);
+  }
   const rng = mulberry32(hashString(sessionId));
   const antal = perFormFor(version);
   const former = FORMER.filter((f) => antal[f]);

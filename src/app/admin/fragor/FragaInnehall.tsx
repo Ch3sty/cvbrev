@@ -61,7 +61,7 @@ export default function FragaInnehall({ kind, id }: { kind: VisaKind; id: string
     if (!q) return <EmptyState bare title="Frågan finns inte i banken." />;
     return (
       <>
-        <SpatialUppgift u={visaSpatial(q, 'admin', false)} valt={null} ratt={q.correctAnswer} disabled />
+        {q.kropp8 ? null : <SpatialUppgift u={visaSpatial(q, 'admin', false)} valt={null} ratt={q.correctAnswer} disabled />}
         <Steg2Genomgang kind="spatial" g={genomgaSpatial(q, 'admin', false)} valt={null} />
       </>
     );

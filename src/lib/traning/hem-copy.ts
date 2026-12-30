@@ -345,7 +345,7 @@ export const HEM = {
     talseriepass: 'Talserier',
     talserieMeta: 'Sex talserier, regeln efter varje svar. Cirka sex minuter.',
     spatialpass: 'Spatial förmåga',
-    spatialMeta: 'Två vridna figurer, tre pappersvikningar, en tärning. Cirka fem minuter.',
+    spatialMeta: 'Två kroppar, två pappersvikningar, en platt figur och en tärning. Cirka fem minuter.',
     ordpass: 'Ordförråd',
     ordMeta: 'Sex uppgifter: synonymer, motsatsord, ord i mening och ordpar. Cirka tre minuter.',
     /** Raden innan Nivåkollen för typen är gjord: Nivåkollen väljer passets nivå. */

@@ -4534,7 +4534,7 @@ html:has([data-sessionsram].fixed) [data-installrad] {
 .v5-styr { display: none; gap: 8px; margin-top: 8px; }
 .v5-styr > button { flex: 1; }
 .v5-styr > button:disabled { opacity: .45; }
-.v5-styr > :is([data-verbal5-fram], [data-num6-fram]) { background: var(--sess-brade); color: var(--sess-brade-ink); }
+.v5-styr > :is([data-verbal5-fram], [data-num6-fram], [data-kropp8-fram]) { background: var(--sess-brade); color: var(--sess-brade-ink); }
 /* Telefonen: ett steg i taget i panelen, så att texten syns ovanför. */
 @media (max-width: 1023px) {
   [data-panel] .v5-los[data-ett-i-taget] li:not([data-nu]) { display: none; }
@@ -4561,6 +4561,23 @@ html:has([data-sessionsram].fixed) [data-installrad] {
 /* De tre svaren: ikonbrickan i tangentens färger. */
 .sess-tangent[data-ikon] { width: 32px; height: 32px; border-radius: 10px; }
 @media (min-width: 1024px) { .sess-tangent[data-ikon] { width: 38px; height: 38px; border-radius: 12px; } }
+
+/* Kropparna och de platta figurerna från spatial version 8 (typer/Kropp8.tsx). */
+.k8-bild, .k8-bild > span, .k8-mini, .k8-alt { display: block; min-width: 0; }
+.k8-bild svg, .k8-mini svg, .k8-alt svg { display: block; width: 100%; height: auto; }
+.k8-mini { overflow: hidden; border-radius: 12px; background: #1B2246; }
+.k8-alt { width: 100%; }
+.k8-los .k8-varfor { margin-bottom: 8px; font-size: 15px; line-height: 22px; color: var(--ink-1); }
+.k8-ord { margin-top: 10px; font-size: 14px; line-height: 20px; color: var(--ink-2); }
+.k8-ord b { color: var(--ink-1); }
+.k8-ord p { margin: 2px 0 0; }
+@media (max-width: 1023px) {
+  .k8-brade .k8-bild svg { height: min(210px, 56vw); }
+  .k8-svar .k8-alt svg { height: 96px; }
+  /* I panelen visas bara orden i det steg som står framme. */
+  [data-panel] .k8-los[data-ett-i-taget] .k8-ord p:not([data-nu]),
+  [data-panel] .k8-los[data-ett-i-taget] .k8-ord:not(:has([data-nu])) { display: none; }
+}
 
 /* Siffror och tabeller från underlagsversion 6 (typer/Siffror6.tsx): underlaget på brädet, talen som
    lyser och flyttas ner till uträkningen, och de sex svarssätten. Bredden är behållarens egen. */
@@ -6720,7 +6737,16 @@ html[data-flow-active='true'] .cv3-remsa { display: none; }
 .ov-ded-svara { width: 100%; margin-top: 14px; }
 .ov[data-form="deduktiv"] .ov-dom[data-dom="tom"] { display: none; }
 .ov[data-form="deduktiv"] .ov-los-kropp::before { content: "Lösningen"; }
-.ov[data-form="verbal"] .ov-los-kropp::before, .ov[data-form="ord"] .ov-los-kropp::before, .ov[data-form="numerisk"] .ov-los-kropp::before { content: "Lösningen"; }
+.ov[data-form="verbal"] .ov-los-kropp::before, .ov[data-form="ord"] .ov-los-kropp::before, .ov[data-form="numerisk"] .ov-los-kropp::before, .ov[data-form="kropp"] .ov-los-kropp::before { content: "Lösningen"; }
+/* Kropparna (KroppOvning.tsx): brädet och svaren har fast höjd innan bilden ritas om. */
+.ov-kroppbrade { padding: 0; overflow: hidden; }
+.ov-kroppbrade .k8-bild svg { aspect-ratio: 200 / 116; max-height: 300px; }
+.ov-hjalp { margin: -4px 2px 12px; font-size: 14px; line-height: 20px; color: var(--ink-2); }
+.ov[data-form="kropp"] .ov-fig { height: 104px; padding: 10px 6px 0; }
+.ov[data-form="kropp"] .ov-fig > svg { width: auto; max-width: 100%; height: 92px; margin: 0; }
+.ov-spel { margin-bottom: 12px; }
+.ov .ov-los-kropp > ol > li[data-nu] { font-weight: 600; }
+.ov .ov-los-kropp .ov-kroppfel li { display: block; }
 /* Ordkortet (OrdOvning.tsx). */
 .ov .ov-ordet { margin: 0; color: var(--sess-brade-ink); font: 800 clamp(16px, calc((100vw - 104px) / (var(--l) * .76)), 30px)/36px var(--font-sess-display); letter-spacing: .02em; }
 .ov .ov-ordfraga { margin: 4px 0 0; font-size: 15px; line-height: 21px; color: var(--sess-brade-ink); }

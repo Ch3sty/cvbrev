@@ -15,6 +15,8 @@
 // Ren typfil.
 // =============================================================================
 
+import type { Kropp8, Kropp8Visad } from './kropp8/typer';
+
 export type SpatialNiva = 'grund' | 'avancerad' | 'expert';
 export type SpatialForm = 'A' | 'B' | 'C' | 'D';
 
@@ -127,7 +129,12 @@ export interface KroppFigur {
   snitt?: number;
 }
 
-export type SpatialFigur = BrickFigur | ArkVikFigur | ArkStansFigur | ArkUtFigur | KubFigur | KroppFigur | KubRadFigur | KubNatFigur | TextSvar;
+/** Bankversion 8: svaret är en bild som ritas av kropp8/motor.js ur VisadSpatial.kropp8. */
+export interface Kropp8Svar {
+  kind: 'kropp8';
+}
+
+export type SpatialFigur = BrickFigur | ArkVikFigur | ArkStansFigur | ArkUtFigur | KubFigur | KroppFigur | KubRadFigur | KubNatFigur | TextSvar | Kropp8Svar;
 
 export interface SpatialFraga {
   /** sp-<g|a|e>-<a|b|c|d>-<nn>, bankversion 6:s tärningar sp-<g|a|e>-c-<sort>-<nn> */
@@ -144,6 +151,8 @@ export interface SpatialFraga {
   fraga: string;
   /** Form A och C: figuren man jämför med, eller tärningarna som jämförs med varandra. */
   referens?: BrickFigur | KubFigur | KroppFigur | KubRadFigur | KubNatFigur;
+  /** Bankversion 8: kroppar och platta figurer (kropp8/typer.ts), med facit. */
+  kropp8?: Kropp8;
   /** Bankversion 6: tärningsfrågans sort. Gamla tärningar saknar fältet. */
   tarning?: TarningSort;
   /** Form B: rutorna överst, vikningarna och sist det stansade arket (högst fyra, SP-B7). */
@@ -166,7 +175,8 @@ export interface SpatialFraga {
   /** 5: frågebanken 2026-11-19 omgång 3 (docs/fragebank/spatial-2026-11-19-omg3.md), aktiveras med SPATIAL_VERSION 5. */
   /** 6: de nya tärningarna (tarningar-<niva>.json, docs/plan-tarningar-2026-12-30.md), aktiva sedan SPATIAL_VERSION 6. */
   /** 7: de platta figurerna på Avancerad och Expert med nya fel svar (platta.json). */
-  fran_version: 1 | 2 | 3 | 4 | 5 | 6 | 7;
+  /** 8: kropparna och de platta figurerna i nio sorter (kropp8/bank-<niva>.json). */
+  fran_version: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
   pensionerad_fran?: number;
 }
 
@@ -178,6 +188,8 @@ export interface VisadSpatial {
   difficulty: number;
   fraga: string;
   tarning?: TarningSort;
+  /** Bankversion 8: det som behövs för bilden, aldrig facit. */
+  kropp8?: Kropp8Visad;
   referens?: BrickFigur | KubFigur | KroppFigur | KubRadFigur | KubNatFigur;
   sekvens?: (ArkVikFigur | ArkStansFigur)[];
   options: SpatialFigur[];
@@ -185,6 +197,8 @@ export interface VisadSpatial {
 
 /** Uppgiften i genomgången. */
 export interface GenomgangSpatial extends VisadSpatial {
+  /** Bankversion 8: hela uppgiften i visad ordning, för förklaringen. */
+  kropp8?: Kropp8;
   rattVisat: number;
   misstag: string[];
   forklaring: string;

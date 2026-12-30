@@ -448,6 +448,8 @@ export const SpatialFigurElement: React.FC<{ fig: SpatialFigur }> = ({ fig }) =>
       return <KubRad fig={fig} />;
     case 'kub-nat':
       return <Markup html={ritaNat(fig.celler)} />;
+    // Bankversion 8 ritas av kropp8/motor.js i egna vyer.
+    case 'kropp8':
     case 'text':
       return null;
     case 'kropp':

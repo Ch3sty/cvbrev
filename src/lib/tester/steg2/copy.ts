@@ -47,7 +47,7 @@ export function steg2PassCopy(kind: Steg2PassKind) {
       betalvagg: `${BETALVAGG[kind]} ingår i ${paketKort()}.`,
       betalvaggRad:
         kind === 'spatial'
-          ? 'Sex uppgifter varje dag, två vridna figurer, tre pappersvikningar och en tärning, med lösningen efter varje svar.'
+          ? 'Sex uppgifter varje dag, två kroppar av kuber, två pappersvikningar, en platt figur och en tärning, med lösningen efter varje svar.'
           : 'Sex talserier varje dag, med regeln efter varje svar.',
     },
     laddar: { session: 'Hämtar uppgifterna', resultat: 'Räknar fram resultatet' },
