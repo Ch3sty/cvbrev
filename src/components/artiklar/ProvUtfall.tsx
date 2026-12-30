@@ -172,7 +172,7 @@ export default function ProvUtfall({ matning }: { matning: ProvUtfallMatning }) 
 
         <p className="pu-metod">
           Underlaget är {antal} avslutade prov från {period}. Provet är vårt eget och inte Assessios eller Alvas test:
-          fem matrisuppgifter som väljs ur en bank med drygt hundra, så alla har inte fått samma fem. Uppgifterna byttes ut den 30 december 2026, och dagens prov går från lätt till svårt. Vi räknar prov och
+          fem matrisuppgifter som valdes ur en bank med drygt hundra, så alla har inte fått samma fem. Uppgifterna byttes ut den 30 december 2026, och dagens prov går från lätt till svårt. Vi räknar prov och
           inte personer, eftersom samma person kan ha gjort provet flera gånger. Våra egna testkonton är inte med.
         </p>
       </div>
