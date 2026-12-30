@@ -78,8 +78,8 @@ export interface ForklaringenProps {
 }
 
 const LUFT = 12
-/** Förklaringar som visas på uppgiftens bräde (tärningarna och matriserna), och brädena. */
-const STEG = ':is([data-tarning-steg], [data-matris-steg])'
+/** Förklaringar som visas på uppgiftens bräde (tärningarna, kropparna och matriserna), och brädena. */
+const STEG = ':is([data-tarning-steg], [data-matris-steg], [data-kropp8-steg])'
 const BRADE = ':is([data-spatial-referens], [data-matris])'
 
 /** Tiden domen stod framme, en gång per visning. */

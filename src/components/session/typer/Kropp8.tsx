@@ -123,12 +123,8 @@ export function Kropp8Brade({ nyckel, k, facit = null, valt = null, auto = false
     spelad.current = true
     const panel = Boolean(ref.current?.closest('[data-ram-kolumn]')) && typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 1023px)').matches
     if (!panel) return spela(nyckel, S, 0, lugn() ? 0 : S.length - 1)
-    // Panelen lägger sig över sidan: rulla upp brädet, så att första steget syns när det spelas.
-    const el = ref.current
-    const klocka = setTimeout(() => {
-      el?.scrollIntoView?.({ block: 'start', behavior: lugn() ? 'auto' : 'smooth' })
-      spela(nyckel, S, 0, 0)
-    }, 450)
+    // Panelen lägger sig över sidan och ramen rullar upp brädet (Forklaringen.tsx). Vänta tills det syns.
+    const klocka = setTimeout(() => spela(nyckel, S, 0, 0), 450)
     return () => clearTimeout(klocka)
   }, [facit, auto, S, nyckel])
   useEffect(
