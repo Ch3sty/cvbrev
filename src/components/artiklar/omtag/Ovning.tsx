@@ -14,7 +14,7 @@
  *     serie="4, 9, 14, 19, ?" alternativ="21|23|24|29" ratt="C">lösningen</Ovning>
  *   <Ovning id="logik-u13" ... typ="pastaende" pastaende="..." alternativ="Sant|Falskt|Går inte att avgöra" ratt="B">
  *
- * Figuruppgifter (id i matriser, serier, analogier eller omtag-exempel)
+ * Figuruppgifter (id i matriser8, matriser, serier eller analogier)
  * läser figur, alternativ och facit ur datan, aldrig ur MDX (V14).
  * Textuppgifter har facit i MDX-attributet ratt, som är datan där.
  *
@@ -25,9 +25,12 @@
 
 import type { ReactNode } from 'react'
 import { FigurV7, type LayeredCell } from '@/lib/logicTestV7/layered.v7'
-import { hamta, uttagen, SVG_UPPGIFTER } from '@/components/artiklar/MatrisUppgift'
+import type { MatrisRegler } from '@/lib/logicTestV7/layered.v7'
+import { hamta, uttagen } from '@/components/artiklar/MatrisUppgift'
+import { MATRISER8 } from '@/lib/artikelfigurer/matriser8.server'
 import { broStar, broText, OVNING_PROV_ANKARE, VANTETEXT_SIDOR, type OvningForm } from '@/lib/artiklar/ovning'
 import OvningSvar from './OvningSvar'
+import OvningRegler from './OvningRegler'
 
 const BOKSTAV = (i: number) => String.fromCharCode(65 + i)
 
@@ -35,11 +38,6 @@ const BOKSTAV = (i: number) => String.fromCharCode(65 + i)
 const FIGUR_FRAGA = 'Vilken figur passar i den tomma rutan?'
 
 const dela = (s: string | undefined): string[] => (s ? s.split('|').map((x) => x.trim()) : [])
-
-function SvgFigur({ inre }: { inre: string }) {
-  // Innehållet kommer ur vår egen datafil i repot, aldrig från användare.
-  return <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{ __html: inre }} />
-}
 
 /** En figuruppgift ur datan, oavsett ritare. */
 type Figurdata = {
@@ -51,22 +49,13 @@ type Figurdata = {
   alternativ: ReactNode[]
   ratt: number
   beskrivning: string
+  /** Matriserna i version 8: ett steg per regel, som spelas på brädet. */
+  regler?: MatrisRegler
+  /** Varför varje fel svar är fel, i svarens ordning. */
+  fel?: string[]
 }
 
 function figurdata(id: string): Figurdata | null {
-  const svg = SVG_UPPGIFTER.get(id)
-  if (svg) {
-    const celler = svg.grid.flat()
-    return {
-      form: 'matris',
-      kolumner: svg.grid[0]?.length ?? 3,
-      celler: celler.map((c, i) => (c ? <SvgFigur key={i} inre={c} /> : null)),
-      lucka: celler.findIndex((c) => !c),
-      alternativ: svg.options.map((o, i) => <SvgFigur key={i} inre={o} />),
-      ratt: svg.correctAnswer,
-      beskrivning: svg.beskrivning,
-    }
-  }
   let u: ReturnType<typeof hamta>
   try {
     u = hamta(id)
@@ -82,6 +71,8 @@ function figurdata(id: string): Figurdata | null {
     alternativ: u.options.map((o, i) => <FigurV7 key={i} cell={o} />),
     ratt: u.correctAnswer,
     beskrivning: u.beskrivning,
+    regler: MATRISER8.get(id)?.regler,
+    fel: MATRISER8.get(id)?.fel,
   }
 }
 
@@ -133,10 +124,10 @@ export function LosningSummary({ text = 'Visa lösning' }: { text?: string }) {
 }
 
 /** Brädet: figurerna, talserien eller påståendet. */
-function Brade({ form, fig, serie, pastaende, facitText }: { form: OvningForm; fig: Figurdata | null; serie?: string; pastaende?: string; facitText?: string }) {
+function Brade({ id, form, fig, serie, pastaende, facitText }: { id: string; form: OvningForm; fig: Figurdata | null; serie?: string; pastaende?: string; facitText?: string }) {
   if (fig) {
     return (
-      <div className="sess-brade ov-brade" data-kol={form === 'serie' ? 'serie' : String(fig.kolumner)} aria-hidden="true">
+      <div className="sess-brade ov-brade" data-kol={form === 'serie' ? 'serie' : String(fig.kolumner)} data-matris-nyckel={fig.regler ? id : undefined} aria-hidden="true">
         {fig.celler.map((c, i) =>
           i === fig.lucka ? (
             <div key={i} className="sess-lucka ov-lucka">
@@ -236,9 +227,9 @@ export function Ovning(p: OvningProps & { figur?: Figurdata | null }) {
     <figure className="not-prose prov-rum ov" data-ovning={p.id} data-form={form} data-vanta={VANTETEXT_SIDOR.has(slug) ? '' : undefined}>
       <Topp nr={p.nr} av={p.av} niva={p.niva} steg={p.steg} />
       <div className="ov-kropp" data-sida={sida ? '' : undefined}>
-        <Brade form={form} fig={fig} serie={p.serie} pastaende={p.pastaende} facitText={texter[ratt]} />
+        <Brade id={p.id} form={form} fig={fig} serie={p.serie} pastaende={p.pastaende} facitText={texter[ratt]} />
         {fraga ? <p className="ov-fraga">{fraga}</p> : null}
-        <div className={`ov-alt${alt === 'fig' ? ' sess-fig' : ''}`} data-alt={alt} data-n={antal} role="group" aria-label="Svarsalternativ">
+        <div className={`ov-alt${alt === 'fig' ? ' sess-fig' : ''}${fig?.regler ? ' sess-alt-matris' : ''}`} data-alt={alt} data-n={antal} role="group" aria-label="Svarsalternativ">
           {Array.from({ length: antal }, (_, i) => (
             <button
               key={i}
@@ -263,7 +254,24 @@ export function Ovning(p: OvningProps & { figur?: Figurdata | null }) {
         <details className="ov-losning" data-losning="">
           <LosningSummary />
           <div className="ov-los-kropp">
+            {fig?.regler ? <OvningRegler nyckel={p.id} regler={fig.regler} slug={slug} /> : null}
             {p.children}
+            {fig?.fel?.some(Boolean) ? (
+              <>
+                <p>
+                  <strong>Därför är de andra fel</strong>
+                </p>
+                <ul>
+                  {fig.fel.map((t, i) =>
+                    t ? (
+                      <li key={i}>
+                        {BOKSTAV(i)}. {t}
+                      </li>
+                    ) : null
+                  )}
+                </ul>
+              </>
+            ) : null}
             {bro ? (
               <a className="ov-bro" href={`#${OVNING_PROV_ANKARE}`}>
                 <PilUpp />

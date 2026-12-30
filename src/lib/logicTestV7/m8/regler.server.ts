@@ -131,3 +131,20 @@ export const art = (v: string, a: string): 'grad' | 'flytt' | 'tal' | 'set' | 'f
   const A = VARLD[v].a[a];
   return A.grad ? 'grad' : A.flytt ? 'flytt' : A.tal ? 'tal' : A.typ === 'set' ? 'set' : 'form';
 };
+
+const FALT = ['övre vänstra', 'övre mitten', 'övre högra', 'mitten vänster', 'mitten', 'mitten höger', 'nedre vänstra', 'nedre mitten', 'nedre högra'];
+const DELAR = ['kvadrat', 'cirkel', 'romb', 'lodrät linje', 'vågrät linje', 'diagonal nedåt höger', 'diagonal uppåt höger', 'prick i mitten'];
+const SEGMENT = [[0, 1], [1, 2], [3, 4], [4, 5], [6, 7], [7, 8], [0, 3], [3, 6], [1, 4], [4, 7], [2, 5], [5, 8], [0, 4], [2, 4], [6, 4], [8, 4]];
+
+/** Rutan i ord, för skärmläsare: egenskaperna som reglerna handlar om. */
+export function beskrivRuta8(q: Pick<M8Rad, 'v' | 'r'>, c: M8Varden): string {
+  return q.r
+    .map(({ a }) => {
+      const A = VARLD[q.v].a[a];
+      if (A.typ !== 'set') return `${(A.lage ?? A.subj).toLowerCase()} ${A.v!(c[a])}`;
+      const m: number[] = c[a];
+      const namn = m.map((i) => (q.v === 'rutor' ? FALT[i] : q.v === 'former' ? DELAR[i] : q.v === 'kring' ? KANTNAMN[i] : `${FALT[SEGMENT[i][0]]} till ${FALT[SEGMENT[i][1]]}`));
+      return `${q.v === 'rutor' ? 'mörka fält: ' : q.v === 'kring' ? 'prickar vid ' : q.v === 'linjer' ? 'streck från ' : ''}${namn.join(', ')}`;
+    })
+    .join(', ');
+}

@@ -67,6 +67,7 @@ export const SYMBOL_NAMN: Record<KubSymbol, string> = {
   prick: 'pricken', ring: 'ringen', fkvadrat: 'kvadraten', kvadrat: 'ramen', kors: 'korset', fyra: 'fyran',
   pil: 'pilen', triangel: 'triangeln', halvcirkel: 'halvcirkeln', hjarta: 'hjärtat',
   stjarna: 'stjärnan', dubbelring: 'dubbelringen', kryss: 'krysset',
+  ett: 'ettan', tva: 'tvåan', tre: 'trean', fyror: 'fyran', fem: 'femman', sex: 'sexan',
 };
 const FRAM = (s: KubSymbol) => (s === 'halvcirkel' ? 'åt den runda sidans håll' : 'åt spetsens håll');
 
@@ -346,6 +347,7 @@ const bage = (cx: number, cy: number, R: number, a: number, b: number, n = 5): P
   });
 const rundruta = (s: number, R: number): P2[] => [...bage(s - R, -s + R, R, -90, 0), ...bage(s - R, s - R, R, 0, 90), ...bage(-s + R, s - R, R, 90, 180), ...bage(-s + R, -s + R, R, 180, 270)];
 const stang = (k: number, r: number): P2[] => [[-k, -r], [k, -r], [k, -k], [r, -k], [r, k], [k, k], [k, r], [-k, r], [-k, k], [-r, k], [-r, -k], [-k, -k]];
+const ogon = (...p: P2[]): P2[][] => p.map(([x, y]) => cirkel(0.17, 16).map(([a, b]): P2 => [a + x * 0.45, b + y * 0.45]));
 /** Symbolerna i sidans koordinater, −1 till 1 med y nedåt. Två banor i samma symbol ger ett hål. */
 const FORM: Record<KubSymbol, P2[][]> = {
   prick: [cirkel(0.4)],
@@ -360,6 +362,12 @@ const FORM: Record<KubSymbol, P2[][]> = {
   pil: [[[0, -0.66], [0.52, -0.08], [0.18, -0.08], [0.18, 0.6], [-0.18, 0.6], [-0.18, -0.08], [-0.52, -0.08]]],
   triangel: [[[0, -0.62], [0.54, 0.46], [-0.54, 0.46]]],
   halvcirkel: [bage(0, 0.27, 0.6, 180, 360, 16)],
+  ett: ogon([0, 0]),
+  tva: ogon([-1, -1], [1, 1]),
+  tre: ogon([-1, -1], [0, 0], [1, 1]),
+  fyror: ogon([-1, -1], [1, -1], [1, 1], [-1, 1]),
+  fem: ogon([-1, -1], [1, -1], [1, 1], [-1, 1], [0, 0]),
+  sex: ogon([-1, -1], [-1, 0], [-1, 1], [1, -1], [1, 0], [1, 1]),
   hjarta: [[[0, -0.6], ...bage(0.29, 0.2, 0.31, -35, 160, 12), ...bage(-0.29, 0.2, 0.31, 20, 215, 12)]],
 };
 export const TARNING_FARG = { kant: '#7A84C2', ljus: '#FEFEFF', skugga: '#BFC7EC', ink: '#1B2246', lika: '#FFC58F', fel: '#FF9C93' } as const;

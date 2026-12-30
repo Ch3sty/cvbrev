@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * Omtaget v3: matrisexemplen ur skisserna c1 och c2 ritas i serverns HTML,
+ * De lösta matriserna i artiklarna (matriser8.json) ritas i serverns HTML,
  * varje id som MDX använder finns, och provet med uppmaning="provdatum"
  * ritar uppgift 1 på leverantörssidorna, shl-test och i-prov inräknade.
  */
@@ -13,14 +13,14 @@ vi.mock('@/lib/analytics/events', () => ({ capture: vi.fn(), identifyUser: vi.fn
 
 import { MatrisUppgift, MatrisFacit } from '../MatrisUppgift'
 import ArtikelProv from '../prov/ArtikelProv'
-import exempel from '@/lib/artikelfigurer/omtag-exempel.json'
+import { ARTIKELMATRISER } from '@/lib/artikelfigurer/matriser8.server'
 
-const IDS = (exempel as { id: string }[]).map((e) => e.id)
+const IDS = ARTIKELMATRISER.map((e) => e.id)
 
 describe('omtagets matrisexempel', () => {
-  it('tolv exempel, ett per id', () => {
-    expect(IDS.sort()).toEqual(
-      ['alva-x1', 'alva-x2', 'alva-x3', ...[2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `matrigma-x${n}`)].sort(),
+  it('tjugo exempel, ett per id', () => {
+    expect([...IDS].sort()).toEqual(
+      ['alva-x1', 'alva-x2', 'alva-x3', 'logik-u7', 'logik-u8', 'logik-u9', 'matrigma-e1', 'matrislogik-u1', 'matrislogik-u2', 'matrislogik-u3', 'rotation-u1', ...[2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `matrigma-x${n}`)].sort(),
     )
   })
 

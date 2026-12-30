@@ -25,8 +25,8 @@ import { FigurV7, LuckaV7, type LayeredCell } from '@/lib/logicTestV7/layered.v7
 import matriser from '@/lib/artikelfigurer/matriser.json'
 import serier from '@/lib/artikelfigurer/serier.json'
 import analogier from '@/lib/artikelfigurer/analogier.json'
-// Omtaget v3: exemplen i skisserna c1 och c2, ordagrant som SVG (scripts/omtag/exempel-ur-skiss.mjs).
-import omtagExempel from '@/lib/artikelfigurer/omtag-exempel.json'
+// De lösta matriserna i testartiklarna, i testens ritning och med regelsteg (2026-12-30).
+import { MATRISER8 } from '@/lib/artikelfigurer/matriser8.server'
 import { ALLA_MATRISFRAGOR, BANK_VERSION, TRANINGSVERSION, valbarI, type Versionsfalt } from '@/lib/logicTestV7/selectQuestions.v7'
 import { hashString, mulberry32 } from '@/lib/logicTestV7/blanda'
 import { VisaLosning } from '@/components/artiklar/omtag/OmtagKomponenter'
@@ -100,6 +100,8 @@ export function uttagen(id: string): (Uppgift & { regel: string }) | null {
 }
 
 export function hamta(id: string): Uppgift {
+  const ny = MATRISER8.get(id)
+  if (ny) return { id, celler: ny.celler, kolumner: 3, serie: false, options: ny.options, correctAnswer: ny.correctAnswer, beskrivning: ny.beskrivning }
   const u = UPPGIFTER.get(id) ?? uttagen(id)
   if (!u) throw new Error(`MatrisUppgift: okänt id ${id}`)
   return u
@@ -150,69 +152,7 @@ function Rutnat({ u, facit }: { u: Uppgift; facit?: LayeredCell }) {
   )
 }
 
-/* ------------------------------------------- omtagets exempel som SVG */
-
-export type SvgUppgift = { id: string; grid: (string | null)[][]; options: string[]; correctAnswer: number; beskrivning: string }
-
-/**
- * Matrisexemplen ur skisserna c1 och c2 (matrigma-x2 till x10, alva-x1 till
- * x3). Ritade som skissens SVG, ordagrant, eftersom figurritaren saknar grå
- * pilspets och ramen med linjer. Kontrollerade av scripts/omtag/exempel-ur-skiss.mjs:
- * regeln ger exakt ett rätt alternativ, bankregel 1 och 2. Ingen JavaScript.
- */
-export const SVG_UPPGIFTER = new Map<string, SvgUppgift>((omtagExempel as SvgUppgift[]).map((u) => [u.id, u]))
-
-function SvgRuta({ inre }: { inre: string }) {
-  // Innehållet kommer ur vår egen datafil i repot, aldrig från användare.
-  return <svg viewBox="0 0 100 100" aria-hidden="true" className="h-full w-full" dangerouslySetInnerHTML={{ __html: inre }} />
-}
-
-function SvgRutnat({ u, facit }: { u: SvgUppgift; facit?: boolean }) {
-  return (
-    <div className="mx-auto w-full rounded-2xl border border-kant bg-papper p-2.5 shadow-lyft">
-      <div className="grid gap-px overflow-hidden bg-kant" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
-        {u.grid.flat().map((c, i) => (
-          <div key={i} className={cn('flex aspect-square items-center justify-center p-2', c || facit ? 'bg-papper' : 'bg-papper-2')}>
-            {c ? <SvgRuta inre={c} /> : facit ? (
-              <span className="ratt-fylld flex h-full w-full">
-                <SvgRuta inre={u.options[u.correctAnswer]} />
-              </span>
-            ) : (
-              <LuckaV7 />
-            )}
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function SvgUppgiftVy({ u }: { u: SvgUppgift }) {
-  return (
-    <figure className="not-prose matrisyta my-6" data-matrisuppgift={u.id}>
-      <div aria-hidden="true" className="mx-auto w-full max-w-[360px]">
-        <SvgRutnat u={u} />
-        <div className="mt-3">
-          <div className="grid grid-cols-3 gap-2.5">
-            {u.options.map((o, i) => (
-              <div key={i} className="relative aspect-square rounded-xl border border-kant bg-papper">
-                <span className="absolute left-2 top-1.5 z-10 text-[11px] font-semibold leading-4 text-ink-3">{BOKSTAV(i)}</span>
-                <div className="flex h-full w-full items-center justify-center p-3">
-                  <SvgRuta inre={o} />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-      <figcaption className="sr-only">{u.beskrivning}</figcaption>
-    </figure>
-  )
-}
-
 export function MatrisUppgift({ id }: { id: string }) {
-  const svg = SVG_UPPGIFTER.get(id)
-  if (svg) return <SvgUppgiftVy u={svg} />
   const u = hamta(id)
   return (
     <figure className="not-prose matrisyta my-6" data-matrisuppgift={u.id}>
@@ -261,15 +201,6 @@ export function UttagenUppgift({ id }: { id: string }) {
 
 /** Lösningen i bild: luckan ifylld med facit i koppar (.ratt-fylld). */
 export function MatrisFacit({ id }: { id: string }) {
-  const svg = SVG_UPPGIFTER.get(id)
-  if (svg)
-    return (
-      <div className="not-prose matrisyta my-4" aria-hidden="true" data-matrisfacit={svg.id}>
-        <div className="w-full max-w-[240px]">
-          <SvgRutnat u={svg} facit />
-        </div>
-      </div>
-    )
   const u = hamta(id)
   return (
     <div className="not-prose matrisyta my-4" aria-hidden="true" data-matrisfacit={u.id}>

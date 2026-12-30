@@ -70,7 +70,9 @@ export interface ArkUtFigur {
 }
 
 /** kvadrat är den tomma kvadraten (ramen), fkvadrat den fyllda. kors, fyra, halvcirkel och hjarta kom med bankversion 6. */
-export type KubSymbol = 'prick' | 'ring' | 'kryss' | 'stjarna' | 'kvadrat' | 'fkvadrat' | 'dubbelring' | 'triangel' | 'pil' | 'kors' | 'fyra' | 'halvcirkel' | 'hjarta';
+export type KubSymbol = 'prick' | 'ring' | 'kryss' | 'stjarna' | 'kvadrat' | 'fkvadrat' | 'dubbelring' | 'triangel' | 'pil' | 'kors' | 'fyra' | 'halvcirkel' | 'hjarta' | Ogon;
+/** Den vanliga tärningens ögon. Bara i artiklarnas exempel, aldrig i banken. */
+export type Ogon = 'ett' | 'tva' | 'tre' | 'fyror' | 'fem' | 'sex';
 /** En synlig sida: symbolen och dess riktning, 0 till 3 kvarts varv medurs från sidans "upp". */
 export interface KubSida {
   symbol: KubSymbol;

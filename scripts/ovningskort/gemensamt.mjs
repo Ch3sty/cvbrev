@@ -54,7 +54,7 @@ export const attribut = (s) => Object.fromEntries([...s.matchAll(/(\w+)="([^"]*)
 export function data() {
   const las = (f) => JSON.parse(fs.readFileSync(path.join(ROT, 'src/lib/artikelfigurer', f), 'utf8'))
   const figur = new Map()
-  for (const f of ['matriser.json', 'serier.json', 'analogier.json', 'omtag-exempel.json', 'bild-matriser.json', 'bild-serier.json']) {
+  for (const f of ['matriser.json', 'serier.json', 'analogier.json', 'bild-matriser.json', 'bild-serier.json']) {
     if (!fs.existsSync(path.join(ROT, 'src/lib/artikelfigurer', f))) continue
     for (const q of las(f)) figur.set(q.id, { ...q, fil: f })
   }

@@ -260,6 +260,12 @@ export function TarningsFacit({ id }: { id: string }) {
   return <Losning id={u.id} a={a} b={b} A="tärning 1" B="tärning 2" medSteg />
 }
 
+const Vand = dynamic(() => import('@/components/artiklar/omtag/TarningVand'))
+/** En vanlig tärning som vänds, i lösningen till uppgiften om motstående sidor. */
+export function TarningVand() {
+  return <Vand />
+}
+
 /** "Så funkar tärningarna", före artikelns första tärningsuppgift. */
 export function TarningExempel() {
   return <Exempel className="my-6 max-w-[640px]" />
