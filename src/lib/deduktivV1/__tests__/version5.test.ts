@@ -8,7 +8,7 @@
  */
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { DEDUKTIV_VERSION, deduktivVersion, poolFor, valjFragor } from '../select'
+import { deduktivVersion, poolFor, valjFragor } from '../select'
 import { DEDUKTIV_FAMILJ_NAMN } from '../familjer'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -47,8 +47,7 @@ describe('deduktiv bankversion 5', () => {
     expect([...platser].sort()).toEqual([0, 1, 2, 3, 4])
   })
 
-  it('inte aktiv än: version 4 är oförändrad, version 5 läses ur meta', () => {
-    expect(DEDUKTIV_VERSION).toBe(5)
+  it('äldre sessioner behåller sin version: 4 och 5 är oförändrade och läses ur meta', () => {
     expect([poolFor('grund', 4).length, poolFor('avancerad', 4).length, poolFor('expert', 4).length]).toEqual([105, 88, 68])
     expect([poolFor('grund', 5).length, poolFor('avancerad', 5).length, poolFor('expert', 5).length]).toEqual([132, 121, 101])
     expect(deduktivVersion({ deduktiv_version: 5 })).toBe(5)

@@ -11,6 +11,8 @@ import type { LayeredQuestion } from '@/lib/logicTestV7/layered.v7';
 import { hittaFigurFraga } from '@/lib/figurserierV1/fragor.server';
 import type { SerieFraga } from '@/lib/figurserierV1/types';
 import { hittaDeduktivFraga } from '@/lib/deduktivV1/fragor.server';
+import type { DeduktivFraga } from '@/lib/deduktivV1/types';
+import { arBrade } from '@/lib/deduktivV1/d6/typer';
 import { hittaTalserie, talserieMisstag } from '@/lib/talserierV1/fragor.server';
 import { arV6 } from '@/lib/talserierV1/select';
 import { m, talUrSvar } from '@/lib/talserierV1/m6/rita';
@@ -27,7 +29,7 @@ const bokstaver = (n: number) => BOKSTAV.slice(0, n);
 export interface FragaFakta {
   /** Alternativens etiketter i bankens ordning. */
   etiketter: string[];
-  /** Bygg själv i figurserierna: inga alternativ. */
+  /** Svaret byggs eller läggs ut: inga alternativ. */
   bygg?: boolean;
   /** Facits plats. */
   ratt: number;
@@ -75,6 +77,15 @@ export function fragaFakta(kind: VisaKind, id: string): FragaFakta | null {
       return { etiketter, ratt: f.correctAnswer, misstag: [], bygg: true };
     }
     if (f.form === 'bryter') return { etiketter: f.rad.map((_, i) => `Figur ${i + 1}`), ratt: f.correctAnswer, misstag: f.misstag ?? [] };
+  }
+  if (kind === 'deduktiv') {
+    const f = (q as DeduktivFraga).fraga6;
+    // Svaret är en placering, så det finns inga alternativ att räkna, bara den rätta.
+    if (f && arBrade(f.sort)) {
+      const etiketter: string[] = [];
+      etiketter[q.correctAnswer] = 'den rätta lösningen';
+      return { etiketter, ratt: q.correctAnswer, misstag: [], bygg: true };
+    }
   }
   const antal = 'form' in q && q.form === 'bryter' && 'rad' in q ? q.rad.length : q.options.length;
   return { etiketter: bokstaver(antal), ratt: q.correctAnswer, misstag: q.misstag ?? [] };

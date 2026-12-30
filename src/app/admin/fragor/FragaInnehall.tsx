@@ -10,6 +10,7 @@ import NumericalTable from '@/components/tests/numerical-shared/NumericalTable';
 import MatrixQuestionReview from '@/components/tests/shared/reviews/MatrixQuestionReview';
 import FigurserieReview from '@/components/tests/serie/FigurserieReview';
 import Figurfraga6 from '@/components/tests/serie/Figurfraga6';
+import Deduktivfraga6 from '@/components/tests/deduktiv/Deduktivfraga6';
 import { DeduktivGenomgang } from '@/components/tests/deduktiv/DeduktivReview';
 import { SpatialUppgift, Steg2Genomgang } from '@/components/tests/steg2/Uppgifter';
 import { ALLA_MATRISFRAGOR } from '@/lib/logicTestV7/selectQuestions.v7';
@@ -46,6 +47,7 @@ export default function FragaInnehall({ kind, id }: { kind: VisaKind; id: string
   if (kind === 'deduktiv') {
     const q = hittaDeduktivFraga(id);
     if (!q) return <EmptyState bare title="Frågan finns inte i banken." />;
+    if (q.fraga6) return <Deduktivfraga6 q={genomgaDeduktiv(q, 'admin', false)} />;
     return <DeduktivGenomgang q={genomgaDeduktiv(q, 'admin', false)} nr={1} antal={1} />;
   }
   if (kind === 'talserie') {

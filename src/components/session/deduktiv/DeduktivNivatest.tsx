@@ -7,13 +7,14 @@
  */
 
 import type { GenomgangDeduktiv, VisadDeduktiv } from '@/lib/deduktivV1/types'
+import { misstag6 } from '@/lib/deduktivV1/d6/svar'
 import { visatForSvar } from '@/lib/logicTestV7/blanda'
 import KlassiskNivatest, { type KlassiskNivatestProps } from '../delat/KlassiskNivatest'
 import type { GenomgangPost } from '../lagen/Genomgang'
 import { DEDUKTIV, type DeduktivU } from '../typer/Deduktiv'
 
 export function tillDeduktivU(q: VisadDeduktiv): DeduktivU {
-  return { nyckel: q.id, intro: q.intro, villkor: q.villkor, fraga: q.fraga, options: q.options, platser: q.platser ?? null, struktur: q.struktur ?? null }
+  return { nyckel: q.id, intro: q.intro, villkor: q.villkor, fraga: q.fraga, options: q.options, platser: q.platser ?? null, struktur: q.struktur ?? null, v6: q.v6 ?? null }
 }
 
 interface Svar {
@@ -35,7 +36,7 @@ export function deduktivPoster(genomgang: GenomgangDeduktiv[], answers: unknown)
         ratt: q.rattVisat,
         correct: valt === q.rattVisat,
         regel: null,
-        misstag: valt != null && valt !== q.rattVisat ? q.misstag[valt] || null : null,
+        misstag: q.v6 && q.losning.v6 ? misstag6(q.v6.sort, q.v6.data, q.villkor, q.losning.v6, valt) : valt != null && valt !== q.rattVisat ? q.misstag[valt] || null : null,
         data: { ...q.losning, ledNamn: q.ledNamn ?? null },
       },
       tid_s: typeof a?.time_spent === 'number' ? a.time_spent : null,

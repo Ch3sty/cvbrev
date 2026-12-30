@@ -14,9 +14,24 @@ import { testSkrivKlient } from '@/lib/tests/skrivKlient';
 import { checkTestSessionAccess } from '@/lib/tests/sessionGate';
 import { checkDailyTestQuota, quotaExceededBody } from '@/lib/quota/quotaService';
 import { signalQuotaWall } from '@/lib/quota/quotaWallSignal';
-import { arDeduktivTestTyp, deduktivInnehall, DEDUKTIV_META } from '@/lib/deduktivV1/fragor.server';
+import { arDeduktivTestTyp, deduktivInnehall, DEDUKTIV_META, nivaForTestTyp, type DeduktivTestTyp } from '@/lib/deduktivV1/fragor.server';
+import { FRAGOR_PER_SESSION, pool6 } from '@/lib/deduktivV1/select';
+import { nivatest6 } from '@/lib/deduktivV1/urval6';
+import { lasSeddaDeduktiva } from '@/lib/tester/sedda.server';
+import { dagSthlm } from '@/lib/traning/datum';
 
 const QUOTA_MESSAGE = TEST_KVOT_MEDDELANDE;
+
+/** Frågorna hon inte har fått på länge först. Kan historiken inte läsas dras urvalet ur sessionens id. */
+async function urval(userId: string, testType: DeduktivTestTyp): Promise<{ fragor: string[] } | null> {
+  try {
+    const sedda = await lasSeddaDeduktiva(testSkrivKlient(), userId);
+    return { fragor: nivatest6(pool6(nivaForTestTyp(testType)), FRAGOR_PER_SESSION, `${userId}:${Date.now()}`, { sedda, idag: dagSthlm() }).map((q) => q.id) };
+  } catch (e) {
+    console.error('[deduktiv] sedda frågor', e);
+    return null;
+  }
+}
 
 export async function POST(request: Request) {
   try {
@@ -42,7 +57,7 @@ export async function POST(request: Request) {
 
     const rad = { user_id: user.id, answers: [], test_type: testType };
     const klient = testSkrivKlient();
-    let res = await klient.from('logic_test_v4_sessions').insert({ ...rad, meta: DEDUKTIV_META }).select('*').single();
+    let res = await klient.from('logic_test_v4_sessions').insert({ ...rad, meta: { ...DEDUKTIV_META, ...(await urval(user.id, testType)) } }).select('*').single();
     // Saknas meta-kolumnen (migreringen alternativ_blandade inte körd) skapas
     // raden utan meta, och alternativen visas i bankens ordning.
     if (res.error && (res.error.code === 'PGRST204' || res.error.code === '42703')) {

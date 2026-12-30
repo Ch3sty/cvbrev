@@ -15,8 +15,8 @@ import type { DeduktivFamilj, DeduktivLedNamn, DeduktivLosning, VisadDeduktiv } 
 
 export const DEDUKTIVPASS_TEST_TYPE = 'deduktiv-pass';
 export const DEDUKTIV_ANTAL = 4;
-/** Provets tid per uppgift: 15 minuter för 12 i de klassiska testen. */
-export const DEDUKTIV_BUDGET_PER_UPPGIFT_S = 75;
+/** Provets tid per uppgift: 18 minuter för 12, som i nivåtestet och övningsprovet. */
+export const DEDUKTIV_BUDGET_PER_UPPGIFT_S = 90;
 
 export type DeduktivPassNiva = 'grund' | 'avancerad';
 

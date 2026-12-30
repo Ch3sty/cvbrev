@@ -32,6 +32,9 @@ import type { DeduktivStruktur } from '@/lib/deduktivV1/struktur'
 import { SvarRad, tillstandFor } from '../Svarskort'
 import type { ForklaringInnehallProps, RamUppgift, TypRitare, UppgiftProps } from '../typ'
 import { initialer, KvantorBild, PlatsBild, personFarg } from '../deduktiv/Bilder'
+import Deduktiv6Uppgift from './Deduktiv6'
+import { EGEN_LOSNING } from '../copy'
+import { arBrade, type Visad6 } from '@/lib/deduktivV1/d6/typer'
 import { Kedjan, PlatsKladd, SanningKladd, TabellKladd } from '../deduktiv/Kladd'
 
 export interface DeduktivU extends RamUppgift {
@@ -43,6 +46,8 @@ export interface DeduktivU extends RamUppgift {
   platser?: number | null
   /** Villkorens form (servern, utan facit): bilderna och kladdytorna. */
   struktur?: DeduktivStruktur | null
+  /** Bankversion 6: brädet, korten och hjälpraden (Deduktiv6.tsx). */
+  v6?: Visad6 | null
 }
 
 /** Facit för deduktivt (RamFacit.data): lösningen och kedjans namn. */
@@ -421,7 +426,12 @@ function DeduktivUnderlag({ u, facitData }: { u: DeduktivU; genomgang?: boolean;
 
 /* ------------------------------------------------------------- Uppgiften */
 
-export function DeduktivUppgift({ u, nr, antal, vald, facit, efterFel, onValj, last }: UppgiftProps<DeduktivU>) {
+export function DeduktivUppgift(p: UppgiftProps<DeduktivU>) {
+  // Facit för version 6 ligger i lösningen (losning.v6), på samma sätt i alla lägen.
+  return p.u.v6 ? <Deduktiv6Uppgift {...p} facitData={(p.facitData as DeduktivData | null | undefined)?.v6 ?? p.facitData} /> : <Deduktiv5Uppgift {...p} />
+}
+
+function Deduktiv5Uppgift({ u, nr, antal, vald, facit, efterFel, onValj, last }: UppgiftProps<DeduktivU>) {
   // p i artiklarnas provruta (RubrikTagg, omgång 2 steg C), annars h2.
   const Rubrik = useRubrikTagg()
   // Antagandet i frågan står i ett eget kort (skissen Test-deduktiv-antagande).
@@ -493,7 +503,9 @@ function DomSteg({ losning }: { losning: DeduktivLosning }) {
   )
 }
 
-function DeduktivForklaring({ facit }: ForklaringInnehallProps<DeduktivU>) {
+function DeduktivForklaring({ u, facit }: ForklaringInnehallProps<DeduktivU>) {
+  // Version 6: lösningen står på brädet.
+  if (u.v6) return null
   const l = losningUr(facit.data)
   if (!l) return facit.detalj ? <>{facit.detalj}</> : null
   return <DomSteg losning={l} />
@@ -541,7 +553,8 @@ export const DEDUKTIV: TypRitare<DeduktivU> = {
   form: 'bred',
   antalAlternativ: (u) => u.options.length,
   Uppgift: DeduktivUppgift,
-  underlag: { nyckel: (u) => u.nyckel, Ritare: DeduktivUnderlag },
+  svarEtikett: (u, i) => (u.v6 && arBrade(u.v6.sort) ? EGEN_LOSNING : 'ABCDEF'[i]),
+  underlag: { nyckel: (u) => (u.v6 ? null : u.nyckel), Ritare: DeduktivUnderlag },
   Forklaring: DeduktivForklaring,
   Miniatyr: DeduktivMiniatyr,
   RadIkon: DeduktivRadIkon,

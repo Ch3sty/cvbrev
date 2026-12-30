@@ -76,6 +76,15 @@ const DEDUKTIV_OVA: Readonly<Record<string, string>> = {
   sanning: 'Öva på sanning och lögn',
   tabell: 'Öva på tabellpussel',
   kan_inte: 'Öva på frågor om vad som inte kan stämma',
+  ordna: 'Öva på att lägga i ordning',
+  schema: 'Öva på att lägga ett schema',
+  placera: 'Öva på att placera ut',
+  para: 'Öva på att para ihop',
+  sortera: 'Öva på att följa regler',
+  tid: 'Öva på att hitta en tid',
+  slutsats: 'Öva på om slutsatsen stämmer',
+  villkor: 'Öva på om och så i flera led',
+  mojligt: 'Öva på vad som måste stämma',
 };
 
 const VERBAL_OVA: Readonly<Record<string, string>> = {

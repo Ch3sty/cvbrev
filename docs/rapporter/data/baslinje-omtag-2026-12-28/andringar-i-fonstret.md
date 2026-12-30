@@ -25,3 +25,8 @@
 - PostHog: example_solution_opened, example_steps_played (ny) och sample_started per sida. Läs av tidigast 14 januari.
 - Search Console: sökorden med exempel, facit, lösning och förklaring (19 sökord, 3 028 visningar och 12 klick 28 sep till 27 dec). Läs av 2 och 16 februari.
 - Oförändrat: titlar, adresser, ankare, strukturerad data. Inga nya lösningssidor och inga aktiva uppgifter med facit.
+
+## 2026-12-30, figurserierna och deduktivt
+
+- Figurserierna (e8ea71770): lösningarna hämtas vid behov. SEO-agenten godkände sidorna utan ändringar. Två dokumenterade undantag från taket på +5 procent, för att korten är nytt innehåll: logiskt-test-figurer 53,1 kB och aon-cut-e-test 56,7 kB gzip. Nya tak räknas från de talen.
+- Deduktivt: bankversion 6 med 758 frågor i testerna och det fria provet. deduktivt-induktivt-test har två nya uppgifter på brädet (ordningsuppgift, tabellpussel), en mening om brädet och en mening om att 3,07 av 5 gäller den förra omgången. shl-test har ett stycke om Verify Interactive Deductive med källa och en schemauppgift. Hubben: texten om deduktivt, provbilden och svaret på frågan om vilka uppgifter som finns. Titlar, adresser, H2-id och schema är oförändrade.

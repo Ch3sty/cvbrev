@@ -5,15 +5,17 @@
 // uppgifter, aldrig bankens.
 import { NextResponse } from 'next/server';
 import { artikelFigur, artikelFigurIdn } from '@/lib/artikelfigurer/figurer6.server';
+import { artikelDeduktivFacit, artikelDeduktivIdn } from '@/lib/artikelfigurer/deduktiv6.server';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return artikelFigurIdn().map((id) => ({ id }));
+  return [...artikelFigurIdn(), ...artikelDeduktivIdn()].map((id) => ({ id }));
 }
 
 export async function GET(_: Request, { params }: { params: Promise<{ id: string }> }) {
-  const f = artikelFigur((await params).id);
-  return f ? NextResponse.json(f.facit) : NextResponse.json({ fel: 'finns_inte' }, { status: 404 });
+  const { id } = await params;
+  const facit = artikelFigur(id)?.facit ?? artikelDeduktivFacit(id);
+  return facit ? NextResponse.json(facit) : NextResponse.json({ fel: 'finns_inte' }, { status: 404 });
 }

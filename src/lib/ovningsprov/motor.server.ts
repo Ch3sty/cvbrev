@@ -39,8 +39,9 @@ import { pool6 } from '@/lib/figurserierV1/select';
 import { ovningsprov6 } from '@/lib/figurserierV1/urval6';
 import { serieFamiljNamn } from '@/lib/figurserierV1/familjer';
 import {  } from '@/lib/logicTestV7/blanda';
-import { genomgaDeduktiv, hittaDeduktivFraga, visaDeduktiv } from '@/lib/deduktivV1/fragor.server';
-import { DEDUKTIV_VERSION, poolFor as deduktivPool } from '@/lib/deduktivV1/select';
+import { bedomDeduktivSvar, deduktivMisstag, genomgaDeduktiv, hittaDeduktivFraga, visaDeduktiv } from '@/lib/deduktivV1/fragor.server';
+import { pool6 as deduktivPool } from '@/lib/deduktivV1/select';
+import { ovningsprov6 as deduktivProv } from '@/lib/deduktivV1/urval6';
 import { deduktivFamiljNamn } from '@/lib/deduktivV1/familjer';
 import { seddaDeduktivaUrRader, seddaDeduktivTestTyper } from '@/lib/tester/sedda.server';
 import { ovningsformat, ovningsformatUrNyckel } from './format';
@@ -193,10 +194,8 @@ export function deduktivUrval(antal: number): { grund: number; avancerad: number
 }
 
 export function valjDeduktivDelar(seed: string, sedda: ReadonlySet<string> = new Set(), antal = 16): string[] {
-  const u = deduktivUrval(antal);
-  return (['grund', 'avancerad', 'expert'] as const)
-    .flatMap((n) => valj(deduktivPool(n, DEDUKTIV_VERSION), u[n], `${seed}:${n}`, sedda))
-    .map((q) => q.id);
+  const dag = '2000-01-01' as Dag;
+  return deduktivProv(deduktivPool, deduktivUrval(antal), seed, { sedda: new Map([...sedda].map((id) => [id, dag])), idag: dag });
 }
 
 // Uppslaget täcker alla versioner: delarnas id står i meta.
@@ -230,7 +229,7 @@ function klientDelar(typ: OvningsTyp, delar: readonly string[], seed: string): V
       .filter((q): q is NonNullable<typeof q> => !!q)
       .map((q) => {
         const v = visaDeduktiv(q, seed, true);
-        return { id: q.id, intro: v.intro, villkor: v.villkor, fraga: v.fraga, options: v.options, premisser: q.typ === 'D1', platser: v.platser ?? null, struktur: v.struktur ?? null };
+        return { id: q.id, intro: v.intro, villkor: v.villkor, fraga: v.fraga, options: v.options, premisser: q.typ === 'D1', platser: v.platser ?? null, struktur: v.struktur ?? null, ...(v.v6 ? { dv6: v.v6 } : {}) };
       });
   }
   if (typ === 'figurer') {
@@ -288,7 +287,7 @@ export function giltigtSvar(typ: OvningsTyp, p: Punkt, svar: unknown): svar is s
   if (typeof svar !== 'string') return false;
   if (typ === 'deduktiv') {
     const q = hittaDeduktivFraga(p.del);
-    return !!q && /^\d$/.test(svar) && Number(svar) < q.options.length;
+    return !!q && /^\d{1,9}$/.test(svar) && bedomDeduktivSvar(q, '', false, Number(svar)) !== null;
   }
   if (typ === 'figurer') {
     const q = hittaFigurFraga(p.del);
@@ -353,8 +352,8 @@ export function raknaResultat(args: {
     const misstag =
       fq && s && !korrekt
         ? figurMisstag(fq, meta.seed ?? '', Number(s.svar))
-        : dg && s && !korrekt
-          ? dg.misstag[Number(s.svar)] || null
+        : dq && s && !korrekt
+          ? deduktivMisstag(dq, meta.seed ?? '', true, Number(s.svar))
           : null;
     genomgang.push({
       nyckel: p.nyckel,

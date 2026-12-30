@@ -22,6 +22,15 @@ export const DEDUKTIV_FAMILJ_NAMN: Record<DeduktivFamilj, string> = {
   sanning: 'Sanning och lögn',
   tabell: 'Tabellpussel',
   kan_inte: 'Det som inte kan stämma',
+  ordna: 'Lägg i ordning',
+  schema: 'Lägg ett schema',
+  placera: 'Placera ut',
+  para: 'Para ihop',
+  sortera: 'Följ reglerna',
+  tid: 'Hitta en tid',
+  slutsats: 'Stämmer slutsatsen?',
+  villkor: 'Om och så, i flera led',
+  mojligt: 'Måste eller kan inte',
 };
 
 export function deduktivFamiljNamn(id: string | null | undefined): string | null {

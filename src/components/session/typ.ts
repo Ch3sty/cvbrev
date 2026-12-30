@@ -62,7 +62,8 @@ export interface TypRitare<U extends RamUppgift> {
    * (etapp 2). Utelämnat: uppgiften ritar allt själv.
    */
   underlag?: {
-    nyckel: (u: U) => string
+    /** Null: uppgiften ritar allt själv (deduktivt från bankversion 6). */
+    nyckel: (u: U) => string | null
     /** `facitData`: RamFacit.data efter facit (omgång 3 steg 2b), för markeringar i underlaget. */
     Ritare: ComponentType<{ u: U; genomgang?: boolean; facitData?: unknown }>
   }

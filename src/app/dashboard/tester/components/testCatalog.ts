@@ -75,7 +75,7 @@ export const PROV_FEATURE = 'test_exam_mode' as const;
 export const NIVA_GOR: Record<Exclude<TestGroupKey, 'personlighet'>, Record<TestLevelLabel, string>> = {
   logik: { Grund: 'en regel', Avancerad: 'två regler', Expert: 'tre regler' },
   figurer: { Grund: 'en regel', Avancerad: 'två regler', Expert: 'tre regler' },
-  deduktiv: { Grund: 'tre villkor', Avancerad: 'fem villkor', Expert: 'villkor i rörelse' },
+  deduktiv: { Grund: 'få villkor', Avancerad: 'fler villkor', Expert: 'villkor i flera led' },
   talserie: { Grund: 'mest ett tal', Avancerad: 'mest två tal', Expert: 'svårare regler' },
   spatial: { Grund: 'en vikning', Avancerad: 'två vikningar', Expert: 'speglingar, klipp' },
   ordforrad: { Grund: 'vardagsord', Avancerad: 'formella ord', Expert: 'lånord' },
@@ -302,7 +302,7 @@ const DEDUKTIV_GROUP: TestGroup = {
   key: 'deduktiv',
   heading: 'Deduktiv slutledning',
   blurb:
-    'Några personer, några villkor och en fråga: vem står var, och vad måste då gälla? Du räknar inte och ritar inget, du håller reda på villkoren. Formatet finns i SHL Verify G+ och i Aons deduktiva test.',
+    'Några villkor som alla måste stämma. Du lägger själv ut svaret på ett bräde, till exempel en ordning eller ett schema, eller väljer vilket påstående som måste stämma. SHL:s interaktiva deduktiva test har samma sorts uppgifter.',
   searchHint: 'Kallas även deduktivt test, logiskt resonemang eller schemapussel',
   cognitive: DEDUKTIV_TESTS,
   personality: [],

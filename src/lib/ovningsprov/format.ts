@@ -109,7 +109,7 @@ export const ANMARKNING = {
   },
   /** Testplanen steg 1. SHL:s tal ur deras interaktiva deduktiva test (12 uppgifter, 18 minuter). */
   deduktiv: {
-    shl: 'I SHL Verify deduktiv placerar du själv ut namnen i ett schema. Här väljer du bland alternativ, med samma antal uppgifter och samma tid.',
+    shl: 'I SHL:s interaktiva deduktiva test lägger du själv ut svaret, till exempel uppgifter i en dag. Det gör du här också, med samma antal uppgifter och samma tid. SHL:s test anpassar svårigheten efter dina svar, det gör inte övningsprovet.',
     aon: 'Aons deduktiva test är ett rutnät med symboler, inte villkor i text. Övningsprovet övar slutledningen under tidspress.',
     matrigma: 'Assessio har inget deduktivt test. Får du bara Matrigma behöver du inte öva det här.',
     alva: 'Alva har inget deduktivt test. Får du bara Alva Logic behöver du inte öva det här.',
@@ -138,14 +138,14 @@ export const OVNINGSFORMAT_FIGUR: Readonly<Record<FormatNyckelFigur, Omit<Ovning
 /**
  * Deduktivt (testplanen steg 1): SHL Verify deduktiv har 12 uppgifter på 18
  * minuter (det interaktiva testet, JobTestPrep och Psychometric Success
- * 2026), 90 sekunder per uppgift. Vårt format 16 uppgifter på 20 minuter,
- * 75 sekunder per uppgift som i de klassiska testen. Fast ordning, de
+ * 2026), 90 sekunder per uppgift. Vårt format 16 uppgifter på 24 minuter,
+ * också 90 sekunder per uppgift, för svaren läggs ut på brädet. Fast ordning, de
  * svåraste sist.
  */
 const DEDUKTIV_BAS = { typ: 'deduktiv' as const, adaptiv: false, tidsform: 'total' as const, enhet: 'uppgifter' as const, delar: null, cirka: false };
 export const OVNINGSFORMAT_DEDUKTIV: Readonly<Record<FormatNyckelDeduktiv, Omit<Ovningsformat, 'anmarkning' | 'okandLeverantor'>>> = {
   deduktiv_shl: { ...DEDUKTIV_BAS, nyckel: 'deduktiv_shl', namn: 'SHL Verify deduktiv', antal: 12, minuter: 18, budget_s: 90 },
-  deduktiv_eget: { ...DEDUKTIV_BAS, nyckel: 'deduktiv_eget', namn: null, antal: 16, minuter: 20, budget_s: 75 },
+  deduktiv_eget: { ...DEDUKTIV_BAS, nyckel: 'deduktiv_eget', namn: null, antal: 16, minuter: 24, budget_s: 90 },
 };
 
 function deduktivformat(leverantor: string | null | undefined): Ovningsformat {

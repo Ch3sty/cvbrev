@@ -83,6 +83,7 @@ export interface DeduktivDel {
   platser?: number | null;
   /** Villkorens form för bilderna och kladdytorna (omgång 3, steg 2b), utan facit. */
   struktur?: import('@/lib/deduktivV1/struktur').DeduktivStruktur | null;
+  dv6?: import('@/lib/deduktivV1/d6/typer').Visad6;
 }
 
 /** En uppgift i provet, i ordning: del (text eller underlag) och punkt i delen. */

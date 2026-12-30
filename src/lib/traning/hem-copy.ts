@@ -340,7 +340,7 @@ export const HEM = {
     sifferMeta: 'Ett underlag, fyra frågor. Cirka fem minuter.',
     /** Deduktivpasset (testplanen steg 1). */
     deduktivpass: 'Deduktiv slutledning',
-    deduktivMeta: 'Fyra uppgifter med villkor att hålla reda på. Cirka fem minuter.',
+    deduktivMeta: 'Fyra uppgifter med villkor att hålla reda på. Cirka sex minuter.',
     /** Testplanen steg 2. */
     talseriepass: 'Talserier',
     talserieMeta: 'Sex talserier, regeln efter varje svar. Cirka sex minuter.',

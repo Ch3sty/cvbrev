@@ -90,7 +90,7 @@ describe('Träna: deduktivpasset', () => {
       expect(JSON.stringify(v.struktur ?? null)).not.toMatch(/"alternativ"|"roller"|"fraga"/)
     }
     // Varje uppgift med en läsbar form får den.
-    expect(allaFragor().filter((q) => !visaDeduktiv(q, 'seed', true).struktur).map((q) => q.id)).toEqual([])
+    expect(allaFragor().filter((q) => !q.fraga6 && !visaDeduktiv(q, 'seed', true).struktur).map((q) => q.id)).toEqual([])
   })
 })
 

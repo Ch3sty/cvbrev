@@ -36,8 +36,9 @@ import { bedomFigur, figurMisstag, genomgaFigur, hittaFigurFraga, visaFigur } fr
 import { pool6 } from '@/lib/figurserierV1/select';
 import { nivakoll6 } from '@/lib/figurserierV1/urval6';
 import { serieFamiljNamn } from '@/lib/figurserierV1/familjer';
-import { bedomDeduktivSvar, genomgaDeduktiv, hittaDeduktivFraga, visaDeduktiv } from '@/lib/deduktivV1/fragor.server';
-import { DEDUKTIV_VERSION, poolFor as deduktivPool } from '@/lib/deduktivV1/select';
+import { bedomDeduktivSvar, deduktivMisstag, genomgaDeduktiv, hittaDeduktivFraga, visaDeduktiv } from '@/lib/deduktivV1/fragor.server';
+import { DEDUKTIV_VERSION, pool6 as deduktivPool } from '@/lib/deduktivV1/select';
+import { nivakoll6 as deduktivNivakoll } from '@/lib/deduktivV1/urval6';
 import { deduktivFamiljNamn } from '@/lib/deduktivV1/familjer';
 import { familjForSvar, klientform, nycklarFor, passPool, ratta } from '@/lib/tester/pass-bank.server';
 import { vnFamiljNamn } from '@/lib/tester/pass-copy';
@@ -62,12 +63,12 @@ import type { BankNiva, NivakollGenomgang, NivakollResultat, NivakollUppgift, Ni
 type Klient = SupabaseClient<any, any, any>;
 
 /**
- * Provets tid per uppgift: figurserier 45, deduktivt 75, en text 150 på fyra
+ * Provets tid per uppgift: figurserier 45, deduktivt 90, en text 150 på fyra
  * påståenden, ett underlag 300 på fyra frågor, talserier 60, ordförråd 20.
  * Spatial varierar per form (30 eller 45, snittet för urvalets former är 40);
  * Nivåkollen sparar då tiden per uppgift i metan (budgetar).
  */
-export const NIVAKOLL_BUDGET_S: Readonly<Record<NivakollKind, number>> = { figurserie: 45, deduktiv: 75, verbal: 37, numerisk: 75, talserie: 60, spatial: 40, ordforrad: 20 };
+export const NIVAKOLL_BUDGET_S: Readonly<Record<NivakollKind, number>> = { figurserie: 45, deduktiv: 90, verbal: 37, numerisk: 75, talserie: 60, spatial: 40, ordforrad: 20 };
 
 /** Antal uppgifter per banknivå (figurserier, deduktivt) och antal underlag per nivå (verbalt, numeriskt). */
 export const NIVAKOLL_URVAL = {
@@ -167,15 +168,10 @@ export function valjNivakoll(kind: NivakollKind, sedda: Sedda, idag: Dag, seed: 
     return { fragor, nivaer, upprepade };
   }
   if (kind === 'deduktiv') {
-    const antal = NIVAKOLL_URVAL[kind];
-    for (const n of ['grund', 'avancerad', 'expert'] as const) {
-      const pool = deduktivPool(n, DEDUKTIV_VERSION);
-      const val = valjFigurer(pool, antal[n], sedda, idag, `${seed}:${n}`);
-      for (const id of val.ids) {
-        nivaer[id] = n;
-        fragor.push(id);
-        if (settInomFonstret(id, sedda, idag)) upprepade.push(id);
-      }
+    for (const id of deduktivNivakoll(deduktivPool, seed, { sedda, idag }).ids) {
+      nivaer[id] = hittaDeduktivFraga(id)!.niva;
+      fragor.push(id);
+      if (settInomFonstret(id, sedda, idag)) upprepade.push(id);
     }
     return { fragor, nivaer, upprepade };
   }
@@ -223,7 +219,7 @@ export function uppgiftFor(kind: NivakollKind, nyckel: string, niva: BankNiva, s
     const q = hittaDeduktivFraga(nyckel);
     if (!q) return null;
     const v = visaDeduktiv(q, sessionId, true);
-    return { kind, nyckel, niva, intro: v.intro, villkor: v.villkor, fraga: v.fraga, options: v.options, premisser: q.typ === 'D1', platser: v.platser ?? null, struktur: v.struktur ?? null };
+    return { kind, nyckel, niva, intro: v.intro, villkor: v.villkor, fraga: v.fraga, options: v.options, premisser: q.typ === 'D1', platser: v.platser ?? null, struktur: v.struktur ?? null, ...(v.v6 ? { dv6: v.v6 } : {}) };
   }
   const underlag = kind === 'verbal' ? underlagFor(kind, nyckel) : delar.find((d) => nycklarFor(kind, d).includes(nyckel));
   if (!underlag) return null;
@@ -257,7 +253,7 @@ export function bedom(kind: NivakollKind, u: NivakollUppgift, svar: string | nul
     return {
       selected: b.selected,
       correct: b.correct,
-      genomgang: { correct: b.correct, ratt: String(g.rattVisat), valt: svar, forklaring: null, misstag: !b.correct && b.visat !== null ? g.misstag[b.visat] || null : null, losning: g.losning, ledNamn: g.ledNamn ?? null },
+      genomgang: { correct: b.correct, ratt: String(g.rattVisat), valt: svar, forklaring: null, misstag: deduktivMisstag(q, sessionId, true, b.visat), losning: g.losning, ledNamn: g.ledNamn ?? null },
     };
   }
   if (u.kind !== 'verbal' && u.kind !== 'numerisk') return null;
@@ -475,7 +471,10 @@ async function fyllSmakprov(admin: Klient, userId: string, rad: Rad, meta: Nivak
     const u = uppgiftFor(meta.test_kind, s.nyckel, s.niva, rad.id, meta.delar ?? []);
     if (!u) continue;
     let visat: string | null = null;
-    if (u.kind === 'figurserie' || u.kind === 'deduktiv') {
+    if (u.kind === 'deduktiv' && u.options.length === 0) {
+      // På brädet är talet detsamma i alla sessioner.
+      visat = s.svar;
+    } else if (u.kind === 'figurserie' || u.kind === 'deduktiv') {
       // Bryter mönstret: figurerna i raden är svaren.
       const antal = u.options.length || (u.kind === 'figurserie' ? u.rad.length : 0);
       for (let v = 0; v < antal && visat === null; v++) {

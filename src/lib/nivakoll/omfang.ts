@@ -24,7 +24,7 @@ export interface NivakollOmfang {
 export const NIVAKOLL_OMFANG: Readonly<Record<NivakollTypId, NivakollOmfang>> = {
   matris: { uppgifter: 12, minuter: 8 },
   figurserie: { uppgifter: 9, minuter: 7 },
-  deduktiv: { uppgifter: 6, minuter: 8 },
+  deduktiv: { uppgifter: 6, minuter: 9 },
   verbal: { uppgifter: 8, minuter: 5 },
   numerisk: { uppgifter: 8, minuter: 10 },
   // Etapp 6: talserier 9 à 60 s, spatial 9 (tre former per nivå, 30 + 45 + 45 s), ordförråd 12 à 20 s.

@@ -23,7 +23,7 @@ import { useCallback, useId, useMemo, useRef, useState, type KeyboardEvent, type
 import type { RapportTestKind } from '@/lib/traning/fragaRapport'
 import Forklaringen, { type Utfall } from '../Forklaringen'
 import { BOKSTAV } from '../Svarskort'
-import { antalOrd, BYGGD_FIGUR, SESSION } from '../copy'
+import { antalOrd, arEget, SESSION } from '../copy'
 import { basFor, sessionHandelser } from '../handelser'
 import type { Lage } from '../lagesregler'
 import { forklaringInnehall, type GenomgangPost, type RamUppgift } from '../typ'
@@ -33,7 +33,7 @@ import { Bitar, IkonBock, mmss, type BrickUtfall } from './delar'
 type RadUtfall = BrickUtfall
 
 /** Typerna vars svar står i en rad: uppgiften får hela bredden och domen står under. */
-const STAPLAD: readonly string[] = ['talserie', 'spatial', 'ordforrad']
+const STAPLAD: readonly string[] = ['talserie', 'spatial', 'ordforrad', 'deduktiv']
 
 function utfallFor(p: GenomgangPost<RamUppgift>): RadUtfall {
   if (p.facit.correct) return 'ratt'
@@ -137,8 +137,8 @@ export default function Genomgangen<U extends RamUppgift>(p: GenomgangenProps<U>
     // Underlagets typer: ikonbrickan för underlagets slag, aldrig en beskuren textbit (steg 3b).
     const Mini = ritare.RadIkon ?? ritare.Miniatyr
     const huvud =
-      rattEt === BYGGD_FIGUR
-        ? { ratt: 'Rätt. Din figur stämmer', fel: 'Fel. Din figur stämmer inte', obesvarad: p.lage === 'trana' ? 'Vet inte' : 'Obesvarad' }[u]
+      arEget(rattEt)
+        ? { ratt: `Rätt. ${rattEt[0].toUpperCase()}${rattEt.slice(1)} stämmer`, fel: `Fel. ${rattEt[0].toUpperCase()}${rattEt.slice(1)} stämmer inte`, obesvarad: p.lage === 'trana' ? 'Vet inte' : 'Obesvarad' }[u]
         : u === 'ratt'
         ? `Rätt. Du svarade ${post.valt != null ? etikett(post.valt) : rattEt}`
         : u === 'fel'
@@ -150,7 +150,7 @@ export default function Genomgangen<U extends RamUppgift>(p: GenomgangenProps<U>
     const over = budget != null && tid != null && tid > budget
     const monster = p.monster?.[i] ?? null
     const forklaringUtfall: Utfall = post.valt == null ? (p.lage === 'trana' ? 'vet_inte' : 'obesvarad') : post.facit.correct ? 'ratt' : 'fel'
-    const UL = ritare.underlag
+    const UL = ritare.underlag && ritare.underlag.nyckel(post.u) !== null ? ritare.underlag : undefined
     const Uppgift = ritare.Uppgift
     const iUppgift = Boolean(ritare.forklaringIUppgift)
     const domen = oppen ? (

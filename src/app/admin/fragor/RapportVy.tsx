@@ -143,7 +143,7 @@ export default async function RapportVy({ id }: { id: string }) {
                 <>
                   <p>
                     Användaren svarade{' '}
-                    <span className="font-semibold text-ink-1">{svar.valt < 0 ? 'Vet inte' : (fakta.etiketter[svar.valt] ?? (fakta.bygg ? 'en egen figur' : 'ett okänt alternativ'))}</span>
+                    <span className="font-semibold text-ink-1">{svar.valt < 0 ? 'Vet inte' : (fakta.etiketter[svar.valt] ?? (fakta.bygg ? 'ett eget svar' : 'ett okänt alternativ'))}</span>
                     {svar.valt < 0 ? '' : svar.ratt ? ', som är facit' : ', som inte är facit'}
                     {svar.sekunder !== null ? `, efter ${svar.sekunder} sekunder` : ''}.
                   </p>

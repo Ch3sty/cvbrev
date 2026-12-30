@@ -6,7 +6,7 @@
 // statistiken använder:
 //   matris      frågans id (v7g-..., v7a-..., v7e-...)
 //   figurserie  fs-<g|a|e>-...
-//   deduktiv    dd-<g|a|e>-...
+//   deduktiv    dd-<g|a|e>-..., d6-<g|a|e>-...
 //   verbal      "<textens id>:<påståendets index>" (grund och avancerad),
 //               frågans id (expert, argumentationsanalys)
 //   numerisk    frågans id
@@ -91,7 +91,7 @@ function bygg(): RegisterRad[] {
     ut.push({ test_kind: 'figurserie', id: q.id, niva: q.niva, band: q.niva, familj: q.family, p_prior: q.p_prior, bankfil: `src/lib/figurserierV1/bank (${q.niva})`, pensionerad: (q as { pensionerad_fran?: number }).pensionerad_fran != null });
   }
   for (const q of allaDeduktiva()) {
-    ut.push({ test_kind: 'deduktiv', id: q.id, niva: q.niva, band: q.niva, familj: q.family, p_prior: q.p_prior, bankfil: `src/lib/deduktivV1/bank (${q.niva})`, pensionerad: q.pensionerad_fran != null });
+    ut.push({ test_kind: 'deduktiv', id: q.id, niva: q.niva, band: q.niva, familj: q.family, p_prior: q.p_prior, bankfil: `src/lib/deduktivV1/bank (${q.niva})`, pensionerad: q.fran_version < 6 });
   }
 
   const verbal = (lista: readonly unknown[], niva: Niva, fil: string) => {
@@ -137,7 +137,7 @@ export function register(): RegisterRad[] {
 /** Testtypen för ett id som inte står i registret: prefixet avgör, annars matris. */
 export function kindForId(id: string): TestKind {
   if (/^fs(b|6)?-/.test(id)) return 'figurserie';
-  if (id.startsWith('dd-')) return 'deduktiv';
+  if (/^d(d|6)-/.test(id)) return 'deduktiv';
   const r = register().find((x) => x.id === id);
   return r?.test_kind ?? 'matris';
 }

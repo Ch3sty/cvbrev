@@ -28,16 +28,15 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { sparaTestsvar, unikaSvar, SVARSNYCKLAR } from '@/lib/tests/sparaSvar';
 import { captureServer } from '@/lib/analytics/server';
 import { dagSthlm, type Dag } from '@/lib/traning/datum';
-import { bedomDeduktivSvar, genomgaDeduktiv, hittaDeduktivFraga, visaDeduktiv } from '@/lib/deduktivV1/fragor.server';
-import { DEDUKTIV_VERSION, poolFor } from '@/lib/deduktivV1/select';
+import { bedomDeduktivSvar, deduktivMisstag, genomgaDeduktiv, hittaDeduktivFraga, visaDeduktiv } from '@/lib/deduktivV1/fragor.server';
+import { DEDUKTIV_VERSION, pool6 } from '@/lib/deduktivV1/select';
+import { pass6 } from '@/lib/deduktivV1/urval6';
 import { passNivaFor, senasteNivakollNiva } from '@/lib/nivakoll/las.server';
 import { harVnPass } from './pass.server';
 import { passNiva, tappadeFamiljer } from './pass-urval';
-import { valjFigurer } from './pass-figur';
 import { seddaDeduktivaUrRader, seddaDeduktivTestTyper, type SeddRad } from './sedda.server';
 import {
   DEDUKTIVPASS_TEST_TYPE,
-  DEDUKTIV_ANTAL,
   DEDUKTIV_BUDGET_PER_UPPGIFT_S,
   bastaDeduktivGrundProcent,
   type DeduktivAterkoppling,
@@ -144,7 +143,7 @@ function aterkopplingFor(rad: DeduktivRad, s: DeduktivSvar): DeduktivAterkopplin
     valtVisat: s.visat,
     losning: g.losning,
     ledNamn: g.ledNamn ?? null,
-    misstag: !s.correct && s.visat !== null ? g.misstag[s.visat] || null : null,
+    misstag: s.correct ? null : deduktivMisstag(q, rad.id, true, s.visat),
     familj: q.family,
   };
 }
@@ -204,7 +203,7 @@ export async function skapaDeduktivPass(args: { supabase: Klient; admin: Klient;
   }
 
   const seed = `${args.userId}:${idag}:${lage.rader.length}:deduktiv`;
-  const val = valjFigurer(poolFor(lage.niva, DEDUKTIV_VERSION), DEDUKTIV_ANTAL, lage.sedda, idag, seed);
+  const val = pass6(pool6(lage.niva), seed, { sedda: lage.sedda, idag });
   if (val.ids.length === 0) return { ok: false, status: 422, fel: 'banken_tom' };
 
   const meta: DeduktivPassMeta = {

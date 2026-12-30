@@ -8,12 +8,13 @@
 //   D4 nya familjer (alla nivåer, bankversion 5): villkorskedjor med om och
 //      så, syllogismer, sanningssägare och lögnare, tabellpussel och
 //      schemapussel med flera lösningar. Fem alternativ, ingen remsa.
+//   D5 bankversion 6: svaret läggs på ett bräde eller väljs, se d6/typer.ts.
 // Uppgifterna byggs av scripts/gen-deduktiv.mjs (lösare, spärrar DD1 till DD5).
 // Ren typfil, får importeras från klienten.
 // =============================================================================
 
 export type DeduktivNiva = 'grund' | 'avancerad' | 'expert';
-export type DeduktivTyp = 'D1' | 'D2' | 'D3' | 'D4';
+export type DeduktivTyp = 'D1' | 'D2' | 'D3' | 'D4' | 'D5';
 export type DeduktivFamilj =
   | 'premiss'
   | 'plats'
@@ -29,7 +30,17 @@ export type DeduktivFamilj =
   | 'kvantor'
   | 'sanning'
   | 'tabell'
-  | 'kan_inte';
+  | 'kan_inte'
+  // Bankversion 6: sorterna. De behållna frågorna har kvar sin familj.
+  | 'ordna'
+  | 'schema'
+  | 'placera'
+  | 'para'
+  | 'sortera'
+  | 'tid'
+  | 'slutsats'
+  | 'villkor'
+  | 'mojligt';
 
 export interface DeduktivFraga {
   /** dd-<g|a|e>-<d1|d2|d3|d4>-<nn>, från omgång 2 (version 4) även tre siffror */
@@ -57,13 +68,15 @@ export interface DeduktivFraga {
    * leden för gränssnittet, se DeduktivLedNamn.
    */
   formell?: unknown;
-  fran_version: 1 | 2 | 3 | 4 | 5;
+  fran_version: 1 | 2 | 3 | 4 | 5 | 6;
   /** Bankversionen uppgiften pensioneras från (DD7, DD8); gamla sessioner läser den ändå. */
   pensionerad_fran?: 2 | 4;
   /** Lösningstexten är omskriven av testansvarig och får avvika från lösarens ordalydelse. */
   losning_granskad?: true;
   /** Den pensionerade uppgift som den här lagade kopian ersätter. */
   ersatter?: string;
+  /** Bankversion 6: hela frågan ur bank6.json. Facit, lämnar aldrig servern så här. */
+  fraga6?: import('./d6/typer').Fraga6;
 }
 
 /**
@@ -95,6 +108,8 @@ export interface DeduktivLosning {
   steg: DeduktivSteg[];
   /** Null för D1: premisskedjan har ingen remsa. */
   schema: DeduktivSchema | null;
+  /** Bankversion 6: lösningen på brädet, steg för steg. Då är `steg` tom. */
+  v6?: import('./d6/typer').Facit6;
 }
 
 /** Uppgiften under testet: alternativen i visad ordning, utan facit. */
@@ -109,6 +124,8 @@ export interface VisadDeduktiv {
   platser?: number | null;
   /** Villkorens form för bilderna och kladdytorna (omgång 3, steg 2b), utan alternativ och roller. Se struktur.ts. */
   struktur?: import('./struktur').DeduktivStruktur | null;
+  /** Bankversion 6: brädet, korten och hjälpraden, utan facit. */
+  v6?: import('./d6/typer').Visad6;
 }
 
 /** Uppgiften i genomgången: visad ordning, rätt svar, etiketterna och lösningsgången. */

@@ -260,7 +260,7 @@ export const TEST_CONFIGS: TestConfig[] = [
 
   /* --------------------------- Deduktiv slutledning ------------------------- */
   // Beställningen omgång 3, B1: tre klassiska nivåtest, 12 uppgifter ur en
-  // pool per nivå, 15 minuter alla nivåer. Inga pass och inget övningsprov i
+  // pool per nivå, 18 minuter alla nivåer. Inga pass och inget övningsprov i
   // den här omgången. Sessionerna ligger i logic_test_v4_sessions med
   // test_type = slugen. Syns först när banken är befordrad (deduktivSynlig).
   {
@@ -268,14 +268,14 @@ export const TEST_CONFIGS: TestConfig[] = [
     kind: 'deduktiv',
     level: 'grund',
     title: 'Deduktiv slutledning, grundnivå',
-    description: 'Villkor i text och en fråga om vad som måste gälla. Nivån med tre villkor.',
+    description: 'Lägg ut svaret så att alla villkor stämmer, eller välj det som måste stämma. Nivån med få villkor.',
     levelBlurb:
-      'Tre villkor eller premisser och en fråga. Läs ett villkor i taget och lås först det som bara kan stå på ett sätt.',
+      'Några få villkor som alla måste stämma. Läs ett villkor i taget och börja med det som bara kan stå på ett sätt.',
     api: '/api/deduktiv',
     startBody: { test_type: 'deduktiv-grund' },
     sessionQuery: 'test_type=deduktiv-grund',
     totalQuestions: 12,
-    minutes: 15,
+    minutes: 18,
     quotaFeature: 'test:deduktiv-grund',
     nextSlug: 'deduktiv-avancerad',
   },
@@ -284,14 +284,14 @@ export const TEST_CONFIGS: TestConfig[] = [
     kind: 'deduktiv',
     level: 'avancerad',
     title: 'Deduktiv slutledning, avancerad nivå',
-    description: 'Villkor i text och en fråga om vad som måste gälla. Nivån med fem villkor.',
+    description: 'Lägg ut svaret så att alla villkor stämmer, eller välj det som måste stämma. Nivån med fler villkor.',
     levelBlurb:
-      'Fem personer eller saker och fyra till fem villkor. Inget villkor räcker ensamt, du behöver hålla flera i huvudet samtidigt.',
+      'Fler personer eller saker och fler villkor. Du behöver ofta lägga ihop flera villkor innan något går att placera.',
     api: '/api/deduktiv',
     startBody: { test_type: 'deduktiv-avancerad' },
     sessionQuery: 'test_type=deduktiv-avancerad',
     totalQuestions: 12,
-    minutes: 15,
+    minutes: 18,
     quotaFeature: 'test:deduktiv-avancerad',
     requiresFeature: 'tests_above_base',
     nextSlug: 'deduktiv-expert',
@@ -301,14 +301,14 @@ export const TEST_CONFIGS: TestConfig[] = [
     kind: 'deduktiv',
     level: 'expert',
     title: 'Deduktiv slutledning, expertnivå',
-    description: 'Villkor i text och en fråga om vad som måste gälla. Nivån med villkor i rörelse.',
+    description: 'Lägg ut svaret så att alla villkor stämmer, eller välj det som måste stämma. Nivån där du behöver tänka i flera led.',
     levelBlurb:
-      'Frågan börjar med ett antagande som flyttar en person. Följ vad det låser och avgör vilket påstående som då inte längre går ihop.',
+      'Villkoren räcker inte alltid ett i taget. Då prövar du en plats, ser om det går ihop med de andra villkoren och stryker det som inte går.',
     api: '/api/deduktiv',
     startBody: { test_type: 'deduktiv-expert' },
     sessionQuery: 'test_type=deduktiv-expert',
     totalQuestions: 12,
-    minutes: 15,
+    minutes: 18,
     quotaFeature: 'test:deduktiv-expert',
     requiresFeature: 'tests_above_base',
   },

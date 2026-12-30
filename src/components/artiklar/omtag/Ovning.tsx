@@ -21,6 +21,9 @@
  *     ritad och förklarad som i testerna (FigurLosning). Hör inte ihop har figurerna
  *     själva som svar, med nummer i stället för bokstav
  *
+ *   <Ovning id="ded-ordna">                 artikelns egen deduktiva uppgift ur deduktiv6.json,
+ *     på samma bräde som i testerna (DeduktivKort)
+ *
  * Figuruppgifter (id i matriser8, matriser, serier eller analogier)
  * läser figur, alternativ och facit ur datan, aldrig ur MDX (V14).
  * Textuppgifter har facit i MDX-attributet ratt, som är datan där.
@@ -43,6 +46,8 @@ import { broStar, broText, OVNING_PROV_ANKARE, VANTETEXT_SIDOR, type OvningForm 
 import OvningSvar from './OvningSvar'
 import OvningRegler from './OvningRegler'
 import TalLosning from './TalLosning'
+import { artikelDeduktiv, type ArtikelDeduktiv } from '@/lib/artikelfigurer/deduktiv6.server'
+import DeduktivKort from './DeduktivKort'
 import FigurLosning from './FigurLosning'
 import Fs6Figur from './Fs6Figur'
 
@@ -250,8 +255,35 @@ export interface OvningProps {
   bro?: string
 }
 
+/** Uppgiften på brädet i deduktivt: egen ö, för svaret läggs ut och är inte en kloss. */
+function DeduktivOvning({ p, d }: { p: OvningProps; d: ArtikelDeduktiv }) {
+  return (
+    <figure className="not-prose prov-rum ov" data-ovning={p.id} data-form="deduktiv">
+      <Topp nr={p.nr} av={p.av} niva={p.niva} steg={p.steg} />
+      <div className="ov-kropp">
+        <DeduktivKort u={d.u} slug={p.slug ?? ''}>
+          <LosningSummary />
+          <div className="ov-los-kropp">
+            <ol className="ov-ded-steg">
+              {d.steg.map((s, i) => (
+                <li key={i}>
+                  {s.nr.length ? <strong>Villkor {s.nr.join(' och ')}. </strong> : null}
+                  {s.text}
+                </li>
+              ))}
+            </ol>
+            {p.children}
+          </div>
+        </DeduktivKort>
+      </div>
+    </figure>
+  )
+}
+
 /** Kortet. Används direkt i MDX och av UttagenOvning. */
 export function Ovning(p: OvningProps & { figur?: Figurdata | null }) {
+  const ded = artikelDeduktiv(p.id)
+  if (ded) return <DeduktivOvning p={p} d={ded} />
   const fig = p.figur !== undefined ? p.figur : figurdata(p.id)
   const tal = fig ? undefined : artikelTalserie(p.id)
   const facit = tal ? artikelFacit(p.id) : null

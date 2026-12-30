@@ -148,11 +148,11 @@ export const PROV_COPY: Readonly<Record<NyProvTyp, ProvTypCopy>> = {
   deduktiv: {
     kick: 'Deduktivt test, fem uppgifter',
     h1: 'Prova ett deduktivt test',
-    ingressFet: 'Några villkor och en fråga om vad som måste gälla, eller inte kan stämma.',
+    ingressFet: 'Några villkor att följa. Du lägger ut svaret på ett bräde eller väljer bland svar.',
     ingress: ' Du räknar inte, du håller reda på villkoren. Fem uppgifter, inget konto, ingen tidtagning.',
     fragaKick: 'Deduktivt test, provet',
     forklaring: 'lösningen',
-    nivakollMinuter: 8,
+    nivakollMinuter: 9,
     namn: 'deduktivt test',
   },
   spatial: {

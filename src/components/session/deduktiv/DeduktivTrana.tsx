@@ -46,12 +46,12 @@ export function lasDeduktivPass(vy: DeduktivPassVy): TranaSession<DeduktivU> {
     facit[k] = { ratt: a.rattVisat, correct: a.correct, regel: null, misstag: a.misstag, data: { ...a.losning, ledNamn: a.ledNamn ?? null } }
   return {
     id: vy.id,
-    uppgifter: vy.uppgifter.map((u) => ({ nyckel: u.nyckel, intro: u.intro, villkor: u.villkor, fraga: u.fraga, options: u.options, platser: u.platser ?? null, struktur: u.struktur ?? null })),
+    uppgifter: vy.uppgifter.map((u) => ({ nyckel: u.nyckel, intro: u.intro, villkor: u.villkor, fraga: u.fraga, options: u.options, platser: u.platser ?? null, struktur: u.struktur ?? null, v6: u.v6 ?? null })),
     besvarade,
     facit,
     avslutad: vy.avslutad,
     harResultat: Boolean(vy.resultat),
-    budgetPerUppgift: vy.uppgifter.length ? Math.round(vy.budget_s / vy.uppgifter.length) : 75,
+    budgetPerUppgift: vy.uppgifter.length ? Math.round(vy.budget_s / vy.uppgifter.length) : 90,
   }
 }
 

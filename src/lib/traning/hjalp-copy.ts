@@ -144,7 +144,7 @@ export const HJALP_RUTOR: Record<HjalpId, HjalpRutaText> = {
     id: 'B11',
     grupp: 'B',
     rubrik: 'Deduktiv slutledning: vad är det?',
-    text: 'Du får några påståenden, eller några personer med villkor på var de står, och ska avgöra vad som måste gälla. Det mäter om du drar bara de slutsatser villkoren tillåter, varken fler eller färre. Samma format som den deduktiva delen i SHL Verify G+ och Aons deduktiva test. Läs ett villkor i taget och lås först det som bara kan stå på ett sätt.',
+    text: 'Du får några villkor som alla måste stämma. Ibland lägger du själv ut svaret på ett bräde, till exempel en ordning eller ett schema för dagen. Ibland väljer du vilket påstående som måste stämma. Det mäter om du drar bara de slutsatser villkoren tillåter, varken fler eller färre. SHL:s interaktiva deduktiva test har samma sorts uppgifter. Läs ett villkor i taget och lås först det som bara kan stå på ett sätt.',
   },
 
   // Testplanen steg 2 (brief-tester-steg2 avsnitt 2 till 4).

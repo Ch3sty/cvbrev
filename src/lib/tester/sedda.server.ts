@@ -21,6 +21,7 @@ import { selectProvPassagesForSession as numProv } from '@/lib/numericalTestProv
 import { dagSthlm, type Dag } from '@/lib/traning/datum';
 import { FRAGOR_PER_SESSION as FIGUR_PER_SESSION, serieVersion, valjFragor as valjFigurserier } from '@/lib/figurserierV1/select';
 import { FRAGOR_PER_SESSION as DEDUKTIV_PER_SESSION, deduktivVersion, valjFragor as valjDeduktiva } from '@/lib/deduktivV1/select';
+import { FRAGOR6 } from '@/lib/deduktivV1/d6/till';
 import { underlagsVersion, type UnderlagVersion } from './underlagVersion';
 import type { VnKind } from './pass-typer';
 
@@ -177,7 +178,9 @@ export function seddaDeduktivTestTyper(): string[] {
 /** Uppgifterna en deduktiv session visade. Ren, för tester. */
 export function deduktivaForSession(rad: SeddRad): string[] {
   const t = rad.test_type ?? '';
-  if ((DEDUKTIV_KLASSISKA as readonly string[]).includes(t)) {
+  // Från bankversion 6 sparar även nivåtestet sitt urval.
+  const sparat = Array.isArray((rad.meta as { fragor?: unknown } | null)?.fragor);
+  if (!sparat && (DEDUKTIV_KLASSISKA as readonly string[]).includes(t)) {
     const niva = t.slice('deduktiv-'.length) as 'grund' | 'avancerad' | 'expert';
     return valjDeduktiva(niva, rad.id, DEDUKTIV_PER_SESSION, deduktivVersion(rad.meta)).map((q) => q.id);
   }
@@ -186,15 +189,34 @@ export function deduktivaForSession(rad: SeddRad): string[] {
   return lista.filter((d): d is string => typeof d === 'string');
 }
 
+const KOPIOR = new Map(FRAGOR6.flatMap((q) => (q.ersatter ? [[q.ersatter, q.id] as const] : [])));
+const kopiaAv = (id: string): string | undefined => KOPIOR.get(id);
+
 /** Senast sedd dag per deduktiv uppgift. Ren, för tester. */
 export function seddaDeduktivaUrRader(rader: readonly SeddRad[]): Map<string, Dag> {
   const ut = new Map<string, Dag>();
   for (const r of rader) {
     const dag = dagSthlm(r.created_at);
     for (const id of deduktivaForSession(r)) {
-      const forra = ut.get(id);
-      if (!forra || forra < dag) ut.set(id, dag);
+      // En behållen fråga och dess kopia i version 6 räknas som samma fråga.
+      for (const n of [id, kopiaAv(id)]) {
+        const forra = n ? ut.get(n) : undefined;
+        if (n && (!forra || forra < dag)) ut.set(n, dag);
+      }
     }
   }
   return ut;
+}
+
+/** Läser hennes senaste 300 sessioner med deduktiv slutledning. */
+export async function lasSeddaDeduktiva(admin: Klient, userId: string): Promise<Map<string, Dag>> {
+  const { data, error } = await admin
+    .from('logic_test_v4_sessions')
+    .select('id, test_type, meta, created_at')
+    .eq('user_id', userId)
+    .in('test_type', seddaDeduktivTestTyper())
+    .order('created_at', { ascending: false })
+    .limit(300);
+  if (error) throw error;
+  return seddaDeduktivaUrRader((data ?? []) as SeddRad[]);
 }

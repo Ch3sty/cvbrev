@@ -13,6 +13,9 @@ import { m } from '@/lib/talserierV1/m6/rita';
 import { hittaSpatial } from '@/lib/spatialV1/fragor.server';
 import { hittaOrd } from '@/lib/ordforradV1/fragor.server';
 import { hittaDeduktivFraga } from '@/lib/deduktivV1/fragor.server';
+import { arBrade } from '@/lib/deduktivV1/d6/typer';
+import { misstag6 } from '@/lib/deduktivV1/d6/svar';
+import { facit6 } from '@/lib/deduktivV1/d6/till';
 import type { FigurSort } from '../figurlank';
 import type { StartKind } from './traningsmejl';
 
@@ -77,10 +80,20 @@ function forklara(kind: StartKind, id: string, valt: number): Missad | null {
     }
     case 'deduktiv': {
       const q = hittaDeduktivFraga(id);
-      const b = med(q as unknown as Fraga | undefined, null);
-      const villkor = [q?.intro, ...(q?.villkor ?? [])].filter((v): v is string => Boolean(v));
+      if (!q) return null;
+      const f = q.fraga6;
+      if (f && arBrade(f.sort)) {
+        // På brädet: den rätta ordningen går att skriva på en rad, resten hör hemma i genomgången.
+        const misstag = misstag6(f.sort, f.data, q.villkor, facit6(f, []), valt);
+        if (!misstag || f.data.form !== 'rad') return null;
+        const saker = f.data.saker;
+        const rad = saker.map((_, p) => saker[(f.ratt as number[]).indexOf(p)]).join(', ');
+        return { regel: `Rätt ordning: ${rad}`, misstag, villkor: [f.intro, ...f.villkor] };
+      }
+      const b = med(q as unknown as Fraga, null);
+      const villkor = [q.intro, ...q.villkor, f?.slutsats ? `Slutsatsen: ${f.slutsats}` : null].filter((v): v is string => Boolean(v));
       // Tio villkor hör hemma i genomgången, inte i ett mejl.
-      return b && villkor.length <= 5 ? { ...b, villkor, regel: q!.options[q!.correctAnswer] } : null;
+      return b && villkor.length <= 5 ? { ...b, villkor, regel: q.options[q.correctAnswer] } : null;
     }
     default:
       return null;

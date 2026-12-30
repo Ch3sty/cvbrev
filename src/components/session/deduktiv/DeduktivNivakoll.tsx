@@ -37,7 +37,7 @@ export interface DeduktivNivakollProps {
 
 export function lasDeduktivKoll(vy: NivakollVy): NivakollSession<DeduktivU> {
   const uppgifter: DeduktivU[] = []
-  for (const u of vy.uppgifter) if (u.kind === 'deduktiv') uppgifter.push({ nyckel: u.nyckel, intro: u.intro, villkor: u.villkor, fraga: u.fraga, options: u.options, platser: u.platser ?? null, struktur: u.struktur ?? null })
+  for (const u of vy.uppgifter) if (u.kind === 'deduktiv') uppgifter.push({ nyckel: u.nyckel, intro: u.intro, villkor: u.villkor, fraga: u.fraga, options: u.options, platser: u.platser ?? null, struktur: u.struktur ?? null, v6: u.dv6 ?? null })
   const besvarade: NivakollSession<DeduktivU>['besvarade'] = {}
   for (const [k, b] of Object.entries(vy.besvarade)) besvarade[k] = { valt: b.svar == null ? null : Number(b.svar), tid_s: b.tid_s }
   let facit: NivakollSession<DeduktivU>['facit'] = null

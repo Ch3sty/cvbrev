@@ -70,6 +70,10 @@ function tidText(sek: number): string {
 
 /** Svarets namn i Bygg själv, där användaren ställer in en egen figur. */
 export const BYGGD_FIGUR = 'din figur'
+/** Svarets namn på brädet i deduktivt, där användaren lägger ut svaret själv. */
+export const EGEN_LOSNING = 'din lösning'
+/** Svar som är något eget och inte ett av alternativen: det rätta heter likadant. */
+export const arEget = (etikett: string): boolean => etikett === BYGGD_FIGUR || etikett === EGEN_LOSNING
 
 export const SESSION = {
   /** Undertiteln: "Nivåtest, grundnivå", "Träna, avancerad nivå", "Nivåkollen". */
@@ -180,8 +184,8 @@ export const SESSION = {
     oppna: 'Öppna i genomgången',
     /** Radens svar: "A, rätt", "B, rätt C", "Obesvarad, rätt C", "Vet inte, rätt C". */
     radSvar: (valt: string | null, ratt: string, correct: boolean, vetInte = false): string =>
-      // Bygg själv (figurserier): svaret är en figur, inte en bokstav, så båda heter likadant.
-      ratt === BYGGD_FIGUR ? (valt == null ? (vetInte ? 'Vet inte' : 'Obesvarad') : `Din figur, ${correct ? 'rätt' : 'fel'}`) :
+      // Bygg själv och brädet i deduktivt: svaret är inte en bokstav, så båda heter likadant.
+      arEget(ratt) ? (valt == null ? (vetInte ? 'Vet inte' : 'Obesvarad') : `${ratt[0].toUpperCase()}${ratt.slice(1)}, ${correct ? 'rätt' : 'fel'}`) :
       valt == null ? `${vetInte ? 'Vet inte' : 'Obesvarad'}, rätt ${ratt}` : correct ? `${valt}, rätt` : `${valt}, rätt ${ratt}`,
     radLast: (correct: boolean) => (correct ? 'Rätt' : 'Fel'),
     las: 'Rätt svar och regeln',

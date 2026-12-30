@@ -38,7 +38,7 @@ describe('Nivåkollens omfång', () => {
   it('texterna per typ, aldrig matrisens tolv och åtta för alla', () => {
     expect(nivakollAntalTid(NIVAKOLL_OMFANG.matris)).toBe('Tolv uppgifter, cirka åtta minuter')
     expect(nivakollAntalTid(NIVAKOLL_OMFANG.figurserie)).toBe('Nio uppgifter, cirka sju minuter')
-    expect(nivakollAntalTid(NIVAKOLL_OMFANG.deduktiv)).toBe('Sex uppgifter, cirka åtta minuter')
+    expect(nivakollAntalTid(NIVAKOLL_OMFANG.deduktiv)).toBe('Sex uppgifter, cirka nio minuter')
     expect(nivakollKortRad(NIVAKOLL_OMFANG.verbal)).toBe('Nivåkoll, 5 min')
     expect(nivakollMinuterOrd('figurserie')).toBe('Sju minuter')
     expect(nivakollMinuterOrd('matris')).toBe('Åtta minuter')

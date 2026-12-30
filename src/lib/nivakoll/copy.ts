@@ -37,7 +37,7 @@ const KIND_GEMEN: Record<NivakollKind, string> = {
 /** Vad varje banknivå gör, samma ord som Alla tester (NIVA_GOR). Exporterad för säljkortets trappa (2026-12-04). */
 export const NIVA_GOR: Record<NivakollKind, Partial<Record<BankNiva, string>>> = {
   figurserie: { grund: 'enkla regler', avancerad: 'oftast två regler', expert: 'två eller tre regler' },
-  deduktiv: { grund: 'tre villkor', avancerad: 'fem villkor', expert: 'villkor i rörelse' },
+  deduktiv: { grund: 'få villkor', avancerad: 'fler villkor', expert: 'villkor i flera led' },
   verbal: { grund: 'svaret står i texten', avancerad: 'två ståndpunkter' },
   numerisk: { grund: 'läs av och räkna', avancerad: 'flera räknesteg', expert: 'prognos och marginal' },
   talserie: { grund: 'mest ett tal', avancerad: 'mest två tal', expert: 'svårare regler' },

@@ -129,15 +129,15 @@ const NUMERISK = {
   ratt: 0,
 }
 
-/** deduktivV1/bankGrund.json, dd-g-d1-01. */
+/** Artiklarnas egen uppgift, finns inte i testerna. */
 const DEDUKTIV = {
-  villkor: ['Alla som arbetar natt får tillägg.', 'Alla som får tillägg får lönebeskedet i två delar.', 'Ingen i receptionen får lönebeskedet i två delar.'],
-  fraga: 'Vad måste gälla?',
+  villkor: ['Alla som har passerkort har gått säkerhetskursen.', 'Alla på lagret har passerkort.', 'Ingen av sommarvikarierna har gått säkerhetskursen.'],
+  fraga: 'Vad måste stämma?',
   svar: [
-    'Ingen i receptionen arbetar natt.',
-    'Alla som får lönebeskedet i två delar arbetar natt.',
-    'Någon i receptionen får tillägg.',
-    'Några som får tillägg arbetar inte natt.',
+    'Ingen av sommarvikarierna arbetar på lagret.',
+    'Alla som har gått säkerhetskursen har passerkort.',
+    'Någon sommarvikarie har passerkort.',
+    'Alla med passerkort arbetar på lagret.',
   ],
   ratt: 0,
 }
@@ -360,7 +360,7 @@ const TESTTYPER: {
   {
     rubrik: 'Deduktiv slutledning',
     glyf: 'deduktiv',
-    text: 'Villkor i text och en fråga om vad som måste gälla, eller vad som inte kan stämma. Om och så, alla och några, sanningssägare och lögnare, tabellpussel och ordningsuppgifter. Övningsprovet har samma antal uppgifter och samma tid som SHL Verify deduktiv.',
+    text: 'Några villkor som alla måste stämma. Du ordnar, schemalägger och placerar ut på ett bräde, eller väljer svar i om och så, slutsatser och sanningssägare. Övningsprovet har samma antal uppgifter och samma tid som SHL Verify deduktiv.',
     fakta: [
       { niva: 'Grundnivå', text: `${T.deduktivGrund.fragor} uppgifter, cirka ${T.deduktivGrund.minuter} minuter`, gratis: true },
       { niva: 'Avancerad och expert', text: `I ${PREMIUM}`, gratis: false },
@@ -665,7 +665,7 @@ export default function RekryteringstesterSida() {
       description: 'Fem uppgifter utan konto, ett grundnivåtest om dagen i alla testtyper med gratiskonto, utan kortuppgift',
     },
     featureList:
-      `Matrislogik i rutnät om tre gånger tre med former, teckengrupper, streckfigurer och klockor, figurserier där en figur saknas eller bryter mönstret, deduktiv slutledning med villkorskedjor, syllogismer, sanningssägare och lögnare, tabellpussel och ordningsuppgifter samt övningsprov i SHL:s antal uppgifter och tid, verbalt resonemang med sant, falskt eller går inte att avgöra, numeriskt resonemang med tabeller och procent, talserier där ett eller två tal saknas, spatial förmåga med vridna och speglade figurer, pappersvikning, tärningar och kroppar av kuber, ordförråd med synonymer och motsatsord, övningsprov inför I-provet med de sex deltesterna i provets ordning, personlighetsprofil enligt Big Five med ${T.personlighetGrund.fragor} eller ${T.personlighetFordjupad.fragor} påståenden, resultat och tid direkt efter varje test, genomgång uppgift för uppgift med rätt svar, träning utan tak med ${paketNamn(SALD_PLAN)}`,
+      `Matrislogik i rutnät om tre gånger tre med former, teckengrupper, streckfigurer och klockor, figurserier där en figur saknas eller bryter mönstret, deduktiv slutledning med villkorskedjor, syllogismer, sanningssägare och lögnare, och tabellpussel, scheman och ordningsuppgifter som du lägger ut på ett bräde, samt övningsprov i SHL:s antal uppgifter och tid, verbalt resonemang med sant, falskt eller går inte att avgöra, numeriskt resonemang med tabeller och procent, talserier där ett eller två tal saknas, spatial förmåga med vridna och speglade figurer, pappersvikning, tärningar och kroppar av kuber, ordförråd med synonymer och motsatsord, övningsprov inför I-provet med de sex deltesterna i provets ordning, personlighetsprofil enligt Big Five med ${T.personlighetGrund.fragor} eller ${T.personlighetFordjupad.fragor} påståenden, resultat och tid direkt efter varje test, genomgång uppgift för uppgift med rätt svar, träning utan tak med ${paketNamn(SALD_PLAN)}`,
   }
 
   // Stegens namn är de synliga h3:orna och texten deras brödtext.
