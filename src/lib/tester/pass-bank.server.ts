@@ -7,8 +7,9 @@
 // =============================================================================
 
 import 'server-only';
-import { POOL_V4 as VERBAL_GRUND } from '@/lib/verbalTestV1/selectPassages.v1';
-import { POOL_V4 as VERBAL_AVANCERAD } from '@/lib/verbalTestV2/selectPassages.v2';
+import type { Jamfor5 } from '@/lib/verbalV5/typer';
+import { POOL_V5 as VERBAL_GRUND } from '@/lib/verbalTestV1/selectPassages.v1';
+import { POOL_V5 as VERBAL_AVANCERAD } from '@/lib/verbalTestV2/selectPassages.v2';
 import { getAllPassages as numGrund } from '@/lib/numericalTest/validator';
 import { getAllPassages as numAvancerad } from '@/lib/numericalTestV2/validator';
 import { PROV_MERGED_BANK as VERBAL_ALLA } from '@/lib/verbalTestProv/selectProv';
@@ -35,6 +36,8 @@ export interface VerbalPastaende {
   /** Omgång 3: meningarna i texten som avgör påståendet, och den närmaste som inte räcker. */
   stod?: string[];
   narmast?: string;
+  /** Underlagsversion 5: stället som avgör och orden som jämförs. */
+  jamfor?: Jamfor5;
 }
 export interface VerbalText {
   id: string;
@@ -80,7 +83,7 @@ const VERBAL_PER_ID = new Map<string, VerbalText>((VERBAL_ALLA as unknown as Ver
 const NUM_PER_ID = new Map<string, NumUnderlag>((NUM_ALLA as unknown as NumUnderlag[]).map((p) => [p.id, p]));
 const NUM_FRAGA = new Map<string, NumFraga>([...NUM_PER_ID.values()].flatMap((p) => p.questions.map((q) => [q.id, q] as const)));
 
-/** Passets pool: nivåns underlag i underlagsversion 4 (verbalt med parti 04, numeriskt som version 3). */
+/** Passets pool: nivåns underlag i underlagsversion 5 (numeriskt som version 3). */
 export function passPool(kind: VnKind, niva: VnNiva): readonly { id: string }[] {
   return POOLER[kind][niva];
 }
@@ -197,13 +200,14 @@ export function nycklarFor(kind: VnKind, id: string): string[] {
  * finns i banken, null när inget finns. Avslöjar svaret, så det får bara
  * följa med rättningen.
  */
-export function vnFacitData(q: { losning?: NumeriskLosning; stod?: string[]; narmast?: string } | null | undefined): VnFacitData | null {
+export function vnFacitData(q: { losning?: NumeriskLosning; stod?: string[]; narmast?: string; jamfor?: Jamfor5 } | null | undefined): VnFacitData | null {
   if (!q) return null;
   const ut: VnFacitData = {};
   if (q.losning && Array.isArray(q.losning.steg)) ut.losning = q.losning;
   if (Array.isArray(q.stod)) ut.stod = q.stod.filter((s) => typeof s === 'string');
   if (typeof q.narmast === 'string' && q.narmast.trim()) ut.narmast = q.narmast;
-  return ut.losning || ut.stod?.length || ut.narmast ? ut : null;
+  if (q.jamfor) ut.jamfor = q.jamfor;
+  return ut.losning || ut.stod?.length || ut.narmast || ut.jamfor ? ut : null;
 }
 
 /**

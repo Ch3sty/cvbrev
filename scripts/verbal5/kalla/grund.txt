@@ -1,0 +1,202 @@
+# Passerkort på lagret | Drift
+Nya medarbetare på lagret får ett tillfälligt passerkort den första dagen. Kortet gäller i fjorton dagar och öppnar bara personalingången och omklädningsrummet. Det fasta kortet skrivs ut när säkerhetsutbildningen är godkänd. Med det kommer man även in i plocklagret, men inte i kylrummet, som kräver en egen behörighet. ¶ Den som tappar sitt kort ska ringa receptionen samma dag, så att kortet kan spärras. Ett nytt kort kostar ingenting första gången. Under våren hittades 23 borttappade kort. Städpersonalen hittade de flesta av dem.
+S|kv|Ingen kommer in i plocklagret med [ett tillfälligt kort].|öppnar bara personalingången och omklädningsrummet|Det tillfälliga kortet öppnar bara två dörrar, och plocklagret är inte en av dem.
+S|ti|En ny medarbetare får sitt fasta kort [först efter godkänd utbildning].|när säkerhetsutbildningen är godkänd|Kortet skrivs ut när utbildningen är godkänd, alltså inte före.
+F|gr|Det [fasta kortet räcker] för att öppna kylrummet.|men inte i kylrummet, som kräver en egen behörighet|Kylrummet kräver en egen behörighet utöver det fasta kortet.
+G|gr|De flesta kort som hittades under våren [tillhörde städpersonalen].|Städpersonalen hittade de flesta av dem|Städpersonalen hittade korten. Vilka som hade tappat dem står inte i texten.
+
+# Tvättstugan i kvarteret | Fastighet
+Hyresgästerna bokar tvättstugan på en digital tavla i trapphuset. Ett pass är tre timmar långt, och varje lägenhet får ha högst två kommande bokningar åt gången. Om ingen har loggat in vid maskinerna inom en halvtimme blir passet ledigt för andra. Torkrummet ingår i passet och ska vara tömt när tiden är slut. ¶ Sedan i höstas går det också att boka i mobilen, men avbokning görs fortfarande bara på tavlan. Fastighetsskötaren har räknat att antalet tomma pass har halverats sedan dess. Samtidigt har fler hushåll flyttat in.
+F|om|En hyresgäst kan [avboka sitt pass i mobilen].|avbokning görs fortfarande bara på tavlan|I mobilen går det att boka. Att avboka går bara på tavlan.
+S|tv|Den som loggar in [en timme efter passets början] kan ha förlorat sin tid.|inom en halvtimme blir passet ledigt för andra|En timme är längre än en halvtimme, och då är passet redan ledigt för andra.
+G|or|De tomma passen har blivit färre [tack vare bokningen i mobilen].|Samtidigt har fler hushåll flyttat in|Fler hushåll kan också ge färre tomma pass. Texten avgör inte vad minskningen beror på.
+F|kv|En lägenhet får ha [tre kommande bokningar] på samma gång.|högst två kommande bokningar|Gränsen är två kommande bokningar, så tre är för många.
+
+# Fikarasten på monteringen | Arbetsliv
+På monteringslinjen tas förmiddagsrasten i två omgångar, så att bandet aldrig behöver stanna. Första omgången går klockan nio och den andra klockan halv tio. Lagledaren gör schemat på fredagen för veckan efter. Den som vill byta omgång kan göra upp med en kollega, men lagledaren ska få veta det innan skiftet börjar. ¶ Kaffet är gratis, medan smörgåsar köps i en automat. I en enkät i mars svarade 41 av 60 montörer, och de flesta av dem ville ha en längre rast.
+S|tv|Två kollegor får byta omgång [om lagledaren vet om det i tid].|men lagledaren ska få veta det innan skiftet börjar|Bytet görs mellan kollegorna. Lagledaren ska få veta det före skiftet.
+G|ov|[De flesta av de 60 montörerna] vill ha en längre rast.|och de flesta av dem ville ha en längre rast|Uppgiften gäller de 41 som svarade. Vad de andra 19 tycker framgår inte, och de kan ändra majoriteten.
+F|ti|Schemat för rasterna görs [samma vecka som det gäller].|på fredagen för veckan efter|Schemat görs på fredagen och gäller veckan efter.
+S|om|Bandet [behöver inte stanna] för förmiddagsrasten.|så att bandet aldrig behöver stanna|Rasten tas i två omgångar just för att bandet ska kunna fortsätta gå.
+
+# Provrummen i klädbutiken | Handel
+Butiken har sex provrum, varav ett är större och har plats för rullstol eller barnvagn. Kunden får ta med högst fem plagg åt gången. En bricka med antalet plagg lämnas ut vid ingången och lämnas tillbaka när kunden är klar. ¶ Plagg som kunden inte vill ha hängs på en ställning utanför provrummen, och personalen sorterar ställningen en gång i timmen. På lördagar står alltid en medarbetare vid provrummen. Övriga dagar hjälper den som står närmast till.
+S|om|Varje lördag finns det [personal vid provrummen].|På lördagar står alltid en medarbetare vid provrummen|Alltid på lördagar betyder detsamma som varje lördag.
+F|gr|Kunderna ska själva [hänga tillbaka plaggen i butiken].|hängs på en ställning utanför provrummen|Plaggen ska till ställningen utanför provrummen. Personalen sorterar dem sedan.
+G|eg|Det större provrummet används [mest av kunder med barnvagn].|har plats för rullstol eller barnvagn|Texten säger vad provrummet har plats för, inte vilka som använder det mest.
+F|kv|En kund får prova [åtta plagg samtidigt] om butiken är tom.|högst fem plagg åt gången|Högst fem plagg gäller. Texten gör inget undantag för en tom butik.
+
+# Drop-in på vårdcentralen | Vård
+Vårdcentralen har drop-in för provtagning varje vardag mellan klockan sju och tio. Den som ska lämna blodprov tar en nummerlapp och får vänta på sin tur. Provresultaten kommer oftast inom tre dagar och läggs i patientens journal på nätet. Läkaren ringer bara om ett värde behöver följas upp. Vaccinationer görs inte på drop-in, utan bokas per telefon. ¶ Flest patienter kommer på måndagar, och då kan väntan bli en timme. Personalen vet inte varför måndagar är populärast. På onsdagar är väntan sällan längre än en kvart.
+G|ov|De flesta som lämnar blodprov har [normala värden].|Läkaren ringer bara om ett värde behöver följas upp|Texten säger när läkaren ringer, men inte hur ofta det händer eller hur många som har normala värden.
+S|kv|Drop-in för provtagning finns [bara på förmiddagen].|varje vardag mellan klockan sju och tio|Tiden är mellan sju och tio, och det är på förmiddagen.
+F|om|Den som vill vaccinera sig kan [ta en nummerlapp och vänta].|Vaccinationer görs inte på drop-in|Vaccinationer måste bokas per telefon. Nummerlappen är till för provtagning.
+G|eg|Måndagar är populära eftersom [patienterna har väntat över helgen].|Personalen vet inte varför måndagar är populärast|Det kan låta rimligt, men texten säger att orsaken inte är känd.
+
+# Verktygsbiblioteket | Kommun
+I ett före detta garage lånar kommunen ut verktyg till invånarna. Den som är folkbokförd i kommunen och har fyllt arton år får låna upp till fyra föremål i en vecka. Lånet är gratis, men den som lämnar tillbaka för sent betalar tjugo kronor per dag. Motorsågar och andra maskiner med klinga lånas ut först efter en kort genomgång på plats. ¶ Under det första året gjordes 1 900 lån. Vanligast var borrmaskinen, följd av stegen. Lokalen har öppet tisdagar och lördagar.
+S|vi|Alla som lånar en motorsåg har [fått en genomgång] innan.|lånas ut först efter en kort genomgång|Först efter genomgången lånas maskinen ut, så ingen får den utan.
+S|om|Stegen [lånades ut färre gånger] än borrmaskinen under det första året.|Vanligast var borrmaskinen, följd av stegen|Borrmaskinen kom först och stegen därefter.
+F|gr|En sextonåring som bor i kommunen [får låna en borrmaskin].|har fyllt arton år|Låntagaren måste ha fyllt arton. En sextonåring uppfyller inte kravet.
+G|kv|Under det första året lånade [1 900 personer] verktyg.|gjordes 1 900 lån|Texten räknar lån, inte personer. Samma person kan ha lånat flera gånger.
+
+# Postrummet flyttar | Kontor
+Från den första februari ligger postrummet på plan två i stället för i källaren. Skälet till flytten meddelas senare. ¶ Posten delas ut en gång om dagen, klockan elva. Brev som ska skickas samma dag måste ligga i facket före klockan tre. Paket hämtas av mottagaren mot legitimation, och ett paket som inte har hämtats efter sju dagar skickas tillbaka. Tidigare fick kollegor hämta paket åt varandra, men det är inte längre tillåtet. Postrummet har samma öppettider som receptionen, åtta till fem.
+F|ti|En kollega [kan hämta paketet] åt mottagaren.|men det är inte längre tillåtet|Så var det förut. Nu måste mottagaren hämta paketet själv.
+S|tv|Ett brev som läggs i facket klockan fyra [skickas inte samma dag].|måste ligga i facket före klockan tre|Klockan fyra är efter gränsen klockan tre.
+F|om|Postrummet stänger [tidigare än receptionen].|samma öppettider som receptionen|Öppettiderna är desamma, så båda stänger klockan fem.
+G|or|Postrummet flyttar för att [källaren behövs till något annat].|Skälet till flytten meddelas senare|Flytten beskrivs, men skälet har inte berättats ännu.
+
+# Sophämtningen i juli | Miljö
+Under juli hämtas hushållssoporna varannan vecka i ytterområdena i stället för varje vecka. I centrum hämtas de som vanligt. Matavfall hämtas varje vecka i hela kommunen, även i juli. Skälet till den glesare hämtningen har kommunen inte angett. ¶ Hushåll som behöver lämna mer kan köra till återvinningscentralen, som har öppet alla dagar utom söndagar. Där tar man emot upp till två kubikmeter per besök utan avgift. Extra säckar bredvid kärlet tas inte med. Även förra sommaren hämtades soporna mer sällan, och då kom ett trettiotal klagomål.
+S|kv|Matavfallet hämtas varje vecka [oavsett var i kommunen] man bor.|varje vecka i hela kommunen, även i juli|Hela kommunen omfattar både centrum och ytterområdena.
+G|eg|Kommunen har glesare hämtning i juli för att [spara pengar].|Skälet till den glesare hämtningen har kommunen inte angett|Att det handlar om pengar är en rimlig gissning, men kommunen har inte sagt varför.
+S|vi|Hushåll i centrum får sina hushållssopor hämtade [lika ofta i juli] som annars.|I centrum hämtas de som vanligt|Som vanligt betyder att inget ändras för centrum.
+F|om|En säck som ställs [bredvid kärlet] följer med vid nästa hämtning.|Extra säckar bredvid kärlet tas inte med|Säckar bredvid kärlet lämnas kvar.
+
+# Nattvakten på hotellet | Service
+Hotellets reception har öppet dygnet runt. Mellan elva på kvällen och sex på morgonen sköts den av en nattportier, som också går en rond genom huset varannan timme. Under ronden kontrolleras branddörrarna och poolområdet. Medan ronden pågår når gästerna portieren på telefon. ¶ Klagomål på ljud antecknas i en pärm, och dagchefen läser anteckningarna varje morgon. Förra året gällde nästan alla anteckningar ljud från festvåningen. I år har festvåningen fått nya dörrar.
+F|ti|Klagomålen i pärmen läses [en gång i veckan].|dagchefen läser anteckningarna varje morgon|Dagchefen läser anteckningarna varje morgon, inte varje vecka.
+S|om|En gäst kan [få tag på portieren] även när denne går sin rond.|når gästerna portieren på telefon|Portieren går att nå på telefon under hela ronden.
+G|ti|Gästerna klagar [mindre på ljud i år] än förra året.|I år har festvåningen fått nya dörrar|Dörrarna är nya, men texten säger inget om hur många klagomål som har kommit i år.
+F|kv|Under ronden kontrollerar portieren [bara branddörrarna].|kontrolleras branddörrarna och poolområdet|Också poolområdet ingår i ronden.
+
+# Kundtjänstens nya telefonkö | Service
+Kundtjänsten har bytt telefonsystem. Den som ringer får veta sin plats i kön och kan välja att bli uppringd i stället för att vänta. Uppringningen sker samma dag om kunden har ringt före klockan två, annars nästa arbetsdag. ¶ Under den första månaden valde fyra av tio att bli uppringda, och resten väntade kvar i luren. För dem som väntade kvar sjönk medelväntan från elva till sju minuter. Antalet samtal var ungefär detsamma som månaden före. Ärenden via mejl hanteras av en annan grupp och påverkas inte.
+S|kv|Under den första månaden valde [fler att vänta kvar] än att bli uppringda.|valde fyra av tio att bli uppringda|Fyra av tio valde uppringning. Resten, sex av tio, väntade kvar.
+S|tv|Den som ringer klockan tre och vill bli uppringd får [vänta till nästa arbetsdag].|annars nästa arbetsdag|Gränsen är klockan två. Efter det blir det nästa arbetsdag.
+G|ov|Den som väljer uppringning kan [bestämma ett klockslag].|Uppringningen sker samma dag|Texten säger vilken dag samtalet kommer, men inte om kunden får välja tid.
+F|or|Kön blev kortare eftersom [betydligt färre ringde].|ungefär detsamma som månaden före|Antalet samtal var nästan oförändrat, så det kan inte vara förklaringen.
+
+# Cykelservice på arbetet | Friskvård
+Två gånger om året kommer en cykelmekaniker till kontoret. Medarbetarna bokar en tid på fyrtiofem minuter och får bromsar, kedja och däck kontrollerade. Arbetsgivaren betalar kontrollen, medan reservdelar bekostas av den som äger cykeln. Den som vill lämna in en cykel ställer den i garaget före klockan nio. Elcyklar tas emot, men mekanikern gör inget med motor eller batteri. ¶ I våras fanns det 32 tider, och alla blev bokade samma dag som listan öppnade. Till hösten kommer två mekaniker i stället för en.
+S|gr|Den som behöver nya bromsklossar får [betala dem själv].|reservdelar bekostas av den som äger cykeln|Bromsklossar är reservdelar, och dem betalar cykelns ägare.
+F|kv|Mekanikern tar [bara emot cyklar utan motor].|Elcyklar tas emot|Elcyklar är välkomna. Det är motorn och batteriet som mekanikern inte rör.
+G|ov|I våras fanns det medarbetare som [ville ha en tid men blev utan].|alla blev bokade samma dag som listan öppnade|Tiderna tog slut fort, men texten säger inte att någon blev utan.
+G|ti|Till hösten finns det [dubbelt så många tider] som i våras.|två mekaniker i stället för en|Antalet mekaniker fördubblas. Hur många tider det blir står inte.
+
+# Brödet som blir över | Handel
+Kvartersbageriet bakar matbröd två gånger om dagen, på natten och strax före lunch. Bröd från dagen innan säljs till halva priset i en korg vid kassan. Det som ändå blir över hämtas på kvällen av en hjälporganisation, utom på söndagar då bageriet har stängt. Tårtor och bakelser skänks inte, eftersom de måste förvaras kallt. ¶ Sedan bageriet började baka två gånger om dagen har mängden bröd som blir över minskat med en tredjedel. Ägaren tror att det beror på att den andra omgången är mindre än den första, men har inte undersökt saken.
+S|om|Matbröd som är ett dygn gammalt [kostar hälften].|säljs till halva priset i en korg vid kassan|Bröd från dagen innan säljs till halva priset.
+F|gr|Hjälporganisationen får även [bakelser som inte har sålts].|Tårtor och bakelser skänks inte|Bara matbrödet skänks. Bakelser måste förvaras kallt.
+S|or|Ägaren har [en egen förklaring] till att mindre bröd blir över.|Ägaren tror att det beror på|Texten återger vad ägaren tror. Påståendet säger bara att ägaren har en förklaring, inte att den är rätt.
+G|or|Mindre bröd blir över [eftersom den andra omgången är mindre].|men har inte undersökt saken|Det är vad ägaren tror, men ingen har undersökt om det stämmer.
+
+# Brandövning i skolan | Skola
+En gång per termin har skolan brandövning. Vaktmästaren väljer dag och berättar det bara för rektorn. När larmet går lämnar klasserna byggnaden genom närmaste utgång och samlas vid fotbollsplanen, där lärarna räknar in eleverna. ¶ Vid höstens övning tog det sex minuter innan alla var ute, två minuter längre än målet. Rektorn upptäckte att en av de fyra utgångarna var blockerad av cyklar, men om det var det som tog tid vet ingen. Cykelstället har nu flyttats, och nästa övning hålls i mars.
+F|kv|Alla lärare får [veta vilken dag] övningen hålls.|berättar det bara för rektorn|Bara rektorn får veta dagen i förväg.
+S|tv|Skolans mål är att alla ska vara ute [inom fyra minuter].|två minuter längre än målet|Det tog sex minuter, och det var två mer än målet. Målet är alltså fyra.
+G|or|I höstas tog det för lång tid att komma ut [på grund av cyklarna].|om det var det som tog tid vet ingen|Utgången var blockerad, men ingen vet om det var därför det dröjde.
+G|ti|Skolan [klarar målet] vid övningen i mars.|nästa övning hålls i mars|Övningen är planerad. Hur den kommer att gå kan texten inte säga.
+
+# Hemleverans från apoteket | Handel
+Apoteket levererar varor hem till kunder inom en mil från butiken. Beställningar före klockan tolv körs ut samma kväll. Leveransen kostar 49 kronor, men är gratis för den som handlar för minst 400 kronor. ¶ Receptbelagda läkemedel lämnas bara ut till den som kan visa legitimation, och budet får inte ställa dem utanför dörren. Andra varor kan lämnas vid dörren om kunden har bett om det. Under vintern gjordes i genomsnitt trettio leveranser om dagen. Var femte leverans innehåller ett receptbelagt läkemedel.
+S|kv|De flesta leveranser innehåller [inget receptbelagt läkemedel].|Var femte leverans innehåller ett receptbelagt läkemedel|En av fem har receptbelagt läkemedel, alltså har fyra av fem det inte.
+F|vi|Budet får [ställa receptbelagd medicin vid dörren] om kunden ber om det.|får inte ställa dem utanför dörren|Valet att få varor vid dörren gäller andra varor, inte receptbelagda läkemedel.
+S|tv|Den som handlar för 500 kronor [betalar ingen avgift] för leveransen.|gratis för den som handlar för minst 400 kronor|500 kronor är mer än 400, så leveransen är gratis.
+G|ov|Kunden kan [välja vilken tid på kvällen] budet kommer.|körs ut samma kväll|Texten säger att varorna kommer på kvällen, men inte om kunden får välja klockslag.
+
+# Introduktion för sommarpersonal | HR
+Sommarvikarierna på badhuset börjar med två betalda introduktionsdagar. Första dagen handlar om säkerhet, och då deltar även den fasta personalen. Andra dagen lär sig vikarierna kassan och bokningssystemet. Den som ska arbeta som badvakt måste dessutom ha ett giltigt intyg i livräddning. Badhuset ordnar inte själv kursen som ger intyget. Intyget ska visas upp senast första arbetsdagen. ¶ I år anställs fjorton vikarier, och hälften av dem har arbetat på badhuset tidigare. Även de går introduktionen.
+F|ti|En badvakt får lämna sitt intyg [efter första veckan].|senast första arbetsdagen|Intyget ska visas senast första arbetsdagen, så en vecka senare är för sent.
+F|gr|Vikarier som har arbetat på badhuset förut [slipper introduktionen].|Även de går introduktionen|Också de som har arbetat där tidigare går introduktionen.
+S|om|Vikarierna får [lön under introduktionen].|två betalda introduktionsdagar|Dagarna är betalda, vilket betyder att vikarierna får lön.
+G|gr|Alla vikarier som har arbetat på badhuset förut [är badvakter].|hälften av dem har arbetat på badhuset tidigare|De har arbetat där förut, men texten säger inte med vad.
+
+# Kvittohantering i mobilen | Ekonomi
+Från årsskiftet lämnar medarbetarna sina utlägg i en app. Kvittot fotograferas, och appen läser av datum, belopp och moms. Medarbetaren kontrollerar uppgifterna och väljer projekt innan chefen godkänner. Pengarna betalas ut med nästa lön om utlägget är godkänt före den femtonde. ¶ Papperskvitton behöver inte sparas, utom för representation, där originalet ska lämnas till ekonomiavdelningen. Utlägg i annan valuta räknas om till dagens kurs. Under testperioden läste appen av beloppet rätt på 96 av 100 kvitton.
+S|tv|Ett utlägg som godkänns den tjugonde [betalas inte ut] med den närmast följande lönen.|om utlägget är godkänt före den femtonde|Gränsen är den femtonde. Den tjugonde är för sent för nästa lön.
+F|kv|Appen läste av beloppet rätt på [alla kvitton] under testperioden.|96 av 100 kvitton|På fyra av hundra kvitton blev beloppet fel.
+G|gr|Under testperioden läste appen av [datumet rätt på 96 av 100 kvitton].|läste appen av beloppet rätt|Siffran gäller beloppet. Hur ofta datumet blev rätt står inte.
+F|om|Efter en representation kan originalkvittot [kastas].|där originalet ska lämnas till ekonomiavdelningen|Vid representation ska originalet lämnas in.
+
+# Växthuset på äldreboendet | Omsorg
+Äldreboendet har byggt ett växthus på gården. Dörren är bred nog för rullstol och odlingslådorna står på ben, så att man kan sitta och arbeta. Växthuset är öppet för alla boende mellan nio och fyra. Den som vill gå dit på kvällen får hjälp av personalen att låsa upp. ¶ På torsdagar leder en trädgårdskunnig volontär en odlingsgrupp med åtta platser. Gruppen är full och har just nu kö. ¶ Tomaterna från växthuset används i boendets kök, medan blommorna ställs i matsalen varje fredag.
+S|vi|En boende kan komma in i växthuset [även efter klockan fyra].|får hjälp av personalen att låsa upp|På kvällen låser personalen upp för den som vill dit.
+S|om|Det går att odla i växthuset [utan att stå upp].|så att man kan sitta och arbeta|Lådorna står på ben så att man kan sitta.
+G|gr|Alla som är med i odlingsgruppen [bor på äldreboendet].|en odlingsgrupp med åtta platser|Växthuset är öppet för de boende, men texten säger inte vilka som får vara med i gruppen.
+F|kv|Det finns [en ledig plats] i odlingsgruppen.|Gruppen är full och har just nu kö|En full grupp med kö har inga lediga platser.
+
+# Elbilarna i bilpoolen | Transport
+Bilpoolen på kontoret består av tio bilar, varav fyra är elbilar. Bilarna bokas i ett gemensamt system och ska lämnas med minst halv tank eller halvladdat batteri. Vid resor längre än trettio mil ska en bensinbil väljas. ¶ Körjournalen fylls i automatiskt, men föraren måste skriva in syftet med resan. Den som glömmer det får en påminnelse efter ett dygn. I fjol gjordes fler resor med elbilarna än med de andra bilarna tillsammans.
+F|vi|En resa på fyrtio mil [får göras med elbil] om batteriet är fullt.|ska en bensinbil väljas|Över trettio mil gäller bensinbil. Hur laddat batteriet är spelar ingen roll.
+S|tv|I fjol användes elbilarna till [mer än hälften av resorna].|fler resor med elbilarna än med de andra bilarna tillsammans|Fler än alla andra tillsammans är mer än hälften.
+G|kv|I fjol kördes [flest mil med elbilarna].|gjordes fler resor med elbilarna|Texten räknar resor, inte hur långa resorna var.
+F|om|Föraren skriver in [både sträcka och syfte] för hand.|Körjournalen fylls i automatiskt|Journalen fylls i automatiskt. Bara syftet skrivs in av föraren.
+
+# Skyddsglasögon i verkstaden | Arbetsmiljö
+I verkstaden ska alla bära skyddsglasögon innanför den gula linjen. Det gäller också besökare, som lånar glasögon vid ingången. Den som har synfel kan få slipade skyddsglasögon betalda av arbetsgivaren, mot recept från en optiker. Vanliga glasögon räknas inte som skydd. Linjen går längs hela maskinhallen och är målad så att den syns på långt håll. ¶ Under fjolåret rapporterades nio tillbud med ögon. Sju av dem inträffade innanför linjen, och i samtliga sju bar personen skyddsglasögon. Hur det hade gått utan glasögon har ingen bedömt.
+S|kv|Ingen av dem som drabbades av tillbud [innanför linjen] saknade skyddsglasögon.|i samtliga sju bar personen skyddsglasögon|Alla sju bar glasögon, så ingen av dem saknade dem.
+G|or|Skyddsglasögonen [hindrade allvarliga skador] i fjol.|Hur det hade gått utan glasögon har ingen bedömt|Alla sju bar glasögon, men vad som hade hänt utan dem vet vi inte.
+F|vi|En besökare med egna läsglasögon [behöver inte låna] skyddsglasögon.|Vanliga glasögon räknas inte som skydd|Läsglasögon är vanliga glasögon och räknas inte som skydd.
+G|gr|De två tillbuden utanför linjen drabbade [besökare].|Sju av dem inträffade innanför linjen|Två tillbud skedde utanför linjen, men texten säger inte vilka som drabbades.
+
+# Bokbussens nya tider | Kultur
+Bokbussen kör en ny tur från och med september. Den stannar vid åtta hållplatser, två fler än tidigare, och står tjugo minuter på varje plats. ¶ Böcker kan lånas i fyra veckor och lämnas tillbaka på bussen eller på huvudbiblioteket. Den som vill ha en särskild bok kan beställa den och får den vid nästa besök, om den inte är utlånad. Hållplatsen vid sporthallen är borttagen, eftersom bussen inte fick plats när parkeringen byggdes om.
+S|or|Bussen stannar inte längre vid sporthallen [på grund av ombyggnaden].|eftersom bussen inte fick plats när parkeringen byggdes om|Här anger texten själv orsaken, med ordet eftersom.
+G|eg|Fler [lånar böcker på bussen] sedan den nya turen började.|två fler än tidigare|Hållplatserna har blivit fler, men texten säger inget om antalet lån.
+F|tv|Tidigare hade bussen [tio hållplatser].|två fler än tidigare|Nu är det åtta, två fler än förut. Då var det sex tidigare.
+F|vi|Den som beställer en bok är [garanterad] att få den vid nästa besök.|om den inte är utlånad|Det finns ett villkor. Är boken utlånad kommer den inte vid nästa besök.
+
+# Vinterns snöröjning | Drift
+Bostadsföreningen har skrivit avtal med en entreprenör som röjer snö. Arbetet börjar när det har fallit fem centimeter och ska vara klart inom fyra timmar. Trapporna och gången till soprummet röjs för hand av föreningens vaktmästare. Sand finns i två gula lådor och får användas av alla. ¶ Förra vintern sköttes röjningen av de boende själva, efter ett schema. Då kom det in elva klagomål på halka. Efter den första månaden med entreprenören har det kommit två. Varför föreningen bytte står inte i mötesprotokollet.
+G|ti|I vinter blir det [färre klagomål] än förra vintern.|Efter den första månaden med entreprenören har det kommit två|Två klagomål på en månad kan bli fler eller färre än elva när hela vintern har gått.
+F|gr|Entreprenören röjer [även trapporna].|röjs för hand av föreningens vaktmästare|Trapporna sköts av vaktmästaren.
+S|kv|Varje boende [får sanda] om det är halt.|får användas av alla|Sanden får användas av alla, och det gäller då varje boende.
+G|eg|Föreningen bytte till en entreprenör [på grund av klagomålen].|Varför föreningen bytte står inte i mötesprotokollet|Klagomålen nämns, men skälet till bytet är inte känt.
+
+# Lunchsamarbetet | Förmåner
+Sex företag i kontorshuset har gått ihop om en gemensam lunchrestaurang. Medarbetarna betalar 95 kronor med passerkortet, och beloppet dras från lönen. Gäster utifrån är välkomna efter klockan halv ett och betalar 125 kronor. Menyn för veckan läggs ut på fredagen innan, och det finns alltid en vegetarisk rätt. Den som inte använder kortet på en månad betalar ingenting. ¶ Restaurangen sålde i snitt 210 luncher om dagen i januari och 260 i februari, men hur många som var gäster har ingen räknat. Under sommaren har restaurangen stängt i fyra veckor.
+S|kv|[Varje dag] som restaurangen har öppet går det att få vegetarisk lunch.|det finns alltid en vegetarisk rätt|Alltid betyder att rätten finns varje dag det serveras lunch.
+F|gr|En gäst utifrån betalar [lika mycket som en medarbetare].|betalar 125 kronor|Gästen betalar 125 kronor och medarbetaren 95.
+G|gr|Ökningen mellan januari och februari beror på [fler gäster utifrån].|hur många som var gäster har ingen räknat|Antalet luncher har ökat, men ingen vet om det var gästerna eller medarbetarna som blev fler.
+S|tv|En gäst utifrån som kommer klockan tolv är [för tidig] för att äta.|efter klockan halv ett|Gäster är välkomna först efter halv ett.
+
+# Reparation i stället för nytt | Handel
+Elektronikkedjan har öppnat en verkstad i en av sina butiker. Där lagas telefoner, surfplattor och hörlurar oavsett var de är köpta. Kunden får ett fast pris innan arbetet börjar, och en undersökning kostar 199 kronor. Väljer kunden att laga produkten dras avgiften av från priset. Reparationen har tolv månaders garanti. ¶ Under de första tre månaderna lagades 640 produkter, och två av tre var telefoner. Om kedjan säljer färre nya produkter är inte undersökt. Om försöket faller väl ut får fler butiker en egen verkstad.
+F|kv|Verkstaden lagar [bara produkter som är köpta hos kedjan].|oavsett var de är köpta|Var produkten är köpt spelar ingen roll.
+S|vi|Undersökningen [kostar inget extra] för den som låter verkstaden laga produkten.|dras avgiften av från priset|Avgiften dras av, så kunden betalar bara priset för reparationen.
+F|ti|Kedjan har [redan öppnat verkstäder i flera butiker].|i en av sina butiker|Än så länge finns en verkstad. Fler kan det bli om försöket går bra.
+G|or|Verkstaden har fått kunder att [köpa färre nya telefoner].|Om kedjan säljer färre nya produkter är inte undersökt|Vi vet hur många produkter som lagades, men inte om det påverkade försäljningen av nya.
+
+# Mötesfria förmiddagar | Arbetsliv
+Utvecklingsavdelningen har infört mötesfria förmiddagar på tisdagar och torsdagar. Då ska ingen boka möten före klockan tolv. Regeln omfattar också möten på nätet. Undantag gäller för akuta driftfel. ¶ I en enkät efter två månader svarade alla 24 medarbetare, och 17 av dem tyckte att de hann mer än tidigare. Fyra tyckte att eftermiddagarna hade blivit för fulla. Avdelningschefen har bestämt att försöket ska fortsätta till sommaren. Därefter avgörs om regeln ska gälla fler dagar.
+S|kv|[De flesta på avdelningen] tycker att de hinner mer.|17 av dem tyckte att de hann mer|Alla 24 svarade, och 17 av 24 är mer än hälften.
+G|ov|Medarbetarna [får mer gjort] sedan regeln infördes.|tyckte att de hann mer än tidigare|Det är en upplevelse. Texten har inget mått på vad som faktiskt blir gjort.
+F|vi|Det är förbjudet att hålla möte en torsdagsförmiddag [även vid ett akut driftfel].|Undantag gäller för akuta driftfel|Akuta driftfel är undantagna från regeln.
+G|ti|Till hösten blir [fler dagar mötesfria].|Därefter avgörs om regeln ska gälla fler dagar|Frågan avgörs efter sommaren. Beslutet är inte fattat.
+
+# Besökare i fabriken | Säkerhet
+Den som ska besöka fabriken anmäls av sin värd senast dagen före. Vid ankomsten får besökaren en röd väst och tittar på en film om säkerhet. Filmen är åtta minuter lång och finns på svenska, engelska och polska. Besökaren ska hela tiden ha sällskap av sin värd. ¶ Fotografering är tillåten i utställningshallen men inte i produktionen. Hantverkare som arbetar i fabriken mer än fem dagar går i stället en halvdags utbildning och får en gul väst.
+F|om|I produktionen får besökaren [ta bilder om värden är med].|men inte i produktionen|Fotografering är inte tillåten i produktionen. Texten gör inget undantag när värden är med.
+S|kv|En vanlig besökare får [aldrig gå ensam] i fabriken.|hela tiden ha sällskap av sin värd|Hela tiden i sällskap betyder aldrig ensam.
+F|ti|En värd kan anmäla sin besökare [samma morgon som besöket].|senast dagen före|Anmälan ska göras senast dagen före besöket.
+G|gr|De flesta besökare i fabriken [är hantverkare].|Hantverkare som arbetar i fabriken mer än fem dagar|Texten säger vad som gäller för hantverkare, men inte hur stor del av besökarna de är.
+
+# Nya soffor i väntrummet | Vård
+Tandkliniken har bytt möbler i väntrummet. De gamla sofforna hade tyg som inte gick att torka av, och därför valdes nya med slät yta. Sofforna är också högre, så att det blir lättare att resa sig. ¶ Färgen valdes av patienterna, som fick rösta mellan grönt, blått och grått under två veckor. Grönt fick flest röster men inte mer än hälften. De gamla sofforna skänktes till en ungdomsgård. Bytet kostade 38 000 kronor.
+S|or|De nya sofforna valdes för att de [går att torka av].|och därför valdes nya med slät yta|Ordet därför visar att tyget som inte gick att torka av var skälet.
+F|kv|[Mer än hälften] av rösterna gick till den gröna färgen.|men inte mer än hälften|Grönt fick flest röster, men inte mer än hälften av dem.
+S|om|Patienterna hade [tre färger att välja mellan].|rösta mellan grönt, blått och grått|Grönt, blått och grått är tre färger.
+G|ov|De flesta patienter som röstade [är nöjda med den gröna färgen].|Grönt fick flest röster|Grönt fick flest röster. Vad de som röstade på blått eller grått tycker om resultatet står inte.
+
+# Säsongsjobb i fruktodlingen | Lantbruk
+Fruktodlingen anställer trettio plockare i augusti. Arbetet pågår i sex veckor och betalas med timlön. Den som stannar hela perioden får dessutom en bonus på 2 000 kronor. Plockarna kan bo i odlingens baracker mot en avgift som dras från lönen. Frukt som har fallit till marken läggs i egna lådor och blir must. ¶ I fjol stannade 26 av 30 hela perioden, och nio av dem har sökt igen i år. Varför de fyra andra slutade har ingen frågat. Ansökan stänger den sista maj.
+G|gr|Fyra plockare slutade i förtid i fjol eftersom [arbetet var för tungt].|Varför de fyra andra slutade har ingen frågat|Fyra slutade i förtid, men ingen vet varför.
+S|om|Den som plockar i alla sex veckorna får [mer än timlönen].|Den som stannar hela perioden får dessutom en bonus|Bonusen kommer utöver timlönen för den som stannar hela perioden.
+F|om|Fallfrukten [slängs].|blir must|Frukten på marken samlas in och blir must.
+G|vi|De flesta plockare [bor i odlingens baracker].|kan bo i odlingens baracker|Möjligheten finns, men texten säger inte hur många som använder den.
+
+# Språkkafé på biblioteket | Kultur
+Varje tisdagskväll ordnar biblioteket ett språkkafé för den som vill öva svenska. Ingen anmälan behövs. Deltagarna sitter i grupper om fem med en volontär vid varje bord. Kvällens ämne väljs av volontärerna, som träffas en halvtimme innan. ¶ I början kom omkring tio deltagare, och nu brukar det komma fyrtio. Biblioteket söker därför fler volontärer. Den som vill bli volontär ska kunna komma minst två tisdagar i månaden, men behöver inte ha arbetat som lärare.
+S|vi|En person utan lärarbakgrund [kan bli volontär].|men behöver inte ha arbetat som lärare|Erfarenhet som lärare är inget krav.
+G|ov|En deltagare kan [byta till ett annat bord] under kvällen.|i grupper om fem med en volontär vid varje bord|Texten säger hur grupperna sitter, men inte om det går att byta.
+S|or|Biblioteket behöver fler volontärer för att [antalet deltagare har vuxit].|Biblioteket söker därför fler volontärer|Ordet därför pekar tillbaka på att deltagarna har gått från tio till fyrtio.
+F|gr|Deltagarna bestämmer [kvällens ämne tillsammans].|väljs av volontärerna|Det är volontärerna som väljer ämnet.
+
+# Låsta skåp i omklädningsrummet | Arbetsplats
+Alla som är anställda på sjukhuset i en vecka eller längre och byter om får ett eget skåp. Skåpen är nya sedan i maj och öppnas med samma kort som dörrarna. Varför de gamla byttes ut har personalen inte fått veta. Den som slutar ska tömma skåpet senast sista arbetsdagen. Därefter öppnas det av vaktmästaren, och innehållet sparas i en månad. ¶ Vikarier som arbetar kortare tid än en vecka får låna ett dagskåp i korridoren. Dagskåpen låses upp automatiskt klockan tio varje kväll, och då ska de vara tomma.
+S|ti|Saker som någon har glömt i sitt skåp [sparas i minst två veckor] efter att skåpet har öppnats.|innehållet sparas i en månad|Innehållet sparas i en månad, och det är längre än två veckor.
+F|vi|En vikarie som arbetar i tre dagar får [ett eget skåp].|får låna ett dagskåp i korridoren|Tre dagar är kortare än en vecka, och då gäller dagskåp.
+G|ov|Dagskåpen [räcker till alla korttidsvikarier] samtidigt.|får låna ett dagskåp i korridoren|Texten säger vem som får låna, men inte hur många skåp eller vikarier som finns.
+G|or|Skåpen byttes ut i maj eftersom [de gamla var osäkra].|Varför de gamla byttes ut har personalen inte fått veta|Texten säger när skåpen byttes, men skälet är inte känt.

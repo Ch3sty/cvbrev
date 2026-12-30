@@ -79,7 +79,7 @@ export const NIVA_GOR: Record<Exclude<TestGroupKey, 'personlighet'>, Record<Test
   talserie: { Grund: 'mest ett tal', Avancerad: 'mest två tal', Expert: 'svårare regler' },
   spatial: { Grund: 'en vikning', Avancerad: 'två vikningar', Expert: 'speglingar, klipp' },
   ordforrad: { Grund: 'vardagsord', Avancerad: 'formella ord', Expert: 'lånord' },
-  verbal: { Grund: 'svaret står i texten', Avancerad: 'två ståndpunkter', Expert: 'argument' },
+  verbal: { Grund: 'svaret står i texten', Avancerad: 'två uppgifter ihop', Expert: 'två texter' },
   numerisk: { Grund: 'läs av och räkna', Avancerad: 'flera räknesteg', Expert: 'prognos, marginal' },
 };
 
@@ -218,7 +218,7 @@ export const VERBAL_TESTS: CognitiveTestDef[] = [
     slug: 'verbal-resonemang-expert',
     variant: 'verbal-v2',
     title: 'Verbalt resonemang',
-    method: 'Argumentationsanalys · felslut',
+    method: 'Två texter · slutsatser',
     categoryLabel: 'Språk',
     levelLabel: 'Expert',
     ...counts('verbal-resonemang-expert'),

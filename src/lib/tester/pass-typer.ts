@@ -106,6 +106,8 @@ export interface VnFacitData {
   losning?: import('@/lib/numericalTest/types').NumeriskLosning | null;
   stod?: string[] | null;
   narmast?: string | null;
+  /** Verbalt från underlagsversion 5: stället som avgör och orden som jämförs. */
+  jamfor?: import('@/lib/verbalV5/typer').Jamfor5 | null;
 }
 
 export interface VnAterkoppling {

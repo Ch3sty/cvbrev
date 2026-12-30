@@ -1,0 +1,127 @@
+# Resor och traktamente | Ekonomi
+A>Reseregler>En tjänsteresa räknas som flerdagsresa när medarbetaren övernattar minst en natt minst fem mil från arbetsplatsen. Då betalas traktamente. Ingår frukosten i hotellpriset minskas traktamentet för den dagen med en femtedel. Resan ska godkännas av chefen innan den bokas. Saknas godkännandet avgör ekonomiavdelningen om traktamente betalas.
+B>Mejl från en medarbetare>Hej! I måndags åkte jag till kursen i grannlänet, tolv mil bort, och kom hem på tisdagskvällen. Hotellet kostade 1 100 kronor med frukost. Min chef fick veta om resan på onsdagen och tyckte att det var en bra kurs. Hur mycket får jag i traktamente?
+S|tv|Resan [räknas som flerdagsresa].|när medarbetaren övernattar minst en natt minst fem mil från arbetsplatsen ;; tolv mil bort, och kom hem på tisdagskvällen|En natt borta och tolv mil bort uppfyller båda kraven i reglerna.
+F|vi|Medarbetaren [följde reglerna] när resan bokades.|ska godkännas av chefen innan den bokas ;; fick veta om resan på onsdagen|Chefen fick veta om resan först när den var över. Godkännandet ska komma före bokningen.
+S|tv|Om traktamente betalas gäller avdraget för frukost [en av de två dagarna].|minskas traktamentet för den dagen med en femtedel ;; I måndags åkte jag|Medarbetaren sov en natt på hotellet och fick då frukost en gång, på tisdagen.
+G|ov|Medarbetaren [blir utan traktamente].|Saknas godkännandet avgör ekonomiavdelningen ;; fick veta om resan på onsdagen|Godkännandet saknades, och då avgör ekonomiavdelningen. Vad den kommer fram till står inte.
+
+# Lånedatorn | Teknik
+A>Regler för lånedatorer>Medarbetare kan låna en dator i högst fjorton dagar. Den som behöver längre tid ansöker på nytt, och då går den som står i kö före. Datorn får tas med utomlands bara om it-avdelningen har krypterat hårddisken. Trasig utrustning anmäls samma dag.
+B>Chatt med it-avdelningen>Medarbetaren: Jag lånade dator 14 den tredje mars och vill ha kvar den till den tjugofemte. Jag ska till ett möte i Oslo den tjugonde. It: Just nu väntar två personer på en lånedator, men en av våra andra datorer kommer tillbaka i morgon. Dator 14 har krypterad hårddisk.
+S|tv|Medarbetaren behöver [ansöka på nytt] för att få ha datorn så länge som hen vill.|högst fjorton dagar ;; vill ha kvar den till den tjugofemte|Från den tredje till den tjugofemte är 22 dagar. Det är mer än fjorton.
+F|vi|Reglerna om hårddisken [hindrar medarbetaren] från att ta dator 14 till Oslo.|bara om it-avdelningen har krypterat hårddisken ;; Dator 14 har krypterad hårddisk|Hårddisken är krypterad, så just det villkoret är uppfyllt.
+F|tv|En ny ansökan från medarbetaren går [före de två som väntar].|då går den som står i kö före ;; väntar två personer på en lånedator|Enligt reglerna går de som står i kö först.
+G|ti|Medarbetaren kan [ta med sig en lånedator] till Oslo den tjugonde.|en av våra andra datorer kommer tillbaka i morgon|Två personer står före i kön och en dator är på väg in. Hur det slutar går inte att säga.
+
+# Städningen på plan tre | Service
+A>Avtal om städning>Kontorsrum städas varje onsdag. Kök och toaletter städas alla vardagar. Skrivbord torkas bara av om de är tömda. Fönster putsas två gånger per år och ingår i priset. Extra städning beställs senast två dagar i förväg och faktureras per timme.
+B>Klagomål från plan tre>Vi är missnöjda. Den här veckan var köket ostädat både tisdag och torsdag. Skrivborden på vårt plan har inte torkats av på en månad, trots att golven städas varje onsdag. Fönstren putsades senast i april, och nu är det november. Vi vill dessutom ha hjälp efter personalfesten i morgon.
+S|tv|När det gäller köket har städningen [brutit mot avtalet] om klagomålet stämmer.|Kök och toaletter städas alla vardagar ;; var köket ostädat både tisdag och torsdag|Tisdag och torsdag är vardagar, och då ska köket städas.
+G|vi|Städfirman har [gjort fel som inte torkat av] skrivborden.|bara av om de är tömda ;; har inte torkats av på en månad|Det beror på om skrivborden var tömda, och det säger inte klagomålet.
+F|ti|Önskemålet om hjälp efter festen kom [i tid enligt avtalet].|senast två dagar i förväg ;; efter personalfesten i morgon|Festen är i morgon, och beställningen ska göras två dagar i förväg.
+S|gr|Den extra städningen efter festen [ingår inte i priset].|faktureras per timme|Extra städning faktureras för sig. Det är fönsterputsningen som ingår.
+
+# Betygen på kursen | Utbildning
+A>Kursinformation>Kursen har tre delar: en rapport, ett muntligt prov och ett grupparbete. För godkänt krävs att alla tre delarna är godkända. För väl godkänt krävs dessutom väl godkänt på rapporten och på ytterligare en del. En underkänd del får göras om två gånger. Grupparbetet kan bara få godkänt eller underkänt.
+B>Lärarens anteckningar>Student 1: väl godkänt på rapporten, godkänt på det muntliga provet, godkänt på grupparbetet. Student 2: godkänt på rapporten, väl godkänt på det muntliga provet, godkänt på grupparbetet. Student 3: rapporten underkänd för andra gången, godkänt på övriga delar.
+F|vi|Student 1 har gjort tillräckligt för att få [väl godkänt på kursen].|väl godkänt på rapporten och på ytterligare en del ;; väl godkänt på rapporten, godkänt på det muntliga provet|Rapporten räcker, men en del till måste ha väl godkänt.
+S|tv|För väl godkänt på kursen måste även [det muntliga provet] ha väl godkänt.|Grupparbetet kan bara få godkänt eller underkänt|Två delar behöver väl godkänt. Grupparbetet kan inte få det, så det måste vara rapporten och provet.
+S|kv|Student 3 får [göra om rapporten en gång till].|får göras om två gånger ;; underkänd för andra gången|Första försöket räknas inte som omgörning. Den andra underkända var den första omgörningen, så en återstår.
+G|ti|Student 3 [blir godkänd på kursen].|underkänd för andra gången|Det beror på hur nästa försök går, och det vet vi inte.
+
+# Semesterveckorna | HR
+A>Så fördelas semestern>Önskemål lämnas senast den femtonde mars. Vill fler än två i samma grupp vara lediga samma vecka går den som hade semester den veckan i fjol sist. Räcker inte det avgör lotten. Minst tre i gruppen måste alltid vara i tjänst.
+B>Önskemål i grupp B, fem medarbetare>Alla önskemål kom in den tionde mars. Vecka 29: medarbetare 1, 2 och 3. Vecka 30: medarbetare 1 och 4. Vecka 31: medarbetare 5. I fjol var medarbetare 2 ledig vecka 29, och medarbetare 4 var ledig vecka 30.
+F|tv|Lotten måste avgöra vem som [blir utan ledighet vecka 29].|går den som hade semester den veckan i fjol sist ;; I fjol var medarbetare 2 ledig vecka 29|Medarbetare 2 hade veckan i fjol och går sist. Då behövs ingen lottning.
+S|vi|Alla som har önskat vecka 30 kan [få ledigt den veckan].|Vill fler än två i samma grupp ;; Vecka 30: medarbetare 1 och 4|Bara två har önskat veckan. Då är tre av fem kvar i tjänst, och det räcker.
+G|ov|Medarbetare 2 får [en annan ledig vecka] i stället för vecka 29.|Vecka 29: medarbetare 1, 2 och 3|Medarbetare 2 går sist till vecka 29. Vad som händer sedan säger ingen av källorna.
+G|eg|Medarbetare 5 önskade vecka 31 för att [ingen annan ville ha den].|Vecka 31: medarbetare 5|Önskemålet står där, men inte skälet.
+
+# Varningen om kylen | Livsmedel
+A>Rutin för kylvaror>Kylrummet ska hålla högst fem grader. Visar mätaren sex till åtta grader i mer än två timmar ska varorna flyttas till reservkylen. Över åtta grader i mer än en timme ska färsk fisk och färskt kött kasseras. Mejerivaror bedöms av den ansvarige.
+B>Logg för natten>Klockan 01.00: 5 grader. Klockan 01.30: 7 grader. Klockan 03.00: 9 grader. Klockan 04.45: 9 grader, dörren stod på glänt och stängdes. Klockan 05.00: tekniker på plats. Klockan 05.30: 4 grader. Mätaren skriver ett värde var femtonde minut, men bara ändringar och personalens anteckningar visas här.
+S|tv|Den färska fisken i kylrummet [ska kasseras].|Över åtta grader i mer än en timme ;; Klockan 04.45: 9 grader|Det var nio grader från klockan tre till minst 04.45, alltså mer än en timme.
+F|kv|Temperaturen var över gränsen [hela natten fram till klockan fem].|högst fem grader ;; Klockan 01.00: 5 grader|Klockan ett var det fem grader, och det är tillåtet.
+G|vi|Den ansvarige har bestämt att [mejerivarorna ska kasseras].|bedöms av den ansvarige|Den ansvarige bedömer mejerivarorna, och loggen visar inte vad bedömningen blev.
+G|or|Teknikern [lagade kylen] på mindre än en halvtimme.|dörren stod på glänt och stängdes ;; tekniker på plats|Temperaturen kan ha sjunkit för att dörren stängdes. Loggen säger inte vad teknikern gjorde.
+
+# Två offerter på målning | Inköp
+A>Förfrågan från föreningen>Trapphusen i tre hus ska målas. Arbetet ska vara klart före den första juni. Väggarna ska tvättas och målas två gånger. Priset ska vara fast och omfatta material. Vi väljer den lägsta offerten som uppfyller alla krav.
+B>Offerterna i korthet>Firma 1: 212 000 kronor, fast pris med material. Tvätt och två strykningar. Klart den tjugonde maj. Firma 2: 187 000 kronor, fast pris. Tvätt och två strykningar. Klart den femte maj. Färgen köps av föreningen. Firma 3: 198 000 kronor, fast pris med material. Tvätt och två strykningar. Klart den tionde juni.
+F|vi|Firma 2 [uppfyller alla krav] i förfrågan.|fast och omfatta material ;; Färgen köps av föreningen|Priset från firma 2 omfattar inte färgen, som är material.
+S|tv|Om föreningen håller fast vid kraven får [firma 1 uppdraget].|den lägsta offerten som uppfyller alla krav ;; Klart den tjugonde maj|Firma 2 saknar material och firma 3 blir klar för sent. Bara firma 1 är kvar.
+G|ov|Med färgen inräknad är firma 2 [fortfarande billigast].|Färgen köps av föreningen|Vad färgen kostar står inte, så priserna går inte att jämföra.
+S|ti|Firma 3 faller bort [på grund av tiden].|klart före den första juni ;; Klart den tionde juni|Den tionde juni är efter den första juni. Övriga krav uppfyller firma 3.
+
+# Bokning av gymnastiksalen | Förening
+A>Regler för uthyrning>Grupper där alla är under arton år hyr salen utan kostnad på vardagar före klockan tjugo. På alla andra tider, och för alla andra grupper, kostar salen 150 kronor i timmen. Den som avbokar senare än sju dagar i förväg betalar hela hyran. Återkommande tider söks för ett halvår i taget.
+B>Bokningar vecka 6>Dansklubben, elever tolv till sexton år: tisdag klockan 18 till 20. Innebandylaget, vuxna: onsdag klockan 18 till 20. Dansklubben, elever tolv till sexton år: lördag klockan 10 till 12. Innebandylaget avbokade tre dagar före sin tid.
+S|tv|Innebandylaget ska betala [300 kronor trots att laget avbokade].|betalar hela hyran ;; avbokade tre dagar före sin tid|Två timmar kostar 300 kronor, och avbokningen kom senare än sju dagar i förväg.
+F|gr|Dansklubben hyr salen [gratis vid båda tillfällena].|utan kostnad på vardagar före klockan tjugo ;; lördag klockan 10 till 12|Lördag är ingen vardag, och då kostar salen 150 kronor i timmen.
+G|vi|Dansklubben har [sökt tisdagstiden för ett halvår].|söks för ett halvår i taget ;; tisdag klockan 18 till 20|Listan gäller en enda vecka. Om tiden är återkommande syns inte.
+F|kv|En vuxen grupp kan hyra salen [utan kostnad någon tid] i veckan.|för alla andra grupper, kostar salen 150 kronor i timmen|Gratis gäller bara grupper där alla är under arton år. Alla andra betalar.
+
+# Mötet om parkeringen | Möte
+A>Protokoll från mötet>Tre förslag togs upp. Förslag 1: avgift på alla platser. Förslag 2: avgift bara för den som bor närmare än tre kilometer. Förslag 3: behåll gratis parkering men lägg till cykelställ. Gruppen valde att gå vidare med förslag 2 och bad fastighetschefen räkna på det till nästa möte.
+B>Svar från fastighetschefen>Jag har räknat. Med förslag 2 får 40 av våra 160 bilister betala. Det ger 96 000 kronor om året. Bommen som behövs kostar 110 000 kronor att sätta upp. ¶ Cykelställen kan vi ordna i alla fall, de ryms i årets budget. Förslag 1 har jag inte räknat på. Avgiften per bil skulle bli lägre då, men hur mycket är inte bestämt.
+S|kv|De flesta bilister [bor minst tre kilometer bort].|för den som bor närmare än tre kilometer ;; får 40 av våra 160 bilister betala|40 av 160 bor närmare än tre kilometer. De andra 120 gör det inte.
+F|ti|Avgifterna täcker kostnaden för bommen [under det första året].|Det ger 96 000 kronor om året ;; kostar 110 000 kronor att sätta upp|96 000 är mindre än 110 000.
+G|ov|Förslag 1 skulle ge [mer pengar] än förslag 2.|Avgiften per bil skulle bli lägre då|Fler skulle betala, men var och en skulle betala mindre. Hur mycket är inte bestämt.
+F|or|Cykelställ kan bara ordnas om gruppen [väljer förslag 3].|Cykelställen kan vi ordna i alla fall|Fastighetschefen skriver att ställen ryms i budgeten oavsett förslag.
+
+# Ny medicinrutin | Omsorg
+A>Rutin för läkemedel>Läkemedel får delas ut av den som har delegering. En delegering gäller i ett år och bara på den enhet där den är skriven. Insulin kräver en särskild delegering. En sjuksköterska får alltid dela ut läkemedel, på alla enheter.
+B>Bemanning på söndag>Enhet Norr: undersköterska 1, delegering skriven på enhet Norr i mars i år, även för insulin. Undersköterska 2, delegering skriven på enhet Väst i maj i år. Enhet Söder: undersköterska 3, delegering skriven på enhet Söder i juni förra året. Sjuksköterskan har jour för båda enheterna. Dagens datum: den nionde september.
+F|gr|Undersköterska 2 får dela ut läkemedel [under söndagens pass].|bara på den enhet där den är skriven ;; delegering skriven på enhet Väst i maj i år|Hen arbetar på enhet Norr, men delegeringen är skriven på enhet Väst.
+S|ti|Undersköterska 3 har en delegering som [inte längre gäller].|gäller i ett år ;; skriven på enhet Söder i juni förra året|Från juni förra året till september i år har det gått mer än ett år.
+S|tv|På enhet Söder är det [bara sjuksköterskan] som får dela ut läkemedel på söndag.|får alltid dela ut läkemedel, på alla enheter ;; Enhet Söder: undersköterska 3|Undersköterska 3 har ingen giltig delegering. Då återstår sjuksköterskan.
+G|eg|Någon på enhet Norr [behöver insulin] på söndag.|även för insulin|Undersköterska 1 får ge insulin. Om någon behöver det står inte.
+
+# Leveransen till bygget | Logistik
+A>Orderbekräftelse>Order 5518: 60 fönster, levereras i två omgångar om 30. Första omgången den fjärde maj, den andra den artonde maj. Kunden ska ha en lastbrygga på plats. Synliga skador anmäls inom två arbetsdagar från leveransen. Vid försening på mer än en vecka får kunden fem procents avdrag på omgången.
+B>Platschefens dagbok>Måndag den fjärde maj: 28 fönster kom, två saknades. Fredag den åttonde maj: upptäckte en spricka i ett av fönstren och ringde leverantören. Fönstren hade stått ute på bygget sedan i måndags. Onsdag den tjugosjunde maj: andra omgången kom, 32 fönster, alla hela.
+S|tv|Kunden har rätt till [avdrag på den andra omgången].|försening på mer än en vecka ;; Onsdag den tjugosjunde maj: andra omgången kom|Den skulle ha kommit den artonde och kom den tjugosjunde, nio dagar för sent.
+F|ti|Sprickan anmäldes [inom den tid] som orderbekräftelsen anger.|inom två arbetsdagar från leveransen ;; Fredag den åttonde maj: upptäckte en spricka|Från måndag till fredag är fyra arbetsdagar. Gränsen är två.
+S|kv|När båda omgångarna hade kommit var [alla beställda fönster levererade].|60 fönster ;; 28 fönster kom, två saknades|28 och 32 är tillsammans 60.
+G|or|Det spruckna fönstret [skadades under transporten].|Fönstren hade stått ute på bygget sedan i måndags|Sprickan kan ha kommit under transporten eller på bygget. Texten avgör inte vilket.
+
+# Enkäten och beslutet | Arbetsliv
+A>Enkät på lagret>Av 80 anställda svarade 60. Fråga 1: Vill du ha tio timmars pass och en ledig dag till i veckan? 33 ja, 21 nej, 6 vet inte. Fråga 2: Har du svårt att hämta eller lämna barn med dagens schema? 14 ja, 46 nej.
+B>Chefens besked>Mer än hälften av er som svarade vill ha längre pass. Därför prövar vi det i tre månader från september. Den som inte kan arbeta tio timmar får behålla sitt gamla schema. Vi gör om enkäten i december och bestämmer oss sedan. Lönen påverkas inte.
+S|kv|Chefens uppgift om [andelen som vill ha längre pass] stämmer med enkäten.|33 ja, 21 nej, 6 vet inte ;; Mer än hälften av er som svarade vill ha längre pass|33 av 60 är mer än hälften.
+G|ov|En majoritet av [alla anställda på lagret] vill ha längre pass.|Av 80 anställda svarade 60|33 av 80 har sagt ja. Vad de 20 som inte svarade vill är okänt.
+G|gr|De som har svårt att hämta och lämna barn [sade nej till längre pass].|14 ja, 46 nej|Enkäten visar svaren på varje fråga för sig, inte hur samma person svarade på båda.
+F|vi|Från september måste [alla på lagret] arbeta tio timmar per pass.|får behålla sitt gamla schema|Den som inte kan arbeta tio timmar slipper.
+
+# Garantin på värmepumpen | Handel
+A>Garantivillkor>Garantin gäller i fem år från installationen om pumpen har servats varje år av ett godkänt företag. Kompressorn har tio års garanti med samma krav. Skador av åska ingår inte. Arbetskostnaden ersätts under de två första åren, därefter ersätts bara delar.
+B>Kundens ärende>Pumpen installerades i oktober för fyra år sedan. Kompressorn slutade fungera i går. Jag har servat pumpen varje höst med samma företag som installerade den. Det var inget oväder den här veckan. En ny kompressor kostar 14 000 kronor och bytet tar en arbetsdag.
+G|vi|Garantin [gäller för kundens kompressor].|av ett godkänt företag ;; med samma företag som installerade den|Servicen är gjord, men ingen av källorna säger om företaget är godkänt.
+S|ti|Även om garantin gäller får kunden [betala för arbetet].|under de två första åren ;; för fyra år sedan|Pumpen är fyra år gammal. Efter två år ersätts bara delar.
+F|vi|Garantitiden för kompressorn [har gått ut].|Kompressorn har tio års garanti ;; för fyra år sedan|Tiden är tio år, och pumpen är fyra år gammal.
+G|ti|Kunden har anmält felet [inom rätt tid].|Kompressorn slutade fungera i går|Villkoren säger inget om när ett fel ska anmälas. Därför finns ingen tid att jämföra med.
+
+# Biljettpriserna på museet | Kultur
+A>Prislista>Vuxen 120 kronor. Student och pensionär 90 kronor. Barn under tolv år gratis i sällskap med en vuxen. Ungdom tolv till sjutton år 60 kronor. Familjebiljett 260 kronor för två vuxna och upp till tre barn, oavsett barnens ålder. Årskort 300 kronor. På torsdagar efter klockan sexton är entrén gratis för alla.
+B>Fråga till museet>Vi är två vuxna och två barn, nio och fjorton år, som tänker komma på lördag. Min pappa, som är pensionär, följer kanske med. Hur gör vi det billigast? Vi kommer sannolikt tillbaka till sommaren, men då utan barnen.
+F|kv|[Båda barnen] går in gratis utan familjebiljett.|Barn under tolv år gratis i sällskap med en vuxen ;; nio och fjorton år|Fjortonåringen är för gammal för att gå in gratis och betalar 60 kronor.
+G|vi|Med familjebiljett betalar sällskapet [sammanlagt 260 kronor på lördag].|Familjebiljett 260 kronor ;; följer kanske med|Följer pappan med behövs en biljett till. Om han gör det är inte bestämt.
+S|tv|Med familjebiljetten kan sällskapet ta med [ett barn till] utan att det kostar mer.|två vuxna och upp till tre barn ;; två vuxna och två barn|Biljetten gäller tre barn, och sällskapet har två.
+S|ti|Om sällskapet i stället kommer [klockan sjutton en torsdag] betalar det ingenting.|På torsdagar efter klockan sexton är entrén gratis för alla|Klockan sjutton är efter klockan sexton, och då är det gratis för alla.
+
+# Felanmälan av hissen | Fastighet
+A>Prioritering av fel>Prioritet 1: någon är instängd eller i fara, åtgärdas inom en timme. Prioritet 2: huvudfunktion saknas och det finns ingen annan väg, åtgärdas samma dag. Prioritet 3: övriga fel, åtgärdas inom fem arbetsdagar. Fel som anmäls efter klockan sexton räknas från nästa dag, utom prioritet 1.
+B>Anmälningar på onsdagen>Klockan 09.10: hissen i hus A står stilla, ingen inne i den. I hus A finns även en hiss för varor som får användas. ¶ Klockan 16.40: hissen i hus B står stilla, ingen inne i den. Det finns bara en hiss, och en av hyresgästerna använder rullstol. Klockan 17.05: en person sitter fast i hissen i hus C.
+F|tv|Hissen i hus A ska [lagas samma dag].|huvudfunktion saknas och det finns ingen annan väg ;; en hiss för varor som får användas|Det finns en annan hiss att använda, så felet får prioritet 3.
+S|vi|Personen i hus C ska få hjälp inom en timme [trots den sena anmälan].|räknas från nästa dag, utom prioritet 1 ;; en person sitter fast i hissen i hus C|Instängd är prioritet 1, och där gäller inte gränsen klockan sexton.
+F|gr|Felet i hus B ska vara åtgärdat [redan på onsdagen].|anmäls efter klockan sexton räknas från nästa dag ;; Klockan 16.40: hissen i hus B står stilla|Anmälan kom 16.40 och räknas från torsdagen.
+G|eg|Hyresgästen med rullstol [kan inte lämna sin lägenhet].|en av hyresgästerna använder rullstol|Texten säger inte på vilken våning hyresgästen bor.
+
+# Sponsring av cupen | Förening
+A>Riktlinjer för sponsring>Företaget stöder barn- och ungdomsidrott i kommunen. Stödet är högst 20 000 kronor per förening och år. Företagets märke ska synas under evenemanget. Ansökan lämnas minst sex veckor före evenemanget. Vuxenlag får inget stöd.
+B>Ansökan den andra april>Vår handbollscup för flickor och pojkar mellan nio och tretton år hålls den nionde maj. Vi har spelat cupen varje år sedan starten och söker 15 000 kronor. Ni får en banderoll vid huvudplanen. I februari fick vårt simläger 8 000 kronor av er. Föreningen har säte i kommunen.
+F|tv|Hela beloppet i ansökan [ryms inom årets gräns] för föreningen.|högst 20 000 kronor per förening och år ;; fick vårt simläger 8 000 kronor av er|8 000 och 15 000 blir 23 000 kronor. Gränsen är 20 000.
+F|ti|Ansökan lämnades [i rätt tid].|minst sex veckor före evenemanget ;; hålls den nionde maj|Från den andra april till den nionde maj är drygt fem veckor.
+S|om|Cupen riktar sig till en [åldersgrupp som företaget stöder].|barn- och ungdomsidrott i kommunen ;; mellan nio och tretton år|Nio till tretton år är barn- och ungdomsidrott.
+G|ti|Föreningen har [fått stöd till cupen tidigare].|Vi har spelat cupen varje år sedan starten|Cupen har spelats förut, men ansökan säger inte om den har fått stöd från företaget.

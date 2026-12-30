@@ -3,10 +3,11 @@ import type { Question, UserAnswer, TestAnswer } from './types.v1';
 import questionBank from './questionBank.json';
 import parti02 from './underlagParti02.json';
 import parti04 from './underlagParti04.json';
+import { GRUND5 } from '@/lib/verbalV5/bank';
 import { TOTAL_STATEMENTS } from './selectPassages.v1';
 
 // Rättningen hittar alla texter, oavsett sessionens underlagsversion.
-const questions = [...(questionBank as Question[]), ...(parti02 as unknown as Question[]), ...(parti04 as unknown as Question[])];
+const questions = [...(questionBank as Question[]), ...(parti02 as unknown as Question[]), ...(parti04 as unknown as Question[]), ...(GRUND5 as unknown as Question[])];
 
 /**
  * Validates and scores a user's answer to a statement
@@ -38,7 +39,7 @@ export function validateAnswer(
 /**
  * Calculates final score for a test session
  */
-export function calculateScore(answers: TestAnswer[]): {
+export function calculateScore(answers: TestAnswer[], antal: number = TOTAL_STATEMENTS): {
   score: number;
   maxScore: number;
   percentage: number;
@@ -50,7 +51,7 @@ export function calculateScore(answers: TestAnswer[]): {
 } {
   // Konstant: varje session visar PASSAGES_PER_SESSION passager × 4 påståenden,
   // oberoende av hur stor banken är. Annars skulle procenten sjunka när poolen växer.
-  const totalQuestions = TOTAL_STATEMENTS;
+  const totalQuestions = antal;
   let correct = 0;
   let incorrect = 0;
 

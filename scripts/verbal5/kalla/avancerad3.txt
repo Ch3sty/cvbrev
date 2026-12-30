@@ -1,0 +1,132 @@
+# Bron från luften | Teknik
+En region har 160 broar som ska inspekteras vart tredje år. Tidigare kom två tekniker med skylift, och vägen stängdes av i fem timmar. Nu flyger en drönare runt bron och tar bilder medan trafiken går som vanligt. ¶ I vintras undersöktes tjugo broar på båda sätten. Skyliften hittade 41 sprickor. Drönaren hittade 38 av dem men missade tre som låg under smuts. ¶ Sprickorna under smutsen fick regionen att fatta ett beslut. Från och med i maj tvättas bron före varje flygning. De 25 broar som är äldre än sextio år ska fortfarande inspekteras med skylift. För alla andra gäller drönaren.
+S|or|Broarna tvättas därför att [drönaren missade sprickor under smuts].|Sprickorna under smutsen fick regionen att fatta ett beslut|Beslutet om tvätten togs efter att drönaren missat tre sprickor under smuts. Orsaken står i texten.
+F|vi|En sjuttio år gammal bro inspekteras i fortsättningen [med drönare].|äldre än sextio år ska fortfarande inspekteras med skylift|Sjuttio år är mer än sextio. Då är det skylift som gäller.
+G|kv|Skyliften hittade [alla sprickor] som fanns på de tjugo broarna.|Skyliften hittade 41 sprickor|Texten säger hur många sprickor skyliften hittade, men inte om det fanns fler.
+S|tv|Drönaren används i fortsättningen på [135 av regionens broar].|En region har 160 broar ;; De 25 broar som är äldre än sextio år|160 minus de 25 äldre broarna är 135.
+
+# Korna väljer själva | Lantbruk
+På en gård mjölkades korna tidigare klockan fem på morgonen och klockan fem på eftermiddagen. Sedan ett år sköts det av två robotar, och korna går dit när de vill. ¶ Gården får nu nio procent mer mjölk. Foderkostnaden är oförändrad. Bonden arbetar lika många timmar som förut, men mer av tiden går åt till att läsa siffror på en skärm. ¶ Åtta kor vägrade att gå in till roboten och såldes därför till en granngård, där mjölkningen sköts på det gamla sättet. Bonden vill ha fler kor men har lovat banken att inte köpa några förrän robotarna är betalda. Det är de om sju år.
+G|eg|Korna [mår bättre] av att själva välja när de mjölkas.|korna går dit när de vill|Texten säger att korna väljer tiden och att mjölken blivit mer. Hur korna mår står inte.
+S|ti|Om planen håller [dröjer det sju år] innan bonden får köpa fler kor.|inte köpa några förrän robotarna är betalda ;; Det är de om sju år|Inga kor köps förrän robotarna är betalda, och det dröjer sju år.
+F|om|Bonden har fått [kortare arbetsdagar] sedan robotarna kom.|Bonden arbetar lika många timmar som förut|Arbetstiden är densamma. Det är uppgifterna som har ändrats.
+F|or|De åtta korna såldes för att de [gav för lite mjölk].|vägrade att gå in till roboten och såldes därför|Texten anger ett annat skäl. Korna ville inte gå in till roboten.
+
+# Körskolans simulator | Utbildning
+En körskola har köpt en simulator, där eleverna övar på att växla och svänga. En lektion i simulatorn kostar 300 kronor och en i bil 700. Skolan rekommenderar fem lektioner i simulatorn före den första i bil, men det är frivilligt. ¶ Elever som följer rådet tar i snitt 14 lektioner i bil. De som bara kör bil tar 17. I båda grupperna klarar 61 procent uppkörningen på första försöket. ¶ Väntetiden till simulatorn är nu tre veckor. Skolan har därför beställt en till, som är betald och levereras i augusti. En av lärarna hade hellre sett att skolan anställde någon.
+F|gr|Elever som följer rådet klarar uppkörningen på första försöket [oftare än de som bara kör bil].|I båda grupperna klarar 61 procent|Andelen är lika stor i båda grupperna.
+S|tv|Elever som följer rådet betalar i snitt [mindre för sina lektioner] än de andra.|300 kronor och en i bil 700 ;; tar i snitt 14 lektioner i bil ;; De som bara kör bil tar 17|Fem lektioner i simulatorn och 14 i bil kostar 11 300 kronor. Sjutton lektioner i bil kostar 11 900.
+S|ti|Från augusti ska körskolan ha [två simulatorer].|beställt en till, som är betald och levereras i augusti|Skolan har en simulator i dag. Den andra är beställd, betald och på väg.
+G|kv|[De flesta eleverna] på skolan följer rådet om simulatorn.|men det är frivilligt|Texten jämför två grupper men säger inte hur stora de är.
+
+# Lakan till elva hotell | Service
+Ett tvätteri tvättar lakan åt elva hotell. Förut hämtades tvätten varje dag. Sedan i februari hämtas den varannan dag, och hotellen har fått dubbelt så många lakan. Två av hotellen saknar plats för så mycket. De har kvar hämtning varje dag men betalar 15 procent mer. ¶ Under våren slets lakanen ut snabbare än förut. Tvätteriet lät ett laboratorium undersöka dem, och svaret var tydligt. Det var för mycket blekmedel i tvättmedlet. Tvätteriet bytte medel i juni. ¶ Bilarna kör nu 1 900 kilometer i månaden, mot 3 600 förut. Ett tolfte hotell, som låg åtta mil bort, är inte längre kund. Där valde tvätteriet att avsluta avtalet.
+F|gr|[Alla elva hotellen] får sin tvätt hämtad varannan dag.|De har kvar hämtning varje dag|Två hotell saknar plats för fler lakan. Hos dem hämtas tvätten varje dag.
+G|ov|Med det nya tvättmedlet [håller lakanen lika länge] som före februari.|Tvätteriet bytte medel i juni|Texten säger att medlet är bytt, men inte hur länge lakanen håller sedan dess.
+S|or|Lakanen slets ut snabbare i våras [på grund av tvättmedlet].|Det var för mycket blekmedel i tvättmedlet|Laboratoriet hittade orsaken. Tvättmedlet hade för mycket blekmedel.
+F|om|Det tolfte hotellet [avslutade själv avtalet] med tvätteriet.|Där valde tvätteriet att avsluta avtalet|Det var tvätteriet som avslutade avtalet, inte hotellet.
+
+# Okända platser på gamla foton | Arkiv
+Ett stadsarkiv har lagt ut 8 000 gamla fotografier på nätet. På 5 000 av dem var platsen från början okänd. Vem som helst får skicka in förslag. Arkivet godkänner en plats när tre personer har föreslagit samma. ¶ Under det första halvåret fick 1 200 av bilderna en godkänd plats. De flesta av förslagen kom från ungefär trettio personer. Arkivet jämförde hundra av de godkända platserna med gamla kartor, och 94 stämde. ¶ Nu har arkivet fått pengar för att bygga ut sidan. Från mars ska den som vill även kunna föreslå vilket år en bild togs. Beslutet är fattat, och samma regel om tre personer ska gälla.
+S|ti|Från mars ska besökare på sidan få [föreslå när en bild togs].|även kunna föreslå vilket år en bild togs ;; Beslutet är fattat|Arkivet har beslutat om ändringen och har pengar till den.
+F|tv|Efter halvåret var platsen okänd på [mer än hälften av de 8 000 bilderna].|På 5 000 av dem var platsen från början okänd ;; 1 200 av bilderna en godkänd plats|5 000 minus 1 200 är 3 800. Hälften av 8 000 är 4 000.
+F|vi|En plats godkänns när [två personer] har föreslagit samma.|när tre personer har föreslagit samma|Det krävs tre personer. Två räcker inte.
+G|eg|De som skickat flest förslag [har själva bott i staden].|kom från ungefär trettio personer|Det låter troligt, men texten säger bara hur många de är.
+
+# Uttrarnas mattider | Turism
+En djurpark matade tidigare sina uttrar klockan tolv varje dag. Då stod ofta trehundra besökare vid dammen, och många såg ingenting. I år matas uttrarna fyra gånger om dagen, på tider som sätts upp vid entrén samma morgon. ¶ Den sammanlagda mängden mat är densamma som förut. Besökarna stannar i parken fyrtio minuter längre än i fjol. Parken har också öppnat en ny lekplats. ¶ Restaurangen i parken ville ha samma mattider varje dag för att kunna planera lunchen. Parken sa nej, eftersom besökarna då skulle samlas vid en matning igen. Restaurangen får i stället veta tiderna kvällen innan.
+S|tv|Restaurangen får veta mattiderna [tidigare än besökarna].|på tider som sätts upp vid entrén samma morgon ;; Restaurangen får i stället veta tiderna kvällen innan|Restaurangen får tiderna kvällen före. Besökarna ser dem först på morgonen.
+G|or|Besökarna stannar längre i parken [på grund av matningarna].|Parken har också öppnat en ny lekplats|Både matningarna och lekplatsen är nya. Texten säger inte vad som får besökarna att stanna.
+F|om|Uttrarna får [mer mat per dag] än förra året.|Den sammanlagda mängden mat är densamma som förut|De matas oftare men får lika mycket mat sammanlagt.
+S|or|Parken sa nej till fasta tider för att [undvika trängsel vid en matning].|eftersom besökarna då skulle samlas vid en matning igen|Parken ville inte att besökarna skulle samlas som förut, när trehundra stod vid dammen.
+
+# Veterinären på video | Djurvård
+En djurklinik på landet ger sedan i våras råd på video. Ett samtal kostar 350 kronor. Den som sedan besöker kliniken inom en vecka får dra av summan från priset på besöket. ¶ Under de tre första månaderna hölls 400 samtal. I 260 av dem räckte det med råd. I de övriga behövde djuret undersökas, antingen på kliniken eller på ett djursjukhus. Hästar och kor får inte råd på video, eftersom veterinären behöver känna på djuret. ¶ Kliniken fortsätter med samtalen men inte på söndagar. Det beslutet togs för att så få ringde då. Söndagarna används i stället till planerade besök, som kostar 200 kronor extra.
+F|kv|[Fler än hälften av samtalen] ledde till att djuret behövde undersökas.|I 260 av dem räckte det med råd|I 260 av 400 samtal räckte det med råd. Bara 140 krävde en undersökning.
+S|tv|Ett besök för 900 kronor kostar [550 kronor] tre dagar efter ett videosamtal.|Ett samtal kostar 350 kronor ;; inom en vecka får dra av summan|Tre dagar är inom en vecka. Då dras 350 kronor av från 900, och 550 återstår.
+G|gr|Videosamtalen handlade [oftast om hundar].|hölls 400 samtal|Texten säger hur många samtalen var, men inte vilka djur de gällde.
+F|or|Samtalen på söndagar slutade för att [veterinären ville vara ledig].|Det beslutet togs för att så få ringde då|Skälet var att få ringde. Kliniken har dessutom besök på söndagarna.
+
+# Vax på granplantor | Skogsbruk
+Ett skogsbolag planterade i våras 60 000 granar. Hälften hade ett lager vax som skydd mot insekter. ¶ I september levde 88 procent av plantorna med vax och 71 procent av dem utan. Störst andel döda fanns i en sluttning mot söder, trots att alla plantor där hade vax. Bolaget tog prover i sluttningen. De visade att plantorna hade dött av torka. Insekterna hade inte rört dem. ¶ Bolaget har redan beställt granar till nästa vår, och den här gången har varenda planta vax. Det kostar 70 öre extra per styck. I sluttningen blir det inga granar. Där ska bolaget i stället så tall, som tål torka bättre.
+G|ov|Bolaget [tjänar på] att betala extra för vax.|Det kostar 70 öre extra per styck|Fler plantor överlevde med vax, men texten räknar inte ut om det väger upp kostnaden.
+F|or|Plantorna i sluttningen dog [av insekter].|plantorna hade dött av torka|Proverna visade att torkan var orsaken. Insekterna hade inte rört plantorna.
+S|ti|[Alla granplantor] till nästa vår ska ha vax.|den här gången har varenda planta vax|Varenda betyder alla. Plantorna är redan beställda.
+S|kv|[Mer än var fjärde planta] utan vax var död i september.|71 procent av dem utan|71 procent levde, så 29 procent var döda. Var fjärde är 25 procent.
+
+# Teatern börjar klockan arton | Kultur
+En teater flyttade i höstas starttiden på vardagar från klockan nitton till klockan arton. På helgerna gäller den gamla tiden. ¶ Antalet besökare på vardagar har ökat från 210 till 260 per kväll. Salongen har 300 platser. I en enkät ville åtta av tio vardagsbesökare behålla den nya tiden. ¶ Skådespelarna hann däremot inte repetera färdigt på eftermiddagarna när föreställningen började tidigare. Av det skälet ligger repetitionerna numera på förmiddagen. Teatern har också bestämt vad som gäller nästa säsong. Klockan arton blir kvar på vardagar, och biljetterna är redan tryckta. Baren vill ha öppet längre på kvällen, men den frågan är inte avgjord.
+S|or|Repetitionerna flyttades [på grund av den nya starttiden].|hann däremot inte repetera färdigt ;; Av det skälet ligger repetitionerna numera på förmiddagen|Föreställningen började tidigare, och då räckte inte eftermiddagen till för repetitionerna.
+F|ti|Nästa säsong ska vardagarna börja [klockan nitton igen].|Klockan arton blir kvar på vardagar|Teatern har bestämt att den nya tiden ska vara kvar.
+G|gr|Även helgbesökarna vill att föreställningen [börjar klockan arton].|åtta av tio vardagsbesökare|Enkäten gäller vardagsbesökare. Vad helgbesökarna vill står inte.
+S|tv|En vanlig vardagskväll står i snitt [fyrtio platser tomma].|från 210 till 260 per kväll ;; Salongen har 300 platser|300 platser minus 260 besökare är fyrtio.
+
+# Öring i skolköken | Livsmedel
+En fiskodling sålde tidigare bara till restauranger. Sedan i fjol köper även kommunens skolkök öring därifrån. Köken tar de fiskar som är för små för restaurangerna och betalar halva kilopriset. ¶ Öringen serveras varannan torsdag. Kockarna klagade först på att de små fiskarna tog lång tid att rensa. Sedan i mars rensar odlingen dem mot en avgift. ¶ Avtalet gäller i tre år. Priset får höjas en gång om året, men högst med fyra procent. Kommunen ville köpa abborre också, men där blev det nej. Odlingen saknar nämligen tillstånd för den fisken. Hur mycket restaurangerna köper vill odlingen inte berätta.
+F|gr|Skolköken och restaurangerna köper [lika stora fiskar].|de fiskar som är för små för restaurangerna|Skolköken köper de fiskar som är för små för restaurangerna.
+G|eg|[Eleverna tycker om] att det serveras öring.|Öringen serveras varannan torsdag|Texten säger hur ofta öringen serveras, men inte vad eleverna tycker.
+S|or|Kommunen får inte köpa abborre av odlingen eftersom [odlingen saknar tillstånd].|Odlingen saknar nämligen tillstånd för den fisken|Ordet nämligen visar att det är skälet till att det blev nej.
+G|kv|Restaurangerna köper [mer öring än skolköken].|Hur mycket restaurangerna köper vill odlingen inte berätta|Utan den uppgiften går mängderna inte att jämföra.
+
+# Paketskåp vid bygdegården | Logistik
+I en by utan butik hämtade invånarna tidigare sina paket i en tätort två mil bort. I januari ställde ett transportföretag upp skåp med 36 fack vid bygdegården. Där kan paketen hämtas dygnet runt. Den som inte har hämtat sitt paket efter tre dygn får åka till tätorten i stället. ¶ Under fyra månader kom 1 500 paket till skåpen, och 1 380 av dem hämtades i tid. Paket som väger mer än tio kilo får inte läggas i skåpen. De lämnas i tätorten som förut. ¶ Tolv fack till är beställda och monteras i juni. Samtidigt förlängs tiden för hämtning till fem dygn. Det har företaget redan meddelat invånarna.
+G|kv|[Fler än hälften av invånarna] har använt skåpen.|kom 1 500 paket till skåpen|Texten räknar paket, inte personer. Några kan ha fått många paket.
+S|ti|Efter juni finns det [48 fack] vid bygdegården.|skåp med 36 fack ;; Tolv fack till är beställda och monteras i juni|36 fack och tolv till blir 48. De nya är redan beställda.
+G|or|De som inte hämtade i tid hade [glömt sitt paket].|1 380 av dem hämtades i tid|120 paket hämtades inte i tid. Varför säger texten inte.
+F|vi|Ett paket på tolv kilo [hämtas i skåpen] vid bygdegården.|väger mer än tio kilo får inte läggas i skåpen|Tolv kilo är över gränsen. Paketet får hämtas i tätorten.
+
+# Tolken på skärmen | Språk
+En kommun använder sedan i vintras tolk via skärm i stället för på plats. En sådan tolk går att boka två timmar i förväg, mot tre dagar för en som ska komma dit. En halvtimme kostar 400 kronor via skärm och 900 på plats. ¶ Under våren hölls 500 samtal på skärm. I trettio av dem försvann ljudet. Kommunens tekniker hittade felet, som var detsamma varje gång. Det trådlösa nätet i en av byggnaderna var för svagt. ¶ Möten som väntas ta mer än en timme är undantagna. Dit ska tolken fortsätta att komma. Det har kommunen skrivit in i ett nytt avtal på två år, efter önskemål från tolkarna.
+G|ov|De trettio samtalen där ljudet försvann [fick göras om].|I trettio av dem försvann ljudet|Texten säger vad som gick fel, men inte hur samtalen slutade.
+G|eg|De som behöver tolk [föredrar samtal på skärm].|hölls 500 samtal på skärm|Texten säger hur många samtalen var, men inte vad de som behövde tolken tyckte.
+F|or|Ljudet försvann på grund av fel på [tolkarnas utrustning].|Det trådlösa nätet i en av byggnaderna var för svagt|Felet låg i kommunens byggnad. Det var detsamma varje gång.
+S|ti|Vid möten på två timmar är tolken [på plats även nästa år].|Dit ska tolken fortsätta att komma ;; ett nytt avtal på två år|Två timmar är mer än en timme. Avtalet gäller i två år, alltså även nästa år.
+
+# Teglet från skolan | Bygg
+När en gammal skola revs plockades teglet ner för hand. Av 90 000 tegelstenar gick 60 000 att använda igen. De övriga var spruckna. De krossades och ligger nu under en ny väg. ¶ Rivningen tog sju veckor i stället för fyra. Enligt byggledarens rapport var det regnet som försenade arbetet. Att teglet togs till vara hade man däremot räknat med från början. ¶ Teglet ska användas till två nya hus, ett förråd och en matsal. Förrådet behöver 15 000 stenar och matsalen 50 000. De stenar som fattas köps från en annan rivning. En rengjord gammal sten kostar 6 kronor, och en ny kostar 8.
+F|or|Enligt rapporten blev rivningen försenad av [arbetet med att spara teglet].|var det regnet som försenade arbetet|Rapporten pekar på regnet. Arbetet med teglet var inräknat från början.
+F|om|De spruckna stenarna har [inte kommit till någon nytta].|De krossades och ligger nu under en ny väg|De krossade stenarna används under en väg.
+S|tv|Teglet från skolan räcker [inte till båda husen].|gick 60 000 att använda igen ;; Förrådet behöver 15 000 stenar och matsalen 50 000|Husen behöver 65 000 stenar tillsammans. Skolan gav 60 000.
+G|gr|Stenarna från den andra rivningen är [lika gamla som skolans].|köps från en annan rivning|Texten säger varifrån stenarna kommer, men inte hur gamla de är.
+
+# Trädgårdsprogrammet som podd | Media
+Ett radioprogram om trädgård sänds på söndagar klockan tio. Sedan i februari finns det också som podd. Den kommer samma eftermiddag. I podden är musiken borttagen, och i stället besvaras fler frågor från lyssnarna. ¶ Radiosändningen har 22 000 lyssnare, lika många som före februari. Podden har 9 000. Var tredje av poddens lyssnare hör även programmet i radio. ¶ Programledaren ville sluta med radiosändningen och bara göra podden. Kanalen sa nej av ett enda skäl. Reklamen i radion betalar hela programmet, och podden har ingen reklam. Från hösten kan frågor till programmet skickas in som ljudfiler.
+G|gr|Poddens lyssnare är [yngre än radions].|Podden har 9 000|Texten säger hur många lyssnarna är, men inget om deras ålder.
+S|tv|Ungefär [6 000 personer] hör podden men inte radiosändningen.|Podden har 9 000 ;; Var tredje av poddens lyssnare hör även programmet i radio|En tredjedel av 9 000 är 3 000. Då är det 6 000 som bara hör podden.
+F|or|Radiosändningen får vara kvar för att [lyssnarna krävde det].|Kanalen sa nej av ett enda skäl ;; Reklamen i radion betalar hela programmet|Det enda skälet är pengarna från reklamen.
+F|ti|Den som väljer podden kan höra programmet [före radions lyssnare].|sänds på söndagar klockan tio ;; Den kommer samma eftermiddag|Radion sänder klockan tio. Podden kommer först på eftermiddagen.
+
+# Skyltar med gångtid | Friluftsliv
+En vandringsled på 24 kilometer fick i våras nya skyltar. De gamla visade bara avståndet till nästa mål. De nya visar också hur lång tid det brukar ta. ¶ Förra sommaren fick elva sällskap hjälp ner från leden för att de inte hann fram före mörkret. I år var de fyra. Vädret var samtidigt betydligt bättre än i fjol. Stugan vid halva leden hade dubbelt så många övernattningar. ¶ Tiderna på skyltarna gäller vuxna. En skolklass behövde två timmar mer, och läraren hörde av sig till kommunen. Det blev avgörande. Kommunen har nu beställt en tavla med tider för barn, som ska stå vid starten nästa sommar.
+S|or|Lärarens kontakt med kommunen ledde till att [en tavla beställdes].|läraren hörde av sig till kommunen ;; Det blev avgörande|Avgörande betyder att det var lärarens kontakt som fick kommunen att beställa tavlan.
+F|om|De gamla skyltarna visade [både avstånd och tid].|De gamla visade bara avståndet|Tiden är det nya. Förut visades bara avståndet.
+G|or|De nya skyltarna är [främsta orsaken] till att färre behövde hjälp ner.|Vädret var samtidigt betydligt bättre än i fjol|Skyltarna var nya, men vädret var också bättre. Texten avgör inte vad som betydde mest.
+G|kv|De flesta som sov i stugan [gick hela leden].|dubbelt så många övernattningar|Texten säger att övernattningarna blev fler, men inte hur långt gästerna gick.
+
+# Bonus för ett bra tips | HR
+På ett företag får den som tipsar om en ny kollega 10 000 kronor om personen anställs. Hälften betalas ut direkt. Resten kommer efter sex månader, om den nya då är kvar. ¶ I fjol anställdes fyrtio personer, och arton av dem kom genom tips. Tre av de arton slutade inom ett halvår. Hur många av de andra som slutade har företaget inte räknat. ¶ Det visade sig att de flesta tipsen gällde personer från samma högskola. Företaget ville få en större blandning, och sedan i januari måste därför varje ledig tjänst även annonseras. Annonsen ska ligga ute i minst två veckor.
+S|or|Annonserna infördes för att få [sökande med olika bakgrund].|Företaget ville få en större blandning|Tipsen gällde ofta personer från samma högskola. Med annonser ville företaget få en större blandning.
+G|gr|De som kom genom tips [stannar oftare kvar] än andra nyanställda.|Hur många av de andra som slutade har företaget inte räknat|Uppgiften finns bara för den ena gruppen. Då går de inte att jämföra.
+F|kv|[De flesta som anställdes] i fjol kom genom tips.|arton av dem kom genom tips|Arton av fyrtio är mindre än hälften.
+S|tv|Om den nya slutar efter fyra månader blir [bonusen 5 000 kronor].|Hälften betalas ut direkt ;; om den nya då är kvar|Hälften av 10 000 betalas direkt. Resten kräver sex månader, och fyra räcker inte.
+
+# Halkfria skor i köket | Arbetsmiljö
+I ett storkök halkade personalen ofta. I mars fick trettio av de sextio anställda nya skor med grövre sula. De andra behöll sina gamla. ¶ Under tre månader halkade fyra av dem med nya skor och fjorton av dem med gamla. Några tyckte att de nya skorna var varma. Köket bestämde ändå i juni att alla ska ha dem. De som återstår får sina skor i augusti, när fabriken har öppnat efter semestern. ¶ Köket räknar med att byta skor en gång om året. Går de sönder tidigare får den anställda ett nytt par. Den som vill ha en annan modell får ordna och betala skorna själv.
+F|ti|I juli har [hela personalen] de nya skorna.|De som återstår får sina skor i augusti|Hälften av personalen får vänta till augusti.
+S|kv|Nästan [hälften av dem med gamla skor] halkade under de tre månaderna.|trettio av de sextio anställda ;; fjorton av dem med gamla|Trettio personer hade gamla skor, och fjorton av dem halkade. Hälften hade varit femton.
+G|vi|En annan modell är [dyrare än kökets egna skor].|får ordna och betala skorna själv|Texten säger vem som betalar. Vad andra modeller kostar står inte.
+G|or|De nya skorna är varma på grund av [den grövre sulan].|Några tyckte att de nya skorna var varma|Texten säger att några tyckte att skorna var varma, men inte vad det beror på.
+
+# Flyttfirman vill se en film | Service
+En flyttfirma skickade tidigare hem någon till kunden för att räkna ut priset. Nu kan kunden i stället filma sitt hem och få svar inom ett dygn. Den som hellre vill ha hembesök får vänta i en vecka. Priset är fast, även om flytten tar längre tid än beräknat. ¶ I våras gjorde firman 200 flyttar. Av dem tog 36 längre tid än beräknat. Firman gick igenom alla 36, och i trettio av fallen hade kunden glömt att visa sitt förråd. ¶ Sedan i juni frågar firman alltid om det finns ett förråd. Tunga saker som pianon ingår inte i det fasta priset. Flyttar på söndagar kostar 20 procent extra.
+G|kv|[Fler kunder väljer film] än hembesök.|kan kunden i stället filma sitt hem|Kunden kan välja mellan film och hembesök. Hur många som väljer vad står inte.
+G|ov|Sedan i juni [håller fler flyttar tiden] än i våras.|frågar firman alltid om det finns ett förråd|Texten berättar om den nya frågan, men inte hur flyttarna har gått sedan dess.
+S|vi|Om flytten av ett vanligt hem drar ut på tiden är [priset detsamma].|Priset är fast, även om flytten tar längre tid än beräknat|Ett fast pris ändras inte när arbetet tar längre tid.
+F|or|Flyttarna drog oftast ut på tiden på grund av [köer i trafiken].|i trettio av fallen hade kunden glömt att visa sitt förråd|Firman hittade en annan orsak. I trettio av 36 fall hade kunden glömt förrådet.
+
+# Tomma båtplatser | Fritid
+En hamn för småbåtar har lång kö, men i fjol stod många platser tomma hela sommaren. Därför kom en ny regel i år. Den som inte har lagt i sin båt före midsommar får sin plats uthyrd till någon i kön resten av säsongen. Nästa år får personen tillbaka platsen. ¶ I år var 32 platser tomma vid midsommar, och 28 av dem hyrdes ut. Kön blev ändå längre än i fjol. ¶ Hamnen har gått igenom alla nya namn i kön. Samtliga hade tidigare plats i grannhamnen, som stängde i maj. Den ska göras om till badplats och öppnar inte igen. Avgiften för en båtplats är oförändrad.
+S|or|Kön växte för att [grannhamnen stängde].|Samtliga hade tidigare plats i grannhamnen, som stängde i maj|Alla nya i kön kom från grannhamnen. Hade den varit öppen hade de haft plats där.
+F|kv|[Fler än trettio] av de tomma platserna hyrdes ut i år.|28 av dem hyrdes ut|28 är färre än trettio.
+G|gr|De som fick hyra en plats i somras har [lämnat kön].|får sin plats uthyrd till någon i kön|De hyrde bara för säsongen. Om de står kvar i kön säger texten inte.
+F|vi|Den som missar midsommar [förlorar sin plats för gott].|Nästa år får personen tillbaka platsen|Platsen hyrs bara ut under resten av säsongen.

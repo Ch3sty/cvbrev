@@ -5,6 +5,7 @@ import { testSkrivKlient } from '@/lib/tests/skrivKlient';
 import { unikaSvar, SVARSNYCKLAR } from '@/lib/tests/sparaSvar';
 import { calculateScore, validateAnswer } from '@/lib/verbalTestV1/validator.v1';
 import type { TestAnswer } from '@/lib/verbalTestV1/types.v1';
+import { totalForSession } from '@/app/dashboard/tester/testConfig';
 import { markeraTestBricka } from '@/lib/onboarding/komigang-server';
 import { skickaUnderlagStatistik } from '@/lib/tests/klassiskStatistik';
 import { sessionstid } from '@/lib/tests/sessionstid';
@@ -64,7 +65,7 @@ export async function POST(request: NextRequest) {
     });
 
     // Calculate score
-    const scoreResult = calculateScore(validatedAnswers);
+    const scoreResult = calculateScore(validatedAnswers, totalForSession('verbal-resonemang', session.meta));
 
     // Sessionens tid räknas från started_at (servertid), så en omladdning
     // mitt i testet inte nollar den (src/lib/tests/sessionstid.ts). Summan av

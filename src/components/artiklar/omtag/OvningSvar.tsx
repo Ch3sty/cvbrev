@@ -17,6 +17,8 @@
  * Ett försök per uppgift, som i provet. Svaren går bara till PostHog via
  * den vanliga kön (V15), aldrig till prov_utfall eller sessionerna.
  *
+ * Kort med flera påståenden (VerbalOvning) har en ö per del, [data-ov-del].
+ *
  * LosningVakt gör samma sak för VisaLosning utan kort (våg B).
  */
 
@@ -63,7 +65,7 @@ export default function OvningSvar({ uppgiftId, ratt, form, slug, fel, tva, tvaF
   const facitPar = tva?.join(',')
 
   useEffect(() => {
-    const kort = ref.current?.closest<HTMLElement>('.ov')
+    const kort = ref.current?.closest<HTMLElement>('[data-ov-del], .ov')
     if (!kort) return
     const knappar = Array.from(kort.querySelectorAll<HTMLButtonElement>('[data-ov-alt]'))
     const details = kort.querySelector<HTMLDetailsElement>('details[data-losning]')

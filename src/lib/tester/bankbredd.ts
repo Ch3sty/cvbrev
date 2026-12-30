@@ -37,11 +37,11 @@ export const BANK_PER_TYP: Readonly<Record<BankTyp, number>> = {
   talserier: 900,
   spatial: 1357,
   ordforrad: 557,
-  verbalt: 368,
+  verbalt: 900,
   numeriskt: 288,
 }
 
-/** Summan av alla aktiva uppgifter (6 028 den 2026-12-30). */
+/** Summan av alla aktiva uppgifter (6 560 den 2026-12-30). */
 export const BANK_TOTAL: number = BANK_TYPER.reduce((a, t) => a + BANK_PER_TYP[t], 0)
 
 /** Största banken, skalans topp: staplarnas höjd är antal / BANK_MAX, linjärt från noll. */

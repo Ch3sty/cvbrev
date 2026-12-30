@@ -195,7 +195,7 @@ export const HJALP_RUTOR: Record<HjalpId, HjalpRutaText> = {
     id: 'C5',
     grupp: 'C',
     rubrik: 'Vad skiljer grund, avancerad och expert?',
-    text: 'Grundnivån bygger på en regel i taget, avancerad på två regler som gäller samtidigt, expert på tre lager, med svarsalternativ som ser rätt ut tills du kollat den tredje regeln. I det verbala går stegen från "svaret står i texten" över längre texter med fler nyanser till att analysera argument. I det numeriska från att läsa av ett värde till att räkna med flera variabler. Expertnivån motsvarar det som konsultbolag och traineeprogram använder för att skilja de sista kandidaterna åt.',
+    text: 'Grundnivån bygger på en regel i taget, avancerad på två regler som gäller samtidigt, expert på tre lager, med svarsalternativ som ser rätt ut tills du kollat den tredje regeln. I det verbala går stegen från "svaret står i texten" över påståenden där du lägger ihop två uppgifter till två texter som ska vägas mot varandra. I det numeriska från att läsa av ett värde till att räkna med flera variabler. Expertnivån motsvarar det som konsultbolag och traineeprogram använder för att skilja de sista kandidaterna åt.',
   },
   C6: {
     id: 'C6',

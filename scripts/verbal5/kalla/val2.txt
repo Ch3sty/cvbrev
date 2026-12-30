@@ -1,0 +1,229 @@
+# Färre samtal om lösenord | It
+En it-avdelning fick varje måndag omkring 90 samtal om glömda lösenord. I april öppnade en sida där medarbetarna själva kan välja ett nytt lösenord. I maj var måndagssamtalen nere i 35. It-chefen räknar med att varje samtal tar sex minuter och att avdelningen därför sparar över fem timmar varje måndag. ¶ De samtal som finns kvar är däremot längre än förut. Många kommer från personer som har försökt på sidan men fastnat vid koden som skickas till mobilen. It-chefen vill nu skriva om instruktionen om koden. En tekniker tycker hellre att koden ska skickas med mejl. Men den som har glömt sitt lösenord kommer inte åt sin mejl.
+Q|sv|Vilken uppgift i texten gör beräkningen av den sparade tiden osäker?|är däremot längre än förut
+-|Medarbetarna kan sedan april själva välja ett nytt lösenord på sidan.|Det är skälet till att samtalen blev färre och ingår redan i beräkningen.
++|De samtal som finns kvar tar längre tid än samtalen gjorde förut.|Beräkningen utgår från sex minuter per samtal. Är samtalen längre sparas mindre tid.
+-|Antalet måndagssamtal var omkring 90 innan sidan öppnade.|Det är en av siffrorna som beräkningen bygger på, inte något som talar emot den.
+-|En tekniker vill att koden ska skickas på ett annat sätt.|Förslaget gäller framtiden och ändrar inte tiden som har sparats i maj.
+Q|or|Varför skulle teknikerns förslag inte hjälpa den som har glömt sitt lösenord?|kommer inte åt sin mejl
+-|Mejlet med koden kommer fram senare än ett meddelande till mobilen.|Texten säger inget om hur snabbt ett mejl kommer fram.
+-|Instruktionen om koden är redan omskriven och går inte att ändra.|It-chefen vill skriva om instruktionen. Det är inte gjort än.
+-|Medarbetarna får inte läsa sin mejl i mobilen under arbetstid.|Texten nämner ingen sådan regel.
++|Koden hamnar på ett ställe som kräver det glömda lösenordet.|Koden skulle ligga i mejlen, och den går inte att öppna utan lösenordet.
+Q|an|Vad tar it-chefen för givet när instruktionen ska skrivas om?|vill nu skriva om instruktionen om koden
++|Att många som fastnar gör det för att instruktionen är otydlig.|Annars skulle en ny instruktion inte göra någon skillnad.
+-|Att många har mobiler som är för gamla för att ta emot koden.|Då skulle det inte hjälpa att skriva om instruktionen.
+-|Att de flesta hellre ringer supporten än läser en instruktion.|Då skulle en bättre instruktion inte heller bli läst.
+-|Att koden i fortsättningen ska skickas med mejl till medarbetarna.|Det är teknikerns förslag, inte it-chefens.
+Q|fo|Vilken slutsats följer av texten?|har försökt på sidan men fastnat vid koden
+-|De flesta som använder sidan fastnar vid koden till mobilen.|Texten gäller dem som ringer. Hur många som klarar sig själva på sidan står inte.
+-|Medarbetarna glömmer sina lösenord mer sällan nu än i mars.|Samtalen är färre, men sidan kan vara skälet. Hur ofta någon glömmer står inte.
++|En del av dem som ringer har först provat att lösa det själva.|Många av samtalen kommer från personer som först har försökt på sidan.
+-|Avdelningen får numera fler samtal om koden än om lösenord.|Samtalen om koden är en del av samtalen om lösenord.
+
+# Fakturor på småbelopp | Ekonomi
+Ett byggföretag gick igenom sina inköp under ett år. Av 4 000 fakturor gällde 3 000 belopp under 1 000 kronor. De små fakturorna stod för sex procent av det som varorna kostade. Att hantera en faktura kostar 250 kronor i arbetstid, vilket belopp den än gäller. ¶ Ekonomichefen vill därför ge varje arbetslag ett betalkort för små köp. Då kommer en samlad faktura per månad i stället. Hon räknar med att spara runt 700 000 kronor om året. ¶ En platschef invänder att kort gör det lättare att köpa sådant som inte behövs. Han påminner om att företaget hade kort för åtta år sedan och tog bort dem. Ingen på ekonomiavdelningen minns varför.
+Q|hu|Vilket är ekonomichefens skäl för att införa korten?|kostar 250 kronor i arbetstid
+-|Små köp utgör den största delen av vad varorna kostar.|De små fakturorna stod bara för sex procent av kostnaden.
+-|Arbetslagen köper för många varor som inte behövs i arbetet.|Det är platschefens oro, och han är emot korten.
++|Många små fakturor kostar mycket arbetstid att ta hand om.|3 000 små fakturor kostar 250 kronor var. Med kort blir de betydligt färre.
+-|Varorna blir billigare när de betalas med kort än mot faktura.|Texten säger inget om lägre priser. Besparingen gäller arbetstiden.
+Q|fo|Vilken slutsats följer av texten?|De små fakturorna stod för sex procent
++|En fjärdedel av fakturorna stod för nästan hela varukostnaden.|1 000 av 4 000 fakturor var större, och de stod för 94 procent.
+-|Hälften av företagets fakturor gällde belopp under 1 000 kronor.|Det var 3 000 av 4 000, alltså tre av fyra.
+-|Företaget har fått fler små fakturor sedan korten togs bort.|Texten säger inte hur många små fakturor företaget fick förr.
+-|En liten faktura gällde i genomsnitt varor för 250 kronor.|250 kronor är vad arbetet med en faktura kostar, inte vad varorna kostar.
+Q|me|Vad bör företaget främst ta reda på före beslutet?|Ingen på ekonomiavdelningen minns varför
+-|Hur många fakturor företaget fick under det senaste året.|Det vet företaget redan. Det var 4 000.
+-|Vilka varor som stod för de allra största fakturorna i fjol.|Korten gäller små köp, så de stora fakturorna påverkas inte.
+-|Hur länge platschefen har arbetat på företaget.|Det säger inget om hur korten fungerar.
++|Vad som gjorde att korten togs bort för åtta år sedan.|Finns samma problem kvar kan det hända igen.
+Q|sv|Vad skulle göra besparingen mindre än ekonomichefen räknar med?|en samlad faktura per månad
+-|Arbetslagen gör lika många små köp med kort som de gör i dag.|Fakturorna blir färre ändå, eftersom köpen samlas på en faktura i månaden.
++|Varje köp med kort måste redovisas för hand av någon på kontoret.|Då finns en stor del av arbetstiden kvar, och det var den som skulle sparas.
+-|De stora fakturorna hanteras på samma sätt som de gör i dag.|Besparingen gäller bara de små fakturorna.
+-|Flera av leverantörerna tar redan i dag emot betalning med kort.|Det gör det lättare att använda korten och minskar inte besparingen.
+
+# Tre timmar på tåget | Resor
+Ett konsultföretag har kontor i två städer. Flyget mellan dem tar 55 minuter och tåget drygt tre timmar. I januari började företaget räkna restiden på tåget som arbetstid. Restiden på flyget räknades redan. På ett halvår steg tågets andel av resorna från 30 till 65 procent. ¶ Många berättar att de får mer gjort på tåget än på kontoret. Några med små barn flyger fortfarande, eftersom de annars kommer hem för sent. ¶ Det totala antalet resor har samtidigt ökat med en femtedel. Företaget vet inte om det beror på den nya regeln eller på att ett stort uppdrag började i februari.
+Q|fo|Vilken slutsats följer av texten?|steg tågets andel av resorna från 30 till 65 procent
+-|Antalet resor med tåg är ungefär lika stort som före ändringen.|Tågets andel har mer än fördubblats, och resorna har dessutom blivit fler.
++|Antalet resor med flyg har minskat, trots att resorna är fler.|Säg att resorna var 100. Då gick 70 med flyg. Nu är de 120, och 35 procent av dem är 42.
+-|De flesta resorna mellan kontoren görs fortfarande med flyg.|Tåget står nu för 65 procent av resorna.
+-|Resorna har blivit fler eftersom restiden räknas som arbetstid.|Företaget vet inte om det är regeln eller uppdraget som är skälet.
+Q|an|Vad måste stämma för att regeln ska förklara att fler tar tåget?|räkna restiden på tåget som arbetstid
+-|Att tåget går snabbare mellan städerna nu än det gjorde förra året.|Det vore en annan förklaring än regeln.
+-|Att uppdraget i februari kräver fler resor än tidigare uppdrag.|Det kan förklara fler resor, men inte att fler väljer just tåget.
+-|Att medarbetarna får mindre gjort när de arbetar på tåget.|Det skulle snarare få dem att välja bort tåget.
++|Att arbetstiden påverkar vilket färdsätt medarbetarna väljer.|Bryr sig ingen om arbetstiden kan regeln inte ha ändrat valet.
+Q|sv|Vilken ny uppgift skulle göra det osäkert att regeln fick fler att ta tåget?|På ett halvår steg tågets andel
++|Flygbiljetterna mellan städerna blev mycket dyrare i januari.|Då kan priset vara skälet till att fler valde tåget.
+-|Medarbetarna kände till regeln redan när den började gälla.|Det stärker snarare tanken att regeln påverkade dem.
+-|Flera medarbetare hade bett om en sådan regel under flera år.|Det tyder på att regeln var viktig för dem.
+-|Ungefär lika många reser på måndagar som på torsdagar.|Vilken dag de reser säger inget om varför de väljer tåget.
+Q|or|Varför väljer några med små barn fortfarande flyget?|annars kommer hem för sent
+-|De får inte räkna restiden på tåget som arbetstid.|Texten nämner inget undantag från regeln.
+-|De har svårare än andra att arbeta ombord på tåget.|Skälet i texten är när de kommer hem, inte hur de arbetar.
++|De hinner hem tidigare än de skulle göra med tåget.|Tåget tar drygt två timmar längre, och då kommer de hem för sent.
+-|De arbetar med det stora uppdraget som började i februari.|Texten kopplar inte uppdraget till dem som har små barn.
+
+# Den höjda självrisken | Försäkring
+Ett fastighetsbolag höjde för tre år sedan självrisken i sin försäkring från 20 000 till 100 000 kronor per skada. Premien blev då 400 000 kronor lägre om året. Sedan dess har bolaget i snitt haft tre skador om året, och alla har kostat mer än 100 000 kronor att reparera. ¶ Ekonomichefen anser att höjningen har varit en god affär. Hon lägger till att fastighetsskötarna numera kontrollerar rören oftare. ¶ Försäkringsrådgivaren håller med om räkningen men påpekar att tre år är en kort tid. Ett enda år med många skador kan äta upp vinsten. Han föreslår att bolaget lägger undan halva besparingen varje år.
+Q|hu|Vad vill rådgivaren främst säga?|Ett enda år med många skador
+-|Ekonomichefen har räknat fel på vad höjningen har gett bolaget.|Han håller med om räkningen.
+-|Självrisken bör sänkas till samma nivå som för tre år sedan.|Han föreslår att bolaget sparar pengar, inte att självrisken sänks.
++|Höjningen har lönat sig hittills men kan bli dyr ett dåligt år.|Han godtar siffrorna men varnar för ett år med många skador.
+-|Fastighetsskötarna måste kontrollera rören oftare än de gör nu.|Det är ekonomichefen som nämner kontrollerna, och de görs redan oftare.
+Q|fo|Vad följer av siffrorna i texten?|från 20 000 till 100 000 kronor per skada
+-|Tre skador på ett år gör höjningen till en förlust för bolaget.|Tre skador kostar 240 000 kronor mer. Premien är 400 000 lägre.
++|Sex sådana skador på ett år gör höjningen till en förlust.|Varje skada kostar 80 000 kronor mer. Sex blir 480 000, och premien är 400 000 lägre.
+-|Bolaget har haft färre skador per år sedan självrisken höjdes.|Hur många skador bolaget hade tidigare står inte.
+-|Bolaget betalar numera 100 000 kronor om året i självrisk.|Beloppet gäller per skada, och bolaget har i snitt tre om året.
+Q|an|Vad är tanken med att lägga undan halva besparingen?|lägger undan halva besparingen
++|Att pengarna ska räcka till självrisken ett år med många skador.|Rådgivaren varnar för ett sådant år. Då behövs pengar att ta av.
+-|Att pengarna ska användas till en högre premie för försäkringen.|Premien har blivit lägre, och rådgivaren föreslår ingen ändring av den.
+-|Att fastighetsskötarna ska få betalt för att kontrollera rören.|Rådgivaren kopplar inte pengarna till kontrollerna.
+-|Att bolaget ska kunna klara sig utan försäkring efter tre år.|Rådgivaren föreslår inte att försäkringen ska sägas upp.
+Q|sv|Vad skulle göra affären sämre även om skadorna är lika många?|Premien blev då 400 000 kronor lägre om året
+-|Varje skada blir dubbelt så dyr att reparera som i dag.|Bolaget betalar högst 100 000 kronor per skada, vad den än kostar.
+-|Fastighetsskötarna upptäcker skadorna snabbare än de gör nu.|Det kan snarare göra skadorna billigare.
+-|Bolaget lägger undan hela besparingen i stället för halva.|Pengarna finns kvar hos bolaget, så affären blir varken bättre eller sämre.
++|Premien stiger till nästan samma belopp som före höjningen.|Vinsten kommer från den lägre premien. Stiger premien igen försvinner den.
+
+# De tomma stolarna | Evenemang
+En kostnadsfri branschkonferens hade förra året 500 anmälda, men bara 310 kom. Maten till de andra fick kastas. I år fick alla betala 200 kronor vid anmälan och få tillbaka pengarna när de kom dit. Då anmälde sig 380 personer, och 350 kom. ¶ Arrangören säger att avgiften får folk att tänka efter innan de anmäler sig. Avgifterna från de 30 som uteblev gav 6 000 kronor. Det var mindre än vad arbetet med återbetalningarna kostade. ¶ I en enkät svarade några studenter att de inte hade anmält sig, eftersom de inte kunde ligga ute med pengar. Nästa år ska studenter slippa avgiften.
+Q|hu|Vad ville arrangören uppnå med avgiften?|tänka efter innan de anmäler sig
++|Att de som anmäler sig också ska komma till konferensen.|Förra året uteblev många. Avgiften ska få folk att tänka efter först.
+-|Att konferensen ska få pengar till bättre mat åt deltagarna.|Pengarna betalades tillbaka till alla som kom.
+-|Att fler personer ska anmäla sig än som gjorde det förra året.|Avgiften fick färre att anmäla sig, och målet var att de skulle tänka efter.
+-|Att studenter ska lämna plats åt dem som arbetar i branschen.|Tvärtom ska studenter slippa avgiften nästa år.
+Q|fo|Vilken slutsats följer av texten?|mindre än vad arbetet med återbetalningarna kostade
+-|Färre personer kom till årets konferens än till den förra.|350 kom i år och 310 förra året.
+-|De 30 som uteblev i år var studenter som saknade pengar.|Studenterna i enkäten hade inte ens anmält sig.
++|Avgiften i sig gav inte arrangören några pengar över.|Arbetet med återbetalningarna kostade mer än de 6 000 kronor som blev kvar.
+-|Arrangören fick kasta lika mycket mat i år som förra året.|Mängden mat i år nämns inte, men bara 30 uteblev mot 190 förra året.
+Q|sv|Vilken ny uppgift skulle göra det osäkert att avgiften gav bättre närvaro?|men bara 310 kom
+-|De som kom i år fick tillbaka sina pengar inom en vecka.|Hur snabbt pengarna kom förklarar inte varför fler dök upp.
++|Ett snöoväder stoppade tågen under förra årets konferens.|Då kan vädret vara skälet till att så många uteblev det året.
+-|Avgiften nämndes redan i inbjudan till årets konferens.|Det var nödvändigt för att den skulle påverka någon.
+-|Årets deltagare var i genomsnitt lika gamla som förra årets.|Då är grupperna mer lika, och det gör inte slutsatsen svagare.
+Q|me|Vad behöver arrangören främst följa upp nästa år?|Nästa år ska studenter slippa avgiften
+-|Hur mycket studenterna betalar för resan till konferensen.|Avgiften är det som ändras, inte kostnaden för resan.
+-|Vilka utbildningar studenterna på konferensen läser.|Det visar inte om det fungerar att ta bort avgiften.
+-|Hur många studenter som svarar på nästa års enkät.|Antalet svar visar inte om studenterna kommer till konferensen.
++|Hur stor del av de anmälda studenterna som inte kommer.|Utan avgift kan problemet med tomma stolar komma tillbaka för den gruppen.
+
+# Fem minuter per samtal | Kundtjänst
+På en kundtjänst skulle varje samtal vara avslutat inom sex minuter. Samtalen tog i snitt fem minuter, så målet såg ut att fungera. Men en genomgång visade att varannan kund ringde igen om samma sak inom en vecka. ¶ I höstas togs målet bort i en av de två grupperna. Där tar samtalen nu i snitt sex minuter, och var fjärde kund ringer igen. I den andra gruppen är siffrorna desamma som förut. ¶ Gruppchefen säger att det gamla målet mätte fel sak. Hon lägger till att handläggarna sitter lika länge i telefon i båda grupperna, men att fler kunder slipper berätta om sitt ärende två gånger.
+Q|hu|Vad menar gruppchefen med att målet mätte fel sak?|det gamla målet mätte fel sak
+-|Systemet räknade fel på hur många minuter samtalen tog.|Ingen i texten ifrågasätter tiderna.
++|Ett samtal kan vara kort utan att kunden har fått hjälp.|Samtalen höll tiden, men varannan kund måste ringa igen.
+-|Handläggarna borde ha haft mer än ett mål för sina samtal.|Hon säger inget om hur många mål som behövs.
+-|Målet gällde bara den ena av de två grupperna på kundtjänst.|Målet gällde från början varje samtal på kundtjänsten.
+Q|fo|Vilken slutsats följer av texten?|var fjärde kund ringer igen
+-|Kunder i gruppen med tidsmål väntar längre på att få svar.|Texten säger inget om hur länge kunderna väntar.
+-|Handläggare utan tidsmål har mindre tid mellan samtalen.|Handläggarna sitter lika länge i telefon i båda grupperna.
+-|Gruppen med tidsmål har fått fler kunder som ringer igen.|Där är siffrorna desamma som förut.
++|I gruppen utan mål har andelen som ringer igen halverats.|Den gick från varannan kund till var fjärde.
+Q|an|Varför är det bra att en av grupperna behöll målet?|I den andra gruppen är siffrorna desamma
+-|Då kan kunderna välja vilken av grupperna de vill ringa.|Texten säger inte att kunderna kan välja grupp.
+-|Då behöver kundtjänsten inte anställa fler handläggare.|Målet ändrar inte hur många som behövs. Tiden i telefon är densamma.
++|Då syns det om något annat än målet påverkade alla kunder.|Hade annat spelat in borde siffrorna ha ändrats även i den gruppen.
+-|Då kan den grupp som har kortast samtal få en belöning.|Någon belöning nämns inte, och korta samtal visade sig vara ett dåligt mått.
+Q|sv|Vad skulle göra jämförelsen mellan grupperna mindre rättvis?|togs målet bort i en av de två grupperna
++|Gruppen utan mål har fått de enklaste ärendena sedan i höstas.|Då kan ärendena vara skälet till att färre ringer igen.
+-|Båda grupperna har lika många handläggare och samma öppettider.|Det gör grupperna mer lika och jämförelsen mer rättvis.
+-|Kunderna vet inte vilken av de två grupperna som svarar.|Då kan kunderna inte själva påverka resultatet, och det är en fördel.
+-|Handläggarna i båda grupperna har fått samma utbildning.|Lika utbildning gör det lättare att jämföra grupperna.
+
+# Tolv frågor i stället för sextio | Undersökning
+Ett bostadsbolag skickar varje år en enkät till alla sina hyresgäster. Förra året hade den 60 frågor, och 22 procent svarade. I år ställde bolaget 12 frågor, och 48 procent svarade. ¶ Samtidigt sjönk andelen nöjda från 81 till 74 procent. Styrelsen blev orolig och undrade vad bolaget hade gjort för fel. Analytikern svarade att det inte är säkert att något har blivit sämre. De som orkar med 60 frågor kan vara andra personer än de som svarar på 12, och de kan tycka annorlunda. ¶ Frågan om hur nöjd man är löd likadant båda åren. Analytikern råder styrelsen att skicka ut samma korta enkät nästa år och jämföra då.
+Q|hu|Vad vill analytikern få styrelsen att förstå?|kan vara andra personer än de som svarar på 12
+-|Hyresgästerna har blivit mindre nöjda på grund av enkäten.|Analytikern säger att det inte är säkert att någon har blivit mindre nöjd.
+-|Frågan om hur nöjd man är borde ha ställts på ett annat sätt.|Frågan löd likadant båda åren, och hon föreslår ingen ändring.
+-|En lång enkät ger säkrare svar än en kort enkät gör.|Hon råder styrelsen att använda den korta enkäten igen.
++|Siffrorna kan ha ändrats för att andra personer har svarat.|Den korta enkäten kan ha nått hyresgäster som inte svarade förra året.
+Q|fo|Vilken slutsats följer av texten?|I år ställde bolaget 12 frågor, och 48 procent svarade
++|Mer än hälften av hyresgästerna avstod från att svara i år.|48 procent svarade. Då är det 52 procent som inte gjorde det.
+-|De flesta av bolagets hyresgäster är nöjda med bolaget.|74 procent av dem som svarade är nöjda. Vad de andra tycker är okänt.
+-|Hyresgäster som svarar på långa enkäter är sällan nöjda.|Förra året, med den långa enkäten, var 81 procent av dem som svarade nöjda.
+-|Hyresgästerna tyckte att årets frågor var lättare att förstå.|Fler svarade, men vad de tyckte om frågorna står inte.
+Q|or|Varför vill analytikern att nästa års enkät är likadan?|skicka ut samma korta enkät nästa år
+-|För att hyresgästerna ska minnas vad de svarade förra gången.|Texten säger inget om att de ska minnas sina svar.
++|För att enkätens längd då inte kan förklara en skillnad.|Är enkäten likadan båda åren går siffrorna lättare att jämföra.
+-|För att andelen nöjda då säkert blir högre än den är i år.|Hon lovar inget om resultatet, bara en bättre jämförelse.
+-|För att bolaget ska slippa kostnaden för att göra en ny enkät.|Kostnaden nämns inte i texten.
+Q|sv|Vad skulle tala för att hyresgästerna verkligen har blivit mindre nöjda?|sjönk andelen nöjda från 81 till 74 procent
+-|De som svarade först i år var lika nöjda som de som svarade sist.|Det jämför svaren i år med varandra, inte med förra året.
+-|Årets enkät skickades ut i samma månad som förra årets enkät.|Det utesluter att årstiden spelade in men visar inte vilka som svarade.
++|De som svarade båda åren är mindre nöjda i år än förra året.|Då är det samma personer som jämförs, och de har ändrat sig.
+-|Många skrev att de var glada över att enkäten hade blivit kortare.|Det handlar om enkäten, inte om vad de tycker om bolaget.
+
+# Ett år eller tre | Avtal
+Ett redovisningsföretag skulle förnya avtalet för sitt lönesystem. Ett avtal på tre år kostade 90 000 kronor om året. Ett avtal på ett år kostade 110 000. Ekonomichefen ville välja det billigare. ¶ It-chefen invände att systemet inte fungerar ihop med den nya tidrapporten, som ska börja användas nästa höst. Leverantören har sagt att det ska lösas men inte när. ”Vi betalar 20 000 kronor för att kunna byta”, sade hon om det dyrare avtalet. ¶ Företaget valde avtalet på ett år. It-chefen har nu börjat titta på två andra system. Är problemet löst före nästa höst tänker hon ändå föreslå att företaget stannar kvar i tre år.
+Q|hu|Vad menar it-chefen med det hon säger om de 20 000 kronorna?|Vi betalar 20 000 kronor för att kunna byta
+-|Det kostar 20 000 kronor att flytta till ett annat lönesystem.|Beloppet är skillnaden i pris mellan de två avtalen.
+-|Leverantören har höjt priset med 20 000 sedan förra avtalet.|Vad det förra avtalet kostade står inte.
++|Friheten att kunna lämna systemet är värd det högre priset.|Det korta avtalet kostar mer, men företaget kan byta efter ett år.
+-|Avtalet på tre år blir i själva verket det dyrare av de två.|Det långa avtalet är billigare per år. Det säger hon inte emot.
+Q|fo|Vilken slutsats följer av texten?|Är problemet löst före nästa höst
+-|Företaget har bestämt sig för att byta lönesystem nästa höst.|It-chefen tittar på andra system, men inget är bestämt.
+-|De två andra systemen fungerar ihop med den nya tidrapporten.|It-chefen har börjat titta på dem. Vad hon har kommit fram till står inte.
+-|Ekonomichefen anser numera att avtalet på ett år var bäst.|Texten säger inte om ekonomichefen har ändrat sig.
++|It-chefen kan tänka sig att behålla dagens lönesystem.|Löses problemet i tid vill hon stanna kvar i tre år.
+Q|an|Vad tar it-chefen för givet i sin invändning?|inte fungerar ihop med den nya tidrapporten
++|Att lönesystemet och tidrapporten behöver fungera ihop.|Annars vore det inget skäl att kunna byta lönesystem.
+-|Att den nya tidrapporten kommer att bli försenad.|Hon räknar med att den börjar användas nästa höst.
+-|Att leverantören tänker sluta sälja lönesystemet.|Leverantören säger tvärtom att problemet ska lösas.
+-|Att inget annat lönesystem klarar den nya tidrapporten.|Då skulle det inte vara någon mening med att kunna byta.
+Q|sv|Vilken ny uppgift skulle ha talat för avtalet på tre år?|Leverantören har sagt att det ska lösas men inte när
+-|Två andra system fungerar redan ihop med tidrapporten.|Det talar för att kunna byta, alltså för det korta avtalet.
++|Leverantören lovar skriftligt att lösa problemet till våren.|Då försvinner it-chefens skäl, och det långa avtalet är billigare.
+-|Flera medarbetare tycker att lönesystemet är svårt att använda.|Det är ett skäl att byta system, inte att stanna i tre år.
+-|Tidrapporten ska börja användas tidigare än det var tänkt.|Då blir det ännu mer bråttom, och skälet att kunna byta blir starkare.
+
+# Inköpen i december | Inköp
+På ett företag fick den avdelning som inte använde hela sin budget en mindre budget nästa år. Varje december steg inköpen kraftigt. I flera förråd fanns skärmar och möbler som ingen hade packat upp. ¶ För två år sedan ändrades regeln. Nu får avdelningen ta med sig hälften av det som blir över till nästa år, och budgeten minskas inte. Inköpen i december har sjunkit med 40 procent. Under årets andra månader är de oförändrade. ¶ Ekonomichefen säger att många av köpen i december inte behövdes. Ingen avdelning har klagat på att något saknas. Produktionschefen vill att avdelningarna ska få behålla hela beloppet, men det har ekonomichefen sagt nej till.
+Q|or|Varför köpte avdelningarna mycket i december före ändringen?|en mindre budget nästa år
+-|Varorna var billigare i december än under resten av året.|Texten säger inget om priserna.
++|De ville inte få mindre pengar att använda året därpå.|Pengar som blev över ledde till en mindre budget.
+-|De fick veta först i december hur stor budgeten var.|Texten säger inget om när avdelningarna fick veta sin budget.
+-|Förråden var nästan tomma i slutet av varje år.|I förråden fanns varor som ingen hade packat upp.
+Q|fo|Vilken slutsats följer av texten?|Under årets andra månader är de oförändrade
+-|Inköpen har flyttats från december till andra månader på året.|Då skulle inköpen ha ökat de andra månaderna, och det har de inte.
+-|Avdelningarna har fått större budgetar än de hade före ändringen.|Budgeten minskas inte längre, men att den har höjts står inte.
++|Företaget köper in mindre på ett helt år än före ändringen.|Inköpen är lägre i december och oförändrade under resten av året.
+-|Hälften av avdelningarna tar med sig pengar till nästa år.|Hälften gäller pengarna som blir över, inte antalet avdelningar.
+Q|sv|Vilken av uppgifterna stöder bäst det ekonomichefen säger om köpen?|Ingen avdelning har klagat på att något saknas
+-|Produktionschefen vill att avdelningarna ska få behålla hela beloppet.|Det är en åsikt om regeln och säger inget om vad som behövdes.
+-|Regeln om avdelningarnas budget ändrades för två år sedan.|Tidpunkten visar inte om köpen behövdes.
+-|Avdelningarna får numera behålla hälften av det som blir över.|Det beskriver den nya regeln, inte om de tidigare köpen behövdes.
++|Avdelningarna klarar sig utan klagomål fast de köper mindre.|Hade varorna behövts borde någon ha saknat dem.
+Q|me|Vilken uppgift saknas för att förstå oenigheten mellan cheferna?|det har ekonomichefen sagt nej till
++|Vilket skäl ekonomichefen har för att säga nej till förslaget.|Texten säger att svaret blev nej, men inte varför.
+-|Hur stor del av pengarna som avdelningarna får behålla i dag.|Det står i texten. De får behålla hälften.
+-|Hur mycket inköpen i december har sjunkit sedan ändringen.|Det står i texten. De har sjunkit med 40 procent.
+-|Vad produktionschefen vill ändra i den regel som gäller nu.|Det står i texten. Avdelningarna ska få behålla hela beloppet.
+
+# Växeln som stängdes | Telefoni
+En grossist stängde i mars sin telefonväxel. Kunderna ringer nu direkt till sin säljare, och efter sex signaler går samtalet vidare till en kollega. Säljchefen lovade att kunderna skulle få svar snabbare. Så blev det: väntetiden har sjunkit från 70 till 25 sekunder. ¶ Säljarna berättar att de blir avbrutna oftare. Fyra av tio samtal gäller fakturor och leveranser, och sådana frågor kan de inte svara på. Växeln kopplade förut de samtalen till rätt avdelning. ¶ Säljchefen föreslår nu ett eget nummer för fakturor och leveranser. En säljare tvivlar på att kunderna kommer att använda det, eftersom de redan har säljarens nummer sparat i sin telefon.
+Q|hu|Vilken mening sammanfattar texten bäst?|sådana frågor kan de inte svara på
+-|Säljchefens löfte om snabbare svar till kunderna hölls inte.|Väntetiden sjönk från 70 till 25 sekunder, så löftet hölls.
+-|Säljarna har fått igenom att växeln ska öppnas igen.|Ingen i texten föreslår att växeln ska öppnas.
+-|Kunderna är missnöjda med att behöva ringa till sin säljare.|Texten berättar vad säljarna tycker, inte vad kunderna tycker.
++|Kunderna får svar snabbare, men deras samtal hamnar ofta fel.|Väntetiden är kortare, men fyra av tio samtal hamnar fel.
+Q|fo|Vilken slutsats följer av texten?|kopplade förut de samtalen till rätt avdelning
++|Säljarna fick färre frågor om fakturor när växeln fanns.|Då kopplades de samtalen till rätt avdelning. Nu hamnar de hos säljarna.
+-|Kunderna ringer oftare om fakturor nu än när växeln fanns.|Hur många sådana samtal som kom förut står inte.
+-|De flesta samtal går vidare till en kollega som svarar i stället.|Texten säger vad som händer efter sex signaler, inte hur ofta det händer.
+-|Kunderna får numera hjälp med sin fråga på 25 sekunder.|25 sekunder är väntetiden innan någon svarar.
+Q|an|Vad måste stämma för att det nya numret ska hjälpa säljarna?|ett eget nummer för fakturor och leveranser
+-|Att kunderna slutar spara säljarens nummer i sin telefon.|De kan ha båda numren sparade, om de använder rätt nummer.
++|Att kunderna väljer nummer efter vad deras fråga gäller.|Annars fortsätter frågorna om fakturor att komma till säljarna.
+-|Att säljarna lär sig att svara på frågor om fakturor.|Tanken är att de frågorna ska gå till någon annan.
+-|Att väntetiden hos säljarna blir kortare än 25 sekunder.|Säljarnas problem är samtal som hamnar fel, inte väntetiden.
+Q|sv|Vilken ny uppgift skulle bäst bemöta säljarens tvivel?|tvivlar på att kunderna kommer att använda det
+-|Säljarna tycker att det nya numret är lätt att komma ihåg.|Det är kunderna som ska använda numret, inte säljarna.
+-|Avdelningen för fakturor har tid att ta emot fler samtal.|Det hjälper bara om kunderna ringer dit.
++|Kunderna på ett provkontor bytte snabbt till ett sådant nummer.|Det visar att kunder kan ändra vana, och det var det säljaren tvivlade på.
+-|Andra grossister har också stängt sin växel under året.|Det säger inget om vilket nummer kunderna ringer.

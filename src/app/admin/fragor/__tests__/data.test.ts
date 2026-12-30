@@ -18,7 +18,7 @@ describe('admin Frågor', () => {
     for (const k of TEST_KINDS) expect(reg.some((r) => r.test_kind === k), k).toBe(true)
     // Banken växer per omgång (v5: 394 med pensionerade); golvet är den första bankens 80.
     expect(reg.filter((r) => r.test_kind === 'deduktiv').length).toBeGreaterThanOrEqual(80)
-    expect(reg.some((r) => r.test_kind === 'verbal' && r.id === 'va-17-fyradagarsvecka:0')).toBe(true)
+    expect(reg.some((r) => r.test_kind === 'verbal' && r.id === 'vb-g-01:0')).toBe(true)
     expect(kindForId('dd-e-d3-05')).toBe('deduktiv')
     expect(kindForId('fs-g-vrid-01')).toBe('figurserie')
   })
@@ -62,19 +62,19 @@ describe('admin Frågor', () => {
     const reg = register()
     const vy = aggregeraUnderlag([
       { user_id: 'a', test_type: 'verbal-resonemang', completed_at: '2026-10-12T08:00:00Z', answers: [
-        { passageId: 'va-17-fyradagarsvecka', statementIndex: 0, answer: 'true', isCorrect: true, timeSpent: 10 },
-        { passageId: 'va-17-fyradagarsvecka', statementIndex: 1, answer: null, timeSpent: 5 },
+        { passageId: 'vb-g-01', statementIndex: 0, answer: 'true', isCorrect: true, timeSpent: 10 },
+        { passageId: 'vb-g-01', statementIndex: 1, answer: null, timeSpent: 5 },
       ] },
       { user_id: 'b', test_type: 'verbal-resonemang-prov', completed_at: '2026-10-12T09:00:00Z', answers: [
-        { passageId: 'va-17-fyradagarsvecka', statementIndex: 0, answer: 'false', isCorrect: false, timeSpent: 20 },
+        { passageId: 'vb-g-01', statementIndex: 0, answer: 'false', isCorrect: false, timeSpent: 20 },
       ] },
       { user_id: 'a', test_type: 'numerical-reasoning', completed_at: '2026-10-12T10:00:00Z', answers: [
         { passageId: 'num-p01', questionId: 'num-p01-q01', selectedAnswerId: 'a', isCorrect: true, timeSpent: 30 },
       ] },
       { user_id: 'c', test_type: 'matrislogik', completed_at: '2026-10-12T10:00:00Z', answers: [{ q_id: 'v7g-x' }] },
     ])
-    expect(vy.get('va-17-fyradagarsvecka:0')).toEqual({ svar: 2, konton: 2, ratt: 1, p: 0.5, tid_median_s: 15 })
-    expect(vy.has('va-17-fyradagarsvecka:1')).toBe(false)
+    expect(vy.get('vb-g-01:0')).toEqual({ svar: 2, konton: 2, ratt: 1, p: 0.5, tid_median_s: 15 })
+    expect(vy.has('vb-g-01:1')).toBe(false)
     expect(vy.get('num-p01-q01')).toMatchObject({ svar: 1, konton: 1, ratt: 1, p: 1 })
     expect(vy.size).toBe(2)
     for (const id of vy.keys()) expect(reg.some((r) => r.id === id), id).toBe(true)

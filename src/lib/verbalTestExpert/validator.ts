@@ -5,10 +5,12 @@
 import type { TestAnswer, QuestionType, Passage } from '@/lib/numericalTest/types';
 import questionBank from './questionBank.json';
 import parti03 from './underlagParti03.json';
+import { EXPERT5 } from '@/lib/verbalV5/bank';
 
 const frysta = questionBank as unknown as Passage[];
 // Rättningen hittar alla underlag, oavsett sessionens underlagsversion.
-const passages = [...frysta, ...(parti03 as unknown as Passage[])];
+const fore5 = [...frysta, ...(parti03 as unknown as Passage[])];
+const passages = [...fore5, ...(EXPERT5 as unknown as Passage[])];
 
 export function validateAnswer(
   passageId: string,
@@ -61,7 +63,8 @@ export function getScoreByType(answers: TestAnswer[]) {
 }
 
 /** Urvalets pool: version 1 och 2 de frysta underlagen, version 3 plus parti 03 (src/lib/tester/underlagVersion.ts). */
-export function getAllPassages(version: 1 | 2 | 3 | 4 = 1): Passage[] {
+export function getAllPassages(version: 1 | 2 | 3 | 4 | 5 = 1): Passage[] {
   // Version 4 ändrar bara grund och avancerad; expert är som version 3.
-  return version >= 3 ? passages : frysta;
+  if (version === 5) return EXPERT5 as unknown as Passage[];
+  return version >= 3 ? fore5 : frysta;
 }

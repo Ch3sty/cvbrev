@@ -30,9 +30,9 @@ describe('nivån', () => {
 describe('urvalet och karensen', () => {
   const pool = passPool('verbal', 'grund')
 
-  it('pools i version 4: 44 texter grund, 48 avancerad (parti 04), 36 underlag per nivå i numeriskt', () => {
-    expect(pool.length).toBe(44)
-    expect(passPool('verbal', 'avancerad').length).toBe(48)
+  it('pools i version 5: 75 texter grund, 75 avancerad, 36 underlag per nivå i numeriskt', () => {
+    expect(pool.length).toBe(75)
+    expect(passPool('verbal', 'avancerad').length).toBe(75)
     expect(passPool('numerisk', 'grund').length).toBe(36)
     expect(passPool('numerisk', 'avancerad').length).toBe(36)
   })

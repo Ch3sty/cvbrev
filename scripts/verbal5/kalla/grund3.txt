@@ -1,0 +1,125 @@
+# Klippning utan tid | Frisör
+Frisörsalongen vid stationen tar emot kunder utan bokning på tisdagar och torsdagar. Övriga dagar måste man boka tid. Den som kommer utan tid skriver sitt namn på en tavla och blir klippt i turordning. Hårfärgning görs bara efter bokning, eftersom den tar minst två timmar. ¶ En klippning kostar 390 kronor, och pensionärer betalar 90 kronor mindre. Den som har bokat men inte kommer får betala halva priset. Salongen har fyra frisörer. Två av dem började i höstas, när den andra salongen i samma hus stängde.
+S|tv|En pensionär betalar [300 kronor] för en klippning på salongen.|pensionärer betalar 90 kronor mindre|Priset är 390 kronor. Med 90 kronor mindre blir det 300.
+F|vi|Den som kommer [en fredag utan att ha bokat] får stå på tur.|Övriga dagar måste man boka tid|Utan bokning går det bara på tisdagar och torsdagar.
+S|or|Hårfärgning måste bokas eftersom [den tar lång tid].|eftersom den tar minst två timmar|Texten anger själv orsaken: färgningen tar minst två timmar.
+G|gr|De två nya frisörerna arbetade tidigare [på salongen som stängde].|när den andra salongen i samma hus stängde|De började när den andra salongen stängde, men texten säger inte var de arbetade förut.
+
+# Hunddagiset vid ån | Djur
+Hunddagiset har öppet måndag till fredag mellan klockan 7 och 18. Varje ny hund får komma på ett gratis provbesök, och därefter bestämmer personalen om den får en plats. Hundarna delas in i två grupper, en för små och en för stora. ¶ Ägaren tar med foder och en filt. Båda grupperna går ut tre gånger om dagen, och den längsta promenaden är klockan 11. Just nu går 22 hundar på dagiset, och 14 av dem är i gruppen för små. En hund som är sjuk måste stanna hemma.
+F|kv|De flesta hundarna på dagiset är [i gruppen för stora].|14 av dem är i gruppen för små|14 av 22 är små. Då är bara åtta i gruppen för stora.
+G|or|Hundarna delas in efter storlek eftersom [de små blir rädda].|en för små och en för stora|Texten säger hur hundarna delas in, men inte varför.
+F|om|Ägaren får [betala för provbesöket] på dagiset.|ett gratis provbesök|Provbesöket är gratis.
+S|om|Alla hundar på dagiset kommer ut [flera gånger om dagen].|går ut tre gånger om dagen|Tre gånger är flera gånger, och det gäller båda grupperna.
+
+# Körlektioner på kvällen | Trafikskola
+Trafikskolan har börjat med körlektioner på kvällen. De ges måndag till torsdag fram till klockan 20 och kostar lika mycket som lektionerna på dagen. En lektion är 40 minuter, och det går bra att boka två i rad. ¶ Avbokning ska göras senast dagen före, annars får eleven betala för lektionen. Skolan har sex lärare, och tre av dem arbetar på kvällen. Bilarna har automatväxel utom en, som växlas för hand. Under hösten bokades 410 kvällslektioner, och till våren köper skolan en bil till.
+G|gr|De flesta kvällslektioner bokas av [elever som har ett arbete].|bokades 410 kvällslektioner|Texten säger hur många lektioner som bokades, men inte vilka som bokade dem.
+S|vi|En elev som avbokar samma dag [får betala ändå].|annars får eleven betala för lektionen|Gränsen är dagen före. Samma dag är för sent, och då betalar eleven.
+G|ti|Bilen som skolan köper till våren [har automatväxel].|till våren köper skolan en bil till|Skolan har båda sorterna. Vilken sort den nya bilen är får vi inte veta.
+F|om|En lektion på kvällen är [dyrare än en på dagen].|kostar lika mycket som lektionerna på dagen|Priset är detsamma på kvällen och på dagen.
+
+# Städhjälp i hemmet | Service
+Städfirman kommer hem till kunden varje vecka, varannan vecka eller en gång i månaden. Samma person städar varje gång, utom vid sjukdom och semester. Kunden står för dammsugare och mopp, medan städaren har med sig trasor och rengöringsmedel. ¶ Priset bestäms av hur stor bostaden är. Fönsterputs ingår inte, men går att beställa till. Den som är missnöjd hör av sig inom två dagar, och då städar firman om utan extra kostnad. Firman har 140 kunder, och 90 av dem har städning varannan vecka.
+S|or|Två kunder kan få olika pris [på grund av bostadens storlek].|Priset bestäms av hur stor bostaden är|Eftersom storleken avgör priset kan det skilja mellan två bostäder.
+F|gr|Städaren [tar med sig dammsugaren] till kunden.|Kunden står för dammsugare och mopp|Dammsugaren är kundens. Städaren har med sig trasor och rengöringsmedel.
+G|ov|Kunden får [själv välja vilken person] som ska städa.|Samma person städar varje gång|Det är samma person varje gång, men texten säger inte vem som väljer.
+S|kv|De flesta av firmans kunder får städat [varannan vecka].|90 av dem har städning varannan vecka|90 av 140 är mer än hälften.
+
+# Loppis på fotbollsplanen | Förening
+Fotbollsklubben ordnar loppis på sin plan den sista lördagen i maj. Det kostar 150 kronor att hyra ett bord, och alla pengar från borden går till nya fotbollsmål. Klubben har 60 bord, och i fjol hyrdes samtliga ut. Säljarna får ställa i ordning från klockan 8, och besökarna släpps in klockan 10. ¶ Om det regnar flyttas loppisen till sporthallen bredvid. Den som säljer tar själv hand om det som inte blir sålt, och planen ska vara tom klockan 16. I fjol kom 900 besökare.
+F|vi|Loppisen blir [inställd om det regnar] den dagen.|Om det regnar flyttas loppisen till sporthallen|Vid regn hålls loppisen i sporthallen i stället.
+S|tv|Säljarna har [två timmar på sig] innan besökarna släpps in.|från klockan 8, och besökarna släpps in klockan 10|Mellan klockan 8 och 10 är det två timmar.
+F|or|Klubben hyr ut borden för att [betala en träningsresa].|alla pengar från borden går till nya fotbollsmål|Alla pengar från borden går till målen, så inget går till en resa.
+G|ti|Alla 60 bord till årets loppis [är redan uthyrda].|i fjol hyrdes samtliga ut|Det var så i fjol. Hur det ser ut i år säger texten inte.
+
+# Matvagnen lämnar hamnen | Mat
+Matvagnen har stått vid hamnen i tre år. Från och med mars står den i stället vid sjukhuset måndag till onsdag och i industriområdet torsdag och fredag. Öppettiden är som förut klockan 11 till 14. ¶ Menyn har fem rätter, och två av dem är vegetariska. Gästerna kan beställa i förväg på telefon och slipper då stå i kö. Vagnen tar emot kort men inte kontanter. På helgerna hyrs den ut till fester. En karta över de nya platserna finns på vagnens webbplats.
+G|or|Vagnen lämnar hamnen på grund av [för få gäster].|har stått vid hamnen i tre år|Texten säger att vagnen flyttar, men inte varför.
+F|ti|Vagnen får [nya öppettider] när den byter plats.|Öppettiden är som förut klockan 11 till 14|Bara platsen är ny. Vagnen har öppet samma tider som förut.
+S|kv|Mer än hälften av rätterna på menyn [är inte vegetariska].|två av dem är vegetariska|Två av fem är vegetariska. De andra tre är det inte.
+G|ov|I industriområdet blir det [längre kö än vid sjukhuset].|slipper då stå i kö|Texten säger hur man slipper kön, men inte var den är längst.
+
+# Kanoter vid badplatsen | Turism
+Vid badplatsen kan besökare hyra kanoter från maj till september. En kanot har plats för två vuxna och ett barn. Hyran är 100 kronor i timmen eller 400 kronor för en hel dag, och flytvästar ingår. Barn under femton år får bara paddla tillsammans med en vuxen. ¶ När det blåser hårt håller uthyrningen stängt, och då får de som redan har betalat sina pengar tillbaka. I somras var det stängt fyra dagar för att det blåste. Uthyrningen har tolv kanoter och köper två nya till nästa säsong.
+S|tv|För den som paddlar sex timmar är [dagshyran billigast].|100 kronor i timmen eller 400 kronor för en hel dag|Sex timmar kostar 600 kronor med timpris. En hel dag kostar 400.
+F|om|Den som hyr kanot måste [ta med en egen flytväst].|flytvästar ingår|Flytvästen ingår när man hyr en kanot.
+S|or|I somras kunde ingen hyra kanot under fyra dagar [på grund av vinden].|stängt fyra dagar för att det blåste|Uthyrningen höll stängt de dagarna, och skälet var att det blåste.
+G|gr|De två nya kanoterna [rymmer fler personer] än de gamla.|köper två nya till nästa säsong|Vi får veta att två kanoter köps in, men inte hur stora de är.
+
+# Kläder som sys om | Hantverk
+Skrädderiet vid torget lagar och syr om kläder. En lös knapp sys fast medan kunden väntar, men större jobb tar upp till två veckor. Kunden får ett pris innan arbetet börjar och betalar när plagget hämtas. ¶ Ett plagg som ingen har hämtat efter tre månader skänks bort, men före det ringer skräddaren till kunden. Många frågar om skrädderiet lagar skinn. Det gör det inte, eftersom skinn kräver en annan maskin. Flest kunder kommer på våren, och då är det två skräddare som arbetar i stället för en.
+F|or|Skrädderiet lagar inte skinn eftersom [ingen frågar efter det].|Många frågar om skrädderiet lagar skinn|Många frågar. Skälet är i stället att skinn kräver en annan maskin.
+S|vi|Skräddaren hör av sig [innan ett plagg skänks bort].|men före det ringer skräddaren till kunden|Skräddaren ringer först. Därefter skänks plagget bort.
+G|gr|På våren lämnar kunderna in [mest jackor].|Flest kunder kommer på våren|Texten säger när flest kunder kommer, men inte vad de lämnar in.
+F|ti|Kunden betalar [redan när plagget lämnas in].|betalar när plagget hämtas|Priset bestäms i förväg, men betalningen görs vid hämtningen.
+
+# Lånebil hos verkstaden | Bil
+Bilverkstaden har skaffat tre lånebilar. Kunden får låna en av dem gratis medan den egna bilen är på service, men betalar själv för bränslet. Lånebilen ska bokas samtidigt som servicen. ¶ En vanlig service blir klar samma dag. Om någon del behöver bytas ringer verkstaden och berättar vad det kostar, och ingenting byts utan att kunden har sagt ja. Däckbyten görs utan bokning på lördagar. Verkstaden har sju mekaniker och tar emot omkring 30 bilar i veckan för service.
+G|ov|Kunderna är [nöjdare med verkstaden] sedan lånebilarna kom.|har skaffat tre lånebilar|Lånebilarna är nya, men texten säger inget om vad kunderna tycker.
+S|om|Alla byten av delar [måste godkännas av kunden] först.|ingenting byts utan att kunden har sagt ja|Verkstaden ringer och väntar på kundens ja innan någon del byts.
+F|vi|Bränslet till lånebilen [betalas av verkstaden].|betalar själv för bränslet|Bilen är gratis att låna, men bränslet betalar kunden.
+G|kv|Alla tre lånebilarna är [utlånade varje dag] verkstaden har öppet.|omkring 30 bilar i veckan för service|Vi vet hur många bilar som kommer på service, men inte hur många kunder som lånar bil.
+
+# Nybörjarvecka på gymmet | Träning
+Gymmet har en nybörjarvecka i januari och en i augusti. Den som är ny får då träna gratis i sju dagar och får hjälp av en instruktör vid det första besöket. Instruktören visar maskinerna och skriver ett enkelt program. ¶ Den som vill fortsätta köper antingen ett årskort för 3 600 kronor eller ett månadskort för 400 kronor. I augusti kom 85 nybörjare, och 40 av dem köpte sedan ett kort. Bastun är stängd fram till mars, eftersom golvet byts. Gymmet har öppet från klockan 5 varje dag.
+S|tv|Tolv månadskort blir [dyrare än ett årskort].|årskort för 3 600 kronor eller ett månadskort för 400 kronor|Tolv månadskort kostar 4 800 kronor. Årskortet kostar 3 600.
+F|kv|De flesta som var nybörjare i augusti [köpte ett kort].|40 av dem köpte sedan ett kort|40 av 85 är mindre än hälften.
+G|gr|De flesta kort som nybörjarna köpte var [månadskort].|köper antingen ett årskort|Texten säger vilka kort som finns, men inte vilket som var vanligast.
+S|or|Bastun är stängd [på grund av ett golvbyte].|eftersom golvet byts|Texten anger själv orsaken: golvet byts.
+
+# Bio med barnvagn | Kultur
+Varje onsdag klockan 11 visar biografen film för föräldrar med små barn. Ljudet är lägre än vanligt, och lamporna är tända på halv styrka. Barnvagnen får stå bredvid förälderns plats eller i foajén. Barnet går in gratis, och den vuxna betalar 90 kronor. ¶ Filmerna är vanliga filmer för vuxna, inte barnfilmer. Efter halva filmen blir det en paus på tio minuter, och i foajén finns skötbord och mikrovågsugn. Salongen har 80 platser, men till onsdagsfilmen säljer biografen bara 50 biljetter.
+F|gr|På onsdagar klockan 11 visar biografen [filmer gjorda för barn].|vanliga filmer för vuxna, inte barnfilmer|Barnen följer med, men filmerna är gjorda för vuxna.
+G|or|Biografen säljer bara 50 biljetter eftersom [barnvagnarna tar plats].|säljer biografen bara 50 biljetter|Det är en rimlig gissning, men texten säger inte varför.
+S|om|En förälder får [ha barnvagnen hos sig] under filmen.|får stå bredvid förälderns plats|Barnvagnen får stå vid platsen. Den som hellre vill kan ställa den i foajén.
+F|ti|Onsdagsfilmen visas [utan avbrott] från början till slut.|blir det en paus på tio minuter|Efter halva filmen är det en paus.
+
+# Lärlingen på målarfirman | Hantverk
+Målarfirman har en ny lärling som ska vara där i två år. Fyra dagar i veckan arbetar hon ute hos kunder tillsammans med en erfaren målare, och på fredagar är hon i skolan. Lönen höjs var sjätte månad. ¶ De första månaderna slipar och spacklar hon mest. Senare får hon också tapetsera. Firman har haft lärlingar förut, och tre av firmans nio målare började där på det sättet. Efter två år gör lärlingen ett prov, och firman har sagt att den gärna vill anställa henne då.
+G|ti|Lärlingen kommer att [stanna på firman] efter provet.|firman har sagt att den gärna vill anställa henne|Firman vill anställa henne, men vi vet inte vad hon själv vill.
+S|ti|Lärlingen kommer att få [högre lön] redan under det första året.|Lönen höjs var sjätte månad|Den första höjningen kommer efter sex månader, alltså under det första året.
+F|kv|De flesta av firmans målare [började där som lärlingar].|tre av firmans nio målare|Tre av nio är en tredjedel, alltså mindre än hälften.
+G|gr|Lärlingen arbetar med [samma målare] under båda åren.|tillsammans med en erfaren målare|Hon arbetar med en erfaren målare, men texten säger inte om det alltid är samma.
+
+# Fiskbilen på torget | Handel
+Fiskbilen står på torget varje torsdag mellan klockan 10 och 17, utom i juli då den står vid campingen. Fisken köps in samma morgon i hamnen, tolv mil bort. Den som vill kan få sin fisk rensad utan extra kostnad. ¶ Utbudet växlar med årstiden, och en tavla visar vad som finns. Räkor går att beställa på telefon före klockan 8 samma dag. Det som blir över säljs till halva priset den sista halvtimmen. Ägaren har kört samma runda i nitton år.
+S|tv|Fisk som blir över är [billigare från klockan 16.30].|till halva priset den sista halvtimmen|Bilen stänger klockan 17. Den sista halvtimmen börjar alltså klockan 16.30.
+G|kv|Fiskbilen har [störst utbud på sommaren].|Utbudet växlar med årstiden|Utbudet växlar, men texten säger inte när det är störst.
+F|ti|I juli kommer fiskbilen [till torget på torsdagar] som vanligt.|utom i juli då den står vid campingen|Under juli står bilen vid campingen i stället.
+S|om|Kunden betalar [lika mycket för rensad fisk] som för orensad.|rensad utan extra kostnad|Att rensa fisken kostar inget extra, så priset är detsamma.
+
+# Bikuporna på taket | Miljö
+Sedan förra våren står det fyra bikupor på kontorshusets tak. De sköts av en biodlare som kommer var tionde dag mellan april och september. Medarbetarna får följa med upp två gånger under sommaren och lånar då skyddskläder. ¶ Det första året gav kuporna 60 kilo honung. Hälften delades ut till medarbetarna, och resten såldes i receptionen. I år ställer biodlaren dit två kupor till. På vintern lämnas bina i fred, och då är dörren till taket låst.
+F|tv|I år blir det [åtta bikupor] på kontorshusets tak.|I år ställer biodlaren dit två kupor till|Fyra kupor och två till blir sex, inte åtta.
+F|gr|Det är medarbetarna som [sköter bikuporna] på sommaren.|De sköts av en biodlare|Biodlaren sköter kuporna. Medarbetarna får bara följa med upp och titta.
+G|ti|Kuporna ger [mer honung i år] än det första året.|gav kuporna 60 kilo honung|Kuporna blir fler, men hur mycket honung de ger i år vet vi inte.
+S|tv|Medarbetarna fick [30 kilo honung] det första året.|Hälften delades ut till medarbetarna|Kuporna gav 60 kilo, och hälften av det är 30.
+
+# Kvällsöppet hos veterinären | Djurvård
+Djurkliniken har sedan i oktober öppet till klockan 21 på onsdagar. På kvällen görs vaccinationer, kloklippning och enkla kontroller, medan operationer bara görs på dagen. Ett besök på kvällen kostar 150 kronor mer än på dagen. ¶ Den som har ett svårt sjukt djur ska ringa djursjukhuset i grannstaden, som har öppet dygnet runt. I november var alla kvällstider bokade, och två av tre besökare kom med en katt. Kliniken prövar kvällsöppet till april och bestämmer sedan om det ska fortsätta.
+G|ti|Kliniken kommer att [ha kvällsöppet även efter april].|bestämmer sedan om det ska fortsätta|Beslutet är inte fattat ännu.
+S|vi|En hund kan [vaccineras en onsdagskväll] på kliniken.|På kvällen görs vaccinationer|Vaccinationer är en av de saker som görs på kvällen.
+F|om|Ett kvällsbesök kostar [lika mycket som ett besök på dagen].|150 kronor mer än på dagen|På kvällen är priset 150 kronor högre.
+G|gr|De flesta katter som kom i november [skulle vaccineras].|två av tre besökare kom med en katt|Vi vet att många hade katt, men inte vad katterna skulle göra på kliniken.
+
+# Växter på hyra | Kontor
+Kontoret hyr sina växter av en firma. Varannan måndag kommer en växtskötare som vattnar och putsar bladen. Medarbetarna ska inte vattna själva, för då får växterna för mycket vatten. En växt som ser dålig ut byts mot en ny utan kostnad. ¶ Det finns 45 växter i huset, och 25 av dem står på plan ett. Avtalet gäller i två år och kostar 1 800 kronor i månaden. Tidigare köpte kontoret egna växter, men många av dem vissnade under semestern. Nu kommer skötaren även i juli.
+S|kv|De flesta av växterna i huset [står på plan ett].|25 av dem står på plan ett|25 av 45 är mer än hälften.
+G|ov|Medarbetarna tycker [bättre om de nya växterna] än om de gamla.|Tidigare köpte kontoret egna växter|Texten säger vad som har ändrats, men inte vad medarbetarna tycker.
+S|or|Medarbetarna ska låta bli att vattna eftersom [det blir för mycket].|för då får växterna för mycket vatten|Skötaren vattnar redan. Om fler vattnar får växterna för mycket.
+F|vi|Kontoret betalar extra [varje gång en växt byts ut].|byts mot en ny utan kostnad|Bytet är utan kostnad för kontoret.
+
+# Arbetskläder med namn | Yrkesliv
+Elfirmans montörer har fått nya arbetskläder med sitt förnamn på bröstet. Var och en får tre tröjor, två par byxor och en jacka. Den nya färgen är mörkblå. Den var dyrare än den gamla ljusgrå färgen, men firman valde den för att smutsen syns mindre. ¶ Montörerna tvättar kläderna hemma och får 200 kronor i månaden för det. Ett plagg som går sönder byts mot ett nytt på kontoret. Den som slutar lämnar tillbaka jackan men behåller resten. De gamla kläderna samlas in i april.
+F|or|Firman valde mörkblått eftersom [det var billigare än ljusgrått].|Den var dyrare än den gamla ljusgrå färgen|Mörkblått var dyrare. Firman valde färgen för att smutsen syns mindre.
+S|om|Montörerna får [betalt för att tvätta] sina arbetskläder.|får 200 kronor i månaden för det|De tvättar hemma och får 200 kronor i månaden för det.
+F|vi|En montör som slutar måste [lämna tillbaka alla arbetskläder].|lämnar tillbaka jackan men behåller resten|Bara jackan ska lämnas tillbaka.
+G|ti|De gamla arbetskläderna [skänks bort] när de har samlats in.|De gamla kläderna samlas in i april|Vi vet när kläderna samlas in, men inte vad som händer med dem sedan.
+
+# Flyttlådor på lån | Flytt
+Flyttfirman lånar ut plastlådor i stället för att sälja kartonger. Kunden får lådorna två veckor före flytten och lämnar tillbaka dem senast tre veckor efter. De första 30 lådorna ingår i priset, och varje låda utöver dem kostar 15 kronor. ¶ På flyttdagen kommer tre personer med en lastbil. Kunden packar alla lådor själv, och firman bär och kör. Om hissen är trasig kostar flytten mer. Under sommaren har firman dubbelt så mycket att göra som på vintern.
+G|or|Firman slutade med kartonger på grund av [klagomål från kunder].|i stället för att sälja kartonger|Texten säger att firman lånar ut plastlådor, men inte varför.
+S|tv|En kund som lånar 40 lådor betalar [150 kronor extra].|varje låda utöver dem kostar 15 kronor|30 lådor ingår. De tio andra kostar 15 kronor var, alltså 150 kronor.
+G|ov|På sommaren [anställer firman extra personal] till flyttarna.|dubbelt så mycket att göra som på vintern|Det finns mer att göra, men texten säger inte hur firman löser det.
+F|gr|Firmans personal [packar kundens saker] i lådorna.|Kunden packar alla lådor själv|Kunden packar. Firman bär och kör.

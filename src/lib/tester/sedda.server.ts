@@ -14,6 +14,7 @@ import 'server-only';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { selectPassagesForSession as verbalGrund } from '@/lib/verbalTestV1/selectPassages.v1';
 import { selectPassagesForSession as verbalAvancerad } from '@/lib/verbalTestV2/selectPassages.v2';
+import { selectPassagesForSession as verbalExpert } from '@/lib/verbalTestExpert/selectPassages';
 import { selectProvPassagesForSession as verbalProv } from '@/lib/verbalTestProv/selectProv';
 import { selectPassagesForSession as numGrund } from '@/lib/numericalTest/selectPassages';
 import { selectPassagesForSession as numAvancerad } from '@/lib/numericalTestV2/selectPassages';
@@ -22,7 +23,7 @@ import { dagSthlm, type Dag } from '@/lib/traning/datum';
 import { FRAGOR_PER_SESSION as FIGUR_PER_SESSION, serieVersion, valjFragor as valjFigurserier } from '@/lib/figurserierV1/select';
 import { FRAGOR_PER_SESSION as DEDUKTIV_PER_SESSION, deduktivVersion, valjFragor as valjDeduktiva } from '@/lib/deduktivV1/select';
 import { FRAGOR6 } from '@/lib/deduktivV1/d6/till';
-import { underlagsVersion, type UnderlagVersion } from './underlagVersion';
+import { sparadeDelar, underlagsVersion, type UnderlagVersion } from './underlagVersion';
 import type { VnKind } from './pass-typer';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -37,6 +38,7 @@ const KLASSISKA: Record<VnKind, Record<string, Valj>> = {
     'verbal-reasoning': (id, v) => verbalGrund(id, undefined, v),
     'verbal-resonemang-v2': (id, v) => verbalAvancerad(id, undefined, v),
     'verbal-reasoning-v2': (id, v) => verbalAvancerad(id, undefined, v),
+    'verbal-resonemang-expert': (id, v) => verbalExpert(id, undefined, v),
     'verbal-resonemang-prov': (id, v) => verbalProv(id, v),
   },
   numerisk: {
@@ -69,6 +71,9 @@ export interface SeddRad {
 export function underlagForSession(kind: VnKind, rad: SeddRad): string[] {
   const t = rad.test_type ?? '';
   const valj = KLASSISKA[kind][t];
+  // Från underlagsversion 5 sparar de verbala nivåtesten sina texter.
+  const sparade = t in KLASSISKA[kind] ? sparadeDelar(rad.meta) : null;
+  if (sparade) return sparade;
   if (valj) {
     try {
       return valj(rad.id, underlagsVersion(rad.meta)).map((p) => p.id);

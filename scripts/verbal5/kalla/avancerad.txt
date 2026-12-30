@@ -1,0 +1,195 @@
+# Nya ankomsttider på terminalen | Transport
+Terminalen tar emot omkring nittio lastbilar per dygn. Sedan i mars bokar åkerierna en ankomsttid i förväg, och den som kommer utanför sin tid får vänta tills en lucka blir ledig. ¶ Innan systemet infördes stod en lastbil i kö i genomsnitt femtio minuter. I maj var genomsnittet tjugo minuter för bokade bilar, medan de som missat sin tid väntade ungefär lika länge som före bytet. Terminalchefen påpekar att även antalet lastbilar var lägre i maj än i mars. ¶ Förarna är delade: de som kör långt tycker att tiderna är svåra att hålla, medan de lokala åkerierna vill utöka bokningen till helgerna, då man i dag får komma när man vill.
+S|tv|En lastbil som kommer på söndagen behöver [ingen bokad tid].|då man i dag får komma när man vill|Bokningen gäller inte helger, och söndagen hör till helgen.
+S|gr|I maj väntade förare som missat sin tid i genomsnitt [längre än de som höll den].|väntade ungefär lika länge som före bytet|De som missade tiden väntade ungefär femtio minuter, som före bytet. Bokade bilar väntade tjugo.
+G|or|Kortare köer för bokade bilar beror [främst på bokningssystemet].|även antalet lastbilar var lägre i maj än i mars|Två saker ändrades samtidigt. Texten avgör inte hur mycket var och en betydde.
+F|gr|[Alla förare vill begränsa] bokningen av ankomsttider.|de lokala åkerierna vill utöka bokningen till helgerna|De lokala åkerierna vill i stället ha mer bokning, så alla är inte av samma åsikt.
+
+# Handskarna som tog slut | Vård
+På sjukhusets akutmottagning tog handskar i storlek medium slut tre gånger under hösten. Inköpsavdelningen hade beställt samma mängd som tidigare, men mottagningen hade börjat använda handskar vid fler moment. ¶ Efter den tredje gången fick mottagningen ett eget förråd som fylls på varje måndag. Andra avdelningar beställer fortfarande från det gemensamma centrallagret, där leveransen tar två dagar. Sedan dess har mottagningen inte saknat handskar, men däremot har kostnaden för material ökat med åtta procent. Hur mycket av ökningen som gäller handskar har ekonomerna inte räknat på. Till våren ska även operation få ett eget förråd.
+F|or|Handskarna tog slut eftersom inköpsavdelningen hade [beställt färre än tidigare].|hade beställt samma mängd som tidigare|Beställningen var oförändrad. Det var användningen som hade ökat.
+S|ti|Operationsavdelningen beställer [än så länge från centrallagret].|Till våren ska även operation få ett eget förråd|Operation får eget förråd först till våren. Fram till dess gäller centrallagret, som för andra avdelningar.
+G|or|Kostnaden för material har ökat [på grund av handskarna].|Hur mycket av ökningen som gäller handskar har ekonomerna inte räknat på|Ökningen är känd, men inte vad den består av.
+F|ti|Akutmottagningen har [saknat handskar någon gång] efter att den fick eget förråd.|Sedan dess har mottagningen inte saknat handskar|Sedan dess betyder från det att förrådet kom. Efter det har handskarna räckt.
+
+# Medborgarkontorets öppettider | Kommun
+Kommunen har prövat att hålla medborgarkontoret öppet till klockan nitton på tisdagar. Under försökets sex månader kom i snitt fjorton besökare mellan klockan sjutton och nitton. Samtidigt minskade antalet besök på dagtid på tisdagar, men inte på övriga dagar. Hur stor minskningen var har kontoret inte räknat. ¶ Två av tre kvällsbesökare uppgav att de inte hade kunnat komma på dagen. De övriga hade kunnat det. ¶ Kontorschefen vill göra försöket permanent. Ekonomichefen anser att pengarna i stället bör gå till chatten, som är öppen till klockan tjugo alla vardagar och tar emot fler frågor per kväll än kontoret får besök på en tisdagskväll. Nämnden fattar beslut i april.
+S|kv|[Var tredje kvällsbesökare] hade kunnat besöka kontoret på dagen.|De övriga hade kunnat det|Två av tre kunde inte komma på dagen. Då återstår var tredje, och de hade kunnat det.
+G|or|Det [totala antalet besök på tisdagar] har ökat under försöket.|Hur stor minskningen var har kontoret inte räknat|Kvällen gav fjorton besök, men hur många som försvann på dagen är okänt. Summan går inte att räkna ut.
+F|gr|[Ekonomichefen föreslår] att kontorets kvällsöppet ska bli permanent.|anser att pengarna i stället bör gå till chatten|Det är kontorschefen som vill göra försöket permanent. Ekonomichefen vill satsa på chatten.
+F|tv|Den som vill ha svar en tisdag klockan halv åtta på kvällen kan [varken använda kontoret eller chatten].|som är öppen till klockan tjugo alla vardagar|Halv åtta är före klockan tjugo, så chatten är öppen. Kontoret har stängt.
+
+# Mätare i lägenheterna | Fastighet
+Bostadsbolaget har satt in egna vattenmätare i 340 lägenheter. Tidigare ingick varmvattnet i hyran. Nu sänks hyran med ett fast belopp och hyresgästen betalar för det varmvatten som faktiskt används. ¶ Efter ett år hade förbrukningen i husen med mätare sjunkit med sexton procent, medan den var oförändrad i bolagets övriga hus. Åtta av tio hushåll med mätare betalade mindre totalt än tidigare. De hushåll som fick högre kostnad var oftast stora familjer i små lägenheter. Bolaget erbjuder dem rådgivning men ingen rabatt. Kallvattnet mäts inte och ingår i hyran som förut.
+S|kv|[Vissa hushåll] har fått en högre total kostnad sedan mätarna sattes in.|De hushåll som fick högre kostnad var oftast stora familjer i små lägenheter|Texten talar om hushåll som fick högre kostnad, alltså finns det sådana.
+F|vi|Stora familjer kan [få rabatt på varmvattnet] av bolaget.|erbjuder dem rådgivning men ingen rabatt|Bolaget erbjuder rådgivning. Rabatt utesluts uttryckligen.
+G|gr|[De flesta stora familjer] med mätare betalar mer än tidigare.|var oftast stora familjer i små lägenheter|De flesta med högre kostnad är stora familjer. Det säger inte att de flesta stora familjer fick högre kostnad.
+S|om|En hyresgäst med mätare som använder mer kallvatten får [ingen högre avgift] för det.|Kallvattnet mäts inte och ingår i hyran som förut|Kallvatten mäts inte, så förbrukningen påverkar inte vad hyresgästen betalar.
+
+# Fler sökande till natten | HR
+Ett livsmedelsföretag hade i flera år svårt att bemanna nattskiftet. I januari höjdes tillägget för nattarbete, och samtidigt kortades skiftet från åtta till sju timmar med bibehållen lön. ¶ Under våren kom tre gånger så många ansökningar som våren innan. I en fråga på ansökningsblanketten uppgav de flesta att den kortare tiden var det som lockade mest. ¶ Sjukfrånvaron på natten är fortfarande högre än på dagskiftet, men skillnaden har krympt. Lika många arbetar varje natt som före ändringen. Företaget hade räknat med att produktionen per natt skulle minska, men den har legat kvar på samma nivå.
+G|gr|De nya [ansökningarna kom från personer på dagskiftet].|kom tre gånger så många ansökningar som våren innan|Antalet ansökningar anges, men inte vilka som sökte.
+S|tv|Produktionen per arbetad timme på natten har [ökat sedan skiftet kortades].|den har legat kvar på samma nivå|Lika många personer gör lika mycket på sju timmar som förut på åtta. Det ger mer per timme.
+F|or|De flesta sökande uppgav att [det högre tillägget] lockade mest.|den kortare tiden var det som lockade mest|Den kortare tiden angavs av flest, inte tillägget.
+F|ti|Sjukfrånvaron är nu [lika hög på natten som på dagen].|fortfarande högre än på dagskiftet|Skillnaden har krympt, men natten ligger fortfarande högre.
+
+# Ljudet från fläktarna | Miljö
+Grannar till en verkstad klagade på ljudet från taket. Miljökontoret mätte ljudet vid två tillfällen. Vid den första mätningen, en vardag på eftermiddagen, låg nivån under gränsen. Den andra gjordes en natt i november och visade ett värde över gränsen, som är lägre nattetid. ¶ Verkstaden har därefter bytt två av sina fem fläktar. Någon ny mätning är inte gjord. Miljökontoret kräver att företaget senast den sista april visar att ljudet klarar gränsen under hela dygnet. Företaget säger att de tre äldre fläktarna bara används på dagen.
+F|om|[Samma gräns gäller] för ljud på dagen och på natten.|som är lägre nattetid|Gränsen är lägre på natten, alltså inte densamma.
+G|ti|Ljudet på natten [ligger numera under gränsen].|Någon ny mätning är inte gjord|Fläktar har bytts, men ingen har mätt efteråt.
+S|tv|Företaget säger att [inga äldre fläktar] är i gång på natten.|bara används på dagen|Används de äldre fläktarna bara på dagen är de avstängda på natten, enligt företaget.
+F|gr|Det är [grannarna] som ska visa att ljudet klarar gränsen.|kräver att företaget senast den sista april visar|Miljökontoret lägger kravet på företaget.
+
+# Receptionen utan disk | Service
+När ett hotell byggde om tog man bort receptionsdisken. Personalen går i stället runt med läsplattor och checkar in gästerna i lobbyn. Tanken var att korta köerna. I genomsnitt tar en incheckning nu fyra minuter, en minut längre än tidigare, men eftersom fler medarbetare kan checka in samtidigt har kön ändå blivit kortare. ¶ Gäster som kommer i grupp har klagat på att de inte vet vart de ska vända sig. Hotellet har därför satt upp en skylt och låter en medarbetare stå vid entrén under eftermiddagen. Ägaren driver ytterligare två hotell, där disken är kvar.
+F|or|Kön har blivit kortare för att [varje incheckning går fortare].|en minut längre än tidigare|Varje incheckning tar längre tid. Kön är kortare för att fler checkar in samtidigt.
+S|om|Skylten sattes upp [efter klagomål från grupper].|Hotellet har därför satt upp en skylt|Ordet därför syftar på gruppernas klagomål i meningen före.
+G|ti|Ägaren tänker [ta bort disken även på de andra hotellen].|där disken är kvar|Disken finns kvar där i dag. Planerna framåt nämns inte.
+G|eg|Gästerna upplever hotellet som [mer personligt] utan disk.|checkar in gästerna i lobbyn|Texten beskriver hur incheckningen går till, inte hur gästerna i allmänhet upplever den.
+
+# Returer i förpackningen | Handel
+En nätbutik för kläder tog tidigare betalt för returer, 39 kronor styck. När avgiften togs bort i mars steg andelen varor som skickades tillbaka från 18 till 24 procent. Försäljningen ökade under samma tid, men då hade butiken också sänkt flera priser. ¶ I september införde butiken en storleksguide där kunden anger sina mått. Bland kunder som använde guiden var andelen returer 15 procent under hösten, mot 25 procent bland övriga. Butiken vet ännu inte om det beror på guiden eller på att de mest noggranna kunderna är de som väljer att använda den.
+S|or|Butiken är [osäker på om guiden] är förklaringen till att vissa kunder skickar tillbaka färre plagg.|Butiken vet ännu inte om det beror på guiden|Butiken ser två möjliga förklaringar och har inte avgjort vilken som stämmer.
+F|gr|Kunder som använde guiden skickade tillbaka en [större andel varor] än andra under hösten.|var andelen returer 15 procent under hösten, mot 25 procent bland övriga|15 procent är lägre än 25 procent.
+G|or|Den fria returen fick kunderna att [köpa mer].|då hade butiken också sänkt flera priser|Returen blev fri och priserna sänktes samtidigt. Texten avgör inte vad som fick försäljningen att öka.
+S|tv|Före mars behöll kunderna [mer än fyra av fem varor].|från 18 till 24 procent|18 procent skickades tillbaka, så kunderna behöll 82 procent. Det är mer än fyra av fem.
+
+# Provbygget på cykelbanan | Trafik
+Trafikkontoret har lagt om en korsning på försök. Cyklisterna får grönt fyra sekunder före bilarna. Korsningen filmades i två veckor före och två veckor efter ändringen. ¶ Antalet situationer där en bil fick bromsa hårt för en cykel sjönk från 31 till 12. Antalet cyklister var detsamma, medan biltrafiken var något lägre under de två veckorna efter ändringen eftersom en infart var avstängd. Under ingen av de två filmperioderna inträffade någon olycka. Kontoret vill nu göra om försöket i en större korsning och filma där i två månader.
+F|ti|Det inträffade [färre olyckor] i den andra filmperioden än i den första.|Under ingen av de två filmperioderna inträffade någon olycka|Det var inga olyckor före och inga efter. Från noll kan antalet inte minska.
+S|or|En [annan tänkbar orsak] än ljusen finns till att bilarna bromsade hårt mer sällan.|biltrafiken var något lägre under de två veckorna efter ändringen|Färre bilar kan också ge färre inbromsningar. Texten nämner alltså en möjlig orsak till.
+S|kv|Antalet hårda inbromsningar sjönk med [mer än hälften].|sjönk från 31 till 12|Hälften av 31 är 15,5. Tolv är färre än så.
+G|ov|Åtgärden fungerar [lika bra i en större korsning].|göra om försöket i en större korsning|Det är just det som kontoret vill pröva. Svaret finns inte ännu.
+
+# Mentorerna på universitetet | Utbildning
+Varje höst erbjuds nya studenter på en ingenjörsutbildning en mentor från en högre årskurs. Det är frivilligt, och omkring 60 procent tackar ja. Av studenterna med mentor klarade 82 procent alla kurser under första året. Bland dem utan mentor var andelen 64 procent. Utbildningsledaren säger att siffrorna är glädjande men svåra att tolka, eftersom de som tackar ja kan ha varit mer motiverade från början. ¶ Mentorerna får en mindre ersättning och ett intyg. Nästa år ska alla nya studenter få en mentor utan att behöva anmäla sig.
+S|gr|[De flesta studenter utan mentor] klarade alla kurser under första året.|Bland dem utan mentor var andelen 64 procent|64 procent är mer än hälften.
+G|or|Att ha mentor [gör att fler klarar] sina kurser.|de som tackar ja kan ha varit mer motiverade från början|Grupperna skiljer sig åt, men skillnaden kan ha en annan förklaring.
+F|ti|Nästa år måste nya studenter [anmäla sig] för att få en mentor.|utan att behöva anmäla sig|Nästa år får alla en mentor utan anmälan.
+G|vi|Mentorerna ställer upp [främst för ersättningens skull].|får en mindre ersättning och ett intyg|Texten säger vad mentorerna får, inte varför de ställer upp.
+
+# Kaffemaskinerna byts ut | Inköp
+Regionkontoret hyr elva kaffemaskiner. Avtalet går ut i juni, och två leverantörer har lämnat anbud. Den ena har lägst månadshyra men tar betalt per servicebesök. Den andra har högre hyra, och där ingår all service. Inköparen har räknat på båda. Med samma antal servicebesök som i fjol blir den första dyrare. Skulle antalet besök halveras blir den i stället billigast. ¶ De nya maskinerna behöver enligt båda leverantörerna service mer sällan än de gamla, men ingen av dem vill ange hur ofta. Inköparen rekommenderar den andra leverantören, eftersom kostnaden då är känd i förväg.
+S|vi|Vilket anbud som blir billigast beror på [hur ofta maskinerna behöver service].|Skulle antalet besök halveras blir den i stället billigast|Med många besök blir det första anbudet dyrare, med hälften så många blir det billigast.
+F|or|Inköparen rekommenderar den andra leverantören för att den har [lägst månadshyra].|eftersom kostnaden då är känd i förväg|Den andra har högre hyra. Skälet är att kostnaden är känd.
+G|ti|Regionkontoret [väljer den andra leverantören].|Inköparen rekommenderar den andra leverantören|En rekommendation är inget beslut, och beslutet nämns inte.
+S|kv|[Båda leverantörerna] säger att de nya maskinerna behöver färre servicebesök än de gamla.|enligt båda leverantörerna service mer sällan|Mer sällan betyder färre besök, och uppgiften kommer från båda.
+
+# Läcksökning med mikrofoner | Teknik
+Vattenbolaget i en medelstor stad förlorar ungefär en femtedel av sitt dricksvatten på vägen till kunderna. I ett område har bolaget fäst mikrofoner på ledningarna. De lyssnar om natten, när gatan är tyst, och skickar larm när ljudet tyder på en läcka. ¶ Under ett halvår kom 46 larm. Vid 38 av dem fann man en läcka när man grävde, och de övriga berodde på annat ljud, till exempel en pump. Under samma tid upptäcktes tre läckor i området utan att mikrofonerna hade larmat. ¶ Bolaget ska nu utrusta två områden till, där ledningarna är av plast i stället för järn. Plast leder ljud sämre.
+F|gr|Mikrofonerna upptäckte [alla läckor] som hittades i området under halvåret.|upptäcktes tre läckor i området utan att mikrofonerna hade larmat|Tre läckor hittades på annat sätt.
+S|kv|[De flesta larm] ledde till att en läcka hittades.|Vid 38 av dem fann man en läcka|38 av 46 larm är klart mer än hälften.
+G|ov|Alla läckor som mikrofonerna upptäckte [är lagade].|Vid 38 av dem fann man en läcka när man grävde|Texten säger att läckorna hittades, men inget om när de lagades.
+F|om|Ledningarna i det första området är [av plast].|där ledningarna är av plast i stället för järn|I stället för järn visar att ledningarna i det första området är av järn.
+
+# Kortare kö till skollunchen | Skola
+På en skola med 600 elever har lunchen delats upp i fyra omgångar i stället för tre. Kötiden sjönk från tolv till sju minuter. Eleverna i den sista omgången äter nu klockan tio i ett, och skolans kafé säljer mer till den gruppen på förmiddagarna. ¶ Kökschefen berättar att matsvinnet har minskat sedan ändringen men tillägger att köket samma månad började laga maten i mindre satser. Lärarna är nöjda med att det är lugnare i matsalen. Elevrådet har föreslagit att omgångarna ska byta tid med varandra varje termin, och rektorn har lovat att svara före jul.
+G|or|Det minskade matsvinnet beror på [de fyra omgångarna].|köket samma månad började laga maten i mindre satser|Två ändringar gjordes nästan samtidigt. Texten säger inte vilken som gav effekt.
+G|eg|Elever i den sista omgången är [hungrigare på förmiddagen] än andra elever.|skolans kafé säljer mer till den gruppen på förmiddagarna|De köper mer, men texten säger inte varför och jämför inte hungern mellan grupperna.
+F|ti|Rektorn har [sagt ja till elevrådets förslag].|rektorn har lovat att svara före jul|Rektorn har lovat ett svar, inte vad svaret ska bli.
+S|gr|Elever i den sista omgången [köper mer i kaféet] på förmiddagen än de gjorde förut.|skolans kafé säljer mer till den gruppen på förmiddagarna|När kaféet säljer mer till gruppen köper eleverna i den mer än förut.
+
+# Uppsagda prenumerationer | Media
+En tidning har gjort det möjligt att säga upp prenumerationen med två klick. Förut krävdes ett telefonsamtal. Under den första månaden steg antalet uppsägningar kraftigt, men redan den tredje månaden var nivån densamma som före ändringen. Däremot hade antalet nya prenumeranter ökat med en tiondel. I en undersökning bland nya prenumeranter svarade var tredje att den enkla uppsägningen gjorde det lättare att våga teckna sig. ¶ Kundtjänsten får färre samtal, och tidningen har kunnat flytta två av tolv medarbetare till redaktionen. Priset har varit oförändrat. Hur intäkterna har påverkats är inte uträknat ännu.
+S|ti|Ökningen av antalet uppsägningar var [tillfällig].|redan den tredje månaden var nivån densamma som före ändringen|Antalet steg först men var tillbaka på samma nivå tredje månaden.
+F|kv|[De flesta nya prenumeranter] svarade att den enkla uppsägningen gjorde det lättare att teckna sig.|svarade var tredje|En av tre är en minoritet.
+G|ov|De flesta prenumeranter är [mer nöjda med tidningen] sedan uppsägningen blev enklare.|I en undersökning bland nya prenumeranter|Undersökningen gäller bara nya prenumeranter och bara hur lätt det var att teckna sig.
+G|or|Tidningen har [högre intäkter] än före ändringen.|Hur intäkterna har påverkats är inte uträknat ännu|Fler nya prenumeranter pekar åt det hållet, men ingen har räknat ut intäkterna.
+
+# Fjärrstyrda bodar | Bygg
+Ett byggföretag har satt in sensorer i sina arbetsbodar. När ingen har rört sig i en bod på två timmar sänks värmen till tolv grader. Klockan sex på morgonen höjs den igen, vardagar som helger. ¶ Elförbrukningen i bodarna var i vintras 28 procent lägre än vintern innan, trots att vintern var ungefär lika kall och bodarna lika många. ¶ En platschef har bett om att få stänga av systemet, eftersom hans lag ofta börjar klockan fem. Företaget har svarat att tiden går att ändra för varje bod. Hittills är det gjort i två av de sextio bodarna.
+F|or|Att elförbrukningen sjönk kan förklaras med att [företaget hade färre bodar].|och bodarna lika många|Antalet bodar var detsamma båda vintrarna.
+G|ti|Platschefens bodar har [fått en ny tid på morgonen].|Hittills är det gjort i två av de sextio bodarna|Två bodar har ändrats. Om de tillhör platschefens lag står inte.
+S|kv|I [nästan alla bodar] höjs värmen klockan sex på morgonen.|Hittills är det gjort i två av de sextio bodarna|Bara två av sextio bodar har fått en annan tid.
+F|om|På lördagar är värmen [sänkt hela dygnet].|vardagar som helger|Vardagar som helger betyder att värmen höjs klockan sex också på lördagar.
+
+# Den gemensamma almanackan | Kontor
+En myndighet lät medarbetarna i två enheter öppna sina almanackor för varandra under ett halvår. Syftet var att göra det lättare att boka möten. ¶ Tiden från förfrågan till bokat möte sjönk från fyra dagar till en. Antalet möten ökade däremot med en femtedel, något som ingen hade räknat med. Hälften av medarbetarna sade i en intervju att de hade börjat lägga in påhittade möten för att få arbeta ostört. Myndigheten inför nu öppna almanackor på alla enheter, men med en ny regel: två förmiddagar i veckan får ingen boka in någon annan.
+S|gr|[Hälften av medarbetarna] sade att de bokade tid för möten som inte fanns.|lägga in påhittade möten för att få arbeta ostört|Påhittade möten är möten som inte finns.
+F|ti|Ökningen av antalet möten var [väntad].|något som ingen hade räknat med|Ingen hade räknat med ökningen.
+G|vi|Den nya regeln gör att medarbetarna [slutar lägga in påhittade möten].|två förmiddagar i veckan får ingen boka in någon annan|Regeln är ny. Om den får den effekten går inte att läsa ut.
+S|om|Under försöket gick det [snabbare än förut] att få ett möte bokat.|från fyra dagar till en|Att boka ett möte gick på en dag i stället för fyra.
+
+# Smakprovningen | Livsmedel
+Ett mejeri ville sänka sockret i sin populäraste yoghurt. Man lät 200 personer smaka på dagens recept och på ett recept med femton procent mindre socker, utan att veta vilket som var vilket. 92 föredrog dagens, 71 den nya och resten märkte ingen skillnad. När en annan grupp fick smaka den nya med texten ”mindre socker” på burken sade fler att den smakade tunt. ¶ Mejeriet byter nu recept utan att skylta med det på förpackningen, men uppdaterar som alltid näringsdeklarationen på baksidan. En konkurrent gjorde en liknande sänkning i fjol och skyltade med det. Hur det gick för konkurrenten vet mejeriet inte.
+S|kv|[Fler än hälften] av de 200 föredrog antingen den nya yoghurten eller märkte ingen skillnad.|92 föredrog dagens, 71 den nya och resten märkte ingen skillnad|92 föredrog dagens recept. De övriga 108 är mer än hälften.
+F|om|[Ingenting på förpackningen] har ändrats i och med det nya receptet.|uppdaterar som alltid näringsdeklarationen|Mejeriet skyltar inte med bytet, men näringsdeklarationen på baksidan är ändrad.
+G|or|Konkurrentens [försäljning sjönk] efter att den sänkt sockret.|Hur det gick för konkurrenten vet mejeriet inte|Konkurrenten sänkte sockret, men följden är inte känd.
+G|gr|De flesta som föredrog den nya yoghurten [försöker äta mindre socker].|71 den nya|Texten säger hur många som föredrog den nya yoghurten. Om deras matvanor står det inget.
+
+# Vikarier genom en app | Omsorg
+Hemtjänsten i en kommun kallade tidigare in vikarier per telefon. Nu går en förfrågan ut i en app till alla lediga vikarier på en gång, och den som svarar först får passet. Ett pass tillsätts i genomsnitt på nio minuter i stället för femtio. Cheferna uppskattar tiden de vinner. ¶ En del vikarier säger att de som har telefonen nära hela tiden får nästan alla pass, medan andra blir utan. Därför prövar ett av kommunens fyra områden en annan ordning: appen väntar i tio minuter och ger sedan passet till den som har arbetat minst under månaden.
+F|vi|I [alla fyra områden] går passet till den som svarar först.|ett av kommunens fyra områden en annan ordning|Ett område ger i stället passet till den som har arbetat minst.
+S|or|Den nya ordningen prövas [på grund av kritik från vikarier].|Därför prövar ett av kommunens fyra områden|Ordet därför syftar på vikariernas synpunkter i meningen före.
+G|ov|Vikarierna är på det hela taget [missnöjda med appen].|En del vikarier säger|Texten återger vad en del säger. Vad de flesta tycker framgår inte.
+F|tv|I försöksområdet kan ett pass tillsättas [på fem minuter].|appen väntar i tio minuter|Appen väntar i tio minuter innan passet ges bort, så fem minuter räcker inte.
+
+# Kursen som flyttade ut på nätet | Utbildning
+En kurs i bokföring för småföretagare gavs förr bara i klassrum. I fjol kunde deltagarna välja mellan klassrum och nät. 48 valde klassrummet och 111 nätet. ¶ På slutprovet var snittet nästan lika i båda grupperna, men betydligt fler avbröt kursen på nätet: var tredje, mot var tolfte i klassrummet. Provresultaten räknas bara på dem som gick klart. Bland dem som avbröt nätkursen uppgav de flesta att de hade för mycket att göra på arbetet. Anordnaren ska i år lägga in två fysiska träffar i nätkursen och ringa den som är borta två veckor i rad.
+S|tv|Fyra personer [avbröt kursen i klassrummet].|var tredje, mot var tolfte i klassrummet|En tolftedel av 48 är fyra.
+G|gr|De som avbröt nätkursen skulle ha [klarat provet lika bra] som de andra.|Provresultaten räknas bara på dem som gick klart|Den som avbröt gjorde inget prov, så resultatet är okänt.
+F|gr|[Fler deltagare gick klart i klassrummet] än på nätet.|48 valde klassrummet och 111 nätet|Två av tre av 111 är 74 som gick klart på nätet. Det är fler än alla 48 i klassrummet.
+S|om|Tidsbrist på arbetet var [det vanligaste skälet] till att avbryta nätkursen.|uppgav de flesta att de hade för mycket att göra på arbetet|De flesta angav samma skäl, och då är det också det vanligaste.
+
+# Lampor som följer dagen | Arbetsmiljö
+Ett kontrollrum är bemannat dygnet runt. I fjol installerades lampor som ger starkt vitt ljus på dagen och svagare, varmare ljus på natten. Operatörerna fick föra dagbok över sin trötthet i åtta veckor före och åtta veckor efter bytet. De som arbetade natt skattade sig som mindre trötta efter bytet. För dagpersonalen syntes ingen skillnad. ¶ Dagböckerna fördes i januari och februari före bytet och i april och maj efter det, och företagsläkaren påpekar att trötthet ofta varierar med årstiden. Företaget låter lamporna sitta kvar och gör om mätningen nästa vinter.
+S|or|Företagsläkaren pekar på [en annan möjlig förklaring] till att nattpersonalen var mindre trött.|trötthet ofta varierar med årstiden|Mätningarna gjordes under olika årstider, och det kan också ha påverkat.
+F|kv|[Alla operatörer] kände sig mindre trötta efter bytet.|För dagpersonalen syntes ingen skillnad|Dagpersonalen märkte ingen skillnad.
+F|ti|Mätningen efter bytet gjordes [under samma årstid] som den före.|i april och maj efter det|Före var det januari och februari, efter var det april och maj.
+G|ti|Nästa vinters mätning ger [samma resultat för nattpersonalen].|gör om mätningen nästa vinter|Mätningen är planerad, och resultatet finns inte ännu.
+
+# Stugorna vid sjön | Turism
+En camping byggde i våras tolv små stugor vid vattnet. Stugorna var uthyrda 88 procent av nätterna under juli, medan de äldre stugorna längre upp var uthyrda 71 procent. Priset för en ny stuga är 300 kronor högre per natt. ¶ Antalet gäster på campingen ökade totalt, men tältplatserna hade färre gäster än året före. Ägaren tolkar det som att tältgäster har bytt till stuga. En av de anställda tror mer på vädret, eftersom det regnade under fjorton av julidagarna. Till nästa år blir åtta av tältplatserna uppställningsplatser för husbil.
+G|or|Tältgästerna blev färre [för att de bytte till stuga].|Ägaren tolkar det som att tältgäster har bytt till stuga|Det är ägarens tolkning. En anställd tror på en annan förklaring, och texten avgör inte.
+S|gr|De nya stugorna var uthyrda i högre grad än de äldre [trots att de kostar mer].|Priset för en ny stuga är 300 kronor högre per natt|88 procent mot 71 procent, och priset var högre för de nya.
+F|om|I juli regnade det [mer än halva månaden].|under fjorton av julidagarna|Juli har 31 dagar, och fjorton är färre än hälften.
+G|gr|Campingen fick [högre intäkter i juli] än året före.|Antalet gäster på campingen ökade totalt|Fler gäster tyder på det, men inga intäkter redovisas.
+
+# Etiketter som går att läsa | Vård
+Ett sjukhusapotek delade ut medicin i påsar med liten text. Efter en genomgång av avvikelser byttes etiketterna: texten blev större, och läkemedlets namn står nu först. ¶ Under det följande året rapporterades 17 förväxlingar, mot 26 året innan. Samma år infördes en rutin där två personer läser etiketten högt för varandra på de avdelningar som hanterar flest läkemedel. På de avdelningarna sjönk antalet från 15 till 6. På övriga avdelningar var antalet detsamma båda åren. Apoteket rekommenderar nu rutinen till alla avdelningar.
+S|tv|Avdelningarna som [bara fick nya etiketter] hade lika många förväxlingar som året innan.|På övriga avdelningar var antalet detsamma båda åren|Övriga avdelningar fick etiketterna men inte rutinen, och där ändrades inget.
+F|gr|Minskningen av förväxlingar var [jämnt fördelad] mellan avdelningarna.|På de avdelningarna sjönk antalet från 15 till 6|Hela minskningen skedde på avdelningarna med högläsning.
+S|kv|På de övriga avdelningarna rapporterades [elva förväxlingar] året efter bytet.|rapporterades 17 förväxlingar, mot 26 året innan|17 totalt minus 6 på avdelningarna med rutinen är elva.
+G|or|De nya etiketterna har [bidragit till minskningen] på avdelningarna med högläsning.|infördes en rutin där två personer läser etiketten högt för varandra|På de avdelningarna ändrades två saker samma år. Texten skiljer inte ut etiketternas del.
+
+# Lånecyklar i två stadsdelar | Kommun
+En kommun ställde ut lånecyklar i två stadsdelar. I den ena, nära stationen, gjordes 5 200 lån under sommaren. I den andra, ett villaområde, gjordes 900. Däremot var resorna i villaområdet i snitt mer än dubbelt så långa. Kommunen bestämde därför att behålla cyklarna på båda platserna men att flytta tio av de trettio cyklarna i villaområdet till stationen. ¶ En invånargrupp i villaområdet är kritisk och menar att fler hade lånat om cyklarna hade stått närmare busshållplatserna. Kommunen har svarat att platserna ses över till våren.
+S|tv|Efter flytten kommer det att finnas [tjugo cyklar] kvar i villaområdet.|flytta tio av de trettio cyklarna i villaområdet|Trettio minus tio är tjugo.
+F|kv|Cyklarna nära stationen användes till [längre resor] än cyklarna i villaområdet.|var resorna i villaområdet i snitt mer än dubbelt så långa|Resorna var längre i villaområdet, inte nära stationen.
+G|ov|Med andra platser hade [fler i villaområdet lånat] cyklar.|menar att fler hade lånat om cyklarna hade stått närmare|Invånargruppen tror det. Ingen har prövat, och texten bekräftar det inte.
+F|ti|Kommunen kommer att [ta bort alla cyklar] från villaområdet.|behålla cyklarna på båda platserna|Cyklar ska finnas kvar på båda platserna.
+
+# Automatisk översättning | Språk
+En maskintillverkare översätter sina handböcker till nio språk. Sedan i fjol gör ett program det första utkastet, och en översättare granskar texten efteråt. Tiden per handbok har sjunkit från fem veckor till två. Kostnaden har inte sjunkit lika mycket, eftersom granskningen tar längre tid än man hade räknat med. ¶ För två av språken, som har få talare, var utkasten så dåliga att översättarna numera skriver texten från början. Säkerhetsavsnitten översätts på samtliga språk utan programmet. Kunderna har inte fått veta något om det nya arbetssättet.
+F|kv|Programmet gör det första utkastet [på alla nio språk].|översättarna numera skriver texten från början|För två av språken används inte utkasten längre.
+S|gr|Säkerhetsavsnitten på alla språk [översätts av människor].|översätts på samtliga språk utan programmet|Utan programmet gör översättarna arbetet själva.
+G|eg|Kunderna tycker att handböckerna har blivit [svårare att förstå].|Kunderna har inte fått veta något om det nya arbetssättet|Texten säger vad kunderna vet, inte vad de tycker.
+F|or|Kostnaden har sjunkit mindre än tiden eftersom [programmet är dyrt].|eftersom granskningen tar längre tid än man hade räknat med|Skälet som anges är granskningen, inte priset på programmet.
+
+# Färre bemannade kassor | Handel
+En matbutik bytte i höstas ut fyra av sina sex bemannade kassor mot självskanning. Alla i kassapersonalen fick stanna, och tre av dem arbetar nu med att fylla på hyllor. Samtidigt började butiken få varor levererade varje dag i stället för varannan. ¶ Andelen varor som saknas i hyllan när kunden kommer har minskat från sju till fyra procent. Svinnet, alltså varor som försvinner utan att betalas, är oförändrat. ¶ Bland kunder över 65 år använder var fjärde självskanningen, och bland yngre kunder tre av fyra. Butikschefen säger att de två bemannade kassorna blir kvar så länge någon vill använda dem.
+F|om|Bytet till självskanning har lett till att [mer varor försvinner obetalda].|är oförändrat|Svinnet är samma ord för varor som försvinner obetalda, och det har inte ändrats.
+F|gr|Kassapersonal [sades upp] när självskanningen infördes.|Alla i kassapersonalen fick stanna|Ingen sades upp. Tre av dem fick nya uppgifter.
+S|kv|De flesta kunder över 65 år [använder inte självskanningen].|Bland kunder över 65 år använder var fjärde självskanningen|En av fyra använder den, alltså låter tre av fyra bli.
+G|or|Hyllorna är bättre påfyllda [tack vare de tre som bytte uppgift].|Samtidigt började butiken få varor levererade varje dag|Två saker ändrades samtidigt. Texten avgör inte vilken av dem som gjorde skillnad.
+
+# Tyst avdelning på tåget | Transport
+Ett tågbolag har gjort en av sju vagnar till tyst avdelning. Biljetten kostar lika mycket som i de andra vagnarna, och platsen måste väljas vid köpet. ¶ Under hösten var den tysta vagnen fullbokad på 71 procent av avgångarna, de övriga vagnarna på 48 procent. Ombordpersonalen får ändå fler klagomål från den tysta vagnen än från någon annan. Bolagets förklaring är att de som väljer den är känsligare för ljud, inte att det är stökigare där. Bolaget har inte gjort någon ljudmätning. Från januari blir ytterligare en vagn tyst på de längsta sträckorna.
+G|or|Den tysta vagnen är [tystare än de andra vagnarna].|Bolaget har inte gjort någon ljudmätning|Bolaget har en uppfattning men inga mätningar.
+S|ti|I januari kommer [bara vissa avgångar] att få en andra tyst vagn.|på de längsta sträckorna|Den nya vagnen gäller de längsta sträckorna, inte alla.
+F|vi|En resenär kan [flytta till den tysta vagnen] på vilken biljett som helst.|platsen måste väljas vid köpet|Platsen i den tysta vagnen väljs när biljetten köps.
+G|ov|Ombordpersonalen har [svårt att hålla ordning] i den tysta vagnen.|fler klagomål från den tysta vagnen än från någon annan|Klagomålen är fler, men texten säger inget om hur personalen klarar dem.
+
+# Odlingslotterna får vatten | Förening
+En koloniförening med åttio lotter samlar regnvatten i tre tankar. Under torra veckor räcker vattnet ändå inte, och då är det tillåtet att använda kommunalt vatten mellan klockan sju och nio på kvällen. ¶ Styrelsen har räknat ut att regnvattnet hade räckt under två av de senaste fem somrarna om det hade funnits en fjärde tank, men inte under de övriga tre. Medlemmarna röstade om saken på årsmötet. 34 röstade för en ny tank, 19 emot och 8 avstod. Enligt stadgarna krävs två tredjedelar av de avgivna rösterna för inköp av den storleken, och en nedlagd röst räknas inte som avgiven.
+F|tv|Årsmötet [godkände köpet] av en fjärde tank.|krävs två tredjedelar av de avgivna rösterna|53 röster avgavs. Två tredjedelar är drygt 35, och 34 räcker inte.
+S|kv|Även med fyra tankar hade regnvattnet [inte räckt] under tre av de senaste fem somrarna.|men inte under de övriga tre|Med en fjärde tank hade vattnet räckt under två av somrarna. Under de övriga tre hade det inte räckt.
+G|ti|Medlemmarna kan [rösta om köpet igen] nästa år.|krävs två tredjedelar av de avgivna rösterna|Texten säger vad som krävs för köpet, men inte om frågan får tas upp på nytt.
+S|vi|Under torra veckor får medlemmarna använda [kommunalt vatten på kvällen].|mellan klockan sju och nio på kvällen|Tiden är mellan sju och nio på kvällen.
+
+# Rast på schemat | Arbetsliv
+En budfirma la in en obligatorisk paus på tjugo minuter mitt i varje skift. Bilen går inte att starta under pausen. ¶ Förarna levererade därefter i snitt 97 paket per skift, mot 99 tidigare. Antalet parkeringsskador minskade från elva till fyra under ett kvartal. Varför skadorna blev färre har företaget inte undersökt. Företaget räknar med att kostnaden för färre levererade paket är lägre än vad skadorna kostade. ¶ Facket är positivt till pausen men vill att föraren själv ska få välja när den tas, vilket går att ordna tekniskt. Företaget säger nej, eftersom pausen då riskerar att skjutas till slutet av skiftet.
+F|gr|[Facket vill ta bort] den obligatoriska pausen.|Facket är positivt till pausen|Facket vill behålla pausen men ändra hur tiden för den väljs.
+S|or|Företagets nej beror [inte på tekniken].|vilket går att ordna tekniskt|Tekniken finns. Skälet är att pausen riskerar att hamna i slutet av skiftet.
+G|eg|Förarna är [piggare när de kör efter pausen].|Varför skadorna blev färre har företaget inte undersökt|Det låter troligt, men texten berättar bara om skador och paket, inte om hur förarna mår.
+G|kv|Alla parkeringsskador före ändringen [berodde på trötta förare].|Varför skadorna blev färre har företaget inte undersökt|Skadorna blev färre, men orsaken till dem är inte undersökt.

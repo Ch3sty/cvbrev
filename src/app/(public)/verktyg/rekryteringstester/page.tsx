@@ -62,6 +62,7 @@ import { SpatialSvg } from '@/lib/spatialV1/ritare'
 import type { SpatialFigur } from '@/lib/spatialV1/types'
 import { FigurV7 } from '@/lib/logicTestV7/layered.v7'
 import { artikelFigur } from '@/lib/artikelfigurer/figurer6.server'
+import { HUBBVERBAL } from '@/lib/artikelfigurer/verbala5.server'
 import { provAntal, type ProvTyp } from '@/lib/tests/prov-typer'
 import type { MittTest } from '@/lib/traning/mittTest'
 import type { BigFiveScores } from '@/lib/personalityTest/types'
@@ -107,11 +108,8 @@ const TALSERIE = {
 /** Egen uppgift till testtypens kort: ts-art-rt-2. */
 const TALSERIE_KORT = { visade: [14, 21, 19, 26, 24, 31], svar: [29, 33, 36, 38, 45], ratt: 0 }
 
-/** verbalTestV2/questionBank.json, v2-p10-aging-population: de två första meningarna och första påståendet (sant). */
-const VERBAL = {
-  text: 'Många industriländer står inför en demografisk utmaning med åldrande befolkningar. I Japan är över 28 procent av befolkningen över 65 år, och andelen förväntas öka ytterligare.',
-  pastaende: 'Över en fjärdedel av Japans befolkning är över 65 år.',
-}
+/** Artiklarnas egen uppgift, finns inte i testerna. Påståendet är sant. */
+const VERBAL = HUBBVERBAL
 
 /** numericalTestV2/questionBank.json, numv2-p01 och fråga numv2-p01-q02. */
 const NUMERISK = {

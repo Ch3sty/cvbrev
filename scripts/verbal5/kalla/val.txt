@@ -1,0 +1,275 @@
+# Därför byter vi bokningssystem | Drift
+Vårt bokningssystem för mötesrum är elva år gammalt. Det fungerar, och därför har vi skjutit upp bytet flera gånger. Men leverantören slutar med säkerhetsuppdateringar i december, och bara två personer på företaget kan rätta till fel i systemet. En av dem går i pension i höst. ¶ Ett nytt system kostar mer per år än det gamla. Det är ändå billigare att byta i lugn och ro än att göra det i brådska när något har gått sönder. Vi föreslår därför att bytet görs i september, innan höstens möten har kommit i gång på allvar.
+Q|hu|Vilken mening sammanfattar texten bäst?|billigare att byta i lugn och ro
++|Företaget bör byta system nu, medan bytet fortfarande kan planeras.|Hela texten leder fram till att ett planerat byte är bättre än ett i brådska.
+-|Det gamla systemet fungerar inte längre och måste därför bytas.|Texten säger att systemet fungerar. Skälen är säkerheten och att få kan rätta fel.
+-|Ett nytt system blir billigare per år än det företaget har i dag.|Texten säger tvärtom att det nya kostar mer per år.
+-|Leverantören slutar med säkerhetsuppdateringar i december i år.|Det är ett av skälen, inte vad texten som helhet vill säga.
+Q|fo|Vilken slutsats följer av texten?|En av dem går i pension i höst
+-|Företaget saknar någon som kan rätta fel i systemet efter hösten.|En person är kvar. Bara den ena av de två går i pension.
++|Efter hösten kan högst en av dagens två experter rätta fel.|Två kan i dag, och en av dem går i pension.
+-|Företaget kommer att utbilda en ny person i det gamla systemet.|Texten nämner ingen utbildning.
+-|Leverantören kommer att hjälpa till med fel även efter december.|Texten säger bara att säkerhetsuppdateringarna upphör.
+Q|sv|Vilken ny uppgift skulle göra förslaget att byta i september svagare?|bytet görs i september
+-|Det nya systemet används redan av flera andra företag i huset.|Det talar snarare för systemet och säger inget om tidpunkten.
+-|Den som går i pension har arbetat på företaget i trettio år.|Hur länge personen har arbetat påverkar inte valet av månad.
+-|Bokningen av mötesrum tar längre tid i det gamla systemet.|Det är ett skäl för att byta, inte emot.
++|Det nya systemet kan installeras av leverantören först i november.|Då går det inte att byta i september, hur bra skälen än är.
+Q|an|Vad tar skribenten för givet utan att säga det?|innan höstens möten har kommit i gång på allvar
+-|Att antalet möten på företaget kommer att minska under hösten.|Texten säger att mötena kommer i gång på hösten, inte att de blir färre.
+-|Att det gamla systemet kommer att sluta fungera i december.|Det som upphör i december är uppdateringarna.
++|Att bytet stör arbetet mindre när färre möten behöver bokas.|Annars skulle det inte spela någon roll att bytet görs före höstens möten.
+-|Att leverantören av det gamla systemet också säljer det nya.|Texten säger inte vem som säljer det nya systemet, och förslaget bygger inte på det.
+
+# Glesare tömning, renare parker | Kommun
+Parkavdelningen tömde tidigare alla papperskorgar varje dag. Sedan i våras har korgarna i åtta av stadens parker en givare som visar hur fulla de är, och bilen kör bara dit när det behövs. Antalet körningar har halverats. Samtidigt har klagomålen på skräp minskat i de åtta parkerna. ¶ Avdelningschefen drar slutsatsen att givarna ger renare parker, eftersom personalen nu kommer när korgen är full och inte efter ett schema. Hon vill sätta upp givare i alla parker. I samma åtta parker anställdes också sommarungdomar som plockade skräp under juni och juli.
+Q|fo|Vilken slutsats följer av texten?|bilen kör bara dit när det behövs
+-|Klagomålen på skräp har minskat i alla stadens parker sedan i våras.|Texten gäller bara de åtta parkerna.
+-|Papperskorgarna i de åtta parkerna töms numera efter ett nytt schema.|Bilen kör när givarna visar att det behövs, inte efter ett schema.
++|I de åtta parkerna avgörs tömningen av hur fulla korgarna är.|Bilen kör när givaren visar att det behövs.
+-|Parkavdelningen har sagt upp personal sedan givarna sattes upp.|Texten säger att körningarna är färre, inget om uppsägningar.
+Q|sv|Vilken uppgift i texten gör chefens slutsats osäker?|anställdes också sommarungdomar som plockade skräp
++|Sommarungdomar plockade skräp i samma parker under två månader.|Det kan också förklara att parkerna blev renare.
+-|Antalet körningar till de åtta parkerna har blivit hälften så många.|Färre körningar är resultatet av givarna och talar inte emot dem.
+-|Papperskorgarna i stadens parker tömdes tidigare en gång om dagen.|Det beskriver hur det var förut men ger ingen annan förklaring.
+-|Avdelningschefen vill sätta upp givare i alla stadens parker.|Det är vad chefen vill, inte en uppgift om vad som gjorde parkerna renare.
+Q|me|Vad skulle bäst visa om givarna i sig ger renare parker?|klagomålen på skräp minskat i de åtta parkerna
+-|Att räkna hur många papperskorgar det finns i varje park.|Antalet korgar säger inget om vad givarna gör för skillnad.
+-|Att fråga sommarungdomarna om de trivdes med arbetet.|Trivsel har inget med effekten av givarna att göra.
+-|Att mäta hur mycket bränsle de färre körningarna sparar.|Det visar en annan vinst, inte om det blir renare.
++|Att jämföra med parker som fick ungdomar men inga givare.|Då skiljer sig parkerna bara åt i det man vill undersöka.
+Q|hu|Vilken mening sammanfattar texten bäst?|drar slutsatsen att givarna ger renare parker
+-|Sommarungdomarna har gjort stadens parker renare än givarna har.|Texten ställer inte de två mot varandra och avgör inte frågan.
++|Klagomålen på skräp har minskat, och chefen tror att givarna är skälet.|Texten beskriver ändringen, resultatet och chefens tolkning.
+-|Alla stadens parker kommer inom kort att få givare i korgarna.|Det är vad chefen vill. Något beslut nämns inte.
+-|Parkavdelningen kör numera hälften så ofta till åtta av parkerna.|Det är en detalj i texten, inte helheten.
+
+# Ska vi sluta med den tryckta katalogen? | Handel
+I trettio år har vi skickat en tryckt katalog till våra kunder. Förra året kostade den 1,4 miljoner kronor. En genomgång visar att nio av tio beställningar i dag görs i nätbutiken, och därför är det rimligt att lägga ner katalogen. ¶ Några av er har påpekat att många kunder bläddrar i katalogen först och sedan beställer på nätet. Det har vi inte undersökt. Vi har däremot sett att kunder som inte fick katalogen i våras, på grund av ett tryckfel i adresslistan, beställde för ungefär en femtedel mindre än de brukar.
+Q|an|Vad tar skribenten för givet i sitt skäl för att lägga ner katalogen?|och därför är det rimligt att lägga ner katalogen
+-|Att nätbutiken är billigare att driva än den tryckta katalogen är.|Texten jämför inte kostnaderna, och skälet handlar om var kunderna beställer.
++|Att den som beställer på nätet inte har haft nytta av katalogen.|Skälet håller bara om nätkunderna klarar sig utan katalogen.
+-|Att kunderna hellre läser på en skärm än på papper.|Skälet bygger på var de beställer, inte på vad de tycker om att läsa.
+-|Att nästa katalog blir dyrare att trycka än den förra.|Texten säger inget om kommande priser.
+Q|sv|Vilken uppgift i texten talar starkast emot förslaget?|beställde för ungefär en femtedel mindre än de brukar
+-|Katalogen har skickats till företagets kunder i trettio års tid.|En lång tradition visar inte att katalogen behövs i dag.
+-|Katalogen kostade 1,4 miljoner kronor förra året.|Kostnaden talar för förslaget.
++|Kunder som blev utan katalog beställde för mindre än de brukar.|Det tyder på att katalogen påverkar hur mycket kunderna köper.
+-|Nio av tio beställningar görs i dag i företagets nätbutik.|Det är uppgiften som skribenten använder som stöd för förslaget.
+Q|fo|Vilken slutsats följer av texten?|Det har vi inte undersökt
++|Skribenten vet inte hur ofta kunder använder katalogen före köpet.|Texten säger uttryckligen att det inte är undersökt.
+-|De flesta kunder bläddrar i katalogen innan de beställer på nätet.|Några medarbetare tror att många gör det, men ingen har undersökt saken.
+-|En av tio kunder beställer med hjälp av den tryckta katalogen.|En av tio beställningar görs utanför nätbutiken, men inte nödvändigtvis med katalogen.
+-|Tryckfelet i våras gjorde katalogen dyrare än den brukar vara.|Felet fanns i adresslistan. Kostnaden för det nämns inte.
+Q|me|Vad behöver skribenten främst ta reda på före beslutet?|många kunder bläddrar i katalogen först
+-|Hur många sidor den tryckta katalogen har haft genom åren.|Antalet sidor säger inget om vad katalogen betyder för köpen.
+-|Vilket tryckeri som kan trycka katalogen till lägst pris.|Det hjälper bara om katalogen ska vara kvar.
+-|När nätbutiken senast fick ett nytt utseende.|Det rör inte katalogens betydelse.
++|Hur mycket försäljningen sjunker för kunder utan katalog.|Först då går det att väga kostnaden mot det företaget förlorar.
+
+# Tidigare hem på fredagar | HR
+På kundavdelningen slutar arbetsdagen klockan fjorton på fredagar sedan i januari. Tiden tas igen genom att de andra dagarna är en halvtimme längre. ¶ Under våren sade ingen upp sig, jämfört med tre personer våren innan. ”Det visar att korta fredagar får folk att stanna”, skriver personalchefen i en rapport till ledningen. Han föreslår att alla avdelningar gör likadant. I rapportens bilaga framgår att avdelningen fick en ny chef i december och att lönerna sågs över i februari. Lageravdelningen, som har kvar de vanliga fredagarna, hade inte heller någon uppsägning under våren.
+Q|sv|Vilken uppgift i texten försvagar personalchefens slutsats mest?|hade inte heller någon uppsägning under våren
+-|Medarbetarna arbetar en halvtimme längre de andra dagarna.|Det beskriver upplägget men ger ingen annan förklaring.
+-|Tre personer på kundavdelningen valde att säga upp sig våren innan.|Det är en del av personalchefens stöd för slutsatsen.
+-|Personalchefen vill att alla avdelningar ska göra likadant.|Det är ett förslag och säger inget om vad som fick folk att stanna.
++|Lageravdelningen hade ingen uppsägning trots vanliga fredagar.|Folk stannade även där fredagarna inte hade kortats.
+Q|fo|Vilken slutsats följer av texten?|Tiden tas igen genom att de andra dagarna är en halvtimme längre
++|Arbetstiden per vecka är oförändrad på kundavdelningen.|Det som försvinner på fredagen läggs på de andra dagarna.
+-|Medarbetarna på kundavdelningen får högre lön än på lagret.|Lönerna har setts över, men texten jämför dem inte.
+-|Kundavdelningen är stängd för kunder på fredagseftermiddagar.|Arbetsdagen slutar klockan fjorton, men om någon annan svarar nämns inte.
+-|Den nya chefen på avdelningen bestämde att fredagarna skulle kortas.|Chefen kom i december, men vem som bestämde står inte.
+Q|an|Vad måste stämma för att personalchefens slutsats ska hålla?|korta fredagar får folk att stanna
+-|Att medarbetarna på lagret också vill sluta tidigare på fredagar.|Vad lagret vill påverkar inte orsaken på kundavdelningen.
+-|Att de tre som slutade våren innan har fått nya arbeten.|Vad de gjorde sedan spelar ingen roll för slutsatsen.
++|Att den nya chefen och löneöversynen inte är hela förklaringen.|Om de förklarar allt har de korta fredagarna ingen betydelse.
+-|Att ledningen redan har läst den bilaga som följer med rapporten.|Slutsatsen blir inte mer sann av att någon har läst bilagan.
+Q|hu|Vilken beskrivning av rapporten stämmer bäst med texten?|I rapportens bilaga framgår
+-|Den visar att korta fredagar är dåliga för företaget.|Inget i texten tyder på att de är dåliga.
++|Den drar en säkrare slutsats än uppgifterna ger stöd för.|Bilagan och lagret visar att det finns andra möjliga förklaringar.
+-|Den döljer att flera medarbetare har sagt upp sig under våren.|Ingen sade upp sig under våren.
+-|Den bevisar att lönen är viktigare än arbetstiden.|Texten nämner lönerna men avgör inte vad som var viktigast.
+
+# Trappan eller hissen | Friskvård
+I två kontorshus ville man få fler att ta trappan. I det ena huset sattes affischer upp vid hissen. I det andra målades trapphuset om, fick bättre ljus och en vägg med bilder som medarbetarna själva tagit. Efter tre månader hade antalet som tog trappan ökat med tre procent i huset med affischer och med 34 procent i det andra. ¶ Projektledaren påpekar att båda husen har sex våningar och ungefär lika många anställda. Hon skriver att det tycks viktigare att göra trappan trevlig än att tala om för folk att den är nyttig. Ett halvår senare var ökningen i det andra huset 21 procent.
+Q|hu|Vad är projektledarens viktigaste poäng?|viktigare att göra trappan trevlig
+-|Att det är nyttigare att gå i trappor än att åka hiss.|Hon säger att det budskapet verkar ha mindre betydelse.
+-|Att affischer inte får sättas upp vid hissarna i husen.|Texten säger att affischerna hade liten effekt, inte att de är förbjudna.
++|Att miljön i trappan påverkar fler än ett budskap om hälsa.|Hon jämför en trevligare trappa med att berätta att den är nyttig.
+-|Att de anställda bör ta egna bilder och hänga upp dem på jobbet.|Bilderna var en del av åtgärden, inte hennes poäng.
+Q|fo|Vilken slutsats följer av texten?|Ett halvår senare var ökningen i det andra huset 21 procent
+-|Efter ett halvår tog lika få trappan som innan den gjordes om.|Ökningen var fortfarande 21 procent.
++|En del av ökningen i det andra huset försvann med tiden.|Den gick från 34 till 21 procent.
+-|De anställda tröttnade på bilderna och började åter ta hissen.|Ökningen sjönk, men texten säger inte varför.
+-|Affischerna gav större effekt än ombyggnaden på lång sikt.|Texten har ingen senare siffra för huset med affischer.
+Q|an|Varför påpekar projektledaren att husen har lika många våningar?|båda husen har sex våningar
++|För att visa att husen går att jämföra med varandra.|Är husen lika kan skillnaden lättare kopplas till åtgärderna.
+-|För att förklara varför affischerna gav så liten effekt.|Antalet våningar är lika i husen och förklarar ingen skillnad.
+-|För att visa att sex våningar är för många att gå.|Hon säger inget om hur många våningar som är rimligt.
+-|För att föreslå att fler hus med sex våningar tar efter.|Något sådant förslag finns inte i texten.
+Q|sv|Vilken ny uppgift skulle göra projektledarens slutsats svagare?|med 34 procent i det andra
+-|Affischerna i det första huset hade tryckts i starka färger.|Färgen på affischerna ger ingen annan förklaring till ökningen.
+-|Flera medarbetare i det andra huset tyckte om bilderna.|Det stärker snarare tanken att en trevlig trappa lockar.
+-|Projektledaren arbetar själv i ett tredje hus utan hiss.|Var hon arbetar påverkar inte siffrorna från de två husen.
++|Hissen i det andra huset var avstängd under större delen av tiden.|Då kan folk ha tagit trappan för att de var tvungna.
+
+# Mindre portioner, samma pris | Restaurang
+En personalrestaurang minskade i oktober tallrikarnas storlek men lät gästerna ta om hur mycket de ville. Priset ändrades inte. Mängden mat som slängdes från tallrikarna sjönk med en tredjedel, medan ungefär var åttonde gäst gick och tog mer. Köksmästaren räknade med klagomål, men det kom bara två. ¶ I köket slängs däremot lika mycket som förut, eftersom maten måste lagas i förväg och det är svårt att veta hur många som kommer. Nästa steg är därför att låta gästerna anmäla sig till lunchen före klockan nio. Köksmästaren tror att det kan ge större effekt än tallrikarna.
+Q|fo|Vilken slutsats följer av texten?|ungefär var åttonde gäst gick och tog mer
+-|Gästerna äter mindre mat nu än före bytet av tallrikar.|Mindre mat slängs från tallrikarna, men hur mycket gästerna äter står inte.
+-|Restaurangen tjänar mer pengar på varje lunch än tidigare.|Priset är detsamma, men kostnaderna nämns inte.
+-|De flesta gäster är mer nöjda nu än de var före bytet av tallrikar.|Få klagade, men det är inte samma sak som att fler är nöjda.
++|De flesta gäster nöjer sig med den mat de tar första gången.|Bara en av åtta tog mer.
+Q|or|Varför vill köksmästaren att gästerna ska anmäla sig?|det är svårt att veta hur många som kommer
+-|För att gästerna ska få en plats att sitta på i restaurangen.|Platser nämns inte i texten.
++|För att köket ska kunna laga den mängd mat som behövs.|Köket slänger mat eftersom det inte vet hur många som kommer.
+-|För att färre gäster ska gå tillbaka och ta mer mat.|Det är inte ett problem som texten tar upp.
+-|För att de som klagade på tallrikarna ska bli nöjda.|Klagomålen var få och hör inte ihop med anmälan.
+Q|sv|Vad skulle tala emot att anmälan minskar svinnet i köket?|låta gästerna anmäla sig till lunchen
+-|Många gäster brukar bestämma sig för lunchen redan på morgonen.|Då passar en anmälan före klockan nio bra.
+-|Köket har råvaror som går att spara till dagen efter.|Det är ett annat sätt att minska svinnet och talar inte emot anmälan.
++|Många av dem som anmäler sig kommer inte till lunchen.|Då vet köket fortfarande inte hur mycket mat som behövs.
+-|Restaurangen har fler gäster på tisdagar än på fredagar.|Skillnader mellan dagar är just det som en anmälan kan visa.
+Q|hu|Vilken mening sammanfattar texten bäst?|Nästa steg är därför
++|Svinnet från tallrikarna har minskat, och nu är det kökets tur.|Texten går från det som är gjort till det som återstår.
+-|Mindre tallrikar är det bästa sättet att minska matsvinn.|Köksmästaren tror att anmälan kan ge större effekt.
+-|Gästerna har klagat på att portionerna har blivit för små.|Det kom bara två klagomål.
+-|Restaurangen har slutat att laga lunchen i förväg på morgonen.|Texten säger att maten fortfarande måste lagas i förväg.
+
+# Handledning två och två | Vård
+På en vårdavdelning handleds studenter numera i par. Två studenter ansvarar tillsammans för fyra patienter, och en sjuksköterska finns i närheten. Tidigare följde varje student med en egen handledare. ¶ Studenter som handleds i par uppger att de lär av varandra och vågar ställa fler frågor. Handledarna tycker att modellen är krävande de första dagarna men lättare därefter. Avdelningen kan nu ta emot dubbelt så många studenter utan fler handledare. Skolan har noterat att studenter som inte kommer överens lär sig mindre, och ber därför att få veta tidigt om ett par inte fungerar.
+Q|fo|Vilken slutsats följer av texten?|ta emot dubbelt så många studenter utan fler handledare
+-|Varje handledare arbetar dubbelt så många timmar som förut.|Antalet studenter ökar per handledare, inte timmarna.
++|Varje handledare ansvarar för fler studenter än tidigare.|Dubbelt så många studenter delas på lika många handledare.
+-|Varje student har ansvar för fyra egna patienter.|Paret har fyra patienter tillsammans.
+-|Varje patient möter numera flera sjuksköterskor per dag.|Texten säger inget om hur många sjuksköterskor patienten möter.
+Q|me|Vad skulle visa om studenterna lär sig mer i par än en och en?|uppger att de lär av varandra
+-|Hur många patienter avdelningen har tagit emot under året.|Antalet patienter mäter inte vad studenterna lär sig.
+-|Om handledarna trivs bättre med att ha två studenter.|Handledarnas trivsel visar inte studenternas kunskaper.
++|Resultat på samma prov för studenter som har handletts i par och en och en.|Samma prov gör det möjligt att jämföra kunskaperna direkt.
+-|Hur många frågor studenterna ställde under de första dagarna.|Fler frågor kan vara bra men visar inte vad de har lärt sig.
+Q|hu|Vad vill texten främst berätta?|Avdelningen kan nu ta emot dubbelt så många studenter
+-|Att studenter behöver tydligare regler när de arbetar i par.|Texten föreslår inga nya regler för studenterna.
+-|Att sjuksköterskorna har fått för många studenter att handleda.|Handledarna tycker att det blir lättare efter några dagar.
+-|Att studenter som inte kommer överens ska byta avdelning.|Skolan vill veta om par inte fungerar, men byte nämns inte.
++|Att handledning i par har fördelar men kräver att paret fungerar.|Texten tar upp vinsterna och skolans förbehåll.
+Q|an|Vad tar skolan för givet när den vill veta tidigt om ett par inte fungerar?|lär sig mindre, och ber därför att få veta tidigt
++|Att det går att göra något åt ett par som inte fungerar.|Annars skulle det inte hjälpa att få veta det tidigt.
+-|Att de flesta par får problem redan under de första dagarna.|Texten säger inte hur vanligt det är.
+-|Att handledarna inte berättar för skolan om sina problem.|Texten antyder inte att handledarna undanhåller något.
+-|Att studenterna själva vill byta till en egen handledare.|Studenterna är positiva till att arbeta i par.
+
+# Regnet i tunnlarna | Teknik
+Två gånger förra sommaren fylldes gångtunnlarna vid stationen med vatten. Kommunen hade räknat med att större rör skulle lösa problemet, till en kostnad av nio miljoner kronor. En ingenjör föreslog i stället att vattnet hålls kvar högre upp. Gräsytan vid skolan sänktes därför med trettio centimeter, så att den kan fyllas vid kraftigt regn och sedan rinna av långsamt. Det kostade 1,2 miljoner. ¶ I år har det kommit ett lika kraftigt regn, och tunnlarna förblev torra. Skolan använde gräsytan till idrott och har fått flytta lektionerna de dagar när den är blöt.
+Q|hu|Vilken mening sammanfattar texten bäst?|att vattnet hålls kvar högre upp
+-|Kommunen borde ha bytt till större rör redan förra sommaren.|Texten beskriver en billigare väg som har fungerat hittills.
+-|Skolans idrottslektioner har blivit lidande av allt regn.|Lektioner har flyttats, men det är en bieffekt i texten.
++|En billigare lösning högre upp har hittills hållit tunnlarna torra.|Texten jämför förslagen och berättar hur det har gått.
+-|Kraftiga regn har blivit vanligare vid stationen än de var förr.|Texten beskriver två somrar men jämför inte med hur det var förr.
+Q|fo|Vilken slutsats följer av texten?|I år har det kommit ett lika kraftigt regn
+-|Tunnlarna vid stationen kommer aldrig mer att fyllas med vatten.|Ett enda regn visar inte vad som händer i framtiden.
+-|De gamla rören under stationen har bytts ut mot större.|Kommunen valde en annan lösning.
+-|Skolan sade nej när kommunen ville sänka gräsytan.|Vad skolan tyckte om bygget framgår inte.
++|Lösningen har klarat ett regn som förra året gav översvämning.|Regnet var lika kraftigt, och tunnlarna förblev torra.
+Q|sv|Vad skulle göra det mer osäkert att gräsytan är skälet till att tunnlarna var torra?|tunnlarna förblev torra
++|Pumparna i tunnlarna byttes ut strax före årets regn.|Då kan pumparna vara skälet, helt eller delvis.
+-|Gräsytan vid skolan var full av vatten efter årets regn.|Det talar för att ytan tog hand om vattnet.
+-|Större rör skulle ha kostat mer än nio miljoner kronor.|Kostnaden för rören påverkar inte vad som höll tunnlarna torra.
+-|Skolan har en annan plan som kan användas till idrott.|Det rör skolans lektioner, inte vattnet.
+Q|or|Varför har skolan fått flytta lektioner?|har fått flytta lektionerna de dagar när den är blöt
+-|För att gångtunnlarna vid stationen inte går att använda.|Tunnlarna är torra, och skolans väg dit nämns inte.
++|För att den yta där vattnet samlas också används till idrott.|Ytan är en del av lösningen och är blöt vissa dagar.
+-|För att bygget vid skolan fortfarande inte är helt färdigt.|Ytan är sänkt och har redan använts.
+-|För att skolan vill spara pengar åt kommunen vid regn.|Pengarna gäller bygget, inte lektionerna.
+
+# Bättre anbud med färre krav | Inköp
+När en kommun köpte in skolmöbler 2023 ställde den 64 krav och fick två anbud. Inför nästa inköp gick inköparna igenom kraven och frågade om vart och ett: vad händer om vi stryker det? Kvar blev 22 krav, bland annat de som gäller säkerhet och hållbarhet. Den här gången kom sju anbud, och priset per plats blev elva procent lägre. ¶ Inköpschefen varnar ändå för att dra för stora växlar på resultatet. Marknaden var svagare vid det andra tillfället, och företag som har få beställningar lämnar gärna fler anbud. Hon rekommenderar att andra kommuner prövar samma fråga men mäter resultatet själva.
+Q|hu|Vad är inköpschefens råd?|prövar samma fråga men mäter resultatet själva
+-|Att andra kommuner ska stryka alla krav utom de som gäller säkerhet.|Fler krav än säkerhet behölls, och hon föreslår inget fast antal.
+-|Att andra kommuner ska vänta tills marknaden har blivit svagare.|Den svaga marknaden är ett förbehåll, inte ett råd.
+-|Att andra kommuner ska köpa sina möbler från samma leverantör.|Leverantören nämns inte alls.
++|Att gå igenom kraven men inte räkna med samma resultat.|Hon rekommenderar frågan och varnar för att lita på utfallet.
+Q|sv|Vilken annan förklaring till de fler anbuden ger texten?|företag som har få beställningar lämnar gärna fler anbud
+-|Att kraven på säkerhet togs bort vid det andra inköpet.|De kraven behölls.
++|Att företagen hade mindre att göra vid det andra inköpet.|Med få beställningar lämnar företag gärna fler anbud.
+-|Att kommunen köpte fler möbler vid det andra inköpet.|Texten säger inget om mängden.
+-|Att priset per plats blev lägre vid det andra inköpet.|Priset är ett resultat av anbuden, inte orsaken till dem.
+Q|fo|Vilken slutsats följer av texten?|Kvar blev 22 krav
++|Kommunen strök mer än hälften av kraven inför det andra inköpet.|Av 64 krav återstod 22, så 42 ströks.
+-|Kommunen fick möbler av sämre kvalitet vid det andra inköpet.|Kvaliteten på möblerna nämns inte.
+-|Kommunen fick lägre pris för att kraven på hållbarhet ströks.|Kraven på hållbarhet behölls.
+-|Kommunen kommer att ställa ännu färre krav vid nästa inköp.|Planerna framåt nämns inte.
+Q|an|Vad var tanken med frågan ”vad händer om vi stryker det”?|vad händer om vi stryker det
+-|Att de nya kraven skulle vara lättare för inköparna att räkna.|Antalet krav var inte ett mål i sig.
+-|Att leverantörerna själva skulle få bestämma vilka krav som gäller.|Det var inköparna som gick igenom kraven.
++|Att bara krav som gör verklig skillnad skulle få vara kvar.|Ett krav som ingen saknar när det stryks behövs inte.
+-|Att alla krav på säkerhet och hållbarhet skulle kunna strykas.|De kraven fanns kvar efter genomgången.
+
+# Kunderna som inte klagar | Service
+Ett företag som reparerar vitvaror fick förra året klagomål från en procent av sina kunder. Ledningen såg siffran som ett bevis på att kunderna är nöjda. ¶ En medarbetare i kundtjänst var inte övertygad och ringde upp 200 slumpvis valda kunder som inte hade hört av sig. 26 av dem var missnöjda. De flesta av dem sade att de inte hade orkat klaga, och hälften av de 26 hade redan bestämt sig för att välja ett annat företag nästa gång. Medarbetaren föreslår att företaget ska ringa ett antal kunder varje månad i stället för att vänta på att de ska höra av sig.
+Q|hu|Vad vill medarbetaren visa?|som inte hade hört av sig
+-|Att kundtjänsten får för många klagomål för att hinna svara.|Klagomålen var få.
++|Att kunder kan vara missnöjda även när det är få som klagar.|Bland de tysta kunderna fanns många som var missnöjda.
+-|Att de flesta av företagets kunder är missnöjda med arbetet.|26 av 200 är missnöjda, och det är en minoritet.
+-|Att ledningen har räknat fel på hur många som klagar.|Siffran ifrågasätts inte, bara hur den tolkas.
+Q|fo|Vilken slutsats följer av texten?|hälften av de 26 hade redan bestämt sig för att välja ett annat företag
+-|Hälften av alla kunder kommer att byta företag nästa gång.|Hälften gäller de 26 missnöjda, inte alla kunder.
+-|Alla kunder som klagade förra året kommer att byta till ett annat företag.|De uppringda hade inte klagat, och om de andra sägs inget.
+-|Kunder som klagar är mindre benägna att byta företag än andra.|Texten jämför inte de två grupperna.
++|Tretton av de uppringda kunderna tänker välja ett annat företag.|Hälften av 26 är 13.
+Q|an|Varför är det viktigt att kunderna valdes slumpvis?|200 slumpvis valda kunder
+-|För att kunderna inte skulle bli störda av samtalet.|Hur kunderna väljs påverkar inte hur störda de blir.
+-|För att medarbetaren skulle hinna ringa alla under en dag.|Det beror på antalet, inte på hur de valdes.
++|För att svaren ska säga något om de tysta kunderna i stort.|Med ett slumpvist urval blir ingen sorts kund utvald med avsikt.
+-|För att ledningen skulle få veta vilka kunder som ringdes upp.|Slumpen gör det inte lättare att veta vilka de var.
+Q|sv|Vad skulle göra medarbetarens förslag mindre användbart?|ringa ett antal kunder varje månad
++|Kunder som blir uppringda säger att de är nöjda fast de inte är det.|Då ger samtalen en felaktig bild, och det var den som skulle rättas till.
+-|Företaget har redan telefonnummer till sina kunder i ett register.|Det gör förslaget lättare att genomföra.
+-|Andelen kunder som klagar är en procent även det här året.|Det ändrar inte att de tysta kunderna behöver tillfrågas.
+-|Flera kunder uppskattade att någon ringde och frågade.|Det talar för förslaget.
+
+# Tidtabellen som ingen följde | Transport
+Bussarna på en linje var ofta sena. Bolaget gav därför förarna fyra minuter mer per tur. Ändå minskade förseningarna knappt alls. När man undersökte saken visade det sig att nästan all försening uppstod vid en enda hållplats, där många betalade ombord. Den extra tiden låg utspridd över hela linjen, och förarna fick vänta in tidtabellen på andra ställen. ¶ Bolaget satte då upp en biljettautomat vid hållplatsen och tog bort två av de fyra minuterna. Under de följande tre månaderna kom nio av tio bussar i tid, mot sex av tio före den första ändringen.
+Q|hu|Vad kan man lära av texten?|nästan all försening uppstod vid en enda hållplats
+-|Att bussförare behöver mer tid för varje tur än de har.|Den extra tiden hjälpte knappt.
+-|Att resenärer ogillar att betala sin biljett ombord.|Vad resenärerna tycker nämns inte.
+-|Att det är dyrt att sätta upp biljettautomater vid hållplatser.|Kostnaden nämns inte.
++|Att det lönar sig att först ta reda på var problemet uppstår.|Åtgärden hjälpte när den sattes in vid rätt hållplats.
+Q|or|Varför hade den extra tiden så liten effekt?|låg utspridd över hela linjen
++|Den lades på hela linjen och inte där förseningen uppstod.|Förseningen kom från en hållplats, men tiden fanns överallt.
+-|Den räckte inte till för att köra hela vägen på en tur.|Förarna fick vänta in tidtabellen på flera ställen, så tid fanns.
+-|Den togs bort innan bolaget hade hunnit mäta resultatet.|Bolaget mätte och såg att förseningarna knappt minskade.
+-|Den användes av förarna för att ta en längre rast.|Raster nämns inte.
+Q|fo|Vilken slutsats följer av texten?|tog bort två av de fyra minuterna
+-|Varje tur tar nu lika lång tid som före den första ändringen.|Fyra lades till och två togs bort, så två är kvar.
++|Tidtabellen ger nu två minuter mer per tur än från början.|Fyra minuter lades till och två togs bort.
+-|Ingen betalar längre sin biljett ombord på linjens bussar.|Automaten finns vid en hållplats, men andra kan fortfarande betala ombord.
+-|Alla bussar på linjen kommer numera i tid till hållplatserna.|Nio av tio kommer i tid.
+Q|sv|Vad skulle göra det mindre säkert att automaten löste problemet?|kom nio av tio bussar i tid
+-|Fler resenärer än väntat har köpt sin biljett i automaten.|Det stärker tanken att automaten hjälpte.
+-|Automaten har fått en skylt som syns från andra sidan gatan.|Skylten gör det lättare att hitta automaten men förklarar inget annat.
++|Ett vägarbete på linjen blev färdigt samma vecka som den kom.|Då kan bussarna ha blivit punktligare av en annan orsak.
+-|Förarna var till en början tveksamma till att ändra tidtabellen.|Vad förarna tyckte påverkar inte vad som gjorde bussarna punktliga.
+
+# Ett år utan slips | Arbetsliv
+En bank tog för ett år sedan bort kravet på kostym för rådgivarna. Ledningen var orolig för att kunderna skulle få mindre förtroende. I bankens vanliga kundundersökning är förtroendet i stort sett oförändrat: 7,8 av 10 mot 7,9 året innan. Bland rådgivarna är åtta av tio nöjda med ändringen. ¶ De två kontor som ligger på mindre orter ville behålla kravet, eftersom rådgivarna där ofta möter äldre företagare, och de fick göra det. Undersökningen redovisar inte kontoren var för sig. Banken har nu bestämt att varje kontor får välja, men att alla ska bära namnskylt.
+Q|fo|Vilken slutsats följer av texten?|och de fick göra det
+-|Alla bankens rådgivare har arbetat utan kostym i ett år.|Två kontor behöll kravet.
+-|Alla rådgivare på de mindre orterna är missnöjda med ändringen.|Kontoren ville behålla kravet, men vad var och en tycker står inte.
++|Kundundersökningen omfattar även kontor som hade kvar kravet.|Undersökningen skiljer inte på kontoren, och två av dem behöll kravet.
+-|Alla kontor har nu bestämt om de vill ha kvar kravet på kostym.|Banken har bestämt att de får välja, inte att de har valt.
+Q|me|Vad saknas för att veta om klädseln påverkar kundernas förtroende?|redovisar inte kontoren var för sig
++|Siffror för kontor med och utan krav på kostym, var för sig.|Först då går det att jämföra kunder som har mött olika klädsel.
+-|En uppgift om hur mycket rådgivarna har betalat för sina kostymer.|Kostnaden säger inget om kundernas förtroende.
+-|En fråga till rådgivarna om de trivs bättre utan kostym.|Den frågan är redan ställd, och den gäller inte kunderna.
+-|En lista över vilka kontor som använder bankens nya namnskylt.|Namnskylten är en annan sak än kostymen.
+Q|hu|Vilken mening sammanfattar texten bäst?|varje kontor får välja
+-|Kunderna litar mer på rådgivare som inte bär kostym på jobbet.|Förtroendet är nästan oförändrat och har snarare sjunkit en tiondel.
+-|Rådgivarna har klagat på att de måste bära namnskylt.|Namnskylten är beslutad, men klagomål nämns inte.
+-|Banken ångrar att den tog bort kravet på kostym för rådgivarna.|Banken låter kontoren välja och visar ingen ånger.
++|Ledningens oro besannades inte, och nu får kontoren välja själva.|Texten går från oron till resultatet och beslutet.
+Q|an|Vad tänkte de två kontoren om sina kunder?|ofta möter äldre företagare
+-|Att äldre företagare sällan har tid att besöka ett bankkontor.|Texten säger att rådgivarna ofta möter dem.
++|Att äldre företagare väntar sig att en rådgivare bär kostym.|Annars skulle kundernas ålder inte vara ett skäl att behålla kravet.
+-|Att äldre företagare själva alltid bär kostym när de besöker banken.|Skälet gäller vad kunderna väntar sig, inte vad de själva har på sig.
+-|Att äldre företagare har svårt att se skillnad på rådgivarna.|Det skulle tala för namnskylt, inte för kostym.

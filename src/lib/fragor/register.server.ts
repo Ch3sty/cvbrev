@@ -8,7 +8,7 @@
 //   figurserie  fs-<g|a|e>-...
 //   deduktiv    dd-<g|a|e>-..., d6-<g|a|e>-...
 //   verbal      "<textens id>:<påståendets index>" (grund och avancerad),
-//               frågans id (expert, argumentationsanalys)
+//               frågans id (expert)
 //   numerisk    frågans id
 // Bara serverkod: bankerna har facit.
 // =============================================================================
@@ -17,8 +17,8 @@ import 'server-only';
 import { ALLA_GRUND, ALLA_AVANCERAD, ALLA_EXPERT } from '@/lib/logicTestV7/selectQuestions.v7';
 import { allaFigurFragor as allaSerier } from '@/lib/figurserierV1/select';
 import { allaFragor as allaDeduktiva } from '@/lib/deduktivV1/select';
-import { POOL_V4 as VERBAL_GRUND } from '@/lib/verbalTestV1/selectPassages.v1';
-import { POOL_V4 as VERBAL_AVANCERAD } from '@/lib/verbalTestV2/selectPassages.v2';
+import { POOL_V4 as VERBAL_GRUND, POOL_V5 as VERBAL_GRUND5 } from '@/lib/verbalTestV1/selectPassages.v1';
+import { POOL_V4 as VERBAL_AVANCERAD, POOL_V5 as VERBAL_AVANCERAD5 } from '@/lib/verbalTestV2/selectPassages.v2';
 import { getAllPassages as verbalExpert } from '@/lib/verbalTestExpert/validator';
 import { getAllPassages as numGrund } from '@/lib/numericalTest/validator';
 import { getAllPassages as numAvancerad } from '@/lib/numericalTestV2/validator';
@@ -94,25 +94,28 @@ function bygg(): RegisterRad[] {
     ut.push({ test_kind: 'deduktiv', id: q.id, niva: q.niva, band: q.niva, familj: q.family, p_prior: q.p_prior, bankfil: `src/lib/deduktivV1/bank (${q.niva})`, pensionerad: q.fran_version < 6 });
   }
 
-  const verbal = (lista: readonly unknown[], niva: Niva, fil: string) => {
+  const verbal = (lista: readonly unknown[], niva: Niva, fil: string, pensionerad = false) => {
     for (const t of lista as Text[]) {
       t.statements.forEach((s, i) => {
-        ut.push({ test_kind: 'verbal', id: `${t.id}:${i}`, niva, band: niva, familj: s.typ ?? null, p_prior: prior(t.p_prior, t.difficulty), bankfil: fil, pensionerad: false });
+        ut.push({ test_kind: 'verbal', id: `${t.id}:${i}`, niva, band: niva, familj: s.typ ?? null, p_prior: prior(t.p_prior, t.difficulty), bankfil: fil, pensionerad });
       });
     }
   };
-  verbal(VERBAL_GRUND, 'grund', 'src/lib/verbalTestV1');
-  verbal(VERBAL_AVANCERAD, 'avancerad', 'src/lib/verbalTestV2');
+  verbal(VERBAL_GRUND5, 'grund', 'src/lib/verbalV5 (grund)');
+  verbal(VERBAL_AVANCERAD5, 'avancerad', 'src/lib/verbalV5 (avancerad)');
+  verbal(VERBAL_GRUND, 'grund', 'src/lib/verbalTestV1', true);
+  verbal(VERBAL_AVANCERAD, 'avancerad', 'src/lib/verbalTestV2', true);
 
-  const underlag = (lista: readonly unknown[], kind: TestKind, niva: Niva, fil: string) => {
+  const underlag = (lista: readonly unknown[], kind: TestKind, niva: Niva, fil: string, pensionerad = false) => {
     for (const p of lista as Underlag[]) {
       for (const q of p.questions ?? []) {
         const familj = q.options?.map((o) => o.misstag?.typ).find((t): t is string => typeof t === 'string') ?? null;
-        ut.push({ test_kind: kind, id: q.id, niva, band: niva, familj, p_prior: prior(p.p_prior, q.difficulty ?? p.difficulty), bankfil: fil, pensionerad: false });
+        ut.push({ test_kind: kind, id: q.id, niva, band: niva, familj, p_prior: prior(p.p_prior, q.difficulty ?? p.difficulty), bankfil: fil, pensionerad });
       }
     }
   };
-  underlag(verbalExpert(3), 'verbal', 'expert', 'src/lib/verbalTestExpert');
+  underlag(verbalExpert(5), 'verbal', 'expert', 'src/lib/verbalV5 (expert)');
+  underlag(verbalExpert(4), 'verbal', 'expert', 'src/lib/verbalTestExpert', true);
   underlag(numGrund(3), 'numerisk', 'grund', 'src/lib/numericalTest');
   underlag(numAvancerad(3), 'numerisk', 'avancerad', 'src/lib/numericalTestV2');
   underlag(numExpert(), 'numerisk', 'expert', 'src/lib/numericalTestExpert');

@@ -1,14 +1,12 @@
 import { NextResponse } from 'next/server';
 import { TEST_KVOT_MEDDELANDE } from '@/lib/quota/kvotmeddelanden';
-import { UNDERLAG_VERSION } from '@/lib/tester/underlagVersion';
+import { nyVerbalMeta } from '@/lib/tester/verbalstart.server';
 import { cookies } from 'next/headers';
 import { createServerClient } from '@/lib/supabase/server';
 import { testSkrivKlient } from '@/lib/tests/skrivKlient';
 import { checkTestSessionAccess } from '@/lib/tests/sessionGate';
 import { checkDailyTestQuota, quotaExceededBody } from '@/lib/quota/quotaService';
 import { signalQuotaWall } from '@/lib/quota/quotaWallSignal';
-// meta.antal: sessionens antal frågor, så att procenten räknas rätt när testet kortas (testConfig.totalForSession).
-import { TOTAL_STATEMENTS as ANTAL } from '@/lib/verbalTestV1/selectPassages.v1';
 import { vnInnehall } from '@/lib/tester/vn-nivatest.server';
 
 const TEST_TYPE = 'verbal-resonemang';
@@ -51,12 +49,14 @@ export async function POST() {
     }
 
     // Create new session with test_type
-    const { data: session, error: createError } = await testSkrivKlient()
+    // Metan bär testets texter och antal uppgifter (testConfig.totalForSession).
+    const admin = testSkrivKlient();
+    const { data: session, error: createError } = await admin
       .from('logic_test_v4_sessions')
       .insert({
         user_id: user.id,
         test_type: TEST_TYPE,
-        answers: [], meta: { antal: ANTAL, underlag_version: UNDERLAG_VERSION }
+        answers: [], meta: await nyVerbalMeta(admin, user.id, 'grund'),
       })
       .select()
       .single();

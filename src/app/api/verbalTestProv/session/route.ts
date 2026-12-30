@@ -1,4 +1,6 @@
 import { UNDERLAG_META } from '@/lib/tester/underlagVersion';
+import { selectProvPassagesForSession } from '@/lib/verbalTestProv/selectProv';
+import { randomUUID } from 'crypto';
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { createServerClient } from '@/lib/supabase/server';
@@ -37,7 +39,7 @@ export async function POST() {
 
     const { data: session, error: createError } = await testSkrivKlient()
       .from('logic_test_v4_sessions')
-      .insert({ user_id: user.id, test_type: TEST_TYPE, answers: [], meta: UNDERLAG_META })
+      .insert({ user_id: user.id, test_type: TEST_TYPE, answers: [], meta: { ...UNDERLAG_META, delar: selectProvPassagesForSession(randomUUID(), UNDERLAG_META.underlag_version).map((p) => p.id) } })
       .select()
       .single();
 

@@ -347,11 +347,11 @@ export const TEST_CONFIGS: TestConfig[] = [
     levelBlurb:
       'Påståendena går att avgöra direkt mot texten. Fällan är att svara utifrån vad du redan vet i stället för vad som faktiskt står.',
     api: '/api/verbalTestV1',
-    // 10 texter × 4 påståenden (riktlinjer-tester-v2 2.5): 22 minuter var för
-    // långt och hälften lämnade på vägen. Låst mot urvalet i
+    // 6 texter × 4 påståenden från underlagsversion 5: 37 sekunder per
+    // påstående, samma tempo som övningsprovet. Låst mot urvalet i
     // __tests__/testConfig.totals.test.ts.
-    totalQuestions: 40,
-    minutes: 20,
+    totalQuestions: 24,
+    minutes: 15,
     quotaFeature: 'test:verbal-resonemang',
     nextSlug: 'verbal-resonemang-v2',
   },
@@ -360,13 +360,13 @@ export const TEST_CONFIGS: TestConfig[] = [
     kind: 'verbal',
     level: 'avancerad',
     title: 'Verbalt resonemang, avancerad nivå',
-    description: 'Läs en text och avgör om påståenden stämmer. Nivån med längre texter och fler nyanser.',
+    description: 'Läs en text och avgör om påståenden stämmer. Nivån där du ofta behöver två uppgifter ur texten.',
     levelBlurb:
-      'Längre texter och påståenden som ligger nära varandra. Skillnaden mellan "falskt" och "går inte att avgöra" är där de flesta poängen tappas.',
+      'Påståenden där du lägger ihop två uppgifter, eller där ett villkor avgör. Se upp med skillnaden mellan "falskt" och "går inte att avgöra".',
     api: '/api/verbalTestV2',
-    // 10 texter × 4 påståenden, samma kortning som grundnivån.
-    totalQuestions: 40,
-    minutes: 20,
+    // 6 texter × 4 påståenden, som grundnivån.
+    totalQuestions: 24,
+    minutes: 15,
     quotaFeature: 'test:verbal-resonemang-v2',
     requiresFeature: 'tests_above_base',
     nextSlug: 'verbal-resonemang-expert',
@@ -376,12 +376,13 @@ export const TEST_CONFIGS: TestConfig[] = [
     kind: 'verbal',
     level: 'expert',
     title: 'Verbalt resonemang, expertnivå',
-    description: 'Argumentationsanalys och felslut. Nivån som prövar hur ett resonemang håller ihop.',
+    description: 'Två korta texter att väga mot varandra, och frågor om vad ett resonemang bygger på.',
     levelBlurb:
-      'Här räcker det inte att läsa noggrant. Du ska hitta vad ett argument vilar på, var det brister och vilket antagande som bär slutsatsen.',
+      'I fyra av texterna behöver du två källor för att svara. I två väljer du bland fyra svar: huvudtanken, slutsatsen eller det som är underförstått.',
     api: '/api/verbalTestExpert',
-    totalQuestions: 32,
-    minutes: 35,
+    // 4 textpar × 4 påståenden och 2 texter × 4 frågor med fyra svar.
+    totalQuestions: 24,
+    minutes: 18,
     quotaFeature: 'test:verbal-resonemang-expert',
     requiresFeature: 'tests_above_base',
   },
@@ -519,6 +520,7 @@ const BY_SLUG = new Map(TEST_CONFIGS.map((c) => [c.slug, c]))
 export const LEGACY_TOTAL: Readonly<Record<string, number>> = {
   'verbal-resonemang': 60,
   'verbal-resonemang-v2': 60,
+  'verbal-resonemang-expert': 32,
   'numeriskt-test': 32,
   'numeriskt-test-v2': 32,
   'numeriskt-test-expert': 32,

@@ -1,0 +1,137 @@
+# Röda pilar på leden | Friluftsliv
+Omkring 40 vandrare gick varje sommar vilse på en led i ett naturområde. I maj satte föreningen som sköter leden upp röda pilar vid alla vägskäl. Den sommaren gick bara tolv vilse. Ordföranden är säker på att det beror på pilarna. ¶ Antalet vandrare var ungefär lika stort som tidigare år. Samma sommar kom en ny karta till mobilen, och var tredje vandrare laddade ner den. Ingen frågade de tolv om de hade kartan. ¶ En medlem påpekar att nio av de tolv gick fel på samma ställe, där leden korsar en skogsväg. Hon vill flytta pilen där, så att den syns en bit före korsningen.
+Q|sv|Vilken uppgift i texten gör ordförandens slutsats osäker?|kom en ny karta till mobilen
+-|Antalet vandrare på leden var ungefär lika stort som tidigare år.|Det stärker slutsatsen. Att färre gick vilse beror då inte på färre vandrare.
++|Vandrarna kunde börja använda en karta i mobilen samma sommar.|Kartan kan också vara skälet till att färre gick vilse.
+-|Pilarna sattes upp i maj, innan sommarens vandrare kom.|Pilarna fanns på plats i tid och kan därför ha hjälpt.
+-|Medlemmen vill flytta pilen vid korsningen med skogsvägen.|Det gäller hur en av pilarna kan bli bättre, inte om de andra har hjälpt.
+Q|me|Vad bör föreningen fråga dem som går vilse nästa sommar?|Ingen frågade de tolv om de hade kartan
+-|Vilken tid på året de helst är ute och vandrar i naturen.|Svaret visar inte om det är pilarna eller kartan som hjälper.
+-|Hur lång tid det tog för dem att resa till naturområdet.|Resan dit har inget med felen på leden att göra.
+-|Om de vill bli medlemmar i föreningen som sköter leden.|Det säger inget om varför de gick fel.
++|Om de använde kartan i mobilen när de gick fel.|Då går det att börja skilja kartans betydelse från pilarnas.
+Q|an|Vad tar medlemmen för givet i sitt förslag?|så att den syns en bit före korsningen
++|Att vandrarna ser pilen för sent där den sitter i dag.|Annars skulle det inte hjälpa att flytta den.
+-|Att vandrarna inte förstår vad de röda pilarna betyder.|Då skulle det inte räcka att flytta pilen.
+-|Att det behövs fler pilar vid de andra vägskälen på leden.|Hon vill flytta en pil, inte sätta upp fler.
+-|Att de flesta som går fel saknar kartan i sin mobil.|Hennes förslag gäller pilen och bygger inte på vem som har kartan.
+Q|fo|Vilken slutsats följer av texten?|nio av de tolv gick fel på samma ställe
+-|Var tredje av dem som gick vilse hade kartan i mobilen.|Var tredje gäller alla vandrare. De som gick vilse fick aldrig frågan.
+-|De flesta vandrare på leden hade laddat ner den nya kartan.|Bara var tredje hade laddat ner den.
++|Vid ledens övriga vägskäl gick högst tre personer vilse.|Nio av tolv gick fel vid skogsvägen. Då återstår tre.
+-|Pilen vid skogsvägen kommer att flyttas före nästa sommar.|Det är medlemmens förslag. Något beslut nämns inte.
+
+# Från 42 rätter till 18 | Restaurang
+En restaurang kortade i januari sin meny från 42 rätter till 18. Väntetiden på maten sjönk från 35 till 22 minuter, och köket slänger hälften så mycket råvaror. ¶ Antalet gäster per vecka är ungefär detsamma som förut, men varje gäst handlar för tio procent mer. Ägaren tror att fler hinner beställa efterrätt. Restaurangen höjde också alla priser med fyra procent i januari. ¶ Några stamgäster saknade sina gamla favoriter. Därför lagar köket numera en av de borttagna rätterna varje torsdag. Förut var torsdagen en av veckans sämsta kvällar. Nu är den näst bäst. Ägaren säger att det är just de gamla rätterna som lockar.
+Q|fo|Vilken slutsats följer av texten?|varje gäst handlar för tio procent mer
+-|Restaurangen får in mindre pengar än före ändringen.|Gästerna är ungefär lika många, och var och en handlar för mer.
++|Prishöjningen förklarar inte hela ökningen per gäst.|Priserna steg med fyra procent, men gästerna handlar för tio procent mer.
+-|Köket slänger hälften av de råvaror som det köper in.|Det slänger hälften så mycket som förut, inte hälften av allt.
+-|Gästerna stannar kortare tid på restaurangen än förut.|Väntetiden på maten är kortare, men hur länge gästerna stannar står inte.
+Q|an|Vad bygger ägarens förklaring till de större notorna på?|fler hinner beställa efterrätt
+-|Att gästerna brukar välja den dyraste rätten på menyn.|Ägaren talar om efterrätter, inte om vilken varmrätt gästerna väljer.
+-|Att gästerna har börjat komma i större sällskap än förut.|Antalet gäster är ungefär detsamma, och uppgiften gäller varje gäst.
+-|Att efterrätterna har blivit billigare sedan i januari.|Alla priser höjdes i januari.
++|Att väntan tidigare fick gäster att avstå från efterrätt.|Annars skulle en kortare väntetid inte ge fler efterrätter.
+Q|or|Varför lagar köket en borttagen rätt på torsdagar?|Därför lagar köket numera en av de borttagna rätterna
++|En del gäster ville ha tillbaka rätter som hade försvunnit.|Några stamgäster saknade sina gamla favoriter.
+-|Köket behövde göra av med råvaror som hade blivit över.|Köket slänger mindre än förut. Överblivna råvaror nämns inte som skäl.
+-|Torsdagen var redan den kväll då flest gäster kom.|Torsdagen var en av veckans sämsta kvällar.
+-|Ägaren ångrade att menyn hade gjorts kortare i januari.|Menyn är fortfarande kort, och ägaren visar ingen ånger.
+Q|sv|Vilken ny uppgift skulle göra det osäkert att de gamla rätterna lockar på torsdagar?|det är just de gamla rätterna som lockar
+-|Stamgästerna berättar för sina vänner om torsdagens rätt.|Det talar för att rätten lockar.
+-|Torsdagens rätt tar ofta slut innan kvällen är över.|Det visar att många vill ha den.
++|Teatern intill började samtidigt spela på torsdagar.|Då kan gästerna komma för teaterns skull.
+-|Köket lagar en ny borttagen rätt varje torsdag i månaden.|Det säger inget om någon annan orsak till att gästerna kommer.
+
+# Tystare efter ombyggnaden | Kontor
+Ett arkitektkontor tog för två år sedan bort alla enskilda rum. Tanken var att medarbetarna skulle prata mer med varandra. En undersökning visar att de i stället pratar mindre. Däremot skickar de fler meddelanden, även till den som sitter bredvid. ¶ Kontorschefen trodde först att folk hade fått för mycket att göra. Men antalet uppdrag per person är detsamma som förut. I intervjuer säger många att de låter bli att prata för att inte störa, eftersom alla hör allt. ¶ Nu byggs tolv små rum där två personer kan sitta och prata. De enskilda rummen kommer inte tillbaka. Chefen menar att felet inte är den öppna lokalen i sig, utan att det saknas ställen att prata på.
+Q|hu|Vilken är kontorschefens uppfattning efter intervjuerna?|det saknas ställen att prata på
+-|Medarbetarna borde sluta skicka meddelanden till varandra.|Chefen säger inget om att meddelandena ska upphöra.
+-|De enskilda rummen borde aldrig ha tagits bort från kontoret.|Hon menar att den öppna lokalen i sig inte är felet.
++|Medarbetarna saknar platser där de kan prata utan att störa.|Därför byggs tolv små rum för samtal.
+-|Medarbetarna har för mycket att göra för att hinna prata.|Det trodde hon först, men antalet uppdrag har inte ökat.
+Q|or|Varför pratar medarbetarna mindre, enligt dem själva?|låter bli att prata för att inte störa
++|De tar hänsyn till andra som arbetar i samma lokal.|De säger att alla hör allt och att de inte vill störa.
+-|De sitter längre bort från varandra än före ombyggnaden.|Texten säger inget om avståndet, och några skriver till den som sitter bredvid.
+-|De har fler uppdrag än de hade före ombyggnaden.|Antalet uppdrag per person är detsamma.
+-|De tycker att det går snabbare att skriva än att prata.|Det kan vara så, men det är inte det skäl de ger.
+Q|sv|Varför håller inte chefens första förklaring?|antalet uppdrag per person är detsamma som förut
+-|Medarbetarna berättar att de trivs bra med sina uppdrag.|Trivsel nämns inte och säger inget om hur mycket de har att göra.
+-|Kontoret har anställt fler för att alla ska hinna med.|Några nya anställda nämns inte.
+-|Medarbetarna skickar fler meddelanden än de gjorde förut.|Det visar inte om de har mycket eller lite att göra.
++|Var och en har lika mycket arbete som före ombyggnaden.|Då kan mer arbete inte vara skälet till att de pratar mindre.
+Q|fo|Vilken slutsats följer av texten?|skulle prata mer med varandra
+-|De tolv nya rummen har fått medarbetarna att prata mer.|Rummen håller på att byggas. Vilken effekt de får är okänt.
++|Ombyggnaden har hittills haft motsatt verkan mot den tänkta.|Tanken var att de skulle prata mer, men de pratar mindre.
+-|De flesta medarbetare vill ha tillbaka de enskilda rummen.|Medarbetarna berättar varför de pratar mindre, inte vilka rum de vill ha.
+-|Medarbetarna samarbetade bättre när de satt i egna rum.|De pratade mer förut, men hur bra de samarbetade står inte.
+
+# Högt gräs vid skogen | Miljö
+En kommun lät för tre år sedan fyra gräsmattor växa till ängar. Ängarna slås en gång om året, och skötseln av dem kostar en tredjedel av vad den gjorde förut. ¶ I somras räknade en biolog fjärilar. Hon fann 19 arter på ängarna och sju på de gräsmattor som fortfarande klipps. Ingen räknade fjärilar på de fyra platserna före ändringen. De valdes för att de ligger intill skogen, medan de andra gräsmattorna ligger mitt i staden. ¶ Några boende klagade på att ängarna såg ovårdade ut. Kommunen började då klippa en smal kant runt dem. Klagomålen har blivit färre, trots att resten av gräset är lika högt.
+Q|sv|Vilken uppgift gör det osäkert att det höga gräset förklarar antalet arter?|valdes för att de ligger intill skogen
+-|Ängarna slås en gång om året.|Det beskriver hur det höga gräset sköts men ger ingen annan förklaring.
+-|Några av de boende tyckte att ängarna såg ovårdade ut.|Vad de boende tycker påverkar inte antalet fjärilar.
++|Ängarna ligger närmare skogen än de andra gräsmattorna.|Då kan läget vara skälet till att det finns fler arter där.
+-|Biologen räknade fjärilar både på ängar och på gräsmattor.|Det var nödvändigt för att kunna jämföra dem.
+Q|fo|Vilken slutsats följer av texten?|kostar en tredjedel av vad den gjorde förut
+-|Kommunen sparar en tredjedel av kostnaden för de fyra platserna.|Kostnaden är en tredjedel av den gamla. Då är besparingen två tredjedelar.
+-|Ängarna har fått tolv nya arter av fjärilar på tre år.|Skillnaden mot gräsmattorna är tolv. Hur många som fanns från början vet ingen.
+-|Kommunen ska låta fler gräsmattor i staden växa till ängar.|Texten nämner inga planer på fler ängar.
++|Skötseln av de fyra platserna har blivit två tredjedelar billigare.|Kostar den en tredjedel av förut har två tredjedelar försvunnit.
+Q|me|Vad saknas för att veta om fjärilarna har blivit fler på ängarna?|Ingen räknade fjärilar på de fyra platserna före ändringen
++|En räkning från tiden innan gräset fick växa.|Utan en siffra från början går det inte att se någon förändring.
+-|En räkning av hur många som besöker ängarna.|Antalet besökare visar inte om fjärilarna har blivit fler.
+-|En uppgift om vad det kostar att slå ängarna.|Kostnaden säger inget om fjärilarna.
+-|En fråga till de boende om vad de tycker om fjärilar.|Vad de boende tycker visar inte hur många arter som finns.
+Q|an|Vad tänkte kommunen troligen när den började klippa kanten?|började då klippa en smal kant runt dem
+-|Att fjärilarna trivs bättre i kort gräs än i högt.|Kanten kom efter klagomålen och handlade inte om fjärilarna.
++|Att en klippt kant får ängen att se skött ut.|Klagomålen gällde att ängarna såg ovårdade ut.
+-|Att kanten gör det billigare att slå resten av ängen.|Att klippa en kant är extra arbete, och kostnaden var inte problemet.
+-|Att de boende behövde en väg genom ängarna till skogen.|Kanten går runt ängarna, och ingen hade bett om en väg.
+
+# Nyhetsbrevet som bytte dag | Kommunikation
+En branschförening skickade länge sitt nyhetsbrev på fredagar, och 21 procent av mottagarna öppnade det. I mars bytte föreningen till tisdagar. Då steg andelen till 31 procent. Redaktören drog slutsatsen att tisdag är en bättre dag. ¶ I mars rensade föreningen också sin lista. De som inte hade öppnat ett enda brev på två år togs bort, och antalet mottagare sjönk från 10 000 till 7 000. ¶ En kollega räknade efter. Förut öppnades brevet av 2 100 personer och nu av 2 170. Hon föreslår att hälften av mottagarna får brevet på tisdagar och hälften på fredagar i två månader. Vem som hamnar i vilken grupp ska lottas.
+Q|hu|Vad vill kollegan visa med sin uträkning?|Förut öppnades brevet av 2 100 personer
++|Andelen har stigit mest för att listan har blivit kortare.|Nästan lika många öppnar brevet, men de är en större del av en kortare lista.
+-|Fredag är en bättre dag än tisdag för att skicka brevet.|Uträkningen avgör inte vilken dag som är bäst. Det ska försöket visa.
+-|Redaktören har räknat fel på hur många som öppnar brevet.|31 procent av 7 000 är 2 170, så andelen stämmer.
+-|Föreningen förlorade många läsare när listan rensades.|De som togs bort hade inte öppnat något brev på två år.
+Q|fo|Vilken slutsats följer av texten?|antalet mottagare sjönk från 10 000 till 7 000
+-|De flesta som är kvar på listan öppnar brevet varje vecka.|31 procent öppnar brevet, och det är mindre än hälften.
+-|De som togs bort från listan hade bett att få slippa brevet.|De togs bort för att de inte hade öppnat brevet.
++|3 000 av mottagarna hade inte öppnat brevet på två år.|Så många togs bort, och det var skälet till att de togs bort.
+-|Brevet skickas till fler personer nu än det gjorde i februari.|Listan har krympt från 10 000 till 7 000.
+Q|me|Varför är det bra att lotta mottagarna till två grupper?|Vem som hamnar i vilken grupp ska lottas
+-|Då får varje mottagare brevet två gånger i veckan.|Varje grupp får brevet på sin dag, alltså en gång i veckan.
+-|Då växer listan till lika många mottagare som före mars.|Listan delas i två, och antalet mottagare är detsamma.
+-|Då kan mottagarna själva välja den dag som passar dem.|Lotten avgör, inte mottagarna.
++|Då är det dagen och inget annat som skiljer grupperna åt.|Med lottade grupper beror en tydlig skillnad troligen på dagen.
+Q|sv|Vilket resultat skulle stödja redaktörens slutsats?|slutsatsen att tisdag är en bättre dag
+-|Lika många i de två grupperna öppnar sitt brev.|Då spelar dagen ingen roll.
++|Klart fler i gruppen med tisdagsbrev öppnar det.|Då är det dagen som gör skillnad, precis som redaktören tror.
+-|Andelen stiger när fler adresser tas bort från listan.|Det stöder att listan är förklaringen, inte dagen.
+-|Andelen är 31 procent även om brevet görs kortare.|Brevets längd säger inget om vilken dag som är bäst.
+
+# Volontärerna som kom tillbaka | Ideellt arbete
+En musikfestival behöver 300 volontärer varje år. Länge var det bara fyra av tio som ställde upp igen året därpå. Ett år gav arrangören alla en finare tröja och en fest efteråt, men andelen blev densamma. ¶ Förra året fick volontärerna i stället välja uppgift själva. De fick också veta sina arbetstider en månad i förväg. I år kom sex av tio tillbaka. Det sparar tid, eftersom bara nya volontärer behöver utbildning. ¶ Arrangören drar slutsatsen att folk kommer tillbaka när de får bestämma och kan planera, inte för att de får gåvor. Hon vet däremot inte vilken av förra årets två ändringar som betydde mest.
+Q|hu|Vilken är arrangörens viktigaste slutsats?|när de får bestämma och kan planera
+-|Volontärer kommer tillbaka om de får en finare tröja och en fest.|Det prövades, och andelen blev densamma.
+-|Volontärer behöver längre utbildning innan festivalen börjar.|Texten säger bara att nya volontärer behöver utbildning.
+-|Volontärer vill ha samma uppgift varje år på festivalen.|De ville välja själva. Vilken uppgift de valde står inte.
++|Volontärer vill kunna påverka sitt arbete och veta sina tider.|Andelen steg först när de fick välja uppgift och få tiderna tidigt.
+Q|fo|Vilken slutsats följer av texten?|bara nya volontärer behöver utbildning
++|Festivalen behöver utbilda färre personer i år än förra året.|Fler kom tillbaka, och då behövs färre nya för att bli 300.
+-|Hälften av årets volontärer är nya på festivalen.|Sex av tio kom tillbaka, så färre än hälften är nya.
+-|Tröjan och festen gjorde att färre volontärer kom tillbaka.|Andelen blev densamma, varken högre eller lägre.
+-|Festivalen klarar sig med färre volontärer än den gjorde förut.|Den behöver 300 varje år.
+Q|me|Hur kan arrangören ta reda på vilken ändring som betydde mest?|vilken av förra årets två ändringar som betydde mest
+-|Ge alla volontärer båda ändringarna en gång till nästa år.|Då går det fortfarande inte att skilja ändringarna åt.
+-|Räkna hur många volontärer som deltog i festen efteråt.|Festen var inte en av förra årets ändringar.
++|Låta en grupp få den ena ändringen och en grupp den andra.|Då går det att jämföra vad var och en av ändringarna ger.
+-|Fråga nya volontärer varför de har anmält sig till festivalen.|De nya var inte med förra året och har inte märkt ändringarna.
+Q|sv|Vad skulle göra det osäkert att ändringarna fick fler att komma tillbaka?|I år kom sex av tio tillbaka
+-|Många valde samma uppgift som de hade haft tidigare.|De fick ändå välja själva, och det kan ha betytt något för dem.
++|I år fick volontärerna för första gången betalt för resan.|Då kan den betalda resan vara skälet till att fler kom tillbaka.
+-|Volontärerna fick sina arbetstider i ett mejl.|Hur tiderna skickades ger ingen annan förklaring.
+-|Festivalen hade lika många volontärer i år som förra året.|Antalet är alltid 300. Det säger inget om varför fler kom tillbaka.

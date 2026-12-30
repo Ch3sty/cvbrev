@@ -32,3 +32,10 @@
 - Deduktivt: bankversion 6 med 758 frågor i testerna och det fria provet. deduktivt-induktivt-test har två nya uppgifter på brädet (ordningsuppgift, tabellpussel), en mening om brädet och en mening om att 3,07 av 5 gäller den förra omgången. shl-test har ett stycke om Verify Interactive Deductive med källa och en schemauppgift. Hubben: texten om deduktivt, provbilden och svaret på frågan om vilka uppgifter som finns. Titlar, adresser, H2-id och schema är oförändrade.
 
 Deduktivt, efter slutkontrollen samma dag: hubbens text om övningsprovet säger nu att SHL:s antal och tid gäller SHL:s interaktiva deduktiva test, och bara när SHL är valt. SEO-agenten godkände sidorna. Nya vikter: deduktivt-induktivt-test 51,2 kB, shl-test 42,2 kB, hubben 75,7 kB.
+
+## 2026-12-30, verbalt
+
+- Hela den verbala banken är ny (underlagsversion 5): 225 texter och 900 uppgifter i två stycken per text, med lösningen i tre steg. Testen har 24 påståenden, 15 minuter på Grund och Avancerad och 18 på Expert. De gamla texterna används inte i nya test, men gamla genomgångar visas som förut.
+- verbalt-test-guide: ett nytt övningskort med en egen text och tre påståenden efter arbetsordningen, en mening om att 82 % och 14 s gäller den förra omgången, updated 2026-12-30. Titel, H1, beskrivning, H2-id, FAQ och strukturerad data är oförändrade.
+- verktyg/rekryteringstester: ny provuppgift för verbalt. aon-cut-e-test: orden "i samma korta tempo" borttagna.
+- Orörda: shl-test, cubiks-logiks-test, i-prov, ordforstaelse-test, arbetspsykologiska-tester, logiska-tester, numeriskt-test-guide, logiktest-exempel-med-losningar.

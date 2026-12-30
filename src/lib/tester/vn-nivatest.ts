@@ -19,6 +19,8 @@ export interface VnVisatUnderlag {
   amne: string | null;
   /** Texten (verbalt) eller argumentet (verbalt expert). */
   text?: string;
+  /** Verbalt expert från underlagsversion 5: två korta texter i stället för en. */
+  kallor?: { rubrik: string; text: string }[];
   /** Numeriskt: inledningen, tabellen och diagrammet. */
   kontext?: string | null;
   tabell?: { headers: string[]; rows: (string | number)[][]; caption?: string; highlightLastRow?: boolean } | null;

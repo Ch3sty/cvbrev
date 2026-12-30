@@ -20,6 +20,8 @@
  *               underlag tänder det räkningen bygger på (anvander), och
  *               räknevägen står i domen (TypRitare.Forklaring). Saknas
  *               fälten står förklaringen ensam, som förut.
+ *
+ * Ord och text från underlagsversion 5 ritas av Verbal5.tsx.
  */
 
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
@@ -30,6 +32,7 @@ import type { VnVisadUppgift, VnVisatUnderlag } from '@/lib/tester/vn-nivatest'
 import { BOKSTAV, SvarRad, SvarTal, Pill, tillstandFor, type Tillstand } from '../Svarskort'
 import type { ForklaringInnehallProps, RamUppgift, TypRitare, UppgiftProps } from '../typ'
 import { delaRubrik, hardaMellanrum, lasVnData, Raknevag, SifferInnehall, sifferOm, SlagIkon, slagFor, type VnData } from './Siffror'
+import { arVerbal5, Forklaring5, Fraga5, Fragerad5, TreRad5, Underlag5, Varfor5 } from './Verbal5'
 import s from './vn.module.css'
 
 export { delaRubrik }
@@ -92,6 +95,7 @@ export function amneText(amne: string | null | undefined): string | null {
 
 function eyebrow(u: VnU): string {
   if (u.kind === 'numerisk') return VN_ORD.fraga(u.iDel, u.delAntal, sifferOm(u.underlag))
+  if (arVerbal5(u)) return u.form === 'tre' ? `Påstående ${u.iDel} av ${u.delAntal}` : `Fråga ${u.iDel} av ${u.delAntal}`
   if (u.underlag.typ === 'argument') return VN_ORD.argument(u.iDel, u.delAntal)
   return u.form === 'tre' ? VN_ORD.pastaende(u.iDel, u.delAntal) : VN_ORD.uppgiftText(u.iDel, u.delAntal)
 }
@@ -224,7 +228,12 @@ function PratIkon() {
  * brickan "Argument". Siffrorna: papperet med mörkt huvud (Siffror.tsx).
  * Mobil: egen rullning i rutan med "Texten fortsätter" nedtill.
  */
-export function VnUnderlag({ u, genomgang = false, facitData }: { u: VnU; genomgang?: boolean; facitData?: unknown }) {
+export function VnUnderlag(p: { u: VnU; genomgang?: boolean; facitData?: unknown }) {
+  return arVerbal5(p.u) ? <Underlag5 {...p} amne={amneText(p.u.underlag.amne)} /> : <VnUnderlagFore5 {...p} />
+}
+
+/** Siffror och tabeller, och ord och text i underlagsversion 1 till 4. */
+function VnUnderlagFore5({ u, genomgang = false, facitData }: { u: VnU; genomgang?: boolean; facitData?: unknown }) {
   const ul = u.underlag
   const ref = useRef<HTMLElement | null>(null)
   const mer = useMerUnder(ref)
@@ -414,7 +423,8 @@ function TreRader({ u, vald, facit, efterFel, onValj, disabled }: { u: VnU; vald
   )
 }
 
-export function VnUppgift({ u, vald, facit, efterFel, onValj, last }: UppgiftProps<VnU>) {
+export function VnUppgift({ u, vald, facit, efterFel, onValj, last, facitData }: UppgiftProps<VnU>) {
+  const v5 = arVerbal5(u)
   useSfg(u.form === 'tre' && !last && Boolean(onValj), onValj)
   // p i artiklarnas provruta (RubrikTagg, omgång 2 steg C), annars h2.
   const Rubrik = useRubrikTagg()
@@ -428,16 +438,20 @@ export function VnUppgift({ u, vald, facit, efterFel, onValj, last }: UppgiftPro
             data-uppgift-rubrik
             className="mt-1 font-sess-display text-[18px] font-bold leading-6 outline-none [text-wrap:pretty] lg:mt-2 lg:text-[23px] lg:leading-[30px]"
           >
-            {u.text}
+            {v5 ? <Fraga5 u={u} facitData={facitData} /> : u.text}
           </Rubrik>
         </div>
-        {u.form === 'tre' ? (
+        {v5 ? <Fragerad5 u={u} /> : null}
+        {u.form === 'tre' && v5 ? (
+          <TreRad5 u={u} vald={vald} facit={facit} efterFel={efterFel} onValj={onValj} disabled={last} />
+        ) : u.form === 'tre' ? (
           <TreRader u={u} vald={vald} facit={facit} efterFel={efterFel} onValj={onValj} disabled={last} />
         ) : (
-          <div role="radiogroup" aria-label={VN_ORD.svarAria} className="flex flex-col gap-2 lg:gap-2.5">
+          <div role="radiogroup" aria-label={VN_ORD.svarAria} className={`flex flex-col gap-2 lg:gap-2.5 ${v5 ? 'v5-rader' : ''}`}>
             {u.alternativ.map((a, i) => (
               <SvarRad key={a.id} i={i} tillstand={tillstandFor(i, vald, facit)} ditt={facit != null && vald === i} efterFel={efterFel} disabled={last} onValj={onValj}>
                 {a.text}
+                {v5 && facit != null ? <Varfor5 id={a.id} facitData={facitData} /> : null}
               </SvarRad>
             ))}
           </div>
@@ -519,10 +533,10 @@ const UNDERLAG = { nyckel: (u: VnU) => u.del, Ritare: VnUnderlag }
  */
 function VnMiniatyr({ u }: { u: VnU }) {
   if (u.kind === 'verbal') {
-    const ord = u.text.split(/s+/).slice(0, 4).join(' ')
+    const ord = u.text.split(/\s+/).slice(0, 4).join(' ')
     return (
       <span className="inline-flex h-[22px] max-w-[160px] items-center rounded-[5px] bg-papper-2 px-2" data-mini="verbal">
-        <span className="truncate text-[11px] font-semibold text-ink-1">{`${ord}${u.text.split(/s+/).length > 4 ? ' …' : ''}`}</span>
+        <span className="truncate text-[11px] font-semibold text-ink-1">{`${ord}${u.text.split(/\s+/).length > 4 ? ' …' : ''}`}</span>
       </span>
     )
   }
@@ -565,6 +579,7 @@ export const VERBAL: TypRitare<VnU> = {
   Miniatyr: VnMiniatyr,
   RadIkon: VnRadIkon,
   arkGrupper: grupper,
+  Forklaring: Forklaring5,
 }
 
 export const NUMERISK: TypRitare<VnU> = {

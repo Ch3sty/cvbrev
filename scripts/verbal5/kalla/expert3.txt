@@ -1,0 +1,103 @@
+# Två hundar på pensionat | Djur
+A>Regler för hundpensionatet>Hunden ska vara minst sju månader gammal. Den ska vara vaccinerad minst två veckor före inlämningen, och vaccinet gäller i ett år. Priset är 350 kronor per natt. Om två hundar från samma familj delar rum kostar den andra hunden 200 kronor per natt.
+B>Bokning från en familj>Vi vill lämna Bella och Sixten fredagen den 10 juli och hämta dem måndagen den 13 juli. De kan dela rum. Bella är fyra år och vaccinerades i mars i år. Sixten är åtta månader och vaccinerades den 1 juli. Sixten har aldrig varit på något pensionat.
+S|kv|Enligt prislistan kostar vistelsen [1 650 kronor] för de två hundarna.|kostar den andra hunden 200 kronor per natt ;; hämta dem måndagen den 13 juli|Det är tre nätter. De två hundarna kostar 550 kronor per natt, alltså 1 650 kronor.
+F|ti|Sixten vaccinerades [tillräckligt långt före] inlämningen.|minst två veckor före inlämningen ;; vaccinerades den 1 juli|Från den 1 till den 10 juli är det nio dagar. Det ska vara minst två veckor.
+F|vi|Pensionatet måste säga nej till Sixten [på grund av åldern].|minst sju månader gammal ;; Sixten är åtta månader|Gränsen är sju månader, och Sixten är åtta. Åldern är alltså inget hinder.
+G|gr|Bella har till skillnad från Sixten bott [på ett pensionat] tidigare.|Sixten har aldrig varit på något pensionat|Uppgiften gäller bara Sixten. Om Bella har varit på pensionat står inte.
+
+# Broschyren till mötet | Trycksaker
+A>Tryckeriets villkor>Kommer filerna före klockan 12 börjar vi trycka nästa arbetsdag. Filer som kommer senare räknas till dagen efter. Tryckningen tar två arbetsdagar, och leveransen sker på den tredje. Ändringar efter att kunden har godkänt provtrycket kostar 800 kronor. Leveransen ingår vid minst 5 000 exemplar, annars kostar den 450 kronor.
+B>Beställarens anteckningar>Vi beställde 4 000 broschyrer. Filerna skickades på måndagen klockan 14, och samma eftermiddag godkände vi provtrycket. Samma kväll såg vi att telefonnumret var fel, och tryckeriet ändrade det åt oss. Broschyrerna ska användas på ett möte på fredag klockan 13.
+S|ti|Eftersom filerna kom på eftermiddagen börjar tryckningen [först på onsdagen].|Filer som kommer senare räknas till dagen efter ;; på måndagen klockan 14|Filerna räknas till tisdagen. Då börjar tryckningen på onsdagen.
+S|vi|Det nya telefonnumret gör beställningen [800 kronor dyrare].|Ändringar efter att kunden har godkänt provtrycket ;; Samma kväll såg vi att telefonnumret var fel|Provtrycket var redan godkänt när felet upptäcktes. Då kostar en ändring 800 kronor.
+F|kv|Beställningen är [så stor att leveransen ingår].|Leveransen ingår vid minst 5 000 exemplar ;; Vi beställde 4 000 broschyrer|4 000 är färre än 5 000. Leveransen kostar därför 450 kronor.
+G|ti|Broschyrerna levereras [innan mötet börjar] på fredagen.|leveransen sker på den tredje ;; på ett möte på fredag klockan 13|Leveransen kommer på fredagen, men inte vilken tid. Mötet börjar klockan 13.
+
+# Platserna vid bryggan | Båtliv
+A>Regler för båtplatser>Avgiften betalas senast den 1 april. Den som betalar senare förlorar platsen till den som står först i kön. Båten får vara högst tre meter bred. En medlem får låna ut sin plats i sammanlagt högst fyra veckor per sommar. Utlåningen ska anmälas till hamnvakten i förväg.
+B>Hamnvaktens anteckningar i september>Plats 12: betald den 20 mars, båten är 3,2 meter bred. Plats 15: betald den 9 april. Plats 18: betald den 28 mars, utlånad 1 till 21 juni och 1 till 14 augusti. Kön: elva personer väntar, och den första har stått där i sex år.
+F|tv|Båten på plats 12 [följer reglerna för hur bred] en båt får vara.|högst tre meter bred ;; båten är 3,2 meter bred|Båten är två decimeter för bred.
+S|ti|Medlemmen på plats 15 förlorar platsen [eftersom avgiften kom för sent].|Den som betalar senare förlorar platsen ;; betald den 9 april|Avgiften skulle ha betalats senast den 1 april. Den kom åtta dagar för sent.
+S|kv|Plats 18 var utlånad [längre än vad som är tillåtet].|i sammanlagt högst fyra veckor per sommar ;; utlånad 1 till 21 juni och 1 till 14 augusti|Tre veckor i juni och två i augusti blir fem veckor. Gränsen är fyra.
+G|eg|Den som står först i kön har en båt som är [smal nog för bryggan].|den första har stått där i sex år|Vi vet hur länge personen har väntat, men inte hur bred båten är.
+
+# Tre bilder till juryn | Tävling
+A>Regler för fototävlingen>Varje deltagare lämnar högst tre bilder. De ska vara tagna i kommunen under de senaste tolv månaderna. Juryn väljer tio bilder till en utställning. Fotografen äger alltid sina bilder, men kommunen får använda de tio utvalda i sina broschyrer utan att betala. Vinnaren får 5 000 kronor.
+B>Mejl till juryn>Hej! Jag har lämnat tre bilder till tävlingen. Två av dem tog jag i somras vid kyrkan här i kommunen. Den tredje tog jag vid sjön för två år sedan. Nu har jag en nyare bild från samma sjö. Kan jag byta?
+F|ti|Den bild från sjön som är inlämnad [uppfyller tävlingens krav].|under de senaste tolv månaderna ;; vid sjön för två år sedan|Bilden är två år gammal. Den får vara högst tolv månader.
+S|vi|Väljs en bild från kyrkan ut får kommunen [använda den gratis].|använda de tio utvalda i sina broschyrer utan att betala|Kommunen får använda de utvalda bilderna i sina broschyrer utan att betala.
+G|vi|Fotografen [får byta ut] bilden från sjön mot en nyare.|Kan jag byta|Reglerna säger hur många bilder som får lämnas, men inget om att byta.
+G|ti|Juryn väljer [minst en av bilderna] från kyrkan.|Juryn väljer tio bilder till en utställning ;; i somras vid kyrkan här i kommunen|Bilderna från kyrkan uppfyller kraven, men vad juryn tycker om dem står inte.
+
+# Lunch för den som är allergisk | Mat
+A>Information från köket>Specialkost beställs senast tre arbetsdagar i förväg. Kommer beställningen senare ordnar vi den om vi hinner, och då kostar den 50 kronor extra per person. Den vegetariska rätten är fri från mjölk, ägg och nötter. Grytan innehåller grädde. Brödet innehåller nötter.
+B>Mejl från kursledaren>Kursen är på fredag, och i dag är det onsdag. Alla 18 deltagare äter lunch. Jag har just fått veta att en deltagare är allergisk mot nötter och att två andra inte tål mjölk. En av dem som inte tål mjölk är vegetarian. De tre behöver specialkost.
+S|tv|Den vegetariska rätten [passar alla tre] som behöver specialkost.|fri från mjölk, ägg och nötter ;; allergisk mot nötter och att två andra inte tål mjölk|Rätten innehåller varken mjölk eller nötter, och den passar även vegetarianen.
+F|ti|Kursledaren beställer specialkosten [i god tid] enligt köket.|senast tre arbetsdagar i förväg ;; Kursen är på fredag, och i dag är det onsdag|Från onsdag till fredag är det bara två dagar. Köket vill ha tre arbetsdagar.
+F|kv|Om köket hinner blir beställningen [50 kronor dyrare] sammanlagt.|50 kronor extra per person ;; De tre behöver specialkost|Tilläget gäller per person. För tre personer blir det 150 kronor.
+G|ti|Köket [hinner laga] specialkosten till på fredag.|ordnar vi den om vi hinner|Köket lovar bara att försöka. Om det hinner står inte.
+
+# Kontoret som bytte adress | Flytt
+A>Flyttfirmans offert>Priset är 950 kronor i timmen för två personer och en lastbil. Lastbilen rymmer 30 kubikmeter. Saknar huset hiss tillkommer 1 500 kronor. Försäkringen täcker skador på det som vi har burit. Den täcker inte innehållet i kartonger som kunden själv har packat.
+B>Rapport efter flytten>Två personer och en lastbil gjorde flytten på sex timmar. Det gamla kontoret låg i ett hus utan hiss. Lasset var 42 kubikmeter. Ett skrivbord fick en repa när flyttfirman bar det i trappan. I en av kartongerna låg två trasiga skärmar. Kunden hade packat alla kartonger själv.
+S|kv|Flytten kostar [7 200 kronor] enligt offerten.|Saknar huset hiss tillkommer 1 500 kronor ;; gjorde flytten på sex timmar|Sex timmar kostar 5 700 kronor. Med tillägget på 1 500 blir det 7 200.
+S|tv|Hela lasset [rymdes inte samtidigt] i den lastbil som ingår.|Lastbilen rymmer 30 kubikmeter ;; Lasset var 42 kubikmeter|42 kubikmeter ryms inte på en gång när lastbilen tar 30.
+S|gr|Repan på skrivbordet är en skada som [försäkringen täcker].|täcker skador på det som vi har burit ;; när flyttfirman bar det i trappan|Flyttfirman bar skrivbordet när det fick repan. Sådana skador täcks.
+G|or|Skärmarna gick sönder [när kartongen bars ut].|låg två trasiga skärmar|Skärmarna var trasiga när kartongen öppnades. När det hände står inte.
+
+# Lådorna i källaren | Arkiv
+A>Regler för arkivet>Fakturor och kvitton sparas i sju hela år efter det år de gäller. Avtal sparas i tio år efter det år då de tog slut. Protokoll kastas aldrig. Papper som får kastas läggs i den låsta tunnan. Ekonomichefen godkänner innehållet innan tunnan töms.
+B>Rensning i november 2026>Låda 1: fakturor från 2017. Låda 2: ett hyresavtal som tog slut 2019. Låda 3: protokoll från 1998 och kvitton från 2021. Allt i låda 1 och 2 ligger nu i den låsta tunnan. Låda 3 står kvar på hyllan. Tunnan töms på torsdag.
+S|ti|Fakturorna i låda 1 har sparats [tillräckligt länge].|i sju hela år efter det år de gäller ;; Låda 1: fakturor från 2017|Fakturor från 2017 ska sparas till och med 2024. Nu är det 2026.
+F|ti|Det var rätt att lägga hyresavtalet [i den låsta tunnan].|i tio år efter det år då de tog slut ;; ett hyresavtal som tog slut 2019|Avtalet ska sparas till och med 2029. Det är för tidigt att kasta det.
+F|gr|Något av det som ligger i låda 3 [får kastas nu].|Protokoll kastas aldrig ;; protokoll från 1998 och kvitton från 2021|Protokollen sparas för alltid, och kvittona från 2021 ska sparas till och med 2028.
+G|vi|Ekonomichefen [har redan godkänt] det som ligger i den låsta tunnan.|Ekonomichefen godkänner innehållet innan tunnan töms ;; Tunnan töms på torsdag|Innehållet ska godkännas före torsdagen. Om det är gjort står inte.
+
+# Skylten på badplatsen | Badplats
+A>Rutin för badvatten>Visar ett prov att vattnet är dåligt sätts en skylt upp samma dag som svaret kommer. Ett nytt prov tas dagen efter svaret. Skylten tas ner när ett prov visar att vattnet är bra. Badplatsen är öppen hela tiden, men skylten avråder från bad.
+B>Loggbok i juli>Söndag 5 juli: kraftigt regn. Måndag 6 juli: prov taget. Onsdag 8 juli: svaret visar att vattnet är dåligt. Torsdag 9 juli: skylten sätts upp, och ett nytt prov tas. Lördag 11 juli: svaret visar att vattnet är bra. Skylten tas ner.
+F|ti|Skylten om det dåliga vattnet sattes upp [så snabbt som rutinen kräver].|samma dag som svaret kommer ;; Torsdag 9 juli: skylten sätts upp|Svaret kom på onsdagen, men skylten sattes upp först på torsdagen.
+S|ti|Det andra provet togs [på rätt dag] enligt rutinen.|Ett nytt prov tas dagen efter svaret ;; Onsdag 8 juli: svaret visar att vattnet är dåligt|Svaret kom på onsdagen. Det nya provet togs på torsdagen, dagen efter.
+G|or|Vattnet på badplatsen blev dåligt [på grund av det kraftiga regnet].|Söndag 5 juli: kraftigt regn|Regnet kom dagen före provet, men loggboken säger inte vad som gjorde vattnet dåligt.
+F|vi|Badplatsen var [stängd för besökare] på fredagen.|Badplatsen är öppen hela tiden ;; Lördag 11 juli: svaret visar|På fredagen satt skylten uppe. Den avråder från bad, men badplatsen är ändå öppen.
+
+# Artikeln om loppisar | Media
+A>Avtal med frilansare>En artikel ger 3 500 kronor. Lämnas den för sent dras tio procent av på det beloppet. Bilder ger 400 kronor styck, men vi betalar för högst tre bilder per artikel. Frilansaren får betalt inom trettio dagar från det att artikeln lämnades, även om vi inte publicerar den.
+B>Redaktörens anteckningar>Artikeln om loppisar skulle ha lämnats den 12 maj men kom den 13 maj. Frilansaren skickade med fem bilder, och vi har valt fyra av dem. Artikeln var tänkt för juni men är flyttad till september. Det är ont om plats även då, så inget är bestämt.
+S|kv|Frilansaren får [4 350 kronor] för artikeln och bilderna.|dras tio procent av på det beloppet ;; men kom den 13 maj|Texten ger 3 150 kronor efter avdraget. Tre bilder ger 1 200. Det blir 4 350.
+F|or|Betalningen dröjer till hösten [eftersom artikeln har flyttats].|inom trettio dagar från det att artikeln lämnades ;; är flyttad till september|Betalningen räknas från dagen då artikeln lämnades, inte från publiceringen.
+G|ti|Artikeln om loppisar [publiceras i september].|så inget är bestämt|Artikeln är flyttad till september, men det är inte säkert att den får plats.
+G|or|Artikeln kom för sent [eftersom bilderna tog tid] för frilansaren.|Frilansaren skickade med fem bilder|Vi vet att artikeln kom en dag för sent. Skälet står inte.
+
+# Fyrtio plagg till tvätteriet | Arbetskläder
+A>Avtal med tvätteriet>Kläder som hämtas på måndagen kommer tillbaka på torsdagen. Plagg utan namnlapp tvättas inte utan skickas tillbaka som de är. Små skador lagas utan kostnad. Går plagget inte att laga ringer vi kunden, som får välja mellan ett nytt plagg och pengar.
+B>Mejl från verkstaden>I måndags hämtade ni 40 plagg hos oss. I dag är det torsdag, och 39 av dem har kommit. Två var otvättade, och båda saknar namnlapp. Det som fattas är ett par byxor med en reva på knät. Jag behöver dem på måndag.
+S|or|Två plagg kom tillbaka otvättade [eftersom de saknar namnlapp].|Plagg utan namnlapp tvättas inte ;; Två var otvättade, och båda saknar namnlapp|Avtalet säger att plagg utan namnlapp skickas tillbaka otvättade.
+F|kv|Tvätteriet lämnade tillbaka [alla plagg på utsatt dag].|på måndagen kommer tillbaka på torsdagen ;; 39 av dem har kommit|40 plagg hämtades och 39 kom tillbaka. Byxorna fattas.
+G|ov|Byxorna är [för trasiga för att lagas].|Går plagget inte att laga ringer vi kunden ;; ett par byxor med en reva på knät|Byxorna har en reva, men hur stor den är står inte.
+G|ti|Verkstaden får tillbaka byxorna [senast på måndag].|Jag behöver dem på måndag|Det är vad verkstaden behöver. Vad tvätteriet svarar står inte.
+
+# Lektionerna som blev över | Körskola
+A>Körskolans villkor>Ett paket med tio lektioner kostar 5 900 kronor och gäller i ett år. En lektion ska avbokas senast klockan 12 dagen före, annars räknas den som använd. Paketet betalas inte tillbaka. Lektioner som blir över får användas av någon annan i familjen under samma tid.
+B>Mejl från en elev>Jag köpte ett paket i februari i år. Sex lektioner har jag kört. Den sjunde avbokade jag klockan 15 dagen före. Nu har jag fått mitt körkort. Min syster vill börja övningsköra i september i år. Kan hon ta över det som finns kvar?
+S|kv|I paketet finns det [tre lektioner kvar].|annars räknas den som använd ;; avbokade jag klockan 15 dagen före|Sex lektioner är körda, och den sjunde avbokades för sent. Tre av tio är kvar.
+S|ti|När systern börjar övningsköra i september [gäller paketet fortfarande].|gäller i ett år ;; i september i år|Paketet gäller till februari nästa år.
+F|vi|Eleven kan få [pengarna tillbaka] för lektionerna som blev över.|Paketet betalas inte tillbaka ;; Nu har jag fått mitt körkort|Villkoren säger att paketet inte betalas tillbaka, även när eleven är klar.
+G|ov|Systern behöver [köpa fler lektioner] för att få körkort.|Min syster vill börja övningsköra|Systern ska börja i september. Hur många lektioner hon behöver står inte.
+
+# Golvet i garaget | Bygg
+A>Anvisning för betonggolv>Är luften minst fem grader varm kan golvet gjutas som vanligt. Är den mellan noll och fem grader ska golvet täckas och värmas i tre dygn. Vid minusgrader skjuts gjutningen upp. Golvet får belastas tidigast sju dygn efter gjutningen.
+B>Byggledarens dagbok>Den 2 november klockan 9: tre grader varmt. Vi gjuter golvet, täcker det och sätter på värmen. Den 4 november klockan 9: värmen stängs av, eftersom den behövs i ett annat hus. Den 6 november: en smal spricka syns vid porten. Den 10 november klockan 9: första bilen körs in.
+F|ti|Golvet värmdes [så länge som anvisningen säger].|täckas och värmas i tre dygn ;; Den 4 november klockan 9: värmen stängs av|Värmen var på från den 2 till den 4 november. Det är två dygn, inte tre.
+F|or|Gjutningen skulle ha skjutits upp [på grund av kylan].|Vid minusgrader skjuts gjutningen upp ;; tre grader varmt|Det var tre grader varmt. Då får golvet gjutas om det täcks och värms.
+S|ti|När den första bilen kördes in fick golvet [belastas enligt anvisningen].|tidigast sju dygn efter gjutningen ;; Den 10 november klockan 9: första bilen körs in|Från den 2 till den 10 november är det åtta dygn. Gränsen är sju.
+G|or|Sprickan vid porten beror på att [värmen stängdes av].|en smal spricka syns vid porten|Sprickan syntes två dagar senare, men dagboken säger inte vad den beror på.
+
+# Kassan som inte stämde | Butik
+A>Rutin för kvällskassan>Kassan räknas av två personer efter stängning. Växelpengarna på 2 000 kronor räknas bort. Skiljer sig resten med mer än 50 kronor från kassarapporten räknas kassan en gång till. Mindre skillnader skrivs bara upp. Pengarna låses in samma kväll.
+B>Lapp till butikschefen>I går kväll räknade jag kassan ensam. Det låg 14 380 kronor i den, med växelpengarna. Enligt kassarapporten skulle dagens kontanter vara 12 460 kronor. Jag räknade en enda gång och låste sedan in pengarna. Min kollega hade gått hem.
+S|vi|Skillnaden var så stor att kassan [skulle ha räknats igen].|mer än 50 kronor från kassarapporten ;; Jag räknade en enda gång|Utan växelpengarna låg det 12 380 kronor i kassan. Det skiljer 80 kronor.
+F|kv|Utan växelpengarna låg det [mer pengar i kassan] än rapporten visar.|Växelpengarna på 2 000 kronor räknas bort ;; 12 460 kronor|I kassan låg 12 380 kronor när växelpengarna var borträknade. Det är mindre än 12 460.
+G|or|Det skiljer i kassan eftersom [en kund fick fel växel].|Det låg 14 380 kronor i den|Lappen visar hur mycket som låg i kassan, men inte varför det skiljer.
+G|ti|Kollegan gick hem [innan butiken stängde] för kvällen.|Min kollega hade gått hem|Kollegan var inte kvar när kassan räknades. När hen gick står inte.

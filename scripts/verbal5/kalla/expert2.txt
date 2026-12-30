@@ -1,0 +1,143 @@
+# Sprucken skärm | Telefoni
+A>Regler för arbetstelefoner>Den som har haft sin telefon i minst tre år får byta till en ny. Går telefonen sönder tidigare lagas den, om lagningen kostar mindre än 2 000 kronor. Annars byts den ut. Den gamla telefonen lämnas alltid till it-avdelningen. Medarbetare med jour får låna en reservtelefon under väntetiden.
+B>Ärende från en medarbetare>Jag fick min telefon för två och ett halvt år sedan. Nu har skärmen spruckit. Verkstaden vill ha 2 400 kronor för att laga den. Förra året byttes batteriet, och det kostade 600 kronor. Jag har en egen telefon hemma som jag kan använda så länge.
+S|tv|Den spruckna telefonen ska [bytas ut i stället för att lagas].|om lagningen kostar mindre än 2 000 kronor ;; Verkstaden vill ha 2 400 kronor|Lagningen kostar mer än 2 000 kronor. Då säger reglerna att telefonen byts ut.
+F|ti|Medarbetaren har haft telefonen [tillräckligt länge för ett vanligt byte].|i minst tre år ;; för två och ett halvt år sedan|Det krävs tre år. Medarbetaren har haft telefonen i två och ett halvt.
+G|gr|Medarbetaren som skriver är en av dem som [har jour].|Medarbetare med jour får låna en reservtelefon|Reglerna nämner jour, men medarbetaren skriver inget om sina arbetstider.
+F|vi|Om medarbetaren får en ny telefon får hen [behålla den spruckna].|lämnas alltid till it-avdelningen|Den gamla telefonen ska alltid lämnas in, även när den är trasig.
+
+# Avbrotten på filialen | It
+A>Avtal med bredbandsleverantören>Vid avbrott som varar längre än fyra timmar kan kunden få 120 kronor i ersättning. Varar avbrottet längre än ett dygn är ersättningen 500 kronor. Planerade arbeten som har meddelats minst fem dagar i förväg ger ingen ersättning. Kunden begär ersättningen inom trettio dagar från avbrottet.
+B>Anteckningar från filialen>Den 4 mars: nätet borta klockan 08.00 till 14.30, inget meddelande i förväg. Den 11 mars: nätet borta klockan 01.00 till 07.00. Den 3 mars hade leverantören mejlat om det planerade arbetet. Den 20 mars: nätet borta klockan 10.00 till 13.00. Vi har inte begärt någon ersättning ännu.
+S|tv|Avbrottet den 4 mars ger [120 kronor] om filialen begär ersättningen i tid.|längre än fyra timmar kan kunden få 120 kronor ;; klockan 08.00 till 14.30|Avbrottet varade i sex och en halv timme och var inte meddelat i förväg.
+F|vi|Avbrottet den 11 mars [ger rätt till ersättning].|minst fem dagar i förväg ger ingen ersättning ;; Den 3 mars hade leverantören mejlat om det planerade arbetet|Arbetet var planerat och meddelades åtta dagar i förväg. Då betalas ingen ersättning.
+F|kv|Avbrottet den 20 mars var [långt nog för att ersättas].|längre än fyra timmar ;; klockan 10.00 till 13.00|Avbrottet varade i tre timmar. Gränsen är fyra.
+G|ti|Filialen begär ersättning för det första avbrottet [i rätt tid].|inom trettio dagar från avbrottet ;; Vi har inte begärt någon ersättning ännu|Filialen har inte begärt ersättning än. När eller om det sker står inte.
+
+# Det låsta kontot | It
+A>Regler för konton>Ett konto låses efter fem felaktiga försök. Det öppnas igen av sig självt efter trettio minuter. Den som inte vill vänta ringer supporten och uppger sitt anställningsnummer. Supporten lämnar aldrig ut ett lösenord utan skickar en länk till medarbetarens egen mejl. Länken fungerar i en timme.
+B>Logg från supporten>08.50: Kontot låses. 09.05: Medarbetaren ringer. 09.10: Supporten kontrollerar numret och öppnar kontot. 09.15: Medarbetaren har glömt sitt lösenord. En länk skickas till medarbetarens egen mejl. 10.30: Medarbetaren ringer igen och säger att länken inte fungerar. 10.35: En ny länk skickas.
+F|ti|Kontot hade öppnats av sig självt [redan när medarbetaren ringde].|av sig självt efter trettio minuter ;; 09.05: Medarbetaren ringer|Kontot låstes 08.50 och skulle ha öppnats 09.20. Medarbetaren ringde 09.05.
+S|ti|När medarbetaren ringde igen var [den första länken för gammal].|Länken fungerar i en timme ;; 10.30: Medarbetaren ringer igen|Länken skickades 09.15 och fungerade till 10.15. Samtalet kom 10.30.
+S|vi|Supporten [följde reglerna] när medarbetaren hade glömt sitt lösenord.|utan skickar en länk till medarbetarens egen mejl ;; En länk skickas till medarbetarens egen mejl|Supporten skickade en länk och lämnade inte ut något lösenord. Det är vad reglerna säger.
+G|eg|Det var [någon annan än medarbetaren] som gjorde de felaktiga försöken.|låses efter fem felaktiga försök ;; 08.50: Kontot låses|Loggen visar när kontot låstes, men inte vem som skrev fel lösenord.
+
+# Rätt abonnemang för säljarna | Telefoni
+A>Prislista>Litet abonnemang: 150 kronor i månaden, 5 gigabyte ingår. Mellan: 220 kronor, 20 gigabyte ingår. Stort: 320 kronor, obegränsat. Den som använder mer än som ingår betalar 30 kronor för varje extra gigabyte. Byte till ett större abonnemang gäller direkt. Byte till ett mindre gäller från nästa månadsskifte.
+B>Användning i maj>Säljare 1 har Litet och använde 9 gigabyte. Säljare 2 har Mellan och använde 4 gigabyte. Säljare 3 har Stort och använde 26 gigabyte. Ekonomichefen vill att varje säljare ska ha det abonnemang som är billigast för den mängd som han eller hon använder.
+S|kv|För säljare 1 hade Mellan varit [billigare än Litet] i maj.|betalar 30 kronor för varje extra gigabyte ;; Säljare 1 har Litet och använde 9 gigabyte|Fyra extra gigabyte kostar 120 kronor. Då blir Litet 270 kronor, mot 220 för Mellan.
+F|tv|Säljare 3 hade haft [lägre kostnad med Mellan] i maj.|Mellan: 220 kronor, 20 gigabyte ingår ;; Säljare 3 har Stort och använde 26 gigabyte|Mellan hade kostat 220 kronor plus 180 för sex extra gigabyte. Det är 400, mot 320 för Stort.
+F|ti|Byter säljare 2 till Litet den 10 juni gäller det [från samma dag].|Byte till ett mindre gäller från nästa månadsskifte ;; Säljare 2 har Mellan|Litet är ett mindre abonnemang än Mellan. Då gäller bytet från nästa månadsskifte.
+G|ov|Säljare 1 använder [mer än 5 gigabyte] även under juni månad.|Säljare 1 har Litet och använde 9 gigabyte|Uppgifterna gäller maj. Hur mycket säljaren använder i juni står inte.
+
+# Återbud till gruppresan | Resor
+A>Villkor för gruppresor>En grupp är minst tio personer. Priset är 1 900 kronor per person. Handpenningen på 300 kronor ingår i priset och betalas aldrig tillbaka. Den som avbokar senare än fjorton dagar före avresan betalar hela priset. Blir gruppen mindre än tio personer höjs priset till 2 200 kronor per person.
+B>Mejl från kontaktpersonen>Vi är elva personer som ska resa den 25 oktober. Alla har betalat handpenningen. I dag, den 5 oktober, har två personer lämnat återbud. En av dem har skickat ett läkarintyg. Jag letar efter någon som vill ta en av platserna, men jag har inte fått något svar än.
+S|tv|Om ingen ny person följer med blir resan [dyrare för de andra].|Blir gruppen mindre än tio personer höjs priset ;; har två personer lämnat återbud|Nio personer är kvar. Då höjs priset till 2 200 kronor.
+F|ti|De två som lämnade återbud ska [betala hela priset].|senare än fjorton dagar före avresan betalar hela priset ;; I dag, den 5 oktober|Återbudet kom tjugo dagar före avresan. Hela priset gäller först när det är mindre än fjorton dagar kvar.
+G|or|Båda återbuden [beror på sjukdom].|En av dem har skickat ett läkarintyg|En person har skickat ett intyg. Varför den andra lämnade återbud står inte.
+G|ti|Kontaktpersonen hittar en ny resenär [före den 25 oktober].|jag har inte fått något svar än|Kontaktpersonen letar fortfarande. Hur det går vet vi inte.
+
+# Tåg eller flyg till kunden | Resor
+A>Riktlinjer för tjänsteresor>En resa som tar högst fem timmar med tåg ska göras med tåg. Är tågresan längre får medarbetaren välja flyg, men bara om flyget är billigare. Biljetter bokas i företagets system. Den som bokar på annat sätt får tillbaka pengarna om systemet låg nere, annars inte.
+B>Resor i mars>Medarbetare 1 ska till kund Norr: tåg 4 timmar 40 minuter för 890 kronor eller flyg för 640 kronor. Medarbetare 2 ska till kund Väst: tåg 6 timmar 10 minuter för 1 150 kronor eller flyg för 980 kronor. Medarbetare 3 har redan köpt sin tågbiljett direkt av tågbolaget.
+F|vi|Medarbetare 1 får flyga till kund Norr [eftersom det är billigare].|högst fem timmar med tåg ska göras med tåg ;; tåg 4 timmar 40 minuter|Tågresan är kortare än fem timmar. Då gäller tåg, vad flyget än kostar.
+S|tv|Medarbetare 2 [får flyga till kund Väst] enligt riktlinjerna.|men bara om flyget är billigare ;; tåg 6 timmar 10 minuter för 1 150 kronor eller flyg för 980 kronor|Tågresan är längre än fem timmar och flyget är billigare. Båda kraven är uppfyllda.
+G|vi|Medarbetare 3 [får tillbaka pengarna] för sin tågbiljett.|om systemet låg nere, annars inte ;; direkt av tågbolaget|Det beror på om systemet låg nere när biljetten köptes. Det står inte.
+G|kv|Medarbetare 3 har en tågresa på [högst fem timmar].|har redan köpt sin tågbiljett|Vi vet att medarbetare 3 åker tåg, men inte vart eller hur länge.
+
+# Väskan och kameran | Försäkring
+A>Villkor för reseförsäkring>Försäkringen gäller resor på högst 45 dagar. Försenat bagage ersätts med 1 000 kronor per helt dygn, i högst tre dygn. Stulna saker ersätts med det som de var värda vid stölden, minus 500 kronor. Stölden måste ha anmälts till polisen inom två dygn.
+B>Skadeanmälan>Jag var bortrest i tre veckor. Min väska kom fram fyra dygn efter mig. Senare på resan, den 14 juni, blev min kamera stulen på en strand. Jag anmälde det till polisen den 18 juni, eftersom närmaste polisstation låg långt bort. Kameran kostade 7 000 kronor när jag köpte den.
+F|kv|Den försenade väskan ger resenären [4 000 kronor i ersättning].|i högst tre dygn ;; Min väska kom fram fyra dygn efter mig|Väskan var fyra dygn sen, men ersättningen betalas för högst tre. Det blir 3 000 kronor.
+F|ti|Stölden anmäldes [tillräckligt snabbt] för att ersättas.|till polisen inom två dygn ;; till polisen den 18 juni|Kameran stals den 14 juni och anmäldes den 18 juni. Gränsen är två dygn.
+S|tv|Resan var [kort nog] för att försäkringen skulle gälla.|resor på högst 45 dagar ;; i tre veckor|Tre veckor är 21 dagar. Gränsen är 45.
+G|ov|Kameran var [värd 7 000 kronor] när den blev stulen.|Kameran kostade 7 000 kronor när jag köpte den|Vi vet vad kameran kostade som ny. Vad den var värd vid stölden står inte.
+
+# Uppsägningen av skrivaren | Avtal
+A>Hyresavtal>Avtalet gäller i tre år från leveransen. Det förlängs med ett år om det inte sägs upp senast tre månader innan det går ut. Hyran är 800 kronor i månaden, och då ingår 4 000 utskrifter. Varje utskrift därutöver kostar 20 öre. Service ingår i hyran, men inte papper.
+B>Mejl från ekonomiassistenten>Skrivaren levererades den 1 juni för snart tre år sedan. Vi skickade uppsägningen den 15 april i år. I mars gjorde vi 5 500 utskrifter. Då köpte vi också papper för 350 kronor, och teknikern var här på service. En annan leverantör har erbjudit oss en lägre månadshyra.
+F|ti|Uppsägningen kom i tid för att avtalet ska [upphöra i juni].|senast tre månader innan det går ut ;; Vi skickade uppsägningen den 15 april i år|Avtalet går ut i början av juni. Uppsägningen skulle ha kommit senast i början av mars.
+S|kv|Hyra och utskrifter kostade tillsammans [1 100 kronor] för mars.|Varje utskrift därutöver kostar 20 öre ;; I mars gjorde vi 5 500 utskrifter|1 500 extra utskrifter kostar 300 kronor. Med hyran på 800 blir det 1 100.
+S|gr|Teknikerns besök i mars [ingick i månadshyran].|Service ingår i hyran, men inte papper ;; teknikern var här på service|Besöket gällde service, och service ingår i hyran.
+G|ov|Med den andra leverantören blir [den totala kostnaden] lägre.|En annan leverantör har erbjudit oss en lägre månadshyra|Hyran är lägre, men vad utskrifter och service kostar där står inte.
+
+# Tältet på parkeringen | Evenemang
+A>Villkor för tälthyra>Tältet har plats för 80 sittande gäster. Hyran är 6 000 kronor per påbörjat dygn. På gräs och grus ingår uppsättningen. På asfalt behövs vikter, som kostar 900 kronor extra. Blåser det mer än tolv meter per sekund sätter vi inte upp tältet, och då betalar kunden ingenting.
+B>Beställning>Vi vill hyra tältet till vår jubileumsfest på lördag. Sätt upp det på fredag klockan 15 och ta ner det på söndag klockan 12. Det ska stå på parkeringen, som är asfalterad. 74 gäster har tackat ja, och vi väntar på svar från elva till. Middagen är sittande.
+S|kv|Sätts tältet upp som beställt kostar det [sammanlagt 12 900 kronor].|6 000 kronor per påbörjat dygn ;; fredag klockan 15 och ta ner det på söndag klockan 12|Tiden är två påbörjade dygn, alltså 12 000 kronor. Vikterna på asfalten kostar 900 till.
+G|ov|Tältet har sittplatser till [alla som kommer på festen].|plats för 80 sittande gäster ;; väntar på svar från elva till|74 får plats. Säger fler än sex av de sista elva ja räcker platserna inte.
+F|vi|Det hade kostat lika mycket [att ställa tältet på gräs].|På asfalt behövs vikter ;; på parkeringen, som är asfalterad|På asfalten behövs vikter för 900 kronor. De behövs inte på gräs, så där är det billigare.
+S|ti|Blåser det fjorton meter per sekund på fredagen [betalar kunden ingenting].|mer än tolv meter per sekund sätter vi inte upp tältet|Fjorton är mer än tolv. Då sätts tältet inte upp, och kunden slipper betala.
+
+# Montern på mässan | Evenemang
+A>Mässans regler>Montrar byggs på onsdagen mellan klockan 8 och 20. Högst fyra personer får arbeta i en monter samtidigt. Musik får spelas före klockan 10 och efter klockan 16. Mässan stänger på fredagen klockan 17. Den som river sin monter innan dess får inte boka plats nästa år.
+B>Utställarens planering>Vi börjar bygga på onsdag klockan 16, och det tar fem timmar. Sex kollegor turas om i montern, tre åt gången. På torsdag klockan 14 kommer en gitarrist och spelar i en halvtimme. På fredag går vårt tåg klockan 18.15. När vi river montern bestämmer vi på plats.
+F|ti|Med den planerade starten blir bygget färdigt [inom den tillåtna tiden].|mellan klockan 8 och 20 ;; onsdag klockan 16, och det tar fem timmar|Bygget skulle bli klart klockan 21. Det måste vara färdigt klockan 20.
+S|kv|Även när gitarristen spelar håller sig utställaren [inom gränsen] för hur många som får arbeta i montern.|Högst fyra personer ;; tre åt gången|Tre kollegor och en gitarrist är fyra personer. Det är precis så många som får arbeta där.
+F|vi|Gitarristen får spela [på den tid som är planerad].|före klockan 10 och efter klockan 16 ;; På torsdag klockan 14 kommer en gitarrist|Klockan 14 ligger mellan 10 och 16, och då får ingen musik spelas.
+G|ti|Utställaren [får boka plats] på mässan nästa år.|innan dess får inte boka plats nästa år ;; När vi river montern bestämmer vi på plats|Det beror på om utställaren river före klockan 17. Det är inte bestämt än.
+
+# Stolen i fel färg | Kundtjänst
+A>Riktlinjer för kundtjänst>Handläggaren får ge högst 300 kronor i rabatt på egen hand. Större rabatter ska godkännas av gruppchefen. En kund som har väntat mer än två veckor på svar ska bli uppringd och inte få ett mejl. Kunden får behålla en felaktig vara om det är billigare än att hämta den.
+B>Ärende 2207>Den 3 februari: Kunden skriver att en stol har kommit i fel färg. Den 20 februari: Handläggaren svarar med ett mejl, ber om ursäkt och ger kunden 450 kronor i rabatt. Den 21 februari: Kunden tackar och behåller stolen. Stolen kostade 1 800 kronor.
+S|ti|Handläggaren borde ha [ringt i stället för att mejla].|mer än två veckor på svar ska bli uppringd ;; Handläggaren svarar med ett mejl|Från den 3 till den 20 februari är det 17 dagar. Då ska kunden bli uppringd.
+G|vi|Gruppchefen [godkände rabatten] innan kunden fick den.|ska godkännas av gruppchefen ;; ger kunden 450 kronor i rabatt|Rabatten behövde godkännas, men ärendet visar inte om det skedde.
+F|kv|Handläggaren behövde [inte fråga gruppchefen] om den här rabatten.|högst 300 kronor i rabatt på egen hand ;; ger kunden 450 kronor i rabatt|450 kronor är mer än de 300 som handläggaren får ge på egen hand. Då måste gruppchefen godkänna.
+G|or|Felet berodde på att [lagret packade fel stol].|en stol har kommit i fel färg|Ärendet säger att färgen var fel, men inte varför.
+
+# Målen för chatten | Kundtjänst
+A>Mål för chatten>Minst åtta av tio chattar ska besvaras inom två minuter. Minst nio av tio kunder som lämnar betyg ska vara nöjda. Målen räknas per månad. Når teamet båda målen två månader i rad får alla i teamet en ledig eftermiddag.
+B>Resultat i höst>Målen infördes den 1 september. September: 1 000 chattar, varav 850 besvarades inom två minuter. 200 kunder lämnade betyg, och 184 av dem var nöjda. Oktober: 1 200 chattar, varav 900 besvarades inom två minuter. 250 kunder lämnade betyg, och 230 av dem var nöjda.
+S|kv|Teamet nådde [båda målen i september].|Minst åtta av tio chattar ;; 850 besvarades inom två minuter|850 av 1 000 är mer än åtta av tio, och 184 av 200 är mer än nio av tio.
+S|tv|Resultaten för september och oktober ger [ingen ledig eftermiddag].|båda målen två månader i rad ;; 900 besvarades inom två minuter|I oktober besvarades 900 av 1 200 i tid. Det är 75 procent, och målet är 80.
+G|gr|De flesta kunder som chattade i september [var nöjda].|200 kunder lämnade betyg|Bara 200 av 1 000 chattar fick betyg. Vad de andra kunderna tyckte står inte.
+F|kv|Bland dem som lämnade betyg [sjönk andelen nöjda] i oktober.|184 av dem var nöjda ;; 230 av dem var nöjda|184 av 200 och 230 av 250 är båda 92 procent. Andelen är densamma.
+
+# Betyget på kursen i presentation | Utvärdering
+A>Så använder vi utvärderingar>En kurs görs om när den har fått under 3,5 i snittbetyg i två giltiga utvärderingar i rad. En utvärdering är giltig om minst hälften av deltagarna har svarat. Kursledaren läser alltid kommentarerna före beslutet. Kurser med över 4,5 i snittbetyg ges igen utan ny granskning.
+B>Kursen i presentationsteknik>Kursen har getts två gånger. Våren: 24 deltagare, 15 svar, snittbetyg 3,3. Hösten: 20 deltagare, 9 svar, snittbetyg 3,1. På hösten skrev flera att lokalen var för varm. Kursledaren har läst kommentarerna och vill ha en annan lokal nästa gång.
+S|vi|Utvärderingen från hösten är [ogiltig enligt reglerna].|minst hälften av deltagarna har svarat ;; Hösten: 20 deltagare, 9 svar|Hälften av 20 är 10. Bara nio svarade.
+F|tv|Enligt reglerna ska kursen [göras om nu].|i två giltiga utvärderingar i rad ;; Hösten: 20 deltagare, 9 svar|Det krävs två giltiga utvärderingar. På hösten svarade för få, så bara vårens räknas.
+G|or|Den varma lokalen är [orsaken till det låga betyget] på hösten.|flera att lokalen var för varm|Flera nämnde värmen, men texten säger inte om det var den som sänkte betyget.
+G|gr|De som inte svarade på hösten var [mer nöjda med kursen].|Hösten: 20 deltagare, 9 svar|Elva deltagare svarade inte. Vad de tyckte om kursen vet vi inte.
+
+# Fakturan från tryckeriet | Ekonomi
+A>Regler för fakturor>En faktura utan beställningsnummer skickas tillbaka. Fakturor på upp till 10 000 kronor godkänns av en chef, högre belopp av två. Ingen får godkänna en faktura för något som han eller hon själv har beställt. Fakturan betalas trettio dagar efter att en korrekt faktura har kommit.
+B>Händelser i maj>Den 2 maj kom en faktura på 12 500 kronor från tryckeriet. Den saknade beställningsnummer och skickades tillbaka. Den 9 maj kom en korrekt faktura på samma belopp. Marknadschefen hade beställt trycksakerna. Den 12 maj godkände försäljningschefen fakturan. Tryckeriet vill ha betalt den 1 juni.
+F|ti|Om reglerna följs betalas fakturan från tryckeriet [den 1 juni].|trettio dagar efter att en korrekt faktura har kommit ;; Den 9 maj kom en korrekt faktura|Trettio dagar räknas från den 9 maj. Då betalas fakturan den 8 juni.
+S|tv|Fakturan behöver [ytterligare ett godkännande] utöver försäljningschefens.|högre belopp av två ;; en faktura på 12 500 kronor från tryckeriet|Beloppet är högre än 10 000 kronor. Då måste två chefer godkänna.
+S|gr|Marknadschefen [får inte godkänna] fakturan från tryckeriet.|som han eller hon själv har beställt ;; Marknadschefen hade beställt trycksakerna|Den som har beställt något får inte godkänna fakturan för det.
+G|or|Numret saknades eftersom marknadschefen [inte hade lämnat det] till tryckeriet.|Den saknade beställningsnummer|Vi vet att numret saknades. Vems fel det var står inte.
+
+# Hörlurar till kontoret | Inköp
+A>Inköpsregler>Köp under 5 000 kronor får göras direkt. För köp mellan 5 000 och 50 000 kronor krävs tre priser att jämföra, om säljaren inte har ett avtal med företaget. Dyrare köp görs av inköpsavdelningen. Flera köp av samma vara under ett kvartal räknas som ett enda köp.
+B>Fråga till inköpsavdelningen>I januari köpte jag fyra hörlurar för 3 600 kronor. Nu är det mars och vi behöver tre till av samma modell, för 2 700 kronor. Säljaren är en nätbutik som vi har använt i många år. Jag har inte jämfört några priser. Kan jag beställa i dag?
+S|kv|Köpen kostar sammanlagt [för mycket för att göras direkt].|räknas som ett enda köp ;; för 2 700 kronor|Köpen görs under samma kvartal och räknas ihop. 3 600 och 2 700 blir 6 300 kronor.
+G|vi|Den som frågar [måste jämföra tre priser] först.|om säljaren inte har ett avtal med företaget ;; en nätbutik som vi har använt i många år|Det beror på om nätbutiken har ett avtal. Att den har använts länge visar inte det.
+F|gr|Hörlurarna måste [köpas av inköpsavdelningen].|Dyrare köp görs av inköpsavdelningen ;; för 2 700 kronor|Inköpsavdelningen gör köp över 50 000 kronor. De här köpen är långt under den gränsen.
+G|ov|Samma hörlurar [finns till lägre pris] hos en annan säljare.|Jag har inte jämfört några priser|Ingen har jämfört priserna. Därför vet vi inte vad andra säljare tar.
+
+# Körjournal för hyrbilen | Resor
+A>Hyresvillkor>Bilen hämtas och lämnas med full tank, annars tillkommer en avgift på 250 kronor. I hyran ingår 200 kilometer per dygn, räknat på hela hyrestiden. Lämnas bilen mer än en timme för sent betalar kunden för ett dygn till. Bara den som står på avtalet får köra.
+B>Körjournal>På avtalet står medarbetare 1. Hyrestiden är från måndag klockan 9 till onsdag klockan 9. Måndag: 260 kilometer, medarbetare 1 kör. Tisdag: 120 kilometer, medarbetare 2 kör. På kvällen är tanken halvfull. Onsdag: 10 kilometer, medarbetare 1 kör. Bilen lämnas klockan 9.40.
+S|kv|Den sammanlagda körsträckan [ryms i det som ingår].|200 kilometer per dygn, räknat på hela hyrestiden ;; Måndag: 260 kilometer|Två dygn ger 400 kilometer. Bilen kördes 390 kilometer sammanlagt.
+F|ti|Den sena återlämningen kostar kunden [ett dygn till].|mer än en timme för sent ;; Bilen lämnas klockan 9.40|Bilen lämnades 40 minuter för sent. Först efter en timme kostar det ett dygn till.
+F|vi|Under hyrestiden kördes bilen [bara av den som fick köra].|Bara den som står på avtalet får köra ;; Tisdag: 120 kilometer, medarbetare 2 kör|Bara medarbetare 1 står på avtalet, men medarbetare 2 körde.
+G|tv|Kunden får betala [avgiften på 250 kronor].|annars tillkommer en avgift på 250 kronor ;; På kvällen är tanken halvfull|Tanken var halvfull på tisdagskvällen. Om den fylldes på onsdagen står inte.
+
+# Biljetterna till lördag | Evenemang
+A>Biljettvillkor>Biljetten kan bytas till en annan dag fram till 48 timmar före föreställningen. Pengarna betalas tillbaka bara om föreställningen ställs in. Om en artist ersätts gäller biljetten som vanligt. Biljetten får säljas vidare, men inte för mer än den kostade. Den som kommer för sent släpps in i pausen.
+B>Mejl från en besökare>Jag har fyra biljetter till föreställningen på lördag klockan 19. I dag är det fredag och klockan är 12. Sångerskan är sjuk och har ersatts av en annan. Vi vill ha pengarna tillbaka eller byta till en annan lördag. Min granne vill köpa två av biljetterna för samma pris som jag gav.
+F|ti|Besökaren kan fortfarande [byta till en annan lördag].|fram till 48 timmar före föreställningen ;; I dag är det fredag och klockan är 12|Det är 31 timmar kvar till föreställningen. Bytet skulle ha gjorts minst 48 timmar före.
+S|om|Besökaren får [sälja två biljetter] till sin granne.|inte för mer än den kostade ;; för samma pris som jag gav|Grannen betalar lika mycket som biljetterna kostade. Det är tillåtet.
+S|vi|Att sångerskan har ersatts ger [inte rätt till pengarna tillbaka].|bara om föreställningen ställs in ;; har ersatts av en annan|Föreställningen är inte inställd. När en artist ersätts gäller biljetten som vanligt.
+G|ti|Besökaren går på föreställningen [på lördag].|Vi vill ha pengarna tillbaka eller byta|Besökaren vill helst inte gå på lördag. Vad det blir till slut står inte.
+
+# Provet av det nya ärendesystemet | Utvärdering
+A>Plan för provet>Tio handläggare provar ett nytt ärendesystem i åtta veckor. Systemet köps in om minst sju av de tio vill behålla det och ett ärende inte tar längre tid än före provet. Uppfylls bara ett av kraven förlängs provet med fyra veckor. Tiden mäts under den sista veckan.
+B>Rapport efter åtta veckor>Åtta av tio handläggare vill behålla systemet. Före provet tog ett ärende 22 minuter i snitt. Under den första veckan tog det 31 minuter och under den sista 24. Två handläggare tycker att sökningen är långsam. Leverantören lovar en snabbare sökning till nästa månad.
+S|tv|Enligt planen ska provet [pågå i fyra veckor till].|bara ett av kraven förlängs provet ;; Under den första veckan tog det 31 minuter och under den sista 24|Tillräckligt många vill behålla systemet, men ett ärende tar två minuter längre än förut. Ett av två krav är uppfyllt.
+F|kv|Antalet handläggare som vill behålla systemet är [för litet för ett köp].|minst sju av de tio ;; Åtta av tio handläggare vill behålla systemet|Åtta vill behålla systemet. Det räcker med sju.
+G|or|Med den snabbare sökningen tar ett ärende i snitt [högst 22 minuter].|Leverantören lovar en snabbare sökning|Hur mycket tid den nya sökningen sparar står inte.
+G|gr|De två som tycker att sökningen är långsam [vill sluta använda systemet].|Två handläggare tycker att sökningen är långsam|Åtta av tio vill behålla systemet. Om de två som klagar på sökningen hör till de åtta står inte.

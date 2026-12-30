@@ -16,19 +16,29 @@
  *   verbalTestV1 och verbalTestV2, beställning omgång 3 B2): texter med två
  *   påståenden av samma typ, så att det riktade textpasset blir riktat.
  *   Numeriskt och verbalt expert är oförändrade mot version 3.
+ * - version 5: verbalt byter bank (src/lib/verbalV5, 2026-12-30): kortare,
+ *   styckeindelade texter, 24 uppgifter per nivåtest, expert med två texter
+ *   eller fyra svar. Nivåtestets texter sparas i meta.delar. Numeriskt är
+ *   oförändrat mot version 3.
  * Rättningen hittar alla underlag oavsett version.
  *
  * Filen är ren och får importeras av både server och klient.
  */
-export type UnderlagVersion = 1 | 2 | 3 | 4
+export type UnderlagVersion = 1 | 2 | 3 | 4 | 5
 
 /** Versionen nya verbala och numeriska sessioner får. */
-export const UNDERLAG_VERSION: UnderlagVersion = 4
+export const UNDERLAG_VERSION: UnderlagVersion = 5
 
 export function underlagsVersion(meta: unknown): UnderlagVersion {
   const v = !!meta && typeof meta === 'object' ? (meta as Record<string, unknown>).underlag_version : null
-  return v === 2 || v === 3 || v === 4 ? v : 1
+  return v === 2 || v === 3 || v === 4 || v === 5 ? v : 1
 }
 
 /** Meta för nya sessioner. */
 export const UNDERLAG_META = { underlag_version: UNDERLAG_VERSION } as const
+
+/** Texterna sessionen sparade vid starten (verbalt från version 5). Null: urvalet räknas ur sessionens id. */
+export function sparadeDelar(meta: unknown): string[] | null {
+  const d = !!meta && typeof meta === 'object' ? (meta as Record<string, unknown>).delar : null
+  return Array.isArray(d) && d.length > 0 ? d.filter((x): x is string => typeof x === 'string') : null
+}

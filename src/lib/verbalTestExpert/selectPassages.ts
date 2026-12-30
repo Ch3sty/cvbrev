@@ -3,10 +3,14 @@
 
 import { getAllPassages } from './validator';
 import type { UnderlagVersion } from '@/lib/tester/underlagVersion';
+import { TEXTER_PER_TEST5 } from '@/lib/verbalV5/bank';
+import { texterFor5 } from '@/lib/verbalV5/urval';
 import type { Passage } from '@/lib/numericalTest/types';
 import { blandaPassagernasAlternativ } from '@/lib/numericalTest/blandaAlternativ';
 
-export const PASSAGES_PER_SESSION = 8;
+export const PASSAGES_PER_SESSION = TEXTER_PER_TEST5;
+/** Version 1 till 4. */
+export const TEXTER_FORE_V5 = 8;
 export const QUESTIONS_PER_PASSAGE = 4;
 export const TOTAL_QUESTIONS = PASSAGES_PER_SESSION * QUESTIONS_PER_PASSAGE;
 
@@ -31,9 +35,12 @@ function mulberry32(seed: number) {
 
 export function selectPassagesForSession(
   sessionId: string,
-  count: number = PASSAGES_PER_SESSION,
-  version: UnderlagVersion = 1
+  count: number = TEXTER_FORE_V5,
+  version: UnderlagVersion = 1,
+  delar?: readonly string[] | null
 ): Passage[] {
+  // Version 5: svarens plats är utjämnad i banken, så de blandas inte.
+  if (version === 5) return texterFor5(getAllPassages(5), 'expert', sessionId, delar);
   const shuffled = [...getAllPassages(version)];
   const rng = mulberry32(hashString(sessionId));
   for (let i = shuffled.length - 1; i > 0; i--) {

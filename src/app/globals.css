@@ -4445,6 +4445,66 @@ html:has([data-sessionsram].fixed) [data-installrad] {
 .sess-har { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 7px; background: var(--sess-brade); color: var(--sess-brade-ink); font-weight: 700; font-size: 11px; line-height: 22px; letter-spacing: .04em; text-transform: uppercase; vertical-align: 3px; margin-left: 6px; white-space: nowrap; animation: sess-tona 240ms ease-out 600ms both; }
 .sess-har[data-narmast] { background: var(--papper); color: var(--ink-1); box-shadow: inset 0 0 0 1.5px var(--sess-streck); }
 .sess-fortsatter { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 14px; border-radius: 999px; background: var(--sess-brade); color: var(--sess-brade-ink); font-weight: 700; font-size: 12px; line-height: 16px; }
+/* Ord och text, underlagsversion 5 (Verbal5.tsx) */
+.v5-text { padding: 16px 18px 20px; overflow: visible; }
+.v5-ner { position: sticky; bottom: 14px; z-index: 2; height: 0; display: flex; justify-content: center; align-items: flex-end; }
+.v5-ner > button { display: inline-flex; flex-shrink: 0; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 14px; background: var(--sess-brade); color: var(--sess-brade-ink); font-size: 14px; font-weight: 700; box-shadow: 0 6px 18px rgba(14, 19, 48, .28); touch-action: manipulation; }
+.v5-rader > [data-tillstand="dampad"] { opacity: 1; color: var(--ink-1); }
+.v5-titel { margin: 10px 0 0; font-family: var(--font-sess-display, inherit); font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -.02em; color: var(--ink-1); text-wrap: balance; }
+.v5-kalla { margin-top: 8px; font-size: 16px; line-height: 26px; color: var(--ink-1); }
+.v5-kalla + .v5-kalla { margin-top: 16px; padding-top: 14px; border-top: 2px solid var(--sess-kant); }
+.v5-kalla > p { margin: 0; max-width: 62ch; transition: color 200ms ease; }
+.v5-kalla > p + p { margin-top: 12px; }
+.v5-kalla > .v5-rubrik { font-weight: 700; font-size: 15px; line-height: 20px; color: var(--koppar-ink); }
+.v5-kalla > .v5-rubrik + p { margin-top: 4px; }
+.v5-mening { color: var(--ink-1); background: var(--sess-markor); border-radius: 5px; padding: 2px 3px; margin: 0 -3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.v5-mening[data-nara] { background: none; border-radius: 0; text-decoration: underline dashed var(--sess-streck); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.v5-text[data-steg] .v5-kalla > p:not(.v5-rubrik) { color: var(--ink-2); }
+.v5-ord { font-weight: 700; box-shadow: inset 0 -3px 0 var(--koppar); }
+.v5-text[data-steg="1"] .v5-ord { font-weight: inherit; box-shadow: none; }
+.v5-mening[data-nara] .v5-ord { text-decoration: none; }
+.v5-ord-mork { font-weight: inherit; }
+.v5-fraga { font-size: 14px; line-height: 20px; color: var(--ink-2); }
+.v5-fraga > p { margin: 0; }
+.v5-fraga > p:first-child { font-size: 15px; font-weight: 600; color: var(--ink-1); }
+.v5-tre { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.v5-tre > button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 64px; padding: 8px 6px; text-align: center; }
+.v5-tre b { font-size: 15px; line-height: 19px; font-weight: 700; }
+.v5-tre small { font-size: 12px; line-height: 15px; font-weight: 700; }
+.v5-varfor { display: block; margin-top: 4px; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--ink-2); }
+.v5-los ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.v5-los li { margin: 0; }
+.v5-los .tarn-steg { color: inherit; }
+.v5-los .tarn-steg > span:not(.v5-par) { font-size: 15px; line-height: 22px; }
+.v5-los .v5-par { display: grid; gap: 6px; margin-top: 6px; }
+.v5-citat { display: block; padding: 8px 12px; border-radius: 10px; background: var(--papper); color: var(--ink-1); font-size: 15px; line-height: 21px; }
+.v5-citat small { display: block; font-size: 13px; line-height: 17px; font-weight: 600; color: var(--ink-2); }
+.v5-par strong { font-size: 15px; line-height: 21px; }
+.v5-styr { display: none; gap: 8px; margin-top: 8px; }
+.v5-styr > button { flex: 1; }
+.v5-styr > button:disabled { opacity: .45; }
+.v5-styr > [data-verbal5-fram] { background: var(--sess-brade); color: var(--sess-brade-ink); }
+/* Telefonen: ett steg i taget i panelen, så att texten syns ovanför. */
+@media (max-width: 1023px) {
+  [data-panel] .v5-los[data-ett-i-taget] li:not([data-nu]) { display: none; }
+  [data-panel] .v5-los[data-ett-i-taget] .v5-styr { display: flex; }
+  /* Texten rullar med sidan: panelen ska kunna stå över den, inte bara över uppgiften. */
+  [data-ram-kolumn]:has([data-verbal5]) > [data-ram-uppgift] { display: contents; }
+  [data-ram-kolumn]:has([data-verbal5]) > [data-ram-uppgift] > .serie-kolumn { padding-inline: 16px; }
+  [data-ram-kolumn]:has([data-verbal5]) > [data-ram-uppgift] > :is([data-panel], [data-ram-fot]) { margin-inline: 0; }
+  [data-ram-kolumn] .v5-ner { bottom: 100px; }
+  [data-ram-kolumn]:has([data-verbal5]) [data-vn-uppgift] { scroll-margin-bottom: 110px; }
+  [data-panel] .v5-los .tarn-steg { padding: 0; background: none; box-shadow: none; }
+}
+@media (min-width: 1024px) {
+  .v5-ner { display: none; }
+  .v5-text { padding: 30px 38px 34px; }
+  .v5-titel { margin-top: 14px; font-size: 32px; line-height: 38px; }
+  .v5-kalla { margin-top: 14px; font-size: 18px; line-height: 30px; }
+  .v5-kalla > p + p { margin-top: 16px; }
+  .v5-tre { gap: 10px; }
+  .v5-tre b { font-size: 16px; line-height: 21px; }
+}
 .sess-pastaende { background: var(--sess-brade); color: var(--sess-brade-ink); border-radius: 18px 18px 18px 6px; padding: 12px 14px 14px; box-shadow: 0 4px 0 var(--sess-brade-kant); }
 @media (min-width: 1024px) { .sess-pastaende { border-radius: 22px 22px 22px 6px; padding: 18px 22px 20px; box-shadow: 0 5px 0 var(--sess-brade-kant); } }
 /* De tre svaren: ikonbrickan i tangentens färger. */
@@ -6415,6 +6475,7 @@ html[data-flow-active='true'] .cv3-remsa { display: none; }
 .ov-fig > svg { width: 54px; height: 54px; margin-top: 4px; display: block; }
 .ov-alt[data-alt="tal"] .ov-text { display: flex; align-items: center; justify-content: center; min-height: 62px; padding: 4px 8px 0; font: 800 26px/1 var(--font-sess-display); letter-spacing: -.01em; }
 .ov-alt[data-alt="tre"] .ov-text { display: flex; align-items: center; justify-content: center; min-height: 68px; padding: 26px 6px 10px; font-size: 14px; line-height: 18px; font-weight: 600; }
+.ov[data-form="verbal"] .ov-alt[data-alt="tre"] .ov-text { min-height: 78px; padding-top: 34px; }
 .ov-alt[data-alt="rad"] .ov-kloss { min-height: 56px; text-align: left; }
 .ov-alt[data-alt="rad"] .ov-tangent { top: 50%; transform: translateY(-50%); left: 12px; }
 .ov-alt[data-alt="rad"] .ov-text { display: block; padding: 14px 14px 14px 50px; font-size: 15px; line-height: 21px; font-weight: 600; }
@@ -6434,6 +6495,15 @@ html[data-flow-active='true'] .cv3-remsa { display: none; }
 .ov-ded-svara { width: 100%; margin-top: 14px; }
 .ov[data-form="deduktiv"] .ov-dom[data-dom="tom"] { display: none; }
 .ov[data-form="deduktiv"] .ov-los-kropp::before { content: "Lösningen"; }
+.ov[data-form="verbal"] .ov-los-kropp::before { content: "Lösningen"; }
+.ov .ov-lastext p { margin: 0 0 12px; font-size: 16px; line-height: 26px; color: var(--ink-1); }
+.ov .ov-lastext .ov-lasrubrik { margin-bottom: 6px; font: 800 20px/26px var(--font-sess-display); letter-spacing: -.02em; }
+.ov .ov-mening { border-radius: 5px; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-color 200ms ease; }
+.ov:has([data-ov-del="1"] > details[open]) .ov-mening[data-nr="1"],
+.ov:has([data-ov-del="2"] > details[open]) .ov-mening[data-nr="2"],
+.ov:has([data-ov-del="3"] > details[open]) .ov-mening[data-nr="3"] { background: var(--sess-markor); }
+.ov .ov-del { margin-top: 18px; padding-top: 18px; border-top: 2px solid var(--sess-kant); }
+.ov[data-form="verbal"] .ov-los-kropp ol { margin: 0; padding-left: 20px; list-style: decimal; }
 .d6-fraga p[data-uppgift-rubrik] { font-family: var(--font-sess-display); font-size: 19px; line-height: 25px; font-weight: 800; color: var(--ink-1); margin: 4px 0; }
 .ov-dom { margin-top: 14px; min-height: 58px; border-radius: 16px; border: 2px solid transparent; display: flex; align-items: center; gap: 10px; padding: 8px 12px; transition: background-color 160ms ease-out, border-color 160ms ease-out; }
 .ov-dom[data-dom="tom"] { background: var(--papper-2); border-color: var(--papper-2); color: var(--ink-3); font-size: 14px; line-height: 18px; font-weight: 600; }

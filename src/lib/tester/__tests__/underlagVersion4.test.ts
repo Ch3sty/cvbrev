@@ -10,7 +10,7 @@ import baslinje from './urval-baslinje.json'
 import baslinje3 from './urval-baslinje-v3.json'
 import parti04Grund from '@/lib/verbalTestV1/underlagParti04.json'
 import parti04Av from '@/lib/verbalTestV2/underlagParti04.json'
-import { UNDERLAG_VERSION, underlagsVersion } from '../underlagVersion'
+import { underlagsVersion } from '../underlagVersion'
 import { valjUnderlag } from '../pass-urval'
 import { selectPassagesForSession as vg, POOL_V3 as VG3, POOL_V4 as VG4 } from '@/lib/verbalTestV1/selectPassages.v1'
 import { selectPassagesForSession as va, POOL_V3 as VA3, POOL_V4 as VA4 } from '@/lib/verbalTestV2/selectPassages.v2'
@@ -34,8 +34,7 @@ const typer = (t: Text) => t.statements.map((s) => s.typ)
 const antal = (t: Text, typ: string) => typer(t).filter((x) => x === typ).length
 
 describe('underlagsversion 4', () => {
-  it('nya sessioner får 4, och 4 läses ur meta', () => {
-    expect(UNDERLAG_VERSION).toBe(4)
+  it('4 läses ur meta', () => {
     expect(underlagsVersion({ underlag_version: 4 })).toBe(4)
   })
 

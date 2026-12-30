@@ -22,6 +22,7 @@ import { poolFor as deduktivPool, DEDUKTIV_VERSION } from '@/lib/deduktivV1/sele
 import { poolFor as talseriePool } from '@/lib/talserierV1/select'
 import { poolFor as spatialPool } from '@/lib/spatialV1/select'
 import { poolFor as ordPool } from '@/lib/ordforradV1/select'
+import { AVANCERAD5, EXPERT5, GRUND5 } from '@/lib/verbalV5/bank'
 import { passPool } from '@/lib/tester/pass-bank.server'
 
 const NIVAER = ['grund', 'avancerad', 'expert'] as const
@@ -38,12 +39,8 @@ function rakna(): Record<BankTyp, number> {
     talserier: summa(NIVAER.map((n) => talseriePool(n).length)),
     spatial: summa(NIVAER.map((n) => spatialPool(n).length)),
     ordforrad: summa(NIVAER.map((n) => ordPool(n).length)),
-    // Verbalt: påståendena i texterna. Ingen expertnivå i passet.
-    verbalt: summa(
-      (['grund', 'avancerad'] as const).map((n) =>
-        summa((passPool('verbal', n) as readonly { id: string; statements: unknown[] }[]).map((t) => t.statements.length)),
-      ),
-    ),
+    // Verbalt: uppgifterna i den aktiva banken (underlagsversion 5), alla tre nivåerna.
+    verbalt: summa([GRUND5, AVANCERAD5].map((b) => summa(b.map((t) => t.statements.length)))) + summa(EXPERT5.map((t) => t.questions.length)),
     // Numeriskt: frågorna i underlagen. Experten finns bara i provet och räknas inte (konservativt).
     numeriskt: summa(
       (['grund', 'avancerad'] as const).map((n) =>

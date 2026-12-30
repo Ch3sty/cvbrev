@@ -17,15 +17,15 @@ import { selectPassagesForSession as numAvancerad } from '@/lib/numericalTestV2/
 import { selectPassagesForSession as numExpert } from '@/lib/numericalTestExpert/selectPassages'
 import { selectProvPassagesForSession as numProv } from '@/lib/numericalTestProv/selectProv'
 import { fragorUnderlag, type ResultatFraga } from './resultat'
-import { underlagsVersion, type UnderlagVersion } from './underlagVersion'
+import { sparadeDelar, underlagsVersion, type UnderlagVersion } from './underlagVersion'
 
 // Alla utom numeriskt expert tar sessionens underlagsversion (underlagVersion.ts).
-const URVAL: Record<string, { valj: (id: string, v: UnderlagVersion) => unknown[]; gruppera: 'svarstyp' | 'uppgiftstyp' | 'ingen' }> = {
-  'verbal-resonemang': { valj: (id, v) => verbalGrund(id, undefined, v), gruppera: 'svarstyp' },
-  'verbal-resonemang-v2': { valj: (id, v) => verbalAvancerad(id, undefined, v), gruppera: 'svarstyp' },
-  'verbal-resonemang-prov': { valj: (id, v) => verbalProv(id, v), gruppera: 'svarstyp' },
+const URVAL: Record<string, { valj: (id: string, v: UnderlagVersion, delar: string[] | null) => unknown[]; gruppera: 'svarstyp' | 'uppgiftstyp' | 'ingen' }> = {
+  'verbal-resonemang': { valj: (id, v, d) => verbalGrund(id, undefined, v, d), gruppera: 'svarstyp' },
+  'verbal-resonemang-v2': { valj: (id, v, d) => verbalAvancerad(id, undefined, v, d), gruppera: 'svarstyp' },
+  'verbal-resonemang-prov': { valj: (id, v, d) => verbalProv(id, v, d), gruppera: 'svarstyp' },
   // Argumentationsanalysen har ingen typindelning som säger något.
-  'verbal-resonemang-expert': { valj: (id, v) => verbalExpert(id, undefined, v), gruppera: 'ingen' },
+  'verbal-resonemang-expert': { valj: (id, v, d) => verbalExpert(id, undefined, v, d), gruppera: 'ingen' },
   'numeriskt-test': { valj: (id, v) => numGrund(id, undefined, v), gruppera: 'uppgiftstyp' },
   'numeriskt-test-v2': { valj: (id, v) => numAvancerad(id, undefined, v), gruppera: 'uppgiftstyp' },
   'numeriskt-test-expert': { valj: (id) => numExpert(id), gruppera: 'uppgiftstyp' },
@@ -36,7 +36,7 @@ export function fragorForUnderlag(slug: string, sessionId: string, answers: unkn
   const u = URVAL[slug]
   if (!u) return []
   try {
-    return fragorUnderlag(u.valj(sessionId, underlagsVersion(meta)) as Parameters<typeof fragorUnderlag>[0], answers, u.gruppera)
+    return fragorUnderlag(u.valj(sessionId, underlagsVersion(meta), sparadeDelar(meta)) as Parameters<typeof fragorUnderlag>[0], answers, u.gruppera)
   } catch (error) {
     console.error('Resultatsidan: kunde inte läsa underlagen', slug, error)
     return []

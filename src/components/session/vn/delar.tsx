@@ -20,13 +20,15 @@ export function vnFacit(u: VnU, ratt: number, valt: number | null, forklaring: s
   // Steg 3b: finns räknevägen ersätter den löptexten; texten följer med i data
   // och står bakom "Visa hela förklaringen" (VnForklaring).
   const raknevag = Boolean(data?.losning?.steg?.some((s) => s && typeof s.uttryck === 'string' && s.uttryck.trim()))
+  // Verbalt från underlagsversion 5: förklaringen är sista steget i genomgången (Forklaring5).
+  const iSteg = raknevag || Boolean(data?.jamfor)
   return {
     ratt,
     correct,
     regel: !correct && rattText ? `Rätt svar: ${rattText}` : null,
-    text: raknevag ? null : forklaring,
+    text: iSteg ? null : forklaring,
     misstag: null,
-    ...(data ? { data: { ...data, rattText, ...(raknevag && forklaring ? { helForklaring: forklaring } : {}) } } : {}),
+    ...(data ? { data: { ...data, rattText, ...(iSteg && forklaring ? { helForklaring: forklaring } : {}) } } : {}),
   }
 }
 

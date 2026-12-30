@@ -19,8 +19,9 @@ import { selectPassagesForSession as verbalExpert } from '@/lib/verbalTestExpert
 import { selectPassagesForSession as numGrund } from '@/lib/numericalTest/selectPassages'
 import { selectPassagesForSession as numAvancerad } from '@/lib/numericalTestV2/selectPassages'
 import { selectPassagesForSession as numExpert } from '@/lib/numericalTestExpert/selectPassages'
+import type { Expert5, Jamfor5 } from '@/lib/verbalV5/typer'
 import type { Passage as NumPassage } from '@/lib/numericalTest/types'
-import { underlagsVersion, type UnderlagVersion } from './underlagVersion'
+import { sparadeDelar, underlagsVersion, type UnderlagVersion } from './underlagVersion'
 import { vnFacitData } from './pass-bank.server'
 import type { VnFacitData } from './pass-typer'
 import {
@@ -38,17 +39,17 @@ interface VerbalPassage {
   title: string
   topic: string
   text: string
-  statements: { text: string; correctAnswer: string; explanation?: string; stod?: string[]; narmast?: string }[]
+  statements: { text: string; correctAnswer: string; explanation?: string; stod?: string[]; narmast?: string; jamfor?: Jamfor5 }[]
 }
 
 type Urval =
-  | { form: 'verbal'; valj: (id: string, v: UnderlagVersion) => VerbalPassage[] }
-  | { form: 'argument' | 'siffror'; valj: (id: string, v: UnderlagVersion) => NumPassage[] }
+  | { form: 'verbal'; valj: (id: string, v: UnderlagVersion, delar: string[] | null) => VerbalPassage[] }
+  | { form: 'argument' | 'siffror'; valj: (id: string, v: UnderlagVersion, delar: string[] | null) => NumPassage[] }
 
 const URVAL: Record<string, Urval> = {
-  'verbal-resonemang': { form: 'verbal', valj: (id, v) => verbalGrund(id, undefined, v) as unknown as VerbalPassage[] },
-  'verbal-resonemang-v2': { form: 'verbal', valj: (id, v) => verbalAvancerad(id, undefined, v) as unknown as VerbalPassage[] },
-  'verbal-resonemang-expert': { form: 'argument', valj: (id, v) => verbalExpert(id, undefined, v) },
+  'verbal-resonemang': { form: 'verbal', valj: (id, v, d) => verbalGrund(id, undefined, v, d) as unknown as VerbalPassage[] },
+  'verbal-resonemang-v2': { form: 'verbal', valj: (id, v, d) => verbalAvancerad(id, undefined, v, d) as unknown as VerbalPassage[] },
+  'verbal-resonemang-expert': { form: 'argument', valj: (id, v, d) => verbalExpert(id, undefined, v, d) },
   'numeriskt-test': { form: 'siffror', valj: (id, v) => numGrund(id, undefined, v) },
   'numeriskt-test-v2': { form: 'siffror', valj: (id, v) => numAvancerad(id, undefined, v) as unknown as NumPassage[] },
   // Numeriskt expert har bara en version (som TestRunner förut).
@@ -70,11 +71,12 @@ function bygg(slug: string, sessionId: string, meta: unknown): { innehall: VnNiv
   const u = URVAL[slug]
   if (!u) return null
   const version = underlagsVersion(meta)
+  const delar = sparadeDelar(meta)
   const underlag: Record<string, VnVisatUnderlag> = {}
   const uppgifter: VnVisadUppgift[] = []
   const facit = new Map<string, Facit>()
   if (u.form === 'verbal') {
-    for (const p of u.valj(sessionId, version)) {
+    for (const p of u.valj(sessionId, version, delar)) {
       underlag[p.id] = { id: p.id, typ: 'text', titel: p.title, amne: p.topic ?? null, text: p.text }
       p.statements.forEach((s, i) => {
         const nyckel = `${p.id}:${i}`
@@ -92,10 +94,10 @@ function bygg(slug: string, sessionId: string, meta: unknown): { innehall: VnNiv
       })
     }
   } else {
-    for (const p of u.valj(sessionId, version)) {
+    for (const p of u.valj(sessionId, version, delar)) {
       underlag[p.id] =
         u.form === 'argument'
-          ? { id: p.id, typ: 'argument', titel: p.title, amne: p.topic ?? null, text: p.contextText }
+          ? { id: p.id, typ: 'argument', titel: p.title, amne: p.topic ?? null, text: p.contextText, ...((p as Partial<Expert5>).kallor ? { kallor: (p as Partial<Expert5>).kallor } : {}) }
           : {
               id: p.id,
               typ: 'siffror',
@@ -112,7 +114,7 @@ function bygg(slug: string, sessionId: string, meta: unknown): { innehall: VnNiv
           punkt: q.id,
           text: q.questionText,
           alternativ: q.options.map((o) => ({ id: o.id, text: o.text })),
-          form: 'rader',
+          form: (q as Partial<Expert5['questions'][number]>).form ?? 'rader',
           iDel: i + 1,
           delAntal: p.questions.length,
         })

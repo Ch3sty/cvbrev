@@ -87,6 +87,7 @@ import { arOmtagsMall, OMTAG_PROV_ANKARE, omtagHjalte } from '@/lib/artiklar/omt
 import { rubrikBarn, idUrText } from '@/lib/artiklar/rubrikId';
 import { VisaLosning, FaktaTabell, FaktaRad, Fordelning } from '@/components/artiklar/omtag/OmtagKomponenter';
 import { Ovning, UttagenOvning, type OvningProps } from '@/components/artiklar/omtag/Ovning';
+import VerbalOvning from '@/components/artiklar/omtag/VerbalOvning'
 import { markeraProvOvanfor, OVNING_PROV_ANKARE } from '@/lib/artiklar/ovning';
 import MallMiniatyrer from '@/components/cv/MallMiniatyrer';
 import { CvMallVisning } from '@/components/artiklar/MallVisningar';
@@ -577,6 +578,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         Fordelning: Fordelning,
         // Övningskortet (våg A, uppgiftsvisning-gemensam-plan-2026-12-29): uppgiften, svaren och lösningen i en ram.
         Ovning: (p: OvningProps) => <Ovning {...p} slug={slug} />,
+        VerbalOvning: (p: { id: string }) => <VerbalOvning {...p} slug={slug} />,
         // CV och brev i samma mall (byggordern H), arket och månadsbladet i
         // artikeln om aktivitetsrapporten (J och K).
         CvOchBrevPar: () => <CvOchBrevPar slug={slug} />,

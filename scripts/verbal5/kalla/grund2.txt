@@ -1,0 +1,195 @@
+# Gästlägenheten | Boende
+Bostadsrättsföreningen har en gästlägenhet på bottenvåningen. Den har två sängar och ett litet kök. Boende i föreningen får hyra den i högst fem nätter i rad, och priset är 300 kronor per natt. Bokningen görs hos styrelsens sekreterare tidigast tre månader i förväg. ¶ Gästen hämtar nyckeln efter klockan 15 på ankomstdagen och lämnar tillbaka den före klockan 11 på avresedagen. Den som hyr ska städa själv. Är det inte gjort kostar det 500 kronor. Förra året var lägenheten uthyrd 190 nätter, och flest blev det i juli.
+F|vi|En boende får hyra gästlägenheten [sju nätter i sträck].|i högst fem nätter i rad|Gränsen är fem nätter i rad, så sju är för många.
+S|tv|En boende som hyr i två nätter betalar [600 kronor i hyra].|priset är 300 kronor per natt|En natt kostar 300 kronor, så två nätter kostar 600.
+G|kv|Förra året hyrde [95 olika gäster] föreningens gästlägenhet.|uthyrd 190 nätter|Texten räknar nätter, inte gäster. Vi vet inte hur länge varje gäst stannade.
+F|ti|Gästen kan hämta nyckeln [på förmiddagen] den dag vistelsen börjar.|efter klockan 15 på ankomstdagen|Nyckeln lämnas ut efter klockan 15, alltså på eftermiddagen.
+
+# Barnvagnarna i trapphuset | Fastighet
+Från och med maj får inga barnvagnar stå i trapphuset, eftersom de kan vara i vägen om det börjar brinna. Hyresvärden har i stället gjort i ordning ett rum vid entrén. Rummet rymmer tolv vagnar och öppnas med samma nyckel som porten. ¶ Den som vill ha en plats för sin vagn skriver upp sig på en lista hos fastighetsskötaren. Hittills har nio hushåll gjort det. En vagn som står kvar i trapphuset flyttas till källaren, och ägaren får ett meddelande. Cyklar ska stå i cykelrummet på gården som vanligt.
+S|or|Barnvagnarna måste bort från trapphuset [på grund av brandrisken].|de kan vara i vägen om det börjar brinna|Texten anger själv orsaken: vagnarna kan vara i vägen vid en brand.
+G|ov|Alla hushåll med barnvagn [har skrivit upp sig] på listan.|Hittills har nio hushåll gjort det|Nio hushåll står på listan. Hur många hushåll som har barnvagn får vi inte veta.
+F|om|Det behövs [en särskild nyckel] till rummet för barnvagnar.|med samma nyckel som porten|Nyckeln till porten passar även till rummet, så ingen extra nyckel behövs.
+S|tv|Det finns [fler vagnsplatser] i det nya rummet än hushåll på listan.|Rummet rymmer tolv vagnar ;; Hittills har nio hushåll gjort det|Rummet har plats för tolv vagnar, och nio hushåll står på listan.
+
+# Balkongerna renoveras | Fastighet
+Husets 48 balkonger ska få nya golv och räcken. Arbetet börjar på norra sidan i april och fortsätter på södra sidan efter sommaren. En balkong får inte användas medan den renoveras, och möbler och växter måste plockas in av den boende. ¶ Varje balkong tar ungefär tre veckor. Byggfirman arbetar vardagar mellan klockan 7 och 16 och sätter upp en ställning som täcks med väv. Hyran påverkas inte. De boende får själva välja mellan ett ljust och ett mörkt golv, och svaret ska lämnas till hyresvärden senast den sista februari.
+G|eg|Husets gamla balkonger [har börjat läcka in vatten] i golvet.|ska få nya golv och räcken|Det kan låta troligt, men texten säger inte vad som är fel på de gamla golven.
+S|ti|Balkongerna på södra sidan renoveras [efter dem på norra sidan].|fortsätter på södra sidan efter sommaren|Arbetet börjar på norra sidan i april. Södra sidan kommer först efter sommaren.
+G|kv|Ett ljust golv är [det vanligaste valet] bland de boende.|välja mellan ett ljust och ett mörkt golv|De boende får välja, men texten säger inte vad de har valt.
+F|gr|Byggfirman [bär in möblerna] från balkongerna innan arbetet börjar.|plockas in av den boende|Det är den boende som plockar in möblerna, inte byggfirman.
+
+# Grovsoprummet i hus C | Boende
+Grovsoprummet i hus C är till för sådant som inte får plats i de vanliga kärlen, till exempel möbler och mattor. Rummet är öppet onsdagar klockan 17 till 20 och lördagar klockan 10 till 14. En person från fastighetsbolaget finns på plats och visar var sakerna ska ställas. ¶ Kylskåp och spisar tas inte emot, utan hämtas efter beställning. På en hylla innanför dörren kan de boende ställa hela och rena saker som någon annan kan ha nytta av. Hyllan töms sista lördagen varje månad.
+F|om|Ett gammalt kylskåp kan [ställas i grovsoprummet] på en lördag.|Kylskåp och spisar tas inte emot|Rummet tar inte emot kylskåp. De hämtas efter beställning.
+F|tv|Grovsoprummet är öppet [längre på onsdagar än på lördagar].|onsdagar klockan 17 till 20 och lördagar klockan 10 till 14|På onsdagar är det öppet i tre timmar och på lördagar i fyra.
+S|kv|Grovsoprummet är öppet [två dagar i veckan].|onsdagar klockan 17 till 20 och lördagar|Onsdagar och lördagar är två dagar.
+G|ov|Det mesta på hyllan [får en ny ägare] innan den töms.|Hyllan töms sista lördagen varje månad|Vi får veta när hyllan töms, men inte hur mycket som ligger kvar då.
+
+# Föreningens städdag | Boende
+Två gånger om året har bostadsrättsföreningen städdag på gården. I april krattas löven ihop och rabatterna rensas. I oktober bärs utemöblerna in, och hängrännorna på cykelskjulet görs rena. Det är frivilligt att vara med, och föreningen ordnar både redskap och handskar. ¶ Dagen börjar klockan 10 och avslutas med korvgrillning klockan 13. Den som inte kan komma får gärna göra något från listan på anslagstavlan en annan dag. I april kom 34 boende, tio fler än våren innan. Nästa städdag är den andra lördagen i oktober.
+S|om|Ingen behöver [ta med egna handskar] till städdagen på gården.|ordnar både redskap och handskar|Föreningen ordnar handskar åt dem som är med.
+S|tv|Våren innan deltog [24 boende] i föreningens städdag.|I april kom 34 boende, tio fler än våren innan|34 var tio fler än våren innan. Då var det alltså 24.
+F|vi|De som bor i föreningen [måste vara med] på städdagen.|Det är frivilligt att vara med|Frivilligt betyder att man själv väljer om man vill vara med.
+G|ti|Det kommer fler boende [till städdagen i oktober] än i april.|Nästa städdag är den andra lördagen i oktober|Dagen är bestämd, men texten säger inget om hur många som kommer.
+
+# Torsdagar i skogen | Förskola
+Förskolans två äldsta grupper går till skogen varje torsdag. De ger sig av klockan 9 och är tillbaka till lunchen klockan 11.30. Barnen bär sin egen ryggsäck med vattenflaska och sittunderlag. ¶ I skogen finns en bestämd plats med ett rött band runt, och barnen får leka fritt innanför bandet. Minst tre ur personalen följer alltid med. Föräldrar är också välkomna, om de säger till dagen före. Vid hård vind blir utflykten inställd, men regn är inget hinder. I höstas blev två utflykter inställda.
+S|vi|Grupperna går till skogen [även när det regnar].|men regn är inget hinder|Utflykten ställs in vid hård vind, men inte vid regn.
+G|gr|De yngre grupperna går till skogen [en annan dag i veckan].|Förskolans två äldsta grupper går till skogen|Texten handlar om de två äldsta grupperna. Vad de yngre gör får vi inte veta.
+F|ti|Barnen [äter sin lunch i skogen] på torsdagarna.|är tillbaka till lunchen klockan 11.30|Grupperna är tillbaka på förskolan när det är dags för lunch.
+G|kv|Varje torsdag följer [minst en förälder] med till skogen.|Föräldrar är också välkomna|Föräldrarna får följa med, men texten säger inte hur ofta någon gör det.
+
+# Lådan med extrakläder | Förskola
+Varje barn på förskolan har en egen låda med extrakläder. I den ska det finnas strumpor, byxor, en tröja och underkläder. Föräldrarna ansvarar för att fylla på, och plaggen ska vara märkta med barnets namn. När något har använts lägger personalen en gul lapp i barnets fack. ¶ Saknas ett plagg får barnet låna ur förskolans förråd. Lånade kläder ska tvättas hemma och lämnas tillbaka inom en vecka. Förrådet består av kläder som familjer har skänkt. Just nu är det gott om tröjor men ont om stora byxor.
+F|gr|Det är personalen som [fyller på lådan] med extrakläder.|Föräldrarna ansvarar för att fylla på|Föräldrarna fyller på. Personalen lägger bara en lapp när något har använts.
+G|or|Det är ont om stora byxor eftersom [de lånas ut oftast].|ont om stora byxor|Texten säger att stora byxor är en bristvara, men inte varför.
+S|om|Kläderna i förrådet [har förskolan fått] av familjer.|kläder som familjer har skänkt|Skänkt betyder att familjerna har gett bort kläderna till förskolan.
+F|om|Lånade kläder [tvättas på förskolan] när barnet har använt dem.|ska tvättas hemma|Den som har lånat kläderna tvättar dem hemma.
+
+# Kortare inskolning | Förskola
+Förskolan har ändrat inskolningen för nya barn. Tidigare tog den två veckor, med korta besök i början. Nu är en förälder med i tre hela dagar, och den fjärde dagen är barnet där utan förälder. Föräldern byter blöjor och äter med sitt barn, medan personalen leder lekarna. ¶ Familjer som hellre vill ha den gamla inskolningen får säga till. I augusti började elva barn, och två av dem fick den gamla inskolningen. Efter sex veckor träffas föräldrar och personal för att prata om hur det har gått.
+G|ov|Barnen [känner sig tryggare] med den nya inskolningen än med den gamla.|Nu är en förälder med i tre hela dagar|Texten beskriver hur inskolningen går till, men inte hur trygga barnen är.
+S|om|Den nya inskolningen [går fortare] än den gamla.|Tidigare tog den två veckor|Den gamla tog två veckor. Med den nya är barnet utan förälder redan den fjärde dagen.
+F|gr|Under de tre första dagarna är det [personalen som byter blöjor].|Föräldern byter blöjor och äter med sitt barn|Föräldern byter blöjor. Personalen leder lekarna.
+S|tv|De flesta av barnen som började i augusti fick [den nya inskolningen].|I augusti började elva barn, och två av dem fick den gamla|Elva barn började och två fick den gamla inskolningen. De andra nio fick den nya.
+
+# Läxhjälp i matsalen | Skola
+På måndagar och onsdagar har skolan läxhjälp i matsalen mellan klockan 15 och 16.30. Den är gratis och till för elever i årskurs 6 till 9. Två lärare finns på plats båda dagarna, och på onsdagar kommer även fyra studenter från högskolan. ¶ Ingen behöver anmäla sig i förväg. Skolan bjuder på frukt och smörgås. I september kom i snitt 18 elever per gång, och i november var det 31. De flesta som kommer vill ha hjälp med matematik. Mobilen ska ligga i väskan om den inte behövs för läxan.
+F|gr|En elev i årskurs 5 är [välkommen till läxhjälpen] i matsalen.|till för elever i årskurs 6 till 9|Läxhjälpen börjar med årskurs 6, så årskurs 5 får vänta.
+G|ov|Eleverna som får läxhjälp har fått [högre betyg i matematik].|vill ha hjälp med matematik|Många vill ha hjälp med matematik, men texten nämner inga betyg.
+G|or|Fler elever kom i november [tack vare smörgåsarna].|Skolan bjuder på frukt och smörgås|Antalet elever ökade, men texten säger inte vad det berodde på.
+S|kv|På onsdagar är det [fler som hjälper till] än på måndagar.|på onsdagar kommer även fyra studenter|Lärarna är lika många båda dagarna. På onsdagar kommer dessutom studenterna.
+
+# Bordet med kvarglömda kläder | Skola
+Varje termin blir många plagg kvar i skolans korridorer. Vaktmästaren samlar dem på ett långt bord utanför matsalen. Plagg med namn läggs i stället på elevens plats i kapprummet, och nycklar och telefoner lämnas till expeditionen. ¶ Sista veckan före sommarlovet får föräldrarna komma in och leta mellan klockan 7 och 17. Det som ändå ligger kvar efter skolavslutningen skänks till en secondhandbutik. I våras samlade vaktmästaren in 260 plagg, och 90 av dem hade namn. Vantar och mössor var vanligast.
+S|om|Den som har tappat sina nycklar kan [fråga på expeditionen].|nycklar och telefoner lämnas till expeditionen|Upphittade nycklar lämnas till expeditionen, så där är det rätt att fråga.
+F|kv|I våras hade [de flesta insamlade plagg] ett namn.|90 av dem hade namn|90 av 260 är mindre än hälften, så de flesta saknade namn.
+F|ti|Kläder som ingen har hämtat [slängs efter skolavslutningen].|skänks till en secondhandbutik|Kläderna skänks bort till en butik. De slängs inte.
+G|kv|I våras hämtade föräldrarna [över hundra plagg] från bordet.|Det som ändå ligger kvar efter skolavslutningen|Vi vet hur många plagg som samlades in, men inte hur många som hämtades.
+
+# Rastboden på skolgården | Skola
+Elevrådet har öppnat en rastbod på skolgården. Där får eleverna låna hopprep, bollar och styltor under lunchrasten. Den som lånar lämnar en bricka med sitt namn och får tillbaka den när saken är återlämnad. Boden sköts av två elever i årskurs 5, och varje vecka tar två nya över. ¶ Sakerna kostade 4 500 kronor och betalades med pengar från elevrådets loppis. Under den första månaden försvann två bollar, men inget annat. Elevrådet vill nu köpa ett pingisbord och har frågat rektorn om det får stå på skolgården.
+S|gr|Under den första månaden [försvann inga hopprep] från rastboden.|försvann två bollar, men inget annat|Bara två bollar försvann, så hopprepen är kvar.
+G|ti|Rektorn har [sagt ja] till ett pingisbord på skolgården.|har frågat rektorn om det får stå på skolgården|Elevrådet har frågat, men texten säger inte vad rektorn har svarat.
+F|kv|Samma två elever sköter rastboden [under hela terminen].|varje vecka tar två nya över|Två nya elever tar över varje vecka.
+S|om|Elevrådet hade [samlat in pengarna själv] till sakerna i boden.|betalades med pengar från elevrådets loppis|Pengarna kom från elevrådets egen loppis.
+
+# Skolfotografen kommer | Skola
+Skolfotografen kommer den 12 och 13 september. Varje elev får ett eget porträtt och är med på klassbilden. Klassbilderna tas utomhus om vädret tillåter, annars i gymnastiksalen. Den som är sjuk får komma till fotografens ateljé under oktober utan extra kostnad. ¶ Efter tre veckor får föräldrarna en länk till bilderna. De väljer själva om de vill köpa något. Klassbilden kostar 120 kronor och porträttet 180 kronor. Förra året köpte sju av tio familjer minst en bild.
+G|ti|Årets klassbilder [tas i gymnastiksalen] och inte utomhus.|om vädret tillåter, annars i gymnastiksalen|Vädret avgör platsen, och texten säger inte hur vädret blir.
+G|kv|Förra året köpte de flesta familjer [bara klassbilden].|köpte sju av tio familjer minst en bild|Sju av tio köpte något, men texten säger inte vilka bilder de valde.
+F|tv|Porträttet från skolfotografen är [billigare än klassbilden].|Klassbilden kostar 120 kronor och porträttet 180 kronor|Porträttet kostar 180 kronor och klassbilden 120. Porträttet är alltså dyrare.
+S|vi|En elev som är sjuk i september kan [fotograferas i oktober].|komma till fotografens ateljé under oktober|Den som är sjuk får komma till ateljén i oktober.
+
+# Bokcirkeln på torsdagar | Bibliotek
+Bibliotekets bokcirkel träffas den första torsdagen i varje månad. Gruppen har tolv platser och läser en bok till varje träff. Biblioteket lånar ut böckerna, så ingen behöver köpa egna. En bibliotekarie leder de första tre träffarna, och därefter turas deltagarna om. ¶ Vid terminens första träff röstar gruppen om vilka böcker den ska läsa. Den som inte har hunnit läsa klart är välkommen ändå. I höst ville 19 personer vara med, och platserna lottades ut. De som blev utan står först i kön till våren.
+F|gr|En bibliotekarie leder [alla träffar] i bokcirkeln.|därefter turas deltagarna om|Bibliotekarien leder tre träffar. Sedan tar deltagarna över.
+S|om|Alla i bokcirkeln [är med och bestämmer] vilka böcker som läses.|röstar gruppen om vilka böcker den ska läsa|Hela gruppen röstar, och den som får rösta är med och bestämmer.
+G|ti|I vår startar biblioteket [en bokcirkel till].|står först i kön till våren|Det finns en kö till våren, men texten säger inget om att det blir fler grupper.
+F|vi|Deltagarna [måste köpa böckerna] som cirkeln ska läsa.|så ingen behöver köpa egna|Biblioteket lånar ut böckerna till deltagarna.
+
+# Låna ett sällskapsspel | Bibliotek
+På biblioteket går det nu att låna sällskapsspel. Det finns 85 spel, från enkla memoryspel till spel som tar en hel kväll. Lånetiden är två veckor och kan inte förlängas. Man får låna två spel åt gången och använder sitt vanliga lånekort. ¶ När spelet kommer tillbaka räknar personalen bitarna. Saknas något har låntagaren en vecka på sig att leta, och därefter kostar det 100 kronor. Spelen får också användas i bibliotekets café. Där ordnar en förening en spelkväll i månaden.
+S|om|Det [räcker med ett vanligt lånekort] för att låna spel.|använder sitt vanliga lånekort|Det vanliga lånekortet gäller även för spel.
+S|ti|Den som har tappat en spelbit får [sju dagar] att hitta den.|en vecka på sig att leta|En vecka är sju dagar. Först därefter kostar det pengar.
+F|vi|Den som behöver mer tid kan [förlänga lånet med en vecka].|kan inte förlängas|Lånetiden är två veckor, och det går inte att få mer tid.
+G|gr|Bibliotekets sällskapsspel lånas [mest av barnfamiljer].|från enkla memoryspel till spel som tar en hel kväll|Texten säger vilka spel som finns, men inte vilka som lånar dem.
+
+# Studierum att boka | Bibliotek
+Biblioteket har fyra studierum på övervåningen. Två av dem är små och har plats för två personer var. De andra två är större och har plats för sex. I de större rummen finns en skärm som kan kopplas till datorn. ¶ Rummen bokas på bibliotekets webbplats, högst två timmar per dag och person. Den som inte har kommit efter femton minuter förlorar sin tid. Mat är inte tillåten, men kaffe och vatten går bra. Förra terminen var rummen bokade 80 procent av tiden på eftermiddagarna och 35 procent på förmiddagarna.
+G|gr|Det är [mest studenter] som bokar bibliotekets studierum.|Rummen bokas på bibliotekets webbplats|Texten säger hur man bokar, men inte vilka som gör det.
+F|om|Det är förbjudet att [dricka kaffe] i studierummen.|men kaffe och vatten går bra|Mat är förbjuden, men kaffe är tillåtet.
+S|ti|Förra terminen var rummen [mindre bokade på förmiddagarna] än på eftermiddagarna.|35 procent på förmiddagarna|35 procent på förmiddagarna är mindre än 80 procent på eftermiddagarna.
+G|kv|Skärmen i de större studierummen [används varje dag].|I de större rummen finns en skärm|Skärmen finns där, men texten säger inte hur ofta den används.
+
+# Motionssim före jobbet | Fritid
+Simhallen har motionssim varje vardagsmorgon mellan klockan 6.30 och 8. Då är fyra av de sex banorna till för den som simmar längder. En bana är märkt långsam, två är märkta medel och en är märkt snabb, och simmarna väljer själva. De två övriga banorna används av simskolan. ¶ En biljett kostar 70 kronor, och ett kort med tio besök kostar 550 kronor. I omklädningsrummet finns skåp, men hänglås måste man ha med sig hemifrån, för simhallen har inga. Sedan i januari finns en simtränare på plats på tisdagar och ger råd till den som vill.
+F|kv|Under motionssimmet är [alla banor] till för den som simmar längder.|fyra av de sex banorna|Fyra banor är till för längder. De andra två används av simskolan.
+G|ov|Det kommer [fler motionssimmare på tisdagar] än andra vardagar.|en simtränare på plats på tisdagar|Tränaren är där på tisdagar, men texten säger inte om det lockar fler.
+F|om|Den som vill låsa sitt skåp kan [låna ett hänglås] i simhallen.|hänglås måste man ha med sig hemifrån|Simhallen har inga hänglås, så man måste ta med ett eget.
+S|tv|Kortet med tio besök är [billigare än tio biljetter].|En biljett kostar 70 kronor, och ett kort med tio besök kostar 550 kronor|Tio biljetter kostar 700 kronor. Kortet kostar 550.
+
+# Vinterlov i ishallen | Fritid
+Under vinterlovet har ishallen öppet för allmänheten varje dag mellan klockan 10 och 15. Inträdet är gratis för barn och kostar 40 kronor för vuxna. Skridskor finns att hyra för 50 kronor, och hjälm lånas ut utan kostnad. Barn under tio år måste ha hjälm på isen. ¶ Klockan 12 stängs isen i en halvtimme för att spolas. Klubbor och puckar får användas på den bortre halvan. Förra vinterlovet kom 2 100 besökare, och de flesta hade egna skridskor. Kiosken säljer korv och varm choklad.
+S|vi|Ett barn på åtta år får [aldrig åka utan hjälm] i ishallen.|Barn under tio år måste ha hjälm|Åtta år är under tio, så barnet måste ha hjälm.
+F|kv|De flesta besökare förra vinterlovet [hyrde sina skridskor].|de flesta hade egna skridskor|De flesta kom med egna skridskor och behövde inte hyra.
+G|gr|Mer än hälften av besökarna förra vinterlovet [var barn].|Förra vinterlovet kom 2 100 besökare|Texten räknar besökarna, men delar inte upp dem i barn och vuxna.
+S|tv|En vuxen betalar [90 kronor] för inträde och hyrda skridskor.|kostar 40 kronor för vuxna ;; Skridskor finns att hyra för 50 kronor|Inträdet är 40 kronor och skridskorna 50. Tillsammans blir det 90.
+
+# Kören söker fler röster | Fritid
+Kören i kvarteret övar varje måndagskväll i skolans musiksal. Den har funnits i sex år och har 45 medlemmar. Ingen behöver provsjunga, men den som börjar ska kunna komma till minst två av tre övningar. Avgiften är 600 kronor per termin, och noterna ingår. ¶ Nya sångare är välkomna i januari och augusti, och just nu söker kören främst mörka röster. Varje år blir det två konserter, en i december och en i maj. I fjol var decemberkonserten slutsåld, medan den i maj hade tomma platser.
+G|or|Majkonserten sålde sämre i fjol på grund av [för lite reklam].|medan den i maj hade tomma platser|Vi får veta att platser stod tomma, men inte vad det berodde på.
+F|om|Noterna [kostar extra] utöver avgiften för terminen.|och noterna ingår|Att noterna ingår betyder att de är betalda med avgiften.
+G|eg|Alla medlemmar i kören kan [läsa noter] redan när de börjar.|har 45 medlemmar|Kören har noter, men texten säger inte om medlemmarna kan läsa dem.
+S|vi|Den som vill börja i kören [slipper provsjunga].|Ingen behöver provsjunga|Ingen behöver provsjunga, och det gäller även nya sångare.
+
+# Nybörjarkurs i keramik | Fritid
+Kulturhuset har en nybörjarkurs i keramik på onsdagskvällar. Kursen består av åtta träffar och kostar 1 900 kronor. Lera och glasyr ingår, men deltagarna tar med eget förkläde. De fyra första träffarna formar man leran för hand, och först på den femte får man använda drejskivan. ¶ Kursen har tio platser och sex drejskivor, så deltagarna turas om. Alla får bränna upp till åtta föremål i ugnen. Sakerna hämtas två veckor efter den sista träffen. Kulturhuset planerar också en fortsättningskurs.
+F|ti|Deltagarna får [pröva drejskivan] redan på den första träffen.|först på den femte får man använda drejskivan|De fyra första träffarna arbetar man för hand. Drejskivan kommer på den femte.
+S|om|Deltagarna behöver inte [betala extra för leran].|Lera och glasyr ingår|Leran ingår i priset för kursen.
+G|kv|Alla platser på nybörjarkursen [är redan bokade].|Kursen har tio platser|Texten säger hur många platser som finns, men inte hur många som är bokade.
+F|kv|Under kursen har varje deltagare [en egen drejskiva].|sex drejskivor, så deltagarna turas om|Skivorna är sex och platserna tio. Därför turas deltagarna om.
+
+# Presentkort i inredningsbutiken | Butik
+Inredningsbutiken säljer presentkort på valfritt belopp från 100 kronor. Kortet gäller i två år och går att använda flera gånger. Vad som finns kvar på kortet står på kvittot. Kostar varan mer än kortet räcker till betalar kunden resten på vanligt sätt. Kortet kan inte lösas in mot pengar. ¶ Under december sålde butiken 480 presentkort, och det vanligaste beloppet var 300 kronor. I januari är det ofta kö i kassan, eftersom många kommer för att använda sina kort. Butiken har därför extra personal på lördagar.
+G|kv|De flesta presentkort från december [användes redan i januari].|många kommer för att använda sina kort|Många är inte samma sak som de flesta. Texten säger inte hur stor andel det var.
+S|vi|Ett kort på 300 kronor kan användas till [en vara för 500 kronor].|betalar kunden resten på vanligt sätt|Kortet täcker 300 kronor, och kunden betalar de sista 200 själv.
+F|om|En kund som inte hittar något kan [få pengar för kortet].|Kortet kan inte lösas in mot pengar|Kortet gäller för varor i butiken och går inte att byta mot pengar.
+S|or|Det är ofta kö i januari eftersom [många använder sina presentkort].|eftersom många kommer för att använda sina kort|Här anger texten själv orsaken, med ordet eftersom.
+
+# Inventering i järnaffären | Butik
+Järnaffären räknar hela sitt lager en gång om året, en söndag i januari. Butiken håller stängt den dagen. Personalen arbetar i par, där den ena räknar och den andra skriver in antalet i en handdator. Skruv och spik vägs i stället för att räknas. Stämmer siffran inte med lagerlistan räknar ett annat par om hyllan. ¶ I år arbetade fjorton personer med inventeringen. De började klockan 7 och var klara klockan 15, två timmar tidigare än förra året. Ägaren bjöd på lunch, och alla får en ledig vardag i stället.
+F|gr|Om en siffra inte stämmer får [samma par räkna om] hyllan.|räknar ett annat par om hyllan|Ett annat par gör om räkningen.
+G|or|Inventeringen gick fortare i år eftersom [fler hjälpte till].|I år arbetade fjorton personer med inventeringen|Vi vet hur många de var i år, men inte hur många de var förra året.
+S|tv|Förra året blev inventeringen [klar klockan 17].|klockan 15, två timmar tidigare än förra året|Klockan 15 var två timmar tidigare än förra året. Då blev det alltså klockan 17.
+G|ov|Vid årets inventering [saknades det varor] i lagret.|Stämmer siffran inte med lagerlistan|Texten säger vad som händer om siffran inte stämmer, men inte om det hände i år.
+
+# Buketter på beställning | Butik
+Blomsterbutiken tar emot beställningar i butiken, på telefon och på nätet. Buketter till samma dag måste beställas före klockan 13. Kunden väljer pris och färger, och floristen väljer blommorna. Den som vill ha en viss sorts blomma måste höra av sig minst två dagar i förväg. ¶ Butiken levererar i hela stan för 90 kronor. Är mottagaren inte hemma lämnas buketten hos en granne, och budet lägger en lapp i brevlådan. Flest buketter säljs på fredagar. Till mors dag tar butiken in två extra florister.
+S|ti|En kund som beställer klockan 10 kan [få sin bukett samma dag].|måste beställas före klockan 13|Klockan 10 är före gränsen klockan 13.
+F|kv|Butiken säljer [fler buketter på måndagar än på fredagar].|Flest buketter säljs på fredagar|Fredagen är den dag då flest buketter säljs, så ingen annan dag är bättre.
+F|ti|Den som vill ha en viss sorts blomma kan [beställa den dagen innan].|minst två dagar i förväg|Butiken behöver minst två dagar, så dagen innan är för sent.
+G|kv|Blomsterbutiken får [fler beställningar på nätet] än på telefon.|på telefon och på nätet|Texten nämner tre sätt att beställa, men inte vilket som är vanligast.
+
+# Truckarna laddas på rasten | Lager
+Lagret har åtta eltruckar. Tidigare laddades de bara på natten, och då tog strömmen ibland slut på eftermiddagen. Nu laddas de också på rasterna, tjugo minuter åt gången. Föraren kopplar in trucken själv och ser till att lampan lyser grönt. ¶ Laddplatserna ligger längs den östra väggen, och där får det aldrig stå några pallar. En truck som blinkar rött ska stå kvar tills verkstaden har tittat på den. Truckkort krävs för att köra. Av lagrets 52 anställda har 30 truckkort, och sex till går kursen i vår.
+S|kv|Mer än hälften av lagrets anställda [har truckkort].|52 anställda har 30 truckkort|Hälften av 52 är 26, och 30 är fler än så.
+S|om|Truckarna laddas numera [både på natten och på rasterna].|Nu laddas de också på rasterna|Ordet också visar att rasterna har lagts till och att nattladdningen finns kvar.
+G|ti|Alla sex som går kursen i vår [får truckkort].|sex till går kursen i vår|Sex personer går kursen, men texten säger inte om alla blir godkända.
+F|vi|Pallar får stå vid laddplatserna [när platserna är lediga].|där får det aldrig stå några pallar|Aldrig betyder att det är förbjudet även när platserna är lediga.
+
+# Rösten i hörlurarna | Lager
+På ett lager för kontorsvaror plockar 25 personer ihop kundernas beställningar. Förut följde de en lista på papper, men den är nu borttagen. Sedan i mars får de i stället höra hylla och antal i hörlurar. ¶ Rösten i hörlurarna finns på sex språk, och farten går att ställa in. Den som är ny övar i två dagar tillsammans med en kollega. Hörlurarna är personliga och sätts på laddning efter skiftet. Antalet fel har gått ned från nio till fyra per tusen plockade varor.
+G|ov|Plockarna [hinner med fler beställningar] sedan hörlurarna infördes.|Antalet fel har gått ned|Texten säger att felen har blivit färre, men inte om arbetet går fortare.
+F|ti|Plockarna [använder fortfarande] en lista på papper.|men den är nu borttagen|Papperslistan är borttagen. Nu hör plockarna uppgifterna i hörlurar.
+S|om|Varje plockare har [sina egna hörlurar] på lagret.|Hörlurarna är personliga|Personliga betyder att var och en har sina egna.
+G|gr|Plockarna väljer [oftast svenska] i sina hörlurar.|finns på sex språk|Sex språk går att välja, men texten säger inte vilka som används mest.
+
+# Pallarna som ska tillbaka | Lager
+Grossisten lånar ut träpallar till sina kunder när varor levereras. Vid nästa leverans tar chauffören med sig de tomma pallarna tillbaka. För varje pall som inte har kommit tillbaka inom sextio dagar betalar kunden 120 kronor. ¶ På lagret sorteras pallarna i tre högar: hela, trasiga och smutsiga. De trasiga lagas på plats av en snickare som kommer på fredagar. Sedan i fjol har varje pall en kod, så att det går att se vilken kund som har den. I höstas saknades 140 av lagrets 6 000 pallar.
+S|vi|En kund vars pallar är tillbaka efter femtio dagar [slipper betala].|inte har kommit tillbaka inom sextio dagar|Femtio dagar är inom gränsen på sextio, så kunden betalar inget.
+F|gr|Kunden måste [själv köra tillbaka] de tomma pallarna.|tar chauffören med sig de tomma pallarna|Chauffören hämtar de tomma pallarna vid nästa leverans.
+F|om|Trasiga pallar [skickas till en verkstad] för att lagas.|lagas på plats av en snickare|Snickaren kommer till lagret, så pallarna behöver inte skickas i väg.
+G|ti|Färre pallar saknas nu [än innan koderna infördes].|I höstas saknades 140 av lagrets 6 000 pallar|Vi vet hur många som saknades i höstas, men inte hur många det var före koderna.
+
+# Kaffe i egen mugg | Café
+Den som köper kaffe att ta med i egen mugg får fem kronor rabatt på caféet. Muggen ska vara ren och rymma högst fyra deciliter. Rabatten gäller inte om kaffet dricks på plats, för då används caféets porslin. ¶ Caféet säljer också muggar med lock för 149 kronor, och då ingår den första koppen kaffe. I oktober sålde caféet 1 200 koppar kaffe att ta med. Var fjärde av dem hälldes upp i kundens egen mugg. Rabatten infördes för två år sedan, och ägaren tänker behålla den.
+G|ti|Fler kunder har med sig egen mugg nu [än för två år sedan].|Rabatten infördes för två år sedan|Texten har en siffra för oktober, men ingen från tiden då rabatten infördes.
+S|tv|I oktober såldes [300 koppar kaffe] i kundernas egna muggar.|1 200 koppar kaffe att ta med ;; Var fjärde av dem|En fjärdedel av 1 200 är 300.
+S|om|Den som köper en mugg på caféet får [en kopp kaffe på köpet].|då ingår den första koppen kaffe|Att koppen ingår betyder att den inte kostar något extra.
+F|vi|Rabatten gäller också för den som [dricker sitt kaffe på caféet].|Rabatten gäller inte om kaffet dricks på plats|Rabatten är till för kaffe att ta med.
+
+# Uteserveringen vid torget | Café
+Caféet vid torget har uteservering från den 1 april till den sista september. Där finns tolv bord, och hälften av dem står under tak. Gästerna beställer vid disken inomhus och får en bricka med ett nummer. Sedan bär personalen ut maten till bordet. ¶ Borden ute går inte att boka. Hundar är välkomna där men inte inomhus. Filtar ligger i en låda vid dörren. Efter klockan 18 får caféet inte spela musik på uteserveringen. I juni anställs två sommarjobbare, som arbetar fram till skolstarten.
+F|om|Gästerna på uteserveringen [hämtar sin mat] vid disken.|bär personalen ut maten till bordet|Gästerna beställer vid disken, men personalen kommer ut med maten.
+G|eg|Musiken stängs av klockan 18 [efter klagomål från grannar].|får caféet inte spela musik på uteserveringen|Det är en rimlig gissning, men texten säger inte varför regeln finns.
+S|tv|På uteserveringen står [sex bord under tak].|tolv bord, och hälften av dem står under tak|Hälften av tolv är sex.
+G|kv|Borden under tak [blir upptagna före] de andra borden.|hälften av dem står under tak|Texten säger vilka bord som finns, men inte vilka gästerna väljer.
+
+# Stämpelkort i mobilen | Café
+Caféet har bytt sitt stämpelkort av papper mot ett kort i mobilen. Kunden visar en kod i kassan och får en stämpel för varje varm dryck. På fredagar blir det två. Efter nio stämplar är nästa dryck gratis. Bullar och smörgåsar ger inga stämplar. ¶ Den som inte vill använda mobilen kan i stället uppge sitt telefonnummer i kassan. Stämplar från ett gammalt papperskort går att flytta över till och med sista mars. Efter två månader hade 700 kunder skaffat det nya kortet.
+G|ov|Caféet säljer [fler varma drycker på fredagar] än andra dagar.|På fredagar blir det två|Kunden får fler stämplar på fredagar, men texten säger inget om försäljningen.
+S|vi|En kund kan samla stämplar [utan att visa mobilen].|uppge sitt telefonnummer i kassan|Telefonnumret räcker för den som inte vill använda mobilen.
+F|om|En smörgås till lunch ger [en stämpel på kortet].|Bullar och smörgåsar ger inga stämplar|Stämplar ges för varma drycker, inte för smörgåsar.
+G|kv|Caféet har [fler än 700 stamkunder] sammanlagt.|700 kunder skaffat det nya kortet|700 har skaffat kortet, men texten säger inte hur många stamkunder caféet har.

@@ -8,6 +8,8 @@ import parti03 from './underlagParti03.json';
 import parti04 from './underlagParti04.json';
 import type { UnderlagVersion } from '@/lib/tester/underlagVersion';
 import type { Question } from './types.v2';
+import { AVANCERAD5, TEXTER_PER_TEST5 } from '@/lib/verbalV5/bank';
+import { texterFor5 } from '@/lib/verbalV5/urval';
 
 export const POOL = questionBank as Question[];
 /** Version 2 (src/lib/tester/underlagVersion.ts): de frysta texterna plus parti 02. */
@@ -16,8 +18,12 @@ export const POOL_V2 = [...POOL, ...(parti02 as unknown as Question[])];
 export const POOL_V3 = [...POOL_V2, ...(parti03 as unknown as Question[])];
 /** Version 4: plus parti 04 (två påståenden av samma typ per text). */
 export const POOL_V4 = [...POOL_V3, ...(parti04 as unknown as Question[])];
+/** Version 5: banken i src/lib/verbalV5, de äldre texterna är ur bruk. */
+export const POOL_V5 = AVANCERAD5 as unknown as Question[];
 
-export const PASSAGES_PER_SESSION = 10; // Kortat 2026-10-11 (riktlinjer-tester-v2 2.5).
+export const PASSAGES_PER_SESSION = TEXTER_PER_TEST5;
+/** Version 1 till 4 (kortat 2026-10-11, riktlinjer-tester-v2 2.5). */
+export const TEXTER_FORE_V5 = 10;
 export const STATEMENTS_PER_PASSAGE = 4;
 export const TOTAL_STATEMENTS = PASSAGES_PER_SESSION * STATEMENTS_PER_PASSAGE;
 
@@ -42,9 +48,11 @@ function mulberry32(seed: number) {
 
 export function selectPassagesForSession(
   sessionId: string,
-  count: number = PASSAGES_PER_SESSION,
-  version: UnderlagVersion = 1
+  count: number = TEXTER_FORE_V5,
+  version: UnderlagVersion = 1,
+  delar?: readonly string[] | null
 ): Question[] {
+  if (version === 5) return texterFor5(POOL_V5, 'avancerad', sessionId, delar);
   const shuffled = [...(version === 4 ? POOL_V4 : version === 3 ? POOL_V3 : version === 2 ? POOL_V2 : POOL)];
   const rng = mulberry32(hashString(sessionId));
   for (let i = shuffled.length - 1; i > 0; i--) {
