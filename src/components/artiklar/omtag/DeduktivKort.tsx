@@ -4,7 +4,8 @@
  * En deduktiv uppgift på brädet i övningskortet: samma bräde som i testerna.
  * Ön får det läsaren ser (u), aldrig facit. Det hämtas när läsaren svarar
  * eller öppnar lösningen (/api/artiklar/losning/<id>), och då visar brädet
- * svaret steg för steg. Lösningen i ord står alltid i serverns HTML (children).
+ * svaret steg för steg. Hämtningen börjar vid första trycket i kortet, så att
+ * brädet byter läge direkt vid svaret och sidan inte hoppar på långsamma nät. Lösningen i ord står alltid i serverns HTML (children).
  */
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
@@ -25,14 +26,21 @@ export default function DeduktivKort({ u, slug, children }: { u: DeduktivU; slug
   const oppnad = useRef(false)
   const details = useRef<HTMLDetailsElement>(null)
   const D = u.v6!.data
+  const pagar = useRef<Promise<Facit6> | null>(null)
+
+  const las = () => {
+    pagar.current ??= fetch(`/api/artiklar/losning/${u.nyckel}`).then((r) => {
+      if (!r.ok) throw new Error(String(r.status))
+      return r.json() as Promise<Facit6>
+    })
+    return pagar.current
+  }
 
   const hamta = async (svar: boolean) => {
     if (g) return
     setLage('hamtar')
     try {
-      const r = await fetch(`/api/artiklar/losning/${u.nyckel}`)
-      if (!r.ok) throw new Error(String(r.status))
-      const f = (await r.json()) as Facit6
+      const f = await las()
       setG(f)
       setLage('')
       if (svar) {
@@ -42,11 +50,15 @@ export default function DeduktivKort({ u, slug, children }: { u: DeduktivU; slug
         capture('example_task_answered', { slug, uppgift_id: u.nyckel, ratt: vald === rattKod(D, f.ratt), typ: 'brade' })
       }
     } catch {
+      // Nästa försök hämtar på nytt.
+      pagar.current = null
       setLage('fel')
     }
   }
   const hamtaRef = useRef(hamta)
   hamtaRef.current = hamta
+  const lasRef = useRef(las)
+  lasRef.current = las
   const svaratRef = useRef(false)
   svaratRef.current = svarat
 
@@ -62,7 +74,16 @@ export default function DeduktivKort({ u, slug, children }: { u: DeduktivU; slug
     el.addEventListener('toggle', onToggle)
     // Öppnad innan skripten laddade.
     onToggle()
-    return () => el.removeEventListener('toggle', onToggle)
+    const kort = el.closest('.ov')
+    const forbered = () =>
+      void lasRef.current().catch(() => {
+        pagar.current = null
+      })
+    kort?.addEventListener('pointerdown', forbered, { once: true })
+    return () => {
+      el.removeEventListener('toggle', onToggle)
+      kort?.removeEventListener('pointerdown', forbered)
+    }
   }, [slug, u.nyckel])
 
   const ratt = g ? rattKod(D, g.ratt) : null
