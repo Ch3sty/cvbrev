@@ -19,6 +19,9 @@ export interface LifecycleProfile {
   quota_emails_opt_out: boolean | null;
   /** Avregistrering som bara gäller weekly_digest. */
   weekly_digest_opt_out: boolean | null;
+  /** Valet "Erbjudanden och tips på mejl". Falskt = nej. */
+  erbjudanden_mejl?: boolean | null;
+  test_installningar?: { veckomejl_ja?: boolean; veckomejl_varannan?: boolean } | null;
   last_active: string | null;
   created_at: string | null;
 }
@@ -48,6 +51,8 @@ export interface LifecycleEmail {
   type: string;
   /** Transaktionella mail ignorerar quota_emails_opt_out (snävt definierat). */
   transactional?: boolean;
+  /** Mejlet är tips och kräver ett ja (sparr.ts, villHaTips). 'vecka' följer också Veckans mejl. */
+  tips?: true | 'vecka';
   /**
    * Sista kontrollen innan sändning. Falskt → raden avbryts med cancel_reason
    * 'should_send_false'. Körs alltid, även för transaktionella mail.

@@ -12,6 +12,7 @@
 //   5. har varit aktiva de senaste 90 dagarna räknat från utskicksdagen,
 //   6. vars adress aldrig har studsat eller anmält skräppost (email_events),
 //   7. inte redan fått mejlet (email_log).
+// Sedan 2026-12-30 passerar urvalet också kampanjspärren (lifecycle/sparr.ts).
 // Redan loggade mottagare hoppas över, så en andra körning samma dag skickar
 // aldrig dubbelt.
 
@@ -21,6 +22,7 @@ import { svenskDag } from '@/lib/kampanj/kampanj';
 import { kampanjHuvuden } from './campaign-kampanj';
 import type { UtskickResultat } from './kampanjUtskick';
 import { giltigMejladress, lasAlla, skickaOmgang } from './omgang';
+import { genomKampanjsparren } from './lifecycle/sparr';
 import { genereraJobbsoketMejl, JOBBSOKET_MEJL_TYP } from './lifecycle/templates/campaign-jobbsoket';
 
 export const JOBBSOKET_UTSKICK: { nyckel: 'jobbsoket-2026-12'; dag: string | null } = {
@@ -104,7 +106,7 @@ export async function jobbsoketMottagare(
   );
   const redan = new Set(loggade.map((r) => r.user_id).filter((id): id is string => Boolean(id)));
 
-  const kvar = profiler.filter(
+  const urval = profiler.filter(
     (p) =>
       giltigMejladress(p.email) &&
       !undantag.har(p.id) &&
@@ -116,6 +118,8 @@ export async function jobbsoketMottagare(
       !sparradeAdresser.has(p.email.trim().toLowerCase()) &&
       !redan.has(p.id)
   );
+
+  const kvar = await genomKampanjsparren(admin, urval, nu);
 
   // harBrev: minst ett sparat brev, samma fråga som kortet i Sökta tjänster
   // (src/lib/jobbsok/server.ts, letters med is_saved = true).

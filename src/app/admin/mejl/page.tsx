@@ -22,7 +22,8 @@ import PageHeader from '@/components/shell/PageHeader';
 import MetricCard from '@/components/admin/MetricCard';
 import SectionCard from '@/components/admin/SectionCard';
 import { MATSTART, nollSedan, tidKort } from '@/lib/admin/tomt';
-import { hamtaMejl, DIGEST_FONSTER_TIMMAR } from './data';
+import { hamtaMejl } from './data';
+import { TAK_30_DAGAR } from './berakning';
 import MejlTabell from './MejlTabell';
 import Kolarm from './Kolarm';
 import { MallDiagram, OppnandegradDiagram } from './MejlDiagram';
@@ -204,6 +205,33 @@ export default async function MejlPage() {
         />
       </div>
 
+      <SectionCard rubrik="Flest mejl på 30 dagar">
+        {data.flest.length ? (
+          <ul className="space-y-3">
+            {data.flest.map((r) => (
+              <li key={r.user_id} className="grid grid-cols-[minmax(0,1fr)_2rem] items-center gap-x-3 gap-y-1 sm:grid-cols-[minmax(0,260px)_1fr_2rem]">
+                <Link href={`/admin/anvandare/${r.user_id}`} className={`${LANK} truncate`}>
+                  {r.adress}
+                </Link>
+                <span className="col-span-2 row-start-2 h-3 rounded-full bg-insunken sm:col-span-1 sm:row-start-auto">
+                  <span
+                    className={`block h-3 rounded-full ${r.antal > TAK_30_DAGAR ? 'bg-fel' : 'bg-koppar'}`}
+                    style={{ width: `${(r.antal / Math.max(TAK_30_DAGAR, data.flest[0].antal)) * 100}%` }}
+                  />
+                </span>
+                <span className="text-right text-sm font-semibold tabular-nums text-ink-1">{r.antal}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-sm text-ink-2">Inga mejl de senaste 30 dagarna.</p>
+        )}
+        <p className="mt-4 text-meta text-ink-3">
+          Målet är att ingen får fler än {TAK_30_DAGAR}. Rött är över målet. Kvitton och betalningsbesked räknas inte.
+          Veckans mejl stängs av om färre än fem procent klickar efter hundra utskick.
+        </p>
+      </SectionCard>
+
       <SectionCard
         rubrik={`Köpmejl (${data.perKop.length})`}
         action={
@@ -216,8 +244,7 @@ export default async function MejlPage() {
         <MejlTabell rader={data.perKop} rubrik="Köpmejl" tomText={tomtKop} />
         <p className="border-t border-kant px-4 py-3 text-meta text-ink-3">
           Kvitto, Kom igång, Paketet förnyas och uppsägningskvittot. Kom igång
-          och Paketet förnyas har ett utskick per dag och köpare, de räknas
-          ihop här och står per dag i tabellen Per mall.
+          och Paketet förnyas skickas inte längre, talen gäller det som gått.
         </p>
       </SectionCard>
 
@@ -354,36 +381,6 @@ export default async function MejlPage() {
 
       <SectionCard rubrik={`Per livscykelsteg (${data.perSteg.length})`} naken>
         <MejlTabell rader={data.perSteg} rubrik="Steg" tomText={tomtLivscykel} />
-      </SectionCard>
-
-      <SectionCard rubrik="Veckodigestens effekt">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <MetricCard etikett="Digest skickade" varde={antal(data.digest.skickade)} />
-          <MetricCard
-            etikett="Öppnade"
-            varde={antal(data.digest.oppnade)}
-            jamforelse={
-              data.digest.skickade
-                ? `${procent(grad(data.digest.oppnade, data.digest.skickade), 0)} av skickade`
-                : `0 digest sedan ${tidKort(data.fran)}`
-            }
-          />
-          <MetricCard
-            etikett="Tillbaka inom 48 h"
-            varde={antal(data.digest.medSession)}
-            jamforelse={
-              data.digest.andel === null
-                ? 'ingen har öppnat än'
-                : `${procent(data.digest.andel, 0)} av öppnarna`
-            }
-          />
-        </div>
-        <p className="mt-3 text-meta text-ink-3">
-          En öppnare räknas som tillbaka när det finns aktivitet i
-          user_activities inom {DIGEST_FONSTER_TIMMAR} timmar efter utskicket.
-          Digesten gick första gången 13 september 2026, så underlaget är litet
-          och talen säger ännu lite om effekten.
-        </p>
       </SectionCard>
 
       <SectionCard

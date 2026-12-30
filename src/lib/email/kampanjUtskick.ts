@@ -6,13 +6,16 @@
 // avregistrerat sig (quota_emails_opt_out), inte sagt nej till erbjudanden
 // (erbjudanden_mejl false) och aldrig betalat, eftersom bara de kan få
 // priset. Den som köpte under Black Week har då betalat och faller bort från
-// Cyber Monday av sig själv. Redan loggade mottagare hoppas över, så en ny
+// Cyber Monday av sig själv. Sedan 2026-12-30 gäller dessutom spärren
+// (lifecycle/sparr.ts): högst en kampanj på 28 dygn, sju dygn från förra
+// mejlet och aldrig till den som slutat svara. Redan loggade mottagare hoppas över, så en ny
 // körning samma dag skickar aldrig dubbelt.
 
 import { Resend } from 'resend';
 import { harBetalat, type BetalProfil, type Kampanj } from '@/lib/kampanj/kampanj';
 import { genereraKampanjMejl, kampanjHuvuden, kampanjMejlTyp } from './campaign-kampanj';
 import { giltigMejladress, lasAlla, skickaOmgang } from './omgang';
+import { genomKampanjsparren } from './lifecycle/sparr';
 
 const FROM = 'Jobbcoach <noreply@jobbcoach.ai>';
 const BATCH = 100;
@@ -21,6 +24,7 @@ const PAUS_MS = 700; // Resend tillåter ungefär två anrop i sekunden
 type Rad = BetalProfil & {
   id: string;
   email: string | null;
+  last_active: string | null;
   quota_emails_opt_out: boolean | null;
   erbjudanden_mejl: boolean | null;
 };
@@ -38,7 +42,7 @@ export async function kampanjMottagare(admin: any, k: Kampanj): Promise<{ kvar: 
     admin
       .from('profiles')
       .select(
-        'id, email, quota_emails_opt_out, erbjudanden_mejl, subscription_id, subscription_status, paket_started_at, premium_source'
+        'id, email, last_active, quota_emails_opt_out, erbjudanden_mejl, subscription_id, subscription_status, paket_started_at, premium_source'
       )
       .not('email', 'is', null)
       .order('id')
@@ -50,16 +54,15 @@ export async function kampanjMottagare(admin: any, k: Kampanj): Promise<{ kvar: 
   );
   const redan = new Set<string>(loggade.map((r) => r.user_id).filter((id): id is string => Boolean(id)));
 
-  const kvar = data
-    .filter(
+  const urval = data.filter(
       (r) =>
         giltigMejladress(r.email) &&
         r.quota_emails_opt_out !== true &&
         r.erbjudanden_mejl !== false &&
         !harBetalat(r) &&
         !redan.has(r.id)
-    )
-    .map((r) => ({ id: r.id, email: r.email as string }));
+    );
+  const kvar = (await genomKampanjsparren(admin, urval)).map((r) => ({ id: r.id, email: r.email as string }));
 
   return { kvar, redan: redan.size };
 }

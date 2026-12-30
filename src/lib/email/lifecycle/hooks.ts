@@ -11,7 +11,7 @@ import type { LifecycleProfile, LifecycleContext } from './types';
 import { lifecycleTags } from './types';
 import { LIFECYCLE_EMAILS } from './registry';
 import { LIFECYCLE_FROM, sendScheduledRowNow } from './runner';
-import { scheduleEmail, scheduleMany, cancelScheduled, isoWeekKey } from './schedule';
+import { cancelScheduled } from './schedule';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnySupabase = SupabaseClient<any, any, any>;
@@ -155,54 +155,29 @@ export async function onPaymentReceipt(
   await sendOncePerStripeEvent(admin, userId, 'receipt', stripeEventId, { ...underlag });
 }
 
-/** Hjälpredans mejltyper, som prefix: komigang_<datum> och paket_fornyas_<datum>. */
-const KOMIGANG_PREFIX = ['komigang_', 'paket_fornyas_'];
-
-/**
- * Nytt konto skapat.
- *
- * Reverse trial-sekvensen rt_day0 till rt_day10 är borttagen (ägarens beslut
- * 3 i docs/plan-paket-och-onboarding.md): det finns ingen trial att berätta
- * om, och ett välkomstmejl som lovar fem dagar Premium vore fel. Kvar står
- * winback, som gäller den som varit borta oavsett hur kontot började.
- *
- * Hjälpredans mejl schemaläggs dag för dag av runnern, bara till den som
- * betalar, eftersom de är paketets och inte kontots.
- */
-export async function onUserSignup(admin: AnySupabase, userId: string): Promise<void> {
-  try {
-    await scheduleMany(admin, userId, [
-      { type: 'winback_14', days: 14 },
-      { type: 'winback_30', days: 30 },
-    ]);
-  } catch (error: any) {
-    console.error('[lifecycle] kunde inte schemalägga winback:', error?.message);
-  }
-}
+/** Beskedet före dragningen, som prefix: fore_dragningen_<datum>. */
+const PAKET_PREFIX = ['fore_dragningen_'];
 
 /**
  * Ett paket är köpt eller bytt (docs/design/spec-onboarding-2026-09-22.html,
  * sektion 6).
  *
- * Hjälpredans mejl schemaläggs inte här utan dag för dag av
- * scheduleKomIgangMejl i runner.ts, som räknar om läget varje morgon. Det
- * här hooket rensar bara det som ligger i kön från ett tidigare paket, så
- * ett spårbyte inte skickar gårdagens förslag.
+ * Rensar det som ligger i kön från ett tidigare paket.
  */
 export async function onPaketStarted(admin: AnySupabase, userId: string): Promise<void> {
   try {
-    await cancelScheduled(admin, userId, KOMIGANG_PREFIX, 'paket_restarted');
+    await cancelScheduled(admin, userId, PAKET_PREFIX, 'paket_restarted');
   } catch (error: any) {
-    console.error('[lifecycle] kunde inte rensa hjälpredans mejl:', error?.message);
+    console.error('[lifecycle] kunde inte rensa paketets mejl:', error?.message);
   }
 }
 
-/** Paketet är slut eller uppsagt: stoppa hjälpredans mejl. */
+/** Paketet är slut eller uppsagt: stoppa paketets mejl. */
 export async function onPaketEnded(admin: AnySupabase, userId: string): Promise<void> {
   try {
-    await cancelScheduled(admin, userId, KOMIGANG_PREFIX, 'paket_ended');
+    await cancelScheduled(admin, userId, PAKET_PREFIX, 'paket_ended');
   } catch (error: any) {
-    console.error('[lifecycle] kunde inte avbryta hjälpredans mejl:', error?.message);
+    console.error('[lifecycle] kunde inte avbryta paketets mejl:', error?.message);
   }
 }
 
@@ -216,7 +191,7 @@ export async function onPaketEnded(admin: AnySupabase, userId: string): Promise<
 export async function onSubscriptionDeleted(admin: AnySupabase, userId: string): Promise<void> {
   try {
     await cancelScheduled(admin, userId, ['trial_'], 'subscription_deleted');
-    // Hjälpredans mejl ska inte fortsätta till någon som sagt upp.
+    // Paketets mejl ska inte fortsätta till någon som sagt upp.
     await onPaketEnded(admin, userId);
     await sendLifecycleNow(admin, userId, 'cancel_immediate');
   } catch (error: any) {
@@ -253,35 +228,8 @@ export async function onOnetimeExpired(admin: AnySupabase, userId: string): Prom
 }
 
 /**
- * Kvotvägg: skicka quota_wall nu, max en gång per 7 dagar. Veckosuffixet i
- * email_type gör att unique-indexet (user_id, email_type) sköter dubbletterna
- * åt oss, och email_log-kontrollen fångar fallet där veckan just bytt.
- */
-export async function onQuotaWall(admin: AnySupabase, userId: string): Promise<void> {
-  try {
-    const emailType = `quota_wall_${isoWeekKey()}`;
-
-    const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-    const { count } = await (admin as any)
-      .from('email_log')
-      .select('id', { count: 'exact', head: true })
-      .eq('user_id', userId)
-      .like('email_type', 'quota_wall%')
-      .gte('sent_at', sevenDaysAgo);
-
-    if ((count ?? 0) > 0) return;
-
-    // Schemalägg i stället för att skicka inline: unique-indexet blir då
-    // spärren mot dubbletter, och runnern skickar inom ett dygn.
-    await scheduleEmail(admin, userId, emailType, new Date());
-  } catch (error: any) {
-    console.error('[lifecycle] onQuotaWall misslyckades:', error?.message);
-  }
-}
-
-/**
- * Registrerar att användaren slagit i en kvotvägg och utlöser quota_wall vid
- * tredje träffen på 7 dagar (plan D3).
+ * Registrerar att användaren slagit i en kvotvägg. Inget mejl
+ * går ut för det sedan 2026-12-30: väggen har redan sagt samma sak.
  *
  * quotaService.ts ägs av spår A, därför ligger räkningen här och anropas
  * från kvotroutarna i stället.
@@ -300,23 +248,6 @@ export async function recordQuotaWall(
       description: `Kvottak nått: ${feature}`,
       metadata: { feature },
     });
-
-    const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-    const { count, error } = await (admin as any)
-      .from('user_activities')
-      .select('id', { count: 'exact', head: true })
-      .eq('user_id', userId)
-      .eq('activity_type', 'quota_wall_hit')
-      .gte('created_at', sevenDaysAgo);
-
-    if (error) {
-      console.error('[lifecycle] recordQuotaWall kunde inte räkna:', error.message);
-      return;
-    }
-
-    if ((count ?? 0) >= 3) {
-      await onQuotaWall(admin, userId);
-    }
   } catch (error: any) {
     console.error('[lifecycle] recordQuotaWall misslyckades:', error?.message);
   }

@@ -6,35 +6,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-import type { LifecycleContext } from '../types'
-import { quotaWall } from '../templates/conversion'
-import { mejlRubrik } from '../templates/komigang'
 import { generatePasswordResetEmailHTML } from '@/lib/email/password-reset-email-generator'
 import { generateConfirmationEmailHTML, generateConfirmationEmailText } from '@/lib/email/confirmation-email-generator'
-
-const ctx = {
-  admin: {} as LifecycleContext['admin'],
-  userId: 'u1',
-  profile: {
-    id: 'u1',
-    email: 'sara@exempel.se',
-    full_name: 'Sara Lindström',
-    subscription_tier: 'free',
-    subscription_status: null,
-    current_period_end: null,
-    premium_until: null,
-    premium_source: null,
-    quota_emails_opt_out: false,
-    weekly_digest_opt_out: false,
-    last_active: null,
-    created_at: null,
-  },
-  metadata: {},
-} satisfies LifecycleContext
-
-async function rendera(mall: { render: (c: LifecycleContext) => unknown }) {
-  return (await mall.render(ctx)) as { subject: string; preheader: string; html: string }
-}
 
 const losen = () => generatePasswordResetEmailHTML({ userEmail: 'a@b.se', userName: 'Sara', resetUrl: 'https://www.jobbcoach.ai/x' })
 const bekr = () => generateConfirmationEmailHTML({ userEmail: 'a@b.se', userName: 'Sara', confirmationUrl: 'https://www.jobbcoach.ai/y' })
@@ -85,23 +58,5 @@ describe('inga emoji som bild i mallarna till användare', () => {
 
   it.each(filer.map((f) => [path.relative(rot, f), f]))('%s', (_namn, fil) => {
     expect(fs.readFileSync(fil, 'utf8')).not.toMatch(EMOJI)
-  })
-})
-
-describe('kvotväggsmejlet', () => {
-  it('ämnet och texten säger samma tid som koden räknar: sju dagar', async () => {
-    const { subject, html } = await rendera(quotaWall)
-    expect(subject).toBe('Du har slagit i taket tre gånger på sju dagar')
-    expect(html).toContain('du har slagit i taket tre gånger de senaste sju dagarna.')
-    expect(html).not.toMatch(/den här veckan|de senaste dagarna/)
-  })
-})
-
-describe('Kom igång-mejlets rubrik', () => {
-  it('ber henne göra det, i stället för att säga att det redan är gjort', () => {
-    expect(mejlRubrik('profil', 'cv')).toBe('Fyll i profilen')
-    expect(mejlRubrik('analys', 'cv')).toBe('Kör CV-analysen')
-    expect(mejlRubrik('cv_upp', 'allt')).toBe('Ladda upp CV:t')
-    expect(mejlRubrik('mall', 'cv')).toBe('Välj mall och ladda ner')
   })
 })

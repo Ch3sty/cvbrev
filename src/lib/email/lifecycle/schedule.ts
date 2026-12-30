@@ -1,19 +1,7 @@
 // src/lib/email/lifecycle/schedule.ts
 // Schemaläggning av livscykelmail (docs/plan-konvertering.md, spår D2).
-//
-// send_after = midnatt svensk tid + n dygn + 7 h. Alltså inte created_at +
-// n*24h: mailen ska landa på morgonen oavsett när kontot skapades, och
-// ordningen mot nedgraderingen (premium_until = midnatt + 5 dygn + 7 h) ska
-// hålla.
 
-import { startOfTodayStockholm } from '@/lib/quota/quotaService';
 import type { AnySupabase } from './types';
-
-/** Midnatt svensk tid + n dygn + 7 h. */
-export function sendAfterStockholm(days: number, now: Date = new Date()): Date {
-  const midnight = startOfTodayStockholm(now);
-  return new Date(midnight.getTime() + days * 24 * 60 * 60 * 1000 + 7 * 60 * 60 * 1000);
-}
 
 /**
  * utm på alla CTA-länkar så klick kan tillskrivas rätt mail (spår D7).
@@ -61,21 +49,9 @@ export async function scheduleEmail(
   }
 }
 
-/** Schemalägg flera mail, dagar räknat från midnatt svensk tid. */
-export async function scheduleMany(
-  admin: AnySupabase,
-  userId: string,
-  entries: Array<{ type: string; days: number; metadata?: Record<string, unknown> }>,
-  now: Date = new Date()
-): Promise<void> {
-  for (const entry of entries) {
-    await scheduleEmail(admin, userId, entry.type, sendAfterStockholm(entry.days, now), entry.metadata ?? {});
-  }
-}
-
 /**
  * Avbryt schemalagda mail som ännu inte skickats. Prefix matchar med like,
- * så cancelScheduled(admin, id, ['rt_']) tar hela reverse trial-sekvensen.
+ * så cancelScheduled(admin, id, ['pass_dag2_']) tar alla dagar.
  */
 export async function cancelScheduled(
   admin: AnySupabase,
@@ -106,11 +82,8 @@ export async function cancelScheduled(
 }
 
 /**
- * ISO-vecka, t.ex. "2026w37". Ger quota_wall och weekly_digest ett suffix i
- * email_type som byts varje måndag, så unique-indexet på
- * (user_id, email_type) blir dubblettspärr inom veckan men släpper igenom
- * nästa. Bor här, i tidsmodulen, eftersom både hooks och runner behöver den
- * och en import mellan dem hade blivit cirkulär.
+ * ISO-vecka, t.ex. "2026w37". Veckans mejl växlar mellan uppgift och jobb på
+ * jämna och udda veckor (veckomejl.ts).
  */
 export function isoWeekKey(date: Date = new Date()): string {
   const target = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));

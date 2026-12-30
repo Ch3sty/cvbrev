@@ -73,18 +73,18 @@ export interface HandelseRad {
 }
 
 /**
- * Ett livscykelsteg är en malltyp som schemaläggs, till exempel winback_14.
+ * Ett livscykelsteg är en malltyp som schemaläggs, till exempel winback_30.
  * Kampanjer, köpmejl och transaktionsmejl är inte steg.
  *
- * Veckodigesten har veckonumret i sin typ (weekly_digest_2026w37), så den
- * normaliseras till en enda nyckel. Annars blir varje vecka ett eget "steg"
- * och listan växer för evigt.
+ * Mejlen har dag eller vecka i sin typ (veckans_uppgift_2027-01-05,
+ * weekly_digest_2026w37), så de normaliseras till en nyckel var. Annars blir
+ * varje dag ett eget steg och listan växer för evigt.
  */
-const STEG_MONSTER = /^(rt_day\d+|trial_day\d+|winback_\d+|quota_back|weekly_digest)/;
+const STEG_MONSTER =
+  /^(veckans_uppgift|veckans_jobb|forsta_uppgiften|pass_dag2|dagen_fore_provet|fore_dragningen|vecka_utan_datum|rt_day\d+|trial_day\d+|winback_\d+|quota_back|weekly_digest)/;
 
 export function stegNyckel(emailType: string): string | null {
-  if (emailType.startsWith('weekly_digest')) return 'weekly_digest';
-  return STEG_MONSTER.test(emailType) ? emailType : null;
+  return emailType.match(STEG_MONSTER)?.[1] ?? null;
 }
 
 /**
@@ -176,9 +176,6 @@ export interface Aggregat {
   perKop: MejlRad[];
   perVecka: VeckoRad[];
   studsadeAdresser: StudsRad[];
-  digest: { skickade: number; oppnade: number };
-  /** user_id till senaste öppnade digestens sent_at, för effektfrågan. */
-  digestOppnare: Map<string, string>;
 }
 
 /**
@@ -194,8 +191,6 @@ export function aggregera(loggar: LoggRad[], handelser: HandelseRad[]): Aggregat
   const perVecka = new Map<string, VeckoRad>();
   const totalt: Totalt = { skickade: 0, levererade: 0, oppnade: 0, klick: 0, studs: 0 };
   const studsPerAdress = new Map<string, StudsRad>();
-  const digestOppnare = new Map<string, string>();
-  const digest = { skickade: 0, oppnade: 0 };
 
   for (const logg of loggar) {
     const u = utfall(logg.resend_id ? typer.get(logg.resend_id) : undefined);
@@ -220,10 +215,10 @@ export function aggregera(loggar: LoggRad[], handelser: HandelseRad[]): Aggregat
       if (!rad.senast || logg.sent_at > rad.senast) rad.senast = logg.sent_at;
     };
 
-    fyll(perMall, logg.email_type);
     const steg = stegNyckel(logg.email_type);
-    if (steg) fyll(perSteg, steg);
     const kop = kopNyckel(logg.email_type);
+    fyll(perMall, steg ?? kop ?? logg.email_type);
+    if (steg) fyll(perSteg, steg);
     if (kop) fyll(perKop, kop);
 
     const vecka = veckansMandag(logg.sent_at);
@@ -247,17 +242,6 @@ export function aggregera(loggar: LoggRad[], handelser: HandelseRad[]): Aggregat
       if (!s.senast || logg.sent_at > s.senast) s.senast = logg.sent_at;
       if (!s.mallar.includes(logg.email_type)) s.mallar.push(logg.email_type);
     }
-
-    if (logg.email_type.startsWith('weekly_digest')) {
-      digest.skickade += 1;
-      if (u.oppnad) {
-        digest.oppnade += 1;
-        if (logg.user_id) {
-          const befintlig = digestOppnare.get(logg.user_id);
-          if (!befintlig || logg.sent_at > befintlig) digestOppnare.set(logg.user_id, logg.sent_at);
-        }
-      }
-    }
   }
 
   for (const v of perVecka.values()) {
@@ -274,9 +258,30 @@ export function aggregera(loggar: LoggRad[], handelser: HandelseRad[]): Aggregat
     studsadeAdresser: Array.from(studsPerAdress.values())
       .sort((a, b) => b.antal - a.antal)
       .slice(0, 50),
-    digest,
-    digestOppnare,
   };
+}
+
+/** Betalning och uppsägning. Räknas inte som utskick i taket. */
+const ALLTID = /^(receipt|kvitto|payment_failed|cancel_immediate|uppsagt_galler_ut|canceled_until|onetime_expired)/;
+/** Målet i "Mejl värda att öppna": ingen får fler än så här på 30 dagar. */
+export const TAK_30_DAGAR = 6;
+
+export interface MestRad {
+  user_id: string;
+  adress: string;
+  antal: number;
+}
+
+/** De som fått flest mejl sedan ett datum, kvitton oräknade. */
+export function flestMejl(loggar: readonly LoggRad[], sedan: string, topp = 5): MestRad[] {
+  const per = new Map<string, MestRad>();
+  for (const l of loggar) {
+    if (!l.user_id || l.sent_at < sedan || ALLTID.test(l.email_type)) continue;
+    const r = per.get(l.user_id) ?? { user_id: l.user_id, adress: l.recipient, antal: 0 };
+    r.antal += 1;
+    per.set(l.user_id, r);
+  }
+  return [...per.values()].sort((a, b) => b.antal - a.antal).slice(0, topp);
 }
 
 /** Grupperna som kan vara tomma i fönstret och då säger sedan när. */

@@ -1,17 +1,13 @@
 // Träningsmejlen (riktlinjer tester v2, "Ägarbeslut 2026-10-11 kväll"):
-// pass_dag2, dagen_fore_provet och vecka_utan_datum. Mallarna renderas mot en
+// pass_dag2 och dagen_fore_provet, omskrivna 2026-12-30. Mallarna renderas mot en
 // Supabase-dubbel i minnet; inga mejl skickas (Resend är utbytt).
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 const h = vi.hoisted(() => ({
-  scope: null as null | 'allt' | 'tester' | 'cv',
-  tema: 'vridning' as string | null,
   send: vi.fn(async (_: any) => ({ data: { id: 're_1' }, error: null })),
   cancel: vi.fn(async (_: string) => ({ data: { id: 're_1' }, error: null }) as any),
 }));
 
-vi.mock('@/lib/supabase/premiumAccess', () => ({ getUserScope: vi.fn(async () => h.scope) }));
-vi.mock('../traningsmejl-tema', () => ({ dagensTemaFor: vi.fn(async () => h.tema) }));
 vi.mock('resend', () => ({
   Resend: class {
     emails = { send: h.send, cancel: h.cancel };
@@ -21,21 +17,12 @@ vi.mock('resend', () => ({
 import { fakeSupabase } from './fakeSupabase';
 import type { LifecycleContext } from '../types';
 import { resolveLifecycleEmail } from '../registry';
-import {
-  passDag2Mejl,
-  dagenForeProvetMejl,
-  veckaUtanDatumMejl,
-  PASS_FORM,
-  VECKA_KARNA,
-  VECKA_DATUMFRAGA,
-  betalvaggText,
-  dag2Vaggrad,
-} from '../templates/traning';
-import { SALD_PLAN, prisPeriod } from '@/lib/plans/plans';
+import { passDag2Mejl, dagenForeProvetMejl } from '../templates/traning';
+import { hittaMissad } from '../missad.server';
+import { raknaForberedelse } from '../forberedelse';
+import talserier from '@/lib/talserierV1/bankGrund.json';
 import { stockholmKlockslag, valjTraningsmejl, avbrytSchemalagtPassmejl, NIVAKOLL_KIND } from '../traningsmejl';
-import { scheduleTraningsmejl, scheduleKomIgangMejl, runLifecycleEmails, schemalaggTill } from '../runner';
-import { familjNamn } from '@/lib/logicTestV7/familjer';
-import { ovningsformat } from '@/lib/ovningsprov/format';
+import { scheduleTraningsmejl, runLifecycleEmails, schemalaggTill } from '../runner';
 
 const IDAG = '2026-10-12'; // måndag, sommartid
 const NU = new Date('2026-10-12T06:00:00.000Z'); // morgonslotten, 08:00 svensk tid
@@ -97,8 +84,6 @@ function utanTalstreck(...texter: string[]) {
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(NU);
-  h.scope = 'allt';
-  h.tema = 'vridning';
   h.send.mockClear();
   h.cancel.mockClear();
 });
@@ -139,70 +124,53 @@ describe('registret', () => {
   it('hittar mallarna ur dagsuffixet', () => {
     expect(resolveLifecycleEmail(`pass_dag2_${IDAG}`)?.type).toBe('pass_dag2');
     expect(resolveLifecycleEmail(`dagen_fore_provet_${IDAG}`)?.type).toBe('dagen_fore_provet');
-    expect(resolveLifecycleEmail(`vecka_utan_datum_${IDAG}`)?.type).toBe('vecka_utan_datum');
   });
 });
 
 describe('pass_dag2', () => {
-  it('Premium: temat, formen, nivån, länken till passet och avregistreringen', async () => {
-    const db = grund();
-    const r = await passDag2Mejl.render(ctx(db, 'u1', { dag: IDAG }));
-    const tema = familjNamn('vridning')!;
-    expect(r.subject).toBe(`Dagens träning: ${tema}`);
-    expect(r.preheader).toBe(PASS_FORM);
-    expect(PASS_FORM).toBe('Nio uppgifter, cirka tio minuter.');
-    expect(r.html).toContain(`Hej Anna. Dagens tema är ${tema}. Nio uppgifter, cirka tio minuter.`);
-    expect(r.html).toContain('Nivåkollen gav dig 5,4, och träningen börjar där.');
-    expect(r.html).toContain('https://www.jobbcoach.ai/dashboard/tester/pass?typ=pass&utm_source=lifecycle');
-    expect(r.html).toContain('Starta dagens träning');
-    expect(r.html).toContain('/api/email/unsubscribe?uid=u1');
-    expect(r.html).not.toContain('ingår i Premium');
-    utanTalstreck(r.subject, r.preheader, r.html);
-  });
-
-  it('gratis: nivån, genomgången som är deras och väggens rad med priset ur plans', async () => {
-    h.scope = null;
-    const db = grund();
-    const r = await passDag2Mejl.render(ctx(db, 'u1', { dag: IDAG }));
-    expect(r.subject).toBe('Din nivå är 5,4. Se vad som avgjorde.');
-    expect(r.html).toContain('Hej Anna. I går gjorde du Nivåkollen och landade på 5,4.');
-    expect(r.html).toContain('Genomgången är din, med eller utan Premium.');
-    // Genomgången av den första Nivåkollen, inte hemvyn.
-    expect(r.html).toContain('https://www.jobbcoach.ai/dashboard/tester/pass/s1?utm_source=lifecycle');
-    expect(r.html).toContain('Visa genomgången');
-    // Väggens besked, priset ur plans.
-    expect(dag2Vaggrad()).toBe(`Från dag två ingår träningen i Premium, ${prisPeriod(SALD_PLAN)}.`);
-    expect(r.html).toContain(dag2Vaggrad());
-    expect(r.html).toContain('149 kr i månaden');
-    // Länken till dagens pass visar väggen (betalvagg_visad plats dag2).
-    expect(r.html).toContain('https://www.jobbcoach.ai/dashboard/tester/pass?typ=pass&utm_source=lifecycle');
-    expect(r.html).toContain('Se dagens träning');
-    expect(r.html).not.toContain('Dagens tema');
-    expect(r.html).toContain('/api/email/unsubscribe?uid=u1');
-    utanTalstreck(r.subject, r.preheader, r.html);
-    // Inga mittpunkter mellan fakta.
-    expect(r.subject + r.preheader).not.toContain('·');
-  });
-
-  it('gratis utan nivåpunkt: ingen siffra, länken till hemvyn när sessionen saknas', async () => {
-    h.scope = null;
-    const db = fakeSupabase({
+  const bank = (Array.isArray(talserier) ? talserier : Object.values(talserier as any).find(Array.isArray)) as any[];
+  const fraga = bank.find((q) => q.options[q.correctAnswer].length === 1);
+  const fel = fraga.misstag.findIndex((m: string, i: number) => m && i !== fraga.correctAnswer);
+  const svar = (ratt: number, felen: number) => [
+    ...Array.from({ length: ratt }, () => ({ q_id: 'x', correct: true, selected: 0, time_spent: 30 })),
+    ...Array.from({ length: felen }, () => ({ q_id: fraga.id, correct: false, selected: fel, time_spent: 70 })),
+  ];
+  const talDb = (answers: unknown) =>
+    fakeSupabase({
       test_planer: [],
-      test_nivapunkter: [{ user_id: 'u1', test_kind: 'matris', dag: IGAR, typ: 'matning', niva: null, skapad_at: mitt(IGAR) }],
-      logic_test_v4_sessions: [],
+      test_nivapunkter: [],
+      logic_test_v4_sessions: [{ id: 's1', user_id: 'u1', test_type: 'talserie-nivakoll', completed_at: mitt(IGAR), answers }],
       email_schedule: [],
       email_log: [],
     });
-    const r = await passDag2Mejl.render(ctx(db, 'u1', { dag: IDAG }));
-    expect(r.subject).toBe('Genomgången från Nivåkollen är klar');
-    expect(r.html).toContain('Hej Anna. I går gjorde du Nivåkollen.');
-    expect(r.html).toContain('https://www.jobbcoach.ai/dashboard/tester?utm_source=lifecycle');
+
+  it('visar frågan som blev fel, med regeln och bankens förklaring till just det svaret', async () => {
+    const r = await passDag2Mejl.render(ctx(talDb(svar(4, 5)), 'u1', { dag: IDAG }));
+    expect(r.subject).toBe('Den här missade du i går');
+    expect(hittaMissad('talserie', svar(4, 5)).missad?.misstag).toBe(fraga.misstag[fel]);
+    expect(r.html).toContain(`>${fraga.options[fraga.correctAnswer][0]}</td>`);
+    expect(r.html).toContain('Fyra andra uppgifter blev också fel.');
+    expect(r.html).toContain('Se de fyra andra');
+    expect(r.html).toContain('https://www.jobbcoach.ai/dashboard/tester/pass/s1?utm_source=lifecycle');
+    expect(r.html).toContain('/api/email/unsubscribe?uid=u1');
+    // Genomgången är gratis för alla: mejlet säljer inget.
+    expect(r.html).not.toMatch(/Premium|149 kr/);
+    utanTalstreck(r.subject, r.preheader, r.html);
   });
 
-  it('utan tema står Blandade mönster', async () => {
-    h.tema = null;
+  it('en enda miss och alla rätt får rätt ord', async () => {
+    const en = await passDag2Mejl.render(ctx(talDb(svar(8, 1)), 'u1', { dag: IDAG }));
+    expect(en.html).not.toContain('blev också fel');
+    expect(en.html).toContain('Visa genomgången');
+    const alla = await passDag2Mejl.render(ctx(talDb(svar(9, 0)), 'u1', { dag: IDAG }));
+    expect(alla.subject).toBe('Du hade alla rätt i går');
+    expect(alla.html).toContain('9 av 9 rätt');
+  });
+
+  it('utan svar att visa leder mejlet till genomgången', async () => {
     const r = await passDag2Mejl.render(ctx(grund(), 'u1', { dag: IDAG }));
-    expect(r.subject).toBe('Dagens träning: Blandade mönster');
+    expect(r.subject).toBe('Din genomgång av Nivåkollen är klar');
+    expect(r.html).toContain('/dashboard/tester/pass/s1?utm_source=lifecycle');
   });
 
   it.each([
@@ -220,11 +188,6 @@ describe('pass_dag2', () => {
     expect(await passDag2Mejl.shouldSend(ctx(grund(), 'u1', { dag: IDAG }))).toBe(true);
     expect(await passDag2Mejl.shouldSend(ctx(grund({ passTid: null }), 'u1', { dag: IDAG }))).toBe(true);
     expect(await passDag2Mejl.shouldSend(ctx(grund({ utanKolumn: true }), 'u1', { dag: IDAG }))).toBe(true);
-  });
-
-  it('gratis får det också', async () => {
-    h.scope = null;
-    expect(await passDag2Mejl.shouldSend(ctx(grund({ passTid: null }), 'u1', { dag: IDAG }))).toBe(true);
   });
 
   it('tyst när dagens pass redan är gjort', async () => {
@@ -251,7 +214,7 @@ describe('pass_dag2', () => {
     const db = grund();
     db.tables.email_schedule.push(
       { user_id: 'u1', email_type: 'dagen_fore_provet_2026-09-01', sent_at: '2026-09-01T06:00:00Z', canceled_at: null },
-      { user_id: 'u1', email_type: 'vecka_utan_datum_2026-09-20', sent_at: '2026-09-20T06:00:00Z', canceled_at: null }
+      { user_id: 'u1', email_type: 'pass_dag2_2026-09-20', sent_at: '2026-09-20T06:00:00Z', canceled_at: null }
     );
     expect(await passDag2Mejl.shouldSend(ctx(db, 'u1', { dag: IDAG }))).toBe(false);
 
@@ -281,26 +244,12 @@ describe('pass_dag2 för alla testtyper (beslut 3, 2026-11-10)', () => {
     });
   }
 
-  it('första Nivåkollen i figurserier utlöser mejlet, som nämner typen och länkar till figurpasset', async () => {
+  it('första Nivåkollen i figurserier utlöser mejlet', async () => {
     const db = typDb({
       punkter: [{ user_id: 'u1', test_kind: 'figurserie', dag: IGAR, typ: 'matning', niva: 4.2, skapad_at: mitt(IGAR) }],
       sessioner: [{ id: 'f1', user_id: 'u1', test_type: 'figurserie-nivakoll', completed_at: mitt(IGAR) }],
     });
     expect(await passDag2Mejl.shouldSend(ctx(db, 'u1', { dag: IDAG }))).toBe(true);
-
-    h.scope = null;
-    const gratis = await passDag2Mejl.render(ctx(db, 'u1', { dag: IDAG }));
-    expect(gratis.subject).toBe('Din nivå i figurserier är 4,2. Se vad som avgjorde.');
-    expect(gratis.html).toContain('Nivåkollen i figurserier');
-    expect(gratis.html).toContain(dag2Vaggrad());
-    expect(gratis.html).toContain('typ=figurpass');
-    expect(gratis.html).toContain('/dashboard/tester/pass/f1');
-    utanTalstreck(gratis.subject, gratis.html);
-
-    h.scope = 'allt';
-    const betalande = await passDag2Mejl.render(ctx(db, 'u1', { dag: IDAG }));
-    expect(betalande.subject).toBe('Dagens träning: Figurserier');
-    expect(betalande.html).toContain('typ=figurpass');
   });
 
   it('känner Nivåkollen i alla åtta typer (etapp 7): test_type till typ', () => {
@@ -320,10 +269,7 @@ describe('pass_dag2 för alla testtyper (beslut 3, 2026-11-10)', () => {
         sessioner: [{ id: `n-${kind}`, user_id: 'u1', test_type: `${kind}-nivakoll`, completed_at: mitt(IGAR) }],
       });
       expect(await passDag2Mejl.shouldSend(ctx(db, 'u1', { dag: IDAG }))).toBe(true);
-      h.scope = null;
       const r = await passDag2Mejl.render(ctx(db, 'u1', { dag: IDAG }));
-      expect(r.html).toContain(`Nivåkollen i ${namn}`);
-      expect(r.html).toContain(`kind=${kind}`);
       expect(r.html).toContain(`/dashboard/tester/pass/n-${kind}`);
       utanTalstreck(r.subject, r.html);
     });
@@ -339,18 +285,15 @@ describe('pass_dag2 för alla testtyper (beslut 3, 2026-11-10)', () => {
     expect(await passDag2Mejl.shouldSend(ctx(db, 'u1', { dag: IDAG }))).toBe(false);
   });
 
-  it('I-prov: första grundtestet i spatial förmåga utlöser mejlet, med länk till spatialpasset', async () => {
+  it('I-prov: första grundtestet i spatial förmåga utlöser mejlet', async () => {
     const db = typDb({
       mittTest: 'iprov',
       sessioner: [{ id: 'g1', user_id: 'u1', test_type: 'spatial-grund', completed_at: mitt(IGAR) }],
     });
     expect(await passDag2Mejl.shouldSend(ctx(db, 'u1', { dag: IDAG }))).toBe(true);
-    h.scope = null;
     const r = await passDag2Mejl.render(ctx(db, 'u1', { dag: IDAG }));
-    expect(r.html).toContain('grundtestet i spatial förmåga');
-    expect(r.html).toContain('kind=spatial');
+    expect(r.html).toContain('för att du gjorde grundtestet i går');
     expect(r.html).toContain('/dashboard/tester/spatial-grund');
-    expect(r.html).toContain(prisPeriod(SALD_PLAN));
     utanTalstreck(r.subject, r.html);
   });
 
@@ -375,7 +318,7 @@ describe('pass_dag2 för alla testtyper (beslut 3, 2026-11-10)', () => {
         { id: 'z1', user_id: 'z', test_type: 'talserier-grund', completed_at: mitt(IGAR) },
       ],
       email_schedule: [
-        { user_id: 'z', email_type: 'vecka_utan_datum_2026-09-01', sent_at: '2026-09-01T06:00:00Z', canceled_at: null },
+        { user_id: 'z', email_type: 'pass_dag2_2026-09-01', sent_at: '2026-09-01T06:00:00Z', canceled_at: null },
         { user_id: 'z', email_type: 'dagen_fore_provet_2026-09-02', sent_at: '2026-09-02T06:00:00Z', canceled_at: null },
       ],
       email_log: [],
@@ -390,47 +333,39 @@ describe('pass_dag2 för alla testtyper (beslut 3, 2026-11-10)', () => {
 });
 
 describe('dagen_fore_provet', () => {
-  it('Premium: formatet och länken till övningsprovets startark', async () => {
+  it('lugn text utan köp, med personens egna siffror', async () => {
     const db = grund({ provdatum: IMORGON });
+    const svar = (ratt: number, tid: number, tidFel: number) =>
+      Array.from({ length: 9 }, (_, i) => ({ correct: i < ratt, time_spent: i < ratt ? tid : tidFel }));
+    db.tables.logic_test_v4_sessions = [
+      { id: 'a', user_id: 'u1', test_type: 'talserie-pass', completed_at: mitt(IGAR), answers: svar(8, 40, 95) },
+      { id: 'b', user_id: 'u1', test_type: 'matrislogik-pass', completed_at: mitt('2026-10-10'), answers: svar(4, 40, 95) },
+    ];
     const r = await dagenForeProvetMejl.render(ctx(db, 'u1', { dag: IDAG, provdatum: IMORGON }));
-    expect(r.subject).toBe('Provet är i morgon. Gör övningsprovet i dag.');
-    expect(r.preheader).toBe('Samma format som Matrigma, cirka 35 uppgifter på 40 minuter.');
-    expect(r.html).toContain('Hej Anna. Gör övningsprovet i dag, så vet du hur klockan känns innan det gäller.');
-    expect(r.html).toContain('Samma format som Matrigma: cirka 35 uppgifter på 40 minuter. Sitt ostört, provet lämnas in när tiden är ute.');
-    expect(r.html).toContain('https://www.jobbcoach.ai/dashboard/tester/ovningsprov/logik?utm_source=lifecycle');
-    expect(r.html).toContain('Starta övningsprovet');
+    expect(r.subject).toBe('I morgon är det dags. Två saker att ha med dig.');
+    expect(r.preheader).toBe('Du är bäst på talserier.');
+    expect(r.html).toContain('8 av 9');
+    expect(r.html).toContain('Du har övat två gånger');
+    expect(r.html).toContain('i snitt suttit 95 sekunder med uppgiften, mot 40 när du svarar rätt.');
+    expect(r.html).not.toMatch(/Premium|149 kr|Köp/);
     expect(r.html).toContain('/api/email/unsubscribe?uid=u1');
     expect(r.skickaVid).toBe('2026-10-12T06:00:00.000Z');
     utanTalstreck(r.subject, r.preheader, r.html);
   });
 
+  it('påstår inget som siffrorna inte bär', async () => {
+    expect(raknaForberedelse([])).toEqual({ omgangar: 0, bast: null, langsammaFel: null });
+    // Under 60 procent rätt är inget att lyfta fram, och lika snabba fel säger inget.
+    const svar = Array.from({ length: 12 }, (_, i) => ({ correct: i < 6, time_spent: 40 }));
+    expect(raknaForberedelse([{ test_type: 'talserie-pass', completed_at: mitt(IGAR), answers: svar }])).toEqual({ omgangar: 1, bast: null, langsammaFel: null });
+    const r = await dagenForeProvetMejl.render(ctx(grund({ provdatum: IMORGON }), 'u1', { dag: IDAG }));
+    expect(r.html).toContain('Lycka till i morgon');
+    expect(r.html).not.toContain('sekunder');
+  });
+
   it('08:00 svensk tid även på vintern', async () => {
     const r = await dagenForeProvetMejl.render(ctx(grund({ provdatum: '2026-11-04' }), 'u1', { dag: '2026-11-03' }));
     expect(r.skickaVid).toBe('2026-11-03T07:00:00.000Z');
-  });
-
-  it('planens första kognitiva testtyp styr startarket', async () => {
-    const db = grund({ provdatum: IMORGON });
-    db.tables.test_planer[0].testtyper = ['personlighet', 'verbal', 'matris'];
-    db.tables.test_planer[0].leverantor = 'shl';
-    const r = await dagenForeProvetMejl.render(ctx(db, 'u1', { dag: IDAG }));
-    expect(r.html).toContain('/dashboard/tester/ovningsprov/verbal?');
-    expect(r.preheader).toBe('Samma format som SHL Verify verbal, 32 påståenden på 20 minuter.');
-  });
-
-  it('gratis: betalväggens budskap ur 1.7 och köpknappen', async () => {
-    h.scope = null;
-    const db = grund({ provdatum: IMORGON });
-    const r = await dagenForeProvetMejl.render(ctx(db, 'u1', { dag: IDAG }));
-    expect(betalvaggText(ovningsformat('logik', 'matrigma', null))).toBe(
-      'Övningsprovet i samma format som Matrigma, cirka 35 uppgifter på 40 minuter. Premium täcker hela vägen.'
-    );
-    expect(r.html).toContain('Övningsprovet i samma format som Matrigma, cirka 35 uppgifter på 40 minuter. Premium täcker hela vägen.');
-    expect(r.html).toContain('Köp Jobbcoach Premium, 149 kr i månaden');
-    expect(r.html).toContain('/dashboard/valj-spar?paket=all_month&steg=kop&plats=mejl_dagen_fore_provet');
-    expect(r.html).not.toContain('ovningsprov/logik');
-    expect(r.html).toContain('/api/email/unsubscribe?uid=u1');
-    utanTalstreck(r.subject, r.preheader, r.html);
   });
 
   it('skickas när datumet är i morgon, tyst när det flyttats eller tagits bort', async () => {
@@ -447,66 +382,9 @@ describe('dagen_fore_provet', () => {
     expect(await dagenForeProvetMejl.shouldSend(ctx(db, 'u1', { dag: IDAG }))).toBe(true);
     db.tables.email_schedule.push(
       { user_id: 'u1', email_type: 'pass_dag2_2026-10-01', sent_at: '2026-10-01T06:00:00Z', canceled_at: null },
-      { user_id: 'u1', email_type: 'vecka_utan_datum_2026-10-06', sent_at: '2026-10-06T06:00:00Z', canceled_at: null }
+      { user_id: 'u1', email_type: 'dagen_fore_provet_2026-10-06', sent_at: '2026-10-06T06:00:00Z', canceled_at: null }
     );
     expect(await dagenForeProvetMejl.shouldSend(ctx(db, 'u1', { dag: IDAG }))).toBe(false);
-  });
-});
-
-describe('vecka_utan_datum', () => {
-  it('ägarens text, två länkar och avregistreringen', async () => {
-    const db = grund({ forsta: VECKA_SEDAN });
-    const r = await veckaUtanDatumMejl.render(ctx(db, 'u1', { dag: IDAG }));
-    expect(r.subject).toBe('En vecka sedan din nivåkoll. Har du klättrat?');
-    expect(r.preheader).toBe('Ny nivåkoll, åtta minuter. Och har du fått ett datum?');
-    expect(VECKA_KARNA + ' ' + VECKA_DATUMFRAGA).toBe(
-      'En vecka sedan din nivåkoll. Kolla igen och se om du har klättrat. Har du fått ett datum för testet?'
-    );
-    expect(r.html).toContain(`Hej Anna. ${VECKA_KARNA} Förra gången landade du på 5,4.`);
-    expect(r.html).toContain(`${VECKA_DATUMFRAGA} Lägg in det, så räknar vi ner till provdagen.`);
-    expect(r.html).toContain('https://www.jobbcoach.ai/dashboard/tester/pass?typ=matning&utm_source=lifecycle');
-    expect(r.html).toContain('https://www.jobbcoach.ai/dashboard/tester/installningar?steg=3&utm_source=lifecycle');
-    expect(r.html).toContain('Kolla igen, 8 min');
-    expect(r.html).toContain('Lägg in datumet');
-    expect(r.html).toContain('/api/email/unsubscribe?uid=u1');
-    expect(r.html).not.toContain('ingår i Premium');
-    expect(r.skickaVid).toBeUndefined();
-    utanTalstreck(r.subject, r.preheader, r.html);
-  });
-
-  it('gratis: ny nivåkoll ingår i Premium, sagt rakt', async () => {
-    h.scope = null;
-    const r = await veckaUtanDatumMejl.render(ctx(grund({ forsta: VECKA_SEDAN }), 'u1', { dag: IDAG }));
-    expect(r.html).toContain('Ny nivåkoll ingår i Premium.');
-  });
-
-  it('skickas dag 7 utan datum och utan ny nivåkoll', async () => {
-    expect(await veckaUtanDatumMejl.shouldSend(ctx(grund({ forsta: VECKA_SEDAN }), 'u1', { dag: IDAG }))).toBe(true);
-  });
-
-  it('tyst när en ny nivåkoll gjorts (punkt eller session)', async () => {
-    const db = grund({ forsta: VECKA_SEDAN });
-    db.tables.test_nivapunkter.push({ user_id: 'u1', test_kind: 'matris', dag: '2026-10-10', typ: 'ommatning', niva: 5.9, skapad_at: mitt('2026-10-10') });
-    expect(await veckaUtanDatumMejl.shouldSend(ctx(db, 'u1', { dag: IDAG }))).toBe(false);
-
-    const db2 = grund({ forsta: VECKA_SEDAN });
-    db2.tables.logic_test_v4_sessions.push({ id: 's9', user_id: 'u1', test_type: 'matrislogik-matning', completed_at: mitt('2026-10-11') });
-    expect(await veckaUtanDatumMejl.shouldSend(ctx(db2, 'u1', { dag: IDAG }))).toBe(false);
-  });
-
-  it('tyst när datum lagts in', async () => {
-    expect(
-      await veckaUtanDatumMejl.shouldSend(ctx(grund({ forsta: VECKA_SEDAN, provdatum: '2026-10-30' }), 'u1', { dag: IDAG }))
-    ).toBe(false);
-  });
-
-  it('tyst när två redan gått', async () => {
-    const db = grund({ forsta: VECKA_SEDAN });
-    db.tables.email_schedule.push(
-      { user_id: 'u1', email_type: 'pass_dag2_2026-10-06', sent_at: '2026-10-06T06:00:00Z', canceled_at: null },
-      { user_id: 'u1', email_type: 'dagen_fore_provet_2026-10-08', sent_at: '2026-10-08T06:00:00Z', canceled_at: null }
-    );
-    expect(await veckaUtanDatumMejl.shouldSend(ctx(db, 'u1', { dag: IDAG }))).toBe(false);
   });
 });
 
@@ -526,7 +404,7 @@ describe('urvalet i morgonslotten', () => {
       test_nivapunkter: [
         punkt('a', IGAR), // dag 2, vald tid: pass_dag2
         punkt('b', IGAR), // dag 2, ingen tid: pass_dag2 (sedan 2026-11-09)
-        punkt('c', VECKA_SEDAN), // dag 7 utan datum: vecka_utan_datum
+        punkt('c', VECKA_SEDAN), // dag 7: inget
         punkt('d', VECKA_SEDAN),
         punkt('d', '2026-10-09', 'ommatning'), // ny nivåkoll: inget
         punkt('f', IGAR), // dag 2 och provet i morgon: bara dagen_fore_provet
@@ -560,13 +438,12 @@ describe('urvalet i morgonslotten', () => {
     });
   }
 
-  it('väljer dag 2, dag 7 och dagen före, ett mejl per användare', async () => {
+  it('väljer dag 2 och dagen före, ett mejl per användare', async () => {
     const urval = await valjTraningsmejl(urvalsDb().client, NU);
     const per = Object.fromEntries(urval.map((u) => [u.userId, u.emailType]));
     expect(per).toEqual({
       a: `pass_dag2_${IDAG}`,
       b: `pass_dag2_${IDAG}`,
-      c: `vecka_utan_datum_${IDAG}`,
       e: `dagen_fore_provet_${IDAG}`,
       f: `dagen_fore_provet_${IDAG}`,
       k: `pass_dag2_${IDAG}`,
@@ -576,35 +453,16 @@ describe('urvalet i morgonslotten', () => {
   it('scheduleTraningsmejl lägger raderna till nu och returnerar vilka som fick ett', async () => {
     const db = urvalsDb();
     const r = await scheduleTraningsmejl(db.client, NU);
-    expect(r).toMatchObject({ pass_dag2: 3, dagen_fore_provet: 2, vecka_utan_datum: 1 });
-    expect([...r.anvandare].sort()).toEqual(['a', 'b', 'c', 'e', 'f', 'k']);
+    expect(r).toMatchObject({ pass_dag2: 3, dagen_fore_provet: 2 });
+    expect([...r.anvandare].sort()).toEqual(['a', 'b', 'e', 'f', 'k']);
     const nya = db.tables.email_schedule.filter((x) => x.sent_at === null);
-    expect(nya).toHaveLength(6);
+    expect(nya).toHaveLength(5);
     for (const rad of nya) expect(rad.send_after).toBe(NU.toISOString());
     expect(nya.find((x) => x.user_id === 'a')?.metadata).toEqual({ dag: IDAG, kind: 'matris', via: 'nivakoll' });
 
     // Omkörning samma morgon ger inga dubbletter.
     await scheduleTraningsmejl(db.client, NU);
-    expect(db.tables.email_schedule.filter((x) => x.sent_at === null)).toHaveLength(6);
-  });
-
-  it('den som fått ett träningsmejl i dag får ingen komigang samma dag', async () => {
-    const framtid = '2026-11-12T06:00:00.000Z';
-    const betalande = (id: string) => ({
-      id,
-      email: `${id}@exempel.se`,
-      premium_scope: 'allt',
-      premium_until: framtid,
-      current_period_end: framtid,
-      subscription_status: 'active',
-      price_id: null,
-      cancel_at_period_end: false,
-      quota_emails_opt_out: false,
-    });
-    const db = fakeSupabase({ profiles: [betalande('a'), betalande('z')], email_schedule: [] });
-    const r = await scheduleKomIgangMejl(db.client, NU, ['a']);
-    expect(r.komigang).toBe(1);
-    expect(db.tables.email_schedule.map((x) => x.user_id)).toEqual(['z']);
+    expect(db.tables.email_schedule.filter((x) => x.sent_at === null)).toHaveLength(5);
   });
 });
 
@@ -629,7 +487,7 @@ describe('sändningen', () => {
     expect(h.send).toHaveBeenCalledTimes(1);
     const arg = h.send.mock.calls[0][0];
     expect(arg.scheduledAt).toBe('2026-10-12T05:00:00.000Z');
-    expect(arg.subject).toBe(`Dagens träning: ${familjNamn('vridning')}`);
+    expect(arg.subject).toBe('Din genomgång av Nivåkollen är klar');
     expect(db.tables.email_log[0]).toMatchObject({ resend_id: 're_1', email_type: `pass_dag2_${IDAG}` });
   });
 

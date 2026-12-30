@@ -8,7 +8,8 @@ import { syncPricingToDatabase, clearPricingCache } from '@/lib/openai/pricing-s
 import { skickaKvotPaminnelser } from '@/lib/email/kvotPaminnelse';
 import { generateSavedSearchAlertEmail, type AlertCandidate } from '@/lib/email/saved-search-alert';
 import { runPoolSearch, type PoolFilters } from '@/lib/recruiter/poolSearch';
-import { runLifecycleEmails, scheduleWinbacks, scheduleWeeklyDigests, scheduleKomIgangMejl, scheduleTraningsmejl } from '@/lib/email/lifecycle/runner';
+import { runLifecycleEmails, scheduleFickDuJobbet, scheduleForeDragningen, scheduleTraningsmejl } from '@/lib/email/lifecycle/runner';
+import { scheduleVeckomejl } from '@/lib/email/lifecycle/veckomejl';
 import { onOnetimeExpired } from '@/lib/email/lifecycle/hooks';
 import { createFollowUpNotifications } from '@/lib/notifications/followUp';
 import { cleanupExpiredPublicDrafts } from '@/lib/letters/public-draft';
@@ -63,8 +64,8 @@ export async function GET(request: NextRequest) {
       quotaReminders: null,
       savedSearchAlerts: null,
       lifecycleEmails: null,
-      winbacks: null,
-      weeklyDigest: null,
+      fickDuJobbet: null,
+      veckomejl: null,
       followUpNotifications: null,
       draftCleanup: null,
       jobbsoketmejl: null
@@ -452,28 +453,39 @@ export async function GET(request: NextRequest) {
     // ====================================
     // 6. LIVSCYKELMAIL + UNDERHÅLL (morgonslotten)
     // ====================================
-    // Runnern skickar förfallna mail ur email_schedule, win-back-sidojobbet
-    // schemalägger nya, och utgångna publika utkast städas bort.
+    // Urvalen lägger dagens mejl i kön, och runnern skickar dem i samma
+    // körning. Alla passerar spärren (lib/email/lifecycle/sparr.ts): minst sju
+    // dygn mellan mejlen och tyst efter två utan svar. Ett mejl per person och
+    // morgon: det personen själv utlöst går först.
     if (isMorningSlot) {
-      // Hjälpredans mejl: ett om dagen om nästa bricka till den som betalar,
-      // och förnyas i morgon dagen före dragningen. Schemaläggs till nu och
-      // skickas i samma körning av runnern nedan.
-      // Träningsmejlen först (ägarbeslut 2026-10-11 kväll): den som får ett
-      // i dag får ingen komigang samma dag, ett mejl om dagen.
-      let traningIdag: string[] = [];
+      let iDag: string[] = [];
       try {
         results.traningsmejl = await scheduleTraningsmejl(supabaseAdmin, now);
-        traningIdag = results.traningsmejl.anvandare;
+        iDag = results.traningsmejl.anvandare;
       } catch (error: any) {
         console.error('[Lifecycle] Träningsmejlens urval:', error);
         results.traningsmejl = { success: false, error: error.message };
       }
 
       try {
-        results.komIgangMejl = await scheduleKomIgangMejl(supabaseAdmin, now, traningIdag);
+        results.veckomejl = await scheduleVeckomejl(supabaseAdmin, now, iDag);
       } catch (error: any) {
-        console.error('[Lifecycle] Kom igång-urvalet:', error);
-        results.komIgangMejl = { success: false, error: error.message };
+        console.error('[Lifecycle] Veckomejlens urval:', error);
+        results.veckomejl = { success: false, error: error.message };
+      }
+
+      try {
+        results.fickDuJobbet = await scheduleFickDuJobbet(supabaseAdmin, now, iDag);
+      } catch (error: any) {
+        console.error('[Lifecycle] Fick du jobbet:', error);
+        results.fickDuJobbet = { success: false, error: error.message };
+      }
+
+      try {
+        results.foreDragningen = await scheduleForeDragningen(supabaseAdmin, now);
+      } catch (error: any) {
+        console.error('[Lifecycle] Före dragningen:', error);
+        results.foreDragningen = { success: false, error: error.message };
       }
 
       try {
@@ -481,44 +493,6 @@ export async function GET(request: NextRequest) {
       } catch (error: any) {
         console.error('[Lifecycle] Runner-fel:', error);
         results.lifecycleEmails = { success: false, error: error.message };
-      }
-
-      try {
-        results.winbacks = await scheduleWinbacks(supabaseAdmin);
-      } catch (error: any) {
-        console.error('[Lifecycle] Win-back-fel:', error);
-        results.winbacks = { success: false, error: error.message };
-      }
-
-      // Veckosammanfattningen, bara på söndagar (plan avsnitt 8).
-      //
-      // AVVIKELSE FRÅN PLANEN: planen säger "söndag kväll". Hobby-planen
-      // tillåter bara två cron-jobb (00:00 och 06:00 UTC) och båda pekar hit,
-      // så någon kvällsslot finns inte att lägga den i. Mailet skickas därför
-      // söndag morgon, 06:00 UTC alltså 08:00 svensk tid. Det är dessutom
-      // rimligare för mottagaren: en sammanfattning av veckan som gått läses
-      // hellre över söndagsfrukosten än sent på kvällen.
-      //
-      // Urvalet schemalägger till just den här körningen, men runnern ovan har
-      // redan passerat. Raderna skickas alltså i nästa morgonkörning, alltså
-      // måndag morgon. För att slippa den förskjutningen körs runnern en gång
-      // till direkt efter urvalet, bara för de nyss skapade raderna.
-      const isSunday =
-        new Intl.DateTimeFormat('en-US', {
-          timeZone: 'Europe/Stockholm',
-          weekday: 'short',
-        }).format(now) === 'Sun';
-
-      if (isSunday) {
-        try {
-          results.weeklyDigest = await scheduleWeeklyDigests(supabaseAdmin, now);
-          results.weeklyDigestRun = await runLifecycleEmails(supabaseAdmin);
-        } catch (error: any) {
-          console.error('[Lifecycle] Veckosammanfattning-fel:', error);
-          results.weeklyDigest = { success: false, error: error.message };
-        }
-      } else {
-        results.weeklyDigest = { skipped: true, reason: 'Not Sunday' };
       }
 
       // Uppföljningsnotiser (våg 2 punkt 20): ger notisklockan innehåll för

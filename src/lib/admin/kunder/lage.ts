@@ -225,9 +225,14 @@ export interface AtgardRad {
 }
 
 const MEJL: ReadonlyArray<readonly [RegExp, string]> = [
+  [/^veckans_uppgift/, 'Veckans uppgift'],
+  [/^veckans_jobb/, 'Veckans jobb'],
+  [/^forsta_uppgiften/, 'den första uppgiften'],
+  [/^fore_dragningen/, 'beskedet före dragningen'],
+  [/^winback_30/, 'frågan Fick du jobbet'],
   [/^weekly_digest/, 'veckomejlet'],
   [/^komigang/, 'mejlet Kom igång'],
-  [/^pass_dag2/, 'påminnelsen om nästa pass'],
+  [/^pass_dag2/, 'genomgången av Nivåkollen'],
   [/^dagen_fore_provet/, 'mejlet dagen före provet'],
   [/^vecka_utan_datum/, 'frågan om provdatum'],
   [/^paket_fornyas/, 'beskedet om förnyelse'],

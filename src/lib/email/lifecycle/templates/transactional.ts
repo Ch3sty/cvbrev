@@ -72,32 +72,3 @@ export const cancelImmediate: LifecycleEmail = {
     };
   },
 };
-
-export const cancelFollowup: LifecycleEmail = {
-  type: 'cancel_followup',
-  // Inte transaktionellt: det här är ett erbjudande. Avbryts om personen
-  // redan kommit tillbaka.
-  shouldSend: async (ctx) => !['active', 'trialing'].includes(ctx.profile.subscription_status ?? ''),
-  render: (ctx) => {
-    const subject = 'Om det var priset';
-    const preheader = '49 kr i månaden i två månader, om du vill prova igen.';
-    return {
-      subject,
-      preheader,
-      html: renderLayout({
-        type: 'cancel_followup',
-        userId: ctx.userId,
-        preheader,
-        body:
-          heading('Om det var priset som avgjorde') +
-          paragraph(`${greet(ctx.profile.full_name)} du sa upp din prenumeration för några dagar sedan.`) +
-          paragraph(
-            'Var det priset kan vi möta dig halvvägs: 49 kr i månaden i två månader, sedan ordinarie 149 kr. Var det något annat som saknades får du gärna svara på det här mailet och berätta vad.'
-          ),
-        ctaLabel: 'Kom tillbaka för 49 kr',
-        ctaUrl: '/dashboard/profil/prenumeration?erbjudande=retention',
-        footNote: 'Erbjudandet gäller en gång per konto.',
-      }),
-    };
-  },
-};

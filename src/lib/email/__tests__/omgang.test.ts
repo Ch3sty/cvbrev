@@ -80,7 +80,8 @@ describe('kampanjutskicket', () => {
         const sida = (rader: any[]) => ({ order: () => ({ range: async (fran: number, till: number) => ({ data: rader.slice(fran, till + 1), error: null }) }) })
         if (tabell === 'profiles') return { select: () => ({ not: () => sida(profiler) }) }
         return {
-          select: () => ({ eq: () => sida(loggade.map((r) => ({ user_id: r.user_id }))) }),
+          // Spärrens läsning (in, gte) hittar inga tidigare mejl.
+          select: () => ({ eq: () => sida(loggade.map((r) => ({ user_id: r.user_id }))), in: () => ({ gte: () => sida([]) }) }),
           insert: async (rader: any[]) => {
             loggade.push(...rader)
             return { error: null }

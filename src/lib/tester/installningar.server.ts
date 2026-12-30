@@ -16,6 +16,10 @@ type Klient = SupabaseClient<any, any, any>;
 
 export interface TestInstallningar {
   forklaring_efter_svar: boolean;
+  /** Veckans mejl högst varannan vecka (länken i mejlet, /api/email/veckotakt). */
+  veckomejl_varannan?: boolean;
+  /** Veckans mejl påslaget för hand i inställningarna, fast erbjudanden och tips är av. */
+  veckomejl_ja?: boolean;
 }
 
 export const STANDARD_INSTALLNINGAR: TestInstallningar = { forklaring_efter_svar: true };
@@ -24,6 +28,8 @@ export function lasInstallningar(varde: unknown): TestInstallningar {
   const v = varde as Partial<TestInstallningar> | null;
   return {
     forklaring_efter_svar: typeof v?.forklaring_efter_svar === 'boolean' ? v.forklaring_efter_svar : STANDARD_INSTALLNINGAR.forklaring_efter_svar,
+    ...(v?.veckomejl_varannan === true ? { veckomejl_varannan: true } : {}),
+    ...(v?.veckomejl_ja === true ? { veckomejl_ja: true } : {}),
   };
 }
 

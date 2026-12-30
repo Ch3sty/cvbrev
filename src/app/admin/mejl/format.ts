@@ -60,10 +60,17 @@ export function tidpunkt(iso: string | null | undefined): string {
  */
 const NAMN: Record<string, string> = {
   quota_back: 'Kvoten tillbaka',
+  veckans_uppgift: 'Veckans uppgift',
+  veckans_jobb: 'Veckans jobb',
+  forsta_uppgiften: 'Första uppgiften',
+  pass_dag2: 'Genomgången efter Nivåkollen',
+  dagen_fore_provet: 'Dagen före provet',
+  fore_dragningen: 'Före dragningen',
+  vecka_utan_datum: 'En vecka efter Nivåkollen',
   weekly_digest: 'Veckodigest',
   trial_day5: 'Trial, dag 5',
   winback_14: 'Winback, 14 dagar',
-  winback_30: 'Winback, 30 dagar',
+  winback_30: 'Fick du jobbet?',
   rt_day0: 'Reverse trial, dag 0',
   rt_day1: 'Reverse trial, dag 1',
   rt_day3: 'Reverse trial, dag 3',
@@ -90,9 +97,9 @@ export function mallNamn(nyckel: string): string {
     return `Kampanj: ${nyckel.slice('campaign:'.length)}`;
   }
   if (nyckel.startsWith('weekly_digest')) return 'Veckodigest';
-  // Hjalpredans mejl har datumsuffix: komigang_2026-09-25.
-  const dag = nyckel.match(/^(komigang|paket_fornyas)_(\d{4}-\d{2}-\d{2})$/);
-  if (dag) return `${NAMN[dag[1]]}, ${kortDatum(dag[2])}`;
+  // Mejlen har datumsuffix: veckans_uppgift_2027-01-05.
+  const dag = nyckel.match(/^([a-z_0-9]+?)_(\d{4}-\d{2}-\d{2})$/);
+  if (dag && NAMN[dag[1]]) return `${NAMN[dag[1]]}, ${kortDatum(dag[2])}`;
   return nyckel;
 }
 

@@ -69,7 +69,10 @@ export default function InstallningarClient({ epost, inloggningSatt }: { epost: 
           <UtseendeSection initialHjalpDold={hjalpDoldUrProfil(profil)} />
 
           <MejlSection
-            initialDigestOptOut={profil?.weekly_digest_opt_out === true}
+            initialDigestOptOut={
+              profil?.weekly_digest_opt_out === true ||
+              (profil?.erbjudanden_mejl === false && (profil?.test_installningar as { veckomejl_ja?: boolean } | null)?.veckomejl_ja !== true)
+            }
             initialQuotaOptOut={profil?.quota_emails_opt_out === true}
             // null (ej tillfrågad, konton före 2026-11-13) får kampanjmejlen,
             // så växeln visar på. Bara ett uttryckligt nej är av.

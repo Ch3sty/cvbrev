@@ -4,40 +4,37 @@
 // Reverse trial-sekvensen rt_day0 till rt_day10 är borta (ägarens beslut 3 i
 // docs/plan-paket-och-onboarding.md), och veckoserien cv_day1 till test_day7
 // föll med veckoprogrammet (docs/design/spec-onboarding-2026-09-22.html).
-// I stället ligger hjälpredans två mejl: komigang (ett om dagen om nästa
-// bricka) och paket_fornyas (dagen före förnyelsen), plus uppsägningskvittot.
+//
+// Sedan 2026-12-30 ("Mejl värda att öppna") finns bara mejl som ger något i
+// sig, och alla passerar spärren i sparr.ts. Borttagna: komigang,
+// vecka_utan_datum, winback_14, weekly_digest, quota_wall, cancel_followup och
+// paket_fornyas. Rader av de typerna som ligger kvar i kön avbryts som
+// unknown_email_type.
 //
 // Kampanjen "Vi ändrar gratisnivån" är pensionerad 2026-11-22 (beslut-mejl-och-radering 1c); en kvarglömd rad avbryts som unknown_email_type.
 
 import type { LifecycleEmail } from './types';
-import { winback14, winback30 } from './templates/winback';
-import { quotaWall, onetimeExpired } from './templates/conversion';
-import { paymentFailed, cancelImmediate, cancelFollowup } from './templates/transactional';
-import { weeklyDigest, WEEKLY_DIGEST_TYPE } from './templates/weekly-digest';
+import { winback30 } from './templates/winback';
+import { onetimeExpired } from './templates/conversion';
+import { paymentFailed, cancelImmediate } from './templates/transactional';
 import { uppsagtGallerUt, kvittoMejl } from './templates/vecka';
-import { komIgangMejl, paketFornyasMejl, KOMIGANG_TYPE, PAKET_FORNYAS_TYPE } from './templates/komigang';
-import { passDag2Mejl, dagenForeProvetMejl, veckaUtanDatumMejl } from './templates/traning';
+import { passDag2Mejl, dagenForeProvetMejl } from './templates/traning';
+import { foreDragningenMejl, forstaUppgiftenMejl, veckansJobbMejl, veckansUppgiftMejl } from './templates/veckomejl';
 
 const ALL: LifecycleEmail[] = [
-  komIgangMejl,
-  paketFornyasMejl,
-  // Träningsmejlen (ägarbeslut 2026-10-11 kväll), datumsuffix som komigang.
   passDag2Mejl,
   dagenForeProvetMejl,
-  veckaUtanDatumMejl,
+  veckansUppgiftMejl,
+  forstaUppgiftenMejl,
+  veckansJobbMejl,
+  winback30,
+  // Avstängt tills ägaren säger till: FORE_DRAGNINGEN_PA i templates/veckomejl.ts.
+  foreDragningenMejl,
   uppsagtGallerUt,
   kvittoMejl,
-  winback14,
-  winback30,
-  quotaWall,
-  // De kortkrävande trialmejlen står kvar: webhooken schemalägger dem
-  // fortfarande för Stripes egna provperioder. Det är reverse trial som är
-  // borta, inte varje form av provperiod.
   onetimeExpired,
   paymentFailed,
   cancelImmediate,
-  cancelFollowup,
-  weeklyDigest,
 ];
 
 export const LIFECYCLE_EMAILS: Record<string, LifecycleEmail> = Object.fromEntries(
@@ -45,21 +42,14 @@ export const LIFECYCLE_EMAILS: Record<string, LifecycleEmail> = Object.fromEntri
 );
 
 /**
- * quota_wall får veckosuffix (quota_wall_2026w37) för att unique-indexet ska
- * släppa igenom en ny vecka men aldrig två samma vecka. Runnern måste därför
- * kunna hitta basmallen från en suffixad email_type.
+ * Mejlen får dagen som suffix (veckans_uppgift_2027-01-05), så att
+ * unique-indexet aldrig släpper igenom två samma dag. Kvittot får i stället
+ * Stripe-eventets id. Runnern hittar basmallen här.
  */
 export function resolveLifecycleEmail(emailType: string): LifecycleEmail | null {
   const direct = LIFECYCLE_EMAILS[emailType];
   if (direct) return direct;
 
-  const weekSuffix = emailType.match(/^(.+)_\d{4}w\d{1,2}$/);
-  if (weekSuffix && LIFECYCLE_EMAILS[weekSuffix[1]]) {
-    return LIFECYCLE_EMAILS[weekSuffix[1]];
-  }
-
-  // Hjälpredans mejl får datumsuffix (komigang_2026-09-25): ett om dagen,
-  // aldrig två samma dag.
   const daySuffix = emailType.match(/^(.+)_\d{4}-\d{2}-\d{2}$/);
   if (daySuffix && LIFECYCLE_EMAILS[daySuffix[1]]) {
     return LIFECYCLE_EMAILS[daySuffix[1]];
@@ -73,5 +63,3 @@ export function resolveLifecycleEmail(emailType: string): LifecycleEmail | null 
   }
   return null;
 }
-
-export { WEEKLY_DIGEST_TYPE, KOMIGANG_TYPE, PAKET_FORNYAS_TYPE };

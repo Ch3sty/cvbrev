@@ -32,6 +32,7 @@ import { undantagText } from '@/lib/admin/undantag';
 import {
   aggregera,
   arUndantagetUtskick,
+  flestMejl,
   iGrupp,
   stegNyckel,
   uteslutUtskick,
@@ -39,6 +40,7 @@ import {
   type HandelseRad,
   type LoggRad,
   type MejlRad,
+  type MestRad,
   type StudsRad,
   type VeckoRad,
 } from './berakning';
@@ -49,9 +51,6 @@ export type { MejlRad, StudsRad, VeckoRad } from './berakning';
 /** Egen cachetagg: mejlsiffrorna hanger inte ihop med admin_daily_metrics. */
 export const ADMIN_MEJL_TAG = 'admin-mejl';
 
-/** Timmar efter en oppnad digest som en session raknas som effekt. */
-export const DIGEST_FONSTER_TIMMAR = 48;
-
 export interface KoRad {
   steg: string;
   vantande: number;
@@ -60,15 +59,6 @@ export interface KoRad {
   nasta: string | null;
   /** Senaste felet i kon for steget, avkortat. */
   senasteFel: string | null;
-}
-
-export interface DigestEffekt {
-  skickade: number;
-  oppnade: number;
-  /** Oppnare med aktivitet inom DIGEST_FONSTER_TIMMAR. */
-  medSession: number;
-  /** Andel av oppnarna som kom tillbaka, eller null nar ingen oppnat. */
-  andel: number | null;
 }
 
 export interface MejlData {
@@ -86,7 +76,8 @@ export interface MejlData {
   /** Summering av kon, for de stora talen. */
   koTotalt: { vantande: number; misslyckade: number; nasta: string | null };
   studsadeAdresser: StudsRad[];
-  digest: DigestEffekt;
+  /** De fem som fatt flest mejl de senaste 30 dagarna, kvitton oraknade. */
+  flest: MestRad[];
   /** Fonstrets start, ISO-datum. */
   fran: string;
   /**
@@ -176,33 +167,6 @@ async function las(dagar: number): Promise<MejlData> {
 
   const agg = aggregera(loggar, handelser);
 
-  // Digestens effekt. En session inom 48 timmar efter utskicket raknas som
-  // att mejlet fick nagon tillbaka. Fragan gors bara nar det finns oppnare.
-  const digest: DigestEffekt = { ...agg.digest, medSession: 0, andel: null };
-  if (agg.digestOppnare.size > 0) {
-    const anvandare = Array.from(agg.digestOppnare.keys());
-    const tidigast = Array.from(agg.digestOppnare.values()).sort()[0];
-
-    const { data: aktiviteter } = await admin
-      .from('user_activities')
-      .select('user_id, created_at')
-      .in('user_id', anvandare)
-      .gte('created_at', tidigast);
-
-    const fonsterMs = DIGEST_FONSTER_TIMMAR * 60 * 60 * 1000;
-    const medSession = new Set<string>();
-
-    for (const a of (aktiviteter ?? []) as Array<{ user_id: string; created_at: string }>) {
-      const skickat = agg.digestOppnare.get(a.user_id);
-      if (!skickat) continue;
-      const diff = new Date(a.created_at).getTime() - new Date(skickat).getTime();
-      if (diff >= 0 && diff <= fonsterMs) medSession.add(a.user_id);
-    }
-
-    digest.medSession = medSession.size;
-    digest.andel = digest.oppnade > 0 ? medSession.size / digest.oppnade : null;
-  }
-
   // Senaste utskick per grupp. Ur fonstret nar gruppen har utskick dar,
   // annars en fraga bakat i tiden, sa att en tom grupp kan saga sedan nar
   // och nar det senaste gick.
@@ -274,7 +238,7 @@ async function las(dagar: number): Promise<MejlData> {
     ),
     koTotalt,
     studsadeAdresser: agg.studsadeAdresser,
-    digest,
+    flest: flestMejl(loggar, new Date(Date.now() - 30 * 86400000).toISOString()),
     fran,
     senast,
     undantagText: undantagText(u),
@@ -285,8 +249,8 @@ async function las(dagar: number): Promise<MejlData> {
 /** Cachad lasning, 15 minuter enligt planens avsnitt 4.6. */
 export const hamtaMejl = unstable_cache(
   (dagar: number = 90) => las(dagar),
-  // v2: formen fick perKop, senast och undantag 2026-09-22. En gammal
+  // v3: formen fick flest i stallet for digest 2026-12-30. En gammal
   // cachepost med den gamla formen far inte lasas av den nya sidan.
-  ['admin-mejl-v2'],
+  ['admin-mejl-v3'],
   { revalidate: ADMIN_CACHE_SEKUNDER, tags: [ADMIN_MEJL_TAG] }
 );

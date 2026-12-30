@@ -9,6 +9,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   aggregera,
+  flestMejl,
   kopNyckel,
   uteslutUtskick,
   utfall,
@@ -109,5 +110,16 @@ describe('Mejl, kopmejl som egen grupp', () => {
     const kop = Object.fromEntries(agg.perKop.map((r) => [r.nyckel, r.skickade]));
     expect(kop).toEqual({ komigang: 2, receipt: 1 });
     expect(agg.perSteg.map((r) => r.nyckel)).toEqual(['winback_14']);
+  });
+});
+
+describe('flest mejl på 30 dagar', () => {
+  it('raknar per person, utan kvitton och aldre utskick', () => {
+    const rad = (user_id: string, email_type: string, sent_at: string) => ({ resend_id: null, email_type, recipient: `${user_id}@exempel.se`, sent_at, user_id });
+    const r = flestMejl(
+      [rad('a', 'veckans_uppgift_2027-01-05', '2027-01-05'), rad('a', 'pass_dag2_2027-01-12', '2027-01-12'), rad('a', 'receipt_evt_1', '2027-01-12'), rad('b', 'campaign:x', '2027-01-06'), rad('b', 'campaign:y', '2026-11-01')],
+      '2027-01-01'
+    );
+    expect(r.map((x) => [x.user_id, x.antal])).toEqual([['a', 2], ['b', 1]]);
   });
 });

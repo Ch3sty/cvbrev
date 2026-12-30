@@ -16,7 +16,7 @@ vi.mock('resend', () => ({
 vi.mock('@/lib/supabase/admin', () => ({ getSupabaseAdmin: () => null }))
 
 import { fakeSupabase } from './fakeSupabase'
-import { runLifecycleEmails, scheduleWinbacks } from '../runner'
+import { runLifecycleEmails } from '../runner'
 
 const IGAR = new Date(Date.now() - 24 * 3600 * 1000).toISOString()
 
@@ -47,7 +47,7 @@ describe('runnern och adresser med fel form', () => {
   it('avbryter raden med ogiltig_adress och anropar aldrig Resend', async () => {
     const db = fakeSupabase({
       profiles: [profil('u-fel', 'anna@gmail')],
-      email_schedule: [rad('s1', 'u-fel', 'winback_14'), rad('s2', 'u-fel', 'winback_30')],
+      email_schedule: [rad('s1', 'u-fel', 'pass_dag2'), rad('s2', 'u-fel', 'winback_30')],
     })
     const res = await runLifecycleEmails(db.client)
 
@@ -64,7 +64,7 @@ describe('runnern och adresser med fel form', () => {
   it('en avbruten rad plockas inte upp nästa morgon', async () => {
     const db = fakeSupabase({
       profiles: [profil('u-fel', 'anna@gmail')],
-      email_schedule: [rad('s1', 'u-fel', 'winback_14')],
+      email_schedule: [rad('s1', 'u-fel', 'winback_30')],
     })
     await runLifecycleEmails(db.client)
     const andra = await runLifecycleEmails(db.client)
@@ -75,7 +75,7 @@ describe('runnern och adresser med fel form', () => {
   it('en adress utan @ avbryts också, en riktig adress påverkas inte', async () => {
     const db = fakeSupabase({
       profiles: [profil('u-fel', 'inte-en-adress'), profil('u-ok', 'anna@exempel.se')],
-      email_schedule: [rad('s1', 'u-fel', 'winback_14'), rad('s2', 'u-ok', 'winback_14')],
+      email_schedule: [rad('s1', 'u-fel', 'winback_30'), rad('s2', 'u-ok', 'winback_30')],
     })
     await runLifecycleEmails(db.client)
     const [fel, ok] = db.tables.email_schedule
@@ -91,22 +91,9 @@ describe('runnern och adresser med fel form', () => {
   it('saknad adress heter fortfarande no_email', async () => {
     const db = fakeSupabase({
       profiles: [profil('u-tom', null)],
-      email_schedule: [rad('s1', 'u-tom', 'winback_14')],
+      email_schedule: [rad('s1', 'u-tom', 'winback_30')],
     })
     await runLifecycleEmails(db.client)
     expect(db.tables.email_schedule[0].cancel_reason).toBe('no_email')
-  })
-})
-
-describe('win-back schemaläggs inte på nytt efter en avbruten rad', () => {
-  it('unikt index på (user_id, email_type): den avbrutna raden står kvar orörd', async () => {
-    const db = fakeSupabase({
-      profiles: [profil('u-fel', 'anna@gmail')],
-      email_schedule: [{ ...rad('s1', 'u-fel', 'winback_14'), canceled_at: IGAR, cancel_reason: 'ogiltig_adress' }],
-    })
-    await scheduleWinbacks(db.client)
-    const rader = db.tables.email_schedule.filter((r) => r.user_id === 'u-fel' && r.email_type === 'winback_14')
-    expect(rader).toHaveLength(1)
-    expect(rader[0].canceled_at).toBe(IGAR)
   })
 })

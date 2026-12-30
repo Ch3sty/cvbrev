@@ -15,7 +15,6 @@ import { cookies, headers } from 'next/headers';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { createServerClient } from '@/lib/supabase/server';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
-import { onUserSignup } from '@/lib/email/lifecycle/hooks';
 import { logActivityServer } from '@/lib/activation-tracking';
 import { appPlattform } from '@/lib/mobilapp/appvag';
 import { arNyIdentitet } from '@/lib/mobilapp/onboarding-overforing.server';
@@ -51,7 +50,6 @@ export async function POST(request: Request) {
       .update({ acquisition_source: { kalla: `app_${plattform}`, landing_path: '/app', first_seen: new Date().toISOString() } })
       .eq('id', user.id)
       .is('acquisition_source', null);
-    await onUserSignup(admin, user.id);
     await logActivityServer(user.id, 'registered', 'Konto skapat i appen', { method: metod, plattform });
   } catch (e) {
     // Mätning och mejl får aldrig fälla kontot.

@@ -11,7 +11,8 @@
 //                       grundtestet i spatial förmåga, talserier eller ordförråd
 //                       (saas-leads beslut 3, 2026-11-10).
 //   dagen_fore_provet   provdatum minus ett, 08:00
-//   vecka_utan_datum    dag 7 efter Nivåkollen, utan provdatum
+//
+// vecka_utan_datum är borttaget 2026-12-30: Veckans uppgift tar platsen.
 //
 // Här bor det som både urvalet (runner.ts), mallarna (templates/traning.ts)
 // och passets slutförande behöver: klockslagen i svensk tid, läsningarna av
@@ -33,9 +34,8 @@ import { STEG2_PASS_TEST_TYPE } from '@/lib/tester/steg2/pass';
 
 export const PASS_DAG2_TYPE = 'pass_dag2';
 export const DAGEN_FORE_PROVET_TYPE = 'dagen_fore_provet';
-export const VECKA_UTAN_DATUM_TYPE = 'vecka_utan_datum';
 
-export const TRANINGSMEJL_TYPER = [PASS_DAG2_TYPE, DAGEN_FORE_PROVET_TYPE, VECKA_UTAN_DATUM_TYPE] as const;
+export const TRANINGSMEJL_TYPER = [PASS_DAG2_TYPE, DAGEN_FORE_PROVET_TYPE] as const;
 export type Traningsmejl = (typeof TRANINGSMEJL_TYPER)[number];
 
 /** Ägarbeslutet: ingen får fler än två träningsmejl. */
@@ -155,98 +155,9 @@ export function mejlDag(metadata: Record<string, unknown> | null | undefined, no
 
 /* ------------------------------ Läsningar ------------------------------ */
 
-export interface Nivakollen {
-  /** Första Nivåkollens dag, svensk tid. */
-  forsta: Dag;
-  /** Har en ny nivåkoll (ommätning) gjorts efter den första? */
-  fler: boolean;
-  /** Senaste nivån (senaste nivåpunkten), eller null. */
-  niva: number | null;
-  /** Första slutförda Nivåkollens session, för länken till genomgången. */
-  sessionId: string | null;
-}
-
 function numeriskt(v: unknown): number | null {
   const n = typeof v === 'string' ? Number(v) : v;
   return typeof n === 'number' && Number.isFinite(n) ? n : null;
-}
-
-/**
- * Nivåkollen per användare: nivåpunkterna (typ matning och ommatning) och,
- * för sessioner utan punkt, de slutförda sessionerna med test_type
- * matrislogik-matning. Två frågor för hela urvalet.
- */
-export async function lasNivakollar(admin: AnySupabase, userIds: readonly string[]): Promise<Map<string, Nivakollen>> {
-  const ut = new Map<string, Nivakollen>();
-  if (userIds.length === 0) return ut;
-  const ids = [...userIds];
-
-  const [punktRes, sessRes] = await Promise.all([
-    (admin as any)
-      .from('test_nivapunkter')
-      .select('user_id, dag, typ, niva, skapad_at')
-      .in('user_id', ids)
-      .eq('test_kind', 'matris')
-      .limit(10000),
-    (admin as any)
-      .from('logic_test_v4_sessions')
-      .select('id, user_id, completed_at')
-      .in('user_id', ids)
-      .eq('test_type', NIVAKOLL_TEST_TYPE)
-      .not('completed_at', 'is', null)
-      .limit(10000),
-  ]);
-  if (punktRes.error) throw punktRes.error;
-  if (sessRes.error) throw sessRes.error;
-
-  const perUser = new Map<
-    string,
-    { kollar: Dag[]; ommatning: boolean; punkter: { dag: Dag; skapad: number; niva: number }[]; sessioner: Dag[]; forstaSession: { id: string; at: number } | null }
-  >();
-  const hamta = (id: string) => {
-    let u = perUser.get(id);
-    if (!u) {
-      u = { kollar: [], ommatning: false, punkter: [], sessioner: [], forstaSession: null };
-      perUser.set(id, u);
-    }
-    return u;
-  };
-
-  for (const p of (punktRes.data ?? []) as Record<string, unknown>[]) {
-    const id = String(p.user_id);
-    const dag = p.dag;
-    if (!arGiltigDag(dag)) continue;
-    const u = hamta(id);
-    const niva = numeriskt(p.niva);
-    if (niva !== null && niva > 0) {
-      u.punkter.push({ dag, skapad: p.skapad_at ? new Date(String(p.skapad_at)).getTime() : 0, niva });
-    }
-    if (p.typ === 'matning' || p.typ === 'ommatning') u.kollar.push(dag);
-    if (p.typ === 'ommatning') u.ommatning = true;
-  }
-  for (const s of (sessRes.data ?? []) as Record<string, unknown>[]) {
-    if (!s.completed_at) continue;
-    const u = hamta(String(s.user_id));
-    u.sessioner.push(dagSthlm(String(s.completed_at)));
-    const at = new Date(String(s.completed_at)).getTime();
-    if (s.id && (!u.forstaSession || at < u.forstaSession.at)) u.forstaSession = { id: String(s.id), at };
-  }
-
-  for (const [id, u] of perUser) {
-    const alla = [...u.kollar, ...u.sessioner].sort();
-    if (alla.length === 0) continue;
-    const forsta = alla[0];
-    const sorterade = [...u.punkter].sort((a, b) => (a.dag < b.dag ? -1 : a.dag > b.dag ? 1 : a.skapad - b.skapad));
-    ut.set(id, {
-      forsta,
-      // En ny nivåkoll: en ommätningspunkt, mer än en slutförd session, eller
-      // en Nivåkoll en senare dag än den första.
-      fler: u.ommatning || u.sessioner.length > 1 || alla.some((d) => d > forsta),
-      niva: sorterade.length ? sorterade[sorterade.length - 1].niva : null,
-      sessionId: u.forstaSession?.id ?? null,
-    });
-  }
-  return ut;
 }
 
 export interface Traningsplan {
@@ -448,18 +359,16 @@ export interface Traningsurval {
 
 /**
  * Dagens kandidater. Ett träningsmejl per användare och dag, i den ordning
- * de väger: dagen före provet, passet dag 2, veckan utan datum. Fem frågor
- * för hela urvalet:
+ * de väger: dagen före provet, genomgången dag 2. Frågorna för hela urvalet:
  *
- *   1. Nivåpunkter typ matning i går och för sju dagar sedan.
- *   2. Slutförda Nivåkoll-sessioner de senaste sju dagarna (sessioner utan punkt).
+ *   1. Nivåpunkter typ matning i går.
+ *   2. Slutförda Nivåkoll-sessioner i går (sessioner utan punkt).
  *   3. Planer med provdatum i morgon.
  *   4 och 5. Nivåkollen, planen och skickade mejl för kandidaterna.
  */
 export async function valjTraningsmejl(admin: AnySupabase, now: Date = new Date()): Promise<Traningsurval[]> {
   const idag = dagSthlm(now);
   const igar = laggTill(idag, -1);
-  const veckaSedan = laggTill(idag, -7);
   const imorgon = laggTill(idag, 1);
 
   const [punktRes, sessRes, provRes] = await Promise.all([
@@ -467,14 +376,13 @@ export async function valjTraningsmejl(admin: AnySupabase, now: Date = new Date(
       .from('test_nivapunkter')
       .select('user_id, dag')
       .eq('typ', 'matning')
-      // Alla testtypers Nivåkoll sedan 2026-11-10 (beslut 3). Veckomejlet läser fortfarande bara matrisens.
-      .in('dag', [igar, veckaSedan])
+      .eq('dag', igar)
       .limit(5000),
     (admin as any)
       .from('logic_test_v4_sessions')
       .select('user_id, completed_at')
       .in('test_type', START_TEST_TYPER)
-      .gte('completed_at', stockholmKlockslag(veckaSedan, '00:00').toISOString())
+      .gte('completed_at', stockholmKlockslag(igar, '00:00').toISOString())
       .lt('completed_at', stockholmKlockslag(idag, '00:00').toISOString())
       .limit(5000),
     (admin as any).from('test_planer').select('*').eq('provdatum', imorgon).limit(5000),
@@ -487,15 +395,13 @@ export async function valjTraningsmejl(admin: AnySupabase, now: Date = new Date(
   for (const p of (punktRes.data ?? []) as { user_id: string }[]) kandidater.add(String(p.user_id));
   for (const s of (sessRes.data ?? []) as { user_id: string; completed_at: string | null }[]) {
     if (!s.completed_at) continue;
-    const dag = dagSthlm(s.completed_at);
-    if (dag === igar || dag === veckaSedan) kandidater.add(String(s.user_id));
+    if (dagSthlm(s.completed_at) === igar) kandidater.add(String(s.user_id));
   }
   for (const p of (provRes.data ?? []) as { user_id: string }[]) kandidater.add(String(p.user_id));
   if (kandidater.size === 0) return [];
 
   const ids = [...kandidater];
-  const [kollar, planer, skickade] = await Promise.all([
-    lasNivakollar(admin, ids),
+  const [planer, skickade] = await Promise.all([
     lasPlaner(admin, ids),
     lasSkickade(admin, ids),
   ]);
@@ -505,7 +411,6 @@ export async function valjTraningsmejl(admin: AnySupabase, now: Date = new Date(
   for (const userId of ids) {
     const sent = skickade.get(userId) ?? [];
     const plan = planer.get(userId) ?? null;
-    const koll = kollar.get(userId) ?? null;
     const start = starter.get(userId) ?? null;
 
     if (plan?.provdatum === imorgon && rymsTill(sent, DAGEN_FORE_PROVET_TYPE)) {
@@ -526,15 +431,6 @@ export async function valjTraningsmejl(admin: AnySupabase, now: Date = new Date(
         typ: PASS_DAG2_TYPE,
         emailType: `${PASS_DAG2_TYPE}_${idag}`,
         metadata: { dag: idag, kind: start.kind, via: start.via },
-      });
-      continue;
-    }
-    if (koll?.forsta === veckaSedan && !koll.fler && !plan?.provdatum && rymsTill(sent, VECKA_UTAN_DATUM_TYPE)) {
-      ut.push({
-        userId,
-        typ: VECKA_UTAN_DATUM_TYPE,
-        emailType: `${VECKA_UTAN_DATUM_TYPE}_${idag}`,
-        metadata: { dag: idag },
       });
     }
   }

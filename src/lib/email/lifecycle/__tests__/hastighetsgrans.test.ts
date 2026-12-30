@@ -24,9 +24,6 @@ vi.mock('resend', () => ({
 vi.mock('@/lib/supabase/admin', () => ({ getSupabaseAdmin: () => null }))
 // En mall som alltid vill skickas, så att testet mäter runnern och inte mallarnas spärrar.
 vi.mock('../registry', () => ({
-  WEEKLY_DIGEST_TYPE: 'weekly_digest',
-  KOMIGANG_TYPE: 'komigang',
-  PAKET_FORNYAS_TYPE: 'paket_fornyas',
   resolveLifecycleEmail: () => ({
     type: 'test',
     shouldSend: async () => true,

@@ -1,12 +1,15 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { createServerClient } from '@/lib/supabase/server';
+import { getSupabaseAdmin } from '@/lib/supabase/admin';
+import { sparaTestInstallningar } from '@/lib/tester/installningar.server';
+import { villHaTips } from '@/lib/email/lifecycle/sparr';
 
 // GET  /api/email/digest-preference  -> { optOut: boolean }
 // POST /api/email/digest-preference  { optOut: boolean }
 //
-// Profilraden för veckosammanfattningen (docs/plan-inloggat-omdesign.md,
-// avsnitt 8). Avregistreringslänken i mailet är för den som inte orkar logga
+// Valet Veckans mejl i inställningarna. Den som sagt nej till erbjudanden och
+// tips får inget veckomejl, om hen inte slår på det här (veckomejl_ja). Avregistreringslänken i mailet är för den som inte orkar logga
 // in, den här routen för den som redan är inne. Båda skriver samma kolumn,
 // profiles.weekly_digest_opt_out, och rör aldrig quota_emails_opt_out.
 //
@@ -28,7 +31,7 @@ export async function GET() {
 
   const { data, error } = await (supabase as any)
     .from('profiles')
-    .select('weekly_digest_opt_out')
+    .select('weekly_digest_opt_out, erbjudanden_mejl, test_installningar')
     .eq('id', user.id)
     .single();
 
@@ -37,7 +40,7 @@ export async function GET() {
     return NextResponse.json({ error: 'Kunde inte läsa inställningen' }, { status: 500 });
   }
 
-  return NextResponse.json({ optOut: data?.weekly_digest_opt_out === true });
+  return NextResponse.json({ optOut: data?.weekly_digest_opt_out === true || !villHaTips(data ?? {}, true) });
 }
 
 export async function POST(request: Request) {
@@ -69,6 +72,10 @@ export async function POST(request: Request) {
 
   if (error) {
     console.error('digest-preference POST:', error.message);
+    return NextResponse.json({ error: 'Kunde inte spara inställningen' }, { status: 500 });
+  }
+
+  if (!(await sparaTestInstallningar(getSupabaseAdmin() as any, user.id, { veckomejl_ja: !body.optOut }))) {
     return NextResponse.json({ error: 'Kunde inte spara inställningen' }, { status: 500 });
   }
 

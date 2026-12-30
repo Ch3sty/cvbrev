@@ -9,7 +9,14 @@ describe('resolveLifecycleEmail', () => {
     expect(resolveLifecycleEmail('campaign_gratisniva_andras')).toBeNull()
   })
 
-  it('hittar fortfarande förnyelsebeskedet med datumsuffix', () => {
-    expect(resolveLifecycleEmail('paket_fornyas_2026-11-23')?.type).toBe('paket_fornyas')
+  it('hittar de nya mejlen med datumsuffix', () => {
+    for (const t of ['veckans_uppgift', 'veckans_jobb', 'forsta_uppgiften', 'winback_30', 'fore_dragningen']) {
+      expect(resolveLifecycleEmail(`${t}_2027-01-05`)?.type).toBe(t)
+    }
   })
+
+  it.each(['komigang_2026-12-31', 'paket_fornyas_2026-12-31', 'vecka_utan_datum_2026-12-31', 'winback_14', 'weekly_digest_2027w1', 'quota_wall_2027w1', 'cancel_followup'])(
+    '%s är borttaget: raden i kön avbryts',
+    (typ) => expect(resolveLifecycleEmail(typ)).toBeNull()
+  )
 })

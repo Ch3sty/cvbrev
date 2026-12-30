@@ -13,7 +13,6 @@ import { NextRequest, NextResponse } from 'next/server'
 import { cookies } from 'next/headers'
 import { createServerClient } from '@/lib/supabase/server'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
-import { onUserSignup } from '@/lib/email/lifecycle/hooks'
 import { direktAttribution, type Attribution } from '@/lib/analytics/attribution'
 
 export async function POST(request: NextRequest) {
@@ -106,13 +105,6 @@ export async function POST(request: NextRequest) {
         .update({ erbjudanden_mejl: erbjudanden, erbjudanden_mejl_at: new Date().toISOString() })
         .eq('id', userId)
       if (valFel) console.error('[POST SIGNUP] Kunde inte spara mejlvalet:', valFel.message)
-    }
-
-    // Livscykelmailen ska aldrig kunna fälla registreringen.
-    try {
-      await onUserSignup(admin, userId)
-    } catch (hookError) {
-      console.error('[POST SIGNUP] onUserSignup misslyckades:', hookError)
     }
 
     return NextResponse.json({ ok: true })

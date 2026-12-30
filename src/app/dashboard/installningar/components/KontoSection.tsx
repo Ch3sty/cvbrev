@@ -38,15 +38,15 @@ const MEJL: MejlRad[] = [
   {
     key: 'digest',
     endpoint: '/api/email/digest-preference',
-    title: 'Veckosammanfattning',
-    body: 'En gång i veckan: hur många jobb du sökte, vad som väntar på svar och vilka sökta tjänster som är värda en påminnelse. Skickas bara när du har sökta tjänster igång.',
-    ariaLabel: 'Veckosammanfattning via mejl',
+    title: 'Veckans mejl',
+    body: 'Högst en gång i veckan: en uppgift att lösa på en minut, eller nya jobb som passar ditt CV. Svarar du inte på två i rad slutar vi mejla tills du är tillbaka.',
+    ariaLabel: 'Veckans mejl',
   },
   {
     key: 'quota',
     endpoint: '/api/profile/quota-emails',
     title: 'Påminnelser om din kvot',
-    body: 'Mejl när dina gratisbrev återställs och när något du använt tagit slut. Av om du hellre håller koll själv.',
+    body: 'Mejl när en kvot du bett oss hålla koll på är tillbaka.',
     ariaLabel: 'Påminnelser om din kvot via mejl',
   },
   {

@@ -10,10 +10,14 @@ import { Resend } from 'resend';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import type { AnySupabase, LifecycleProfile, LifecycleContext } from './types';
 import { lifecycleTags } from './types';
-import { resolveLifecycleEmail, WEEKLY_DIGEST_TYPE, KOMIGANG_TYPE, PAKET_FORNYAS_TYPE } from './registry';
+import { resolveLifecycleEmail } from './registry';
 import { harPaket } from '@/lib/plans/harPaket';
-import { PLAN_BY_KEY, foregaendeDragning } from '@/lib/plans/plans';
-import { scheduleEmail, sendAfterStockholm, isoWeekKey } from './schedule';
+import { scheduleEmail } from './schedule';
+import { lasMejlhistorik, sparrBesked, villHaTips } from './sparr';
+import { BORTA_DAGAR, WINBACK_30_TYPE } from './templates/winback';
+import { FORE_DRAGNINGEN_PA, FORE_DRAGNINGEN_TYPE } from './templates/veckomejl';
+import { hamtaUndantag } from '@/lib/admin/undantag';
+import { dagSthlm } from '@/lib/traning/datum';
 import { valjTraningsmejl } from './traningsmejl';
 import { giltigMejladress } from '../omgang';
 import { skapaTakt, skickaMedForsok, SANDNING_MELLANRUM_MS } from '../resendTakt';
@@ -31,11 +35,8 @@ const CHUNK_SIZE = 10;
 // det som blir kvar tas nästa morgon (dagsmejl avbryts då, se inaktuellDag).
 const TIME_BUDGET_MS = 30_000;
 
-/** Dagar utan inloggning då veckosammanfattningen slutar skickas av sig själv. */
-const DIGEST_INACTIVE_DAYS = 28;
-
 const PROFILE_COLUMNS =
-  'id, email, full_name, subscription_tier, subscription_status, current_period_end, premium_until, premium_source, quota_emails_opt_out, weekly_digest_opt_out, last_active, created_at';
+  'id, email, full_name, subscription_tier, subscription_status, current_period_end, premium_until, premium_source, quota_emails_opt_out, weekly_digest_opt_out, erbjudanden_mejl, test_installningar, last_active, created_at';
 
 export interface RunnerResult {
   due: number;
@@ -83,15 +84,11 @@ export function schemalaggTill(skickaVid: string | undefined, now: Date = new Da
 }
 
 /**
- * Är mejlets datumsuffix (komigang_2026-12-02, pass_dag2_2026-12-02 och
+ * Är mejlets datumsuffix (pass_dag2_2026-12-02, veckans_uppgift_2027-01-05 och
  * övriga dagsmejl) en annan dag än i dag i svensk tid? Dagsmejlen
  * schemaläggs till samma morgons körning och gäller bara den dagen. En rad
  * som föll och står kvar till nästa morgon (attempts under MAX_ATTEMPTS)
- * hade annars gått ut en dag för sent: komigang i dubbel upplaga bredvid
- * dagens nya rad, eller paket_fornyas som säger "i morgon" samma dag som
- * dragningen. Träningsmejlen hade redan egen spärr (traning.ts); komigang
- * och paket_fornyas saknade den. Veckosuffix (2026w49) och eventsuffix rörs
- * inte.
+ * hade annars gått ut en dag för sent. Eventsuffix rörs inte.
  */
 export function inaktuellDag(emailType: string, now: Date = new Date()): boolean {
   const m = emailType.match(/_(\d{4}-\d{2}-\d{2})$/);
@@ -144,6 +141,11 @@ async function processRow(
     return 'canceled';
   }
 
+  if (template.tips && !villHaTips(profile, template.tips === 'vecka')) {
+    await cancelRow(admin, row.id, 'nej_till_tips');
+    return 'canceled';
+  }
+
   const ctx: LifecycleContext = {
     admin,
     userId: row.user_id,
@@ -159,6 +161,22 @@ async function processRow(
   } catch (error: any) {
     await failRow(admin, row, `shouldSend: ${error?.message ?? 'okänt fel'}`);
     return 'failed';
+  }
+
+  // Spärren gäller varje mejl (sparr.ts). Går historiken inte att läsa skickas
+  // inget: hellre ett mejl för lite än ett för mycket.
+  if (!template.transactional) {
+    try {
+      const historik = await lasMejlhistorik(admin, [row.user_id], now);
+      const besked = sparrBesked(row.email_type, historik.get(row.user_id) ?? [], profile.last_active, now);
+      if (besked !== 'ok') {
+        await cancelRow(admin, row.id, `sparr_${besked}`);
+        return 'canceled';
+      }
+    } catch (error: any) {
+      await failRow(admin, row, `sparr: ${error?.message ?? 'okänt fel'}`);
+      return 'failed';
+    }
   }
 
   let rendered;
@@ -318,249 +336,85 @@ export async function runLifecycleEmails(
 }
 
 /**
- * Win-back-sidojobb: schemalägg winback_14 och winback_30 för profiler som
- * varit borta så länge. Max 50 per typ och körning (planens spamtak).
- * Unique-indexet gör att redan schemalagda rader inte rörs.
+ * "Fick du jobbet?" till den som varit borta i 30 till 37 dygn. En gång per
+ * person, någonsin: den som redan fått frågan väljs aldrig igen. Den som
+ * nyligen fått ett annat mejl väljs en senare morgon i stället, så länge
+ * fönstret är öppet. Den som varit borta längre än så mejlas inte.
  */
-export async function scheduleWinbacks(adminClient?: AnySupabase): Promise<{
-  winback_14: number;
-  winback_30: number;
-}> {
-  const admin = (adminClient ?? getSupabaseAdmin()) as AnySupabase;
-  const counts = { winback_14: 0, winback_30: 0 };
-
-  for (const [type, days] of [
-    ['winback_14', 14],
-    ['winback_30', 30],
-  ] as const) {
-    // Fönster: mellan days och days+7 dagars inaktivitet. Utan den övre
-    // gränsen skulle varje sedan länge död profil plockas upp varje dag.
-    const upper = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
-    const lower = new Date(Date.now() - (days + 7) * 24 * 60 * 60 * 1000).toISOString();
-
-    const { data, error } = await (admin as any)
-      .from('profiles')
-      .select('id')
-      .not('email', 'is', null)
-      .or('quota_emails_opt_out.is.null,quota_emails_opt_out.eq.false')
-      .lt('last_active', upper)
-      .gte('last_active', lower)
-      .limit(50);
-
-    if (error) {
-      console.error(`[lifecycle] win-back-urval ${type} misslyckades:`, error.message);
-      continue;
-    }
-
-    for (const profile of data ?? []) {
-      // Skickas i morgondagens körning, samma morgonrytm som resten.
-      await scheduleEmail(admin, profile.id, type, sendAfterStockholm(1));
-      counts[type] += 1;
-    }
-  }
-
-  console.log(`[lifecycle] win-back schemalagt: 14d=${counts.winback_14} 30d=${counts.winback_30}`);
-  return counts;
-}
-
-/**
- * Veckosammanfattningen (plan avsnitt 8, våg 1 punkt 11).
- *
- * Urvalet körs söndag morgon och schemalägger mailet till samma dags körning
- * hos dem som faktiskt har ansökningar igång. Tre spärrar, i den ordning de
- * kostar minst att kontrollera:
- *
- *   1. weekly_digest_opt_out: den egna avregistreringen, som bara stänger
- *      det här mailet och lämnar kvotpåminnelserna orörda.
- *   2. quota_emails_opt_out: den globala avregistreringen. Runnern fångar den
- *      också, men då har vi redan skrivit en rad i onödan.
- *   3. Fyra veckor utan inloggning: den som slutat komma tillbaka ska inte få
- *      ett veckobrev i all evighet. Win-back-spåret äger det fallet i stället.
- *
- * Veckosuffixet i email_type (weekly_digest_2026w37) gör unique-indexet på
- * (user_id, email_type) till dubblettspärr: samma vecka går aldrig två gånger,
- * nästa vecka släpps igenom.
- */
-export async function scheduleWeeklyDigests(
-  adminClient?: AnySupabase,
-  now: Date = new Date()
-): Promise<{ scheduled: number; skipped: number }> {
-  const admin = (adminClient ?? getSupabaseAdmin()) as AnySupabase;
-  const result = { scheduled: 0, skipped: 0 };
-
-  const emailType = `${WEEKLY_DIGEST_TYPE}_${isoWeekKey(now)}`;
-  const inactiveCutoff = new Date(now.getTime() - DIGEST_INACTIVE_DAYS * 24 * 60 * 60 * 1000).toISOString();
-
-  // Bara konton med minst en ansökan är intressanta. Vi läser distinkta
-  // user_id ur job_applications i stället för att gå igenom alla profiler.
-  const { data: appRows, error: appError } = await (admin as any)
-    .from('job_applications')
-    .select('user_id')
-    .limit(5000);
-
-  if (appError) {
-    console.error('[weekly_digest] kunde inte läsa ansökningar:', appError.message);
-    return result;
-  }
-
-  const userIds = Array.from(new Set((appRows ?? []).map((row: any) => row.user_id as string)));
-  if (userIds.length === 0) return result;
-
-  const { data: profileRows, error: profileError } = await (admin as any)
-    .from('profiles')
-    .select('id, email, last_active, quota_emails_opt_out, weekly_digest_opt_out')
-    .in('id', userIds);
-
-  if (profileError) {
-    console.error('[weekly_digest] kunde inte läsa profiler:', profileError.message);
-    return result;
-  }
-
-  for (const profile of profileRows ?? []) {
-    if (!profile.email) { result.skipped += 1; continue; }
-    if (profile.weekly_digest_opt_out === true) { result.skipped += 1; continue; }
-    if (profile.quota_emails_opt_out === true) { result.skipped += 1; continue; }
-    // Saknad last_active räknas som inaktiv: vi vet inte att hon är kvar.
-    if (!profile.last_active || profile.last_active < inactiveCutoff) {
-      result.skipped += 1;
-      continue;
-    }
-
-    // Skickas i samma morgonkörning. shouldSend avgör sedan om veckan har
-    // något att berätta, så vi aldrig skickar ett brev om ingenting.
-    await scheduleEmail(admin, profile.id, emailType, now);
-    result.scheduled += 1;
-  }
-
-  console.log(`[weekly_digest] ${emailType}: schemalagt=${result.scheduled} hoppade=${result.skipped}`);
-  return result;
-}
-
-/** Högst så här många Kom igång-mejl per person, någonsin. */
-export const MAX_KOMIGANG = 2;
-/** Minsta antal dygn mellan ett Kom igång-mejl och det förra mejlet från oss. */
-export const KOMIGANG_VILA_DAGAR = 7;
-
-/**
- * Vilka som inte ska få Kom igång i dag. Mejlet gick tidigare varje morgon
- * tills uppgiften var gjord: 568 mejl till 22 personer på 90 dagar, samma
- * ämne upp till 30 dagar i rad (mätt 2026-12-30). Null när läsningen
- * misslyckas: då skickas inget, hellre ett mejl för lite än ett för mycket.
- */
-async function lasKomigangVila(admin: AnySupabase, userIds: string[], now: Date): Promise<Set<string> | null> {
-  const vila = new Set<string>();
-  if (userIds.length === 0) return vila;
-  // Sju dygn minus en timme: morgonkörningen startar inte på exakt samma sekund.
-  const grans = new Date(now.getTime() - KOMIGANG_VILA_DAGAR * 86400000 + 3600000).toISOString();
-  const [tidigare, nyligen] = await Promise.all([
-    (admin as any)
-      .from('email_log')
-      .select('user_id')
-      .in('user_id', userIds)
-      .like('email_type', `${KOMIGANG_TYPE}_%`)
-      .order('sent_at', { ascending: false })
-      .limit(1000),
-    (admin as any).from('email_log').select('user_id').in('user_id', userIds).gte('sent_at', grans).limit(1000),
-  ]);
-  if (tidigare.error || nyligen.error) {
-    console.error('[komigang] kunde inte läsa mejlloggen:', (tidigare.error ?? nyligen.error).message);
-    return null;
-  }
-  const antal = new Map<string, number>();
-  for (const r of tidigare.data ?? []) antal.set(r.user_id, (antal.get(r.user_id) ?? 0) + 1);
-  for (const [id, n] of antal) if (n >= MAX_KOMIGANG) vila.add(id);
-  for (const r of nyligen.data ?? []) vila.add(r.user_id);
-  return vila;
-}
-
-/**
- * Hjälpredans mejl (docs/design/spec-onboarding-2026-09-22.html, sektion 6).
- *
- * Körs varje morgon och schemalägger till samma körning:
- *
- *   paket_fornyas_<datum>  när nästa dragning ligger inom 36 timmar
- *   komigang_<datum>       annars, om nästa föreslagna bricka, högst två per person
- *                          och aldrig inom sju dygn från ett annat mejl
- *
- * Bara till den som betalar (aktiv prenumeration med scope). Köpdagen
- * hoppas över: köparen såg just välkomstskärmen, och samma förslag i
- * mejlen samma kväll vore en upprepning. Mallens shouldSend räknar om
- * läget vid sändning, så den som provat allt får inget förrän dagen före
- * förnyelsen. Datumsuffixet gör unique-indexet till dubblettspärr per dag.
- */
-export async function scheduleKomIgangMejl(
+export async function scheduleFickDuJobbet(
   adminClient?: AnySupabase,
   now: Date = new Date(),
-  /** Får ett träningsmejl i dag (scheduleTraningsmejl): ingen komigang samma dag. */
   hoppaOver: Iterable<string> = []
-): Promise<{ komigang: number; fornyas: number; skipped: number }> {
+): Promise<number> {
   const admin = (adminClient ?? getSupabaseAdmin()) as AnySupabase;
-  const result = { komigang: 0, fornyas: 0, skipped: 0 };
-  const traningIdag = new Set(hoppaOver);
-
-  const datum = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockholm' }).format(now);
-
-  const { data: rows, error } = await (admin as any)
+  const hoppa = new Set(hoppaOver);
+  const sedan = (d: number) => new Date(now.getTime() - d * 86400000).toISOString();
+  const { data, error } = await (admin as any)
     .from('profiles')
-    .select('id, email, premium_scope, premium_until, current_period_end, subscription_status, price_id, cancel_at_period_end, quota_emails_opt_out')
+    .select('id, last_active, subscription_status, premium_until, erbjudanden_mejl')
+    .not('email', 'is', null)
+    .or('quota_emails_opt_out.is.null,quota_emails_opt_out.eq.false')
+    .lt('last_active', sedan(BORTA_DAGAR))
+    .gte('last_active', sedan(BORTA_DAGAR + 7))
+    .limit(500);
+  if (error) throw error;
+  const undantag = await hamtaUndantag(admin);
+  const kandidater = ((data ?? []) as LifecycleProfile[]).filter((p) => !hoppa.has(p.id) && !undantag.har(p.id) && villHaTips(p));
+  if (kandidater.length === 0) return 0;
+
+  const ids = kandidater.map((p) => p.id);
+  const [historik, fragade] = await Promise.all([
+    lasMejlhistorik(admin, ids, now),
+    (admin as any).from('email_log').select('user_id').in('user_id', ids).like('email_type', `${WINBACK_30_TYPE}%`).limit(1000),
+  ]);
+  if (fragade.error) throw fragade.error;
+  const redan = new Set((fragade.data ?? []).map((r: { user_id: string }) => r.user_id));
+
+  let antal = 0;
+  for (const p of kandidater) {
+    if (redan.has(p.id) || sparrBesked(WINBACK_30_TYPE, historik.get(p.id) ?? [], p.last_active, now) !== 'ok') continue;
+    await scheduleEmail(admin, p.id, `${WINBACK_30_TYPE}_${dagSthlm(now)}`, now);
+    antal += 1;
+  }
+  console.log(`[lifecycle] Fick du jobbet: ${antal} schemalagda`);
+  return antal;
+}
+
+/**
+ * Beskedet tre dagar före dragningen. AVSTÄNGT (FORE_DRAGNINGEN_PA, ägarens
+ * beslut 2026-12-30). Gör ingenting, inte ens en läsning, medan det är av.
+ */
+export async function scheduleForeDragningen(adminClient?: AnySupabase, now: Date = new Date()): Promise<number> {
+  if (!FORE_DRAGNINGEN_PA) return 0;
+  const admin = (adminClient ?? getSupabaseAdmin()) as AnySupabase;
+  const { data, error } = await (admin as any)
+    .from('profiles')
+    .select('id, premium_scope, premium_until, current_period_end, subscription_status, price_id, cancel_at_period_end')
     .in('subscription_status', ['active', 'trialing'])
     .not('email', 'is', null)
+    .gt('current_period_end', new Date(now.getTime() + 2 * 86400000).toISOString())
+    .lte('current_period_end', new Date(now.getTime() + 3 * 86400000).toISOString())
     .limit(1000);
-
-  if (error) {
-    console.error('[komigang] kunde inte läsa betalande profiler:', error.message);
-    return result;
-  }
-
-  const vila = await lasKomigangVila(admin, (rows ?? []).map((r: { id: string }) => r.id), now);
-
-  for (const profile of rows ?? []) {
-    const scope = profile.premium_scope === 'cv' || profile.premium_scope === 'tester' ? profile.premium_scope : 'allt';
-    const premiumUntil = profile.premium_until ? new Date(profile.premium_until) : null;
-    const planKey = harPaket(scope, premiumUntil, now, {
-      priceId: profile.price_id ?? null,
-      status: profile.subscription_status ?? null,
+  if (error) throw error;
+  let antal = 0;
+  for (const p of data ?? []) {
+    // Ett uppsagt paket förnyas inte.
+    if (p.cancel_at_period_end === true) continue;
+    const scope = p.premium_scope === 'cv' || p.premium_scope === 'tester' ? p.premium_scope : 'allt';
+    const planKey = harPaket(scope, p.premium_until ? new Date(p.premium_until) : null, now, {
+      priceId: p.price_id ?? null,
+      status: p.subscription_status ?? null,
     });
-    const fornyas = profile.current_period_end ? new Date(profile.current_period_end) : premiumUntil;
-    const timmarKvar = fornyas ? (fornyas.getTime() - now.getTime()) / 3600000 : null;
-
-    // Ett uppsagt paket förnyas inte, så det får ingen påminnelse om det.
-    // Hjälpredans dagliga mejl fortsätter perioden ut: hon har betalat för den.
-    if (timmarKvar !== null && timmarKvar > 0 && timmarKvar <= 36 && profile.cancel_at_period_end !== true) {
-      // Perioden började en periodlängd före nästa dragning, räknat som
-      // Stripe räknar: samma datum förra månaden, inte trettio dagar bakåt.
-      const periodStart = fornyas ? foregaendeDragning(planKey ?? 'all_week', fornyas).toISOString() : null;
-      await scheduleEmail(admin, profile.id, `${PAKET_FORNYAS_TYPE}_${datum}`, now, { scope, planKey, periodStart });
-      result.fornyas += 1;
-      continue;
-    }
-
-    // Avregistrerade får förnyelsebeskedet (transaktionellt, beslut-mejl-och-radering 1a) men inget Kom igång-mejl.
-    if (profile.quota_emails_opt_out === true) { result.skipped += 1; continue; }
-
-    // Köpdagen: veckopaketens period började för mindre än 20 timmar sedan.
-    if (planKey && PLAN_BY_KEY[planKey].length === 'vecka' && fornyas) {
-      const start = fornyas.getTime() - 7 * 86400000;
-      if (now.getTime() - start < 20 * 3600000) { result.skipped += 1; continue; }
-    }
-
-    // Ett mejl om dagen: träningsmejlet går före hjälpredans bricka.
-    if (traningIdag.has(profile.id)) { result.skipped += 1; continue; }
-
-    if (vila === null || vila.has(profile.id)) { result.skipped += 1; continue; }
-
-    await scheduleEmail(admin, profile.id, `${KOMIGANG_TYPE}_${datum}`, now, { scope, planKey });
-    result.komigang += 1;
+    await scheduleEmail(admin, p.id, `${FORE_DRAGNINGEN_TYPE}_${dagSthlm(now)}`, now, { planKey });
+    antal += 1;
   }
-
-  console.log(`[komigang] schemalagt: komigang=${result.komigang} fornyas=${result.fornyas} skipped=${result.skipped}`);
-  return result;
+  return antal;
 }
 
 /**
  * Träningsmejlen (riktlinjer tester v2, "Ägarbeslut 2026-10-11 kväll").
  *
- * Körs i morgonslotten FÖRE scheduleKomIgangMejl och schemalägger till samma
+ * Körs i morgonslotten före veckomejlen och schemalägger till samma
  * körning (send_after = now). Tidpunkten på dagen (07:00, 11:30 eller 18:00
  * för passet, 08:00 dagen före provet) sätter mallen som skickaVid, och
  * runnern lämnar den till Resend som scheduledAt. Urvalet (valjTraningsmejl i
@@ -568,15 +422,14 @@ export async function scheduleKomIgangMejl(
  * aldrig fler än två totalt.
  *
  * anvandare är de som fick en rad i dag: skicka dem som hoppaOver till
- * scheduleKomIgangMejl, så att ingen får två mejl samma morgon. Paketets
- * förnyelsemejl (transaktionellt) påverkas inte.
+ * scheduleVeckomejl, så att ingen får två mejl samma morgon.
  */
 export async function scheduleTraningsmejl(
   adminClient?: AnySupabase,
   now: Date = new Date()
-): Promise<{ pass_dag2: number; dagen_fore_provet: number; vecka_utan_datum: number; anvandare: string[] }> {
+): Promise<{ pass_dag2: number; dagen_fore_provet: number; anvandare: string[] }> {
   const admin = (adminClient ?? getSupabaseAdmin()) as AnySupabase;
-  const result = { pass_dag2: 0, dagen_fore_provet: 0, vecka_utan_datum: 0, anvandare: [] as string[] };
+  const result = { pass_dag2: 0, dagen_fore_provet: 0, anvandare: [] as string[] };
 
   let urval: Awaited<ReturnType<typeof valjTraningsmejl>>;
   try {
@@ -593,7 +446,7 @@ export async function scheduleTraningsmejl(
   }
 
   console.log(
-    `[traningsmejl] schemalagt: pass_dag2=${result.pass_dag2} dagen_fore_provet=${result.dagen_fore_provet} vecka_utan_datum=${result.vecka_utan_datum}`
+    `[traningsmejl] schemalagt: pass_dag2=${result.pass_dag2} dagen_fore_provet=${result.dagen_fore_provet}`
   );
   return result;
 }
