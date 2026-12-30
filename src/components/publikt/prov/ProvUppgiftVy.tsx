@@ -37,7 +37,8 @@ export default function ProvUppgiftVy({
 }) {
   const Uppgift = post.ritare.Uppgift
   const kompakt = rubrik === 'p'
-  const UL = kompakt ? post.ritare.underlag : undefined
+  // Utan nyckel har uppgiften inget eget underlag (deduktiva brädet har villkoren i uppgiften).
+  const UL = kompakt && post.ritare.underlag?.nyckel(post.u) != null ? post.ritare.underlag : undefined
   return (
     <RubrikTaggProvider value={rubrik}>
       <div className="flex flex-col gap-3" data-prov-uppgift={post.ritare.kind}>

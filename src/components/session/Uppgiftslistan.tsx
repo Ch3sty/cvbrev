@@ -186,7 +186,7 @@ export default function Uppgiftslistan<U extends RamUppgift>(p: UppgiftslistanPr
     const panelId = `${id}-p${i}`
     const Uppgift = ritare.Uppgift
     const forklaringUtfall: Utfall = post.valt == null ? (p.lage === 'trana' ? 'vet_inte' : 'obesvarad') : post.facit.correct ? 'ratt' : 'fel'
-    const UL = ritare.underlag
+    const UL = ritare.underlag?.nyckel(post.u) != null ? ritare.underlag : undefined
     const forklaringen = oppen ? (
       <Forklaringen
         utfall={forklaringUtfall}

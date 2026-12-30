@@ -159,7 +159,7 @@ export default function OppetFacitKort({
   const ritare = post.ritare
   if (!ritare) return null
   const Uppgift = ritare.Uppgift
-  const UL = ritare.underlag
+  const UL = ritare.underlag?.nyckel(post.u) != null ? ritare.underlag : undefined
   const ratt = post.facit.correct
   const utfall = post.valt == null ? 'obesvarad' : ratt ? 'ratt' : 'fel'
   const tva = !ritare.forklaringIUppgift && Boolean((post.facit.regel || (ritare.kind === 'matris' && post.facit.detalj)) && post.facit.misstag)

@@ -25,7 +25,7 @@ vi.mock('@/lib/analytics/events', () => ({ capture: (...a: unknown[]) => capture
 import ArtikelProv from '../ArtikelProv'
 import { artikelSeedMatris, questionsForToken, toPublicQuestion } from '@/lib/tests/anon-session'
 import { BANK_VERSION } from '@/lib/logicTestV7/selectQuestions.v7'
-import { artikelSeed, publikUppgift, underlagFor, valjProv } from '@/lib/tests/prov-typer.server'
+import { artikelSeed, artikelUppgift, publikUppgift, underlagFor, valjProv } from '@/lib/tests/prov-typer.server'
 import { PROV_TYPER, provAntal, type NyProvTyp, type ProvTyp } from '@/lib/tests/prov-typer'
 import { lasProvkallaKlient } from '@/lib/analytics/provkalla'
 
@@ -140,6 +140,16 @@ describe('artiklarna med provet', () => {
       const mdx = fs.readFileSync(path.join(process.cwd(), 'content/artiklar', `${slug}.mdx`), 'utf8')
       expect(mdx, slug).toMatch(new RegExp(`<ArtikelProv[^>]*typ="${typ}"`))
     }
+  })
+})
+
+describe.each(['deduktivt-induktivt-test', 'shl-test'])('deduktiva uppgiften i rutan, %s', (slug) => {
+  it('villkoren står en gång, inte även i det äldre villkorskortet', () => {
+    const villkor = (artikelUppgift('deduktiv', slug)!.uppgift.data as { villkor: string[] }).villkor
+    const el = document.createElement('div')
+    el.innerHTML = renderToStaticMarkup(<ArtikelProv typ="deduktiv" slug={slug} />)
+    expect(villkor.length).toBeGreaterThan(1)
+    for (const v of villkor) expect((el.textContent ?? '').split(v).length - 1, v).toBe(1)
   })
 })
 
