@@ -204,7 +204,7 @@ export function matFigur(fig: SpatialFigur, skala: number, var_: string): string
   if (fig.kind === 'kropp') {
     const kant = G.kropp.kant * skala;
     if (kant < g5.minRutaPx) fel.push(`${var_}: kubkanten är ${kant.toFixed(1)} px, minst ${g5.minRutaPx}`);
-    const pil = t.filter((x) => x.startsWith('<line') && attr(x, 'stroke') === G.farger.ink);
+    const pil = t.filter((x) => x.startsWith('<line') && attr(x, 'stroke') === G.farger.pil);
     if (pil.length !== 1) fel.push(`${var_}: pilen saknas`);
     const snitt = t.filter((x) => x.startsWith('<line') && attr(x, 'stroke') === G.farger.koppar);
     if ((fig.snitt === undefined) !== (snitt.length === 0)) fel.push(`${var_}: snittlinjen ${fig.snitt === undefined ? 'ritas utan snitt' : 'saknas'}`);

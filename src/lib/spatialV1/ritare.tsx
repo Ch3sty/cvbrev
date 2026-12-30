@@ -495,8 +495,9 @@ const Kropp: React.FC<{ fig: KroppFigur }> = ({ fig }) => {
           {y.snitt ? <line x1={y.snitt[0][0]} y1={y.snitt[0][1]} x2={y.snitt[1][0]} y2={y.snitt[1][1]} stroke={F.koppar} strokeWidth={K.snitt.sw} strokeDasharray={K.snitt.streck} strokeLinecap="round" /> : null}
         </React.Fragment>
       ))}
-      <line x1={a[0]} y1={a[1]} x2={r2(bas[0] + u[0])} y2={r2(bas[1] + u[1])} stroke={F.ink} strokeWidth={P.sw} strokeLinecap="round" />
-      <path d={bana(huvud)} fill={F.ink} stroke={F.ink} strokeWidth={G.kontur.tunn} strokeLinejoin="round" />
+      {/* Blickpilen i orange: i bläck försvann den på provets mörka bräde (ägaren 2026-12-30). */}
+      <line x1={a[0]} y1={a[1]} x2={r2(bas[0] + u[0])} y2={r2(bas[1] + u[1])} stroke={F.pil} strokeWidth={P.sw} strokeLinecap="round" />
+      <path d={bana(huvud)} fill={F.pil} stroke={F.pil} strokeWidth={G.kontur.tunn} strokeLinejoin="round" />
     </>
   );
 };
