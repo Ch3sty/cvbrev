@@ -21,6 +21,7 @@ import { useRubrikTagg } from '@/components/tests/RubrikTagg'
  */
 
 import type { ReactNode } from 'react'
+import { ORD_FRAGA, ORD_NAMN, OrdLosning, arOrd5, type OrdTyp5 } from '@/components/session/typer/Ord5'
 import { SpatialSvg } from '@/lib/spatialV1/ritare'
 import { LosningBild, SekvensBild } from '@/lib/spatialV1/VikPapper'
 import { TarningGenomgang, arTarning, startPar, tarningPar } from '@/lib/spatialV1/TarningVy'
@@ -398,9 +399,13 @@ export function SpatialGenomgangVy({ g, valt }: { g: GenomgangSpatial; valt: num
 /** Uppgiften som ordförrådets motor visar (ordforradV1 VisadOrd). */
 export interface OrdUppgiftData {
   id: string
-  typ: 'synonym' | 'antonym'
+  typ: 'synonym' | 'antonym' | 'ordmening' | 'ordpar'
   ord: string
   options: string[]
+  /** Ord i mening: meningen med ___. */
+  mening?: string
+  /** Ordpar: de tre ord som visas. */
+  par?: [string, string, string]
 }
 /** Genomgången (ordforradV1 GenomgangOrd). */
 export interface OrdGenomgangData extends OrdUppgiftData {
@@ -412,7 +417,7 @@ export interface OrdGenomgangData extends OrdUppgiftData {
 }
 
 /** Etiketten byter färg och tecken mellan synonym och motsatsord (skissens beslut 7). */
-function OrdEtikett({ typ }: { typ: 'synonym' | 'antonym' }) {
+function OrdEtikett({ typ }: { typ: OrdTyp5 }) {
   const syn = typ === 'synonym'
   return (
     <p className={`inline-flex items-center gap-1.5 text-ey uppercase ${syn ? 'text-ton-ink' : 'text-[color:var(--motsats)]'}`} data-ord-typ={typ}>
@@ -464,6 +469,18 @@ export function OrdUppgift({ u, valt, ratt = null, onValj, disabled }: { u: OrdU
 }
 
 export function OrdGenomgangVy({ g, valt }: { g: OrdGenomgangData; valt: number | null }) {
+  if (arOrd5(g)) {
+    return (
+      <div className="flex flex-col gap-3" data-steg2-genomgang="ordforrad">
+        <p className="text-[15px] font-semibold leading-[22px] text-ink-1">
+          {ORD_NAMN[g.typ]}. {g.mening ? `”${g.mening.replace('___', '…')}” ` : ''}
+          {ORD_FRAGA[g.typ] || 'Vilket ord hör ihop på samma sätt?'} Rätt svar är {g.options[g.rattVisat]}.
+        </p>
+        <p className="text-[14px] leading-5 text-ink-2">Att välja bland: {g.options.join(', ')}.</p>
+        <OrdLosning data={g} valt={valt} />
+      </div>
+    )
+  }
   const misstag = valt !== null && valt !== g.rattVisat ? (g.arMotsats[valt] ? 'Det är motsatsen.' : g.misstag[valt] || null) : null
   return (
     <div className="flex flex-col gap-3" data-steg2-genomgang="ordforrad">

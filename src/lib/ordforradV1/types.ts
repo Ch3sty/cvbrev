@@ -9,7 +9,8 @@
 // =============================================================================
 
 export type OrdNiva = 'grund' | 'avancerad' | 'expert';
-export type OrdTyp = 'synonym' | 'antonym';
+/** Ord i mening och ordpar finns från bankversion 5. */
+export type OrdTyp = 'synonym' | 'antonym' | 'ordmening' | 'ordpar';
 
 /** Distraktorns typ, styr misstagstexten. Tom för facit. */
 export type OrdDistraktor = '' | 'samma_falt' | 'nara' | 'antonym' | 'synonym' | 'falsk_van' | 'annan';
@@ -50,14 +51,28 @@ export interface OrdFraga {
   facit_betyder_kalla?: 'belagg' | 'egen';
   /** En mening med uppslagsordet, till genomgången. */
   exempel: string;
-  kalla: OrdKalla;
+  kalla?: OrdKalla;
   /** SO:s popularitetstal för uppslagsordet (frekvensbandet). */
-  popularitet: number;
+  popularitet?: number;
   /** Granskningsfälten för OF2, OF3 och OF6. */
-  granskning: { of2_ordklass: string; of3_parvis: string; of6_stil: string; kandidat_fran: string };
+  granskning?: { of2_ordklass: string; of3_parvis: string; of6_stil: string; kandidat_fran: string };
   /** Bankversionen uppgiften kom med. Aktiv när den är <= ORD_VERSION (select.ts). */
   fran_version: number;
   pensionerad_fran?: number;
+  /** Bankversion 5: betydelsen av alla fem svar, minnesknepet och formernas egna fält. */
+  v5?: OrdV5;
+}
+
+export interface OrdV5 {
+  /** Uppslagsordets betydelse (ordpar: hur orden hör ihop, en mening per par). */
+  ordBetyder: string;
+  /** Betydelsen per alternativ, i bankens ordning. Tom när den saknas. */
+  betyder: string[];
+  minne: string;
+  /** Ord i mening: meningen med ___. */
+  mening: string | null;
+  /** Ordpar: a hör till b som c hör till svaret. */
+  par: [string, string, string] | null;
 }
 
 /** Uppgiften under testet: alternativen i visad ordning, utan facit. */
@@ -66,6 +81,10 @@ export interface VisadOrd {
   typ: OrdTyp;
   ord: string;
   options: string[];
+  /** Ord i mening: meningen med ___ (ordet självt skickas aldrig före svaret). */
+  mening?: string;
+  /** Ordpar: de tre ord som visas. */
+  par?: [string, string, string];
 }
 
 /** Uppgiften i genomgången. */
@@ -80,4 +99,6 @@ export interface GenomgangOrd extends VisadOrd {
   facit_betyder_kalla?: 'belagg' | 'egen';
   /** Ordparets verifiering (kalla.verifierad_mot), källraden när definitionen är citerad ur belägget. */
   kalla_namn?: string | null;
+  /** Bankversion 5: betydelserna i visad ordning. */
+  v5?: Pick<OrdV5, 'ordBetyder' | 'betyder' | 'minne'>;
 }

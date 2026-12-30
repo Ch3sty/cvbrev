@@ -139,6 +139,8 @@ const SPATIAL_OVA: Readonly<Record<string, string>> = {
 const ORDFORRAD: Readonly<Record<string, Rad>> = {
   synonym: { namn: 'Synonymer', ova: 'Öva på synonymer' },
   antonym: { namn: 'Motsatsord', ova: 'Öva på motsatsord' },
+  ordmening: { namn: 'Ord i mening', ova: 'Öva på ord i mening' },
+  ordpar: { namn: 'Ordpar', ova: 'Öva på ordpar' },
 };
 
 function tabell(namn: Readonly<Record<string, string>> | ReadonlyMap<string, string>, ova: Readonly<Record<string, string>>): Record<string, Rad> {

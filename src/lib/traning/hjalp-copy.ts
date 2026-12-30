@@ -164,7 +164,7 @@ export const HJALP_RUTOR: Record<HjalpId, HjalpRutaText> = {
     id: 'B14',
     grupp: 'B',
     rubrik: 'Ordförråd: vad är det?',
-    text: 'Du ser ett ord i versaler och väljer det ord som betyder ungefär detsamma, eller det som betyder motsatsen. Etiketten ovanför ordet säger vilket, så läs den varje gång. Tränar samma förmåga som synonymer och motsatsord i I-provet.',
+    text: 'Testet har fyra slags uppgifter. Synonym: välj ordet som betyder ungefär samma sak. Motsatsord: välj ordet som betyder tvärtom. Ord i mening: välj ordet som passar i den tomma rutan. Ordpar: två ord hör ihop på ett visst sätt, och du väljer ordet som hör ihop med det tredje på samma sätt. Etiketten ovanför uppgiften säger vilken det är, så läs den varje gång. Tränar samma förmåga som synonymer och motsatsord i I-provet.',
   },
 
   C1: {

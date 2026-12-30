@@ -49,3 +49,6 @@ export const STEG2_PASS_NAMN = {
   spatial: 'Träna spatial förmåga',
   ordforrad: 'Träna ordförråd',
 } as const;
+
+/** Ordförrådets fyra former i klartext. */
+export const ORD_TYP_NAMN: Readonly<Record<string, string>> = { synonym: 'Synonymer', antonym: 'Motsatsord', ordmening: 'Ord i mening', ordpar: 'Ordpar' };

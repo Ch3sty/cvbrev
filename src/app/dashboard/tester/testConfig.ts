@@ -329,11 +329,11 @@ export const TEST_CONFIGS: TestConfig[] = [
     'Speglingar som liknar vridningar, tre vikningar och tärningar som ska vridas i flera steg.',
   ]),
 
-  // Ordförråd (briefen avsnitt 4): 20 ord, tio synonymer och tio motsatsord,
+  // Ordförråd (briefen avsnitt 4): 20 uppgifter i fyra former (synonym, motsatsord, ord i mening, ordpar),
   // 8, 10 och 12 minuter.
-  ...steg2Nivaer('ordforrad', 'ordforrad', 'Ordförråd', 'Ett ord i versaler och fem alternativ: synonymer och motsatsord.', [
-    'Vanliga ord ur vardag och nyheter. Läs etiketten: synonym eller motsatsord.',
-    'Mindre vanliga och formella ord. Motsatsen kan stå bland synonymalternativen.',
+  ...steg2Nivaer('ordforrad', 'ordforrad', 'Ordförråd', 'Synonymer, motsatsord, ord i en mening och ordpar. Fem svar att välja bland.', [
+    'Vanliga ord ur vardag och nyheter. Läs etiketten: den säger vad du ska leta efter.',
+    'Mindre vanliga och formella ord. Ofta står ord med motsatt eller liknande betydelse bland svaren.',
     'Lågfrekventa ord, lånord och kanslispråk, med falska vänner bland alternativen.',
   ], 20, { grund: 8, avancerad: 10, expert: 12 }),
 

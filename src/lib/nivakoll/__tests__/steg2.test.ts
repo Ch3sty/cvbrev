@@ -82,12 +82,11 @@ describe('urvalet', () => {
     }
   })
 
-  it('ordförråd: synonymer och motsatsord om vartannat', () => {
+  it('ordförråd: en av varje form på varje nivå', () => {
     const m = motorFor('ordforrad')
     const { v } = uppgifter('ordforrad', 'ord')
     const typer = v.fragor.map((f) => m.gruppNyckel(f))
-    expect(typer.filter((t) => t === 'synonym').length).toBeGreaterThanOrEqual(6)
-    expect(typer.slice(0, 4)).toEqual(['synonym', 'antonym', 'synonym', 'antonym'])
+    for (const form of ['synonym', 'antonym', 'ordmening', 'ordpar']) expect(typer.filter((t) => t === form).length, form).toBe(3)
   })
 
   it('det hon haft inom 30 dagar väljs sist och markeras upprepat', () => {

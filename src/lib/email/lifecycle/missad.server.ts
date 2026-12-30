@@ -75,6 +75,8 @@ function forklara(kind: StartKind, id: string, valt: number): Missad | null {
     }
     case 'ordforrad': {
       const q = hittaOrd(id);
+      // Ord i mening och ordpar går inte att förklara på en rad: ta nästa miss i stället.
+      if (q?.typ === 'ordmening' || q?.typ === 'ordpar') return null;
       const b = med(q as unknown as Fraga | undefined, null);
       return b && q ? { ...b, ord: { ord: q.ord, ratt: String(q.options[q.correctAnswer]), motsats: q.typ !== 'synonym' } } : b;
     }

@@ -51,7 +51,7 @@ const GEMEN: Record<Steg2NivakollKind, string> = { talserie: 'talserier', spatia
 const INNEHALL: Record<Steg2NivakollKind, string> = {
   talserie: 'Tre talserier på varje nivå. Ibland saknas ett tal, ibland två.',
   spatial: 'Tre uppgifter på varje nivå: vriden figur, vikning och tärningar.',
-  ordforrad: 'Fyra ord på varje nivå, synonymer och motsatsord om vartannat.',
+  ordforrad: 'Fyra uppgifter på varje nivå: synonym, motsatsord, ord i mening och ordpar.',
 }
 
 export function lasSteg2Nivakoll(vy: NivakollVy): NivakollSession<Steg2U> {

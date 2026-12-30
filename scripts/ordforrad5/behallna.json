@@ -1,0 +1,8101 @@
+{
+ "antal": 184,
+ "fragor": [
+  {
+   "id": "of-g-s-03",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "modig",
+   "facitord": "tapper",
+   "betyder": "som vågar fast det är farligt",
+   "exempel": "Den modiga flickan hoppade i vattnet och räddade sin bror.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "stark",
+     "betyder": "som orkar lyfta tunga saker",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "tapper",
+     "betyder": "som vågar fast det är farligt",
+     "typ": "ratt"
+    },
+    {
+     "ord": "glad",
+     "betyder": "som känner sig på bra humör",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "orolig",
+     "betyder": "som är rädd att något ska hända",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "vaken",
+     "betyder": "som inte sover",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-g-s-17",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "rik",
+   "facitord": "förmögen",
+   "betyder": "som har mycket pengar",
+   "exempel": "Hon blev rik när hon sålde sitt företag.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "känd",
+     "betyder": "som många vet vem det är",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "stolt",
+     "betyder": "som är nöjd med sig själv",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "dålig",
+     "betyder": "som inte är bra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "personlig",
+     "betyder": "som hör till en viss person",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "förmögen",
+     "betyder": "som har mycket pengar",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-g-s-21",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "substantiv",
+   "ord": "samarbete",
+   "facitord": "samverkan",
+   "betyder": "att man gör något tillsammans",
+   "exempel": "Tack vare ett bra samarbete blev vi klara i tid.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "styrka",
+     "betyder": "att man har kraft i kroppen",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "kamrat",
+     "betyder": "person som man umgås med",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "hastighet",
+     "betyder": "hur fort något går",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "förening",
+     "betyder": "grupp med medlemmar som delar ett intresse",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "samverkan",
+     "betyder": "att man gör något tillsammans",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-g-s-22",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "orolig",
+   "facitord": "ängslig",
+   "betyder": "som är rädd att något ska hända",
+   "exempel": "Pappa blev orolig när ingen svarade i telefonen.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "aktuell",
+     "betyder": "som många pratar om just nu",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "trött",
+     "betyder": "som behöver vila",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "elak",
+     "betyder": "som vill såra andra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "arg",
+     "betyder": "som är sur på någon",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ängslig",
+     "betyder": "som är rädd att något ska hända",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-g-s-23",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "substantiv",
+   "ord": "syfte",
+   "facitord": "mål",
+   "betyder": "det man vill uppnå",
+   "exempel": "Syftet med mötet är att lära känna varandra.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "mål",
+     "betyder": "det man vill uppnå",
+     "typ": "ratt"
+    },
+    {
+     "ord": "del",
+     "betyder": "en bit av något större",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "vinst",
+     "betyder": "pengar som blir över när allt är betalt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "orsak",
+     "betyder": "det som gör att något händer",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "fiende",
+     "betyder": "person som vill skada en",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-g-s-24",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "märklig",
+   "facitord": "underlig",
+   "betyder": "som är konstig och svår att förstå",
+   "exempel": "Bilen gav ifrån sig ett märkligt ljud som ingen kände igen.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "okänd",
+     "betyder": "som ingen har hört talas om",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "underlig",
+     "betyder": "som är konstig och svår att förstå",
+     "typ": "ratt"
+    },
+    {
+     "ord": "dålig",
+     "betyder": "som inte är bra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "farlig",
+     "betyder": "som kan skada någon",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "noggrann",
+     "betyder": "som gör allting ordentligt",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-g-s-25",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "adverb",
+   "ord": "oftast",
+   "facitord": "vanligen",
+   "betyder": "för det mesta",
+   "exempel": "Jag tar oftast bussen, men ibland cyklar jag.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "möjligen",
+     "betyder": "kanske",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "gärna",
+     "betyder": "med glädje",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ibland",
+     "betyder": "då och då",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "alltid",
+     "betyder": "varje gång",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "vanligen",
+     "betyder": "för det mesta",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-g-s-27",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "hända",
+   "facitord": "ske",
+   "betyder": "inträffa eller äga rum",
+   "exempel": "Olyckan hände precis utanför vårt hus.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "le",
+     "betyder": "visa med munnen att man är glad",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ändra",
+     "betyder": "göra något på ett annat sätt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "börja",
+     "betyder": "sätta i gång med något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ske",
+     "betyder": "inträffa eller äga rum",
+     "typ": "ratt"
+    },
+    {
+     "ord": "stanna",
+     "betyder": "sluta röra sig",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-g-s-39",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "klok",
+   "facitord": "förståndig",
+   "betyder": "som tänker efter och väljer rätt",
+   "exempel": "Hon är klok och tänker alltid igenom sina beslut.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "förståndig",
+     "betyder": "som tänker efter och väljer rätt",
+     "typ": "ratt"
+    },
+    {
+     "ord": "modern",
+     "betyder": "som passar i vår tid",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "framgångsrik",
+     "betyder": "som har lyckats bra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "seriös",
+     "betyder": "som menar allvar",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "flitig",
+     "betyder": "som arbetar mycket och gärna",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-g-s-41",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "försöka",
+   "facitord": "pröva",
+   "betyder": "göra något för att se om det går",
+   "exempel": "Jag ska försöka laga cykeln själv.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "välja",
+     "betyder": "ta en sak bland flera",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "lyckas",
+     "betyder": "klara det man vill göra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "öva",
+     "betyder": "göra något många gånger för att bli bättre",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "pröva",
+     "betyder": "göra något för att se om det går",
+     "typ": "ratt"
+    },
+    {
+     "ord": "skynda",
+     "betyder": "göra något så fort man kan",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-g-s-43",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "laga",
+   "facitord": "reparera",
+   "betyder": "göra något trasigt helt igen",
+   "exempel": "Han lagade stolen som hade gått sönder.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "reparera",
+     "betyder": "göra något trasigt helt igen",
+     "typ": "ratt"
+    },
+    {
+     "ord": "tvätta",
+     "betyder": "göra något rent med vatten",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "bygga",
+     "betyder": "sätta ihop delar till något nytt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "betala",
+     "betyder": "ge pengar för något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "fortsätta",
+     "betyder": "inte sluta med något",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-g-s-44",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "substantiv",
+   "ord": "ilska",
+   "facitord": "vrede",
+   "betyder": "att man är mycket arg",
+   "exempel": "Han slog näven i bordet av ilska.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "skam",
+     "betyder": "att man skäms för något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "vrede",
+     "betyder": "att man är mycket arg",
+     "typ": "ratt"
+    },
+    {
+     "ord": "hån",
+     "betyder": "elaka ord som gör narr av någon",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "sorg",
+     "betyder": "att man är mycket ledsen",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "rädsla",
+     "betyder": "att man är skrämd av något",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-g-s-46",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "bestämma",
+   "facitord": "besluta",
+   "betyder": "välja vad som ska gälla",
+   "exempel": "Vi har bestämt att flytta till Malmö i sommar.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "tänka",
+     "betyder": "använda hjärnan",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "föreslå",
+     "betyder": "komma med en idé",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "besluta",
+     "betyder": "välja vad som ska gälla",
+     "typ": "ratt"
+    },
+    {
+     "ord": "betala",
+     "betyder": "ge pengar för något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "fråga",
+     "betyder": "be någon om ett svar",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-g-m-17",
+   "niva": "grund",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "skarp",
+   "facitord": "slö",
+   "betyder": "som skär lätt",
+   "exempel": "Kniven är så skarp att den går rakt genom brödet.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "sen",
+     "betyder": "som kommer efter utsatt tid",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "slö",
+     "betyder": "som skär dåligt",
+     "typ": "ratt"
+    },
+    {
+     "ord": "tung",
+     "betyder": "som väger mycket",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "vass",
+     "betyder": "som man lätt skär sig på",
+     "typ": "synonym"
+    },
+    {
+     "ord": "liten",
+     "betyder": "som inte är stor",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-g-m-18",
+   "niva": "grund",
+   "form": "motsats",
+   "ordklass": "verb",
+   "ord": "lasta",
+   "facitord": "lossa",
+   "betyder": "lägga upp varor på ett fordon",
+   "exempel": "De lastade möblerna på bilen och körde i väg.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "leta",
+     "betyder": "försöka hitta något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "packa",
+     "betyder": "lägga saker i en väska",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "lossa",
+     "betyder": "ta av varor från ett fordon",
+     "typ": "ratt"
+    },
+    {
+     "ord": "begripa",
+     "betyder": "förstå något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "bära",
+     "betyder": "hålla något och gå med det",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-g-m-19",
+   "niva": "grund",
+   "form": "motsats",
+   "ordklass": "substantiv",
+   "ord": "seger",
+   "facitord": "förlust",
+   "betyder": "att man vinner",
+   "exempel": "Laget jublade efter segern i finalen.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "match",
+     "betyder": "tävling mellan två lag eller spelare",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "historia",
+     "betyder": "det som har hänt förr i tiden",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "förlust",
+     "betyder": "att man blir slagen av någon annan",
+     "typ": "ratt"
+    },
+    {
+     "ord": "start",
+     "betyder": "när något börjar",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "vinst",
+     "betyder": "att man slår sina motståndare",
+     "typ": "synonym"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-g-m-27",
+   "niva": "grund",
+   "form": "motsats",
+   "ordklass": "verb",
+   "ord": "tillåta",
+   "facitord": "förbjuda",
+   "betyder": "låta någon göra något",
+   "exempel": "Mina föräldrar tillåter att jag är ute sent på helgen.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "förena",
+     "betyder": "föra ihop flera till en enhet",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "slösa",
+     "betyder": "göra av med för mycket",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "godkänna",
+     "betyder": "säga ja till något",
+     "typ": "synonym"
+    },
+    {
+     "ord": "förbjuda",
+     "betyder": "säga att något inte får göras",
+     "typ": "ratt"
+    },
+    {
+     "ord": "tveka",
+     "betyder": "vara osäker på vad man ska välja",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-g-m-28",
+   "niva": "grund",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "tät",
+   "facitord": "gles",
+   "betyder": "som har delarna nära varandra",
+   "exempel": "Skogen var så tät att vi knappt kom fram.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "tjock",
+     "betyder": "som inte är tunn",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "lång",
+     "betyder": "som mäter mycket från början till slut",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "trög",
+     "betyder": "som är svår att få att röra sig",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "öppen",
+     "betyder": "som inte är stängd",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "gles",
+     "betyder": "som har delarna långt från varandra",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-g-m-29",
+   "niva": "grund",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "sällsynt",
+   "facitord": "vanlig",
+   "betyder": "som man nästan aldrig ser",
+   "exempel": "Fågeln är så sällsynt att bara några få har sett den.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "vanlig",
+     "betyder": "som man ser ofta",
+     "typ": "ratt"
+    },
+    {
+     "ord": "unik",
+     "betyder": "som det bara finns en av",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "blyg",
+     "betyder": "som inte vågar prata med nya människor",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "hungrig",
+     "betyder": "som behöver äta",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "dyr",
+     "betyder": "som kostar mycket",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-g-m-30",
+   "niva": "grund",
+   "form": "motsats",
+   "ordklass": "verb",
+   "ord": "slösa",
+   "facitord": "spara",
+   "betyder": "göra av med för mycket",
+   "exempel": "Slösa inte vatten, stäng av kranen när du borstar tänderna.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "köpa",
+     "betyder": "skaffa något genom att betala",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "hindra",
+     "betyder": "göra så att något inte går",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "kasta",
+     "betyder": "slänga i väg något med handen",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "spara",
+     "betyder": "lägga undan något till senare",
+     "typ": "ratt"
+    },
+    {
+     "ord": "låna",
+     "betyder": "få använda något och sedan ge tillbaka",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-g-m-41",
+   "niva": "grund",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "lat",
+   "facitord": "flitig",
+   "betyder": "som inte vill arbeta",
+   "exempel": "Han är för lat för att diska efter sig.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "fräsch",
+     "betyder": "som känns ren och ny",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "full",
+     "betyder": "som inte rymmer mer",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "trasig",
+     "betyder": "som har gått sönder",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "flitig",
+     "betyder": "som arbetar mycket och gärna",
+     "typ": "ratt"
+    },
+    {
+     "ord": "lustig",
+     "betyder": "som får en att skratta",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-g-m-43",
+   "niva": "grund",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "privat",
+   "facitord": "offentlig",
+   "betyder": "som bara rör en själv",
+   "exempel": "Läs inte mina brev, de är privata.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "offentlig",
+     "betyder": "som är till för alla",
+     "typ": "ratt"
+    },
+    {
+     "ord": "strålande",
+     "betyder": "som är riktigt bra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "hemlig",
+     "betyder": "som nästan ingen får veta",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "rimlig",
+     "betyder": "som verkar lagom och förnuftig",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "modern",
+     "betyder": "som passar i vår tid",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-g-s-49",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "nöjd",
+   "facitord": "belåten",
+   "betyder": "som tycker att allt är bra",
+   "exempel": "Gästerna var nöjda med maten och ville gärna komma tillbaka.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "hungrig",
+     "betyder": "som behöver äta",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "sömnig",
+     "betyder": "som vill gå och lägga sig",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "nyfiken",
+     "betyder": "som gärna vill veta mer",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "envis",
+     "betyder": "som inte ger sig",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "belåten",
+     "betyder": "som tycker att allt är bra",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-g-s-50",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "riktig",
+   "facitord": "korrekt",
+   "betyder": "som stämmer och är utan fel",
+   "exempel": "Skriv ditt riktiga telefonnummer så att vi kan nå dig.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "tidig",
+     "betyder": "som kommer i början",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "korrekt",
+     "betyder": "som stämmer och är utan fel",
+     "typ": "ratt"
+    },
+    {
+     "ord": "vänlig",
+     "betyder": "som är snäll mot andra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "billig",
+     "betyder": "som inte kostar mycket",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "stilla",
+     "betyder": "som inte rör sig",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-g-s-51",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "enorm",
+   "facitord": "kolossal",
+   "betyder": "som är jättestor",
+   "exempel": "De bor i ett enormt hus med tjugo rum.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "kolossal",
+     "betyder": "som är jättestor",
+     "typ": "ratt"
+    },
+    {
+     "ord": "platt",
+     "betyder": "som är tunn och jämn",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "grov",
+     "betyder": "som är tjock och kraftig",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "trång",
+     "betyder": "som har för lite plats",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "rund",
+     "betyder": "som har samma form som en boll",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-g-s-53",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "tvätta",
+   "facitord": "rengöra",
+   "betyder": "göra något rent",
+   "exempel": "Jag måste tvätta bilen, den är full av lera.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "rengöra",
+     "betyder": "göra något rent",
+     "typ": "ratt"
+    },
+    {
+     "ord": "hänga",
+     "betyder": "sitta fast upptill och vara fri nedtill",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "stryka",
+     "betyder": "dra handen lätt över något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "sortera",
+     "betyder": "dela upp saker i grupper",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "vika",
+     "betyder": "lägga ihop papper eller tyg",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-g-s-54",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "adverb",
+   "ord": "ganska",
+   "facitord": "tämligen",
+   "betyder": "mer än lite men inte jättemycket",
+   "exempel": "Det är ganska kallt ute, så ta med en tröja.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "tyvärr",
+     "betyder": "vilket är synd",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "redan",
+     "betyder": "tidigare än man trodde",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "sällan",
+     "betyder": "nästan aldrig",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "tämligen",
+     "betyder": "mer än lite men inte jättemycket",
+     "typ": "ratt"
+    },
+    {
+     "ord": "alltid",
+     "betyder": "varje gång",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-g-s-55",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "substantiv",
+   "ord": "yrke",
+   "facitord": "profession",
+   "betyder": "arbete som man kan och lever på",
+   "exempel": "Hennes yrke är snickare och hon har jobbat i tio år.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "semester",
+     "betyder": "ledig tid med lön",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "kollega",
+     "betyder": "person som man jobbar ihop med",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "kunskap",
+     "betyder": "det man har lärt sig",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "utbildning",
+     "betyder": "studier som gör en redo för ett jobb",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "profession",
+     "betyder": "arbete som man kan och lever på",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-g-s-57",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "tillverka",
+   "facitord": "producera",
+   "betyder": "göra varor, ofta i en fabrik",
+   "exempel": "Företaget tillverkar stolar och bord av trä.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "reparera",
+     "betyder": "göra något trasigt helt igen",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "beställa",
+     "betyder": "be att få köpa något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "designa",
+     "betyder": "bestämma hur något ska se ut",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "planera",
+     "betyder": "tänka ut i förväg vad man ska göra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "producera",
+     "betyder": "göra varor, ofta i en fabrik",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-g-s-61",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "adverb",
+   "ord": "tyvärr",
+   "facitord": "dessvärre",
+   "betyder": "vilket är synd",
+   "exempel": "Tyvärr är biljetterna slut, så vi får stanna hemma.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "hittills",
+     "betyder": "fram till nu",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "snart",
+     "betyder": "om en liten stund",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "dessvärre",
+     "betyder": "vilket är synd",
+     "typ": "ratt"
+    },
+    {
+     "ord": "äntligen",
+     "betyder": "efter lång väntan",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "troligen",
+     "betyder": "med ganska stor säkerhet",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-g-s-62",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "lära",
+   "facitord": "undervisa",
+   "betyder": "hjälpa någon att kunna något nytt",
+   "exempel": "Min mormor lärde mig att sticka.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "rätta",
+     "betyder": "ändra det som är fel",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "planera",
+     "betyder": "tänka ut i förväg vad man ska göra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "undervisa",
+     "betyder": "hjälpa någon att kunna något nytt",
+     "typ": "ratt"
+    },
+    {
+     "ord": "beställa",
+     "betyder": "be att få köpa något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "skriva",
+     "betyder": "sätta ord på papper eller skärm",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-g-s-63",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "substantiv",
+   "ord": "hat",
+   "facitord": "avsky",
+   "betyder": "att man tycker mycket illa om något",
+   "exempel": "Hon kände hat mot mannen som hade förstört hennes liv.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "avund",
+     "betyder": "att man vill ha det andra har",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "tvivel",
+     "betyder": "att man inte riktigt tror på något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "avsky",
+     "betyder": "att man tycker mycket illa om något",
+     "typ": "ratt"
+    },
+    {
+     "ord": "hunger",
+     "betyder": "att man behöver äta",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "skuld",
+     "betyder": "pengar man måste betala tillbaka",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-g-s-64",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "grym",
+   "facitord": "brutal",
+   "betyder": "som är hård och gör andra illa",
+   "exempel": "Den grymma kungen lät fångarna svälta.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "klumpig",
+     "betyder": "som ofta snubblar och tappar saker",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "brutal",
+     "betyder": "som är hård och gör andra illa",
+     "typ": "ratt"
+    },
+    {
+     "ord": "envis",
+     "betyder": "som inte ger sig",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "nervös",
+     "betyder": "som är spänd och har svårt att slappna av",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ivrig",
+     "betyder": "som knappt kan vänta",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-g-s-65",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "substantiv",
+   "ord": "skräck",
+   "facitord": "fasa",
+   "betyder": "mycket stark rädsla",
+   "exempel": "Han skrek av skräck när golvet började skaka.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "skam",
+     "betyder": "att man skäms för något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "sorg",
+     "betyder": "att man är mycket ledsen",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "fasa",
+     "betyder": "mycket stark rädsla",
+     "typ": "ratt"
+    },
+    {
+     "ord": "längtan",
+     "betyder": "att man saknar eller önskar något mycket",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "tvivel",
+     "betyder": "att man inte riktigt tror på något",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-g-s-66",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "nyttig",
+   "facitord": "hälsosam",
+   "betyder": "som är bra för kroppen",
+   "exempel": "Det är nyttigt att äta grönsaker varje dag.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "mild",
+     "betyder": "som inte är stark i smaken",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "färsk",
+     "betyder": "som är nybakad eller nyplockad",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "enkel",
+     "betyder": "som inte är svår",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "salt",
+     "betyder": "som smakar som havsvatten",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "hälsosam",
+     "betyder": "som är bra för kroppen",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-g-s-67",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "vanlig",
+   "facitord": "alldaglig",
+   "betyder": "som inte är speciell på något sätt",
+   "exempel": "Det var en vanlig tisdag och inget särskilt hände.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "alldaglig",
+     "betyder": "som inte är speciell på något sätt",
+     "typ": "ratt"
+    },
+    {
+     "ord": "ärlig",
+     "betyder": "som talar sanning",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "frivillig",
+     "betyder": "som man själv väljer",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "bekväm",
+     "betyder": "som är skön att sitta eller ligga i",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ensidig",
+     "betyder": "som bara ser saken från ett håll",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-g-m-45",
+   "niva": "grund",
+   "form": "motsats",
+   "ordklass": "substantiv",
+   "ord": "mottagare",
+   "facitord": "avsändare",
+   "betyder": "person som får ett brev eller paket",
+   "exempel": "Skriv mottagarens namn och adress på paketet.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "frimärke",
+     "betyder": "liten lapp som visar att portot är betalt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "kuvert",
+     "betyder": "pappersfodral som man lägger brev i",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "adress",
+     "betyder": "gatan och orten där någon bor",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "brevbärare",
+     "betyder": "person som delar ut post",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "avsändare",
+     "betyder": "person som skickar ett brev eller paket",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-g-m-50",
+   "niva": "grund",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "trött",
+   "facitord": "pigg",
+   "betyder": "som behöver vila",
+   "exempel": "Jag var så trött att jag somnade på bussen.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "pigg",
+     "betyder": "som är vaken och full av energi",
+     "typ": "ratt"
+    },
+    {
+     "ord": "mätt",
+     "betyder": "som har ätit tillräckligt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "stel",
+     "betyder": "som är svår att böja",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "hes",
+     "betyder": "som har en skrovlig röst",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "sur",
+     "betyder": "som smakar som citron",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-g-s-76",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "rätta",
+   "facitord": "korrigera",
+   "betyder": "ändra det som är fel",
+   "exempel": "Jag rättade stavfelen innan jag skickade brevet.",
+   "minne": "",
+   "fran_version": 3,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "publicera",
+     "betyder": "ge ut så att alla kan läsa",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "servera",
+     "betyder": "ställa fram mat och dryck",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "sortera",
+     "betyder": "dela upp saker i grupper",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "korrigera",
+     "betyder": "ändra det som är fel",
+     "typ": "ratt"
+    },
+    {
+     "ord": "radera",
+     "betyder": "ta bort något helt",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-g-s-78",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "ordna",
+   "facitord": "arrangera",
+   "betyder": "se till att något blir av",
+   "exempel": "Min syster ordnar en överraskningsfest på lördag.",
+   "minne": "",
+   "fran_version": 3,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "registrera",
+     "betyder": "skriva in uppgifter i en lista",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "arrangera",
+     "betyder": "se till att något blir av",
+     "typ": "ratt"
+    },
+    {
+     "ord": "garantera",
+     "betyder": "lova något helt säkert",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "diskutera",
+     "betyder": "prata om något med andra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "investera",
+     "betyder": "satsa pengar för att få mer tillbaka",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-g-m-66",
+   "niva": "grund",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "ny",
+   "facitord": "begagnad",
+   "betyder": "som ingen har använt förut",
+   "exempel": "Skorna är nya, jag har aldrig haft dem på mig.",
+   "minne": "",
+   "fran_version": 3,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "begagnad",
+     "betyder": "som någon annan har använt förut",
+     "typ": "ratt"
+    },
+    {
+     "ord": "rymlig",
+     "betyder": "som det får plats mycket i",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "dyrbar",
+     "betyder": "som är värd mycket pengar",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "fyrkantig",
+     "betyder": "som har fyra hörn",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "färgglad",
+     "betyder": "som har många starka färger",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-g-m-71",
+   "niva": "grund",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "blank",
+   "facitord": "matt",
+   "betyder": "som glänser",
+   "exempel": "Han putsade skorna tills de var alldeles blanka.",
+   "minne": "",
+   "fran_version": 3,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "hal",
+     "betyder": "som är lätt att glida på",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "sned",
+     "betyder": "som lutar åt ett håll",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "platt",
+     "betyder": "som är tunn och jämn",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "matt",
+     "betyder": "som inte glänser",
+     "typ": "ratt"
+    },
+    {
+     "ord": "kantig",
+     "betyder": "som har skarpa hörn",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-g-s-89",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "adverb",
+   "ord": "igen",
+   "facitord": "åter",
+   "betyder": "en gång till",
+   "exempel": "Filmen var så bra att jag vill se den igen.",
+   "minne": "",
+   "fran_version": 4,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "bort",
+     "betyder": "i väg från en plats",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "hit",
+     "betyder": "till platsen där jag är",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "upp",
+     "betyder": "mot taket eller himlen",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "förbi",
+     "betyder": "fram till något och sedan vidare",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "åter",
+     "betyder": "en gång till",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-g-s-92",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "substantiv",
+   "ord": "betydelse",
+   "facitord": "innebörd",
+   "betyder": "det som ett ord vill säga",
+   "exempel": "Jag slog upp ordet för att förstå dess betydelse.",
+   "minne": "",
+   "fran_version": 4,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "böjning",
+     "betyder": "hur ett ord ändras, till exempel i plural",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "uttal",
+     "betyder": "hur ett ord låter",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "stavning",
+     "betyder": "vilka bokstäver ett ord skrivs med",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ursprung",
+     "betyder": "var något kommer ifrån",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "innebörd",
+     "betyder": "det som ett ord vill säga",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-g-s-97",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "substantiv",
+   "ord": "avstånd",
+   "facitord": "distans",
+   "betyder": "hur långt det är mellan två platser",
+   "exempel": "Avståndet mellan huset och skolan är två kilometer.",
+   "minne": "",
+   "fran_version": 4,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "distans",
+     "betyder": "hur långt det är mellan två platser",
+     "typ": "ratt"
+    },
+    {
+     "ord": "temperatur",
+     "betyder": "hur varmt eller kallt det är",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "vikt",
+     "betyder": "hur tungt något är",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "höjd",
+     "betyder": "hur långt upp något når",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "riktning",
+     "betyder": "åt vilket håll något går",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-g-s-99",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "substantiv",
+   "ord": "sjukdom",
+   "facitord": "åkomma",
+   "betyder": "något i kroppen som gör att man mår dåligt",
+   "exempel": "Barnet hade en smittsam sjukdom och fick stanna hemma.",
+   "minne": "",
+   "fran_version": 4,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "åkomma",
+     "betyder": "något i kroppen som gör att man mår dåligt",
+     "typ": "ratt"
+    },
+    {
+     "ord": "behandling",
+     "betyder": "vård som ska göra en frisk",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "remiss",
+     "betyder": "läkares begäran om vård hos någon annan",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "medicin",
+     "betyder": "tabletter eller annat som gör en frisk",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "recept",
+     "betyder": "läkares lapp för att hämta ut tabletter",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-g-s-100",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "substantiv",
+   "ord": "verktyg",
+   "facitord": "redskap",
+   "betyder": "sak man arbetar med, till exempel hammare",
+   "exempel": "Hammaren är det verktyg jag använder mest.",
+   "minne": "",
+   "fran_version": 4,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "kvitto",
+     "betyder": "papper som visar vad man har betalat",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ritning",
+     "betyder": "bild som visar hur något ska byggas",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "redskap",
+     "betyder": "sak man arbetar med, till exempel hammare",
+     "typ": "ratt"
+    },
+    {
+     "ord": "reservdel",
+     "betyder": "ny bit som ersätter en trasig",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "garanti",
+     "betyder": "löfte om att en vara ska fungera",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-g-s-103",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "förvåna",
+   "facitord": "överraska",
+   "betyder": "göra något som någon inte väntat sig",
+   "exempel": "Det förvånade mig att butiken var stängd mitt på dagen.",
+   "minne": "",
+   "fran_version": 4,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "överraska",
+     "betyder": "göra något som någon inte väntat sig",
+     "typ": "ratt"
+    },
+    {
+     "ord": "övertala",
+     "betyder": "få någon att gå med på något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "inspirera",
+     "betyder": "ge någon lust att skapa något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "uttrycka",
+     "betyder": "visa med ord vad man känner",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "irritera",
+     "betyder": "göra någon lite arg",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-g-s-104",
+   "niva": "grund",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "hemsk",
+   "facitord": "förfärlig",
+   "betyder": "som är mycket obehaglig och skrämmande",
+   "exempel": "Jag hade en hemsk mardröm och vågade inte somna om.",
+   "minne": "",
+   "fran_version": 4,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "tålmodig",
+     "betyder": "som kan vänta länge",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "färgglad",
+     "betyder": "som har många starka färger",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ordentlig",
+     "betyder": "som håller ordning på allt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "förfärlig",
+     "betyder": "som är mycket obehaglig och skrämmande",
+     "typ": "ratt"
+    },
+    {
+     "ord": "praktisk",
+     "betyder": "som är lätt att använda",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-g-m-84",
+   "niva": "grund",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "len",
+   "facitord": "sträv",
+   "betyder": "som är mjuk och slät",
+   "exempel": "Bebisens kind var alldeles len.",
+   "minne": "",
+   "fran_version": 4,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "sträv",
+     "betyder": "som känns skrovlig mot handen",
+     "typ": "ratt"
+    },
+    {
+     "ord": "fuktig",
+     "betyder": "som är lite blöt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "tunn",
+     "betyder": "som inte är tjock",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "prickig",
+     "betyder": "som har små runda fläckar",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "randig",
+     "betyder": "som har långa streck",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-g-m-85",
+   "niva": "grund",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "vass",
+   "facitord": "trubbig",
+   "betyder": "som skär eller sticker lätt",
+   "exempel": "Akta dig, saxen är vass.",
+   "minne": "",
+   "fran_version": 4,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "blank",
+     "betyder": "som glänser",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "dyrbar",
+     "betyder": "som är värd mycket pengar",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "rostig",
+     "betyder": "som har blivit brun och skrovlig av fukt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "trubbig",
+     "betyder": "som inte har någon skarp spets",
+     "typ": "ratt"
+    },
+    {
+     "ord": "böjd",
+     "betyder": "som inte är rak",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-g-m-86",
+   "niva": "grund",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "spänd",
+   "facitord": "slak",
+   "betyder": "som är hårt sträckt",
+   "exempel": "Repet var så spänt att det nästan gick av.",
+   "minne": "",
+   "fran_version": 4,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "tunn",
+     "betyder": "som inte är tjock",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "hal",
+     "betyder": "som är lätt att glida på",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "rutig",
+     "betyder": "som har mönster av små fyrkanter",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "blå",
+     "betyder": "som har samma färg som himlen",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "slak",
+     "betyder": "som hänger löst",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-a-s-02",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "generös",
+   "facitord": "givmild",
+   "betyder": "som gärna ger till andra",
+   "exempel": "Min generösa moster bjuder alltid hela släkten på middag.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "givmild",
+     "betyder": "som gärna ger till andra",
+     "typ": "ratt"
+    },
+    {
+     "ord": "förstående",
+     "betyder": "som sätter sig in i hur andra känner",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "vänlig",
+     "betyder": "som är snäll mot andra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "rik",
+     "betyder": "som har mycket pengar",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "snål",
+     "betyder": "som inte vill ge bort något",
+     "typ": "motsats"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-a-s-04",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "obetydlig",
+   "facitord": "bagatellartad",
+   "betyder": "som knappt spelar någon roll",
+   "exempel": "Skillnaden i pris var obetydlig, bara några ören.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "restriktiv",
+     "betyder": "som bara tillåter lite",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "alldaglig",
+     "betyder": "som är helt vanlig",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "sanningsenlig",
+     "betyder": "som stämmer med det som har hänt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "väsentlig",
+     "betyder": "som är mycket viktig",
+     "typ": "motsats"
+    },
+    {
+     "ord": "bagatellartad",
+     "betyder": "som knappt spelar någon roll",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-a-s-06",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "påskynda",
+   "facitord": "accelerera",
+   "betyder": "få något att gå fortare",
+   "exempel": "Vi tog in extra personal för att påskynda bygget.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "underlätta",
+     "betyder": "göra något enklare för någon",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "fördröja",
+     "betyder": "få något att ta längre tid",
+     "typ": "motsats"
+    },
+    {
+     "ord": "starta",
+     "betyder": "få något att börja",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "accelerera",
+     "betyder": "få något att gå fortare",
+     "typ": "ratt"
+    },
+    {
+     "ord": "förlora",
+     "betyder": "bli av med något",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-a-s-07",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "bifalla",
+   "facitord": "godkänna",
+   "betyder": "säga ja till något",
+   "exempel": "Kommunen biföll vår ansökan, så nu får vi bygga.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "godkänna",
+     "betyder": "säga ja till något",
+     "typ": "ratt"
+    },
+    {
+     "ord": "vänta",
+     "betyder": "stanna kvar tills något händer",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "nedvärdera",
+     "betyder": "tala om något som mindre bra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "avslå",
+     "betyder": "säga nej till en ansökan",
+     "typ": "motsats"
+    },
+    {
+     "ord": "sprida",
+     "betyder": "se till att något når många",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-a-s-14",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "opartisk",
+   "facitord": "neutral",
+   "betyder": "som inte håller på någon sida",
+   "exempel": "Domaren var opartisk och behandlade båda lagen lika.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "neutral",
+     "betyder": "som inte håller på någon sida",
+     "typ": "ratt"
+    },
+    {
+     "ord": "tyst",
+     "betyder": "som inte låter",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "formell",
+     "betyder": "som följer strikta regler för stil",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "vedervärdig",
+     "betyder": "som är riktigt äcklig",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "lugn",
+     "betyder": "som inte är stressad",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-a-s-15",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "varsam",
+   "facitord": "försiktig",
+   "betyder": "som är noga med att inget skadas",
+   "exempel": "Var varsam med glasen, de går lätt sönder.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "hänsynslös",
+     "betyder": "som struntar i hur andra drabbas",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "försiktig",
+     "betyder": "som är noga med att inget skadas",
+     "typ": "ratt"
+    },
+    {
+     "ord": "skicklig",
+     "betyder": "som är mycket duktig",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "vedertagen",
+     "betyder": "som de flesta tycker är rätt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "långsam",
+     "betyder": "som går i låg fart",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-a-s-16",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "vederlägga",
+   "facitord": "motbevisa",
+   "betyder": "visa att något inte stämmer",
+   "exempel": "Hon kunde vederlägga påståendet med hjälp av gamla kvitton.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "bekräfta",
+     "betyder": "säga att något stämmer",
+     "typ": "motsats"
+    },
+    {
+     "ord": "motbevisa",
+     "betyder": "visa att något inte stämmer",
+     "typ": "ratt"
+    },
+    {
+     "ord": "kritisera",
+     "betyder": "säga vad man tycker är dåligt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "diskutera",
+     "betyder": "prata om något med andra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "förklara",
+     "betyder": "få någon att förstå något",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-a-s-17",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "substantiv",
+   "ord": "villfarelse",
+   "facitord": "missuppfattning",
+   "betyder": "att man tror något som är fel",
+   "exempel": "Han levde i villfarelsen att alla tåg var gratis.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "konstruktion",
+     "betyder": "hur något är byggt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "misslyckande",
+     "betyder": "att det inte gick som man ville",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "hemlighetsmakeri",
+     "betyder": "att man döljer saker för andra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "missuppfattning",
+     "betyder": "att man tror något som är fel",
+     "typ": "ratt"
+    },
+    {
+     "ord": "anställning",
+     "betyder": "att man har ett jobb med lön",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-a-s-18",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "förhala",
+   "facitord": "fördröja",
+   "betyder": "få något att ta längre tid",
+   "exempel": "Han förhalade mötet genom att ställa onödiga frågor.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "planera",
+     "betyder": "tänka ut i förväg vad man ska göra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "fördröja",
+     "betyder": "få något att ta längre tid",
+     "typ": "ratt"
+    },
+    {
+     "ord": "bevisa",
+     "betyder": "visa att något är sant",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "påskynda",
+     "betyder": "få något att gå fortare",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "stoppa",
+     "betyder": "få något att sluta helt",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-a-s-22",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "yppa",
+   "facitord": "avslöja",
+   "betyder": "berätta något hemligt",
+   "exempel": "Hon yppade aldrig för någon vad hon hade sett.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "tala",
+     "betyder": "säga något med rösten",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "dölja",
+     "betyder": "gömma något för andra",
+     "typ": "motsats"
+    },
+    {
+     "ord": "viska",
+     "betyder": "prata mycket tyst",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "avslöja",
+     "betyder": "berätta något hemligt",
+     "typ": "ratt"
+    },
+    {
+     "ord": "förbjuda",
+     "betyder": "säga att något inte får göras",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-a-s-27",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "vedervärdig",
+   "facitord": "avskyvärd",
+   "betyder": "som är riktigt äcklig",
+   "exempel": "Den gamla fisken hade en vedervärdig lukt.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "historisk",
+     "betyder": "som hör till äldre tider",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "avskyvärd",
+     "betyder": "som är riktigt äcklig",
+     "typ": "ratt"
+    },
+    {
+     "ord": "underbar",
+     "betyder": "som är helt fantastisk",
+     "typ": "motsats"
+    },
+    {
+     "ord": "farlig",
+     "betyder": "som kan skada någon",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "tråkig",
+     "betyder": "som inte är rolig",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-a-s-28",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "yppig",
+   "facitord": "frodig",
+   "betyder": "som växer mycket och tätt",
+   "exempel": "De yppiga buskarna täckte hela husväggen.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "grön",
+     "betyder": "som har samma färg som gräs",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "karg",
+     "betyder": "som är kal, där nästan inget växer",
+     "typ": "motsats"
+    },
+    {
+     "ord": "stabil",
+     "betyder": "som står stadigt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "frodig",
+     "betyder": "som växer mycket och tätt",
+     "typ": "ratt"
+    },
+    {
+     "ord": "skön",
+     "betyder": "som är vacker eller behaglig",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-a-s-30",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "obefogad",
+   "facitord": "grundlös",
+   "betyder": "som det inte finns några skäl till",
+   "exempel": "Hans oro var obefogad, för allt gick bra.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "grundlös",
+     "betyder": "som det inte finns några skäl till",
+     "typ": "ratt"
+    },
+    {
+     "ord": "godtycklig",
+     "betyder": "som följer någons infall, inte regler",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "liten",
+     "betyder": "som inte är stor",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "givande",
+     "betyder": "som man får ut mycket av",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "snäv",
+     "betyder": "som sitter för hårt åt",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-a-s-31",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "förebåda",
+   "facitord": "varsla",
+   "betyder": "vara tecken på något som ska hända",
+   "exempel": "De svarta molnen förebådade en storm.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "tala",
+     "betyder": "säga något med rösten",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "dölja",
+     "betyder": "gömma något för andra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "varsla",
+     "betyder": "vara tecken på något som ska hända",
+     "typ": "ratt"
+    },
+    {
+     "ord": "visa",
+     "betyder": "låta någon se något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "förneka",
+     "betyder": "säga att något inte är sant",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-a-s-32",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "vederhäftig",
+   "facitord": "pålitlig",
+   "betyder": "som man kan lita på",
+   "exempel": "Läkaren är vederhäftig och säger bara det hon vet säkert.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "känd",
+     "betyder": "som många vet vem det är",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "nådig",
+     "betyder": "som är snäll och förlåter andra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "osäker",
+     "betyder": "som man inte vet hur det går med",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "pålitlig",
+     "betyder": "som man kan lita på",
+     "typ": "ratt"
+    },
+    {
+     "ord": "intressant",
+     "betyder": "som man vill veta mer om",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-a-s-33",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "avfärda",
+   "facitord": "avvisa",
+   "betyder": "säga nej till något direkt",
+   "exempel": "Hon avfärdade idén utan att ens tänka på saken.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "förändra",
+     "betyder": "göra något annorlunda",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "godkänna",
+     "betyder": "säga ja till något",
+     "typ": "motsats"
+    },
+    {
+     "ord": "stärka",
+     "betyder": "ge något mer kraft",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "krossa",
+     "betyder": "slå sönder något i små bitar",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "avvisa",
+     "betyder": "säga nej till något direkt",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-a-s-38",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "förutsäga",
+   "facitord": "prognostisera",
+   "betyder": "säga i förväg hur något blir",
+   "exempel": "Ingen kunde förutsäga att det skulle snöa i maj.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "omplacera",
+     "betyder": "flytta någon till en annan plats",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "förvränga",
+     "betyder": "återge något så att det blir fel",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "prognostisera",
+     "betyder": "säga i förväg hur något blir",
+     "typ": "ratt"
+    },
+    {
+     "ord": "accelerera",
+     "betyder": "få något att gå fortare",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "hemlighålla",
+     "betyder": "inte berätta något för andra",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-a-s-42",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "uppsåtlig",
+   "facitord": "avsiktlig",
+   "betyder": "som någon gör med flit",
+   "exempel": "Skadan var uppsåtlig, han slog sönder rutan med vilje.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "oväntad",
+     "betyder": "som ingen hade räknat med",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "straffbar",
+     "betyder": "som man kan få böter eller fängelse för",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "avsiktlig",
+     "betyder": "som någon gör med flit",
+     "typ": "ratt"
+    },
+    {
+     "ord": "ofrivillig",
+     "betyder": "som man gör utan att vilja",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "plötslig",
+     "betyder": "som händer snabbt utan förvarning",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-a-s-43",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "frikostig",
+   "facitord": "generös",
+   "betyder": "som gärna ger till andra",
+   "exempel": "Farfar är frikostig och ger ofta barnbarnen fina presenter.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "intelligent",
+     "betyder": "som är smart",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "generös",
+     "betyder": "som gärna ger till andra",
+     "typ": "ratt"
+    },
+    {
+     "ord": "historisk",
+     "betyder": "som hör till äldre tider",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "slösaktig",
+     "betyder": "som gör av med pengar i onödan",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "snål",
+     "betyder": "som inte vill ge bort något",
+     "typ": "motsats"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-a-s-44",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "tillförlitlig",
+   "facitord": "pålitlig",
+   "betyder": "som man kan lita på",
+   "exempel": "Den gamla bilen är tillförlitlig och startar varje morgon.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "pålitlig",
+     "betyder": "som man kan lita på",
+     "typ": "ratt"
+    },
+    {
+     "ord": "erfaren",
+     "betyder": "som har gjort något länge och kan det",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "osäker",
+     "betyder": "som man inte vet hur det går med",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "fräck",
+     "betyder": "som beter sig utan respekt för andra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "personlig",
+     "betyder": "som hör till en viss person",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-a-s-46",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "substantiv",
+   "ord": "konsekvens",
+   "facitord": "följd",
+   "betyder": "det som händer på grund av något",
+   "exempel": "En konsekvens av snöovädret var att alla tåg ställdes in.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "beslut",
+     "betyder": "det man har bestämt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "åtgärd",
+     "betyder": "något man gör för att lösa ett problem",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "risk",
+     "betyder": "att något dåligt kan hända",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "följd",
+     "betyder": "det som händer på grund av något",
+     "typ": "ratt"
+    },
+    {
+     "ord": "närhet",
+     "betyder": "att något inte är långt borta",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-a-s-47",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "tvetydig",
+   "facitord": "dubbeltydig",
+   "betyder": "som kan förstås på två sätt",
+   "exempel": "Svaret var tvetydigt, det kunde betyda både ja och nej.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "vedertagen",
+     "betyder": "som de flesta tycker är rätt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "invecklad",
+     "betyder": "som är krånglig med många delar",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "avsiktlig",
+     "betyder": "som någon gör med flit",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ansvarsfull",
+     "betyder": "som tar hand om sina uppgifter väl",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "dubbeltydig",
+     "betyder": "som kan förstås på två sätt",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-a-s-48",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "avsevärd",
+   "facitord": "betydande",
+   "betyder": "som är ganska stor",
+   "exempel": "Vi sparade en avsevärd summa, nästan halva hyran.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "betydande",
+     "betyder": "som är ganska stor",
+     "typ": "ratt"
+    },
+    {
+     "ord": "onödig",
+     "betyder": "som inte behövs",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "tillåtande",
+     "betyder": "som låter andra göra som de vill",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "oväntad",
+     "betyder": "som ingen hade räknat med",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "tillfällig",
+     "betyder": "som bara varar en kort tid",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-a-s-49",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "befogad",
+   "facitord": "berättigad",
+   "betyder": "som det finns goda skäl till",
+   "exempel": "Hennes ilska var befogad, för de hade ljugit för henne.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "kortfattad",
+     "betyder": "som sägs med få ord",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "berättigad",
+     "betyder": "som det finns goda skäl till",
+     "typ": "ratt"
+    },
+    {
+     "ord": "enskild",
+     "betyder": "som gäller en enda person eller sak",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "neutral",
+     "betyder": "som inte håller på någon sida",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "officiell",
+     "betyder": "som kommer från en myndighet",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-a-s-50",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "reducera",
+   "facitord": "minska",
+   "betyder": "göra något mindre",
+   "exempel": "Butiken reducerade priset från hundra till femtio kronor.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "förändra",
+     "betyder": "göra något annorlunda",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "rulla",
+     "betyder": "röra sig framåt genom att snurra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "öka",
+     "betyder": "göra något större",
+     "typ": "motsats"
+    },
+    {
+     "ord": "minska",
+     "betyder": "göra något mindre",
+     "typ": "ratt"
+    },
+    {
+     "ord": "fördela",
+     "betyder": "ge en bit till var och en",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-a-s-51",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "negligera",
+   "facitord": "ignorera",
+   "betyder": "inte bry sig om något",
+   "exempel": "Han negligerade varningen och gick ut på den tunna isen.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "uppmärksamma",
+     "betyder": "lägga märke till något",
+     "typ": "motsats"
+    },
+    {
+     "ord": "ignorera",
+     "betyder": "inte bry sig om något",
+     "typ": "ratt"
+    },
+    {
+     "ord": "avvisa",
+     "betyder": "säga nej till något direkt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "kritisera",
+     "betyder": "säga vad man tycker är dåligt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "glömma",
+     "betyder": "inte komma ihåg något",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-a-s-52",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "precisera",
+   "facitord": "specificera",
+   "betyder": "beskriva något mer noggrant",
+   "exempel": "Hon sa \"snart\", men preciserade sedan tiden till klockan tre.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "motivera",
+     "betyder": "berätta varför man tycker något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "förenkla",
+     "betyder": "göra något mindre krångligt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "bekräfta",
+     "betyder": "säga att något stämmer",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "specificera",
+     "betyder": "beskriva något mer noggrant",
+     "typ": "ratt"
+    },
+    {
+     "ord": "intensifiera",
+     "betyder": "göra något starkare och kraftigare",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-a-s-55",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "metodisk",
+   "facitord": "systematisk",
+   "betyder": "som gör saker i en bestämd ordning",
+   "exempel": "Hon var metodisk och gick igenom rummen ett efter ett.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "systematisk",
+     "betyder": "som gör saker i en bestämd ordning",
+     "typ": "ratt"
+    },
+    {
+     "ord": "praktisk",
+     "betyder": "som är lätt att använda",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "teoretisk",
+     "betyder": "som handlar om tankar, inte om handling",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "slarvig",
+     "betyder": "som inte är noga",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "otillräcklig",
+     "betyder": "som inte räcker till",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-a-m-01",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "komplex",
+   "facitord": "enkel",
+   "betyder": "som har många delar och är krånglig",
+   "exempel": "Reglerna är så komplexa att få förstår dem.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "snäv",
+     "betyder": "som sitter för hårt åt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "enkel",
+     "betyder": "som är lätt att förstå",
+     "typ": "ratt"
+    },
+    {
+     "ord": "oklar",
+     "betyder": "som inte syns eller förstås tydligt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "svår",
+     "betyder": "som kräver mycket av en",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "sned",
+     "betyder": "som lutar åt ett håll",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-a-m-02",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "verb",
+   "ord": "bevilja",
+   "facitord": "avslå",
+   "betyder": "säga ja till en ansökan",
+   "exempel": "Banken beviljade lånet, så nu kan vi köpa huset.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "söka",
+     "betyder": "leta efter något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ge",
+     "betyder": "låta någon få något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "undvika",
+     "betyder": "hålla sig borta från något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "byta",
+     "betyder": "ta en sak i stället för en annan",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "avslå",
+     "betyder": "säga nej till en ansökan",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-a-m-15",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "upprymd",
+   "facitord": "nedstämd",
+   "betyder": "som är glad och uppspelt",
+   "exempel": "Hon var så upprymd efter konserten att hon inte kunde sova.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "spretig",
+     "betyder": "som pekar åt alla håll",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "entusiastisk",
+     "betyder": "som tycker att något är jättekul",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "pigg",
+     "betyder": "som är vaken och full av energi",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "eftertänksam",
+     "betyder": "som funderar noga innan beslut",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "nedstämd",
+     "betyder": "som är ledsen och saknar hopp",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-a-m-24",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "sporadisk",
+   "facitord": "regelbunden",
+   "betyder": "som bara händer då och då",
+   "exempel": "Vi har sporadisk kontakt och hörs kanske två gånger om året.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "alldaglig",
+     "betyder": "som är helt vanlig",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "oregelbunden",
+     "betyder": "som händer med olika långa mellanrum",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "kortvarig",
+     "betyder": "som snart är över",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "regelbunden",
+     "betyder": "som händer med lika långa mellanrum",
+     "typ": "ratt"
+    },
+    {
+     "ord": "misstänkt",
+     "betyder": "som man tror har gjort något fel",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-a-m-28",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "frivillig",
+   "facitord": "obligatorisk",
+   "betyder": "som man själv väljer",
+   "exempel": "Det är frivilligt att följa med, du får stanna hemma.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "framgångsrik",
+     "betyder": "som har lyckats bra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "offentlig",
+     "betyder": "som är till för alla",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "fördelaktig",
+     "betyder": "som man tjänar på",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "obligatorisk",
+     "betyder": "som man måste göra",
+     "typ": "ratt"
+    },
+    {
+     "ord": "berättigad",
+     "betyder": "som har rätt till något",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-a-m-35",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "verb",
+   "ord": "anställa",
+   "facitord": "avskeda",
+   "betyder": "ge någon ett jobb",
+   "exempel": "Caféet anställde två ungdomar inför sommaren.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "precisera",
+     "betyder": "beskriva något mer noggrant",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "tveka",
+     "betyder": "vara osäker på vad man ska välja",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "utbilda",
+     "betyder": "lära någon ett yrke",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "omplacera",
+     "betyder": "flytta någon till en annan plats",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "avskeda",
+     "betyder": "säga att någon måste sluta sitt jobb",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-a-m-37",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "sparsam",
+   "facitord": "slösaktig",
+   "betyder": "som inte gör av med pengar i onödan",
+   "exempel": "Han är sparsam och lagar strumporna i stället för att köpa nya.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "slösaktig",
+     "betyder": "som gör av med för mycket pengar",
+     "typ": "ratt"
+    },
+    {
+     "ord": "nådig",
+     "betyder": "som är snäll och förlåter andra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ekonomisk",
+     "betyder": "som är billig i längden",
+     "typ": "synonym"
+    },
+    {
+     "ord": "flitig",
+     "betyder": "som arbetar mycket och gärna",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "omväxlande",
+     "betyder": "som hela tiden bjuder på något nytt",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-a-m-42",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "monoton",
+   "facitord": "omväxlande",
+   "betyder": "som är likadan hela tiden",
+   "exempel": "Hans monotona röst gjorde att alla nästan somnade.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "utåtriktad",
+     "betyder": "som gärna träffar och pratar med folk",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "krävande",
+     "betyder": "som tar mycket tid och kraft",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "omväxlande",
+     "betyder": "som hela tiden bjuder på något nytt",
+     "typ": "ratt"
+    },
+    {
+     "ord": "stressig",
+     "betyder": "som ger en för mycket att göra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "oskyldig",
+     "betyder": "som inte har gjort något fel",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-a-m-44",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "detaljerad",
+   "facitord": "översiktlig",
+   "betyder": "som tar med alla små delar",
+   "exempel": "Han gav en detaljerad beskrivning av tjuven, till och med skosnörena.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "teknisk",
+     "betyder": "som handlar om maskiner och hur de fungerar",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "kraftfull",
+     "betyder": "som är mycket stark",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "översiktlig",
+     "betyder": "som bara tar upp det viktigaste",
+     "typ": "ratt"
+    },
+    {
+     "ord": "omfattande",
+     "betyder": "som är stor och täcker mycket",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "okontrollerad",
+     "betyder": "som ingen styr eller har koll på",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-a-s-56",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "ihärdig",
+   "facitord": "uthållig",
+   "betyder": "som orkar länge och inte ger upp",
+   "exempel": "Efter ihärdigt letande hittade hon till slut ringen.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "ödmjuk",
+     "betyder": "som inte skryter om sig själv",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "uthållig",
+     "betyder": "som orkar länge och inte ger upp",
+     "typ": "ratt"
+    },
+    {
+     "ord": "lojal",
+     "betyder": "som är trogen sina vänner",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "pratsam",
+     "betyder": "som gärna säger mycket",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "nyfiken",
+     "betyder": "som gärna vill veta mer",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-a-s-57",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "förbrylla",
+   "facitord": "förvirra",
+   "betyder": "göra så att någon inte förstår",
+   "exempel": "Det konstiga svaret förbryllade henne, hon fattade ingenting.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "övertyga",
+     "betyder": "få någon att tro på något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "irritera",
+     "betyder": "göra någon lite arg",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "uppmuntra",
+     "betyder": "peppa någon att fortsätta",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "förvirra",
+     "betyder": "göra så att någon inte förstår",
+     "typ": "ratt"
+    },
+    {
+     "ord": "imponera",
+     "betyder": "få andra att tycka att man är duktig",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-a-s-58",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "erfordra",
+   "facitord": "kräva",
+   "betyder": "behöva något för att det ska gå",
+   "exempel": "Resan erfordrar ett giltigt pass, annars kommer du inte in.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "beräkna",
+     "betyder": "räkna ut något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "kräva",
+     "betyder": "behöva något för att det ska gå",
+     "typ": "ratt"
+    },
+    {
+     "ord": "erbjuda",
+     "betyder": "fråga om någon vill ha något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "leverera",
+     "betyder": "lämna varor till den som köpt dem",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "tillåta",
+     "betyder": "låta någon göra något",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-a-s-59",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "förolämpa",
+   "facitord": "kränka",
+   "betyder": "säga något elakt som sårar någon",
+   "exempel": "Hon förolämpade sin kollega genom att kalla honom dum.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "avbryta",
+     "betyder": "få något att sluta",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "kränka",
+     "betyder": "säga något elakt som sårar någon",
+     "typ": "ratt"
+    },
+    {
+     "ord": "smickra",
+     "betyder": "ge någon överdrivet beröm",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "övertala",
+     "betyder": "få någon att gå med på något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "förvåna",
+     "betyder": "göra någon överraskad",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-a-s-61",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "iaktta",
+   "facitord": "observera",
+   "betyder": "titta noga på något",
+   "exempel": "Från fönstret kunde vi iaktta fåglarna vid matbordet.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "analysera",
+     "betyder": "undersöka något del för del",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "informera",
+     "betyder": "berätta fakta för någon",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "presentera",
+     "betyder": "visa upp något för andra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "observera",
+     "betyder": "titta noga på något",
+     "typ": "ratt"
+    },
+    {
+     "ord": "kommentera",
+     "betyder": "säga vad man tycker om något",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-a-s-63",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "betona",
+   "facitord": "framhäva",
+   "betyder": "visa tydligt att något är viktigt",
+   "exempel": "Läraren betonade flera gånger att vi måste komma i tid.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "nedtona",
+     "betyder": "få något att verka mindre viktigt",
+     "typ": "motsats"
+    },
+    {
+     "ord": "antyda",
+     "betyder": "säga något utan att säga det rakt ut",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "upprepa",
+     "betyder": "säga eller göra samma sak igen",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "förklara",
+     "betyder": "göra så att någon förstår",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "framhäva",
+     "betyder": "visa tydligt att något är viktigt",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-a-s-64",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "nyckfull",
+   "facitord": "oberäknelig",
+   "betyder": "som ändrar sig när man minst anar det",
+   "exempel": "Chefen är nyckfull, glad ena stunden och arg nästa.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "pratsam",
+     "betyder": "som gärna snackar mycket",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "oberäknelig",
+     "betyder": "som ändrar sig när man minst anar det",
+     "typ": "ratt"
+    },
+    {
+     "ord": "förutsägbar",
+     "betyder": "som man lätt kan räkna ut i förväg",
+     "typ": "motsats"
+    },
+    {
+     "ord": "beskedlig",
+     "betyder": "som är snäll och inte bråkar",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "tålmodig",
+     "betyder": "som kan vänta utan att bli irriterad",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-a-s-66",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "medge",
+   "facitord": "erkänna",
+   "betyder": "gå med på att något är sant",
+   "exempel": "Till slut medgav han att det var han som glömt nyckeln.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "upprepa",
+     "betyder": "säga eller göra samma sak igen",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "antyda",
+     "betyder": "säga något utan att säga det rakt ut",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "erkänna",
+     "betyder": "gå med på att något är sant",
+     "typ": "ratt"
+    },
+    {
+     "ord": "garantera",
+     "betyder": "lova säkert att något blir av",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "påstå",
+     "betyder": "säga att något är på ett visst sätt",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-a-s-70",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "förespråka",
+   "facitord": "förorda",
+   "betyder": "säga att något är bra och bör väljas",
+   "exempel": "Läkaren förespråkar promenader som hjälp mot stress.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "undersöka",
+     "betyder": "ta reda på fakta om något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "förorda",
+     "betyder": "säga att något är bra och bör väljas",
+     "typ": "ratt"
+    },
+    {
+     "ord": "beskriva",
+     "betyder": "berätta hur något är",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "analysera",
+     "betyder": "undersöka något del för del",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "förkasta",
+     "betyder": "säga helt nej till något",
+     "typ": "motsats"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-a-s-72",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "substantiv",
+   "ord": "förtroende",
+   "facitord": "tillit",
+   "betyder": "känslan att man kan lita på någon",
+   "exempel": "Jag har stort förtroende för min tandläkare.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "ansvar",
+     "betyder": "skyldighet att se till att något blir gjort",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "omsorg",
+     "betyder": "att man tar väl hand om någon",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "tillit",
+     "betyder": "känslan att man kan lita på någon",
+     "typ": "ratt"
+    },
+    {
+     "ord": "lojalitet",
+     "betyder": "att man är trogen mot någon",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "beundran",
+     "betyder": "känslan att någon är väldigt duktig",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-a-s-74",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "arrogant",
+   "facitord": "högdragen",
+   "betyder": "som tror sig vara bättre än andra",
+   "exempel": "Han var arrogant och lyssnade aldrig på sina kollegor.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "nervös",
+     "betyder": "som är orolig och spänd",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "barnslig",
+     "betyder": "som beter sig omoget",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "punktlig",
+     "betyder": "som alltid kommer i tid",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "högdragen",
+     "betyder": "som tror sig vara bättre än andra",
+     "typ": "ratt"
+    },
+    {
+     "ord": "omtyckt",
+     "betyder": "som många gillar",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-a-m-48",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "spontan",
+   "facitord": "genomtänkt",
+   "betyder": "som görs direkt utan planering",
+   "exempel": "Vi gjorde en spontan utflykt när solen plötsligt tittade fram.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "engagerad",
+     "betyder": "som bryr sig mycket och gärna hjälper till",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "omtyckt",
+     "betyder": "som många gillar",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "kreativ",
+     "betyder": "som har lätt att hitta på nya saker",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "genomtänkt",
+     "betyder": "som någon har planerat noga",
+     "typ": "ratt"
+    },
+    {
+     "ord": "impulsiv",
+     "betyder": "som handlar direkt utan att fundera",
+     "typ": "synonym"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-a-m-50",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "verb",
+   "ord": "fälla",
+   "facitord": "frikänna",
+   "betyder": "döma någon som skyldig till ett brott",
+   "exempel": "Domstolen fällde mannen för stölden och gav honom fängelse.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "häkta",
+     "betyder": "hålla någon inlåst i väntan på rättegång",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "överklaga",
+     "betyder": "be en högre domstol pröva domen igen",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "frikänna",
+     "betyder": "besluta i domstol att någon är oskyldig",
+     "typ": "ratt"
+    },
+    {
+     "ord": "utreda",
+     "betyder": "ta reda på vad som har hänt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "åtala",
+     "betyder": "ställa någon inför rätta för ett brott",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-a-m-51",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "urban",
+   "facitord": "lantlig",
+   "betyder": "som hör till staden",
+   "exempel": "Hon gillar det urbana livet med caféer, trafik och höga hus.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "kommunal",
+     "betyder": "som sköts av kommunen",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "lantlig",
+     "betyder": "som hör till livet på landet",
+     "typ": "ratt"
+    },
+    {
+     "ord": "nordlig",
+     "betyder": "som ligger i norr",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ekonomisk",
+     "betyder": "som handlar om pengar",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "industriell",
+     "betyder": "som har med fabriker att göra",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-a-m-54",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "substantiv",
+   "ord": "beröm",
+   "facitord": "kritik",
+   "betyder": "ord som säger att något är bra",
+   "exempel": "Kocken fick mycket beröm för den goda maten.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "belöning",
+     "betyder": "något man får för att man varit duktig",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "lovord",
+     "betyder": "fina ord om det någon har gjort",
+     "typ": "synonym"
+    },
+    {
+     "ord": "ansvar",
+     "betyder": "skyldighet att se till att något blir gjort",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "respekt",
+     "betyder": "att man tar någon på allvar",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "kritik",
+     "betyder": "ord som säger att något är dåligt",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-a-m-57",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "substantiv",
+   "ord": "efterfrågan",
+   "facitord": "utbud",
+   "betyder": "hur mycket folk vill köpa",
+   "exempel": "När det blev varmt ökade efterfrågan på glass.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "ränta",
+     "betyder": "det man betalar för att låna pengar",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "budget",
+     "betyder": "plan för hur pengarna ska räcka",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "utbud",
+     "betyder": "allt som finns att köpa",
+     "typ": "ratt"
+    },
+    {
+     "ord": "export",
+     "betyder": "försäljning av varor till andra länder",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "vinst",
+     "betyder": "pengar som blir över när allt är betalt",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-a-m-58",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "ytlig",
+   "facitord": "djup",
+   "betyder": "som bara tar med det enklaste",
+   "exempel": "Artikeln var så ytlig att jag inte lärde mig något nytt.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "blek",
+     "betyder": "som har svag färg",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "vass",
+     "betyder": "som lätt skär eller sticker",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "kall",
+     "betyder": "som har låg temperatur",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "hal",
+     "betyder": "som man lätt glider på",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "djup",
+     "betyder": "som går till botten med något",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-a-m-59",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "akut",
+   "facitord": "kronisk",
+   "betyder": "som kommer plötsligt och måste behandlas genast",
+   "exempel": "Han fick akut blindtarmsinflammation och opererades samma kväll.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "kronisk",
+     "betyder": "som varar länge och sällan går över",
+     "typ": "ratt"
+    },
+    {
+     "ord": "smittsam",
+     "betyder": "som lätt sprids från person till person",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ärftlig",
+     "betyder": "som förs vidare från föräldrar till barn",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "skarp",
+     "betyder": "som känns starkt och tydligt",
+     "typ": "synonym"
+    },
+    {
+     "ord": "medfödd",
+     "betyder": "som man har haft hela livet",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-a-m-60",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "preliminär",
+   "facitord": "slutgiltig",
+   "betyder": "som kan komma att ändras",
+   "exempel": "Datumet är preliminärt, så boka inga resor än.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "skriftlig",
+     "betyder": "som står i text",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "juridisk",
+     "betyder": "som handlar om lagar och regler",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "slutgiltig",
+     "betyder": "som inte kommer att ändras mer",
+     "typ": "ratt"
+    },
+    {
+     "ord": "provisorisk",
+     "betyder": "som används tills det finns något bättre",
+     "typ": "synonym"
+    },
+    {
+     "ord": "omfattande",
+     "betyder": "som är stor och innehåller mycket",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-a-s-91",
+   "niva": "avancerad",
+   "form": "synonym",
+   "ordklass": "substantiv",
+   "ord": "avsikt",
+   "facitord": "uppsåt",
+   "betyder": "det man har tänkt göra",
+   "exempel": "Min avsikt var att hjälpa dig, inte att störa.",
+   "minne": "",
+   "fran_version": 3,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "ånger",
+     "betyder": "att man önskar att man handlat annorlunda",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "misstanke",
+     "betyder": "att man tror att något är fel",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "uppsåt",
+     "betyder": "det man har tänkt göra",
+     "typ": "ratt"
+    },
+    {
+     "ord": "förvåning",
+     "betyder": "känslan när något oväntat händer",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "tvekan",
+     "betyder": "att man inte kan bestämma sig",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-a-m-65",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "substantiv",
+   "ord": "skuld",
+   "facitord": "fordran",
+   "betyder": "pengar man ska betala till någon",
+   "exempel": "Hon betalar av sin skuld till banken varje månad.",
+   "minne": "",
+   "fran_version": 3,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "bidrag",
+     "betyder": "pengar man får som stöd",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "kvitto",
+     "betyder": "bevis på att man har betalat",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "pension",
+     "betyder": "pengar man lever på efter arbetslivet",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "avgift",
+     "betyder": "det man betalar för att få använda något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "fordran",
+     "betyder": "pengar man har rätt att få av någon",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-a-m-69",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "substantiv",
+   "ord": "plikt",
+   "facitord": "rättighet",
+   "betyder": "något man måste göra",
+   "exempel": "Föräldrar har en plikt att ta hand om sina barn.",
+   "minne": "",
+   "fran_version": 3,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "rättighet",
+     "betyder": "något som ingen får neka en",
+     "typ": "ratt"
+    },
+    {
+     "ord": "gemenskap",
+     "betyder": "känslan av att höra ihop",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ritual",
+     "betyder": "handling som alltid görs på samma sätt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "belöning",
+     "betyder": "något man får för att man varit duktig",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "sedvänja",
+     "betyder": "något folk brukar göra sedan länge",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-a-m-73",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "partiell",
+   "facitord": "total",
+   "betyder": "som bara gäller en del",
+   "exempel": "Strömavbrottet var partiellt, så halva huset hade fortfarande ljus.",
+   "minne": "",
+   "fran_version": 3,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "regional",
+     "betyder": "som hör till en viss landsdel",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "total",
+     "betyder": "som gäller allt",
+     "typ": "ratt"
+    },
+    {
+     "ord": "onödig",
+     "betyder": "som inte behövs",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "plötslig",
+     "betyder": "som händer snabbt och oväntat",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "kronisk",
+     "betyder": "som varar länge och sällan går över",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-a-m-77",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "substantiv",
+   "ord": "succé",
+   "facitord": "fiasko",
+   "betyder": "något som blir mycket lyckat",
+   "exempel": "Festen blev en succé och ingen ville gå hem.",
+   "minne": "",
+   "fran_version": 4,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "recension",
+     "betyder": "text där någon bedömer en film eller bok",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "turné",
+     "betyder": "resa där artister uppträder på flera platser",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "biljett",
+     "betyder": "lapp som ger rätt att komma in",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "fiasko",
+     "betyder": "något som misslyckas helt",
+     "typ": "ratt"
+    },
+    {
+     "ord": "premiär",
+     "betyder": "första gången något visas för publik",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-a-m-78",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "substantiv",
+   "ord": "triumf",
+   "facitord": "nederlag",
+   "betyder": "stor seger",
+   "exempel": "Guldet var en triumf efter många års hård träning.",
+   "minne": "",
+   "fran_version": 4,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "domare",
+     "betyder": "person som ser till att spelreglerna följs",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "säsong",
+     "betyder": "del av året när något pågår",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "nederlag",
+     "betyder": "att man förlorar",
+     "typ": "ratt"
+    },
+    {
+     "ord": "publik",
+     "betyder": "de som tittar på eller lyssnar",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "tävling",
+     "betyder": "kamp om vem som är bäst",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-a-m-79",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "substantiv",
+   "ord": "expert",
+   "facitord": "lekman",
+   "betyder": "person som kan mycket om ett ämne",
+   "exempel": "Fråga Lisa om datorn, hon är vår expert.",
+   "minne": "",
+   "fran_version": 4,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "kund",
+     "betyder": "person som köper något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "sponsor",
+     "betyder": "den som ger pengar mot reklam",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "lekman",
+     "betyder": "person utan utbildning i ämnet",
+     "typ": "ratt"
+    },
+    {
+     "ord": "tolk",
+     "betyder": "person som översätter det andra säger",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "reporter",
+     "betyder": "person som samlar in och berättar nyheter",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-a-m-82",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "ihålig",
+   "facitord": "massiv",
+   "betyder": "som är tom inuti",
+   "exempel": "Chokladägget var ihåligt och hade en leksak inuti.",
+   "minne": "",
+   "fran_version": 4,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "fuktig",
+     "betyder": "som är lite våt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "blank",
+     "betyder": "som glänser",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "rostig",
+     "betyder": "som har fått bruna fläckar av väta",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "massiv",
+     "betyder": "som är fylld hela vägen igenom",
+     "typ": "ratt"
+    },
+    {
+     "ord": "randig",
+     "betyder": "som har streck i olika färger",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-a-m-83",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "verb",
+   "ord": "stelna",
+   "facitord": "smälta",
+   "betyder": "bli hård efter att ha varit flytande",
+   "exempel": "Låt chokladen stelna i kylen innan du skär den.",
+   "minne": "",
+   "fran_version": 4,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "rosta",
+     "betyder": "bli brun och skör av väta",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "smälta",
+     "betyder": "bli flytande av värme",
+     "typ": "ratt"
+    },
+    {
+     "ord": "mogna",
+     "betyder": "bli färdig att äta",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "glänsa",
+     "betyder": "lysa svagt och blankt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "spricka",
+     "betyder": "gå sönder så att det blir en öppning",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-a-m-85",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "relevant",
+   "facitord": "ovidkommande",
+   "betyder": "som har med saken att göra",
+   "exempel": "Skriv bara om jobb som är relevanta för tjänsten.",
+   "minne": "",
+   "fran_version": 4,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "lättförståelig",
+     "betyder": "som är enkel att begripa",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "tidsödande",
+     "betyder": "som tar lång tid",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "obligatorisk",
+     "betyder": "som man måste göra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "konfidentiell",
+     "betyder": "som ska hållas hemlig",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ovidkommande",
+     "betyder": "som inte har med saken att göra",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-a-m-86",
+   "niva": "avancerad",
+   "form": "motsats",
+   "ordklass": "substantiv",
+   "ord": "förbud",
+   "facitord": "tillstånd",
+   "betyder": "regel som säger att något inte får göras",
+   "exempel": "Skolan har infört förbud mot mobiler på lektionerna.",
+   "minne": "",
+   "fran_version": 4,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "tillstånd",
+     "betyder": "att man har fått lov att göra något",
+     "typ": "ratt"
+    },
+    {
+     "ord": "kontroll",
+     "betyder": "när någon ser efter att allt stämmer",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "avgift",
+     "betyder": "det man betalar för att få använda något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "kamera",
+     "betyder": "apparat som tar bilder",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "skylt",
+     "betyder": "tavla med information",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-e-s-01",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "prekär",
+   "facitord": "bekymmersam",
+   "betyder": "som är svår och gör en orolig",
+   "exempel": "Utan jobb och sparpengar var hans situation prekär.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "anspråkslös",
+     "betyder": "som nöjer sig med lite",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "bekymmersam",
+     "betyder": "som är svår och gör en orolig",
+     "typ": "ratt"
+    },
+    {
+     "ord": "sekundär",
+     "betyder": "som är mindre viktig än något annat",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "gynnsam",
+     "betyder": "som ger bra möjligheter",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "flyktig",
+     "betyder": "som snabbt försvinner",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-e-s-12",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "diffus",
+   "facitord": "oklar",
+   "betyder": "som är svår att se eller förstå tydligt",
+   "exempel": "Jag har bara diffusa minnen från när jag var tre år.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "giltig",
+     "betyder": "som gäller och får användas",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "oklar",
+     "betyder": "som är svår att se eller förstå tydligt",
+     "typ": "ratt"
+    },
+    {
+     "ord": "hård",
+     "betyder": "som inte går att trycka ihop",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ilsken",
+     "betyder": "som är mycket arg",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "distinkt",
+     "betyder": "som syns eller hörs tydligt",
+     "typ": "motsats"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-e-s-16",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "exekvera",
+   "facitord": "verkställa",
+   "betyder": "utföra något som är bestämt",
+   "exempel": "Datorn exekverar programmet så fort du klickar på knappen.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "förebåda",
+     "betyder": "vara ett tecken på något som kommer",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "undersöka",
+     "betyder": "ta reda på fakta om något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "verkställa",
+     "betyder": "utföra något som är bestämt",
+     "typ": "ratt"
+    },
+    {
+     "ord": "avbryta",
+     "betyder": "få något att sluta",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "protestera",
+     "betyder": "säga att man är emot något",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-e-s-18",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "frapperande",
+   "facitord": "slående",
+   "betyder": "som man genast lägger märke till",
+   "exempel": "Likheten mellan systrarna är frapperande, alla tar fel på dem.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "central",
+     "betyder": "som ligger mitt i något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ovanlig",
+     "betyder": "som sällan förekommer",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "slående",
+     "betyder": "som man genast lägger märke till",
+     "typ": "ratt"
+    },
+    {
+     "ord": "osynlig",
+     "betyder": "som inte går att se",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "kryptisk",
+     "betyder": "som är svår att förstå",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-e-s-19",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "plausibel",
+   "facitord": "rimlig",
+   "betyder": "som man kan tro på",
+   "exempel": "Att bussen var sen är en plausibel förklaring.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "rimlig",
+     "betyder": "som man kan tro på",
+     "typ": "ratt"
+    },
+    {
+     "ord": "plastisk",
+     "betyder": "som lätt går att forma",
+     "typ": "liknar"
+    },
+    {
+     "ord": "ombytlig",
+     "betyder": "som ofta ändrar sig",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "rask",
+     "betyder": "som är snabb",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "orimlig",
+     "betyder": "som inte kan vara sann",
+     "typ": "motsats"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-e-s-23",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "substantiv",
+   "ord": "olägenhet",
+   "facitord": "besvär",
+   "betyder": "något som är jobbigt eller stör",
+   "exempel": "Bygget innebar en olägenhet för grannarna, som inte kunde sova.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "klander",
+     "betyder": "ord som säger att någon gjort fel",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "fördel",
+     "betyder": "något som är bra för en",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "borgenär",
+     "betyder": "den som någon är skyldig pengar",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "besvär",
+     "betyder": "något som är jobbigt eller stör",
+     "typ": "ratt"
+    },
+    {
+     "ord": "samklang",
+     "betyder": "att saker passar bra ihop",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-e-s-24",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "tillskriva",
+   "facitord": "tillmäta",
+   "betyder": "anse att något har en viss egenskap",
+   "exempel": "Många tillskriver honung en läkande effekt.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "förklara",
+     "betyder": "göra så att någon förstår",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "befordra",
+     "betyder": "ge någon en högre tjänst",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "förånga",
+     "betyder": "göra om vätska till gas",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "frånta",
+     "betyder": "ta bort något som någon har",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "tillmäta",
+     "betyder": "anse att något har en viss egenskap",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-e-s-26",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "substantiv",
+   "ord": "indignation",
+   "facitord": "harm",
+   "betyder": "ilska över något orättvist",
+   "exempel": "De låga lönerna väckte indignation bland personalen.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "samklang",
+     "betyder": "att saker passar bra ihop",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "remiss",
+     "betyder": "brev som skickar en patient vidare i vården",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "harm",
+     "betyder": "ilska över något orättvist",
+     "typ": "ratt"
+    },
+    {
+     "ord": "paus",
+     "betyder": "kort vila",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "beundran",
+     "betyder": "känslan att någon är väldigt duktig",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-e-s-27",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "kontaminera",
+   "facitord": "förorena",
+   "betyder": "göra något smutsigt eller giftigt",
+   "exempel": "Oljan från båten kontaminerade vattnet, så ingen fick bada.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "kombinera",
+     "betyder": "sätta ihop olika saker",
+     "typ": "liknar"
+    },
+    {
+     "ord": "skada",
+     "betyder": "göra illa någon",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "kungöra",
+     "betyder": "berätta något officiellt för alla",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "förorena",
+     "betyder": "göra något smutsigt eller giftigt",
+     "typ": "ratt"
+    },
+    {
+     "ord": "rengöra",
+     "betyder": "ta bort smuts",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-e-s-29",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "substantiv",
+   "ord": "apati",
+   "facitord": "likgiltighet",
+   "betyder": "att man inte bryr sig om något",
+   "exempel": "Hans apati var så djup att inget kunde väcka hans intresse.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "efterföljare",
+     "betyder": "person som tar över efter någon",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "kollision",
+     "betyder": "när två saker krockar",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "entusiasm",
+     "betyder": "stor glädje och iver",
+     "typ": "motsats"
+    },
+    {
+     "ord": "trötthet",
+     "betyder": "att man behöver vila",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "likgiltighet",
+     "betyder": "att man inte bryr sig om något",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-e-s-30",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "substantiv",
+   "ord": "borgenär",
+   "facitord": "fordringsägare",
+   "betyder": "den som någon är skyldig pengar",
+   "exempel": "Företaget kunde inte betala, så varje borgenär förlorade pengar.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "fordringsägare",
+     "betyder": "den som någon är skyldig pengar",
+     "typ": "ratt"
+    },
+    {
+     "ord": "investerare",
+     "betyder": "den som satsar pengar för att tjäna mer",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "borgmästare",
+     "betyder": "person med högsta posten i en stad",
+     "typ": "liknar"
+    },
+    {
+     "ord": "stagnation",
+     "betyder": "att utvecklingen står still",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "diskriminering",
+     "betyder": "att någon behandlas sämre än andra",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-e-s-31",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "deklamera",
+   "facitord": "recitera",
+   "betyder": "läsa upp en text med stor inlevelse",
+   "exempel": "Farfar ställde sig upp och deklamerade en lång dikt.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "budgetera",
+     "betyder": "planera hur pengar ska användas",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "föreläsa",
+     "betyder": "prata om ett ämne inför publik",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "viska",
+     "betyder": "prata mycket tyst",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "tala",
+     "betyder": "säga något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "recitera",
+     "betyder": "läsa upp en text med stor inlevelse",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-e-s-32",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "disparat",
+   "facitord": "olikartad",
+   "betyder": "som skiljer sig mycket från varandra",
+   "exempel": "Gruppen hade så disparata åsikter att de aldrig kom överens.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "vördsam",
+     "betyder": "som visar stor respekt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "kristallisk",
+     "betyder": "som är uppbyggd som salt eller is",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "enhetlig",
+     "betyder": "som är likadan överallt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "desperat",
+     "betyder": "som har tappat hoppet och gör vad som helst",
+     "typ": "liknar"
+    },
+    {
+     "ord": "olikartad",
+     "betyder": "som skiljer sig mycket från varandra",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-e-s-33",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "ekvivalent",
+   "facitord": "likvärdig",
+   "betyder": "som är värd lika mycket",
+   "exempel": "En utländsk examen kan vara ekvivalent med en svensk.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "ambivalent",
+     "betyder": "som både vill och inte vill",
+     "typ": "liknar"
+    },
+    {
+     "ord": "självupptagen",
+     "betyder": "som mest tänker på sig själv",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "identisk",
+     "betyder": "som är exakt likadan",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "likvärdig",
+     "betyder": "som är värd lika mycket",
+     "typ": "ratt"
+    },
+    {
+     "ord": "dimmig",
+     "betyder": "som är grå av fukt i luften",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-e-s-35",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "immanent",
+   "facitord": "inneboende",
+   "betyder": "som finns i själva saken från början",
+   "exempel": "Risken att förlora är immanent i allt spel om pengar.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "spontan",
+     "betyder": "som görs direkt utan planering",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "religiös",
+     "betyder": "som tror på en gud",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "inneboende",
+     "betyder": "som finns i själva saken från början",
+     "typ": "ratt"
+    },
+    {
+     "ord": "oväsentlig",
+     "betyder": "som inte är viktig",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "prominent",
+     "betyder": "som är känd och viktig",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-e-s-38",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "interimistisk",
+   "facitord": "tillfällig",
+   "betyder": "som bara gäller under en kortare tid",
+   "exempel": "Hon är interimistisk chef tills någon ny har anställts.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "kortsiktig",
+     "betyder": "som inte tänker på framtiden",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "tillfällig",
+     "betyder": "som bara gäller under en kortare tid",
+     "typ": "ratt"
+    },
+    {
+     "ord": "osjälvständig",
+     "betyder": "som inte klarar sig utan andra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "permanent",
+     "betyder": "som ska vara för alltid",
+     "typ": "motsats"
+    },
+    {
+     "ord": "intressant",
+     "betyder": "som man vill veta mer om",
+     "typ": "liknar"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-e-s-40",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "eklatant",
+   "facitord": "påfallande",
+   "betyder": "som är mycket tydlig",
+   "exempel": "Att slänga ny mat är ett eklatant slöseri.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "elegant",
+     "betyder": "som är snygg och stilfull",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "påfallande",
+     "betyder": "som är mycket tydlig",
+     "typ": "ratt"
+    },
+    {
+     "ord": "obetydlig",
+     "betyder": "som är liten och inte spelar någon roll",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "tillfällig",
+     "betyder": "som bara varar en kort tid",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "sällsynt",
+     "betyder": "som nästan aldrig förekommer",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-e-s-41",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "latent",
+   "facitord": "dold",
+   "betyder": "som finns men ännu inte märks",
+   "exempel": "Han bar på en latent sjukdom utan att veta om det.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "kronisk",
+     "betyder": "som varar länge och sällan går över",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "lönsam",
+     "betyder": "som ger vinst",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "dold",
+     "betyder": "som finns men ännu inte märks",
+     "typ": "ratt"
+    },
+    {
+     "ord": "dryg",
+     "betyder": "som räcker länge",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "farlig",
+     "betyder": "som kan skada",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-e-s-43",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "notorisk",
+   "facitord": "ökänd",
+   "betyder": "som är känd för något dåligt",
+   "exempel": "Min bror är en notorisk slarver som tappar bort allt.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "hemsk",
+     "betyder": "som är mycket obehaglig",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ökänd",
+     "betyder": "som är känd för något dåligt",
+     "typ": "ratt"
+    },
+    {
+     "ord": "farlig",
+     "betyder": "som kan skada",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "kriminell",
+     "betyder": "som begår brott",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ovanlig",
+     "betyder": "som sällan förekommer",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-e-s-44",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "arbiträr",
+   "facitord": "godtycklig",
+   "betyder": "som bestäms utan regler eller bra skäl",
+   "exempel": "Betygen kändes arbiträra, ingen kunde förklara hur de sattes.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "godtycklig",
+     "betyder": "som bestäms utan regler eller bra skäl",
+     "typ": "ratt"
+    },
+    {
+     "ord": "slarvig",
+     "betyder": "som inte är noggrann",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "formell",
+     "betyder": "som följer en bestämd form",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "demokratisk",
+     "betyder": "som låter alla vara med och bestämma",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "orättvis",
+     "betyder": "som inte behandlar alla lika",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-e-s-45",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "substantiv",
+   "ord": "diskrepans",
+   "facitord": "avvikelse",
+   "betyder": "skillnad mellan saker som borde stämma överens",
+   "exempel": "Det finns en diskrepans mellan kvittot och summan på kontot.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "avvikelse",
+     "betyder": "skillnad mellan saker som borde stämma överens",
+     "typ": "ratt"
+    },
+    {
+     "ord": "förändring",
+     "betyder": "att något blir annorlunda",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "alibi",
+     "betyder": "bevis på att man var någon annanstans",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "brist",
+     "betyder": "att det finns för lite av något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "beundran",
+     "betyder": "känslan att någon är väldigt duktig",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-e-s-46",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "eminent",
+   "facitord": "framstående",
+   "betyder": "som är mycket skicklig och uppskattad",
+   "exempel": "Hon är en eminent kirurg som andra läkare lär sig av.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "erfaren",
+     "betyder": "som har arbetat länge med något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "konstruktiv",
+     "betyder": "som hjälper till att göra något bättre",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "framgångsrik",
+     "betyder": "som har lyckats bra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "medelmåttig",
+     "betyder": "som varken är bra eller dålig",
+     "typ": "motsats"
+    },
+    {
+     "ord": "framstående",
+     "betyder": "som är mycket skicklig och uppskattad",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-e-s-47",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "lukrativ",
+   "facitord": "lönsam",
+   "betyder": "som man tjänar bra på",
+   "exempel": "Att hyra ut stugan blev så lukrativt att hon slutade jobba.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "populär",
+     "betyder": "som många tycker om",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "riskfylld",
+     "betyder": "som lätt kan gå illa",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "lönsam",
+     "betyder": "som man tjänar bra på",
+     "typ": "ratt"
+    },
+    {
+     "ord": "kostsam",
+     "betyder": "som är dyr",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "olönsam",
+     "betyder": "som man förlorar pengar på",
+     "typ": "motsats"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-e-s-48",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "reciprok",
+   "facitord": "ömsesidig",
+   "betyder": "som gäller lika åt båda håll",
+   "exempel": "Vänskapen är reciprok, vi hjälper alltid varandra.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "filantropisk",
+     "betyder": "som ger pengar för att hjälpa andra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ömsesidig",
+     "betyder": "som gäller lika åt båda håll",
+     "typ": "ratt"
+    },
+    {
+     "ord": "ensidig",
+     "betyder": "som bara tar hänsyn till ena parten",
+     "typ": "motsats"
+    },
+    {
+     "ord": "samtidig",
+     "betyder": "som sker på en gång",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "jämlik",
+     "betyder": "som har samma rättigheter som andra",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-e-s-49",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "konfidentiell",
+   "facitord": "förtrolig",
+   "betyder": "som ska hållas hemlig",
+   "exempel": "Lönelistan är konfidentiell och får inte visas för någon.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "formell",
+     "betyder": "som följer en bestämd form",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "distinkt",
+     "betyder": "som syns eller hörs tydligt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "förtrolig",
+     "betyder": "som ska hållas hemlig",
+     "typ": "ratt"
+    },
+    {
+     "ord": "tillräcklig",
+     "betyder": "som är så mycket som behövs",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "offentlig",
+     "betyder": "som alla får ta del av",
+     "typ": "motsats"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-e-s-50",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "substantiv",
+   "ord": "kvintessens",
+   "facitord": "kärna",
+   "betyder": "det allra viktigaste i något",
+   "exempel": "Att lyssna på varandra är kvintessensen av ett bra samarbete.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "kärna",
+     "betyder": "det allra viktigaste i något",
+     "typ": "ratt"
+    },
+    {
+     "ord": "nedgång",
+     "betyder": "att något blir mindre eller sämre",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "bisak",
+     "betyder": "något som inte är så viktigt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "slutsats",
+     "betyder": "det man kommer fram till",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "början",
+     "betyder": "den första delen",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-e-s-51",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "substantiv",
+   "ord": "emfas",
+   "facitord": "eftertryck",
+   "betyder": "extra kraft bakom det man säger",
+   "exempel": "\"Aldrig i livet\", sa hon med emfas och slog i bordet.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "utgångspunkt",
+     "betyder": "plats eller tanke där man börjar",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "sammanhang",
+     "betyder": "det som finns runt omkring något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "känsla",
+     "betyder": "det man upplever inombords",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "eftertryck",
+     "betyder": "extra kraft bakom det man säger",
+     "typ": "ratt"
+    },
+    {
+     "ord": "sinneslugn",
+     "betyder": "att man är trygg och utan oro",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-e-s-54",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "trivial",
+   "facitord": "banal",
+   "betyder": "som är enkel och inte särskilt märkvärdig",
+   "exempel": "De bråkade om något så trivialt som vem som skulle diska.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "elakartad",
+     "betyder": "som är farlig och blir värre",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "originell",
+     "betyder": "som är ny och annorlunda",
+     "typ": "motsats"
+    },
+    {
+     "ord": "banal",
+     "betyder": "som är enkel och inte särskilt märkvärdig",
+     "typ": "ratt"
+    },
+    {
+     "ord": "dum",
+     "betyder": "som inte är smart",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "flat",
+     "betyder": "som är platt",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-e-m-01",
+   "niva": "expert",
+   "form": "motsats",
+   "ordklass": "verb",
+   "ord": "ekonomisera",
+   "facitord": "slösa",
+   "betyder": "vara sparsam med något",
+   "exempel": "Vi måste ekonomisera med veden så att den räcker hela vintern.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "slösa",
+     "betyder": "använda mer än man behöver",
+     "typ": "ratt"
+    },
+    {
+     "ord": "bläddra",
+     "betyder": "vända sidor i en bok",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "spara",
+     "betyder": "lägga undan till senare",
+     "typ": "synonym"
+    },
+    {
+     "ord": "granska",
+     "betyder": "kontrollera något noga",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "budgetera",
+     "betyder": "planera hur pengar ska användas",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-e-m-02",
+   "niva": "expert",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "konservativ",
+   "facitord": "radikal",
+   "betyder": "som vill behålla det gamla",
+   "exempel": "Min konservativa farfar vill att allt ska vara som förr.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "fientlig",
+     "betyder": "som är ovänlig och hotfull",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "populär",
+     "betyder": "som många tycker om",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "radikal",
+     "betyder": "som vill ändra på det mesta",
+     "typ": "ratt"
+    },
+    {
+     "ord": "försiktig",
+     "betyder": "som undviker risker",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "politisk",
+     "betyder": "som handlar om hur landet ska styras",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-e-m-03",
+   "niva": "expert",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "rigid",
+   "facitord": "flexibel",
+   "betyder": "som är stel och inte går att ändra",
+   "exempel": "Schemat är så rigitt att ingen ens får byta lunchtid.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "rigorös",
+     "betyder": "som är mycket sträng och noggrann",
+     "typ": "liknar"
+    },
+    {
+     "ord": "stram",
+     "betyder": "som sitter åt hårt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "flexibel",
+     "betyder": "som lätt går att anpassa",
+     "typ": "ratt"
+    },
+    {
+     "ord": "bestämd",
+     "betyder": "som vet precis vad den vill",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "skriftlig",
+     "betyder": "som står i text",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-e-m-05",
+   "niva": "expert",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "tillfällig",
+   "facitord": "bestående",
+   "betyder": "som bara varar en tid",
+   "exempel": "Hon har ett tillfälligt jobb över sommaren.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "snabb",
+     "betyder": "som går fort",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "provisorisk",
+     "betyder": "som används tills det finns något bättre",
+     "typ": "synonym"
+    },
+    {
+     "ord": "bestående",
+     "betyder": "som finns kvar länge",
+     "typ": "ratt"
+    },
+    {
+     "ord": "parallell",
+     "betyder": "som går bredvid åt samma håll",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "kortvarig",
+     "betyder": "som snart är över",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-e-m-07",
+   "niva": "expert",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "empirisk",
+   "facitord": "teoretisk",
+   "betyder": "som bygger på det man sett eller mätt",
+   "exempel": "Forskarna gjorde en empirisk studie där de mätte sömnen hos hundra personer.",
+   "minne": "",
+   "fran_version": 1,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "teoretisk",
+     "betyder": "som bygger på tankar och idéer",
+     "typ": "ratt"
+    },
+    {
+     "ord": "statistisk",
+     "betyder": "som bygger på insamlade siffror",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "tillitsfull",
+     "betyder": "som litar på andra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "kritisk",
+     "betyder": "som letar efter fel och brister",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "neutral",
+     "betyder": "som inte tar någons parti",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-e-s-55",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "efemär",
+   "facitord": "kortlivad",
+   "betyder": "som snart är över",
+   "exempel": "Lyckan blev efemär, redan nästa dag var allt som vanligt.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "beständig",
+     "betyder": "som håller länge",
+     "typ": "motsats"
+    },
+    {
+     "ord": "kortlivad",
+     "betyder": "som snart är över",
+     "typ": "ratt"
+    },
+    {
+     "ord": "sällsynt",
+     "betyder": "som nästan aldrig förekommer",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "eftersökt",
+     "betyder": "som många vill ha",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "marginell",
+     "betyder": "som är mycket liten",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-e-s-56",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "evident",
+   "facitord": "uppenbar",
+   "betyder": "som är helt tydlig",
+   "exempel": "När alla gäspade var det evident att mötet var för långt.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "relativ",
+     "betyder": "som beror på vad man jämför med",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "uppenbar",
+     "betyder": "som är helt tydlig",
+     "typ": "ratt"
+    },
+    {
+     "ord": "tvivelaktig",
+     "betyder": "som man inte riktigt kan lita på",
+     "typ": "motsats"
+    },
+    {
+     "ord": "relevant",
+     "betyder": "som har med saken att göra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "aktuell",
+     "betyder": "som gäller just nu",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-e-s-57",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "bagatellisera",
+   "facitord": "förringa",
+   "betyder": "få något att verka mindre viktigt",
+   "exempel": "Han bagatelliserade skadan och sa att det bara var en skråma.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "förringa",
+     "betyder": "få något att verka mindre viktigt",
+     "typ": "ratt"
+    },
+    {
+     "ord": "överdriva",
+     "betyder": "få något att verka större än det är",
+     "typ": "motsats"
+    },
+    {
+     "ord": "sammanfatta",
+     "betyder": "berätta det viktigaste kort",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "analysera",
+     "betyder": "undersöka något del för del",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ifrågasätta",
+     "betyder": "undra om något verkligen stämmer",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-e-s-58",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "substantiv",
+   "ord": "antagonist",
+   "facitord": "motståndare",
+   "betyder": "person som man kämpar eller argumenterar mot",
+   "exempel": "I filmen försöker hjältens antagonist stoppa honom hela tiden.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "motståndare",
+     "betyder": "person som man kämpar eller argumenterar mot",
+     "typ": "ratt"
+    },
+    {
+     "ord": "förebild",
+     "betyder": "person som man vill likna",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "förhandlare",
+     "betyder": "person som försöker nå en överenskommelse",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "åskådare",
+     "betyder": "person som ser på",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "bundsförvant",
+     "betyder": "person som är på ens sida",
+     "typ": "motsats"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-e-s-59",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "magnifik",
+   "facitord": "storslagen",
+   "betyder": "som är stor och imponerande",
+   "exempel": "Slottet var magnifikt med sina höga torn och stora salar.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "torftig",
+     "betyder": "som är enkel och fattig",
+     "typ": "motsats"
+    },
+    {
+     "ord": "dramatisk",
+     "betyder": "som är spännande och full av känslor",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "storslagen",
+     "betyder": "som är stor och imponerande",
+     "typ": "ratt"
+    },
+    {
+     "ord": "historisk",
+     "betyder": "som har med gamla tider att göra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "romantisk",
+     "betyder": "som handlar om kärlek",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-e-s-60",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "tendentiös",
+   "facitord": "partisk",
+   "betyder": "som orättvist tar parti för ena sidan",
+   "exempel": "Artikeln var tendentiös och lät bara den ena sidan komma till tals.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "teknisk",
+     "betyder": "som har med maskiner att göra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "detaljerad",
+     "betyder": "som tar med alla småsaker",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "akademisk",
+     "betyder": "som hör till universitetet",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "objektiv",
+     "betyder": "som bara bygger på fakta",
+     "typ": "motsats"
+    },
+    {
+     "ord": "partisk",
+     "betyder": "som orättvist tar parti för ena sidan",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-e-s-63",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "nonchalant",
+   "facitord": "vårdslös",
+   "betyder": "som slarvar och inte bryr sig",
+   "exempel": "Han är nonchalant och kommer för sent utan att be om ursäkt.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "pratsam",
+     "betyder": "som gärna snackar mycket",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "tafatt",
+     "betyder": "som är klumpig och osäker",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "envis",
+     "betyder": "som inte ger sig",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "vårdslös",
+     "betyder": "som slarvar och inte bryr sig",
+     "typ": "ratt"
+    },
+    {
+     "ord": "nervös",
+     "betyder": "som är orolig och spänd",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-e-s-64",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "fiktiv",
+   "facitord": "uppdiktad",
+   "betyder": "som är påhittad",
+   "exempel": "Personerna i boken är fiktiva och har aldrig funnits.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "uppdiktad",
+     "betyder": "som är påhittad",
+     "typ": "ratt"
+    },
+    {
+     "ord": "kortfattad",
+     "betyder": "som är skriven med få ord",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "historisk",
+     "betyder": "som har med gamla tider att göra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "anonym",
+     "betyder": "som inte säger vem den är",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "poetisk",
+     "betyder": "som är vacker som en dikt",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-e-s-66",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "substantiv",
+   "ord": "hegemoni",
+   "facitord": "herravälde",
+   "betyder": "makt över alla andra",
+   "exempel": "Landet hade hegemoni och kunde bestämma över sina grannar.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "opposition",
+     "betyder": "motstånd mot dem som bestämmer",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "tradition",
+     "betyder": "något man brukar göra varje år",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "autonomi",
+     "betyder": "rätt att bestämma över sig själv",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "diplomati",
+     "betyder": "samtal mellan länder för att lösa problem",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "herravälde",
+     "betyder": "makt över alla andra",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-e-s-67",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "fatal",
+   "facitord": "ödesdiger",
+   "betyder": "som får mycket allvarliga följder",
+   "exempel": "Att köra trött var ett fatalt misstag som ledde till olyckan.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "sporadisk",
+     "betyder": "som bara händer då och då",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "marginell",
+     "betyder": "som är mycket liten",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ödesdiger",
+     "betyder": "som får mycket allvarliga följder",
+     "typ": "ratt"
+    },
+    {
+     "ord": "kronisk",
+     "betyder": "som varar länge och sällan går över",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "banal",
+     "betyder": "som är enkel och inte särskilt märkvärdig",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-e-s-68",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "pompös",
+   "facitord": "högtravande",
+   "betyder": "som låter överdrivet högtidlig och fin",
+   "exempel": "Han höll ett pompöst tal, fast det bara var en vanlig fikarast.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "ironisk",
+     "betyder": "som säger en sak men menar motsatsen",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "nostalgisk",
+     "betyder": "som längtar tillbaka till förr",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "gammaldags",
+     "betyder": "som hör till en äldre tid",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "högtravande",
+     "betyder": "som låter överdrivet högtidlig och fin",
+     "typ": "ratt"
+    },
+    {
+     "ord": "romantisk",
+     "betyder": "som handlar om kärlek",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-e-s-69",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "profan",
+   "facitord": "världslig",
+   "betyder": "som inte har med religion att göra",
+   "exempel": "Kören sjunger både psalmer och profana visor om vardagen.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "juridisk",
+     "betyder": "som handlar om lagar och regler",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "akademisk",
+     "betyder": "som hör till universitetet",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "världslig",
+     "betyder": "som inte har med religion att göra",
+     "typ": "ratt"
+    },
+    {
+     "ord": "sakral",
+     "betyder": "som hör till kyrkan och tron",
+     "typ": "motsats"
+    },
+    {
+     "ord": "medicinsk",
+     "betyder": "som har med sjukvård att göra",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-e-s-71",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "vulgär",
+   "facitord": "ohyfsad",
+   "betyder": "som är grov och oartig",
+   "exempel": "Han drog ett vulgärt skämt och alla vid bordet skämdes.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "naiv",
+     "betyder": "som tror för gott om alla",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "tafatt",
+     "betyder": "som är klumpig och osäker",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "kultiverad",
+     "betyder": "som är bildad och har fint sätt",
+     "typ": "motsats"
+    },
+    {
+     "ord": "ohyfsad",
+     "betyder": "som är grov och oartig",
+     "typ": "ratt"
+    },
+    {
+     "ord": "pratsam",
+     "betyder": "som gärna snackar mycket",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-e-s-72",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "abrupt",
+   "facitord": "plötslig",
+   "betyder": "som händer snabbt och oväntat",
+   "exempel": "Bussen gjorde ett abrupt stopp och flera passagerare ramlade.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "tidig",
+     "betyder": "som kommer före den vanliga tiden",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "sporadisk",
+     "betyder": "som bara händer då och då",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ljudlig",
+     "betyder": "som hörs högt",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "kraftfull",
+     "betyder": "som är stark",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "plötslig",
+     "betyder": "som händer snabbt och oväntat",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-e-s-73",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "approximativ",
+   "facitord": "ungefärlig",
+   "betyder": "som är nästan rätt men inte exakt",
+   "exempel": "Priset är approximativt, det kan skilja några hundralappar.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "jämförbar",
+     "betyder": "som liknar något annat tillräckligt mycket",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "procentuell",
+     "betyder": "som räknas i hundradelar",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "avvikande",
+     "betyder": "som inte är som de andra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "obekräftad",
+     "betyder": "som ännu inte har visat sig stämma",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ungefärlig",
+     "betyder": "som är nästan rätt men inte exakt",
+     "typ": "ratt"
+    }
+   ],
+   "facit": 4
+  },
+  {
+   "id": "of-e-s-74",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "adjektiv",
+   "ord": "fragil",
+   "facitord": "bräcklig",
+   "betyder": "som lätt går sönder",
+   "exempel": "Var försiktig med vasen, den är väldigt fragil.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "bräcklig",
+     "betyder": "som lätt går sönder",
+     "typ": "ratt"
+    },
+    {
+     "ord": "antik",
+     "betyder": "som är mycket gammal",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "dyrbar",
+     "betyder": "som är värd mycket pengar",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "genomskinlig",
+     "betyder": "som man kan se igenom",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ihålig",
+     "betyder": "som är tom inuti",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-e-s-75",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "obstruera",
+   "facitord": "hindra",
+   "betyder": "stoppa eller försvåra något",
+   "exempel": "Han obstruerade mötet genom att prata i flera timmar.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "förhandla",
+     "betyder": "prata sig fram till en överenskommelse",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "debattera",
+     "betyder": "diskutera inför andra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "hindra",
+     "betyder": "stoppa eller försvåra något",
+     "typ": "ratt"
+    },
+    {
+     "ord": "underlätta",
+     "betyder": "göra något enklare",
+     "typ": "motsats"
+    },
+    {
+     "ord": "övervaka",
+     "betyder": "hålla koll på något",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-e-m-09",
+   "niva": "expert",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "artificiell",
+   "facitord": "naturlig",
+   "betyder": "som är gjord av människor",
+   "exempel": "Blommorna är artificiella och behöver därför inget vatten.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "konstgjord",
+     "betyder": "som inte är äkta",
+     "typ": "synonym"
+    },
+    {
+     "ord": "naturlig",
+     "betyder": "som finns i naturen",
+     "typ": "ratt"
+    },
+    {
+     "ord": "industriell",
+     "betyder": "som har med fabriker att göra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "elektrisk",
+     "betyder": "som drivs med ström",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "digital",
+     "betyder": "som fungerar med datorteknik",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-e-m-12",
+   "niva": "expert",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "manifest",
+   "facitord": "latent",
+   "betyder": "som syns tydligt",
+   "exempel": "Hans oro blev manifest när händerna började skaka.",
+   "minne": "",
+   "fran_version": 2,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "uppenbar",
+     "betyder": "som är lätt att förstå",
+     "typ": "synonym"
+    },
+    {
+     "ord": "latent",
+     "betyder": "som finns men ännu inte märks",
+     "typ": "ratt"
+    },
+    {
+     "ord": "lokal",
+     "betyder": "som bara gäller en viss plats",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "akut",
+     "betyder": "som måste tas om hand genast",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "partiell",
+     "betyder": "som bara gäller en del",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-e-s-82",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "verb",
+   "ord": "konfiskera",
+   "facitord": "beslagta",
+   "betyder": "ta något från någon med stöd av lagen",
+   "exempel": "Polisen konfiskerade knivarna som låg i bilen.",
+   "minne": "",
+   "fran_version": 3,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "åtala",
+     "betyder": "ställa någon inför rätta för ett brott",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "beslagta",
+     "betyder": "ta något från någon med stöd av lagen",
+     "typ": "ratt"
+    },
+    {
+     "ord": "deklarera",
+     "betyder": "berätta för myndigheten vad man har tjänat",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "inspektera",
+     "betyder": "titta noga efter fel",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "arrestera",
+     "betyder": "gripa och låsa in någon",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-e-m-16",
+   "niva": "expert",
+   "form": "motsats",
+   "ordklass": "substantiv",
+   "ord": "syntes",
+   "facitord": "analys",
+   "betyder": "att delar förs ihop till en helhet",
+   "exempel": "Boken är en syntes av allt hon lärt sig under åren.",
+   "minne": "",
+   "fran_version": 3,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "hypotes",
+     "betyder": "gissning som ska prövas",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "analys",
+     "betyder": "att man delar upp något och undersöker det",
+     "typ": "ratt"
+    },
+    {
+     "ord": "citat",
+     "betyder": "ord som återges precis som de sades",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "statistik",
+     "betyder": "insamlade siffror om något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "metod",
+     "betyder": "sätt att göra något",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-e-m-18",
+   "niva": "expert",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "nominell",
+   "facitord": "reell",
+   "betyder": "som räknas i pengar utan hänsyn till prisökningar",
+   "exempel": "Den nominella lönen ökade, men maten blev ännu dyrare.",
+   "minne": "",
+   "fran_version": 3,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "skattefri",
+     "betyder": "som man inte betalar skatt för",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "månatlig",
+     "betyder": "som kommer en gång i månaden",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "årlig",
+     "betyder": "som händer en gång om året",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "reell",
+     "betyder": "som räknas med hänsyn till prisökningar",
+     "typ": "ratt"
+    },
+    {
+     "ord": "offentlig",
+     "betyder": "som alla får ta del av",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-e-m-24",
+   "niva": "expert",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "summarisk",
+   "facitord": "utförlig",
+   "betyder": "som är kort och utan detaljer",
+   "exempel": "Mejlet var summariskt, bara två rader om hela resan.",
+   "minne": "",
+   "fran_version": 3,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "diplomatisk",
+     "betyder": "som säger saker försiktigt för att undvika bråk",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "juridisk",
+     "betyder": "som handlar om lagar och regler",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "personlig",
+     "betyder": "som bara gäller en viss människa",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "utförlig",
+     "betyder": "som är lång och har med detaljer",
+     "typ": "ratt"
+    },
+    {
+     "ord": "officiell",
+     "betyder": "som kommer från en myndighet",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-e-s-105",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "substantiv",
+   "ord": "melankoli",
+   "facitord": "svårmod",
+   "betyder": "tung och stilla sorgsenhet",
+   "exempel": "Den långsamma musiken fyllde henne med melankoli.",
+   "minne": "",
+   "fran_version": 4,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "stolthet",
+     "betyder": "glädje över något man har gjort",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "avund",
+     "betyder": "att man vill ha det någon annan har",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "svårmod",
+     "betyder": "tung och stilla sorgsenhet",
+     "typ": "ratt"
+    },
+    {
+     "ord": "förväntan",
+     "betyder": "att man ser fram emot något",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ilska",
+     "betyder": "att man är arg",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  },
+  {
+   "id": "of-e-s-107",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "substantiv",
+   "ord": "kontext",
+   "facitord": "sammanhang",
+   "betyder": "det som finns runt omkring och påverkar betydelsen",
+   "exempel": "Citatet låter elakt om man inte känner till kontexten.",
+   "minne": "",
+   "fran_version": 4,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "ordföljd",
+     "betyder": "i vilken ordning man säger orden",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "betoning",
+     "betyder": "extra tryck på en del av ordet",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "stavning",
+     "betyder": "vilka bokstäver man skriver ett ord med",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "sammanhang",
+     "betyder": "det som finns runt omkring och påverkar betydelsen",
+     "typ": "ratt"
+    },
+    {
+     "ord": "översättning",
+     "betyder": "text som gjorts om till ett annat språk",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-e-s-114",
+   "niva": "expert",
+   "form": "synonym",
+   "ordklass": "substantiv",
+   "ord": "kontradiktion",
+   "facitord": "motsägelse",
+   "betyder": "att två påståenden inte kan stämma samtidigt",
+   "exempel": "Att vara både gift och ogift är en kontradiktion.",
+   "minne": "",
+   "fran_version": 4,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "förkortning",
+     "betyder": "kort form av ett längre ord",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "definition",
+     "betyder": "förklaring av vad ett ord betyder",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "hypotes",
+     "betyder": "gissning som ska prövas",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "motsägelse",
+     "betyder": "att två påståenden inte kan stämma samtidigt",
+     "typ": "ratt"
+    },
+    {
+     "ord": "tillämpning",
+     "betyder": "att man använder något i praktiken",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-e-m-25",
+   "niva": "expert",
+   "form": "motsats",
+   "ordklass": "substantiv",
+   "ord": "lovord",
+   "facitord": "klander",
+   "betyder": "ord som säger att något är mycket bra",
+   "exempel": "Gästerna kom med lovord om både maten och servicen.",
+   "minne": "",
+   "fran_version": 4,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "klander",
+     "betyder": "ord som säger att någon gjort fel",
+     "typ": "ratt"
+    },
+    {
+     "ord": "påminnelse",
+     "betyder": "meddelande så att man inte glömmer",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ursäkt",
+     "betyder": "att man ber om förlåtelse",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "inbjudan",
+     "betyder": "fråga om man vill komma",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "förslag",
+     "betyder": "idé om vad man kan göra",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-e-m-27",
+   "niva": "expert",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "dominant",
+   "facitord": "recessiv",
+   "betyder": "som märks fast den ärvs från bara en förälder",
+   "exempel": "Ett dominant anlag syns även om bara den ena föräldern har det.",
+   "minne": "",
+   "fran_version": 4,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "recessiv",
+     "betyder": "som bara märks när den ärvs från båda föräldrarna",
+     "typ": "ratt"
+    },
+    {
+     "ord": "avvikande",
+     "betyder": "som inte är som de andra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "biologisk",
+     "betyder": "som har med levande varelser att göra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "gemensam",
+     "betyder": "som delas av flera",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "ärftlig",
+     "betyder": "som förs vidare från föräldrar till barn",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-e-m-28",
+   "niva": "expert",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "försynt",
+   "facitord": "framfusig",
+   "betyder": "som är tystlåten och inte tar plats",
+   "exempel": "Den försynta pojken väntade tyst tills alla andra hade tagit mat.",
+   "minne": "",
+   "fran_version": 4,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "förvirrad",
+     "betyder": "som inte kan tänka klart",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "framfusig",
+     "betyder": "som tränger sig på",
+     "typ": "ratt"
+    },
+    {
+     "ord": "gästfri",
+     "betyder": "som gärna bjuder hem folk",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "kunnig",
+     "betyder": "som vet mycket",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "punktlig",
+     "betyder": "som alltid kommer i tid",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 1
+  },
+  {
+   "id": "of-e-m-31",
+   "niva": "expert",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "stel",
+   "facitord": "otvungen",
+   "betyder": "som känns spänd och onaturlig",
+   "exempel": "Samtalet var stelt eftersom ingen kände varandra.",
+   "minne": "",
+   "fran_version": 4,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "otvungen",
+     "betyder": "som känns avslappnad och naturlig",
+     "typ": "ratt"
+    },
+    {
+     "ord": "rökig",
+     "betyder": "som har dålig luft efter cigaretter",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "utdragen",
+     "betyder": "som tar för lång tid",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "trång",
+     "betyder": "som har för lite plats",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "påkostad",
+     "betyder": "som har fått kosta mycket",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 0
+  },
+  {
+   "id": "of-e-m-32",
+   "niva": "expert",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "fertil",
+   "facitord": "steril",
+   "betyder": "som kan få barn eller ungar",
+   "exempel": "Katten är fertil och kan få ungar redan i vår.",
+   "minne": "",
+   "fran_version": 4,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "välbyggd",
+     "betyder": "som har en stark kropp",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "lugn",
+     "betyder": "som inte blir stressad",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "envis",
+     "betyder": "som inte ger sig",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "steril",
+     "betyder": "som inte kan få barn eller ungar",
+     "typ": "ratt"
+    },
+    {
+     "ord": "snabb",
+     "betyder": "som rör sig fort",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 3
+  },
+  {
+   "id": "of-e-m-33",
+   "niva": "expert",
+   "form": "motsats",
+   "ordklass": "adjektiv",
+   "ord": "nomadisk",
+   "facitord": "bofast",
+   "betyder": "som flyttar från plats till plats",
+   "exempel": "Den nomadiska familjen följde sina djur till nytt bete varje årstid.",
+   "minne": "",
+   "fran_version": 4,
+   "kalla": {
+    "sort": "egen",
+    "text": "egen formulering 2026-12-30"
+   },
+   "val": [
+    {
+     "ord": "tvåspråkig",
+     "betyder": "som talar två språk väl",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "arktisk",
+     "betyder": "som hör till trakterna kring Nordpolen",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "bofast",
+     "betyder": "som bor kvar på samma plats",
+     "typ": "ratt"
+    },
+    {
+     "ord": "isolerad",
+     "betyder": "som har lite kontakt med andra",
+     "typ": "samma-amne"
+    },
+    {
+     "ord": "gästfri",
+     "betyder": "som gärna bjuder hem folk",
+     "typ": "samma-amne"
+    }
+   ],
+   "facit": 2
+  }
+ ]
+}

@@ -6,11 +6,8 @@
 // serverkod: läser bankerna.
 // =============================================================================
 
-import grund from './bankGrund.json';
-import avancerad from './bankAvancerad.json';
-import expert from './bankExpert.json';
-import { ORD_VERSION } from './select';
-import type { OrdFraga, OrdNiva, OrdTyp } from './types';
+import { poolFor } from './select';
+import type { OrdNiva, OrdTyp } from './types';
 
 export const MINST_PER_NIVA_OCH_TYP = 40;
 /**
@@ -21,24 +18,15 @@ export const MINST_PER_NIVA_OCH_TYP = 40;
 export const EXPERT_MINST_TOTALT = 40;
 export const EXPERT_MINST_MOTSATS = 5;
 
-const BANK: Record<OrdNiva, OrdFraga[]> = {
-  grund: grund as unknown as OrdFraga[],
-  avancerad: avancerad as unknown as OrdFraga[],
-  expert: expert as unknown as OrdFraga[],
-};
-
 /** Antal aktiva uppgifter per nivå och typ (inlagda men ännu inte aktiverade versioner räknas inte). */
 export function ordforradAntal(): Record<OrdNiva, Record<OrdTyp, number>> {
-  const r = (n: OrdNiva, t: OrdTyp) => BANK[n].filter((q) => q.typ === t && q.fran_version <= ORD_VERSION && !q.pensionerad_fran).length;
-  return {
-    grund: { synonym: r('grund', 'synonym'), antonym: r('grund', 'antonym') },
-    avancerad: { synonym: r('avancerad', 'synonym'), antonym: r('avancerad', 'antonym') },
-    expert: { synonym: r('expert', 'synonym'), antonym: r('expert', 'antonym') },
-  };
+  const r = (n: OrdNiva, t: OrdTyp) => poolFor(n).filter((q) => q.typ === t).length;
+  const rad = (n: OrdNiva) => ({ synonym: r(n, 'synonym'), antonym: r(n, 'antonym'), ordmening: r(n, 'ordmening'), ordpar: r(n, 'ordpar') });
+  return { grund: rad('grund'), avancerad: rad('avancerad'), expert: rad('expert') };
 }
 
 /** Kravet för en nivå: grund och avancerad 40 av varje typ, expert 40 totalt och minst 5 motsatsord. */
-export function nivaRedo(n: OrdNiva, a: Record<OrdTyp, number>): boolean {
+export function nivaRedo(n: OrdNiva, a: Pick<Record<OrdTyp, number>, 'synonym' | 'antonym'>): boolean {
   if (n === 'expert') return a.synonym + a.antonym >= EXPERT_MINST_TOTALT && a.antonym >= EXPERT_MINST_MOTSATS;
   return a.synonym >= MINST_PER_NIVA_OCH_TYP && a.antonym >= MINST_PER_NIVA_OCH_TYP;
 }

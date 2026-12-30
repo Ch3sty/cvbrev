@@ -9,8 +9,8 @@
 //
 // - Urval, fast och med det lättaste först: talserier 3 + 3 + 3 (olika
 //   regelfamiljer inom nivån), spatial 3 + 3 + 3 (en uppgift per form, vriden
-//   figur först), ordförråd 4 + 4 + 4 (två synonymer och två motsatsord per
-//   nivå, synonymer i stället där motsatsorden tar slut). Det hon haft de
+//   figur först), ordförråd 4 + 4 + 4 (synonym, motsatsord, ord i mening
+//   och ordpar på varje nivå). Det hon haft de
 //   senaste 30 dagarna (nivåtest, Träna, Nivåkollen) väljs sist.
 // - Kalibreringen: p ur fraga_statistik från 30 svar, annars bankens p_prior
 //   (talserier och spatial har den), annars priorn för banknivån
@@ -54,8 +54,8 @@ export const SPATIAL_NIVAKOLL_FORMER: Readonly<Record<BankNiva, readonly string[
   expert: ['A', 'D', 'C'],
 };
 
-/** Ordförrådet: synonym och motsatsord växelvis. */
-const ORD_ORDNING = ['synonym', 'antonym', 'synonym', 'antonym'] as const;
+/** Ordförrådet: en av varje form per nivå. */
+const ORD_ORDNING = ['synonym', 'antonym', 'ordmening', 'ordpar'] as const;
 
 /** Nivåtestens sluggar per typ (de sessioner som visat uppgifter i typen). */
 const NIVATEST_SLUGAR: Readonly<Record<Steg2NivakollKind, readonly string[]>> = {
@@ -119,7 +119,6 @@ export function valjSteg2Nivakoll(
       val = [];
       for (const [i, typ] of ORD_ORDNING.slice(0, antal).entries()) {
         const v = valjFigurer(pool.filter((q) => motor.gruppNyckel(q.id) === typ), 1, sedda, idag, `${s}:${typ}:${i}`, new Set(val));
-        // Expert har få motsatsord: fyll med en synonym.
         val.push(...(v.ids.length ? v.ids : valjFigurer(pool, 1, sedda, idag, `${s}:fyll:${i}`, new Set(val)).ids));
       }
     } else if (motor.valj) {

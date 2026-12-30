@@ -347,7 +347,7 @@ export const HEM = {
     spatialpass: 'Spatial förmåga',
     spatialMeta: 'Två vridna figurer, tre pappersvikningar, en tärning. Cirka fem minuter.',
     ordpass: 'Ordförråd',
-    ordMeta: 'Sex ord, synonymer och motsatsord. Cirka två minuter.',
+    ordMeta: 'Sex uppgifter: synonymer, motsatsord, ord i mening och ordpar. Cirka tre minuter.',
     /** Raden innan Nivåkollen för typen är gjord: Nivåkollen väljer passets nivå. */
     nivakollForst: 'Kolla din nivå först, så väljer vi träningens nivå efter den.',
     kolla: 'Kolla min nivå',

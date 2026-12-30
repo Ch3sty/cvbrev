@@ -54,14 +54,19 @@ import { SESSION } from '../copy'
 import GemensamTalrad, { TALRAD_BAGAR, TalradBagar, bagarTiming, type TalradRuta } from '../Talrad'
 import type { ForklaringInnehallProps, RamFacit, RamUppgift, TypRitare, UppgiftProps } from '../typ'
 import { SerieOrm, SeriePil } from './Figurserie'
+import { ORD_FRAGA, ORD_NAMN, OrdBetydelse, OrdChipTecken, OrdLosning, OrdMening, OrdPar, arOrd5, ordKort, type OrdTyp5 } from './Ord5'
 
 /* ------------------------------------------------------------------ Typerna */
 
 export interface OrdVisad {
   id?: string
-  typ: 'synonym' | 'antonym'
+  typ: OrdTyp5
   ord: string
   options: string[]
+  /** Ord i mening: meningen med ___ där ordet saknas. */
+  mening?: string
+  /** Ordpar: de tre ord som visas. */
+  par?: [string, string, string]
 }
 
 interface OrdGenomgang extends OrdVisad {
@@ -933,11 +938,14 @@ function ordStorlek(ord: string): string {
   return 'text-[28px] leading-[34px] lg:text-[40px] lg:leading-[46px]'
 }
 
-function OrdUppgift({ u, vald, facit, efterFel, onValj, last }: UppgiftProps<Extract<Steg2U, { kind: 'ordforrad' }>>) {
+function OrdUppgift({ u, vald, facit, efterFel, onValj, last, facitData }: UppgiftProps<Extract<Steg2U, { kind: 'ordforrad' }>>) {
   const v = u.v
   const syn = v.typ === 'synonym'
   // p i artiklarnas provruta (RubrikTagg, omgång 2 steg C), annars h2.
   const Rubrik = useRubrikTagg()
+  const ny = v.typ === 'ordmening' || v.typ === 'ordpar' ? v.typ : null
+  const rattOrd = facit != null ? v.options[facit] : null
+  const medBetydelser = facit != null && arOrd5(facitData)
   return (
     <div className="flex flex-col gap-5 lg:gap-9" data-steg2-uppgift="ordforrad" data-brade-layout="ord">
       <div className="sess-ordkort" data-ordkort>
@@ -945,24 +953,28 @@ function OrdUppgift({ u, vald, facit, efterFel, onValj, last }: UppgiftProps<Ext
         <i aria-hidden="true" />
         <div>
           <span className="sess-ordchip" data-typ={v.typ} data-ord-typ={v.typ} data-ord-glyf>
-            {syn ? <RelationsGlyf typ="synonym" storlek={22} /> : <MotsatsPil />}
-            {syn ? 'Synonym' : 'Motsatsord'}
+            {ny ? <OrdChipTecken typ={ny} /> : syn ? <RelationsGlyf typ="synonym" storlek={22} /> : <MotsatsPil />}
+            {ORD_NAMN[v.typ]}
           </span>
           <Rubrik
             tabIndex={-1}
             data-uppgift-rubrik
             lang="sv"
-            className={`mt-3 break-words font-sess-display font-extrabold tracking-[-.03em] text-ink-1 outline-none [hyphens:auto] lg:mt-4 ${ordStorlek(v.ord)}`}
+            className={ny ? 'o5-fraga mt-3 outline-none lg:mt-4' : `mt-3 break-words font-sess-display font-extrabold tracking-[-.03em] text-ink-1 outline-none [hyphens:auto] lg:mt-4 ${ordStorlek(v.ord)}`}
+            data-form={ny ?? undefined}
           >
-            {v.ord}
+            {ny === 'ordmening' && v.mening ? <OrdMening text={v.mening} ifyllt={rattOrd} /> : ny === 'ordpar' && v.par ? <OrdPar par={v.par} svar={rattOrd} /> : v.ord}
           </Rubrik>
-          <p className="mt-2 text-[15px] leading-[22px] text-ink-2 lg:mt-2.5 lg:text-[17px] lg:leading-6">{syn ? 'Vilket ord betyder ungefär detsamma?' : 'Vilket ord betyder motsatsen?'}</p>
+          <p className="mt-2 text-[15px] leading-[22px] text-ink-2 lg:mt-2.5 lg:text-[17px] lg:leading-6">{ny === 'ordpar' && v.par ? `${v.par[0].charAt(0).toUpperCase()}${v.par[0].slice(1)} hör ihop med ${v.par[1]}. Vilket ord hör ihop med ${v.par[2]} på samma sätt?` : ORD_FRAGA[v.typ]}</p>
         </div>
       </div>
-      <div role="radiogroup" aria-label="Svarsalternativ" className="sess-ord-alt" data-steg2-alternativ>
+      <div role="radiogroup" aria-label="Svarsalternativ" className="sess-ord-alt" data-betydelser={medBetydelser && v.typ !== 'ordpar' ? '' : undefined} data-steg2-alternativ>
         {v.options.map((o, i) => (
           <SvarRad key={i} i={i} tillstand={tillstandFor(i, vald, facit)} ditt={facit != null && vald === i} efterFel={efterFel} disabled={last} onValj={onValj}>
-            <span className="font-sess-display text-[19px] font-bold leading-6 lg:text-[21px] lg:leading-[26px]">{o}</span>
+            <span className="o5-svar">
+              <span className="font-sess-display text-[19px] font-bold leading-6 lg:text-[21px] lg:leading-[26px]">{o}</span>
+              {medBetydelser ? <OrdBetydelse data={facitData} i={i} /> : null}
+            </span>
           </SvarRad>
         ))}
       </div>
@@ -1010,7 +1022,8 @@ function OrdForklaring({ u, facit, valt }: ForklaringInnehallProps<Steg2U>) {
   const o = facit.data
   const ratt = o.options[facit.ratt]
   if (!ratt) return null
-  const typ = u.v.typ
+  if (arOrd5(o)) return <OrdLosning data={o} valt={valt} />
+  const typ = u.v.typ === 'synonym' ? 'synonym' : 'antonym'
   const syn = typ === 'synonym'
   const ordet = u.v.ord
   const betyder = mening((o.facit_betyder ?? '').trim())
@@ -1126,10 +1139,12 @@ function ListMiniatyr({ u }: { u: Steg2U }) {
   if (u.kind === 'ordforrad') {
     return (
       <span className="inline-flex h-[26px] max-w-[160px] items-center gap-1.5 rounded-[6px] bg-papper-2 pl-1.5 pr-2" data-mini="ordforrad">
-        <span className={relFarg(u.v.typ)}>
-          <RelationsGlyf typ={u.v.typ} storlek={16} />
-        </span>
-        <span className="truncate font-sess-display text-[11px] font-extrabold uppercase tracking-[.03em] text-ink-1">{u.v.ord}</span>
+        {u.v.typ === 'synonym' || u.v.typ === 'antonym' ? (
+          <span className={relFarg(u.v.typ)}>
+            <RelationsGlyf typ={u.v.typ} storlek={16} />
+          </span>
+        ) : null}
+        <span className="truncate font-sess-display text-[11px] font-extrabold uppercase tracking-[.03em] text-ink-1">{ordKort(u.v)}</span>
       </span>
     )
   }
@@ -1179,7 +1194,7 @@ function Miniatyr({ u }: { u: Steg2U }) {
   if (u.kind === 'ordforrad') {
     return (
       <span className="flex h-12 max-w-[160px] items-center rounded-xl border border-kant bg-papper px-3">
-        <span className="truncate font-sess-display text-[15px] font-extrabold uppercase tracking-[.02em] text-ink-1">{u.v.ord}</span>
+        <span className="truncate font-sess-display text-[15px] font-extrabold uppercase tracking-[.02em] text-ink-1">{ordKort(u.v)}</span>
       </span>
     )
   }

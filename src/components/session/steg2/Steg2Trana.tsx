@@ -29,7 +29,7 @@ import type { Scope } from '@/lib/access/features'
 import { fetchSteg2PassApi, type Steg2PassApi } from '@/lib/tester/pass-klient'
 import { steg2PassCopy } from '@/lib/tester/steg2/copy'
 import type { Steg2PassKind, Steg2PassVy } from '@/lib/tester/steg2/pass'
-import { FAMILJ_NAMN, FORM_NAMN } from '@/lib/tester/steg2/namn'
+import { FAMILJ_NAMN, FORM_NAMN, ORD_TYP_NAMN } from '@/lib/tester/steg2/namn'
 import { nivakollHref, sessionHref, steg2PassHref, TRANING_RUTT } from '@/lib/traning/rutter'
 import { NIVAKOLL_OMFANG, nivakollAntalTid } from '@/lib/nivakoll/omfang'
 import { LANK } from '@/components/shell/knappar'
@@ -60,14 +60,13 @@ export interface Steg2TranaProps {
 }
 
 const GEMEN: Record<Steg2PassKind, string> = { talserie: 'talserier', spatial: 'spatial förmåga', ordforrad: 'ordförråd' }
-const ORD_GRUPP: Record<string, string> = { synonym: 'Synonymer', antonym: 'Motsatsord' }
 
 /** Gruppens namn i klartext: talseriens regelfamilj, spatialens form, ordförrådets typ. */
 export function steg2GruppNamn(kind: Steg2PassKind, grupp: string | null | undefined): string | null {
   if (!grupp) return null
   if (kind === 'talserie') return FAMILJ_NAMN[grupp] ?? null
   if (kind === 'spatial') return (FORM_NAMN as Record<string, string>)[grupp] ?? null
-  return ORD_GRUPP[grupp] ?? null
+  return ORD_TYP_NAMN[grupp] ?? null
 }
 
 export function lasSteg2Pass(vy: Steg2PassVy): TranaSession<Steg2U> {

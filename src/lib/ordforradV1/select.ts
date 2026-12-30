@@ -12,11 +12,15 @@ import grund from './bankGrund.json';
 import avancerad from './bankAvancerad.json';
 import expert from './bankExpert.json';
 import { hashString, mulberry32 } from '@/lib/logicTestV7/blanda';
+import { ALLA5, BANK5 } from './v5/bank';
 import type { OrdFraga, OrdNiva, OrdTyp } from './types';
 
 export const FRAGOR_PER_SESSION = 20;
 export const BLOCK = 5;
-export const ORD_VERSION = 4;
+/** Version 5 (december 2026): ny bank i fyra former (v5/), urvalet sparas i sessionen (v5/valj.ts). */
+export const ORD_VERSION = 5;
+/** Sista versionen vars urval räknas ur sessionens id. */
+const GAMLA = 4;
 /** Ungefärlig tid för nivåtestet (briefen avsnitt 4). */
 export const TIDSGRANS_S: Record<OrdNiva, number> = { grund: 8 * 60, avancerad: 10 * 60, expert: 12 * 60 };
 /** Tid per uppgift i provformat. */
@@ -30,13 +34,19 @@ const BANK: Record<OrdNiva, OrdFraga[]> = {
 
 export function ordVersion(meta: unknown): number {
   const v = (meta as { ord_version?: unknown } | null)?.ord_version;
-  return typeof v === 'number' ? v : ORD_VERSION;
+  return typeof v === 'number' ? v : GAMLA;
 }
 
 export function poolFor(niva: OrdNiva, version: number = ORD_VERSION): OrdFraga[] {
+  if (version > GAMLA) return BANK5[niva];
   return BANK[niva].filter((q) => q.fran_version <= version && (!q.pensionerad_fran || q.pensionerad_fran > version));
 }
 
+/** Alla frågor som någonsin delats ut. De behållna frågorna har den nya bankens betydelser. */
+const UPPSLAG = new Map<string, OrdFraga>([...(['grund', 'avancerad', 'expert'] as const).flatMap((n) => BANK[n]), ...ALLA5].map((q) => [q.id, q]));
+export const ordMedId = (id: string): OrdFraga | undefined => UPPSLAG.get(id);
+
+/** Den gamla banken, version 1 till 4. */
 export function allaOrd(): OrdFraga[] {
   return (['grund', 'avancerad', 'expert'] as const).flatMap((n) => BANK[n]);
 }
@@ -63,7 +73,7 @@ export function valjTyp(niva: OrdNiva, typ: OrdTyp, seed: string, antal: number,
  * motsats först, seedat). Har en typ färre än tio (expert har få motsatsord,
  * ägarens beslut 2026-11-09) fylls testet med den andra typen.
  */
-export function valjOrd(niva: OrdNiva, sessionId: string, version: number = ORD_VERSION): OrdFraga[] {
+export function valjOrd(niva: OrdNiva, sessionId: string, version: number = GAMLA): OrdFraga[] {
   const halva = FRAGOR_PER_SESSION / 2;
   const antPool = poolFor(niva, version).filter((q) => q.typ === 'antonym').length;
   const synPool = poolFor(niva, version).filter((q) => q.typ === 'synonym').length;

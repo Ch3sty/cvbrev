@@ -39,3 +39,9 @@ Deduktivt, efter slutkontrollen samma dag: hubbens text om övningsprovet säger
 - verbalt-test-guide: ett nytt övningskort med en egen text och tre påståenden efter arbetsordningen, en mening om att 82 % och 14 s gäller den förra omgången, updated 2026-12-30. Titel, H1, beskrivning, H2-id, FAQ och strukturerad data är oförändrade.
 - verktyg/rekryteringstester: ny provuppgift för verbalt. aon-cut-e-test: orden "i samma korta tempo" borttagna.
 - Orörda: shl-test, cubiks-logiks-test, i-prov, ordforstaelse-test, arbetspsykologiska-tester, logiska-tester, numeriskt-test-guide, logiktest-exempel-med-losningar.
+
+## 2026-12-30, ordförrådet
+- Ny bank (version 5): 900 uppgifter i fyra former (synonym, motsatsord, ord i mening, ordpar), osedda ord först och en ny lösning med betydelsen under varje svar. Påbörjade test behåller sina gamla frågor.
+- ordforstaelse-test: nio uppgifter går nu att svara på i kortet, med samma ord, svar, bokstav och lösningstext som förut. FAQ-svaret om gratis övning är omskrivet på två ställen. Titel, H1, beskrivning, H2-id, tabellen och strukturerad data är oförändrade.
+- verktyg/rekryteringstester: ny provuppgift för ordförråd och två meningar om formerna.
+- Orörda: i-prov, krav-for-att-bli-polis, arbetspsykologiska-tester, logiska-tester.

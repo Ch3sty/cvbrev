@@ -3336,19 +3336,61 @@ button.f6-ruta:focus-visible { outline: 4px solid #FF9A4D; outline-offset: 2px; 
 .sess-ordchip { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 10px; border-radius: 12px; font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .sess-ordchip[data-typ="synonym"] { background: var(--sess-brade); color: var(--sess-brade-ink); }
 .sess-ordchip[data-typ="antonym"] { background: var(--sess-lucka); color: var(--sess-skala-vald-ink); }
-.sess-ord-alt { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.sess-ord-alt > * { grid-column: span 2; }
-.sess-ord-alt > :last-child:nth-child(odd) { grid-column: 2 / span 2; }
+/* Svaren står i en lista: långa ord får plats, och betydelsen ryms i samma rad efter facit. */
+.sess-ord-alt { display: grid; gap: 8px; }
+.sess-ord-alt > .sess-kloss { min-height: 48px; }
+.o5-svar { display: block; }
 @media (min-width: 1024px) {
-  .sess-ord-alt { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-  .sess-ord-alt > :last-child:nth-child(odd) { grid-column: span 2; }
-  .sess-ord-alt > :nth-child(4):nth-last-child(2) { grid-column: 2 / span 2; }
-  .sess-ord-alt > :nth-child(4):last-child { grid-column: 3 / span 2; }
-  .sess-ord-alt > .sess-kloss { min-height: 64px; }
+  .sess-ord-alt { gap: 10px; }
+  .sess-ord-alt > .sess-kloss { min-height: 56px; }
+  .o5-svar { display: grid; grid-template-columns: 210px minmax(0, 1fr); align-items: center; gap: 12px; }
 }
 .sess-ordartikel { border-radius: 16px; background: var(--papper); padding: 14px 16px; }
 .sess-ordartikel + .sess-ordartikel { margin-top: 12px; }
 @media (min-width: 1024px) { .sess-ordartikel { padding: 16px 18px; } }
+/* Ordförrådet, bankversion 5 (Ord5.tsx): de nya formerna och lösningen. */
+.sess-ordchip[data-typ="ordmening"], .sess-ordchip[data-typ="ordpar"] { background: var(--sess-bit); color: var(--ink-1); }
+.o5-fraga { font-family: var(--font-sess-display, inherit); font-weight: 700; color: var(--ink-1); }
+.o5-fraga[data-form="ordpar"] { container-type: inline-size; }
+.sess-ordkort > div:has(.o5-fraga[data-form="ordmening"]) { text-align: left; }
+.o5-fraga[data-form="ordmening"] { font-size: 20px; line-height: 32px; text-align: left; letter-spacing: -.01em; }
+.o5-lucka { display: inline-block; width: 92px; height: 28px; margin: 0 3px; border-radius: 8px; border: 2px dashed var(--sess-lucka); background: var(--sess-markor); vertical-align: -6px; }
+.o5-ifylld { padding: 2px 8px; border-radius: 8px; background: var(--sess-ratt-yta); color: var(--sess-ratt-ink); box-shadow: inset 0 0 0 2px var(--sess-ratt); }
+.o5-parrader { display: grid; gap: 10px; }
+.o5-parrader > span { display: grid; grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr); align-items: center; gap: 8px; }
+.o5-parrader b { min-width: 0; padding: 10px 6px; border-radius: 12px; background: var(--papper-2); font-size: clamp(12px, calc((50cqw - 35px) / (var(--l) * .6)), 21px); line-height: 24px; font-weight: 800; }
+.o5-parrader b[data-tom] { background: var(--sess-markor); box-shadow: inset 0 0 0 2px var(--sess-lucka); }
+.o5-parrader b[data-ratt] { background: var(--sess-ratt-yta); color: var(--sess-ratt-ink); box-shadow: inset 0 0 0 2px var(--sess-ratt); }
+.o5-tecken { flex-shrink: 0; color: var(--sess-lucka); }
+.o5-betyder { display: block; margin-top: 2px; font-size: 14px; line-height: 19px; font-weight: 400; color: var(--ink-2); }
+.sess-ord-alt[data-betydelser] > [data-tillstand="dampad"] { opacity: 1; }
+.o5 { border-radius: 16px; background: var(--papper); color: var(--ink-1); overflow: hidden; container-type: inline-size; font-size: 15px; line-height: 22px; }
+.o5 p { margin: 0; }
+.o5-topp { padding: 14px; }
+.o5-tva { display: grid; grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr); gap: 8px; align-items: stretch; }
+.o5-tva > .o5-tecken { align-self: center; }
+.o5-tva > div { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; padding: 12px 6px; border-radius: 12px; background: var(--papper-2); text-align: center; }
+.o5-tva b { font-family: var(--font-sess-display, inherit); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; font-size: clamp(14px, calc((50cqw - 45px) / (var(--l) * .58)), 26px); }
+.o5-tva p { font-size: 14px; line-height: 19px; color: var(--ink-2); }
+.o5-tva > [data-ratt] { background: var(--sess-ratt-yta); }
+.o5-tva > [data-ratt] b, .o5-ord [data-ratt] { color: var(--sess-ratt-ink); }
+.o5-topp[data-lang] .o5-tva { grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
+.o5-topp[data-lang] .o5-tva > .o5-tecken { justify-self: center; }
+.o5-topp[data-form="antonym"][data-lang] .o5-tva > .o5-tecken { transform: rotate(90deg); }
+.o5-topp[data-lang] .o5-tva b { font-size: clamp(14px, calc((100cqw - 50px) / (var(--l) * .58)), 24px); }
+.o5-delad { font-size: 16px; line-height: 23px; font-weight: 600; }
+.o5-delad small { display: block; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-2); }
+.o5-tva + .o5-delad { margin-top: 10px; text-align: center; text-wrap: balance; }
+.o5-ord { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-family: var(--font-sess-display, inherit); font-size: clamp(14px, calc((100cqw - 82px) / (var(--l, 20) * .6)), 20px); line-height: 26px; }
+.o5-ord b { font-weight: 800; }
+.o5-topp[data-form="mening"] .o5-ord { font-size: 24px; line-height: 30px; }
+.o5-topp[data-form="mening"] .o5-delad { margin-top: 6px; }
+.o5-topp[data-form="par"] { display: grid; gap: 12px; }
+.o5-rad { padding: 10px 14px 12px; border-top: 2px solid var(--papper-2); }
+.o5-rad > p:first-child { font-size: 13px; line-height: 18px; font-weight: 700; color: var(--ink-2); }
+.o5-rad[data-fel] > p:first-child { color: var(--sess-fel-ink); }
+.o5-rad b { font-weight: 700; }
+@container (min-width: 440px) { .o5-rad { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 14px; } .o5-rad > p:first-child { line-height: 22px; } }
 
 /* Personlighet: påståendet på papper och skalan som fem ringar på en linje. */
 /* Personlighetens påstående på papper. Eget klassnamn: .sess-pastaende är ord och texts mörka påståendekort. */
@@ -6498,7 +6540,18 @@ html[data-flow-active='true'] .cv3-remsa { display: none; }
 .ov-ded-svara { width: 100%; margin-top: 14px; }
 .ov[data-form="deduktiv"] .ov-dom[data-dom="tom"] { display: none; }
 .ov[data-form="deduktiv"] .ov-los-kropp::before { content: "Lösningen"; }
-.ov[data-form="verbal"] .ov-los-kropp::before { content: "Lösningen"; }
+.ov[data-form="verbal"] .ov-los-kropp::before, .ov[data-form="ord"] .ov-los-kropp::before { content: "Lösningen"; }
+/* Ordkortet (OrdOvning.tsx). */
+.ov .ov-ordet { margin: 0; color: var(--sess-brade-ink); font: 800 clamp(16px, calc((100vw - 104px) / (var(--l) * .76)), 30px)/36px var(--font-sess-display); letter-spacing: .02em; }
+.ov .ov-ordfraga { margin: 4px 0 0; font-size: 15px; line-height: 21px; color: var(--sess-brade-ink); }
+.ov[data-form="ord"] .ov-kloss { min-height: 50px; }
+.ov[data-form="ord"] .ov-text { padding-top: 11px; padding-bottom: 11px; font-size: 17px; line-height: 23px; }
+.ov-ordpar { display: grid; grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr); gap: 8px; align-items: center; margin: 0 0 12px; container-type: inline-size; }
+.ov-ordpar b { padding: 10px 6px; border-radius: 12px; background: var(--papper); text-align: center; font: 800 clamp(13px, calc((50cqw - 34px) / (var(--l) * .6)), 22px)/28px var(--font-sess-display); }
+.ov-ordpar b[data-ratt] { background: var(--sess-ratt-yta); color: var(--sess-ratt-ink); }
+.ov-ordpar i { font: 800 24px/26px var(--font-sess-display); color: var(--sess-lucka); text-align: center; }
+.ov-ordpar i::before { content: "="; }
+.ov-ordpar[data-form="antonym"] i::before { content: "↔"; }
 .ov .ov-lastext p { margin: 0 0 12px; font-size: 16px; line-height: 26px; color: var(--ink-1); }
 .ov .ov-lastext .ov-lasrubrik { margin-bottom: 6px; font: 800 20px/26px var(--font-sess-display); letter-spacing: -.02em; }
 .ov .ov-mening { border-radius: 5px; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-color 200ms ease; }

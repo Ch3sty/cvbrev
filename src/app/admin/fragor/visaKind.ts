@@ -22,7 +22,7 @@ export const arVisaKind = (v: unknown): v is VisaKind => typeof v === 'string' &
 export function visaKind(testKind: unknown, qId: string): VisaKind {
   if (qId.startsWith('ts-')) return 'talserie';
   if (qId.startsWith('sp-')) return 'spatial';
-  if (qId.startsWith('of-')) return 'ordforrad';
+  if (/^(of|or)-/.test(qId)) return 'ordforrad';
   if (/^fs(b|6)?-/.test(qId)) return 'figurserie';
   const fran = kindForId(qId);
   if (fran !== 'matris') return fran;

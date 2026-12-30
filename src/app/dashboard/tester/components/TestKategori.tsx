@@ -53,7 +53,7 @@ export const FRAGA: Record<string, string> = {
   deduktiv: 'Vad måste gälla när alla villkor gäller?',
   talserie: 'Vilka tal kommer härnäst?',
   spatial: 'Vrida, vika och se i tre dimensioner',
-  ordforrad: 'Synonymer och motsatsord',
+  ordforrad: 'Synonymer, motsatsord, ord i mening och ordpar',
   verbal: 'Stämmer påståendet med texten?',
   numerisk: 'Läs tabellen och räkna under tid.',
 };

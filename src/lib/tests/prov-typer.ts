@@ -180,7 +180,7 @@ export const PROV_COPY: Readonly<Record<NyProvTyp, ProvTypCopy>> = {
   ordforrad: {
     kick: 'Ordförråd, fem uppgifter',
     h1: 'Prova ett test i ordförråd',
-    ingressFet: 'Ett ord i versaler och fem alternativ.',
+    ingressFet: 'Ett ord och fem alternativ.',
     ingress: ' Synonymer och motsatsord, som i I-provet. Fem uppgifter, inget konto, ingen tidtagning.',
     fragaKick: 'Ordförråd, provet',
     forklaring: 'förklaringen',

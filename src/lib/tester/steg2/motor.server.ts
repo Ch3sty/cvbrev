@@ -27,7 +27,8 @@ import { cDel, type CDel } from '@/lib/spatialV1/select';
 import { tarningFel } from '@/lib/spatialV1/bankTarning';
 import type { Sedda } from '../pass-urval';
 import type { Dag } from '@/lib/traning/datum';
-import { FORM_NAMN } from './namn';
+import { valjOrd5 } from '@/lib/ordforradV1/v5/valj';
+import { FORM_NAMN, ORD_TYP_NAMN } from './namn';
 
 export type Niva = 'grund' | 'avancerad' | 'expert';
 
@@ -170,11 +171,13 @@ const ordforrad: Steg2Motor = {
   statistik: O.ordStatistik,
   grupp: (id) => {
     const q = O.hittaOrd(id);
-    return q ? (q.typ === 'synonym' ? 'Synonymer' : 'Motsatsord') : null;
+    return q ? ORD_TYP_NAMN[q.typ] : null;
   },
   gruppNyckel: (id) => O.hittaOrd(id)?.typ ?? null,
+  valj: ({ niva, antal, grupp, sedda, idag, seed }) => valjOrd5({ niva, antal, grupp, sedda, idag, seed }),
   pool: (n) => ordPool(n),
-  budget: () => ORD_S,
+  // En mening eller två ordpar tar längre tid att läsa än ett ord.
+  budget: (id) => (['ordmening', 'ordpar'].includes(O.hittaOrd(id)?.typ ?? '') ? 30 : ORD_S),
   version: ORD_VERSION,
 };
 
