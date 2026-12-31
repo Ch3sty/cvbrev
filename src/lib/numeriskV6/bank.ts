@@ -112,18 +112,19 @@ function tillPassage(ra: RaBank['underlag'][number], fragor: RaFraga[], svarighe
   }
 }
 
-function las(b: unknown, svarighet: 1 | 2 | 3): Passage6[] {
+/** Gör en bankfils rådata till underlag med frågor. Används också för artiklarnas egna övningar. */
+export function lasBank6(b: unknown, svarighet: 1 | 2 | 3): Passage6[] {
   const { underlag, fragor } = b as RaBank
   const per = new Map<string, RaFraga[]>()
   for (const q of fragor) per.set(q.underlag, [...(per.get(q.underlag) ?? []), q])
   return underlag.map((u) => tillPassage(u, per.get(u.id) ?? [], svarighet))
 }
 
-export const GRUND6 = las(grund, 1)
-export const AVANCERAD6 = las(avancerad, 2)
-export const EXPERT6 = las(expert, 3)
+export const GRUND6 = lasBank6(grund, 1)
+export const AVANCERAD6 = lasBank6(avancerad, 2)
+export const EXPERT6 = lasBank6(expert, 3)
 /** Artiklarnas egna exempel. Står aldrig i testen, så facit får visas. */
-export const DEMO6 = las(demo, 1)
+export const DEMO6 = lasBank6(demo, 1)
 
 export const POOL6: Record<Niva6, Passage6[]> = { grund: GRUND6, avancerad: AVANCERAD6, expert: EXPERT6 }
 export const ALLA6: Passage6[] = [...GRUND6, ...AVANCERAD6, ...EXPERT6]

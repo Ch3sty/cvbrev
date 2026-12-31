@@ -193,6 +193,8 @@ export interface AnalyticsEvents {
    */
   example_task_answered: { slug: string; uppgift_id: string; ratt: boolean; typ: string }
   example_solution_opened: { slug: string; uppgift_id: string; efter_svar: boolean }
+  /** En övning öppnad i övningsrutan, från ett kort eller en länk i texten, en pil eller Nästa övning. */
+  example_opened: { slug: string; uppgift_id: string; kalla: 'kort' | 'pil' | 'nasta' }
   example_bridge_clicked: { slug: string; uppgift_id: string }
   /** Lösningen spelad regel för regel på brädet. En gång per uppgift och visning. */
   example_steps_played: { slug: string; uppgift_id: string; typ: string; steg_sedda: number; steg_totalt: number }

@@ -46,6 +46,7 @@ import { hallIhop } from '@/lib/talserierV1/m6/hall-ihop'
 import { useRubrikTagg } from '@/components/tests/RubrikTagg'
 import { BOKSTAV, KLOSS, type Tillstand } from '../Svarskort'
 import type { RamFacit } from '../typ'
+import { useStegOrd } from '@/components/session/StegOrd'
 import { LedtradKontext } from './ledtrad'
 
 const SMAL = 560
@@ -167,6 +168,7 @@ function FacitBred({ g, auto }: { g: Facit6; auto: boolean }) {
 
 /** Facit på smal skärm: ett steg i taget, texten i brädet. Alla steg har samma höjd. */
 function FacitSmal({ g, auto }: { g: Facit6; auto: boolean }) {
+  const stegOrd = useStegOrd()
   const { t: nu, setT, till, stopp } = useSpel(auto ? (lugn() ? 1 : 0) : 3)
   const spela = (s: number) => till(s - 1 + 0.0001, s, stegtid(g, s))
   useEffect(() => {
@@ -200,7 +202,7 @@ function FacitSmal({ g, auto }: { g: Facit6; auto: boolean }) {
           Tillbaka
         </button>
         <button type="button" onClick={() => spela(steg === 3 ? 1 : steg + 1)} data-tal6-fram>
-          {steg === 3 ? 'Visa igen' : 'Nästa steg'}
+          {steg === 3 ? stegOrd.igen : stegOrd.nasta}
         </button>
       </div>
     </div>

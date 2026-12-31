@@ -25,6 +25,7 @@ import type { ForklaringInnehallProps, UppgiftProps } from '../typ'
 import { BOKSTAV, KLOSS, tillstandFor, type Tillstand } from '../Svarskort'
 import { lasVnData } from './Siffror'
 import { TillFragan } from './Verbal5'
+import { useStegOrd } from '@/components/session/StegOrd'
 import type { VnU } from './Vn'
 
 export const arNum6 = (u: Pick<VnU, 'underlag' | 'fraga6'>): boolean => Boolean(u.underlag.num6 && u.fraga6)
@@ -358,6 +359,9 @@ const grupperat = (s: string) => {
 }
 const enhetOrd = (e: string) => (e === 'kr' ? 'kronor' : e === '%' ? 'procent' : e === 'tkr' ? 'tusen kronor' : e === 'mkr' ? 'miljoner kronor' : e === 'st' ? 'antal' : e)
 
+/** Det som räknas i antal: "antal kunder", inte "i kunder". */
+const ANTAL = new Set(['kunder', 'personer', 'medlemmar', 'hundar', 'portioner', 'klick', 'utlån'])
+
 /** Skriv talet. Fältet tar också emot tangentbordet, men öppnar inte telefonens. */
 function Skriv({ u, vald, onValj }: Falt) {
   const f = u.fraga6!
@@ -379,7 +383,7 @@ function Skriv({ u, vald, onValj }: Falt) {
     <div className="t6-skriv n6-skriv" data-num6-skriv>
       <div className="t6-falt">
         <label>
-          {f.enhet ? `Ditt svar, i ${enhetOrd(f.enhet)}` : 'Ditt svar'}
+          {!f.enhet ? 'Ditt svar' : ANTAL.has(f.enhet) ? `Ditt svar, antal ${f.enhet}` : f.enhet === 'st' ? 'Ditt svar, antal' : `Ditt svar, i ${enhetOrd(f.enhet)}`}
           <input
             type="text"
             inputMode="none"
@@ -533,6 +537,7 @@ export function felRad6(f: Fraga6, g: Facit6, valt: number | null): string | nul
 }
 
 export function ForklaringNum6({ u, facit, valt, plats }: ForklaringInnehallProps<VnU>) {
+  const stegOrd = useStegOrd()
   const g = lasVnData(facit.data)?.num6 ?? null
   const num = u.underlag.num6
   const lage = useLage(u.nyckel)
@@ -592,7 +597,7 @@ export function ForklaringNum6({ u, facit, valt, plats }: ForklaringInnehallProp
             Tillbaka
           </button>
           <button type="button" className="tarn-flik" onClick={() => visa(nu >= S.length - 1 ? 0 : nu + 1)} data-num6-fram>
-            {nu >= S.length - 1 ? 'Visa igen' : 'Nästa steg'}
+            {nu >= S.length - 1 ? stegOrd.igen : stegOrd.nasta}
           </button>
         </div>
       ) : null}

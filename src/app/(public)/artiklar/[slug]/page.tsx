@@ -89,6 +89,9 @@ import { VisaLosning, FaktaTabell, FaktaRad, Fordelning } from '@/components/art
 import { Ovning, UttagenOvning, type OvningProps } from '@/components/artiklar/omtag/Ovning';
 import NumeriskOvning from '@/components/artiklar/omtag/NumeriskOvning'
 import KroppOvning from '@/components/artiklar/omtag/KroppOvning'
+import Ovningar from '@/components/artiklar/ovningar/Ovningar'
+import TypKort from '@/components/artiklar/ovningar/TypKort'
+import OvaMer from '@/components/artiklar/ovningar/OvaMer'
 import VerbalOvning from '@/components/artiklar/omtag/VerbalOvning'
 import OrdOvning from '@/components/artiklar/omtag/OrdOvning'
 import { markeraProvOvanfor, OVNING_PROV_ANKARE } from '@/lib/artiklar/ovning';
@@ -581,6 +584,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         Fordelning: Fordelning,
         // Övningskortet (våg A, uppgiftsvisning-gemensam-plan-2026-12-29): uppgiften, svaren och lösningen i en ram.
         Ovning: (p: OvningProps) => <Ovning {...p} slug={slug} />,
+        // Övningsrutan, korten per uppgiftstyp och "Vill du öva mer?" (plan-ovningar-i-artiklarna-bygge-2026-12-31).
+        Ovningar: (p: { uppgifter: string; provovanfor?: string }) => <Ovningar {...p} slug={slug} />,
+        TypKort: TypKort,
+        OvaMer: OvaMer,
         NumeriskOvning: (p: { id: string }) => <NumeriskOvning {...p} slug={slug} />,
         KroppOvning: (p: { id: string }) => <KroppOvning {...p} slug={slug} />,
         VerbalOvning: (p: { id: string }) => <VerbalOvning {...p} slug={slug} />,

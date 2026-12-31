@@ -95,7 +95,7 @@ describe('korten på de sex sidorna', () => {
     // logiktest-exempel: bara de tre matriserna (uppgift 7 till 9).
     const lx = bro('logiktest-exempel-med-losningar')
     expect(lx.map((h, i) => (h ? i + 1 : 0)).filter(Boolean)).toEqual([7, 8, 9])
-    expect(broText('matris')).toBe('Gör fem nya på tid i provet ovanför')
+    expect(broText('matris')).toBe('Gör fem nya i provet ovanför')
   })
 
   it('väntetexten bara på matrigma-test, som CSS (data-vanta)', () => {

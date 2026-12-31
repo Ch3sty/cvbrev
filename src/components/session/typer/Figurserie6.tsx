@@ -28,6 +28,7 @@ import { useRubrikTagg } from '@/components/tests/RubrikTagg'
 import { SvarRuta, tillstandFor, type Tillstand } from '../Svarskort'
 import { BYGGD_FIGUR } from '../copy'
 import type { UppgiftProps } from '../typ'
+import { useStegOrd } from '@/components/session/StegOrd'
 import type { FigurserieU } from './Figurserie'
 
 const SMAL = 620
@@ -132,6 +133,7 @@ export function radFraga(rad: readonly V7Cell[], lucka: number | null): Ruta[] {
 
 /** Stegen på smal skärm, i brädet. Alla steg står i samma ruta, så att höjden är densamma. */
 export function SmalaSteg({ g, i, text, ga }: { g: Facit6; i: number; text: string; ga: (i: number, spela: boolean) => void }) {
+  const stegOrd = useStegOrd()
   const jmf = jamfor(g)
   const nr = g.svar + 1
   const sist = i === g.smal.length - 1
@@ -171,7 +173,7 @@ export function SmalaSteg({ g, i, text, ga }: { g: Facit6; i: number; text: stri
           Tillbaka
         </button>
         <button type="button" onClick={() => ga(sist ? 0 : i + 1, true)} data-fs6-fram>
-          {sist ? 'Visa igen' : 'Nästa steg'}
+          {sist ? stegOrd.igen : stegOrd.nasta}
         </button>
       </div>
     </div>

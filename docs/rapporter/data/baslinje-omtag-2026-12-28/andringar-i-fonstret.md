@@ -55,3 +55,8 @@ Deduktivt, efter slutkontrollen samma dag: hubbens text om övningsprovet säger
 - rotation-test-guide: två nya övningskort med hela lösningen i HTML (kroppen från framsidan, kroppen vriden), och en ny mening före provet om vad det innehåller. Titel, H1, beskrivning, H2-id, FAQ, tabellen och strukturerad data är oförändrade.
 - verktyg/rekryteringstester: ny provuppgift för spatial förmåga (den gamla kom ur banken), ny text på kortet, i featureList och i ett svar bland vanliga frågor.
 - Orörda: i-prov, krav-for-att-bli-polis, arbetspsykologiska-tester, logiska-tester.
+## 2026-12-31, övningarna i artiklarna (datum för push fylls i när ägaren pushar)
+- Tio artiklar (deduktivt-induktivt-test, numeriskt-test-guide, i-prov, verbalt-test-guide, rotation-test-guide, arbetspsykologiska-tester, logiska-tester, shl-test, aon-cut-e-test, cubiks-logiks-test): 48 övningar i en övningsruta ersätter exemplen som inte gick att svara på. Fråga, svar och lösning står i serverns HTML. I de sex första finns också kort per uppgiftstyp med tre steg och vanligaste fällan.
+- 19 sidor med smakprov (de nio utöver artiklarna ovan, och verktyg/rekryteringstester): provet har fått samma form, med lösningen till en uppgift före kontorutan och knappen "Gör om provet".
+- Titlar, beskrivningar, H1, H2 och deras id är oförändrade på alla 20 sidor. H3 ändras bara där ett exempel har blivit en övning.
+- Telefonens fasta knapp döljs medan övningsrutan eller provet syns.

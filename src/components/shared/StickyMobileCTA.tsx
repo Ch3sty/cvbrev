@@ -49,6 +49,8 @@ export default function StickyMobileCTA({
 }: StickyMobileCTAProps) {
   const [visible, setVisible] = useState(false)
   const [dismissed, setDismissed] = useState(true) // pessimistiskt tills vi läst sessionStorage
+  // Medan övningsrutan syns skulle baren täcka svaren och knapparna.
+  const [iOvning, setIOvning] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(false)
   const lastY = useRef(0)
   const lowestY = useRef(0)
@@ -101,11 +103,25 @@ export default function StickyMobileCTA({
   }, [cluster, dismissed])
 
   useEffect(() => {
-    if (visible && !shownLogged.current) {
+    const rutor = document.querySelectorAll('.yt')
+    if (!rutor.length || typeof IntersectionObserver === 'undefined') return
+    const syns = new Set<Element>()
+    const io = new IntersectionObserver((poster) => {
+      for (const p of poster) p.isIntersecting ? syns.add(p.target) : syns.delete(p.target)
+      setIOvning(syns.size > 0)
+    })
+    rutor.forEach((r) => io.observe(r))
+    return () => io.disconnect()
+  }, [])
+
+  const framme = visible && !iOvning
+
+  useEffect(() => {
+    if (framme && !shownLogged.current) {
       shownLogged.current = true
       capture('article_cta_shown', { cluster, position: 'sticky', slug })
     }
-  }, [visible, cluster, slug])
+  }, [framme, cluster, slug])
 
   if (cluster === 'career' || dismissed) return null
 
@@ -129,18 +145,18 @@ export default function StickyMobileCTA({
       style={{
         height: 72,
         paddingBottom: 'env(safe-area-inset-bottom)',
-        transform: visible ? 'translateY(0)' : 'translateY(100%)',
+        transform: framme ? 'translateY(0)' : 'translateY(100%)',
         transition: reducedMotion ? 'none' : 'transform 200ms ease-out',
         // Husets lyft i stället för en egen skugga (art-director A2).
         boxShadow: 'var(--lyft)',
       }}
-      aria-hidden={!visible}
+      aria-hidden={!framme}
     >
       <div className="flex h-[72px] items-center gap-3 px-4">
         <Link
           href={ctaHref}
           data-cta={`sticky-${cluster}`}
-          tabIndex={visible ? undefined : -1}
+          tabIndex={framme ? undefined : -1}
           onClick={() =>
             capture('article_cta_clicked', {
               cluster,
@@ -158,7 +174,7 @@ export default function StickyMobileCTA({
         <button
           type="button"
           onClick={handleDismiss}
-          tabIndex={visible ? undefined : -1}
+          tabIndex={framme ? undefined : -1}
           aria-label="Dölj"
           className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full text-ink-3 hover:bg-insunken"
         >

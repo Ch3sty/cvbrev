@@ -832,18 +832,11 @@
 .ib-typlista { margin: 0; padding: 0 0 0 18px; display: grid; gap: 4px; font-size: 13px; line-height: 1.4; color: var(--ink-2); list-style: upper-alpha; }
 
 /* -------------------------------------------- provet i artikeln (ArtikelProv)
-   Omgång 2 steg C: rutan står på provrummets golv (.prov-rum i publikt.css)
-   med provkortet i papper inuti, samma Svarskort som sessionsramen. */
-.pub-sida .art-prov {
-  margin: 32px 0;
-  padding: 12px;
-  border-radius: 20px;
-  background: var(--golv);
-}
-@media (min-width: 700px) {
-  .pub-sida .art-prov { padding: 16px; }
-}
-.art-prov-text { font-size: 15px; line-height: 1.55; color: var(--ink-2); margin: 4px 4px 12px; max-width: 62ch; }
+   Texten står på artikelns bakgrund och provet i samma kort som övningsrutan
+   (.yt i artiklar/ovningar/ovningar.css). */
+.pub-sida .art-prov { margin: 32px 0 40px; padding: 0; background: none; }
+.pub-sida .art-prov .yt { margin: 0; }
+.art-prov-text { font-size: 17px; line-height: 1.6; color: var(--ink-2); margin: 0 0 16px; max-width: 66ch; }
 
 /* ------------------------------------------------------------------
    Testelementet Nio i korten (beslut om säljytorna 2026-11-15,

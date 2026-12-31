@@ -24,8 +24,8 @@ const kort = SIDOR.flatMap((slug) =>
 ).filter((k) => artikelFigur(k.id))
 
 describe('figurserierna i artiklarna', () => {
-  it('varje uppgift utom hubbens provbild står på en sida, en gång', () => {
-    expect(kort.map((k) => k.id).sort()).toEqual(artikelFigurIdn().filter((id) => id !== 'hubb-u1').sort())
+  it('varje uppgift utom hubbens provbild och Aon-övningen i övningsrutan står på en sida, en gång', () => {
+    expect(kort.map((k) => k.id).sort()).toEqual(artikelFigurIdn().filter((id) => id !== 'hubb-u1' && id !== 'aon-u1').sort())
   })
 
   it('facit i datan är facit i texten, och allt står i serverns HTML', () => {

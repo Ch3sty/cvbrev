@@ -21,6 +21,7 @@ import { BANK_VERSION } from '@/lib/logicTestV7/selectQuestions.v7'
 import { arProvTyp, type ProvTyp } from '@/lib/tests/prov-typer'
 import { artikelUppgift } from '@/lib/tests/prov-typer.server'
 import { MatrisProv, TypProv } from './ArtikelProvKlient'
+import '../ovningar/ovningar.css'
 
 // Omgång 3 (beslut A): ett öppet facit efter provet, resten med kontot.
 const TEXT: Partial<Record<ProvTyp, string>> = {

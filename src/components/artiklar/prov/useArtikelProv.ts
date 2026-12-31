@@ -135,5 +135,12 @@ export function useArtikelProv<U>({
     [lage, typ, slug, lasUppgifter, rattaProv]
   )
 
-  return { lage, svara, extra: extra.current }
+  /** "Gör om provet": tillbaka till artikelns första uppgift. Nästa svar startar ett nytt prov. */
+  const omstart = useCallback(() => {
+    svar.current = []
+    extra.current = {}
+    setLage({ fas: 'forsta', uppgifter: [], index: 0, total, token: null, resultat: null, laddar: false, fel: null, registerHref: null })
+  }, [total])
+
+  return { lage, svara, omstart, extra: extra.current }
 }

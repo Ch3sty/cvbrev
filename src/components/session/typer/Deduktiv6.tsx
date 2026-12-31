@@ -22,6 +22,7 @@ import { avkoda, brutna, DAG, koda, krock } from '@/lib/deduktivV1/d6/svar'
 import { useRubrikTagg } from '@/components/tests/RubrikTagg'
 import { SvarRad, tillstandFor } from '../Svarskort'
 import type { UppgiftProps } from '../typ'
+import { useStegOrd } from '@/components/session/StegOrd'
 import type { DeduktivU } from './Deduktiv'
 
 const SMAL = 760
@@ -772,6 +773,7 @@ function Grund({ nr, villkor, ord }: { nr: number[]; villkor: readonly string[];
 /* ---------------------------------------------------------------- Uppgiften */
 
 export default function Deduktiv6Uppgift({ u, vald, facit, efterFel, onValj, last, facitData }: UppgiftProps<DeduktivU>) {
+  const stegOrd = useStegOrd()
   const v6 = u.v6!
   const D = v6.data
   const g = facit != null && arFacit6(facitData) ? facitData : null
@@ -857,7 +859,7 @@ export default function Deduktiv6Uppgift({ u, vald, facit, efterFel, onValj, las
             Tillbaka
           </button>
           <button type="button" onClick={() => ga(stegNr >= steg.length - 1 ? 0 : stegNr + 1)} data-ded6-fram>
-            {stegNr >= steg.length - 1 ? 'Visa igen' : 'Nästa steg'}
+            {stegNr >= steg.length - 1 ? stegOrd.igen : stegOrd.nasta}
           </button>
         </div>
       </div>

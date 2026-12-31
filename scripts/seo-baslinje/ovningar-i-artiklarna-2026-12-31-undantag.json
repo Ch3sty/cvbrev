@@ -1,0 +1,20 @@
+{
+ "_om": "Övningarna i testartiklarna (docs/plan-ovningar-i-artiklarna-bygge-2026-12-31.md), godkänt av ägaren 2026-12-31.",
+ "H3_ANDRADE": "De tio artiklarna: H3 som var rubrik på ett exempel följer planens 2.x c. H1 och H2 är oförändrade.",
+ "VIKT": [
+  {
+   "path": "/artiklar/arbetspsykologiska-tester",
+   "gzip_kb": 51.6,
+   "tak_kb": 50.3,
+   "datum": "2026-12-31",
+   "skal": "Övningarnas frågor, svar och lösningar står i serverns HTML, enligt SEO-planen."
+  },
+  {
+   "path": "/artiklar/numeriskt-test-guide",
+   "gzip_kb": 53.6,
+   "tak_kb": 53,
+   "datum": "2026-12-31",
+   "skal": "Övningarnas frågor, svar och lösningar står i serverns HTML, enligt SEO-planen."
+  }
+ ]
+}

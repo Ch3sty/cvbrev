@@ -153,6 +153,7 @@ export const PROV3 = {
       return `${antalOrd(fel.length, true)} uppgifter att titta närmare på. Den första går vi igenom här.`
     },
     oppenRubrik: (variant: 'noll' | 'en' | 'flera', nr: number) => (variant === 'flera' ? `Uppgift ${nr}, din första miss` : `Uppgift ${nr}`),
+    losRubrik: (nr: number) => `Så här löser du uppgift ${nr}`,
     oppenPiller: 'Hela förklaringen',
     /** "Din andra miss", "Din enda miss". */
     missRad: (variant: 'noll' | 'en' | 'flera', ordning: number) => (variant === 'en' ? 'Din enda miss' : `Din ${ORDNING[ordning] ?? `${ordning + 1}:e`} miss`),
@@ -266,6 +267,8 @@ export const PROV_RAM = {
     visaResultatet: 'Visa resultatet',
     startar: 'Startar provet',
     rattar: 'Rättar provet',
+    klart: 'Provet är klart',
+    om: 'Gör om provet',
     huvudtal: (ratt: number, antal: number) => `${ratt} av ${antal} rätt`,
   },
   panel: {

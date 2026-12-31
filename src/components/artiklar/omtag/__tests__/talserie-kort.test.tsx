@@ -27,11 +27,11 @@ const kort = (slug: string) =>
   [...fs.readFileSync(path.join(process.cwd(), `content/artiklar/${slug}.mdx`), 'utf8').replace(/\r\n/g, '\n').matchAll(/<Ovning id="(ts-art-[^"]+)"[^>]*>\n\n([\s\S]*?)<\/Ovning>/g)].map((x) => ({ id: x[1], text: x[2] }))
 
 describe('korten i artiklarna', () => {
-  const alla = [...kort('talserier'), ...kort('i-prov')]
+  const alla = kort('talserier')
 
-  it('21 kort i talserier och ett i i-prov', () => {
+  it('21 kort i talserier, och inget i i-prov: där står talserien i övningsrutan', () => {
     expect(kort('talserier')).toHaveLength(21)
-    expect(kort('i-prov')).toHaveLength(1)
+    expect(kort('i-prov')).toHaveLength(0)
   })
 
   it('facit i datan är facit i lösningstexten, och alla svar och steg står i HTML:en', () => {

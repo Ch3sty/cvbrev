@@ -24,7 +24,7 @@ const latt = (svg: string) =>
     return `M${Number(Number(x).toFixed(1))} ${Number(Number(y).toFixed(1))}${linjer.join('')}z`
   })
 
-const Bild = ({ svg, className }: { svg: string; className: string }) => <span className={className} aria-hidden="true" dangerouslySetInnerHTML={{ __html: latt(svg) }} />
+export const KroppBild = ({ svg, className }: { svg: string; className: string }) => <span className={className} aria-hidden="true" dangerouslySetInnerHTML={{ __html: latt(svg) }} />
 
 export default function KroppOvning({ id, slug = '' }: { id: string; slug?: string }) {
   const u = ARTIKELKROPPAR[id]
@@ -36,7 +36,7 @@ export default function KroppOvning({ id, slug = '' }: { id: string; slug?: stri
     <figure className="not-prose prov-rum ov" data-ovning={id} data-form="kropp">
       <div className="ov-kropp">
         <div className="sess-brade ov-kroppbrade" role="img" aria-label={u.beskrivning} data-kropp-brade="">
-          <Bild svg={brade(k)} className="k8-bild" />
+          <KroppBild svg={brade(k)} className="k8-bild" />
         </div>
         <p className="ov-fraga">{FRAGA[k.sort](k)}</p>
         <p className="ov-hjalp">{HJALP[k.sort](k)}</p>
@@ -47,7 +47,7 @@ export default function KroppOvning({ id, slug = '' }: { id: string; slug?: stri
                 {'ABCD'[i]}
                 <span className="sr-only">: {u.svarText[i]}</span>
               </span>
-              <Bild svg={altBild(k, i) ?? ''} className="ov-fig" />
+              <KroppBild svg={altBild(k, i) ?? ''} className="ov-fig" />
             </button>
           ))}
         </div>

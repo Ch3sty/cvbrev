@@ -55,6 +55,10 @@ function hamta<T>(m: Map<string, T>, id: string, namn: string): T {
 
 /* ---------------------------------------------------------- spatial förmåga */
 
+/** Uppgiften ur datan, för övningsrutan (ovningar/Ovningar.tsx). */
+export const spatialUppgift = (id: string) => hamta(SP, id, 'Ovningar') as SpatialFraga & { misstag?: string[] }
+export const tarningsUppgift = (id: string) => hamta(TA, id, 'Ovningar')
+
 function Ruta({ fig, etikett, ratt = false }: { fig: SpatialFigur; etikett?: string; ratt?: boolean }) {
   return (
     <div className={`relative [aspect-ratio:1/1] rounded-xl border bg-papper ${ratt ? 'border-2 border-koppar' : 'border-kant'}`}>

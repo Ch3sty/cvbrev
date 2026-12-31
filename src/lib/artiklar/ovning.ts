@@ -32,10 +32,9 @@ export function broStar(form: OvningForm, provOvanfor: string | undefined): prov
   return arProvTyp(provOvanfor) && BRO_FOR[form].includes(provOvanfor)
 }
 
-/** "Gör fem nya på tid i provet ovanför": antalet följer provets längd. */
+/** "Gör fem nya i provet ovanför": antalet följer provets längd. */
 export function broText(prov: ProvTyp): string {
-  // Talserieprovet har ingen klocka.
-  return `Gör ${antalOrd(provAntal(prov))} nya${prov === 'talserie' ? '' : ' på tid'} i provet ovanför`
+  return `Gör ${antalOrd(provAntal(prov))} nya i provet ovanför`
 }
 
 /**
@@ -45,7 +44,7 @@ export function broText(prov: ProvTyp): string {
 export const VANTETEXT_SIDOR: ReadonlySet<string> = new Set(['matrigma-test'])
 
 /**
- * Märker varje <Ovning> och <UttagenUppgift> som står efter provrutan med
+ * Märker <Ovningar>, <Ovning> och <UttagenUppgift> som står efter provrutan med
  * provets typ (provovanfor="matris"), så att kortet vet om bron ska stå.
  * Ett kort före provrutan får ingen bro. Inget annat i texten ändras.
  */
@@ -53,6 +52,6 @@ export function markeraProvOvanfor(content: string): string {
   const m = content.match(/<ArtikelProv\s+typ="([a-z-]+)"/)
   if (!m || m.index == null) return content
   const fore = content.slice(0, m.index)
-  const efter = content.slice(m.index).replace(/<(Ovning|UttagenUppgift)(?=[\s/>])/g, `<$1 provovanfor="${m[1]}"`)
+  const efter = content.slice(m.index).replace(/<(Ovningar|Ovning|UttagenUppgift)(?=[\s/>])/g, `<$1 provovanfor="${m[1]}"`)
   return fore + efter
 }

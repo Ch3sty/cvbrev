@@ -111,10 +111,11 @@ describe('artikelns resultat', () => {
     const { container } = render(<ProvResultatRuta typ={f.typ} slug="talserier" resultat={f.result} token={TOKEN} poster={f.poster} underlag={f.underlag} />)
     expect(container.querySelectorAll('h1, h2, h3, h4, h5, h6')).toHaveLength(0)
     expect(container.querySelectorAll('[data-oppet-facit]')).toHaveLength(1)
-    expect(container.querySelector('[data-prov-kontorad]')).not.toBeNull()
+    // Den godkända skissen 2026-12-31: brickorna säger utfallet, kontorutan är sidans enda väg till kontot.
+    expect(container.querySelectorAll('[data-cta^="artikel-prov-gate"]')).toHaveLength(1)
     expect(container.querySelector('a[data-cta="artikel-prov-gate"]')!.getAttribute('href')).toBe(`/register?test=${TOKEN}`)
     expect(container.querySelector('[data-prov-villkor]')).not.toBeNull()
-    expect(container.querySelectorAll('[data-lista-rad="fel"][data-last]').length).toBe(variant === 'noll' ? 0 : variant === 'en' ? 1 : 2)
+    expect(container.querySelectorAll('[data-lista-rad="fel"]').length).toBe(variant === 'noll' ? 0 : variant === 'en' ? 1 : 3)
   })
 
   it('medan rättningen pågår: rutan står i sin höjd utan tal och facit', () => {
