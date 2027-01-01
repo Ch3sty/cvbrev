@@ -40,7 +40,7 @@ export default function OvaMer({ typ }: { typ: string }) {
         <div>
           <b>Med Premium</b>
           <ul>
-            <li>Träna, som följer din nivå och förklarar efter varje svar</li>
+            <li>Träna: uppgifterna följer din nivå, och varje svar förklaras</li>
             <li>De svårare nivåerna</li>
             <li>{typ === 'iprov' ? 'Övningsprovet med de sex deltesten i provets ordning och tid' : 'Övningsprovet mot klockan'}</li>
           </ul>

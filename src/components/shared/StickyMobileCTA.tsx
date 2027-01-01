@@ -103,7 +103,8 @@ export default function StickyMobileCTA({
   }, [cluster, dismissed])
 
   useEffect(() => {
-    const rutor = document.querySelectorAll('.yt')
+    // Provet byter ut sin ruta mellan uppgifterna, så där följs omslaget som står kvar.
+    const rutor = document.querySelectorAll('.art-prov, #ovningar')
     if (!rutor.length || typeof IntersectionObserver === 'undefined') return
     const syns = new Set<Element>()
     const io = new IntersectionObserver((poster) => {

@@ -60,3 +60,5 @@ Deduktivt, efter slutkontrollen samma dag: hubbens text om övningsprovet säger
 - 19 sidor med smakprov (de nio utöver artiklarna ovan, och verktyg/rekryteringstester): provet har fått samma form, med lösningen till en uppgift före kontorutan och knappen "Gör om provet".
 - Titlar, beskrivningar, H1, H2 och deras id är oförändrade på alla 20 sidor. H3 ändras bara där ett exempel har blivit en övning.
 - Telefonens fasta knapp döljs medan övningsrutan eller provet syns.
+- Provets nya form går ut på alla 19 sidor samtidigt, inte den 3 februari som planen sa. De nio övriga testartiklarna är därför ingen jämförelsegrupp längre. Ny jämförelsegrupp: artiklar utanför testklustret, /cv-exempel och /personligt-brev-exempel.
+- Livesidorna före ändringen är sparade i docs/rapporter/data/baslinje-ovningar-2027-01/ (gzip).

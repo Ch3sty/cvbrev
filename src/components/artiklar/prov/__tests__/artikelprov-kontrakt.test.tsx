@@ -255,12 +255,12 @@ it('gränsen tre prov per dygn: meddelandet och länken till registreringen', as
   vi.stubGlobal(
     'fetch',
     vi.fn(() =>
-      json(429, { error: 'rate_limited', message: 'Du har gjort tre prov idag. Skapa ett gratiskonto så tränar du vidare direkt.', registerHref: '/register' })
+      json(429, { error: 'rate_limited', message: 'Du har gjort tre prov i dag. Skapa ett gratiskonto så tränar du vidare direkt.', registerHref: '/register' })
     )
   )
   render(<ArtikelProv typ="matris" slug="logiska-tester" cluster="test" />)
   await svara()
-  await waitFor(() => expect(document.body.textContent).toContain('Du har gjort tre prov idag.'))
+  await waitFor(() => expect(document.body.textContent).toContain('Du har gjort tre prov i dag.'))
   expect(ruta().querySelector('a[href="/register"]')).not.toBeNull()
   expect(handelse('sample_started')).toHaveLength(0)
 })

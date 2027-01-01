@@ -197,14 +197,14 @@ it('gränsen tre prov per dygn: meddelandet och länken till registreringen, ing
   vi.stubGlobal(
     'fetch',
     vi.fn(() =>
-      json(429, { error: 'rate_limited', message: 'Du har gjort tre prov idag. Skapa ett gratiskonto så tränar du vidare direkt.', registerHref: '/register' })
+      json(429, { error: 'rate_limited', message: 'Du har gjort tre prov i dag. Skapa ett gratiskonto så tränar du vidare direkt.', registerHref: '/register' })
     )
   )
   render(<ProvaFlow typ="matris" />)
   await act(async () => {
     fireEvent.click(document.querySelector<HTMLButtonElement>('[data-cta="prova-start"]')!)
   })
-  await waitFor(() => expect(document.body.textContent).toContain('Du har gjort tre prov idag.'))
+  await waitFor(() => expect(document.body.textContent).toContain('Du har gjort tre prov i dag.'))
   expect(document.querySelector('a[href="/register"]')).not.toBeNull()
   expect(handelse('sample_started')).toHaveLength(0)
 })

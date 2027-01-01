@@ -171,7 +171,7 @@ export async function POST(request: Request) {
       {
         error: 'rate_limited',
         message:
-          'Du har gjort tre prov idag. Skapa ett gratiskonto så tränar du vidare direkt.',
+          'Du har gjort tre prov i dag. Skapa ett gratiskonto så tränar du vidare direkt.',
         registerHref: '/register',
         resetAt: rate.resetAt,
       },

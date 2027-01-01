@@ -314,7 +314,7 @@ export function ProvResultatRuta({
       {oppen ? (
         <div className="yt-oppen">
           <p className="yt-oppenrub">{P3.artikel.losRubrik(oppenIndex + 1)}</p>
-          {variant === 'flera' ? <p className="yt-oppenliten">{P3.artikel.oppenRubrik(variant, oppenIndex + 1)}</p> : null}
+          {variant === 'flera' ? <p className="yt-oppenliten">{P3.oppenRubrik(typ, variant, oppenIndex + 1)}</p> : null}
           <OppetFacitKort post={oppen} nr={oppenIndex + 1} antal={total} titel={P3.artikel.oppenRubrik(variant, oppenIndex + 1)} piller={P3.artikel.oppenPiller} onSynlig={() => facitVisat(ktx, resultat.oppet_facit, token)} />
         </div>
       ) : null}
